@@ -98,6 +98,7 @@
   "homeDefrost": "À sortir du congélateur : {names}",
   "homeExpiringLine": "Bientôt périmé : {names}",
   "homeExpiredLine": "{count, plural, =1{1 produit périmé} other{{count} produits périmés}}",
+  "homeExpiredShort": "{count, plural, =1{1 périmé} other{{count} périmés}}",
   "homeMoreTasks": "{count, plural, =1{et 1 tâche de plus} other{et {count} tâches de plus}}",
   "homeShoppingLine": "{count, plural, =1{1 produit sur la liste de courses} other{{count} produits sur la liste de courses}}",
   "homeAllDone": "La maison est à jour",

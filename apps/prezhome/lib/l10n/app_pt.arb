@@ -98,6 +98,7 @@
   "homeDefrost": "Tirar do congelador: {names}",
   "homeExpiringLine": "A caducar em breve: {names}",
   "homeExpiredLine": "{count, plural, =1{1 produto fora de prazo} other{{count} produtos fora de prazo}}",
+  "homeExpiredShort": "{count, plural, =1{1 fora de prazo} other{{count} fora de prazo}}",
   "homeMoreTasks": "{count, plural, =1{e mais 1 tarefa} other{e mais {count} tarefas}}",
   "homeShoppingLine": "{count, plural, =1{1 produto na lista de compras} other{{count} produtos na lista de compras}}",
   "homeAllDone": "A casa está em dia",

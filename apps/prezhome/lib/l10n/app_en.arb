@@ -98,6 +98,7 @@
   "homeDefrost": "Take out of the freezer: {names}",
   "homeExpiringLine": "Expiring soon: {names}",
   "homeExpiredLine": "{count, plural, =1{1 expired item} other{{count} expired items}}",
+  "homeExpiredShort": "{count, plural, =1{1 expired} other{{count} expired}}",
   "homeMoreTasks": "{count, plural, =1{and 1 more chore} other{and {count} more chores}}",
   "homeShoppingLine": "{count, plural, =1{1 item on the shopping list} other{{count} items on the shopping list}}",
   "homeAllDone": "The house is up to date",

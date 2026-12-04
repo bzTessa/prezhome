@@ -446,6 +446,17 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String homeExpiredShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fora de prazo',
+      one: '1 fora de prazo',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String homeMoreTasks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
