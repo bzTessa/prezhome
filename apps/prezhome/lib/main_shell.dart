@@ -24,6 +24,7 @@ import 'widgets/offline_banner.dart';
 import 'widgets/proactive_suggestions_banner.dart';
 import 'widgets/quick_capture_sheet.dart';
 import 'widgets/tactile_button.dart';
+import 'widgets/hand_drawn_tab_icon.dart';
 import 'widgets/animations/app_transitions.dart';
 import 'services/onboarding_applier.dart';
 
@@ -238,6 +239,13 @@ class MainShellState extends State<MainShell> {
   /// navegación se añadirá aquí condicionada a
   /// _prefs.isModuleEnabled(HomeModule.batchCooking). El flag ya se persiste
   /// hoy aunque todavía no haya pieza visible que gobernar.
+  static HandDrawnTab _drawnTab(TabId id) => switch (id) {
+    TabId.inicio => HandDrawnTab.inicio,
+    TabId.comidas => HandDrawnTab.comidas,
+    TabId.compra => HandDrawnTab.compra,
+    TabId.tareas => HandDrawnTab.tareas,
+  };
+
   List<_TabDescriptor> _buildTabs() {
     return [for (final id in computeVisibleTabIds(_prefs)) _descriptorFor(id)];
   }
@@ -484,6 +492,15 @@ class MainShellState extends State<MainShell> {
           icon: t.icon,
           selectedIcon: t.selectedIcon,
           label: context.l.tabLabel(t.id.name),
+          // Cocina cálida: iconos con el trazo a mano de las ilustraciones.
+          iconBuilder: AppColors.warm
+              ? (color, size, selected) => HandDrawnTabIcon(
+                  tab: _drawnTab(t.id),
+                  color: color,
+                  size: size,
+                  selected: selected,
+                )
+              : null,
         ),
     ];
     // Avisos ARRIBA (servidor caído / incidencia y Asistente Proactivo) +
@@ -733,10 +750,11 @@ class _SideNavTile extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Row(
               children: [
-                Icon(
-                  selected ? item.selectedIcon ?? item.icon : item.icon,
-                  color: color,
-                ),
+                item.iconBuilder?.call(color, 24, selected) ??
+                    Icon(
+                      selected ? item.selectedIcon ?? item.icon : item.icon,
+                      color: color,
+                    ),
                 const SizedBox(width: 14),
                 Text(
                   item.label,
