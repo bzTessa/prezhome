@@ -49,6 +49,7 @@ import {
 import {
   allowedPhotoUrl,
   chooseDishPhoto,
+  isDishPhoto,
   type Dish,
   photoQueries,
 } from "./vision.ts";
@@ -499,10 +500,9 @@ Deno.serve(async (req: Request) => {
     const verifyUrl = (body?.verify_url ?? "").toString().trim();
     if (verifyUrl) {
       if (!geminiKey || !allowedPhotoUrl(verifyUrl)) return json({ ok: null });
-      const best = await chooseDishPhoto(geminiKey, dish, [
-        thumbOf(verifyUrl),
-      ]);
-      return json({ ok: best === null ? null : best === 0 });
+      return json({
+        ok: await isDishPhoto(geminiKey, dish, thumbOf(verifyUrl)),
+      });
     }
 
     // Palabras que la descripción de la foto debe mencionar; si ninguna foto
