@@ -76,12 +76,21 @@ class Reminders {
     if (launch?.didNotificationLaunchApp ?? false) {
       opened.value = launch!.notificationResponse?.payload;
     }
-    // Antes había un solo canal para todo; ahora cada tipo tiene el suyo.
-    await _plugin
+    final android = _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
-        >()
-        ?.deleteNotificationChannel(channelId: 'recordatorios');
+        >();
+    // Antes había un solo canal para todo; ahora cada tipo tiene el suyo.
+    await android?.deleteNotificationChannel(channelId: 'recordatorios');
+    // El canal de los avisos de casa tiene que existir antes del primer push
+    // con la app cerrada; si no, Android lo mete en "Otros" y sin sonar.
+    await android?.createNotificationChannel(
+      AndroidNotificationChannel(
+        _household,
+        appL10n.pushChannel,
+        importance: Importance.high,
+      ),
+    );
     return ok;
   }
 
@@ -97,6 +106,7 @@ class Reminders {
   );
 
   static const _brand = Color(0xFFD85A32);
+  static const _household = 'household';
 
   static NotificationDetails _details(Reminder r) => NotificationDetails(
     android: AndroidNotificationDetails(
@@ -128,14 +138,14 @@ class Reminders {
         body: body,
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
-            'household',
+            _household,
             appL10n.pushChannel,
             color: _brand,
             importance: Importance.high,
             priority: Priority.high,
             styleInformation: BigTextStyleInformation(body),
           ),
-          iOS: const DarwinNotificationDetails(threadIdentifier: 'household'),
+          iOS: const DarwinNotificationDetails(threadIdentifier: _household),
         ),
         payload: open,
       );
@@ -172,7 +182,9 @@ class Reminders {
           ? const <Reminder>[]
           : await _load(client, user.id);
       if (list.isNotEmpty && !await _allowed()) return;
-      await _plugin.cancelAll();
+      // Solo los programados: los avisos que ya están en la barra (también
+      // los de casa) se quedan hasta que la persona los quite.
+      await _plugin.cancelAllPendingNotifications();
       for (final (i, r) in list.indexed) {
         await _plugin.zonedSchedule(
           id: i,
