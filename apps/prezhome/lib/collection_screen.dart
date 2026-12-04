@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'l10n/l10n.dart';
 import 'services/streak.dart';
 import 'theme/app_theme.dart';
+import 'widgets/cat_glow.dart';
 
 /// Mi colección: una ilustración por cada hito de la racha (3, 7, 14, 30 y
 /// 100 días). Las que aún no se han ganado salen en gris con lo que falta.
@@ -82,7 +83,9 @@ class _CollectionScreenState extends State<CollectionScreen> {
   Widget _piece((int, String) p, int best) {
     final (days, asset) = p;
     final won = best >= days;
-    Widget img = Image.asset(asset, height: 120, fit: BoxFit.contain);
+    Widget img = CatGlow(
+      child: Image.asset(asset, height: 120, fit: BoxFit.contain),
+    );
     if (!won) {
       img = Opacity(
         opacity: 0.35,

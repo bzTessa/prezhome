@@ -9,6 +9,7 @@ import 'models/food_log_entry.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'l10n/l10n.dart';
+import 'widgets/cat_glow.dart';
 
 /// Registra comida a partir de una foto del plato: la IA estima los alimentos
 /// y sus calorías/macros, y luego la persona REVISA y CORRIGE lo detectado
@@ -261,11 +262,13 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Image.asset(
-                      'assets/images/ilust_foto_plato.png',
-                      width: 128,
-                      height: 128,
-                      fit: BoxFit.contain,
+                    CatGlow(
+                      child: Image.asset(
+                        'assets/images/ilust_foto_plato.png',
+                        width: 128,
+                        height: 128,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                     const SizedBox(height: AppSpacing.md),
                     const CircularProgressIndicator(),
@@ -305,9 +308,11 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
                     color: AppColors.peachBg,
                     borderRadius: BorderRadius.circular(32),
                   ),
-                  child: Image.asset(
-                    'assets/images/ilust_foto_plato.png',
-                    fit: BoxFit.contain,
+                  child: CatGlow(
+                    child: Image.asset(
+                      'assets/images/ilust_foto_plato.png',
+                      fit: BoxFit.contain,
+                    ),
                   ),
                 ),
               ),

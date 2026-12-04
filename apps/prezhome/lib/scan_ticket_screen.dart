@@ -21,6 +21,7 @@ import 'utils/ticket_reconcile.dart';
 import 'widgets/food_category_icon.dart';
 import 'widgets/miau_character.dart';
 import 'l10n/l10n.dart';
+import 'widgets/cat_glow.dart';
 
 /// Escanea un ticket con la cámara/galería, lo procesa con IA y muestra una
 /// pantalla de revisión editable antes de guardar. Aprende las correcciones.
@@ -528,11 +529,13 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Image.asset(
-                      'assets/images/ilust_ticket.png',
-                      width: 128,
-                      height: 128,
-                      fit: BoxFit.contain,
+                    CatGlow(
+                      child: Image.asset(
+                        'assets/images/ilust_ticket.png',
+                        width: 128,
+                        height: 128,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                     const SizedBox(height: AppSpacing.md),
                     const CircularProgressIndicator(),
@@ -572,9 +575,11 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                     color: AppColors.sageBg,
                     borderRadius: BorderRadius.circular(32),
                   ),
-                  child: Image.asset(
-                    'assets/images/ilust_ticket.png',
-                    fit: BoxFit.contain,
+                  child: CatGlow(
+                    child: Image.asset(
+                      'assets/images/ilust_ticket.png',
+                      fit: BoxFit.contain,
+                    ),
                   ),
                 ),
               ),

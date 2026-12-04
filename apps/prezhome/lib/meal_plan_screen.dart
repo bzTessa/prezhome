@@ -48,6 +48,7 @@ import 'widgets/skeleton.dart';
 import 'widgets/animations/app_transitions.dart';
 import 'l10n/l10n.dart';
 import 'widgets/hide_fab_on_scroll.dart';
+import 'widgets/cat_glow.dart';
 
 /// Planificador semanal de comidas (v1).
 class MealPlanScreen extends StatefulWidget {
@@ -2323,11 +2324,13 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               decoration: AppTheme.surfaceDecoration(),
               child: Row(
                 children: [
-                  Image.asset(
-                    'assets/images/ilust_plan_semana.png',
-                    width: 76,
-                    height: 76,
-                    fit: BoxFit.contain,
+                  CatGlow(
+                    child: Image.asset(
+                      'assets/images/ilust_plan_semana.png',
+                      width: 76,
+                      height: 76,
+                      fit: BoxFit.contain,
+                    ),
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(

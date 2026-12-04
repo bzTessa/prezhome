@@ -37,11 +37,14 @@ class WarmMealHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final onT = AppColors.onTerracotta;
+    // En oscuro el terracota de marca es claro y chillón: la tarjeta grande
+    // va en un óxido profundo para que el texto crema se lea bien.
+    final bg = AppColors.dark ? const Color(0xFF8A3518) : AppColors.terracotta;
     final r = recipe;
     // Foto entera arriba (sin recortes raros) y el texto debajo, en
     // terracota: nada se monta encima de nada.
     return Material(
-      color: AppColors.terracotta,
+      color: bg,
       borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -87,10 +90,7 @@ class WarmMealHero extends StatelessWidget {
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
-                            colors: [
-                              AppColors.terracotta.withValues(alpha: 0),
-                              AppColors.terracotta,
-                            ],
+                            colors: [bg.withValues(alpha: 0), bg],
                           ),
                         ),
                       ),

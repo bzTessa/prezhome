@@ -22,6 +22,7 @@ import 'widgets/month_wins_card.dart';
 import 'widgets/stats/fun_sections.dart';
 import 'widgets/stats/stat_charts.dart';
 import 'l10n/l10n.dart';
+import 'widgets/cat_glow.dart';
 
 /// "Tus datos": gráficas de gasto (con previsión), compra, despensa, comidas
 /// y tareas del hogar en una sola pantalla.
@@ -473,11 +474,13 @@ class _StatsScreenState extends State<StatsScreen> {
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
-              Image.asset(
-                'assets/images/ilust_ahorro.png',
-                width: 80,
-                height: 80,
-                fit: BoxFit.contain,
+              CatGlow(
+                child: Image.asset(
+                  'assets/images/ilust_ahorro.png',
+                  width: 80,
+                  height: 80,
+                  fit: BoxFit.contain,
+                ),
               ),
             ],
           ),

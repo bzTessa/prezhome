@@ -107,8 +107,10 @@ class AppColors {
       : _w
       ? const Color(0xFFFBE3D6)
       : const Color(0xFFFCECE6);
+  // En oscuro, algo más hondo que el de texto: el crema encima de los botones
+  // llenos pasa de 3:1 a 4,2:1 y sigue viéndose como icono sobre el fondo.
   static Color get terracotta => dark
-      ? const Color(0xFFE56B43)
+      ? const Color(0xFFC9532B)
       : _w
       ? const Color(0xFFB8431F)
       : const Color(0xFFD14E28);

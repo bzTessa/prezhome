@@ -7,6 +7,7 @@ import 'services/recipe_share.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'l10n/l10n.dart';
+import 'widgets/cat_glow.dart';
 
 /// Hoja para elegir cómo añadir una receta: pegar el enlace de un vídeo,
 /// escribir el nombre (se completa sola), ideas, a mano o con un código.
@@ -39,11 +40,13 @@ class AddRecipeChooser extends StatelessWidget {
           children: [
             Row(
               children: [
-                Image.asset(
-                  'assets/images/vacio_recetas.png',
-                  width: 52,
-                  height: 52,
-                  fit: BoxFit.contain,
+                CatGlow(
+                  child: Image.asset(
+                    'assets/images/vacio_recetas.png',
+                    width: 52,
+                    height: 52,
+                    fit: BoxFit.contain,
+                  ),
                 ),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
