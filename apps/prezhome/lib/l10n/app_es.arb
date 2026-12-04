@@ -3089,6 +3089,50 @@
       }
     }
   },
+  "shopCompareScopeNearby": "Cerca de ti",
+  "shopCompareScopeMine": "Tus súpers",
+  "shopCompareScopeAll": "Todos",
+  "shopCompareLocating": "Buscando súpers en tu zona…",
+  "shopCompareNearbyCount": "{count} súpers en la zona",
+  "@shopCompareNearbyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopCompareChangePlace": "Cambiar zona",
+  "shopCompareUseGps": "Usar mi ubicación",
+  "shopComparePlaceHint": "Ciudad o código postal (ej. Barcelona)",
+  "shopCompareSearch": "Buscar",
+  "shopCompareLocationDenied": "Sin acceso a tu ubicación. Escribe una ciudad o código postal:",
+  "shopComparePlaceNotFound": "No encontramos esa zona. Prueba con otra ciudad o código postal.",
+  "shopCompareNearbyNoCatalog": "También cerca (sin catálogo online): {names}. Escanea un ticket suyo para incluir sus precios.",
+  "@shopCompareNearbyNoCatalog": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "shopCompareNearbyEmpty": "En {place} aún no tenemos catálogo con precios para comparar esta lista.",
+  "@shopCompareNearbyEmpty": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "shopCompareShowAll": "Ver todos los súpers",
+  "hhDetectNearby": "Detectar por mi zona",
+  "hhDetectedIn": "Encontrados en {place}",
+  "@hhDetectedIn": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "tskCatchUp": "Ponerme al día",
   "tskCatchUpExplain": "Las tareas que se repiten saltan a su próxima vez y las puntuales pasan a hoy. No se marcan como hechas ni suman puntos.",
   "tskCaughtUp": "Listo, estás al día",

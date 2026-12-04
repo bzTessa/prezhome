@@ -4945,6 +4945,64 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get shopCompareScopeNearby => 'Near you';
+
+  @override
+  String get shopCompareScopeMine => 'Your stores';
+
+  @override
+  String get shopCompareScopeAll => 'All';
+
+  @override
+  String get shopCompareLocating => 'Finding stores near you…';
+
+  @override
+  String shopCompareNearbyCount(int count) {
+    return '$count stores nearby';
+  }
+
+  @override
+  String get shopCompareChangePlace => 'Change area';
+
+  @override
+  String get shopCompareUseGps => 'Use my location';
+
+  @override
+  String get shopComparePlaceHint => 'City or postcode (e.g. Barcelona)';
+
+  @override
+  String get shopCompareSearch => 'Search';
+
+  @override
+  String get shopCompareLocationDenied =>
+      'No location access. Enter a city or postcode:';
+
+  @override
+  String get shopComparePlaceNotFound =>
+      'Couldn\'t find that area. Try another city or postcode.';
+
+  @override
+  String shopCompareNearbyNoCatalog(String names) {
+    return 'Also nearby (no online catalog): $names. Scan a receipt from them to include their prices.';
+  }
+
+  @override
+  String shopCompareNearbyEmpty(String place) {
+    return 'We don\'t have prices in $place yet to compare this list.';
+  }
+
+  @override
+  String get shopCompareShowAll => 'Show all stores';
+
+  @override
+  String get hhDetectNearby => 'Detect nearby stores';
+
+  @override
+  String hhDetectedIn(String place) {
+    return 'Found in $place';
+  }
+
+  @override
   String get tskCatchUp => 'Catch up';
 
   @override

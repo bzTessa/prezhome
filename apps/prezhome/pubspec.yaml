@@ -57,6 +57,9 @@ dependencies:
   app_links: ^7.0.0
   # Ajustes y caché offline en la versión web (en móvil van a ficheros).
   shared_preferences: ^2.5.3
+  # Ubicación aproximada para encontrar supermercados cerca al comparar o viajar.
+  # Tope <=14.0.1 para no arrastrar geolocator_linux (dbus ^0.7.3 choca con wakelock_plus).
+  geolocator: '>=14.0.0 <=14.0.1'
   # Escáner de código de barras (cámara) para añadir productos al inventario
   # escaneando el EAN/UPC. 7.x: ML Kit alineado a 16 KB (Play lo exige).
   mobile_scanner: ^7.5.0

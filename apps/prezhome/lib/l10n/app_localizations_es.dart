@@ -4955,6 +4955,64 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get shopCompareScopeNearby => 'Cerca de ti';
+
+  @override
+  String get shopCompareScopeMine => 'Tus súpers';
+
+  @override
+  String get shopCompareScopeAll => 'Todos';
+
+  @override
+  String get shopCompareLocating => 'Buscando súpers en tu zona…';
+
+  @override
+  String shopCompareNearbyCount(int count) {
+    return '$count súpers en la zona';
+  }
+
+  @override
+  String get shopCompareChangePlace => 'Cambiar zona';
+
+  @override
+  String get shopCompareUseGps => 'Usar mi ubicación';
+
+  @override
+  String get shopComparePlaceHint => 'Ciudad o código postal (ej. Barcelona)';
+
+  @override
+  String get shopCompareSearch => 'Buscar';
+
+  @override
+  String get shopCompareLocationDenied =>
+      'Sin acceso a tu ubicación. Escribe una ciudad o código postal:';
+
+  @override
+  String get shopComparePlaceNotFound =>
+      'No encontramos esa zona. Prueba con otra ciudad o código postal.';
+
+  @override
+  String shopCompareNearbyNoCatalog(String names) {
+    return 'También cerca (sin catálogo online): $names. Escanea un ticket suyo para incluir sus precios.';
+  }
+
+  @override
+  String shopCompareNearbyEmpty(String place) {
+    return 'En $place aún no tenemos catálogo con precios para comparar esta lista.';
+  }
+
+  @override
+  String get shopCompareShowAll => 'Ver todos los súpers';
+
+  @override
+  String get hhDetectNearby => 'Detectar por mi zona';
+
+  @override
+  String hhDetectedIn(String place) {
+    return 'Encontrados en $place';
+  }
+
+  @override
   String get tskCatchUp => 'Ponerme al día';
 
   @override

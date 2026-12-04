@@ -308,7 +308,11 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   `widgets/shopping/store_comparison_sheet.dart`, `compare_catalog_basket` hasta
   20 tiendas en 0101): limpia marcas blancas, normaliza a igual cantidad (`€/kg`,
   `€/L`, `€/ud`) protegiendo frente a `unit_price` corruptos, alinea formatos y
-  permite repartir en 2 listas (`_splitIntoTwoLists` con deshacer).
+  permite repartir en 2 listas (`_splitIntoTwoLists` con deshacer). Filtro
+  "Cerca de ti" (`services/nearby_stores_service.dart`, `geolocator`): detecta
+  súpers cercanos por GPS o ciudad/CP de viaje vía Overpass + Nominatim con
+  caché en `SharedPreferences` y respaldo regional español (`Tus súpers` /
+  `Cerca de ti` / `Todos`), también usable en Mi Hogar al elegir súpers.
 
 ## Pendiente
 - Tessa: activar "Leaked password protection" en Supabase Auth.

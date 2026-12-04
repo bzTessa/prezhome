@@ -1122,26 +1122,35 @@ class StoreComparisonService {
 
   Future<BasketComparison> compare(
     List<BasketItem> items,
-    List<String> catalogs,
-  ) async {
+    List<String> catalogs, {
+    Set<String>? allowedHomeStores,
+    bool includeTickets = true,
+  }) async {
     final list = items.take(maxItems).toList();
     final cleanQueries = [for (final i in list) comparisonSearchQuery(i.name)];
     final queries = [
       for (final q in cleanQueries) catalogSearchWords(q).join(' '),
     ];
 
-    final results = await Future.wait([
-      _client.rpc(
-        'compare_catalog_basket',
-        params: {'p_stores': catalogs, 'p_queries': queries},
-      ),
-      // Sin tickets se compara igual con los catálogos.
-      _client
-          .rpc('ticket_store_prices', params: {'p_queries': queries})
-          .then<Object?>((v) => v, onError: (_) => const []),
-    ]);
+    final catalogFuture = catalogs.isEmpty
+        ? Future<Object?>.value(const <dynamic>[])
+        : _client
+              .rpc(
+                'compare_catalog_basket',
+                params: {'p_stores': catalogs, 'p_queries': queries},
+              )
+              .then<Object?>((v) => v);
+    final ticketsFuture = !includeTickets
+        ? Future<Object?>.value(const <dynamic>[])
+        : _client
+              .rpc('ticket_store_prices', params: {'p_queries': queries})
+              .then<Object?>((v) => v, onError: (_) => const <dynamic>[]);
 
-    final rawRows = (results[0] as List).cast<Map<String, dynamic>>();
+    final results = await Future.wait([catalogFuture, ticketsFuture]);
+
+    final rawRows = ((results[0] as List?) ?? const [])
+        .cast<Map<String, dynamic>>()
+        .toList();
     final missingRelaxed = <(int index, String query)>[];
     final hitIndices = {
       for (final r in rawRows) (r['query_idx'] as num).toInt() - 1,
@@ -1155,7 +1164,7 @@ class StoreComparisonService {
         }
       }
     }
-    if (missingRelaxed.isNotEmpty) {
+    if (catalogs.isNotEmpty && missingRelaxed.isNotEmpty) {
       try {
         final rescueRows =
             (await _client.rpc(
@@ -1217,6 +1226,10 @@ class StoreComparisonService {
     for (final r
         in ((results[1] as List?) ?? const []).cast<Map<String, dynamic>>()) {
       final store = r['store'] as String;
+      if (allowedHomeStores != null &&
+          !allowedHomeStores.contains(homeKeyForCatalog(store))) {
+        continue;
+      }
       final name = r['name_normalized'] as String;
       add(
         store,

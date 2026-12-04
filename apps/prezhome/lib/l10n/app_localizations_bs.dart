@@ -4892,6 +4892,64 @@ class AppLocalizationsBs extends AppLocalizations {
   }
 
   @override
+  String get shopCompareScopeNearby => 'U blizini';
+
+  @override
+  String get shopCompareScopeMine => 'Tvoje trgovine';
+
+  @override
+  String get shopCompareScopeAll => 'Sve';
+
+  @override
+  String get shopCompareLocating => 'Tražim trgovine u tvojoj zoni…';
+
+  @override
+  String shopCompareNearbyCount(int count) {
+    return '$count trgovina u zoni';
+  }
+
+  @override
+  String get shopCompareChangePlace => 'Promijeni zonu';
+
+  @override
+  String get shopCompareUseGps => 'Koristi moju lokaciju';
+
+  @override
+  String get shopComparePlaceHint => 'Grad ili poštanski broj';
+
+  @override
+  String get shopCompareSearch => 'Traži';
+
+  @override
+  String get shopCompareLocationDenied =>
+      'Nema pristupa lokaciji. Upiši grad ili poštanski broj:';
+
+  @override
+  String get shopComparePlaceNotFound =>
+      'Nismo pronašli tu zonu. Probaj drugi grad ili poštanski broj.';
+
+  @override
+  String shopCompareNearbyNoCatalog(String names) {
+    return 'Također u blizini (bez online kataloga): $names. Skeniraj račun da dodaš cijene.';
+  }
+
+  @override
+  String shopCompareNearbyEmpty(String place) {
+    return 'U $place još nemamo cijena za usporedbu ove liste.';
+  }
+
+  @override
+  String get shopCompareShowAll => 'Prikaži sve trgovine';
+
+  @override
+  String get hhDetectNearby => 'Otkrij u mojoj zoni';
+
+  @override
+  String hhDetectedIn(String place) {
+    return 'Pronađeno u $place';
+  }
+
+  @override
   String get tskCatchUp => 'Sustigni';
 
   @override

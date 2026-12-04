@@ -20,6 +20,7 @@ import 'models/supermarket.dart';
 import 'services/home_country.dart';
 import 'services/home_invites.dart';
 import 'services/home_people.dart';
+import 'services/nearby_stores_service.dart';
 import 'services/offline_provider.dart';
 import 'services/push.dart';
 import 'services/reminders.dart';
@@ -1207,39 +1208,186 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
   /// editarla (igual que el nombre del hogar).
   Future<void> _editSupermarkets(_HouseholdData data) async {
     final selected = {...data.supermarkets};
-    final result = await showModalBottomSheet<List<String>>(
-      context: context,
-      backgroundColor: AppColors.cream,
-      isScrollControlled: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setSheet) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  context.l.hhWhereShop,
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+    final countryMarkets = Supermarket.forCountry(
+      HomeCountry.current.value.code,
+    );
+    final availableKeys = {for (final s in countryMarkets) s.key};
+    final nearbyService = NearbyStoresService();
+    final placeCtrl = TextEditingController();
+    var detecting = false;
+    var showPlaceInput = false;
+    String? detectedPlace;
+    String? detectError;
+
+    List<String>? result;
+    try {
+      result = await showModalBottomSheet<List<String>>(
+        context: context,
+        backgroundColor: AppColors.cream,
+        isScrollControlled: true,
+        useSafeArea: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        builder: (ctx) => StatefulBuilder(
+          builder: (ctx, setSheet) {
+            Future<void> applyDetected(
+              Future<NearbyStoresResult> Function() loader,
+            ) async {
+              if (detecting) return;
+              setSheet(() {
+                detecting = true;
+                detectError = null;
+              });
+              try {
+                final res = await loader();
+                if (!ctx.mounted) return;
+                final matched = [
+                  for (final k in res.storeKeys)
+                    if (availableKeys.contains(k)) k,
+                ];
+                setSheet(() {
+                  detecting = false;
+                  showPlaceInput = false;
+                  detectedPlace = res.placeLabel;
+                  detectError = null;
+                  if (matched.isNotEmpty) {
+                    selected
+                      ..clear()
+                      ..addAll(matched);
+                  }
+                });
+              } catch (e) {
+                if (!ctx.mounted) return;
+                final l = ctx.l;
+                final kind = e is NearbyLocationException
+                    ? e.kind
+                    : NearbyLocationErrorKind.unavailable;
+                setSheet(() {
+                  detecting = false;
+                  showPlaceInput = true;
+                  detectedPlace = null;
+                  detectError = switch (kind) {
+                    NearbyLocationErrorKind.placeNotFound =>
+                      l.shopComparePlaceNotFound,
+                    NearbyLocationErrorKind.network => l.shopCompareError,
+                    _ => l.shopCompareLocationDenied,
+                  };
+                });
+              }
+            }
+
+            return SafeArea(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  20,
+                  16,
+                  20,
+                  20 + MediaQuery.viewInsetsOf(ctx).bottom,
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  context.l.hhPickMany,
-                  style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
-                ),
-                const SizedBox(height: 8),
-                Flexible(
-                  child: ListView(
-                    shrinkWrap: true,
-                    children:
-                        Supermarket.forCountry(
-                          HomeCountry.current.value.code,
-                        ).map((s) {
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      ctx.l.hhWhereShop,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      ctx.l.hhPickMany,
+                      style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: detecting
+                              ? null
+                              : () => applyDetected(
+                                  nearbyService.findNearCurrentLocation,
+                                ),
+                          icon: detecting
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : const Icon(Icons.near_me_outlined, size: 18),
+                          label: Text(ctx.l.hhDetectNearby),
+                        ),
+                        if (detectedPlace != null)
+                          Text(
+                            ctx.l.hhDetectedIn(detectedPlace!),
+                            style: AppTextStyles.label.copyWith(
+                              color: AppColors.sage,
+                            ),
+                          ),
+                      ],
+                    ),
+                    if (showPlaceInput) ...[
+                      const SizedBox(height: 8),
+                      if (detectError != null) ...[
+                        Text(
+                          detectError!,
+                          style: AppTextStyles.label.copyWith(
+                            color: AppColors.terracottaText,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                      ],
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: placeCtrl,
+                              enabled: !detecting,
+                              textInputAction: TextInputAction.search,
+                              onSubmitted: (q) => applyDetected(
+                                () => nearbyService.findNearQuery(q),
+                              ),
+                              decoration: InputDecoration(
+                                isDense: true,
+                                hintText: ctx.l.shopComparePlaceHint,
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 10,
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.sm,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          FilledButton(
+                            onPressed: detecting
+                                ? null
+                                : () => applyDetected(
+                                    () => nearbyService.findNearQuery(
+                                      placeCtrl.text,
+                                    ),
+                                  ),
+                            child: Text(ctx.l.shopCompareSearch),
+                          ),
+                        ],
+                      ),
+                    ],
+                    const SizedBox(height: 8),
+                    Flexible(
+                      child: ListView(
+                        shrinkWrap: true,
+                        children: countryMarkets.map((s) {
                           final isSel = selected.contains(s.key);
                           return CheckboxListTile(
                             value: isSel,
@@ -1255,22 +1403,27 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                             }),
                           );
                         }).toList(),
-                  ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: () =>
+                            Navigator.of(ctx).pop(selected.toList()),
+                        child: Text(ctx.l.save),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 8),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () => Navigator.of(ctx).pop(selected.toList()),
-                    child: Text(context.l.save),
-                  ),
-                ),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         ),
-      ),
-    );
+      );
+    } finally {
+      placeCtrl.dispose();
+    }
 
     if (result == null) return;
     try {

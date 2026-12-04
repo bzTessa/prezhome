@@ -659,11 +659,11 @@ const catalogStoresByCountry = {
   'IT': ['lidl_it'],
 };
 
-/// Catálogo del súper [supermarketKey] en el país del hogar, o null. Las
-/// cadenas de varios países llevan el país detrás ("lidl" en Francia es
-/// "lidl_fr").
-String? catalogKeyFor(String? supermarketKey) {
-  final country = HomeCountry.current.value.code;
+/// Catálogo del súper [supermarketKey] en [countryCode] (o el país del hogar),
+/// o null. Las cadenas de varios países llevan el país detrás ("lidl" en
+/// Francia es "lidl_fr").
+String? catalogKeyFor(String? supermarketKey, {String? countryCode}) {
+  final country = (countryCode ?? HomeCountry.current.value.code).toUpperCase();
   final stores = catalogStoresByCountry[country] ?? const [];
   for (final k in [
     supermarketKey,
@@ -672,6 +672,21 @@ String? catalogKeyFor(String? supermarketKey) {
     if (supermarketKey != null && stores.contains(k)) return k;
   }
   return null;
+}
+
+/// Catálogos oficiales disponibles en [countryCode] (o el país del hogar)
+/// para las claves de súper [storeKeys] ("lidl" en PT -> "lidl_pt").
+List<String> catalogKeysForStores(
+  Iterable<String> storeKeys, {
+  String? countryCode,
+}) {
+  final country = (countryCode ?? HomeCountry.current.value.code).toUpperCase();
+  final out = <String>[];
+  for (final k in storeKeys) {
+    final c = catalogKeyFor(k, countryCode: country);
+    if (c != null && !out.contains(c)) out.add(c);
+  }
+  return out;
 }
 
 /// Catálogos de los súper donde compra el hogar ([homeKeys], el principal

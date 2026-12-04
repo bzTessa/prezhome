@@ -28,5 +28,7 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>PrezHome usa tu ubicación para detectar los supermercados que tienes cerca, tanto en casa como de viaje.</string>
 </dict>
 </plist>
