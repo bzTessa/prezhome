@@ -4,6 +4,7 @@ import '../widgets/drawn_icons.dart';
 import '../widgets/product_icons.dart';
 import 'food_photo_service.dart';
 import 'home_country.dart';
+import 'home_supermarkets.dart';
 import 'product_search_service.dart';
 
 /// Elige la URL de foto a usar en el alta por nombre, respetando la prioridad:
@@ -209,10 +210,16 @@ class ProductPhotoResolver {
     // del súper; si no la hay, se busca en el catálogo como lo demás.
     final generic = ProductIcons.isGeneric(name);
     if (generic) {
-      final store = catalogStores.contains(supermarketKey)
-          ? supermarketKey!
-          : catalogForCountry[HomeCountry.current.value.code];
-      final url = store == null ? null : await _search.freshPhoto(name, store);
+      // Frescos del primer súper del hogar que los tiene; si ninguno tiene
+      // catálogo (Carrefour, Alcampo…), los del súper de referencia del país.
+      String? url;
+      for (final store in [
+        ...homeCatalogs(supermarketKey, HomeSupermarkets.lastKeys),
+        ?catalogForCountry[HomeCountry.current.value.code],
+      ]) {
+        url = await _search.freshPhoto(name, store);
+        if (url != null && !isBrokenPhoto(url)) break;
+      }
       if (url != null && !isBrokenPhoto(url)) {
         await FoodPhotoService(
           _client,
@@ -268,16 +275,25 @@ class ProductPhotoResolver {
       for (final p in result.products)
         if (!isBrokenPhoto(p.imageUrl)) p,
     ];
-    // El súper del hogar manda: "Cerveza" de otra cadena casaba mejor por
-    // nombre que "Cerveza Amstel" de Mercadona y salía la foto de otra tienda.
-    final own = catalogKeyFor(supermarketKey);
-    final ownProducts = [
-      for (final p in usable)
-        if (own != null && p.store == own) p,
+    // Los súper del hogar mandan, en su orden: "Cerveza" de otra cadena
+    // casaba mejor por nombre que "Cerveza Amstel" de Mercadona y salía la
+    // foto de otra tienda. Antes solo contaba el principal; si su catálogo
+    // no lo tenía (Lidl vende poca comida en su web) saltaba al de cualquier
+    // súper, casi siempre Mercadona, aunque el hogar compre en bonÀrea.
+    final home = homeCatalogs(supermarketKey, HomeSupermarkets.lastKeys);
+    final byHomeStore = [
+      for (final s in home)
+        [
+          for (final p in usable)
+            if (p.store == s) p,
+        ],
     ];
-    var found =
-        confidentProductPhoto(name, ownProducts) ??
-        confidentProductPhoto(name, usable);
+    String? found;
+    for (final list in byHomeStore) {
+      found = confidentProductPhoto(name, list);
+      if (found != null) break;
+    }
+    found ??= confidentProductPhoto(name, usable);
     // Un envase de OFF no sirve para lo genérico (pondría una foto equivocada);
     // pero la foto del envase del catálogo del súper (image_url de
     // supermarket_products, no openfoodfacts) SÍ vale para un genérico como
@@ -288,9 +304,18 @@ class ProductPhotoResolver {
     // mismo que enseña el buscador manual. También para lo genérico
     // (leche/cerveza): antes el guard `if (!generic)` dejaba price=null y el
     // "≈" caía al precio inventado por categoría. OFF no trae precio.
-    final best =
-        bestCatalogMatch(name, ownProducts) ??
-        bestCatalogMatch(name, result.products);
+    // El precio, del primer súper del hogar que lo tiene CON precio: si el
+    // principal lo tiene sin precio (Lidl) se mira el siguiente, no se deja
+    // el "≈" vacío ni se pone el más barato de una tienda a la que no va.
+    SupermarketProduct? best;
+    for (final list in byHomeStore) {
+      final m = bestCatalogMatch(name, list);
+      if (m != null && m.price != null) {
+        best = m;
+        break;
+      }
+    }
+    best ??= bestCatalogMatch(name, result.products);
     final double? price = (best != null && best.store != null)
         ? best.price
         : null;

@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'home_country.dart';
+import 'home_supermarkets.dart';
 
 /// Producto real de supermercado: del catálogo de la tienda online (con foto
 /// oficial y precio) o de Open Food Facts.
@@ -667,14 +668,28 @@ String? catalogKeyFor(String? supermarketKey) {
   return null;
 }
 
-/// Catálogos donde buscar: primero el del súper del hogar y luego los demás
-/// del país. Solo los del país: "auchan" es el catálogo de Portugal, no el
-/// de Francia.
-List<String> catalogSearchOrder(String? supermarketKey) {
+/// Catálogos de los súper donde compra el hogar ([homeKeys], el principal
+/// primero), sin repetir. Los súper sin catálogo (Carrefour…) no cuentan.
+List<String> homeCatalogs(String? supermarketKey, List<String> homeKeys) {
+  final out = <String>[];
+  for (final k in [supermarketKey, ...homeKeys]) {
+    final c = catalogKeyFor(k);
+    if (c != null && !out.contains(c)) out.add(c);
+  }
+  return out;
+}
+
+/// Catálogos donde buscar: primero el del súper pedido, luego los de los
+/// demás súper del hogar y luego el resto del país. Solo los del país:
+/// "auchan" es el catálogo de Portugal, no el de Francia.
+List<String> catalogSearchOrder(
+  String? supermarketKey, [
+  List<String> homeKeys = const [],
+]) {
   final stores =
       catalogStoresByCountry[HomeCountry.current.value.code] ?? const [];
-  final own = catalogKeyFor(supermarketKey);
-  return [?own, ...stores.where((s) => s != own)];
+  final home = homeCatalogs(supermarketKey, homeKeys);
+  return [...home, ...stores.where((s) => !home.contains(s))];
 }
 
 /// Catálogo que pone la foto a lo genérico (fruta, verdura…) en cada país.
@@ -862,13 +877,18 @@ class ProductSearchService {
     if (q.length < 2) return const ProductSearchResult([]);
     final country = HomeCountry.current.value;
     final store = offStoreTag(supermarketKey);
-    final key = '${country.code}|${q.toLowerCase()}|$store';
+    final key =
+        '${country.code}|${q.toLowerCase()}|$store|'
+        '${HomeSupermarkets.lastKeys.join(',')}';
     final cached = _cache[key];
     if (cached != null) return cached;
     // Primero los catálogos oficiales (foto y precio de la tienda), que
     // salen mucho mejor que OFF: si alguno tiene justo lo buscado, OFF ni se
     // consulta. Van antes los que son eso, cada uno en el orden de súper.
-    final stores = catalogSearchOrder(supermarketKey);
+    final stores = catalogSearchOrder(
+      supermarketKey,
+      HomeSupermarkets.lastKeys,
+    );
     final lists = await Future.wait([
       for (final s in stores) _catalogSafe(q, s),
     ]);
