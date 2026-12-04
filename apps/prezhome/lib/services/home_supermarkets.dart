@@ -10,6 +10,10 @@ class HomeSupermarkets {
 
   final SupabaseClient _client;
 
+  /// Súper del hogar leídos la última vez (la primera, la principal). Las
+  /// fotos y precios de la compra prefieren el catálogo de estos súper.
+  static List<String> lastKeys = const [];
+
   /// Claves de los súper del hogar del usuario actual (vacío si no hay o si
   /// falla). La primera es la principal.
   Future<({String? homeId, List<String> keys})> load() async {
@@ -32,6 +36,7 @@ class HomeSupermarkets {
       final keys = raw is List
           ? raw.map((e) => e.toString()).where((k) => k.isNotEmpty).toList()
           : <String>[];
+      lastKeys = keys;
       return (homeId: homeId, keys: keys);
     } catch (_) {
       return (homeId: null, keys: const <String>[]);
@@ -47,6 +52,7 @@ class HomeSupermarkets {
   ) async {
     final next = withPrimarySupermarket(current, key);
     await _client.from('homes').update({'supermarkets': next}).eq('id', homeId);
+    lastKeys = next;
     return next;
   }
 }

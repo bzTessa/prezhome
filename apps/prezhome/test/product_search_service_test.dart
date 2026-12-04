@@ -184,6 +184,16 @@ void main() {
     expect(catalogSearchOrder('conad'), ['lidl_it']);
   });
 
+  test('después del principal van los demás súper del hogar', () {
+    // Lidl principal y luego Carrefour (sin catálogo) y bonÀrea: bonÀrea va
+    // antes que Mercadona, que no es de este hogar.
+    final order = catalogSearchOrder('lidl', ['lidl', 'carrefour', 'bonarea']);
+    expect(order.take(2), ['lidl', 'bonarea']);
+    expect(order, contains('mercadona'));
+    expect(order.toSet().length, order.length);
+    expect(homeCatalogs(null, ['carrefour', 'alcampo']), isEmpty);
+  });
+
   group('bestCatalogMatch', () {
     test('elige el producto de catálogo que es justo lo buscado', () {
       final best = bestCatalogMatch('cerveza', const [
