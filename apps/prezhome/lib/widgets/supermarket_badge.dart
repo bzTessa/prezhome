@@ -39,7 +39,7 @@ class SupermarketBadge extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: Color(supermarket.brandColor),
-        shape: BoxShape.circle,
+        borderRadius: BorderRadius.circular(size * 0.24),
       ),
       child: Text(
         initials(supermarket.label),
