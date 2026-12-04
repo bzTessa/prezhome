@@ -216,7 +216,7 @@ void main() {
                 'type': 'node',
                 'lat': 41.3920,
                 'lon': 2.1686,
-                'tags': {'brand': 'Caprabo'},
+                'tags': {'brand': 'Alcampo'},
               },
             ],
           }),
@@ -233,7 +233,7 @@ void main() {
       expect(bcn.placeLabel, 'Barcelona');
       expect(bcn.countryCode, 'ES');
       expect(bcn.source, NearbySource.overpass);
-      expect(bcn.storeKeys, ['condis', 'mercadona', 'caprabo']);
+      expect(bcn.storeKeys, ['condis', 'mercadona', 'alcampo']);
       expect(bcn.catalogKeys, ['condis', 'mercadona']);
 
       final pt = await service.findNearCoordinates(38.7223, -9.1393);

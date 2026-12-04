@@ -63,6 +63,12 @@ void main() {
       );
       expect(comparisonRelaxedQuery('leche'), isNull);
     });
+
+    test('relaja el corte o tipo que cada súper llama distinto', () {
+      expect(comparisonRelaxedQuery('lomos de merluza'), 'merluza');
+      expect(comparisonRelaxedQuery('huevos camperos'), 'huevos');
+      expect(comparisonRelaxedQuery('filete de salmon'), 'salmon');
+    });
   });
 
   group('effectiveMeasure y effectiveUnitPrice', () {
@@ -725,7 +731,7 @@ void main() {
                 'type': 'node',
                 'lat': 41.3960,
                 'lon': 2.1686,
-                'tags': {'brand': 'Caprabo'},
+                'tags': {'brand': 'Alcampo'},
               },
             ],
           }),
@@ -838,12 +844,12 @@ void main() {
         'condis',
         'mercadona',
         'carrefour',
-        'caprabo',
+        'alcampo',
       });
       expect(calls.last.includeTickets, isTrue);
       expect(find.text('Barcelona'), findsOneWidget);
       expect(find.textContaining('350 m'), findsOneWidget);
-      expect(find.textContaining('Carrefour, Caprabo'), findsOneWidget);
+      expect(find.textContaining('Carrefour, Alcampo'), findsOneWidget);
 
       // 2. Tus súpers.
       await tester.tap(find.text('Tus súpers'));
