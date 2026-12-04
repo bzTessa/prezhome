@@ -3363,6 +3363,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cmNextStep => 'Étape suivante';
 
   @override
+  String get cmBeforeStart => 'AVANT DE COMMENCER';
+
+  @override
+  String get cmPrepTitle => 'Préparez les ingrédients';
+
+  @override
+  String get cmPrepHint => 'Touchez chacun quand il est prêt.';
+
+  @override
+  String get cmLetsGo => 'Commencer à cuisiner';
+
+  @override
+  String get cmYouNeed => 'Il vous faut';
+
+  @override
+  String get cmAllSteps => 'Toutes les étapes';
+
+  @override
   String get shopSugDue => 'À racheter';
 
   @override

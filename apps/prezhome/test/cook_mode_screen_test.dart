@@ -15,7 +15,7 @@ void main() {
         home: CookModeScreen(
           title: 'Lentejas',
           steps: [
-            CookStep.fromText('Pica la verdura.'),
+            CookStep.fromText('Pica la cebolla.'),
             CookStep.fromText('Cuece 30 minutos.'),
           ],
           ingredients: ['200 g lentejas', '1 cebolla'],
@@ -23,8 +23,20 @@ void main() {
       ),
     );
 
+    // Primero, los ingredientes a mano: tocar uno lo da por listo.
+    expect(find.text('ANTES DE EMPEZAR'), findsOneWidget);
+    expect(find.text('0 de 2 listos'), findsOneWidget);
+    await tester.tap(find.text('1 cebolla', findRichText: true));
+    await tester.pump();
+    expect(find.text('1 de 2 listos'), findsOneWidget);
+    await tester.tap(find.text('Empezar a cocinar'));
+    await tester.pumpAndSettle();
+
     expect(find.text('PASO 1 DE 2'), findsOneWidget);
     expect(find.text('Siguiente paso'), findsOneWidget);
+    // El paso enseña su ingrediente con la cantidad, ya marcado.
+    expect(find.text('Necesitas'), findsOneWidget);
+    expect(find.text('1 de 2 listos'), findsNothing);
     expect(find.textContaining('Temporizador'), findsNothing);
 
     await tester.tap(find.text('Siguiente paso'));
@@ -42,7 +54,7 @@ void main() {
 
     await tester.tap(find.text('Ingredientes'));
     await tester.pumpAndSettle();
-    expect(find.text('0 de 2 listos'), findsOneWidget);
+    expect(find.text('1 de 2 listos'), findsOneWidget);
     expect(find.text('200 g lentejas'), findsOneWidget);
     await tester.tap(find.text('200 g lentejas'));
     await tester.pump();
@@ -50,7 +62,7 @@ void main() {
       find.widgetWithText(CheckboxListTile, '200 g lentejas'),
     );
     expect(tile.value, isTrue);
-    expect(find.text('1 de 2 listos'), findsOneWidget);
+    expect(find.text('2 de 2 listos'), findsOneWidget);
   });
 
   testWidgets('en tanda lleva varios temporizadores a la vez', (tester) async {
@@ -98,6 +110,35 @@ void main() {
     await tester.tap(find.text('Parar').first);
     await tester.pump();
     expect(find.text('Parar'), findsOneWidget);
+  });
+
+  testWidgets('la lista de pasos salta al que se toca', (tester) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CookModeScreen(
+          title: 'Arroz',
+          steps: [
+            CookStep.fromText('Lava el arroz.'),
+            CookStep.fromText('Sofríe el ajo.'),
+            CookStep.fromText('Cuece 18 minutos.'),
+          ],
+          ingredients: const [],
+        ),
+      ),
+    );
+
+    expect(find.text('PASO 1 DE 3'), findsOneWidget);
+    await tester.tap(find.text('PASO 1 DE 3'));
+    await tester.pumpAndSettle();
+    expect(find.text('Todos los pasos'), findsOneWidget);
+    await tester.tap(find.text('Cuece 18 minutos.').last);
+    await tester.pumpAndSettle();
+    expect(find.text('PASO 3 DE 3'), findsOneWidget);
+    expect(find.text('Listo'), findsOneWidget);
   });
 
   test('el gesto proyecta su impulso y avanza como mucho un paso', () {
