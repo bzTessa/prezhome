@@ -1,9 +1,17 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:prezhome/l10n/app_localizations.dart';
+import 'package:prezhome/models/country.dart';
+import 'package:prezhome/services/home_country.dart';
+import 'package:prezhome/services/nearby_stores_service.dart';
 import 'package:prezhome/services/product_search_service.dart';
 import 'package:prezhome/services/store_comparison.dart';
 import 'package:prezhome/widgets/shopping/store_comparison_sheet.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 SupermarketProduct p(
   String store,
@@ -41,6 +49,10 @@ void main() {
         comparisonSearchQuery('Bote de garbanzos cocidos Consum'),
         'garbanzos cocidos',
       );
+      expect(comparisonSearchQuery('Leche entera Gadis IFA'), 'leche entera');
+      expect(comparisonSearchQuery('Queso fresco HiperDino'), 'queso fresco');
+      expect(comparisonSearchQuery('Aceite virgen Condis'), 'aceite virgen');
+      expect(comparisonSearchQuery('Yogur natural Lidl REWE'), 'yogur natural');
     });
 
     test('relaja modificadores opcionales sin tocar palabras clave', () {
@@ -77,6 +89,40 @@ void main() {
       final up2 = effectiveUnitPrice(p('ahorramas', 'Arroz 500 g', 0.90));
       expect(up2!.displayUnit, 'kg');
       expect(up2.pricePerBase, closeTo(1.80, 1e-6));
+
+      final up100g = effectiveUnitPrice(
+        p('m', 'Orégano 25 g', 1.00, unitPrice: 4.00, unit: '100 g'),
+      );
+      expect(up100g!.displayUnit, 'kg');
+      expect(up100g.pricePerBase, closeTo(40.0, 1e-6));
+
+      final up100ml = effectiveUnitPrice(
+        p('consum', 'Champú 400 ml', 2.99, unitPrice: 0.75, unit: '100 ml'),
+      );
+      expect(up100ml!.displayUnit, 'L');
+      expect(up100ml.pricePerBase, closeTo(7.50, 1e-6));
+
+      final upDocena = effectiveUnitPrice(
+        p('dia', 'Huevos 12 ud', 2.64, unitPrice: 2.64, unit: 'docena'),
+      );
+      expect(upDocena!.displayUnit, 'ud');
+      expect(upDocena.pricePerBase, closeTo(0.22, 1e-6));
+    });
+
+    test('descarta unitPrice corrupto (×100) pero respeta peso escurrido', () {
+      // Dato antiguo de Consum en BD con unit="ml" (×1000 -> 750 €/L vs 7,475 €/L).
+      final corrupt = effectiveUnitPrice(
+        p('consum', 'Champú Niños 400 ml', 2.99, unitPrice: 0.75, unit: 'ml'),
+      );
+      expect(corrupt!.displayUnit, 'L');
+      expect(corrupt.pricePerBase, closeTo(7.475, 1e-3));
+
+      // Peso escurrido (~2× frente al peso neto/bruto): se conserva el del catálogo.
+      final drained = effectiveUnitPrice(
+        p('m', 'Aceitunas verdes 350 g', 1.80, unitPrice: 12.0, unit: 'kg'),
+      );
+      expect(drained!.displayUnit, 'kg');
+      expect(drained.pricePerBase, closeTo(12.0, 1e-6));
     });
   });
 
@@ -581,6 +627,245 @@ void main() {
       await tester.pumpAndSettle();
       expect(splitResult, isNotNull);
       expect(splitResult!.linesA.length + splitResult!.linesB.length, 2);
+    },
+  );
+
+  testWidgets(
+    'la hoja filtra por Cerca de ti, Tus súpers y ciudad de viaje (Lisboa)',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      HomeCountry.current.value = Country.all.first; // ES
+
+      final calls =
+          <
+            ({List<String> catalogs, Set<String>? allowed, bool includeTickets})
+          >[];
+
+      final client = MockClient((req) async {
+        final u = req.url.toString();
+        if (u.contains('nominatim.openstreetmap.org/reverse')) {
+          return http.Response(
+            jsonEncode({
+              'address': {
+                'city': 'Barcelona',
+                'state': 'Cataluña',
+                'country_code': 'es',
+              },
+            }),
+            200,
+          );
+        }
+        if (u.contains('nominatim.openstreetmap.org/search')) {
+          return http.Response(
+            jsonEncode([
+              {
+                'lat': '38.7223',
+                'lon': '-9.1393',
+                'name': 'Lisboa',
+                'address': {
+                  'city': 'Lisboa',
+                  'state': 'Lisboa',
+                  'country_code': 'pt',
+                },
+              },
+            ]),
+            200,
+          );
+        }
+        final q = req.bodyFields['data'] ?? req.body;
+        if (q.contains('38.7223')) {
+          return http.Response(
+            jsonEncode({
+              'elements': [
+                {
+                  'type': 'node',
+                  'lat': 38.7250,
+                  'lon': -9.1393,
+                  'tags': {'brand': 'Pingo Doce'},
+                },
+                {
+                  'type': 'node',
+                  'lat': 38.7300,
+                  'lon': -9.1400,
+                  'tags': {'name': 'My Auchan'},
+                },
+                {
+                  'type': 'node',
+                  'lat': 38.7350,
+                  'lon': -9.1450,
+                  'tags': {'brand': 'Lidl'},
+                },
+              ],
+            }),
+            200,
+          );
+        }
+        return http.Response(
+          jsonEncode({
+            'elements': [
+              {
+                'type': 'node',
+                'lat': 41.3905,
+                'lon': 2.1686,
+                'tags': {'brand': 'Condis'},
+              },
+              {
+                'type': 'node',
+                'lat': 41.3920,
+                'lon': 2.1686,
+                'tags': {'brand': 'Mercadona'},
+              },
+              {
+                'type': 'node',
+                'lat': 41.3940,
+                'lon': 2.1686,
+                'tags': {'brand': 'Carrefour'},
+              },
+              {
+                'type': 'node',
+                'lat': 41.3960,
+                'lon': 2.1686,
+                'tags': {'brand': 'Caprabo'},
+              },
+            ],
+          }),
+          200,
+        );
+      });
+
+      final nearbyService = NearbyStoresService(
+        client: client,
+        fetchPosition: () async => (lat: 41.3874, lon: 2.1686),
+        overpassEndpoints: ['https://overpass.example/api'],
+      );
+
+      final esComparison = compareBaskets(
+        [
+          (name: 'Leche', quantity: null, unit: null),
+          (name: 'Pan', quantity: null, unit: null),
+        ],
+        {
+          'condis': {
+            0: [
+              p(
+                'condis',
+                'Leche 1 L',
+                0.89,
+                size: '1 l',
+                unitPrice: 0.89,
+                unit: 'l',
+              ),
+            ],
+            1: [p('condis', 'Pan', 0.90)],
+          },
+          'mercadona': {
+            0: [
+              p(
+                'mercadona',
+                'Leche 1 L',
+                0.95,
+                size: '1 l',
+                unitPrice: 0.95,
+                unit: 'l',
+              ),
+            ],
+            1: [p('mercadona', 'Pan', 0.85)],
+          },
+        },
+      );
+
+      final ptComparison = compareBaskets(
+        [
+          (name: 'Leche', quantity: null, unit: null),
+          (name: 'Pan', quantity: null, unit: null),
+        ],
+        {
+          'pingodoce': {
+            0: [
+              p(
+                'pingodoce',
+                'Leche 1 L',
+                0.85,
+                size: '1 l',
+                unitPrice: 0.85,
+                unit: 'l',
+              ),
+            ],
+            1: [p('pingodoce', 'Pan', 0.80)],
+          },
+        },
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('es'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: StoreComparisonSheet(
+              itemNames: const ['Leche', 'Pan'],
+              currentStore: 'mercadona',
+              homeStores: const ['consum', 'mercadona'],
+              nearbyService: nearbyService,
+              load: () async => esComparison,
+              loadForStores:
+                  (catalogs, {allowedHomeStores, includeTickets = true}) async {
+                    calls.add((
+                      catalogs: catalogs,
+                      allowed: allowedHomeStores,
+                      includeTickets: includeTickets,
+                    ));
+                    if (catalogs.contains('pingodoce')) return ptComparison;
+                    return esComparison;
+                  },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Cerca de ti'), findsOneWidget);
+      expect(find.text('Tus súpers'), findsOneWidget);
+      expect(find.text('Todos'), findsOneWidget);
+
+      // 1. Cerca de ti (GPS -> Barcelona).
+      await tester.tap(find.text('Cerca de ti'));
+      await tester.pumpAndSettle();
+
+      expect(calls.length, 1);
+      expect(calls.last.catalogs, ['condis', 'mercadona']);
+      expect(calls.last.allowed, {
+        'condis',
+        'mercadona',
+        'carrefour',
+        'caprabo',
+      });
+      expect(calls.last.includeTickets, isTrue);
+      expect(find.text('Barcelona'), findsOneWidget);
+      expect(find.textContaining('350 m'), findsOneWidget);
+      expect(find.textContaining('Carrefour, Caprabo'), findsOneWidget);
+
+      // 2. Tus súpers.
+      await tester.tap(find.text('Tus súpers'));
+      await tester.pumpAndSettle();
+
+      expect(calls.length, 2);
+      expect(calls.last.catalogs, ['consum', 'mercadona']);
+      expect(calls.last.allowed, {'consum', 'mercadona'});
+
+      // 3. Viaje a Lisboa (cambia zona y busca).
+      await tester.tap(find.text('Cerca de ti'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Cambiar zona'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Lisboa');
+      await tester.tap(find.text('Buscar'));
+      await tester.pumpAndSettle();
+
+      expect(calls.last.catalogs, ['pingodoce', 'auchan', 'lidl_pt']);
+      expect(calls.last.includeTickets, isFalse);
+      expect(find.text('Lisboa'), findsOneWidget);
+      expect(find.text('Pingo Doce'), findsOneWidget);
     },
   );
 }

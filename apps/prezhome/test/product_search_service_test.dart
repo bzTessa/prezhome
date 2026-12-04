@@ -172,6 +172,12 @@ void main() {
   test('los catálogos son los del país del hogar', () {
     addTearDown(() => HomeCountry.current.value = Country.of('ES'));
     expect(catalogSearchOrder('bonarea').first, 'bonarea');
+    expect(catalogKeyFor('gadis'), 'gadis');
+    expect(catalogKeyFor('condis'), 'condis');
+    expect(catalogKeyFor('hiperdino'), 'hiperdino');
+    expect(catalogSearchOrder('gadis').first, 'gadis');
+    expect(catalogSearchOrder('condis').first, 'condis');
+    expect(catalogSearchOrder('hiperdino').first, 'hiperdino');
     HomeCountry.current.value = Country.of('PT');
     expect(catalogSearchOrder('auchan'), ['auchan', 'pingodoce', 'lidl_pt']);
     // "auchan" de Francia no busca en el catálogo de Portugal.
@@ -431,6 +437,9 @@ void main() {
         'ahorramas',
         'bm',
         'aldi',
+        'gadis',
+        'condis',
+        'hiperdino',
       ]);
       expect(r.filteredByStore, isTrue);
     });

@@ -225,6 +225,23 @@ const Set<String> _storeBrandTokens = {
   'alipende',
   'selecta',
   'fuenteliviana',
+  'gadis',
+  'ifa',
+  'hiperdino',
+  'condis',
+  'lidl',
+  'rewe',
+  'continente',
+  'pingodoce',
+  'realvalle',
+  'solevita',
+  'italiamo',
+  'combino',
+  'alesto',
+  'dulano',
+  'freeway',
+  'cien',
+  'w5',
 };
 
 // Prefijos de envase o porción culinaria al inicio ("diente de ajo" -> "ajo").
@@ -392,17 +409,23 @@ int? _countInSize(String? size) {
   };
 }
 
-/// Medida efectiva de [p] en unidad canónica base ('g', 'ml' o 'ud').
-/// Lee primero `p.quantity`, luego `p.name`, luego recuentos ("12 ud"), y como
-/// último recurso calcula `price / unitPrice` cuando ambos vienen en el catálogo.
-({double qty, String unit})? effectiveMeasure(SupermarketProduct p) {
-  if (isTicketPrice(p)) return null;
+({double qty, String unit})? _explicitMeasure(SupermarketProduct p) {
   final fromQty = _toBaseMeasure(parsePackageQuantity(p.quantity));
   if (fromQty != null) return fromQty;
   final fromName = _toBaseMeasure(parsePackageQuantity(p.name));
   if (fromName != null) return fromName;
   final count = _countInSize(p.quantity) ?? _countInSize(p.name);
   if (count != null) return (qty: count.toDouble(), unit: 'ud');
+  return null;
+}
+
+/// Medida efectiva de [p] en unidad canónica base ('g', 'ml' o 'ud').
+/// Lee primero `p.quantity`, luego `p.name`, luego recuentos ("12 ud"), y como
+/// último recurso calcula `price / unitPrice` cuando ambos vienen en el catálogo.
+({double qty, String unit})? effectiveMeasure(SupermarketProduct p) {
+  if (isTicketPrice(p)) return null;
+  final explicit = _explicitMeasure(p);
+  if (explicit != null) return explicit;
 
   final price = p.price;
   final unitPrice = p.unitPrice;
@@ -415,10 +438,19 @@ int? _countInSize(String? size) {
     final ratio = price / unitPrice;
     final derived = switch (rawUnit) {
       'kg' || 'kilo' => (qty: ratio * 1000, unit: 'g'),
+      '100 g' || '100g' || '100 gr' => (qty: ratio * 100, unit: 'g'),
       'g' || 'gr' => (qty: ratio, unit: 'g'),
       'l' || 'litro' || 'litros' => (qty: ratio * 1000, unit: 'ml'),
+      '100 ml' || '100ml' => (qty: ratio * 100, unit: 'ml'),
       'ml' => (qty: ratio, unit: 'ml'),
-      'ud' || 'u' || 'u.' || 'unidad' => (qty: ratio, unit: 'ud'),
+      'dc' || '1 dc' || 'docena' => (qty: ratio * 12, unit: 'ud'),
+      'ud' ||
+      'u' ||
+      'u.' ||
+      'un' ||
+      'un.' ||
+      'unidad' ||
+      'unidades' => (qty: ratio, unit: 'ud'),
       _ => null,
     };
     if (derived != null) {
@@ -431,33 +463,56 @@ int? _countInSize(String? size) {
 }
 
 /// Precio por unidad normalizado (€/kg, €/L o €/ud). Usa `p.unitPrice` si viene
-/// del catálogo y, si falta, lo calcula con `p.price` y `effectiveMeasure(p)`.
+/// del catálogo y, si falta (o difiere más de 4× frente al envase explícito por
+/// datos corruptos), lo calcula con `p.price` y la medida del envase.
 ({double pricePerBase, String displayUnit})? effectiveUnitPrice(
   SupermarketProduct p,
 ) {
   final up = p.unitPrice;
   final rawUnit = p.unit?.trim().toLowerCase();
+  ({double pricePerBase, String displayUnit})? direct;
   if (up != null && up > 0 && rawUnit != null) {
-    final direct = switch (rawUnit) {
+    direct = switch (rawUnit) {
       'kg' || 'kilo' => (pricePerBase: up, displayUnit: 'kg'),
+      '100 g' ||
+      '100g' ||
+      '100 gr' => (pricePerBase: up * 10, displayUnit: 'kg'),
       'g' || 'gr' => (pricePerBase: up * 1000, displayUnit: 'kg'),
       'l' || 'litro' || 'litros' => (pricePerBase: up, displayUnit: 'L'),
+      '100 ml' || '100ml' => (pricePerBase: up * 10, displayUnit: 'L'),
       'ml' => (pricePerBase: up * 1000, displayUnit: 'L'),
-      'ud' || 'u' || 'u.' || 'unidad' => (pricePerBase: up, displayUnit: 'ud'),
+      'dc' || '1 dc' || 'docena' => (pricePerBase: up / 12, displayUnit: 'ud'),
+      'ud' ||
+      'u' ||
+      'u.' ||
+      'un' ||
+      'un.' ||
+      'unidad' ||
+      'unidades' => (pricePerBase: up, displayUnit: 'ud'),
       _ => null,
     };
-    if (direct != null) return direct;
   }
   final price = p.price;
-  if (price == null || price <= 0) return null;
-  final m = effectiveMeasure(p);
-  if (m == null || m.qty <= 0) return null;
-  return switch (m.unit) {
-    'g' => (pricePerBase: price / (m.qty / 1000), displayUnit: 'kg'),
-    'ml' => (pricePerBase: price / (m.qty / 1000), displayUnit: 'L'),
-    'ud' => (pricePerBase: price / m.qty, displayUnit: 'ud'),
-    _ => null,
-  };
+  ({double pricePerBase, String displayUnit})? derived;
+  if (price != null && price > 0 && !isTicketPrice(p)) {
+    final explicit = _explicitMeasure(p);
+    if (explicit != null && explicit.qty > 0) {
+      derived = switch (explicit.unit) {
+        'g' => (pricePerBase: price / (explicit.qty / 1000), displayUnit: 'kg'),
+        'ml' => (pricePerBase: price / (explicit.qty / 1000), displayUnit: 'L'),
+        'ud' => (pricePerBase: price / explicit.qty, displayUnit: 'ud'),
+        _ => null,
+      };
+    }
+  }
+  if (direct != null &&
+      derived != null &&
+      direct.displayUnit == derived.displayUnit &&
+      derived.pricePerBase > 0) {
+    final ratio = direct.pricePerBase / derived.pricePerBase;
+    if (ratio > 4.0 || ratio < 0.25) return derived;
+  }
+  return direct ?? derived;
 }
 
 /// Etiqueta compacta para una medida base ("1 L", "500 g", "12 ud").
@@ -1067,26 +1122,35 @@ class StoreComparisonService {
 
   Future<BasketComparison> compare(
     List<BasketItem> items,
-    List<String> catalogs,
-  ) async {
+    List<String> catalogs, {
+    Set<String>? allowedHomeStores,
+    bool includeTickets = true,
+  }) async {
     final list = items.take(maxItems).toList();
     final cleanQueries = [for (final i in list) comparisonSearchQuery(i.name)];
     final queries = [
       for (final q in cleanQueries) catalogSearchWords(q).join(' '),
     ];
 
-    final results = await Future.wait([
-      _client.rpc(
-        'compare_catalog_basket',
-        params: {'p_stores': catalogs, 'p_queries': queries},
-      ),
-      // Sin tickets se compara igual con los catálogos.
-      _client
-          .rpc('ticket_store_prices', params: {'p_queries': queries})
-          .then<Object?>((v) => v, onError: (_) => const []),
-    ]);
+    final catalogFuture = catalogs.isEmpty
+        ? Future<Object?>.value(const <dynamic>[])
+        : _client
+              .rpc(
+                'compare_catalog_basket',
+                params: {'p_stores': catalogs, 'p_queries': queries},
+              )
+              .then<Object?>((v) => v);
+    final ticketsFuture = !includeTickets
+        ? Future<Object?>.value(const <dynamic>[])
+        : _client
+              .rpc('ticket_store_prices', params: {'p_queries': queries})
+              .then<Object?>((v) => v, onError: (_) => const <dynamic>[]);
 
-    final rawRows = (results[0] as List).cast<Map<String, dynamic>>();
+    final results = await Future.wait([catalogFuture, ticketsFuture]);
+
+    final rawRows = ((results[0] as List?) ?? const [])
+        .cast<Map<String, dynamic>>()
+        .toList();
     final missingRelaxed = <(int index, String query)>[];
     final hitIndices = {
       for (final r in rawRows) (r['query_idx'] as num).toInt() - 1,
@@ -1100,7 +1164,7 @@ class StoreComparisonService {
         }
       }
     }
-    if (missingRelaxed.isNotEmpty) {
+    if (catalogs.isNotEmpty && missingRelaxed.isNotEmpty) {
       try {
         final rescueRows =
             (await _client.rpc(
@@ -1162,6 +1226,10 @@ class StoreComparisonService {
     for (final r
         in ((results[1] as List?) ?? const []).cast<Map<String, dynamic>>()) {
       final store = r['store'] as String;
+      if (allowedHomeStores != null &&
+          !allowedHomeStores.contains(homeKeyForCatalog(store))) {
+        continue;
+      }
       final name = r['name_normalized'] as String;
       add(
         store,

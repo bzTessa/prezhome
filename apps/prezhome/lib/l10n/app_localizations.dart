@@ -7607,6 +7607,102 @@ abstract class AppLocalizations {
     int countB,
   );
 
+  /// No description provided for @shopCompareScopeNearby.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerca de ti'**
+  String get shopCompareScopeNearby;
+
+  /// No description provided for @shopCompareScopeMine.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus súpers'**
+  String get shopCompareScopeMine;
+
+  /// No description provided for @shopCompareScopeAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get shopCompareScopeAll;
+
+  /// No description provided for @shopCompareLocating.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscando súpers en tu zona…'**
+  String get shopCompareLocating;
+
+  /// No description provided for @shopCompareNearbyCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} súpers en la zona'**
+  String shopCompareNearbyCount(int count);
+
+  /// No description provided for @shopCompareChangePlace.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar zona'**
+  String get shopCompareChangePlace;
+
+  /// No description provided for @shopCompareUseGps.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar mi ubicación'**
+  String get shopCompareUseGps;
+
+  /// No description provided for @shopComparePlaceHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ciudad o código postal (ej. Barcelona)'**
+  String get shopComparePlaceHint;
+
+  /// No description provided for @shopCompareSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar'**
+  String get shopCompareSearch;
+
+  /// No description provided for @shopCompareLocationDenied.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin acceso a tu ubicación. Escribe una ciudad o código postal:'**
+  String get shopCompareLocationDenied;
+
+  /// No description provided for @shopComparePlaceNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontramos esa zona. Prueba con otra ciudad o código postal.'**
+  String get shopComparePlaceNotFound;
+
+  /// No description provided for @shopCompareNearbyNoCatalog.
+  ///
+  /// In es, this message translates to:
+  /// **'También cerca (sin catálogo online): {names}. Escanea un ticket suyo para incluir sus precios.'**
+  String shopCompareNearbyNoCatalog(String names);
+
+  /// No description provided for @shopCompareNearbyEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'En {place} aún no tenemos catálogo con precios para comparar esta lista.'**
+  String shopCompareNearbyEmpty(String place);
+
+  /// No description provided for @shopCompareShowAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver todos los súpers'**
+  String get shopCompareShowAll;
+
+  /// No description provided for @hhDetectNearby.
+  ///
+  /// In es, this message translates to:
+  /// **'Detectar por mi zona'**
+  String get hhDetectNearby;
+
+  /// No description provided for @hhDetectedIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Encontrados en {place}'**
+  String hhDetectedIn(String place);
+
   /// No description provided for @tskCatchUp.
   ///
   /// In es, this message translates to:

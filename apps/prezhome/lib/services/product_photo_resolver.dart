@@ -21,10 +21,17 @@ String? pickImageUrl({String? catalog, String? fallback, String? previous}) {
 /// la bloquea): se buscan otras en su lugar. Lo rellena [FoodImage].
 final Set<String> brokenPhotos = {};
 
-/// Si [url] no se puede enseñar: falló en este móvil o es de Consum, cuyo
-/// servidor de imágenes no las sirve a la app (en el buscador salen vacías).
+final _workingConsumPhoto = RegExp(
+  r'_\d+\.(?:jpg|jpeg|png|webp)(?:\?|$)',
+  caseSensitive: false,
+);
+
+/// Si [url] no se puede enseñar: falló en este móvil o es una URL antigua de
+/// Consum (las buenas llevan sufijo `_001.jpg`).
 bool isBrokenPhoto(String? url) =>
-    url != null && (brokenPhotos.contains(url) || url.contains('cdn-consum.'));
+    url != null &&
+    (brokenPhotos.contains(url) ||
+        (url.contains('cdn-consum.') && !_workingConsumPhoto.hasMatch(url)));
 
 /// Foto de banco de imágenes (Unsplash, Pexels): en la compra salen
 /// demasiado al azar, así que no se usan para productos.

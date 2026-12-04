@@ -396,10 +396,22 @@ void main() {
     });
   });
 
-  test('las fotos de Consum no se usan: no cargan en la app', () {
+  test('las fotos de Consum viejas se descartan y las buenas de media valen', () {
     expect(
       isBrokenPhoto('https://cdn-consum.aktiosdigitalservices.com/x.jpg'),
       isTrue,
+    );
+    expect(
+      isBrokenPhoto(
+        'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/1669.jpg',
+      ),
+      isTrue,
+    );
+    expect(
+      isBrokenPhoto(
+        'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/1669_001.jpg?t=20250114091501',
+      ),
+      isFalse,
     );
     expect(isBrokenPhoto('https://prod-mercadona.imgix.net/x.jpg'), isFalse);
   });

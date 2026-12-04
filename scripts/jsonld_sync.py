@@ -20,6 +20,13 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from urllib.parse import urljoin
 
+from catalog_utils import (
+    clean_ean,
+    extract_size,
+    fetch_with_retry,
+    normalize_unit_price,
+    sanitize_unit_price,
+)
 from mercadona_sync import save
 from open_prices_sync import normalize
 
@@ -52,7 +59,7 @@ STORES = {
 
 def _get(url: str) -> str:
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    with fetch_with_retry(req, timeout=60) as resp:
         body = resp.read()
     if body[:2] == b"\x1f\x8b":
         body = gzip.decompress(body)
@@ -93,58 +100,74 @@ def product_ld(page: str) -> dict | None:
     return None
 
 
-_UNITS = {"kg": "kg", "kilo": "kg", "l": "l", "litro": "l", "ud": "ud", "unidad": "ud"}
+def _parse_num(value: str) -> float | None:
+    s = value.strip()
+    if "," in s and "." in s:
+        s = s.replace(".", "").replace(",", ".")
+    elif "," in s:
+        s = s.replace(",", ".")
+    try:
+        return float(s)
+    except ValueError:
+        return None
 
 
 def unit_price_of(page: str) -> tuple[float, str] | None:
     """Precio por kilo/litro/unidad que pinta la ficha, o None. Ahorramás:
-    "2,49&euro;/Kg"; Aldi: "kg<!-- --> =<!-- --> 1.23". Sin él, "Tomate pera
-    2,49 €" no dice que es el kilo."""
+    "2,49&euro;/Kg"; Aldi: "kg<!-- --> =<!-- --> 1.23"; Auchan: "19.47 &euro;/Kg"."""
     page = page.replace("<!-- -->", "")
     m = re.search(
-        r'unit-price-per-unit grey">\s*([\d.,]+)\s*(?:&euro;|€)\s*/\s*([A-Za-z]+)',
+        r'unit-price-per-unit grey">\s*([\d.,]+)\s*(?:&euro;|€)\s*/\s*([^<\n]+)',
         page,
     )
     if m:
         value, unit = m.group(1), m.group(2)
     else:
         m = re.search(
-            r'tag__marker--base-price"[^>]*>\s*([A-Za-z]+)\s*=\s*([\d.,]+)\s*<', page
+            r'tag__marker--base-price"[^>]*>\s*([^=<]*?)\s*=\s*([\d.,]+)\s*<',
+            page,
         )
-        if not m:
-            return None
-        unit, value = m.group(1), m.group(2)
-    unit = _UNITS.get(unit.lower())
-    if not unit:
-        return None
-    if "," in value:  # 1.234,56 -> 1234.56
-        value = value.replace(".", "").replace(",", ".")
-    try:
-        return float(value), unit
-    except ValueError:
-        return None
+        if m:
+            unit, value = m.group(1), m.group(2)
+            if not unit.strip():
+                return None
+        else:
+            m = re.search(
+                r'auc-measures--price-per-unit"[^>]*>\s*([\d.,]+)\s*(?:&euro;|€)\s*/\s*([^<\n]+)',
+                page,
+            )
+            if not m:
+                return None
+            value, unit = m.group(1), m.group(2)
+    num = _parse_num(value)
+    norm_up, norm_u = normalize_unit_price(num, html.unescape(unit))
+    if norm_up is not None and norm_u is not None:
+        return norm_up, norm_u
+    return None
 
 
 def size_of(page: str) -> str | None:
-    """Tamaño del envase que pinta la ficha (Aldi: "400 g unidad"), o None."""
-    m = re.search(r'tag__marker--salesunit"[^>]*>\s*([^<]+?)\s*unidad\s*<', page)
-    if not m:
-        return None
-    size = re.sub(r"\s+", " ", html.unescape(m.group(1))).strip(" /")
-    return size or None
+    """Tamaño del envase que pinta la ficha (Aldi / Pingo Doce), o None."""
+    m = re.search(r'tag__marker--salesunit"[^>]*>\s*([^<]+?)\s*<', page)
+    if m:
+        raw_su = re.sub(r"\s+", " ", html.unescape(m.group(1))).strip(" /")
+        if re.search(r"precio\s*kg|/\s*kg\b", raw_su, re.I):
+            return "1 kg"
+        if re.search(r"\bunidad\s*$", raw_su, re.I):
+            cleaned = re.sub(r"\s*(?:/\s*)?unidad\s*$", "", raw_su, flags=re.I).strip(" /")
+            return cleaned or None
+    m_pd = re.search(r'<h1 class="product-unit-measure"[^>]*>\s*([^<]+?)\s*</h1>', page)
+    if m_pd:
+        cleaned = re.sub(r"\s+", " ", html.unescape(m_pd.group(1))).strip()
+        return cleaned or None
+    return None
 
 
 def unit_price_from_size(price: float | None, size: str | None) -> tuple[float, str] | None:
     """€/kg, €/l o €/ud a partir del precio y un tamaño como "400 g"."""
-    m = re.match(r"([\d.,]+)\s*(kg|g|l|ml|cl)\b", (size or "").strip().lower())
-    if not price or not m:
-        return None
-    qty = float(m.group(1).replace(",", "."))
-    factor = {"kg": 1, "g": 1000, "l": 1, "ml": 1000, "cl": 100}[m.group(2)]
-    if qty <= 0:
-        return None
-    unit = "kg" if m.group(2) in ("kg", "g") else "l"
-    return round(price / (qty / factor), 2), unit
+    from catalog_utils import unit_price_from_size as _calc
+
+    return _calc(price, size)
 
 
 def to_row(store: str, url: str, page: str, now: str) -> dict | None:
@@ -166,9 +189,15 @@ def to_row(store: str, url: str, page: str, now: str) -> dict | None:
     if isinstance(image, dict):
         image = image.get("url")
     pid = str(p.get("sku") or p.get("productID") or url.rstrip("/").rsplit("/", 1)[-1])
-    ean = str(p.get("gtin13") or p.get("gtin") or p.get("gtin14") or "").strip() or None
-    size = size_of(page)
-    per_unit = unit_price_of(page) or unit_price_from_size(price, size)
+    ean = clean_ean(p.get("gtin13") or p.get("gtin") or p.get("gtin14"))
+    size = size_of(page) or extract_size(name)
+    per = unit_price_of(page)
+    unit_price, unit = sanitize_unit_price(
+        price,
+        per[0] if per else None,
+        per[1] if per else None,
+        size,
+    )
     return {
         "store": store,
         "product_id": pid,
@@ -178,8 +207,8 @@ def to_row(store: str, url: str, page: str, now: str) -> dict | None:
         "size": size,
         "ean": ean,
         "price": price,
-        "unit_price": per_unit[0] if per_unit else None,
-        "unit": per_unit[1] if per_unit else None,
+        "unit_price": unit_price,
+        "unit": unit,
         "image_url": urljoin(url, image) if isinstance(image, str) and image else None,
         "category": p.get("category") if isinstance(p.get("category"), str) else None,
         "updated_at": now,
@@ -210,21 +239,27 @@ def _self_check() -> None:
     )
     row = to_row("ahorramas", "https://www.ahorramas.com/x-52360.html", page, "t")
     assert row["product_id"] == "52360" and row["price"] == 2.35
+    assert row["size"] == "75 g" and (row["unit_price"], row["unit"]) == (31.33, "kg")
     assert row["brand"] == "Vega Cáceres" and row["image_url"] == "https://www.ahorramas.com/on/a.jpg"
     graph = '<script type="application/ld+json">{"@graph":[{"@type":"WebPage"},' \
         '{"@type":"Product","name":"Leite","gtin13":"8412345678901","offers":[{"price":0.9}]}]}</script>'
     g_row = to_row("auchan", "https://x/1.html", graph, "t")
     assert g_row["price"] == 0.9 and g_row["ean"] == "8412345678901"
     assert to_row("auchan", "https://x/1.html", "<html></html>", "t") is None
-    # Ahorramás: lo que se vende a peso trae su precio por kilo.
-    kilo = page.replace(
-        "</script>",
-        '</script><span class="unit-price-per-unit grey">\n 2,49&euro;/Kg\n</span>',
+    # Ahorramás: lo que se vende a peso trae su precio por kilo o por 100g.
+    kilo = (
+        page.replace("Pimentón picante 75g", "Tomate ensalada")
+        .replace('"2.35"', '"2.49"')
+        .replace(
+            "</script>",
+            '</script><span class="unit-price-per-unit grey">\n 2,49&euro;/Kg\n</span>',
+        )
     )
     k_row = to_row("ahorramas", "https://www.ahorramas.com/x-1.html", kilo, "t")
     assert (k_row["unit_price"], k_row["unit"]) == (2.49, "kg")
     assert unit_price_of('unit-price-per-unit grey">0,96&euro;/LITRO') == (0.96, "l")
-    # Aldi: tamaño del envase y, con él, el precio por kilo.
+    assert unit_price_of('unit-price-per-unit grey">1,20&euro;/100g') == (12.0, "kg")
+    # Aldi: tamaño del envase, granel y unidades 100 g.
     aldi = page.replace(
         "</script>",
         '</script><span class="tag__marker tag__marker--salesunit">400 g unidad</span>',
@@ -236,6 +271,32 @@ def _self_check() -> None:
     aldi_kg = '<span class="tag__marker tag__marker--salesunit" data-testid="x">750 g  aprox. / unidad</span>' \
         '<span class="tag__marker tag__marker--base-price" data-testid="y">kg<!-- --> =<!-- --> <!-- -->7.85</span>'
     assert size_of(aldi_kg) == "750 g aprox." and unit_price_of(aldi_kg) == (7.85, "kg")
+    aldi_bulk = (
+        page.replace("Pimentón picante 75g", "Tomate pera")
+        .replace(
+            "</script>",
+            '</script><span class="tag__marker tag__marker--salesunit">precio kg (a granel)</span>'
+            '<span class="tag__marker tag__marker--base-price">= 2.35</span>',
+        )
+    )
+    b_row = to_row("aldi", "https://www.aldi.es/producto/b.html", aldi_bulk, "t")
+    assert b_row["size"] == "1 kg" and (b_row["unit_price"], b_row["unit"]) == (2.35, "kg")
+    assert unit_price_of('<span class="tag__marker--base-price">100 g = 0.95</span>') == (9.5, "kg")
+    # Pingo Doce & Auchan PT
+    pd = (
+        page.replace("Pimentón picante 75g", "Azeite Virgem")
+        .replace('"2.35"', '"3.00"')
+        .replace("</script>", '</script><h1 class="product-unit-measure">0.75 L</h1>')
+    )
+    pd_row = to_row("pingodoce", "https://www.pingodoce.pt/home/produtos/x.html", pd, "t")
+    assert pd_row["size"] == "0.75 L" and (pd_row["unit_price"], pd_row["unit"]) == (4.0, "l")
+    au = (
+        page.replace("Pimentón picante 75g", "Queijo")
+        .replace('"2.35"', '"3.89"')
+        .replace("</script>", '</script><span class="auc-measures--price-per-unit">19.47 &euro;/Kg</span>')
+    )
+    au_row = to_row("auchan", "https://www.auchan.pt/pt/alimentacao/x.html", au, "t")
+    assert (au_row["unit_price"], au_row["unit"]) == (19.47, "kg")
 
 
 def main() -> None:

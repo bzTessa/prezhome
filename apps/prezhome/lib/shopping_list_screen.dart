@@ -18,6 +18,7 @@ import 'models/shopping_list.dart';
 import 'models/supermarket.dart';
 import 'services/home_country.dart';
 import 'services/home_supermarkets.dart';
+import 'services/nearby_stores_service.dart';
 import 'services/plan_shopping.dart';
 import 'services/product_photo_resolver.dart';
 import 'services/shopping_checkout.dart';
@@ -2138,10 +2139,22 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       builder: (ctx) => StoreComparisonSheet(
         itemNames: [for (final i in list) i.name],
         currentStore: _superKeys.isEmpty ? null : _superKeys.first,
+        homeStores: _superKeys,
+        nearbyService: NearbyStoresService(),
         load: () => service.compare([
           for (final i in list)
             (name: i.name, quantity: i.quantity, unit: i.unit),
         ], catalogSearchOrder(null)),
+        loadForStores: (catalogs, {allowedHomeStores, includeTickets = true}) =>
+            service.compare(
+              [
+                for (final i in list)
+                  (name: i.name, quantity: i.quantity, unit: i.unit),
+              ],
+              catalogs,
+              allowedHomeStores: allowedHomeStores,
+              includeTickets: includeTickets,
+            ),
         onPickStore: (key) async {
           Navigator.of(ctx).pop();
           await _setPrimaryStore(key);
