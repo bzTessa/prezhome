@@ -4,10 +4,10 @@ import 'package:prezhome/models/onboarding_answers.dart';
 
 void main() {
   group('perfil de hogar', () {
-    test('dos personas = El Dúo', () {
+    test('dos personas = El dúo', () {
       expect(const OnboardingAnswers(people: 2).profile.kind, 'duo');
     });
-    test('una persona = En Solitario', () {
+    test('una persona = En solitario', () {
       expect(const OnboardingAnswers(people: 1).profile.kind, 'solo');
     });
     test('familia grande', () {

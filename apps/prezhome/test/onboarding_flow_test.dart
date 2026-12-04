@@ -58,7 +58,7 @@ void main() {
     await _tapText(tester, 'Ver mi hogar');
 
     expect(find.text('Tu perfil de hogar'), findsOneWidget);
-    expect(find.text('El Dúo'), findsOneWidget);
+    expect(find.text('El dúo'), findsOneWidget);
     expect(find.text('Así queda tu hogar'), findsOneWidget);
     expect(find.text('2 personas'), findsOneWidget);
     expect(find.text('Mercadona'), findsOneWidget);
