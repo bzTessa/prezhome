@@ -10,9 +10,14 @@ class FloatingNavItem {
     required this.icon,
     required this.label,
     this.selectedIcon,
+    this.iconBuilder,
   });
 
   final IconData icon;
+
+  /// Dibuja el icono a mano en lugar de [icon] (p. ej. trazo propio de la
+  /// marca). Recibe el color, el tamaño y si la pestaña está activa.
+  final Widget Function(Color color, double size, bool selected)? iconBuilder;
 
   /// Icono cuando la pestaña está activa (si no se da, se usa [icon]).
   final IconData? selectedIcon;
@@ -221,11 +226,17 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = selected ? selectedColor : unselectedColor;
-    final icon = Icon(
-      selected ? (item.selectedIcon ?? item.icon) : item.icon,
-      color: color,
-      size: stacked ? 22 : 24,
-    );
+    final size = stacked ? 22.0 : 24.0;
+    final icon = item.iconBuilder != null
+        ? SizedBox.square(
+            dimension: size,
+            child: item.iconBuilder!(color, size, selected),
+          )
+        : Icon(
+            selected ? (item.selectedIcon ?? item.icon) : item.icon,
+            color: color,
+            size: size,
+          );
     final content = stacked
         ? Column(
             mainAxisAlignment: MainAxisAlignment.center,
