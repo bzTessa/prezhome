@@ -938,18 +938,6 @@ class ProductSearchService {
       ...all.where((p) => isProductFor(q, p)),
       ...all.where((p) => !isProductFor(q, p)),
     ];
-    // Con un súper elegido, si su catálogo tiene lo buscado se enseña solo
-    // ese súper: antes salían mezclados los de bonÀrea con el filtro Lidl.
-    final mine = catalogKeyFor(supermarketKey);
-    if (mine != null) {
-      final own = [
-        for (final p in official)
-          if (p.store == mine) p,
-      ];
-      if (own.any((p) => isProductFor(q, p))) {
-        return _cache[key] = ProductSearchResult(own, filteredByStore: true);
-      }
-    }
     if (official.isNotEmpty && isProductFor(q, official.first)) {
       return _cache[key] = ProductSearchResult(
         official,
