@@ -5274,6 +5274,42 @@ abstract class AppLocalizations {
   /// **'Siguiente paso'**
   String get cmNextStep;
 
+  /// No description provided for @cmBeforeStart.
+  ///
+  /// In es, this message translates to:
+  /// **'ANTES DE EMPEZAR'**
+  String get cmBeforeStart;
+
+  /// No description provided for @cmPrepTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ten a mano los ingredientes'**
+  String get cmPrepTitle;
+
+  /// No description provided for @cmPrepHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca cada uno cuando lo tengas preparado.'**
+  String get cmPrepHint;
+
+  /// No description provided for @cmLetsGo.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar a cocinar'**
+  String get cmLetsGo;
+
+  /// No description provided for @cmYouNeed.
+  ///
+  /// In es, this message translates to:
+  /// **'Necesitas'**
+  String get cmYouNeed;
+
+  /// No description provided for @cmAllSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos los pasos'**
+  String get cmAllSteps;
+
   /// No description provided for @shopSugDue.
   ///
   /// In es, this message translates to:

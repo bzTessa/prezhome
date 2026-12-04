@@ -3314,6 +3314,24 @@ class AppLocalizationsBs extends AppLocalizations {
   String get cmNextStep => 'Sljedeći korak';
 
   @override
+  String get cmBeforeStart => 'PRIJE NEGO POČNEŠ';
+
+  @override
+  String get cmPrepTitle => 'Pripremi sastojke';
+
+  @override
+  String get cmPrepHint => 'Dodirni svaki kad ga pripremiš.';
+
+  @override
+  String get cmLetsGo => 'Počni kuhati';
+
+  @override
+  String get cmYouNeed => 'Trebaš';
+
+  @override
+  String get cmAllSteps => 'Svi koraci';
+
+  @override
   String get shopSugDue => 'Vrijeme je';
 
   @override
