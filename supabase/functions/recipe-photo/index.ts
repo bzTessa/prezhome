@@ -268,13 +268,15 @@ async function gather(
 }
 
 // Elige la foto: Gemini mira las plausibles (o, si el texto no da ninguna,
-// las primeras: a veces el alt es pobre). Sin Gemini, filtro por texto.
+// las primeras: a veces el alt es pobre). Sin Gemini, filtro por texto solo
+// para alimentos sueltos; un plato se queda sin foto.
 async function choose(
   candidates: Candidate[],
   keywords: string[][],
   dish: Dish,
   geminiKey: string | undefined,
-): Promise<{ pick: Candidate | null; verified: boolean }> {
+  needsVision: boolean,
+): Promise<{ pick: Candidate | null; verified: boolean; retry?: boolean }> {
   if (candidates.length === 0) return { pick: null, verified: false };
   if (geminiKey) {
     const ranked = candidates
@@ -288,8 +290,11 @@ async function choose(
     if (best !== null) {
       return { pick: best >= 0 ? ranked[best] : null, verified: true };
     }
-    // Gemini no ha respondido: seguimos con el filtro por texto.
   }
+  // Para un plato, una foto elegida solo por las palabras del banco sale mal
+  // muchas veces (garbanzos con foto de pimientos). Sin Gemini que la mire,
+  // mejor ninguna: la app pinta su dibujo y la buscará otro día.
+  if (needsVision) return { pick: null, verified: false, retry: true };
   return {
     pick: pickRelevant(candidates, (c) => c.text, keywords),
     verified: false,
@@ -532,6 +537,9 @@ Deno.serve(async (req: Request) => {
     const unsplashKey = Deno.env.get("UNSPLASH_ACCESS_KEY");
     const pexelsKey = Deno.env.get("PEXELS_API_KEY");
 
+    // Un plato sin foto porque Gemini no estaba: la app lo vuelve a pedir
+    // otro día en vez de darlo por perdido.
+    let retryLater = false;
     if (unsplashKey) {
       const candidates = await gather(
         searches,
@@ -539,7 +547,14 @@ Deno.serve(async (req: Request) => {
         exclude,
         keywords,
       );
-      const { pick, verified } = await choose(candidates, keywords, dish, judge);
+      const { pick, verified, retry } = await choose(
+        candidates,
+        keywords,
+        dish,
+        judge,
+        mode !== "ingredient",
+      );
+      if (retry) retryLater = true;
       if (pick) {
         await triggerUnsplashDownload(pick.raw, unsplashKey);
         return json(unsplashResult(pick, verified));
@@ -552,7 +567,14 @@ Deno.serve(async (req: Request) => {
         exclude,
         keywords,
       );
-      const { pick, verified } = await choose(candidates, keywords, dish, judge);
+      const { pick, verified, retry } = await choose(
+        candidates,
+        keywords,
+        dish,
+        judge,
+        mode !== "ingredient",
+      );
+      if (retry) retryLater = true;
       if (pick) return json({ url: pick.url, provider: "pexels", verified });
     }
 
@@ -566,7 +588,7 @@ Deno.serve(async (req: Request) => {
         return json({ url: offUrl, provider: "openfoodfacts" });
       }
     }
-    return json({ url: null });
+    return json(retryLater ? { url: null, retry: true } : { url: null });
   } catch (e) {
     console.error(e);
     // Último recurso: aun ante un error inesperado, degradar sin romper el alta.

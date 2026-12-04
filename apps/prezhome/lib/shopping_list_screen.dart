@@ -114,6 +114,10 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   // sobre ella AL INSTANTE, sin esperar a la red.
   List<ShoppingListItem>? _shown;
 
+  /// Lo que "Te toca" comprar, guardado mientras no cambien los nombres.
+  int? _dueKey;
+  List<({String name, int everyDays})> _due = const [];
+
   // Los avisos en vivo llegan a ráfagas (p. ej. al poner fotos): se agrupan
   // en un solo refresco, y nunca se solapan dos refrescos.
   Timer? _realtimeDebounce;
@@ -297,7 +301,6 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           _pricesKey() != pricesBefore) {
         setState(() {
           _shown = items;
-          _itemsFuture = Future.value(items);
           _pendingCount = pending;
         });
       }
@@ -672,7 +675,6 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     if (!_sameItems(_shown, items) || pending != _pendingCount) {
       setState(() {
         _shown = items;
-        _itemsFuture = Future.value(items);
         _pendingCount = pending;
       });
     }
@@ -748,7 +750,6 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     ];
     setState(() {
       _shown = updated;
-      _itemsFuture = Future.value(updated);
     });
   }
 
@@ -798,7 +799,6 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             for (final i in current)
               if (!ids.contains(i.id)) i,
           ];
-          _itemsFuture = Future.value(_shown!);
         });
       }
       final nowMillis = DateTime.now().millisecondsSinceEpoch;
@@ -957,7 +957,6 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           else
             i,
       ];
-      _itemsFuture = Future.value(_shown!);
     });
     try {
       final homeId = await _homeId();
@@ -1794,16 +1793,16 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         body: FadeFutureBuilder<List<ShoppingListItem>>(
           future: _itemsFuture,
           builder: (context, snapshot) {
-            // Al refrescar se sigue viendo la lista anterior (sin parpadeo).
-            if (!snapshot.hasData &&
-                snapshot.connectionState == ConnectionState.waiting) {
+            // El future solo cubre la primera carga desde la caché. Los cambios
+            // posteriores llegan por setState en _shown: antes cada toque creaba
+            // un Future nuevo y la lista entera se construía dos veces.
+            final all = _shown ?? snapshot.data;
+            if (all == null) {
+              if (snapshot.hasError) {
+                return Center(child: Text(friendlyError(snapshot.error)));
+              }
               return const ShoppingSkeleton();
             }
-            if (snapshot.hasError) {
-              return Center(child: Text(friendlyError(snapshot.error)));
-            }
-
-            final all = snapshot.data ?? [];
             if (all.isEmpty && !_remoteTried) return const ShoppingSkeleton();
             // Filtramos por la LISTA ACTIVA: list_id null = Lista principal.
             final items = all.where((i) => i.listId == _activeListId).toList();
@@ -2881,9 +2880,23 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     final l = context.l;
     final inList = enLista
         .map((i) => i.name)
-        .where((n) => !_justAdded.contains(n));
+        .where((n) => !_justAdded.contains(n))
+        .toList();
+    // Tachar no cambia los nombres de la lista: no se recalcula en cada toque.
+    final now = DateTime.now();
+    final dueKey = Object.hash(
+      identityHashCode(_purchases),
+      now.year,
+      now.month,
+      now.day,
+      Object.hashAll(inList),
+    );
+    if (dueKey != _dueKey) {
+      _dueKey = dueKey;
+      _due = dueProducts(_purchases, inList, now: now).toList();
+    }
     List<({String name, String? reason})> due = [
-      for (final d in dueProducts(_purchases, inList, now: DateTime.now()))
+      for (final d in _due)
         (name: d.name, reason: l.shopEveryDays(d.everyDays)),
     ];
     final dueLabel = due.isEmpty ? l.shopUsual : l.shopSugDue;
@@ -3139,7 +3152,6 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           for (final i in current)
             if (!ids.contains(i.id)) i,
         ];
-        _itemsFuture = Future.value(_shown!);
       });
     }
     final messenger = ScaffoldMessenger.of(context);

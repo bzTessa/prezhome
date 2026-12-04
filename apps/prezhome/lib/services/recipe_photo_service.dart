@@ -55,8 +55,24 @@ class RecipePhotoService {
     String? description,
     Iterable<String> ingredients = const [],
     Iterable<String> exclude = const [],
+  }) async => (await lookup(
+    title: title,
+    titleEn: titleEn,
+    description: description,
+    ingredients: ingredients,
+    exclude: exclude,
+  )).url;
+
+  /// Como [find], pero dice también si conviene volver a pedirla más tarde:
+  /// sin foto porque la IA que mira las fotos no estaba, o sin red.
+  Future<({String? url, bool retry})> lookup({
+    required String title,
+    String? titleEn,
+    String? description,
+    Iterable<String> ingredients = const [],
+    Iterable<String> exclude = const [],
   }) async {
-    if (title.trim().isEmpty) return null;
+    if (title.trim().isEmpty) return (url: null, retry: false);
     try {
       final res = await _client.functions.invoke(
         _function,
@@ -71,12 +87,13 @@ class RecipePhotoService {
       final data = res.data;
       if (data is Map) {
         final url = data['url']?.toString();
-        if (url != null && url.isNotEmpty) return url;
+        if (url != null && url.isNotEmpty) return (url: url, retry: false);
+        return (url: null, retry: data['retry'] == true);
       }
     } catch (e) {
       debugPrint('RecipePhotoService error: $e');
     }
-    return null;
+    return (url: null, retry: true);
   }
 
   /// ¿La foto [url] es de verdad este plato? true / false, o null si no se ha

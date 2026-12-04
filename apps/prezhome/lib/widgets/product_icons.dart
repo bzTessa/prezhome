@@ -514,6 +514,16 @@ class ProductIcons {
   /// Nombre de [name] para pedir su foto genérica: su palabra clave si la
   /// tiene; si no, el nombre limpio ("quinoa"). Null si es demasiado largo.
   static String? photoKeyFor(String name) {
+    if (_photoKeys.containsKey(name)) return _photoKeys[name];
+    if (_photoKeys.length >= 4000) _photoKeys.clear();
+    return _photoKeys[name] = _photoKeyFor(name);
+  }
+
+  // Cada foto de producto los pide en cada repintado; se recuerdan por nombre.
+  static final Map<String, String?> _photoKeys = {};
+  static final Map<String, String?> _iconNames = {};
+
+  static String? _photoKeyFor(String name) {
     final key = keyFor(name);
     if (key != null) return key;
     final tokens = _tokens(
@@ -526,7 +536,11 @@ class ProductIcons {
   }
 
   /// Nombre del fichero del icono de [name] ("onion").
-  static String? iconNameFor(String name) => _find(_tokens(name))?.$3.value;
+  static String? iconNameFor(String name) {
+    if (_iconNames.containsKey(name)) return _iconNames[name];
+    if (_iconNames.length >= 4000) _iconNames.clear();
+    return _iconNames[name] = _find(_tokens(name))?.$3.value;
+  }
 
   /// Ruta del icono propio de [name], o null si no es un producto conocido.
   /// Todo icono de [_icons] tiene su dibujo (lo comprueba un test).

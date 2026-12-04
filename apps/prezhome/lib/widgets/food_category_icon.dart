@@ -808,6 +808,18 @@ class CategoryIcons {
   /// [FoodCategory.hogar]; en cualquier otro caso devolvemos
   /// [FoodCategory.otros] (emoji neutro).
   static FoodCategory categoryFor(String name, {String? itemType}) {
+    // Se llama por cada producto en cada repintado (foto, precio, pasillo):
+    // recorrer todas las palabras clave cada vez daba tirones al tachar.
+    final key = itemType == null ? name : '$name|$itemType';
+    final cached = _categoryCache[key];
+    if (cached != null) return cached;
+    if (_categoryCache.length >= 4000) _categoryCache.clear();
+    return _categoryCache[key] = _categoryFor(name, itemType: itemType);
+  }
+
+  static final Map<String, FoodCategory> _categoryCache = {};
+
+  static FoodCategory _categoryFor(String name, {String? itemType}) {
     final tokens = _tokens(normalize(name));
     FoodCategory? best;
     var bestPos = 1 << 30, bestWords = 0;
