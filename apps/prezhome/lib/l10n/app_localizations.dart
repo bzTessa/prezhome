@@ -6801,7 +6801,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineExplain.
   ///
   /// In es, this message translates to:
-  /// **'Puedes seguir usando la lista de la compra y la despensa: lo que apuntes se guarda en el móvil y se envía solo cuando vuelva. Lo demás se actualizará entonces.'**
+  /// **'La compra y la despensa siguen funcionando; se enviará al volver.'**
   String get offlineExplain;
 
   /// No description provided for @offlineNow.
@@ -8078,7 +8078,7 @@ abstract class AppLocalizations {
   /// No description provided for @recPantryReadySubtitle.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =1{Puedes hacer 1 receta tuya ahora mismo} other{Puedes hacer {count} recetas tuyas ahora mismo}}'**
+  /// **'{count, plural, =1{1 receta lista para hacer} other{{count} recetas listas para hacer}}'**
   String recPantryReadySubtitle(int count);
 
   /// No description provided for @rdCookedIt.
@@ -8264,7 +8264,7 @@ abstract class AppLocalizations {
   /// No description provided for @captureHintNote.
   ///
   /// In es, this message translates to:
-  /// **'Lo que sea: llamar al fontanero, mirar ofertas de aceite…'**
+  /// **'Lo que tengas en la cabeza'**
   String get captureHintNote;
 
   /// No description provided for @inboxTitle.

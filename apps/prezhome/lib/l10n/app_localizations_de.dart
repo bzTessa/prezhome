@@ -4330,7 +4330,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get offlineExplain =>
-      'Einkaufsliste und Vorrat funktionieren weiter: Was du einträgst, wird auf dem Handy gespeichert und gesendet, sobald die Verbindung zurück ist. Der Rest wird dann aktualisiert.';
+      'Einkauf und Vorrat funktionieren weiter; Änderungen werden später gesendet.';
 
   @override
   String get offlineNow => 'Gerade offline';
@@ -5422,8 +5422,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get captureToNote => 'Notiz';
 
   @override
-  String get captureHintNote =>
-      'Egal was: Klempner anrufen, Öl-Angebote ansehen…';
+  String get captureHintNote => 'Was dir gerade einfällt';
 
   @override
   String get inboxTitle => 'Zu sortieren';

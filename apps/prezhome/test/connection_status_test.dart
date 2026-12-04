@@ -69,10 +69,7 @@ void main() {
       );
       expect(find.text('Sin conexión ahora mismo'), findsOneWidget);
       expect(find.text('Volvemos en un rato.'), findsOneWidget);
-      expect(
-        find.textContaining('Puedes seguir usando la lista'),
-        findsOneWidget,
-      );
+      expect(find.textContaining('siguen funcionando'), findsOneWidget);
     });
 
     testWidgets('con conexión muestra solo el aviso publicado', (tester) async {
@@ -81,10 +78,7 @@ void main() {
         const OfflineBanner(online: true, notice: 'Mantenimiento esta noche.'),
       );
       expect(find.text('Mantenimiento esta noche.'), findsOneWidget);
-      expect(
-        find.textContaining('Puedes seguir usando la lista'),
-        findsNothing,
-      );
+      expect(find.textContaining('siguen funcionando'), findsNothing);
     });
   });
 }

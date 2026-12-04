@@ -4333,7 +4333,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get offlineExplain =>
-      'Puoi continuare a usare la lista della spesa e la dispensa: ciò che annoti viene salvato sul telefono e inviato quando torna la connessione. Il resto si aggiornerà allora.';
+      'Spesa e dispensa funzionano; si invierà tutto al ritorno della rete.';
 
   @override
   String get offlineNow => 'Al momento sei offline';
@@ -5417,8 +5417,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get captureToNote => 'Nota';
 
   @override
-  String get captureHintNote =>
-      'Qualsiasi cosa: chiamare l\'idraulico, guardare le offerte d\'olio…';
+  String get captureHintNote => 'Quello che ti viene in mente';
 
   @override
   String get inboxTitle => 'Da sistemare';

@@ -2593,7 +2593,7 @@
       }
     }
   },
-  "offlineExplain": "Puedes seguir usando la lista de la compra y la despensa: lo que apuntes se guarda en el móvil y se envía solo cuando vuelva. Lo demás se actualizará entonces.",
+  "offlineExplain": "La compra y la despensa siguen funcionando; se enviará al volver.",
   "offlineNow": "Sin conexión ahora mismo",
   "streakMilestone": "¡{days} días seguidos!",
   "@streakMilestone": {
@@ -3309,7 +3309,7 @@
   "onbPickCountry": "Elige tu país",
   "onbSummaryTitle": "Así queda tu hogar",
   "recFilterReady": "Con lo que tengo",
-  "recPantryReadySubtitle": "{count, plural, =1{Puedes hacer 1 receta tuya ahora mismo} other{Puedes hacer {count} recetas tuyas ahora mismo}}",
+  "recPantryReadySubtitle": "{count, plural, =1{1 receta lista para hacer} other{{count} recetas listas para hacer}}",
   "@recPantryReadySubtitle": {
     "placeholders": {
       "count": {
@@ -3389,7 +3389,7 @@
   "packsNameHint": "Producto (p. ej. garbanzos)",
   "hhPacksShort": "Garbanzos 570 g, leche 1 L…",
   "captureToNote": "Nota",
-  "captureHintNote": "Lo que sea: llamar al fontanero, mirar ofertas de aceite…",
+  "captureHintNote": "Lo que tengas en la cabeza",
   "inboxTitle": "Para ordenar",
   "inboxHint": "Lo que apuntaste con el +. Tócalo para pasarlo a la compra, hacerlo tarea o que te avise.",
   "inboxEmptyTitle": "Nada por ordenar",

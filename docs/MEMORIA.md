@@ -277,6 +277,10 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   `%LOCALAPPDATA%/Android/Sdk/platform-tools`; actividad
   `com.prezhome.app/com.example.prezhome.MainActivity`. No hacer pulsaciones
   largas con `input swipe` sobre opciones: Flutter lo cuenta como toque.
+  Medir siempre con `--profile` o release: la versión debug instalada da ~1 s
+  de parón al arrancar que no existe en profile (comprobado 4/12: primer
+  fotograma ~0,2 s, sin fotogramas >40 ms). `svc wifi/data disable` sirve
+  para probar sin conexión.
 - Borrar cuenta (lo piden las tiendas): "Borrar mi cuenta" al final de Mi
   Hogar → función `delete-account` (sale del hogar, borra el hogar si queda
   vacío y el usuario de Auth).

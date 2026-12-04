@@ -1106,7 +1106,13 @@ class HomeTabState extends State<HomeTab> {
         WarmTileData(
           label: context.l.warmUseUp,
           value: '${_expiringNames.length + _expired}',
-          sub: _expiringNames.take(3).join(', '),
+          // La cifra suma lo caducado: que el texto lo diga también.
+          sub: _expiringNames.isEmpty
+              ? (_expired > 0 ? context.l.homeExpiredLine(_expired) : null)
+              : [
+                  _expiringNames.take(3).join(', '),
+                  if (_expired > 0) context.l.homeExpiredLine(_expired),
+                ].join(' · '),
           tone: WarmTileTone.terracotta,
           onTap: widget.onNavigateToDespensa,
         ),
