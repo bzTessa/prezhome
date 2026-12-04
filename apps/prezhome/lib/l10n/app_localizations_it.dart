@@ -4048,7 +4048,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bcNotFound =>
-      'Codice non trovato su Open Food Facts. Puoi aggiungerlo a mano.';
+      'Non conosco questo codice. Cercalo nel supermercato o scrivilo: la prossima volta lo riconoscerò.';
 
   @override
   String get bcTitle => 'Scansiona codice';

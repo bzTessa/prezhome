@@ -804,7 +804,7 @@ Future<SupermarketProduct?> catalogProductByEan(String ean) async {
     final rows = await Supabase.instance.client
         .from('supermarket_products')
         .select('store,$_catalogColumns')
-        .eq('ean', ean)
+        .inFilter('ean', eanVariants(ean))
         .limit(1);
     if (rows.isEmpty) return null;
     return catalogProductFromRow(rows.first['store'] as String, rows.first);
@@ -1063,4 +1063,18 @@ class ProductSearchService {
     _cache.clear();
     _recent.clear();
   }
+}
+
+/// El mismo código escrito de las formas que usan escáneres y catálogos: un
+/// UPC-A de 12 cifras es el EAN-13 con un 0 delante, y algunos catálogos
+/// guardan los ceros a la izquierda y otros no.
+List<String> eanVariants(String raw) {
+  final code = raw.trim();
+  final bare = code.replaceFirst(RegExp(r'^0+'), '');
+  return {
+    code,
+    if (bare.isNotEmpty) bare,
+    if (bare.isNotEmpty && bare.length < 13) bare.padLeft(13, '0'),
+    if (bare.isNotEmpty && bare.length < 14) bare.padLeft(14, '0'),
+  }.toList();
 }

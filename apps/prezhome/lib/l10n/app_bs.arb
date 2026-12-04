@@ -1039,7 +1039,7 @@
   "hhPickMany": "Možeš odabrati više. Opcionalno.",
   "hhSaveError": "Nije moguće sačuvati",
   "themeMode": "{mode, select, claro{Svijetlo} oscuro{Tamno} other{Sistem}}",
-  "bcNotFound": "Taj kod nije na Open Food Facts. Možeš ga dodati ručno.",
+  "bcNotFound": "Ne poznajem taj kod. Potraži ga u trgovini ili ga upiši: sljedeći put ću ga prepoznati.",
   "bcTitle": "Skeniraj kod",
   "bcSearching": "Tražim proizvod…",
   "bcNoPermission": "Treba mi dozvola za kameru da skeniram kod. Možeš je dati u postavkama telefona.",

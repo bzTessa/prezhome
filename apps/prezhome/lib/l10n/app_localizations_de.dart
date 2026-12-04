@@ -4042,7 +4042,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bcNotFound =>
-      'Diesen Code gibt es nicht bei Open Food Facts. Du kannst ihn von Hand hinzufügen.';
+      'Diesen Code kenne ich nicht. Such ihn im Supermarkt oder tipp ihn ein: Beim nächsten Mal erkenne ich ihn.';
 
   @override
   String get bcTitle => 'Code scannen';

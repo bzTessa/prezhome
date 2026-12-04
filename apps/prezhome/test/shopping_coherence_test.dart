@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prezhome/scan_ticket_screen.dart';
+import 'package:prezhome/services/barcode_memory.dart';
 import 'package:prezhome/services/price_memory.dart';
 import 'package:prezhome/services/product_search_service.dart';
 import 'package:prezhome/utils/practical_quantity.dart';
@@ -91,6 +92,13 @@ void main() {
       const base = ProductSearchResult([lidl, bonarea]);
       expect(onlyStore('Tomate', base, null), same(base));
     });
+  });
+
+  test('variantes del código de barras (UPC-A / EAN-13, ceros)', () {
+    expect(eanVariants('012345678905'), contains('0012345678905'));
+    expect(eanVariants('012345678905'), contains('12345678905'));
+    expect(eanVariants('8410000000001'), contains('8410000000001'));
+    expect(BarcodeMemory.keyFor('0012345678905'), 'ean:12345678905');
   });
 
   test('unidades por paquete del ticket', () {

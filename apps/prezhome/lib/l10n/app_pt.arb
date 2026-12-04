@@ -1039,7 +1039,7 @@
   "hhPickMany": "Podes escolher vários. É opcional.",
   "hhSaveError": "Não foi possível guardar",
   "themeMode": "{mode, select, claro{Claro} oscuro{Escuro} other{Sistema}}",
-  "bcNotFound": "Não encontrei esse código no Open Food Facts. Podes adicioná-lo à mão.",
+  "bcNotFound": "Não conheço esse código. Procura-o no supermercado ou escreve-o: da próxima vez vou reconhecê-lo.",
   "bcTitle": "Ler código",
   "bcSearching": "A procurar o produto…",
   "bcNoPermission": "Preciso de permissão da câmara para ler o código. Podes dá-la nas definições do telemóvel.",

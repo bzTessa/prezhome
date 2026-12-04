@@ -168,6 +168,9 @@ serveAi("scan_ticket", async (req, useCredit) => {
       .from("product_aliases")
       .select("raw_name, correct_name")
       .eq("home_id", homeId)
+      // "ean:…" son códigos de barras que el hogar asoció a mano, no textos
+      // de ticket.
+      .not("raw_name", "like", "ean:%")
       .limit(200);
     const aliases = (aliasRows ?? []) as {
       raw_name: string;

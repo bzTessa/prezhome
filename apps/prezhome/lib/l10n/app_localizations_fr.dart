@@ -4062,7 +4062,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bcNotFound =>
-      'Ce code n\'est pas sur Open Food Facts. Tu peux l\'ajouter à la main.';
+      'Je ne connais pas ce code. Cherche-le dans le magasin ou écris-le : la prochaine fois je le reconnaîtrai.';
 
   @override
   String get bcTitle => 'Scanner le code';

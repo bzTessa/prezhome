@@ -1039,7 +1039,7 @@
   "hhPickMany": "You can pick several. Optional.",
   "hhSaveError": "Couldn't save",
   "themeMode": "{mode, select, claro{Light} oscuro{Dark} other{System}}",
-  "bcNotFound": "That code isn't on Open Food Facts. You can add it by hand.",
+  "bcNotFound": "I don't know that code. Look it up in the store or type it: next time I'll recognise it.",
   "bcTitle": "Scan barcode",
   "bcSearching": "Looking up the product…",
   "bcNoPermission": "I need camera permission to scan the code. You can grant it in your phone settings.",
