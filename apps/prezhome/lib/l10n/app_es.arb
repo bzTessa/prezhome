@@ -98,7 +98,7 @@
     }
   },
   "onbProfileBadge": "Tu perfil de hogar",
-  "onbProfileName": "{kind, select, solo{En Solitario} duo{El Dúo} tribu{La Tribu} other{La Familia}}",
+  "onbProfileName": "{kind, select, solo{En solitario} duo{El dúo} tribu{La tribu} other{La familia}}",
   "@onbProfileName": {
     "placeholders": {
       "kind": {
@@ -574,7 +574,7 @@
   "panSaveRecipeFirst": "Primero guarda alguna receta.",
   "panWhichDish": "¿Qué plato vas a congelar?",
   "panHowManyServings": "¿Cuántas raciones congelas?",
-  "panTitle": "Despensa y Nevera",
+  "panTitle": "Despensa y nevera",
   "panAddTooltip": "Añadir a la despensa",
   "panLoadError": "No se pudo cargar el inventario",
   "panEmptyTitle": "Tu despensa está vacía",
@@ -1226,7 +1226,7 @@
       }
     }
   },
-  "rdNeedProfile": "Completa un Perfil Nutricional para ver cuántos gramos y calorías corresponden a cada persona.",
+  "rdNeedProfile": "Completa un perfil nutricional para ver cuántos gramos y calorías corresponden a cada persona.",
   "rdMember": "Miembro",
   "rdAdjustSplit": "Ajusta el reparto de calorías por comida en el perfil para este tipo de receta.",
   "rdByProfile": "Según el perfil de cada uno",
@@ -1282,7 +1282,7 @@
   "arStepsTitle": "Pasos de preparación",
   "arStepsHint": "Escribe los pasos, uno por línea…",
   "arSaveChanges": "Guardar cambios",
-  "arSaveRecipe": "Guardar Receta",
+  "arSaveRecipe": "Guardar receta",
   "arIngredient": "Ingrediente",
   "tskWhoDid": "¿Quién hizo la tarea?",
   "tskTheHome": "el hogar",
@@ -1862,7 +1862,7 @@
   },
   "pwModulesTitle": "¿Qué quieres activar?",
   "pwModulesSub": "Lo que apagues no se mostrará.",
-  "homeModule": "{module, select, points{Modo Puntos} tasks{Tareas} other{Cocina en lote}}",
+  "homeModule": "{module, select, points{Modo puntos} tasks{Tareas} other{Cocina en lote}}",
   "@homeModule": {
     "placeholders": {
       "module": {
@@ -2342,7 +2342,7 @@
   "hhDeleteConfirm": "Borrar",
   "hhDeleteAccountError": "No se pudo borrar la cuenta",
   "hhDeleteAccount": "Borrar mi cuenta",
-  "hhMyHome": "Mi Hogar",
+  "hhMyHome": "Mi hogar",
   "hhSignOut": "Cerrar sesión",
   "hhNoHome": "Aún no perteneces a ningún hogar.",
   "hhCreateHome": "Crear un hogar nuevo",
