@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'widgets/plan/add_to_plan_sheet.dart';
 import 'package:flutter/services.dart';
@@ -17,6 +19,7 @@ import 'services/plan_diary.dart';
 import 'services/plan_prefs.dart';
 import 'services/offline_provider.dart';
 import 'services/pantry_usage.dart';
+import 'services/recipe_photo_audit.dart';
 import 'services/recipe_photo_service.dart';
 import 'services/recipe_share.dart';
 import 'services/price_memory.dart';
@@ -377,6 +380,10 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
           .from('recipes')
           .update({'image_url': null, 'image_path': null})
           .eq('id', _recipe.id);
+      final userId = _client.auth.currentUser?.id;
+      if (userId != null) {
+        unawaited(RecipePhotoAudit.keepWithoutPhoto(userId, _recipe.id));
+      }
       await _refreshRecipe();
       _changed = true;
     } catch (e) {

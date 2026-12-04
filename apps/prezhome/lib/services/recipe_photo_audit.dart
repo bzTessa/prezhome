@@ -15,6 +15,9 @@ import 'recipe_photo_service.dart';
 /// para que se vea el dibujo. Solo toca fotos de bancos (Unsplash/Pexels): las
 /// subidas a mano o las de la receta importada no se tocan.
 ///
+/// También busca foto para las recetas que se quedaron sin ninguna porque la
+/// IA no estaba disponible al guardarlas.
+///
 /// Cada foto revisada se recuerda en el dispositivo para no volver a mirarla.
 class RecipePhotoAudit {
   static final _store = FileLocalStore(folderName: 'settings');
@@ -27,6 +30,29 @@ class RecipePhotoAudit {
   static Future<int> run(SupabaseClient client) =>
       _running ??= _run(client).whenComplete(() => _running = null);
 
+  /// Solo se rellenan las recetas guardadas desde este cambio: las de antes
+  /// sin foto pueden estar así porque alguien la quitó a propósito.
+  static final DateTime _fillSince = DateTime.utc(2026, 12, 4);
+
+  static String _key(String userId) => 'recipe_photo_checked_v2:$userId';
+
+  /// La persona ha quitado la foto de [recipeId] a mano: no se le vuelve a
+  /// buscar una.
+  static Future<void> keepWithoutPhoto(String userId, String recipeId) async {
+    try {
+      final key = _key(userId);
+      final checked = <String>{
+        ...((jsonDecode(await _store.read(key) ?? '[]') as List).map(
+          (e) => e.toString(),
+        )),
+        '$recipeId|none',
+      };
+      await _store.write(key, jsonEncode(checked.toList()));
+    } catch (e) {
+      debugPrint('RecipePhotoAudit keepWithoutPhoto error: $e');
+    }
+  }
+
   /// ¿Es una foto automática de un banco de imágenes?
   @visibleForTesting
   static bool isStockPhoto(String? url) {
@@ -37,7 +63,7 @@ class RecipePhotoAudit {
   static Future<int> _run(SupabaseClient client) async {
     final user = client.auth.currentUser;
     if (user == null) return 0;
-    final key = 'recipe_photo_checked_v2:${user.id}';
+    final key = _key(user.id);
     try {
       final me = await client
           .from('profiles')
@@ -55,13 +81,19 @@ class RecipePhotoAudit {
       final rows = await client
           .from('recipes')
           .select(
-            'id, title, description, image_url, image_path, '
+            'id, title, description, image_url, image_path, created_at, '
             'recipe_ingredients(name)',
           )
           .eq('home_id', homeId)
-          .not('image_url', 'is', null)
           .order('created_at', ascending: false);
 
+      bool noPhoto(dynamic r) =>
+          (r['image_path'] ?? '').toString().isEmpty &&
+          (r['image_url'] ?? '').toString().isEmpty &&
+          !(DateTime.tryParse(
+                r['created_at']?.toString() ?? '',
+              )?.isBefore(_fillSince) ??
+              true);
       final pending = [
         for (final r in rows as List)
           if ((r['image_path'] ?? '').toString().isEmpty &&
@@ -69,9 +101,35 @@ class RecipePhotoAudit {
               !checked.contains('${r['id']}|${r['image_url']}'))
             r,
       ].take(perRun);
+      final missing = [
+        for (final r in rows)
+          if (noPhoto(r) && !checked.contains('${r['id']}|none')) r,
+      ].take(perRun);
 
       final photos = RecipePhotoService(client);
       var changed = 0;
+      for (final r in missing) {
+        final found = await photos.lookup(
+          title: (r['title'] ?? '').toString(),
+          description: r['description']?.toString(),
+          ingredients: [
+            for (final i in (r['recipe_ingredients'] as List? ?? const []))
+              (i['name'] ?? '').toString(),
+          ],
+        );
+        // Sin IA o sin red: se vuelve a intentar otro día.
+        if (found.retry) break;
+        checked.add('${r['id']}|none');
+        if (found.url != null) {
+          await client
+              .from('recipes')
+              .update({'image_url': found.url})
+              .eq('id', r['id']);
+          checked.add('${r['id']}|${found.url}');
+          changed++;
+        }
+        await _store.write(key, jsonEncode(checked.toList()));
+      }
       for (final r in pending) {
         final url = r['image_url'].toString();
         final title = (r['title'] ?? '').toString();

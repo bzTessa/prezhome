@@ -70,6 +70,16 @@ const Map<FoodCategory, String> _aisleOf = {
 /// que CategoryIcons.normalize pero SIN depender de Flutter, para mantener este
 /// helper PURO). Cubre los acentos habituales del español.
 String normalizeCategoryText(String input) {
+  // Se llama muchas veces por repintado con los mismos nombres.
+  final cached = _normalizedCache[input];
+  if (cached != null) return cached;
+  if (_normalizedCache.length >= 4000) _normalizedCache.clear();
+  return _normalizedCache[input] = _normalizeCategoryText(input);
+}
+
+final Map<String, String> _normalizedCache = {};
+
+String _normalizeCategoryText(String input) {
   final lower = input.toLowerCase().trim();
   const from = 'áàäâãéèëêíìïîóòöôõúùüûñç';
   const to = 'aaaaaeeeeiiiiooooouuuunc';
