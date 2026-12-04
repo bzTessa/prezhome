@@ -229,6 +229,7 @@ const Set<String> _storeBrandTokens = {
   'ifa',
   'hiperdino',
   'condis',
+  'caprabo',
   'lidl',
   'rewe',
   'continente',
@@ -299,6 +300,16 @@ const Set<String> _optionalRelaxTokens = {
   'suave',
   'intenso',
   'dulce',
+  // Corte o tipo que cada súper llama a su manera: "lomos de merluza" son
+  // "porciones de merluza" en Mercadona; "huevos camperos", "huevos L".
+  'lomo',
+  'lomos',
+  'filete',
+  'filetes',
+  'campero',
+  'camperos',
+  'campera',
+  'camperas',
 };
 
 // Especialidades que no deben ganar a un producto estándar salvo que el usuario
@@ -1132,14 +1143,7 @@ class StoreComparisonService {
       for (final q in cleanQueries) catalogSearchWords(q).join(' '),
     ];
 
-    final catalogFuture = catalogs.isEmpty
-        ? Future<Object?>.value(const <dynamic>[])
-        : _client
-              .rpc(
-                'compare_catalog_basket',
-                params: {'p_stores': catalogs, 'p_queries': queries},
-              )
-              .then<Object?>((v) => v);
+    final catalogFuture = _catalogRows(catalogs, queries);
     final ticketsFuture = !includeTickets
         ? Future<Object?>.value(const <dynamic>[])
         : _client
@@ -1148,39 +1152,37 @@ class StoreComparisonService {
 
     final results = await Future.wait([catalogFuture, ticketsFuture]);
 
-    final rawRows = ((results[0] as List?) ?? const [])
-        .cast<Map<String, dynamic>>()
-        .toList();
-    final missingRelaxed = <(int index, String query)>[];
-    final hitIndices = {
-      for (final r in rawRows) (r['query_idx'] as num).toInt() - 1,
+    final rawRows = results[0] as List<Map<String, dynamic>>;
+
+    // Segundo pase con la consulta relajada, súper a súper: antes solo se
+    // hacía si NINGÚN súper tenía el producto, así que "espinacas frescas"
+    // se quedaba sin buscar como "espinacas" en bonÀrea porque Mercadona sí
+    // las tenía.
+    final hits = {
+      for (final r in rawRows)
+        '${r['store']}|${(r['query_idx'] as num).toInt() - 1}',
     };
+    final missingRelaxed = <(int index, String query)>[];
     for (var i = 0; i < cleanQueries.length; i++) {
-      if (!hitIndices.contains(i)) {
-        final relaxed = comparisonRelaxedQuery(cleanQueries[i]);
-        if (relaxed != null) {
-          final words = catalogSearchWords(relaxed).join(' ');
-          if (words.isNotEmpty) missingRelaxed.add((i, words));
-        }
+      if (catalogs.every((s) => hits.contains('$s|$i'))) continue;
+      final relaxed = comparisonRelaxedQuery(cleanQueries[i]);
+      if (relaxed == null) continue;
+      final words = catalogSearchWords(relaxed).join(' ');
+      if (words.isNotEmpty && words != queries[i]) {
+        missingRelaxed.add((i, words));
       }
     }
     if (catalogs.isNotEmpty && missingRelaxed.isNotEmpty) {
       try {
-        final rescueRows =
-            (await _client.rpc(
-                      'compare_catalog_basket',
-                      params: {
-                        'p_stores': catalogs,
-                        'p_queries': [for (final e in missingRelaxed) e.$2],
-                      },
-                    )
-                    as List)
-                .cast<Map<String, dynamic>>();
+        final rescueRows = await _catalogRows(catalogs, [
+          for (final e in missingRelaxed) e.$2,
+        ]);
         for (final r in rescueRows) {
           final localIdx = (r['query_idx'] as num).toInt() - 1;
-          if (localIdx >= 0 && localIdx < missingRelaxed.length) {
-            rawRows.add({...r, 'query_idx': missingRelaxed[localIdx].$1 + 1});
-          }
+          if (localIdx < 0 || localIdx >= missingRelaxed.length) continue;
+          final idx = missingRelaxed[localIdx].$1;
+          if (hits.contains('${r['store']}|$idx')) continue;
+          rawRows.add({...r, 'query_idx': idx + 1});
         }
       } catch (_) {}
     }
@@ -1243,6 +1245,48 @@ class StoreComparisonService {
     }
     return compareBaskets(list, candidates);
   }
+
+  /// Filas de `compare_catalog_basket` para [queries] en [stores], con
+  /// `query_idx` contando desde 1 sobre la lista entera.
+  ///
+  /// El servidor no devuelve más de 1000 filas por llamada y cada consulta
+  /// trae hasta 25 por súper: con 23 productos y 10 súpers salían 2349 y se
+  /// perdía todo lo del final de la lista (en todos los súpers a la vez). Se
+  /// pide en tandas que caben, en paralelo.
+  Future<List<Map<String, dynamic>>> _catalogRows(
+    List<String> stores,
+    List<String> queries,
+  ) async {
+    if (stores.isEmpty || queries.isEmpty) return [];
+    final perCall = (catalogRowsPerCall ~/ (stores.length * 25)).clamp(
+      1,
+      queries.length,
+    );
+    final parts = await Future.wait([
+      for (var start = 0; start < queries.length; start += perCall)
+        _client
+            .rpc(
+              'compare_catalog_basket',
+              params: {
+                'p_stores': stores,
+                'p_queries': queries.sublist(
+                  start,
+                  (start + perCall).clamp(0, queries.length),
+                ),
+              },
+            )
+            .then(
+              (v) => [
+                for (final r in (v as List).cast<Map<String, dynamic>>())
+                  {...r, 'query_idx': (r['query_idx'] as num).toInt() + start},
+              ],
+            ),
+    ]);
+    return [for (final p in parts) ...p];
+  }
+
+  /// Filas como mucho por llamada, por debajo del tope de 1000 del servidor.
+  static const catalogRowsPerCall = 900;
 
   Future<Map<String, Map<String, dynamic>>> _enrichMeta(
     List<Map<String, dynamic>> rows,

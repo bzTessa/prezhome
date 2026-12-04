@@ -175,9 +175,15 @@ void main() {
     expect(catalogKeyFor('gadis'), 'gadis');
     expect(catalogKeyFor('condis'), 'condis');
     expect(catalogKeyFor('hiperdino'), 'hiperdino');
+    expect(catalogKeyFor('elcorteingles'), 'elcorteingles');
+    expect(catalogKeyFor('eroski'), 'eroski');
+    expect(catalogKeyFor('caprabo'), 'caprabo');
     expect(catalogSearchOrder('gadis').first, 'gadis');
     expect(catalogSearchOrder('condis').first, 'condis');
     expect(catalogSearchOrder('hiperdino').first, 'hiperdino');
+    expect(catalogSearchOrder('elcorteingles').first, 'elcorteingles');
+    expect(catalogSearchOrder('eroski').first, 'eroski');
+    expect(catalogSearchOrder('caprabo').first, 'caprabo');
     HomeCountry.current.value = Country.of('PT');
     expect(catalogSearchOrder('auchan'), ['auchan', 'pingodoce', 'lidl_pt']);
     // "auchan" de Francia no busca en el catálogo de Portugal.
@@ -440,6 +446,9 @@ void main() {
         'gadis',
         'condis',
         'hiperdino',
+        'elcorteingles',
+        'eroski',
+        'caprabo',
       ]);
       expect(r.filteredByStore, isTrue);
     });
