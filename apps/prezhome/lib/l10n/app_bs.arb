@@ -810,6 +810,7 @@
   "phSave": "Spremi u dnevnik",
   "stkOpenError": "Nije moguće otvoriti račun",
   "stkReadError": "Nije moguće pročitati račun",
+  "stkSlow": "Račun se predugo čita. Pokušaj ponovo ili s oštrijom fotografijom.",
   "stkScanError": "Greška pri skeniranju",
   "stkPantryError": "Račun je spremljen, ali ostava nije ažurirana",
   "stkCrossed": "Precrtano s liste: {count}",

@@ -810,6 +810,7 @@
   "phSave": "Guardar no diário",
   "stkOpenError": "Não foi possível abrir o talão",
   "stkReadError": "Não foi possível ler o talão",
+  "stkSlow": "O talão está a demorar demasiado. Tenta outra vez ou com uma foto mais nítida.",
   "stkScanError": "Erro ao digitalizar",
   "stkPantryError": "O talão foi guardado, mas não foi possível atualizar a despensa",
   "stkCrossed": "{count, plural, =1{1 produto riscado da lista} other{{count} produtos riscados da lista}}",

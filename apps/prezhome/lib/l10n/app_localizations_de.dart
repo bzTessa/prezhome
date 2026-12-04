@@ -3128,6 +3128,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stkReadError => 'Kassenbon konnte nicht gelesen werden';
 
   @override
+  String get stkSlow =>
+      'Der Kassenbon dauert zu lange. Versuch es noch einmal oder mit einem schärferen Foto.';
+
+  @override
   String get stkScanError => 'Scannen fehlgeschlagen';
 
   @override

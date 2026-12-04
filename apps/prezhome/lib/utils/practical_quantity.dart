@@ -216,6 +216,9 @@ const Set<String> _processedWords = {
   'piquillo',
   'choricero',
   'cherry',
+  'picado',
+  'picada',
+  'negro',
 };
 
 /// Gramos de una pieza de [name] si es fruta o verdura que se compra suelta,
@@ -233,6 +236,57 @@ double? looseProduceGrams(String name) {
       (first.endsWith('s')
           ? _pieceGrams[first.substring(0, first.length - 1)]
           : null);
+}
+
+/// Peso aproximado de una pieza de lo que por defecto se compra a peso o en
+/// bolsa pero que también se puede contar a mano (una patata, una cabeza de
+/// ajo, una lechuga). No cambia cómo sale de la receta: solo deja elegir
+/// "Contar en" piezas o peso en la compra.
+const Map<String, double> _weighedPieceGrams = {
+  'malla de ajos': 250,
+  'cabeza de ajo': 50,
+  'cabezas de ajo': 50,
+  'ajo': 50,
+  'ajos': 50,
+  'patata': 200,
+  'patatas': 200,
+  'lechuga': 400,
+  'apio': 400,
+  'brocoli': 400,
+  'coliflor': 800,
+  'repollo': 1000,
+  'col': 1000,
+  'kiwi': 80,
+  'kiwis': 80,
+  'melocoton': 150,
+  'nectarina': 150,
+  'ciruela': 60,
+  'melon': 1500,
+  'sandia': 4000,
+  'pina': 1500,
+  'pomelo': 300,
+  'remolacha': 150,
+  'nabo': 150,
+  'chirivia': 150,
+  'alcachofa': 200,
+  'calabaza': 1500,
+  'granada': 300,
+  'papaya': 800,
+};
+
+/// Gramos de una pieza de [name] para pasar de piezas a peso y al revés:
+/// la fruta y verdura suelta y lo de [_weighedPieceGrams]. Null si no se sabe.
+double? pieceGrams(String name) {
+  final loose = looseProduceGrams(name);
+  if (loose != null) return loose;
+  final n = _normalizeName(name);
+  if (n.split(RegExp(r'[^a-z0-9]+')).any(_processedWords.contains)) {
+    return null;
+  }
+  for (final e in _weighedPieceGrams.entries) {
+    if (n == e.key || n.startsWith('${e.key} ')) return e.value;
+  }
+  return null;
 }
 
 /// Redondea [value] al múltiplo de [step] más cercano (hacia arriba a partir de
@@ -318,7 +372,7 @@ PracticalQuantity makePractical(
 
 /// Pasa una línea de la compra a piezas ([toPieces]) o a peso, cuando el
 /// hogar elige cómo contar un producto. Null si no tiene sentido (piezas de
-/// algo que no es fruta o verdura suelta).
+/// algo cuyo peso por pieza no se conoce).
 ({double quantity, String unit})? recountLine(
   String name,
   double? quantity,
@@ -326,7 +380,7 @@ PracticalQuantity makePractical(
   required bool toPieces,
 }) {
   if (quantity == null) return null;
-  final perPiece = looseProduceGrams(name);
+  final perPiece = pieceGrams(name);
   final grams = _weightInGrams(quantity, unit);
   if (toPieces) {
     if (_isPieceUnit(unit)) return (quantity: quantity, unit: unit!);
@@ -342,3 +396,30 @@ PracticalQuantity makePractical(
 
 /// ¿Es [unit] una unidad de piezas (ud, unidad, unidades)?
 bool isPieceUnit(String? unit) => _isPieceUnit(unit);
+
+/// [quantity] [unit] de [name] pasado a la unidad de un envase ('g' o 'ml'):
+/// kg → g, L → ml y, en fruta y verdura suelta, piezas → g. Null si no se
+/// puede comparar con el envase.
+double? measureInPackUnit(
+  String name,
+  double? quantity,
+  String? unit,
+  String packUnit,
+) {
+  if (quantity == null || quantity <= 0) return null;
+  final u = (unit ?? '').trim().toLowerCase();
+  if (packUnit == 'g') {
+    final grams = _weightInGrams(quantity, unit);
+    if (grams != null) return grams;
+    if (_isPieceUnit(unit)) {
+      final perPiece = pieceGrams(name);
+      return perPiece == null ? null : quantity * perPiece;
+    }
+    return null;
+  }
+  if (packUnit == 'ml') {
+    if (_volumeUnits.contains(u)) return quantity;
+    if (const {'l', 'litro', 'litros'}.contains(u)) return quantity * 1000;
+  }
+  return null;
+}

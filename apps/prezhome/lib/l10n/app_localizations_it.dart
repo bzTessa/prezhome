@@ -3136,6 +3136,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stkReadError => 'Impossibile leggere lo scontrino';
 
   @override
+  String get stkSlow =>
+      'Lo scontrino ci sta mettendo troppo. Riprova o con una foto più nitida.';
+
+  @override
   String get stkScanError => 'Errore di scansione';
 
   @override

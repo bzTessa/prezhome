@@ -3104,6 +3104,10 @@ class AppLocalizationsBs extends AppLocalizations {
   String get stkReadError => 'Nije moguće pročitati račun';
 
   @override
+  String get stkSlow =>
+      'Račun se predugo čita. Pokušaj ponovo ili s oštrijom fotografijom.';
+
+  @override
   String get stkScanError => 'Greška pri skeniranju';
 
   @override

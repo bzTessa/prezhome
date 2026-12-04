@@ -4968,6 +4968,12 @@ abstract class AppLocalizations {
   /// **'No se pudo leer el ticket'**
   String get stkReadError;
 
+  /// No description provided for @stkSlow.
+  ///
+  /// In es, this message translates to:
+  /// **'El ticket está tardando demasiado. Prueba otra vez o con una foto más nítida.'**
+  String get stkSlow;
+
   /// No description provided for @stkScanError.
   ///
   /// In es, this message translates to:

@@ -810,6 +810,7 @@
   "phSave": "Enregistrer dans le journal",
   "stkOpenError": "Impossible d'ouvrir le ticket",
   "stkReadError": "Impossible de lire le ticket",
+  "stkSlow": "Le ticket prend trop de temps. Réessaie ou avec une photo plus nette.",
   "stkScanError": "Erreur de scan",
   "stkPantryError": "Ticket enregistré, mais impossible de mettre à jour les placards",
   "stkCrossed": "{count, plural, =1{1 produit coché sur la liste} other{{count} produits cochés sur la liste}}",

@@ -810,6 +810,7 @@
   "phSave": "Salva nel diario",
   "stkOpenError": "Impossibile aprire lo scontrino",
   "stkReadError": "Impossibile leggere lo scontrino",
+  "stkSlow": "Lo scontrino ci sta mettendo troppo. Riprova o con una foto più nitida.",
   "stkScanError": "Errore di scansione",
   "stkPantryError": "Scontrino salvato, ma non è stato possibile aggiornare la dispensa",
   "stkCrossed": "{count, plural, =1{1 prodotto spuntato dalla lista} other{{count} prodotti spuntati dalla lista}}",

@@ -36,6 +36,7 @@ async function pickModels(apiKey: string): Promise<string[]> {
   try {
     const res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`,
+      { signal: AbortSignal.timeout(8000) },
     );
     if (!res.ok) return [];
     const data = await res.json();
@@ -45,7 +46,9 @@ async function pickModels(apiKey: string): Promise<string[]> {
         m.supportedGenerationMethods.includes("generateContent")
       )
       .map((m: any) => m.name as string)
-      .filter((n: string) => !n.includes("embedding") && !n.includes("aqa"));
+      .filter((n: string) =>
+        !/embedding|aqa|tts|image|live|audio|robotics|computer-use/.test(n)
+      );
     // Prioriza flash; luego los de version mas alta (heuristica por nombre).
     models.sort((a, b) => {
       const fa = a.includes("flash") ? 0 : 1;
@@ -81,6 +84,7 @@ Devuelve SOLO un objeto JSON válido (sin markdown) con esta forma:
       "name": string,        // nombre legible y corregido en español
       "category": string,    // una de: verdura, fruta, carne, pescado, lacteos, preparados, panaderia, cereales, conservas, congelados, dulces, bebidas, especias, higiene, limpieza, hogar, otros
       "quantity": number,
+      "units_per_pack": number, // unidades dentro de cada paquete (ver abajo)
       "unit_price": number,  // precio por unidad si se puede deducir, si no el total de la linea
       "total_price": number  // precio total de esa linea
     }
@@ -95,6 +99,13 @@ frutos secos; "congelados" = helados y todo lo que se vende congelado;
 pilas, bombillas, papel de aluminio. Usa "otros" solo si no encaja nada.
 El ticket puede estar en catalán u otro idioma (TRUITA = tortilla,
 XOCOLATA = chocolate, CIVADA = avena, LLET = leche): el "name" va en español.
+
+"quantity" es lo que dice el ticket (paquetes o kilos). "units_per_pack" es
+cuántas piezas iguales trae cada paquete: 2 si es una caja de 2 coulants, 4
+para un pack de 4 yogures, 12 para una docena de huevos. Ponlo solo si lo dice
+el ticket ("2U", "PACK 6", "4X125G") o si ese producto en esa tienda se vende
+siempre así (el coulant de Mercadona trae 2). Si no lo sabes, 1. A granel o
+por peso, 1.
 
 Corrige las abreviaturas a nombres legibles en "name" (aplica las correcciones
 aprendidas si encajan). Mantén el texto original en "raw_name". Si un dato no se
@@ -185,15 +196,27 @@ serveAi("scan_ticket", async (req, useCredit) => {
 
     let geminiData: any;
     let lastError = "";
-    for (const model of models) {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${geminiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: requestBody,
-        },
-      );
+    // Como mucho 3 modelos y 25 s cada uno: un ticket tardó 44 s probando
+    // modelos saturados y en el móvil parecía colgado.
+    const started = Date.now();
+    for (const model of models.slice(0, 3)) {
+      if (Date.now() - started > 45_000) break;
+      let res: Response;
+      try {
+        res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${geminiKey}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: requestBody,
+            signal: AbortSignal.timeout(25_000),
+          },
+        );
+      } catch (e) {
+        lastError = `${model}: ${e}`;
+        console.error("Gemini timeout:", lastError);
+        continue;
+      }
       if (res.ok) {
         geminiData = await res.json();
         break;

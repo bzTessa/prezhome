@@ -95,16 +95,27 @@ void main() {
       expect(pimiento.qty, 2);
     });
 
-    test('los dientes de ajo se compran por cabezas', () {
+    test('el ajo se compra en mallas, no en dientes ni cabezas', () {
       final lines = shoppingLines(const [
         PlanNeed(name: 'Diente de ajo', quantity: 8, unit: 'dientes'),
         PlanNeed(name: 'Ajo', quantity: 6, unit: 'diente'),
         PlanNeed(name: 'Ajo en polvo', quantity: 1, unit: 'cucharadita'),
       ]);
-      final heads = lines.firstWhere((l) => l.name == 'Cabeza de ajo');
-      expect(heads.qty, 2);
-      expect(heads.unit, 'ud');
+      final malla = lines.firstWhere((l) => l.name == 'Malla de ajos');
+      expect(malla.qty, 1);
+      expect(malla.unit, 'ud');
       expect(lines, hasLength(2));
+    });
+
+    test('cabezas de ajo de varias recetas: mallas enteras', () {
+      final lines = shoppingLines(const [
+        PlanNeed(name: 'Cabeza de ajo', quantity: 2, unit: 'unidad'),
+        PlanNeed(name: 'Ajo', quantity: 1, unit: 'ud'),
+        PlanNeed(name: 'Diente de ajo', quantity: 12, unit: 'dientes'),
+      ]);
+      expect(lines, hasLength(1));
+      expect(lines.single.name, 'Malla de ajos');
+      expect(lines.single.qty, 2); // 3 cabezas + 2 de dientes = 5 → 2 mallas
     });
 
     test('junta duplicados tras pasar a cantidades de súper', () {

@@ -3118,6 +3118,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stkReadError => 'Couldn\'t read the receipt';
 
   @override
+  String get stkSlow =>
+      'The receipt is taking too long. Try again or with a sharper photo.';
+
+  @override
   String get stkScanError => 'Scan failed';
 
   @override

@@ -3133,6 +3133,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stkReadError => 'No se pudo leer el ticket';
 
   @override
+  String get stkSlow =>
+      'El ticket está tardando demasiado. Prueba otra vez o con una foto más nítida.';
+
+  @override
   String get stkScanError => 'Error al escanear';
 
   @override

@@ -810,6 +810,7 @@
   "phSave": "Im Tagebuch speichern",
   "stkOpenError": "Kassenbon konnte nicht geöffnet werden",
   "stkReadError": "Kassenbon konnte nicht gelesen werden",
+  "stkSlow": "Der Kassenbon dauert zu lange. Versuch es noch einmal oder mit einem schärferen Foto.",
   "stkScanError": "Scannen fehlgeschlagen",
   "stkPantryError": "Kassenbon gespeichert, aber der Vorrat konnte nicht aktualisiert werden",
   "stkCrossed": "{count, plural, =1{1 Produkt von der Liste abgehakt} other{{count} Produkte von der Liste abgehakt}}",

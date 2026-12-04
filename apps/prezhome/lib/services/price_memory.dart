@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'home_country.dart';
 
 import '../utils/approx_price.dart';
+import '../utils/practical_quantity.dart';
 import '../widgets/food_category_icon.dart';
 
 /// Precio conocido de un producto (aprendido de los tickets del hogar).
@@ -256,14 +257,36 @@ class PriceMemory {
   /// precio del ticket es por paquete: se multiplica por la cantidad solo en
   /// unidades contables; en g/ml/kg cuenta un paquete. Sin precio de ticket usa
   /// [ApproxPrice]. Las líneas sin precio, o con uno absurdo, no suman.
+  ///
+  /// Con [packOf] (lo que trae el envase cuyo precio se guardó: la malla de
+  /// 1 kg de tomates a 1,99 €) el precio se reparte por peso, así que 2
+  /// tomates, 240 g o "1 × 1 kg" dan precios coherentes entre sí.
   static CostEstimate estimateCost(
     List<({String name, double? quantity, String? unit})> items,
-    Map<String, ProductPrice> prices,
-  ) {
+    Map<String, ProductPrice> prices, {
+    ({double size, String unit})? Function(String name)? packOf,
+  }) {
     double total = 0;
     var priced = 0;
     for (final it in items) {
       final real = prices[keyFor(it.name)]?.bestPrice;
+      final pack = packOf?.call(it.name);
+      if (real != null && pack != null && pack.size > 0) {
+        final base = measureInPackUnit(
+          it.name,
+          it.quantity,
+          it.unit,
+          pack.unit,
+        );
+        if (base != null) {
+          final cost = real * base / pack.size;
+          if (cost > 0 && cost <= _maxLineCost) {
+            total += cost;
+            priced++;
+          }
+          continue;
+        }
+      }
       final countable = _countableUnits.contains(
         (it.unit ?? '').trim().toLowerCase(),
       );

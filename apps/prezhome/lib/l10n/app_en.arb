@@ -810,6 +810,7 @@
   "phSave": "Save to diary",
   "stkOpenError": "Couldn't open the receipt",
   "stkReadError": "Couldn't read the receipt",
+  "stkSlow": "The receipt is taking too long. Try again or with a sharper photo.",
   "stkScanError": "Scan failed",
   "stkPantryError": "The receipt was saved, but the pantry couldn't be updated",
   "stkCrossed": "{count, plural, =1{1 item ticked off the list} other{{count} items ticked off the list}}",
