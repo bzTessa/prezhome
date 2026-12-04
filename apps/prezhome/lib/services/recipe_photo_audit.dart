@@ -37,7 +37,7 @@ class RecipePhotoAudit {
   static Future<int> _run(SupabaseClient client) async {
     final user = client.auth.currentUser;
     if (user == null) return 0;
-    final key = 'recipe_photo_checked_v1:${user.id}';
+    final key = 'recipe_photo_checked_v2:${user.id}';
     try {
       final me = await client
           .from('profiles')

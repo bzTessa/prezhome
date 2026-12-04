@@ -142,6 +142,44 @@ async function inline(url: string): Promise<unknown | null> {
 }
 
 /**
+ * ¿La foto que ya tiene la receta es de verdad este plato? Pregunta de sí o
+ * no, aparte de [chooseDishPhoto]: con una sola foto, "elige la mejor" casi
+ * siempre elegía esa (unos pimientos de Padrón pasaron por "Garbanzos con
+ * espinacas y jamón"). Primero dice qué ve y luego si casa, así no se deja
+ * llevar por el título. null si Gemini no ha podido mirarla.
+ */
+export async function isDishPhoto(
+  key: string,
+  dish: Dish,
+  thumb: string,
+): Promise<boolean | null> {
+  const img = await inline(thumb);
+  if (!img) return null;
+  const out = await askJson(key, [
+    {
+      text: `Eres editor de fotos de una app de recetas y revisas una foto
+que se puso sola a esta receta. Sé estricto.
+${describe(dish)}
+
+1. Di qué comida se ve en la foto, sin mirar el título (p. ej. "pimientos
+   fritos en cazuela", "ensalada César").
+2. Decide si es ESTE plato: mismo tipo de plato y se ve su ingrediente
+   principal o base (en "Garbanzos con espinacas" tienen que verse
+   garbanzos). Otro plato que solo comparte un ingrediente o el estilo
+   (tapa, cazuela, guiso) NO vale. Animales, personas, envases o ingredientes
+   crudos sueltos tampoco.
+Si dudas, no vale: es mejor un dibujo que una foto equivocada.`,
+    },
+    img,
+    {
+      text: `Devuelve SOLO JSON: {"seen": "<qué se ve, 3 a 6 palabras>", "match": true o false}`,
+    },
+  ]);
+  if (out == null || typeof out.match !== "boolean") return null;
+  return out.match;
+}
+
+/**
  * Índice (en [thumbs]) de la foto que muestra el plato, -1 si ninguna, null si
  * Gemini no ha podido mirarlas. [thumbs] son URLs pequeñas (~400 px).
  */
