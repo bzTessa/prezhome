@@ -3118,6 +3118,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stkReadError => 'Couldn\'t read the receipt';
 
   @override
+  String get stkSlow =>
+      'The receipt is taking too long. Try again or with a sharper photo.';
+
+  @override
   String get stkScanError => 'Scan failed';
 
   @override
@@ -4034,7 +4038,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bcNotFound =>
-      'That code isn\'t on Open Food Facts. You can add it by hand.';
+      'I don\'t know that code. Look it up in the store or type it: next time I\'ll recognise it.';
 
   @override
   String get bcTitle => 'Scan barcode';

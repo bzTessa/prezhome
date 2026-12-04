@@ -3134,6 +3134,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get stkReadError => 'Não foi possível ler o talão';
 
   @override
+  String get stkSlow =>
+      'O talão está a demorar demasiado. Tenta outra vez ou com uma foto mais nítida.';
+
+  @override
   String get stkScanError => 'Erro ao digitalizar';
 
   @override
@@ -4044,7 +4048,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get bcNotFound =>
-      'Não encontrei esse código no Open Food Facts. Podes adicioná-lo à mão.';
+      'Não conheço esse código. Procura-o no supermercado ou escreve-o: da próxima vez vou reconhecê-lo.';
 
   @override
   String get bcTitle => 'Ler código';

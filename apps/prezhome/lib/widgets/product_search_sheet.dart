@@ -78,7 +78,11 @@ class _ProductSearchSheetState extends State<ProductSearchSheet> {
     final q = _controller.text.trim();
     if (q.length < 2) return;
     setState(() => _loading = true);
-    final r = await widget.service.search(q, supermarketKey: _selectedStore);
+    final r = onlyStore(
+      q,
+      await widget.service.search(q, supermarketKey: _selectedStore),
+      _selectedStore,
+    );
     if (!mounted) return;
     setState(() {
       _result = r;
@@ -456,4 +460,22 @@ class _ProductTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Con un súper elegido en los filtros, solo sus productos si su catálogo
+/// tiene lo buscado (antes, con "Lidl", salían mezclados los de bonÀrea). Si
+/// no lo tiene, se deja todo y la hoja avisa de que son de otros súper.
+ProductSearchResult onlyStore(
+  String query,
+  ProductSearchResult result,
+  String? store,
+) {
+  final key = catalogKeyFor(store);
+  if (key == null) return result;
+  final own = [
+    for (final p in result.products)
+      if (p.store == key) p,
+  ];
+  if (!own.any((p) => isProductFor(query, p))) return result;
+  return ProductSearchResult(own, filteredByStore: true);
 }

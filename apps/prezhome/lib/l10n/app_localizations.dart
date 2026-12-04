@@ -4968,6 +4968,12 @@ abstract class AppLocalizations {
   /// **'No se pudo leer el ticket'**
   String get stkReadError;
 
+  /// No description provided for @stkSlow.
+  ///
+  /// In es, this message translates to:
+  /// **'El ticket está tardando demasiado. Prueba otra vez o con una foto más nítida.'**
+  String get stkSlow;
+
   /// No description provided for @stkScanError.
   ///
   /// In es, this message translates to:
@@ -6339,7 +6345,7 @@ abstract class AppLocalizations {
   /// No description provided for @bcNotFound.
   ///
   /// In es, this message translates to:
-  /// **'No encontré ese código en Open Food Facts, puedes añadirlo a mano.'**
+  /// **'No conozco ese código. Búscalo en el súper o escríbelo: la próxima vez lo reconoceré.'**
   String get bcNotFound;
 
   /// No description provided for @bcTitle.

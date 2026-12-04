@@ -200,14 +200,48 @@ List<({String name, double? qty, String? unit})> shoppingLines(
       merged[key] = (name: prev.name, qty: q, unit: prev.unit);
     }
   }
-  // El ajo se compra por cabezas (unos 10 dientes), no "14 dientes".
-  return [
-    for (final l in merged.values)
-      if (garlicHeads(l.name, l.qty, l.unit) case final heads?)
-        (name: 'Cabeza de ajo', qty: heads, unit: 'ud')
-      else
-        l,
-  ];
+  // El ajo no se compra por dientes ni por cabezas sueltas: en el súper va
+  // en mallas (unas 3 cabezas). Dientes y cabezas de todas las recetas se
+  // juntan en mallas enteras.
+  double? heads;
+  final out = <({String name, double? qty, String? unit})>[];
+  for (final l in merged.values) {
+    final h =
+        garlicHeads(l.name, l.qty, l.unit) ??
+        _garlicHeadUnits(l.name, l.qty, l.unit);
+    if (h == null) {
+      out.add(l);
+    } else {
+      heads = (heads ?? 0) + h;
+    }
+  }
+  if (heads != null) {
+    final mallas = (heads / garlicHeadsPerMesh).ceilToDouble();
+    out.add((name: 'Malla de ajos', qty: mallas < 1 ? 1 : mallas, unit: 'ud'));
+  }
+  return out;
+}
+
+/// Cabezas de ajo que trae una malla del súper.
+const double garlicHeadsPerMesh = 3;
+
+/// Cabezas de ajo si [name] son cabezas ("Cabeza de ajo" 1 ud, "Ajo" 2
+/// cabezas, "Ajos" 1 ud), o null. El ajo en polvo, picado o negro no cuenta.
+double? _garlicHeadUnits(String name, double? quantity, String? unit) {
+  if (quantity == null) return null;
+  final n = CategoryIcons.normalize(name);
+  final u = (unit ?? '').trim().toLowerCase();
+  if (RegExp(
+    r'\b(polvo|picado|picada|negro|tierno|tiernos|granulado)\b',
+  ).hasMatch(n)) {
+    return null;
+  }
+  final pieceUnit = const {'', 'ud', 'uds', 'unidad', 'unidades'}.contains(u);
+  if (RegExp(r'^cabezas? de ajos?$').hasMatch(n) && pieceUnit) return quantity;
+  if (RegExp(r'^ajos?$').hasMatch(n) && (pieceUnit || u.startsWith('cabeza'))) {
+    return quantity;
+  }
+  return null;
 }
 
 /// Cabezas de ajo para [quantity] dientes (unos 10 por cabeza), o null si

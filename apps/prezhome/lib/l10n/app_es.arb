@@ -1931,6 +1931,7 @@
   "phSave": "Guardar en el diario",
   "stkOpenError": "No se pudo abrir el ticket",
   "stkReadError": "No se pudo leer el ticket",
+  "stkSlow": "El ticket está tardando demasiado. Prueba otra vez o con una foto más nítida.",
   "stkScanError": "Error al escanear",
   "stkPantryError": "El ticket se guardó, pero no se pudo actualizar la despensa",
   "stkCrossed": "{count, plural, =1{1 producto tachado de la lista} other{{count} productos tachados de la lista}}",
@@ -2416,7 +2417,7 @@
       }
     }
   },
-  "bcNotFound": "No encontré ese código en Open Food Facts, puedes añadirlo a mano.",
+  "bcNotFound": "No conozco ese código. Búscalo en el súper o escríbelo: la próxima vez lo reconoceré.",
   "bcTitle": "Escanear código",
   "bcSearching": "Buscando el producto…",
   "bcNoPermission": "Necesito permiso para usar la cámara y poder escanear el código. Puedes concederlo en los ajustes del teléfono.",

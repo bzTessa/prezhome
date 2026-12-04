@@ -3133,6 +3133,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stkReadError => 'No se pudo leer el ticket';
 
   @override
+  String get stkSlow =>
+      'El ticket está tardando demasiado. Prueba otra vez o con una foto más nítida.';
+
+  @override
   String get stkScanError => 'Error al escanear';
 
   @override
@@ -4042,7 +4046,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bcNotFound =>
-      'No encontré ese código en Open Food Facts, puedes añadirlo a mano.';
+      'No conozco ese código. Búscalo en el súper o escríbelo: la próxima vez lo reconoceré.';
 
   @override
   String get bcTitle => 'Escanear código';

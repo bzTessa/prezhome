@@ -3104,6 +3104,10 @@ class AppLocalizationsBs extends AppLocalizations {
   String get stkReadError => 'Nije moguće pročitati račun';
 
   @override
+  String get stkSlow =>
+      'Račun se predugo čita. Pokušaj ponovo ili s oštrijom fotografijom.';
+
+  @override
   String get stkScanError => 'Greška pri skeniranju';
 
   @override
@@ -3986,7 +3990,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get bcNotFound =>
-      'Taj kod nije na Open Food Facts. Možeš ga dodati ručno.';
+      'Ne poznajem taj kod. Potraži ga u trgovini ili ga upiši: sljedeći put ću ga prepoznati.';
 
   @override
   String get bcTitle => 'Skeniraj kod';

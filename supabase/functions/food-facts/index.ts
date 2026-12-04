@@ -186,11 +186,32 @@ function categoryHintFrom(
 // producto. Degrada SIEMPRE a { found: false } (status != 1, producto ausente,
 // red caída o excepción): nunca lanza. Prefiere product_name_es sobre
 // product_name. Mapea al MISMO shape FoodFacts, añadiendo barcode y categoryHint.
+// Lo que no es comida (desodorante, toallitas, bolsas) no está en Open Food
+// Facts sino en sus bases hermanas: se prueban en orden.
+const BARCODE_HOSTS = [
+  "world.openfoodfacts.org",
+  "world.openbeautyfacts.org",
+  "world.openproductsfacts.org",
+];
+
 async function lookupByBarcode(barcode: string): Promise<FoodFacts> {
+  for (const host of BARCODE_HOSTS) {
+    const facts = await lookupByBarcodeIn(host, barcode);
+    if (facts.found) return facts;
+  }
+  return { found: false };
+}
+
+async function lookupByBarcodeIn(
+  host: string,
+  barcode: string,
+): Promise<FoodFacts> {
   try {
     const fields = [
       "product_name",
       "product_name_es",
+      "generic_name_es",
+      "generic_name",
       "brands",
       "quantity",
       "product_quantity",
@@ -203,8 +224,11 @@ async function lookupByBarcode(barcode: string): Promise<FoodFacts> {
       "image_front_small_url",
     ].join(",");
     const url =
-      `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(barcode)}.json?fields=${fields}`;
-    const res = await fetch(url, { headers: { "User-Agent": OFF_UA } });
+      `https://${host}/api/v2/product/${encodeURIComponent(barcode)}.json?fields=${fields}`;
+    const res = await fetch(url, {
+      headers: { "User-Agent": OFF_UA },
+      signal: AbortSignal.timeout(8000),
+    });
     if (!res.ok) return { found: false };
     const data = await res.json();
     if (data?.status !== 1 || !data?.product) return { found: false };
@@ -215,9 +239,14 @@ async function lookupByBarcode(barcode: string): Promise<FoodFacts> {
       ? p.product_name_es.trim()
       : "";
     const name = typeof p.product_name === "string" ? p.product_name.trim() : "";
+    const generic = [p.generic_name_es, p.generic_name]
+      .find((v) => typeof v === "string" && v.trim() !== "")
+      ?.trim() ?? "";
+    // Sin ningún nombre no sirve para el alta: se prueba la siguiente base.
+    if (!nameEs && !name && !generic) return { found: false };
     return {
       found: true,
-      productName: nameEs || name,
+      productName: nameEs || name || generic,
       brand: typeof p.brands === "string" ? p.brands : "",
       packageQuantity: num(p.product_quantity),
       packageUnit: typeof p.product_quantity_unit === "string"

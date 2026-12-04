@@ -12,9 +12,11 @@ import 'models/shopping_list_item.dart';
 import 'services/count_prefs.dart';
 import 'services/offline_provider.dart';
 import 'services/price_memory.dart';
+import 'services/product_photo_resolver.dart';
 import 'services/shopping_checkout.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
+import 'utils/offline_actions.dart';
 import 'utils/shopping_display.dart';
 import 'utils/ticket_date.dart';
 import 'utils/ticket_reconcile.dart';
@@ -200,10 +202,17 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
       final base64Image = base64Encode(bytes);
       final mime = file.mimeType ?? 'image/jpeg';
 
-      final res = await _client.functions.invoke(
-        'scan-ticket',
-        body: {'image_base64': base64Image, 'mime_type': mime},
-      );
+      // El servidor corta a los ~50 s; aquí un poco más por la subida. Sin
+      // tope, si la red se quedaba colgada la pantalla seguía "leyendo".
+      final res = await _client.functions
+          .invoke(
+            'scan-ticket',
+            body: {'image_base64': base64Image, 'mime_type': mime},
+          )
+          .timeout(
+            const Duration(seconds: 75),
+            onTimeout: () => throw l.stkSlow,
+          );
 
       final data = res.data;
       if (data is Map && data['ticket'] is Map) {
@@ -245,6 +254,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
             category: s(m['category']),
             quantity: s(m['quantity']),
             totalPrice: s(m['total_price']),
+            unitsPerPack: ticketUnitsPerPack(m['units_per_pack']),
           ),
         );
       }
@@ -476,6 +486,10 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
               it.category == FoodCategory.hogar
           ? 'hogar'
           : 'comida';
+      // Cajas con varias unidades (2 coulants por caja): en casa se cuentan
+      // las unidades, no las cajas.
+      final units = it.unitsPerPack;
+      if (units > 1 && qty == qty.roundToDouble()) finalQty = qty * units;
       if (matched != null) {
         imageUrl = matched.imageUrl;
         itemType = matched.itemType;
@@ -504,13 +518,47 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
       );
       addedNames.add(name);
     }
+    final created = <({String id, String name})>[];
     for (final item in toAdd) {
-      await checkout.addToPantry(item, homeId: hid);
+      final change = await checkout.addToPantry(item, homeId: hid);
+      if (change.created && item.imageUrl == null) {
+        created.add((id: change.inventoryId, name: item.name));
+      }
     }
+    // Lo nuevo del ticket sale con foto del súper sin tener que buscarla a
+    // mano (antes solo la llevaba lo que venía de la lista). En segundo plano.
+    if (created.isNotEmpty) unawaited(_fillPantryPhotos(hid, created));
     if (addedNames.isNotEmpty) {
       await RecentCheckoutStore().record(addedNames);
     }
     unawaited(OfflineProvider.instance.inventory.tryDrain(force: true));
+  }
+
+  Future<void> _fillPantryPhotos(
+    String homeId,
+    List<({String id, String name})> rows,
+  ) async {
+    final resolver = ProductPhotoResolver(_client);
+    final repo = OfflineProvider.instance.inventory;
+    var seq = 0;
+    for (final r in rows) {
+      if (isLocalId(r.id)) continue;
+      try {
+        final url = await resolver.photoFor(homeId: homeId, name: r.name);
+        if (url == null) continue;
+        await repo.applyLocalWrite(
+          buildUpdateOp(
+            table: kInventoryTable,
+            id: r.id,
+            changes: {'image_url': url},
+            nowMillis: DateTime.now().millisecondsSinceEpoch,
+            seq: seq++,
+          ),
+        );
+      } catch (_) {
+        // Sin foto se queda la ilustración; se puede elegir a mano.
+      }
+    }
   }
 
   @override
@@ -919,6 +967,10 @@ FoodCategory guessTicketCategory(
 
 class _ItemRow {
   final String rawName;
+
+  /// Unidades dentro de cada paquete (2 coulants por caja): En casa guarda
+  /// paquetes × unidades. 1 si el ticket no lo dice.
+  final int unitsPerPack;
   final TextEditingController name;
   FoodCategory category;
   final TextEditingController quantity;
@@ -926,6 +978,7 @@ class _ItemRow {
 
   _ItemRow({
     this.rawName = '',
+    this.unitsPerPack = 1,
     String name = '',
     String category = '',
     String quantity = '1',
@@ -940,4 +993,12 @@ class _ItemRow {
     quantity.dispose();
     totalPrice.dispose();
   }
+}
+
+/// Unidades por paquete que devuelve la lectura del ticket (entero entre 1 y
+/// 24; cualquier otra cosa cuenta como 1).
+int ticketUnitsPerPack(Object? raw) {
+  final n = raw is num ? raw : num.tryParse(raw?.toString() ?? '');
+  if (n == null || n != n.roundToDouble() || n < 1 || n > 24) return 1;
+  return n.toInt();
 }

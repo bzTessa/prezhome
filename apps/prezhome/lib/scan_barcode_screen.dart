@@ -5,9 +5,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'add_inventory_item_screen.dart';
 import 'models/inventory_item.dart';
+import 'services/barcode_memory.dart';
 import 'services/food_facts_service.dart';
 import 'services/inventory_prefill.dart';
 import 'services/product_search_service.dart';
+import 'services/shelf_life.dart';
 import 'theme/app_theme.dart';
 
 /// Pantalla de ESCANEO de código de barras para añadir un producto a la
@@ -65,12 +67,25 @@ class _ScanBarcodeScreenState extends State<ScanBarcodeScreen> {
     if (!mounted) return;
     setState(() => _loading = true);
 
-    final facts = await FoodFactsService(
-      Supabase.instance.client,
-    ).lookupByBarcode(code);
+    final memory = BarcodeMemory(Supabase.instance.client);
+    // 1. Lo que el hogar ya apuntó con este código (manda sobre todo).
+    final known = await memory.nameFor(code);
     if (!mounted) return;
-
-    var prefill = inventoryPrefillFromFoodFacts(facts);
+    var prefill = known == null
+        ? null
+        : InventoryPrefill(
+            name: known,
+            category: ShelfLife.suggestLocation(known),
+            location: ShelfLife.suggestLocation(known),
+          );
+    // 2. Open Food Facts y sus bases hermanas.
+    if (prefill == null) {
+      final facts = await FoodFactsService(
+        Supabase.instance.client,
+      ).lookupByBarcode(code);
+      if (!mounted) return;
+      prefill = inventoryPrefillFromFoodFacts(facts);
+    }
     if (prefill == null) {
       // Lo que OFF no conoce puede estar en el catálogo de un súper (Lidl
       // publica el código de barras de sus productos).
@@ -78,25 +93,27 @@ class _ScanBarcodeScreenState extends State<ScanBarcodeScreen> {
       if (!mounted) return;
       if (product != null) prefill = inventoryPrefillFromCatalog(product);
     }
-    if (prefill != null) {
-      // OFF encontró el producto: abrimos el formulario precargado. El item
-      // construido burbujea hasta InventoryScreen vía pushReplacement (que
-      // propaga el resultado de la pantalla de alta al push<InventoryItem> de
-      // InventoryScreen).
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute<InventoryItem>(
-          builder: (_) => AddInventoryItemScreen(prefill: prefill),
-        ),
-      );
-    } else {
+    if (prefill == null) {
       // No encontrado: alta manual con un aviso amable (nunca un error duro).
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => const AddInventoryItemScreen()),
-      );
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(context.l.bcNotFound)));
     }
+    // El formulario se abre ENCIMA y lo que devuelve se pasa a quien abrió el
+    // escáner. Antes era pushReplacement: el resultado del alta se perdía (el
+    // push original ya había terminado con null) y "Aceptar" no guardaba nada.
+    final item = await Navigator.of(context).push<InventoryItem>(
+      MaterialPageRoute<InventoryItem>(
+        builder: (_) => AddInventoryItemScreen(prefill: prefill),
+      ),
+    );
+    // Lo que se guarda queda asociado al código: la próxima vez sale solo,
+    // aunque ninguna base lo conozca.
+    if (item != null && item.name.trim().isNotEmpty) {
+      await memory.remember(code, item.name.trim());
+    }
+    if (!mounted) return;
+    Navigator.of(context).pop(item);
   }
 
   @override

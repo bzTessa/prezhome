@@ -3136,6 +3136,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stkReadError => 'Impossibile leggere lo scontrino';
 
   @override
+  String get stkSlow =>
+      'Lo scontrino ci sta mettendo troppo. Riprova o con una foto più nitida.';
+
+  @override
   String get stkScanError => 'Errore di scansione';
 
   @override
@@ -4044,7 +4048,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bcNotFound =>
-      'Codice non trovato su Open Food Facts. Puoi aggiungerlo a mano.';
+      'Non conosco questo codice. Cercalo nel supermercato o scrivilo: la prossima volta lo riconoscerò.';
 
   @override
   String get bcTitle => 'Scansiona codice';

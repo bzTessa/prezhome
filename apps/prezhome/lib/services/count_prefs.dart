@@ -63,6 +63,40 @@ class CountPrefs {
     customPacks = {...customPacks, key(name): pack};
   }
 
+  /// Recuerda lo que trae el envase del producto elegido en el súper (la
+  /// malla de 1 kg de tomates) para repartir su precio por peso, sin cambiar
+  /// cómo se cuenta: si el hogar no eligió nada, la fruta suelta sigue en
+  /// piezas y lo demás en envases.
+  Future<void> rememberPack(
+    String homeId,
+    String name,
+    PackMeasure pack, {
+    required bool loose,
+  }) async {
+    try {
+      final row = await _client
+          .from('product_count_prefs')
+          .select('mode')
+          .eq('home_id', homeId)
+          .eq('name_normalized', key(name))
+          .maybeSingle();
+      final mode =
+          row?['mode'] as String? ??
+          (loose ? CountMode.piece.name : CountMode.pack.name);
+      await _client.from('product_count_prefs').upsert({
+        'home_id': homeId,
+        'name_normalized': key(name),
+        'mode': mode,
+        'pack_size': pack.size,
+        'pack_unit': pack.unit,
+        'updated_at': DateTime.now().toUtc().toIso8601String(),
+      });
+      customPacks = {...customPacks, key(name): pack};
+    } catch (_) {
+      // best-effort: sin envase, el precio se cuenta como antes.
+    }
+  }
+
   /// Envases guardados del hogar, por nombre normalizado y en orden.
   Future<List<({String key, PackMeasure pack})>> packs(String homeId) async {
     final rows = await _client

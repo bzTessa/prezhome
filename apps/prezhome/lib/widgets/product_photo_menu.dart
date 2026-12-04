@@ -4,9 +4,12 @@ import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../services/food_photo_service.dart';
+import '../services/count_prefs.dart';
 import '../services/price_memory.dart';
+import '../services/product_search_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/friendly_error.dart';
+import '../utils/practical_quantity.dart';
 import '../utils/shopping_display.dart';
 import 'product_search_sheet.dart';
 
@@ -81,9 +84,8 @@ Future<String?> pickProductPhoto(
         url = product?.imageUrl;
         if (url == null) return null;
         // El precio del producto elegido pasa a ser el "≈" de ese alimento.
-        if (product?.price case final price?) {
-          await PriceMemory(client).rememberCatalogPrice(homeId, name, price);
-        }
+        if (product != null)
+          await rememberChosenProduct(client, homeId, name, product);
       default:
         return null;
     }
@@ -104,3 +106,48 @@ Future<String?> pickProductPhoto(
     return null;
   }
 }
+
+/// Precio y envase del producto elegido en el súper: el "≈" de ese alimento
+/// pasa a ser su precio, repartido por lo que trae el envase (la malla de
+/// 1 kg a 1,99 € son 0,24 € por tomate). Si el catálogo da precio por kg o
+/// litro (a granel), se guarda ese.
+Future<void> rememberChosenProduct(
+  SupabaseClient client,
+  String homeId,
+  String name,
+  SupermarketProduct product,
+) async {
+  final perUnit = product.unitPrice;
+  final byWeight = switch ((product.unit ?? '').toLowerCase()) {
+    'kg' => (size: 1000.0, unit: 'g'),
+    'l' => (size: 1000.0, unit: 'ml'),
+    _ => null,
+  };
+  final measure =
+      parsePackageQuantity(product.quantity) ??
+      parsePackageQuantity(product.name);
+  final pack = measure == null ? null : packMeasureOf(measure);
+  // Sin medida del envase pero con €/kg (a granel): se cuenta por kilo.
+  final useWeight = pack == null && byWeight != null && perUnit != null;
+  final price = useWeight ? perUnit : product.price;
+  if (price == null) return;
+  await PriceMemory(client).rememberCatalogPrice(homeId, name, price);
+  // Solo para lo que se cuenta en piezas o a peso (fruta, verdura, a
+  // granel): ahí el precio se reparte por kilo. Un envase de 2 coulants
+  // guardado como 180 g haría que En casa contara gramos en vez de coulants.
+  final chosen = useWeight ? byWeight : pack;
+  if (chosen == null || (!useWeight && pieceGrams(name) == null)) return;
+  await CountPrefs(
+    client,
+  ).rememberPack(homeId, name, chosen, loose: looseProduceGrams(name) != null);
+}
+
+/// 1 kg → 1000 g, 1,5 litros → 1500 ml.
+PackMeasure? packMeasureOf(({double quantity, String unit}) m) =>
+    switch (m.unit) {
+      'g' => (size: m.quantity, unit: 'g'),
+      'kg' => (size: m.quantity * 1000, unit: 'g'),
+      'ml' => (size: m.quantity, unit: 'ml'),
+      'litros' => (size: m.quantity * 1000, unit: 'ml'),
+      _ => null,
+    };

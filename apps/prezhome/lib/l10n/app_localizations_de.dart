@@ -3128,6 +3128,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stkReadError => 'Kassenbon konnte nicht gelesen werden';
 
   @override
+  String get stkSlow =>
+      'Der Kassenbon dauert zu lange. Versuch es noch einmal oder mit einem schärferen Foto.';
+
+  @override
   String get stkScanError => 'Scannen fehlgeschlagen';
 
   @override
@@ -4038,7 +4042,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bcNotFound =>
-      'Diesen Code gibt es nicht bei Open Food Facts. Du kannst ihn von Hand hinzufügen.';
+      'Diesen Code kenne ich nicht. Such ihn im Supermarkt oder tipp ihn ein: Beim nächsten Mal erkenne ich ihn.';
 
   @override
   String get bcTitle => 'Code scannen';

@@ -983,7 +983,6 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     var sheetQty = item.quantity;
     final cleanName = shoppingCleanName(item.name);
     final aisle = item.category ?? defaultCategoryFor(item.name);
-    final price = _linePrice(item);
     final countOpts = _countOptionsFor(item);
     final currentCount = _currentCountMode(item);
 
@@ -997,6 +996,15 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) {
+          // El precio sigue a la cantidad que se va eligiendo con +/−.
+          final price = _linePrice(
+            sheetQty == item.quantity
+                ? item
+                : ShoppingListItem.fromMap({
+                    ...item.toCacheMap(),
+                    'quantity': sheetQty,
+                  }),
+          );
           final sheetQtyLabel = shoppingQtyLabel(
             sheetQty,
             item.unit,
@@ -1107,7 +1115,29 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(cleanName, style: AppTextStyles.title),
+                            // Tocar el nombre lo cambia: "Cabeza de ajo"
+                            // puede pasar a "Ajos" sin borrar la fila.
+                            InkWell(
+                              onTap: () => Navigator.of(ctx).pop('rename'),
+                              borderRadius: BorderRadius.circular(8),
+                              child: Row(
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      cleanName,
+                                      style: AppTextStyles.title,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Icon(
+                                    Icons.edit_outlined,
+                                    size: 18,
+                                    color: AppColors.inkMuted,
+                                    semanticLabel: ctx.l.rename,
+                                  ),
+                                ],
+                              ),
+                            ),
                             const SizedBox(height: 2),
                             Text(
                               [aisle, ?price].join(' · '),
@@ -1267,14 +1297,74 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         await _setCountMode(item, CountMode.weight);
       case 'packsize':
         await _editPackSize(item);
+      case 'rename':
+        await _rename(item);
+    }
+  }
+
+  /// Cambia el nombre de una fila ya en la lista.
+  Future<void> _rename(ShoppingListItem item) async {
+    final id = item.id;
+    if (id == null) return;
+    final controller = TextEditingController(
+      text: shoppingCleanName(item.name),
+    );
+    final name = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        backgroundColor: AppColors.cream,
+        title: Text(ctx.l.rename),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(labelText: ctx.l.name),
+          onSubmitted: (v) => Navigator.of(ctx).pop(v),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(ctx.l.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(controller.text),
+            child: Text(ctx.l.save),
+          ),
+        ],
+      ),
+    );
+    final clean = name?.trim() ?? '';
+    if (clean.isEmpty || clean == shoppingCleanName(item.name) || !mounted) {
+      return;
+    }
+    try {
+      await _repo.applyLocalWrite(
+        buildUpdateOp(
+          table: kShoppingTable,
+          id: id,
+          changes: {'name': clean},
+          nowMillis: DateTime.now().millisecondsSinceEpoch,
+          seq: _nextSeq(),
+        ),
+      );
+      await _reload();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(friendlyError(e, context.l.couldNotUpdate))),
+      );
     }
   }
 
   List<(CountMode, String)> _countOptionsFor(ShoppingListItem item) {
     if (item.quantity == null || isCondiment(item.name)) return const [];
-    final canPiece = looseProduceGrams(item.name) != null;
+    // Cualquier cosa con peso por pieza conocido (fruta, patatas, ajos,
+    // lechuga…) se puede contar en piezas o a peso.
+    final perPiece = pieceGrams(item.name) != null;
+    final canPiece = perPiece || isPieceUnit(item.unit);
     final canWeight =
-        isMeasureUnit(item.unit) || (canPiece && isPieceUnit(item.unit));
+        isMeasureUnit(item.unit) || (perPiece && isPieceUnit(item.unit));
     final canPack =
         canWeight &&
         (catalogKeyFor(_superKeys.isEmpty ? null : _superKeys.first) != null ||
@@ -2479,10 +2569,14 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   /// conocemos ningún precio.
   CostEstimate? _estimate(List<ShoppingListItem> pendientes) {
     if (pendientes.isEmpty) return null;
-    final est = PriceMemory.estimateCost([
-      for (final i in pendientes)
-        (name: i.name, quantity: i.quantity, unit: i.unit),
-    ], _prices);
+    final est = PriceMemory.estimateCost(
+      [
+        for (final i in pendientes)
+          (name: i.name, quantity: i.boughtQuantity, unit: i.unit),
+      ],
+      _prices,
+      packOf: CountPrefs.customPackOf,
+    );
     return est.priced == 0 ? null : est;
   }
 
@@ -3217,9 +3311,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   /// Precio estimado de la línea (tickets o aproximado), si se conoce.
   String? _linePrice(ShoppingListItem item) {
     if (!_view.showPrices) return null;
-    final est = PriceMemory.estimateCost([
-      (name: item.name, quantity: item.boughtQuantity, unit: item.unit),
-    ], _prices);
+    final est = PriceMemory.estimateCost(
+      [(name: item.name, quantity: item.boughtQuantity, unit: item.unit)],
+      _prices,
+      packOf: CountPrefs.customPackOf,
+    );
     return est.priced == 0 ? null : '≈ ${money(est.total)}';
   }
 
