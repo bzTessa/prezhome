@@ -41,6 +41,10 @@ void main() {
         comparisonSearchQuery('Bote de garbanzos cocidos Consum'),
         'garbanzos cocidos',
       );
+      expect(comparisonSearchQuery('Leche entera Gadis IFA'), 'leche entera');
+      expect(comparisonSearchQuery('Queso fresco HiperDino'), 'queso fresco');
+      expect(comparisonSearchQuery('Aceite virgen Condis'), 'aceite virgen');
+      expect(comparisonSearchQuery('Yogur natural Lidl REWE'), 'yogur natural');
     });
 
     test('relaja modificadores opcionales sin tocar palabras clave', () {
@@ -77,6 +81,40 @@ void main() {
       final up2 = effectiveUnitPrice(p('ahorramas', 'Arroz 500 g', 0.90));
       expect(up2!.displayUnit, 'kg');
       expect(up2.pricePerBase, closeTo(1.80, 1e-6));
+
+      final up100g = effectiveUnitPrice(
+        p('m', 'Orégano 25 g', 1.00, unitPrice: 4.00, unit: '100 g'),
+      );
+      expect(up100g!.displayUnit, 'kg');
+      expect(up100g.pricePerBase, closeTo(40.0, 1e-6));
+
+      final up100ml = effectiveUnitPrice(
+        p('consum', 'Champú 400 ml', 2.99, unitPrice: 0.75, unit: '100 ml'),
+      );
+      expect(up100ml!.displayUnit, 'L');
+      expect(up100ml.pricePerBase, closeTo(7.50, 1e-6));
+
+      final upDocena = effectiveUnitPrice(
+        p('dia', 'Huevos 12 ud', 2.64, unitPrice: 2.64, unit: 'docena'),
+      );
+      expect(upDocena!.displayUnit, 'ud');
+      expect(upDocena.pricePerBase, closeTo(0.22, 1e-6));
+    });
+
+    test('descarta unitPrice corrupto (×100) pero respeta peso escurrido', () {
+      // Dato antiguo de Consum en BD con unit="ml" (×1000 -> 750 €/L vs 7,475 €/L).
+      final corrupt = effectiveUnitPrice(
+        p('consum', 'Champú Niños 400 ml', 2.99, unitPrice: 0.75, unit: 'ml'),
+      );
+      expect(corrupt!.displayUnit, 'L');
+      expect(corrupt.pricePerBase, closeTo(7.475, 1e-3));
+
+      // Peso escurrido (~2× frente al peso neto/bruto): se conserva el del catálogo.
+      final drained = effectiveUnitPrice(
+        p('m', 'Aceitunas verdes 350 g', 1.80, unitPrice: 12.0, unit: 'kg'),
+      );
+      expect(drained!.displayUnit, 'kg');
+      expect(drained.pricePerBase, closeTo(12.0, 1e-6));
     });
   });
 

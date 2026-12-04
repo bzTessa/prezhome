@@ -18,6 +18,7 @@ import time
 import urllib.request
 from datetime import datetime, timezone
 
+from catalog_utils import extract_size, fetch_with_retry, sanitize_unit_price
 from open_prices_sync import normalize
 
 API = "https://tienda.mercadona.es/api"
@@ -29,7 +30,7 @@ MIN_PRODUCTS = 1000
 
 def _get(path: str) -> dict:
     req = urllib.request.Request(f"{API}/{path}?lang=es", headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    with fetch_with_retry(req, timeout=60) as resp:
         return json.load(resp)
 
 
@@ -49,16 +50,21 @@ def to_row(product: dict, category: str, now: str) -> dict | None:
         return None
     pi = product.get("price_instructions") or {}
     size_n, fmt = _num(pi.get("unit_size")), pi.get("size_format")
+    size = f"{size_n:g} {fmt.lower()}" if size_n and fmt else extract_size(name)
+    price = _num(pi.get("unit_price"))
+    raw_up = _num(pi.get("reference_price") or pi.get("bulk_price"))
+    raw_unit = (pi.get("reference_format") or "").strip() or None
+    unit_price, unit = sanitize_unit_price(price, raw_up, raw_unit, size)
     return {
         "store": STORE,
         "product_id": pid,
         "name": name,
         "name_normalized": normalize(name),
         "brand": None,
-        "size": f"{size_n:g} {fmt}" if size_n and fmt else None,
-        "price": _num(pi.get("unit_price")),
-        "unit_price": _num(pi.get("reference_price") or pi.get("bulk_price")),
-        "unit": (pi.get("reference_format") or "").lower() or None,
+        "size": size,
+        "price": price,
+        "unit_price": unit_price,
+        "unit": unit,
         "image_url": product.get("thumbnail"),
         "category": category,
         "updated_at": now,
@@ -93,7 +99,7 @@ def _rest(method: str, path: str, body: list | None = None) -> None:
             "Prefer": "resolution=merge-duplicates,return=minimal",
         },
     )
-    with urllib.request.urlopen(req, timeout=120):
+    with fetch_with_retry(req, timeout=120):
         pass
 
 
@@ -119,6 +125,15 @@ def _self_check() -> None:
     assert row["size"] == "5 l" and row["price"] == 16.75
     assert row["unit_price"] == 3.35 and row["unit"] == "l"
     assert row["name_normalized"].startswith("aceite de oliva")
+    # Especias con reference_format "100 g": se normalizan a €/kg (×10).
+    oregano = to_row({
+        "id": "8123", "display_name": "Orégano Hacendado",
+        "published": True,
+        "price_instructions": {"unit_size": 0.025, "size_format": "kg",
+                               "unit_price": "1.00", "reference_price": "4.000",
+                               "reference_format": "100 g"},
+    }, "Aceite, especias y salsas", "t")
+    assert oregano["unit_price"] == 40.0 and oregano["unit"] == "kg"
     assert to_row({"id": "1", "display_name": " "}, "", "t") is None
 
 

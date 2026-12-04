@@ -1,7 +1,8 @@
 # Importa cada semana los precios de referencia de Open Prices (Open Food
 # Facts) a la tabla market_prices de Supabase (scripts/open_prices_sync.py) y
-# los catálogos de Mercadona, Dia, Consum, bonÀrea, Lidl, REWE, Ahorramás,
-# Pingo Doce y Auchan Portugal a supermarket_products (scripts/*_sync.py).
+# los catálogos de Mercadona, Dia, Consum, BM, bonÀrea, Lidl, REWE, Ahorramás,
+# Aldi, HiperDino, Gadis, Condis, Pingo Doce y Auchan Portugal a
+# supermarket_products (scripts/*_sync.py).
 #
 # Secrets (Settings -> Secrets and variables -> Actions):
 #   SUPABASE_PROJECT_REF       (ya existe, lo usa deploy.yml)
@@ -19,7 +20,7 @@ permissions:
 jobs:
   importar:
     runs-on: ubuntu-latest
-    timeout-minutes: 60 # bonÀrea (~20 min) y Lidl (~12 min, 5 países) leen fichas una a una
+    timeout-minutes: 90 # bonÀrea (~20 min), Lidl (~12 min, 5 países), HiperDino y Gadis
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,6 +62,18 @@ jobs:
           SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python scripts/consum_sync.py bm
+      - name: Importar catálogo de HiperDino
+        if: ${{ !cancelled() }}
+        env:
+          SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python scripts/hiperdino_sync.py
+      - name: Importar catálogo de Gadis
+        if: ${{ !cancelled() }}
+        env:
+          SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python scripts/gadis_sync.py
       - name: Importar catálogo de bonÀrea
         if: ${{ !cancelled() }}
         env:
@@ -78,15 +91,15 @@ jobs:
           for c in es fr it de pt; do python scripts/lidl_sync.py $c || fail=1; done
           exit $fail
 
-  # Fichas de producto una a una (JSON-LD): cada súper en su propio trabajo,
-  # en paralelo, porque los grandes tardan más de una hora.
+  # Fichas de producto una a una: cada súper en su propio trabajo, en paralelo,
+  # porque los grandes tardan más de una hora.
   fichas:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        store: [ahorramas, aldi, pingodoce, auchan]
+        store: [ahorramas, aldi, condis, pingodoce, auchan]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -96,4 +109,9 @@ jobs:
         env:
           SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python scripts/jsonld_sync.py ${{ matrix.store }}
+        run: |
+          if [ "${{ matrix.store }}" = "condis" ]; then
+            python scripts/condis_sync.py
+          else
+            python scripts/jsonld_sync.py ${{ matrix.store }}
+          fi

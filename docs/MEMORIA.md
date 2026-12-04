@@ -16,7 +16,7 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
 - Migraciones que tocan RLS/grants/DROP: el check "Revisión manual requerida"
   de `ai-development.yml` falla a propósito; lo aprueba Tessa.
 - Supabase: proyecto `ubrihtnnkbwcbchvvlno`. RLS por `auth_home_id()`.
-  `pgcrypto` está en el esquema `extensions`. Última migración: 0095.
+  `pgcrypto` está en el esquema `extensions`. Última migración: 0101.
 - Límite de IA: cupo por hogar, función y mes. Cupos en `plan_quotas`
   (plan free/pro × scan_ticket, recipes, meal_photo, import_link; se cambian
   editando filas), uso en `ai_usage`. Las funciones usan `serveAi` de
@@ -160,7 +160,7 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
 - Chips: el seleccionado va en `AppColors.wood` con texto en tinta (tema).
 - **Lista de la compra y UX móvil**: `shopping_list_screen.dart` virtualizada con `SliverList.builder` (filas `_ShopRow` agrupadas en tarjetas por pasillo con bordes continuos, sin `CollapseOut`/`SpringValue` por fila ni `jsonEncode` en comparaciones); `ShoppingSummaryHeader` limpio (`Lidl` + `Estoy en la tienda` arriba, `Desde el plan` / `Comparar súpers` en píldoras); `"Te toca"` colapsado por defecto en píldora desplegable; filas con píldora compacta de cantidad (`1 ud`) expandible inline a `− / +` al tocarla; barra unificada `"Guardar en casa (N)"` + escáner de ticket. `ApproxPrice` corrige sub-unidades (`dientes` a ~5 g y `lonchas` a ~25 g) y `plan_shopping.dart` normaliza unidades y evita duplicados contra artículos manuales.
 - **Hoy sin tirones y Miau limpio**: `StreakCard` mantiene caché en sesión y método `refresh()` con `GlobalKey<StreakCardState>` estable en `HomeTab` (sin recrear `UniqueKey` al cambiar de pestaña). `MiauCharacter` prescinde del pintor de partículas y bucle continuo por fotogramas, manteniendo transición suave entre poses y respuesta táctil al tocar.
-- **Hojas de producto y fotos del súper**: Hojas de pulsación larga en `ShoppingListScreen` y `InventoryScreen` con cabecera visual (foto + nombre + zona/pasillo), `SegmentedPill` para conteo y tarjetas directas para fotos (`Del súper`, `Cámara`, `Galería`); `ProductSearchSheet` añade chips filtrables de supermercado y `pickPhotoMode: true` (descarta resultados sin foto o con URL rota como `cdn-consum.` y muestra `Cerrar`). `FoodImage` descarta `isBrokenPhoto`, quita el mini-spinner y evita `LayoutBuilder` redundantes en miniaturas fijas. `QuickCaptureSheet` y `ScanTicketScreen` alineados con CTA terracota editorial.
+- **Hojas de producto y fotos del súper**: Hojas de pulsación larga en `ShoppingListScreen` y `InventoryScreen` con cabecera visual (foto + nombre + zona/pasillo), `SegmentedPill` para conteo y tarjetas directas para fotos (`Del súper`, `Cámara`, `Galería`); `ProductSearchSheet` añade chips filtrables de supermercado y `pickPhotoMode: true` (descarta resultados sin foto o con URL rota como las antiguas de `cdn-consum.` sin `_001` y muestra `Cerrar`). `FoodImage` descarta `isBrokenPhoto`, quita el mini-spinner y evita `LayoutBuilder` redundantes en miniaturas fijas. `QuickCaptureSheet` y `ScanTicketScreen` alineados con CTA terracota editorial.
 - **Estilo táctil editorial**: `AppTheme.tactileDecoration`, `TactileButton`, `SegmentedPill` (pista `iconTile` + deslizador elevado `card` usado en todas las sub-pestañas y detalle de receta). Muelles en `AppMotion` (`fluidDefault`/`fluidBouncy`/`miauSpring`) vía `SpringValue`; deslizar con `SwipeAction` (rubber-band). Miau sin animación por fotogramas ni partículas superpuestas.
 - Icono de la app: logo de Tessa en `apps/prezhome/assets/brand/app_icon.png`
   (1024, fondo amarillo #F6D57F, de `/mnt/project-files/logo/prezhome-logo.svg`); los de Android/iOS se generan redimensionándolo. Android
@@ -288,19 +288,26 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   (códigos de 8 caracteres, 7 días, 10 usos; RPC `create_home_invite`,
   `join_home_with_code`, `remove_home_member`, `leave_home`).
 - Edge Functions: `supabase/functions/` (validan JWT).
-- Catálogos de súper: `scripts/*_sync.py` → `supermarket_products`, cada lunes
+- Catálogos de súper: `scripts/*_sync.py` (con utilidades compartidas en
+  `catalog_utils.py`) → `supermarket_products`, cada lunes
   (`.github/workflows/open-prices.yml`). Lidl (`lidl_sync.py`, 5 países) lee
   las fichas del sitemap con código 11/12/60/66; el resto es bazar, packs
-  online o tarjetas regalo y no se importa. Precio, categoría, EAN y precio Lidl
-  Plus (`member_price`) salen del `__NUXT_DATA__` de la ficha (zona por
-  defecto; si aún no está a la venta, el próximo precio con `price_starts_at`);
-  sin precio se conserva el último conocido. El buscador de productos enseña
-  ("con Lidl Plus" y "desde el…"; el escáner busca por `ean` en los catálogos si
-  OFF no conoce el código. Foto: la "small" (380 px) de `media.imageMap`).
-  `consum_sync.py` importa Consum y BM Supermercados (`bm`), `jsonld_sync.py`
-  añade Aldi España (`aldi`). Comparador de súpers (`services/store_comparison.dart`,
-  `widgets/shopping/store_comparison_sheet.dart`): limpia marcas blancas,
-  normaliza a igual cantidad (`€/kg`, `€/L`, `€/ud`) alineando formatos y
+  online o tarjetas regalo y no se importa. Precio, categoría, EAN, `unit_price`
+  y precio Lidl Plus (`member_price`) salen del `__NUXT_DATA__` de la ficha (zona
+  por defecto; si aún no está a la venta, el próximo precio con
+  `price_starts_at`); sin precio se conserva el último conocido. El buscador de
+  productos enseña "con Lidl Plus" y "desde el…"; el escáner busca por `ean` en
+  los catálogos si OFF no conoce el código. Foto: la "small" (380 px) de
+  `media.imageMap`. `consum_sync.py` importa Consum (foto buena de `media`,
+  `OFFER_PRICE` y `100 ml`/`100 Gr`/`1 Dc` normalizados) y BM Supermercados
+  (`bm`), `jsonld_sync.py` importa Ahorramás, Aldi España (`aldi`), Pingo Doce y
+  Auchan PT, `rewe_sync.py` importa REWE Alemania con precios de recogida
+  (`market=4040421`), `hiperdino_sync.py` (GraphQL), `gadis_sync.py`
+  (`__NEXT_DATA__`) y `condis_sync.py` (`__next_f` RSC + cookies). Comparador de
+  súpers (`services/store_comparison.dart`,
+  `widgets/shopping/store_comparison_sheet.dart`, `compare_catalog_basket` hasta
+  20 tiendas en 0101): limpia marcas blancas, normaliza a igual cantidad (`€/kg`,
+  `€/L`, `€/ud`) protegiendo frente a `unit_price` corruptos, alinea formatos y
   permite repartir en 2 listas (`_splitIntoTwoLists` con deshacer).
 
 ## Pendiente

@@ -28,6 +28,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
+from catalog_utils import clean_ean, extract_size, fetch_with_retry, sanitize_unit_price
 from mercadona_sync import _rest
 from open_prices_sync import normalize
 
@@ -42,7 +43,7 @@ SUPERMARKET_CODES = "11|12|60|66"
 
 def _get(url: str) -> bytes:
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    with fetch_with_retry(req, timeout=60) as resp:
         return resp.read()
 
 
@@ -163,11 +164,7 @@ def light_image(data: dict, image: str | None) -> str | None:
 def shelf_ean(eans) -> str | None:
     """Código de barras del envase. Los de 13 cifras que empiezan por 2 son de
     peso variable (cambian con cada pieza): no sirven para escanear."""
-    for ean in eans or []:
-        ean = str(ean).strip()
-        if ean.isdigit() and not (len(ean) == 13 and ean.startswith("2")):
-            return ean
-    return None
+    return clean_ean(eans)
 
 
 def to_row(url: str, page: str, now: str, store: str = "lidl") -> dict | None:
@@ -197,6 +194,21 @@ def to_row(url: str, page: str, now: str, store: str = "lidl") -> dict | None:
         size = price["size"]
     category = ((data.get("keyfacts") or {}).get("wonCategoryPrimary") or "").split("/")[-1]
     full = " ".join(p for p in (name.strip(" -"), brand, size) if p)
+    raw_price = price["price"] if price else offers[0].get("price")
+    try:
+        row_price = float(raw_price) if raw_price is not None else None
+    except (TypeError, ValueError):
+        row_price = None
+    if row_price is not None and row_price <= 0:
+        row_price = None
+
+    if size and re.search(r"(?:por|/)\s*kg\b", size, re.I):
+        size = "1 kg"
+        unit_price, unit = (round(row_price, 2), "kg") if row_price else (None, None)
+    else:
+        unit_price, unit = sanitize_unit_price(
+            row_price, None, None, size or extract_size(full)
+        )
     return {
         "store": store,
         "product_id": str(product.get("sku") or url.rsplit("/p", 1)[-1]),
@@ -204,12 +216,12 @@ def to_row(url: str, page: str, now: str, store: str = "lidl") -> dict | None:
         "name_normalized": normalize(full),
         "brand": brand,
         "size": size,
-        "price": price["price"] if price else offers[0].get("price"),
+        "price": row_price,
         "member_price": price["member_price"] if price else None,
         "price_starts_at": price["starts_at"] if price else None,
         "ean": shelf_ean(data.get("eans")),
-        "unit_price": None,
-        "unit": None,
+        "unit_price": unit_price,
+        "unit": unit,
         "image_url": light_image(data, images[0] if isinstance(images, list) else images),
         "category": category.strip() or None,
         "updated_at": now,
@@ -261,6 +273,7 @@ def _self_check() -> None:
     assert row["product_id"] == "11000881" and row["price"] == 3.65
     assert row["name"] == "Jamón cocido ahumado Realvalle 220 g"
     assert row["brand"] == "Realvalle" and row["size"] == "220 g"
+    assert (row["unit_price"], row["unit"]) == (16.59, "kg")
     assert row["image_url"] == "https://www.lidl.es/assets/a.png"
     assert to_row(url, "<html></html>", "t") is None
     assert row["category"] is None  # sin __NUXT_DATA__ sigue valiendo el JSON-LD
@@ -291,6 +304,7 @@ def _self_check() -> None:
     }
     row = to_row(url, page + nuxt(product), "t")
     assert row["price"] == 2.99 and row["category"] == "Café, té y cacao"
+    assert (row["unit_price"], row["unit"]) == (13.59, "kg")
     assert row["image_url"] == "https://www.lidl.es/assets/a.png"  # sin media, la de siempre
     product["media"] = {"imageMap": {"7": {
         "mediumUrl": "https://www.lidl.es/assets/a.png",
@@ -299,6 +313,7 @@ def _self_check() -> None:
     product["regionsPrices"] = {"1": {"futurePrices": [{"price": later}, {"price": soon}]}}
     row = to_row(url, page.replace("Aprox.220 g", "") + nuxt(product), "t")
     assert row["price"] == 6.99 and row["size"] == "500 g"
+    assert (row["unit_price"], row["unit"]) == (13.98, "kg")
     assert row["price_starts_at"] == "2026-11-19T23:00Z" and row["member_price"] is None
     product["eans"] = ["4335619482951"]
     product["regionsPrices"] = {"1": {"currentLidlPlusPrice": {"price": {

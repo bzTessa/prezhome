@@ -9,10 +9,10 @@ URL de la foto oficial en public.supermarket_products. Lo lanza cada semana
 import json
 import sys
 import time
-import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
+from catalog_utils import extract_size, fetch_with_retry, sanitize_unit_price
 from mercadona_sync import save
 from open_prices_sync import normalize
 
@@ -20,21 +20,19 @@ from open_prices_sync import normalize
 # surtido entero, 20 productos por página. Si un día lo cambia, MIN_PRODUCTS
 # evita borrar el catálogo.
 API = "https://www.dia.es/api/v1/plp-back/reduced?navigation=L101&page="
-HEADERS = {"User-Agent": "Mozilla/5.0 (PrezHome; prezhomeapp@gmail.com)"}
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (PrezHome; prezhomeapp@gmail.com)",
+    "Accept": "application/json",
+    "Accept-Language": "es-ES,es;q=0.9",
+}
 STORE = "dia"
-UNITS = {"KILO": "kg", "LITRO": "l", "UNIDAD": "ud"}
 MIN_PRODUCTS = 1000
 
 
 def _get(page: int) -> dict:
     req = urllib.request.Request(f"{API}{page}", headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            return json.load(resp)
-    except urllib.error.HTTPError as e:
-        if e.code != 404:
-            raise
-        return json.load(e)
+    with fetch_with_retry(req, timeout=60, accept_statuses=(404,)) as resp:
+        return json.load(resp)
 
 
 def to_row(item: dict, now: str) -> dict | None:
@@ -44,6 +42,17 @@ def to_row(item: dict, now: str) -> dict | None:
     if not name or not pid:
         return None
     prices = item.get("prices") or {}
+    raw_price = prices.get("price") or None
+    strike = prices.get("strikethrough_price") or None
+    is_club = bool(prices.get("is_club_price"))
+    if is_club and strike and raw_price and strike > raw_price:
+        price, member_price = strike, raw_price
+    else:
+        price, member_price = raw_price, None
+    size = extract_size(name)
+    unit_price, unit = sanitize_unit_price(
+        price, prices.get("price_per_unit"), prices.get("measure_unit"), size
+    )
     image = item.get("image")
     return {
         "store": STORE,
@@ -51,10 +60,11 @@ def to_row(item: dict, now: str) -> dict | None:
         "name": name,
         "name_normalized": normalize(name),
         "brand": (item.get("brand") or "").strip() or None,
-        "size": None,
-        "price": prices.get("price") or None,
-        "unit_price": prices.get("price_per_unit") or None,
-        "unit": UNITS.get(prices.get("measure_unit") or ""),
+        "size": size,
+        "price": price,
+        "member_price": member_price,
+        "unit_price": unit_price,
+        "unit": unit,
         "image_url": f"https://www.dia.es{image}" if image else None,
         # "/frutas/platanos-y-bananas/p/42070" -> "frutas"
         "category": (item.get("url") or "/").split("/")[1] or None,
@@ -86,8 +96,18 @@ def _self_check() -> None:
                    "measure_unit": "KILO"},
     }, "t")
     assert row["category"] == "frutas" and row["unit"] == "kg"
-    assert row["price"] == 1.4 and row["brand"] is None
+    assert row["price"] == 1.4 and row["brand"] is None and row["size"] == "900 g"
+    assert row["member_price"] is None
     assert row["image_url"].startswith("https://www.dia.es/product_images/")
+    club = to_row({
+        "object_id": "99", "display_name": "Huevos camperos 12 unidades",
+        "url": "/huevos/p/99",
+        "prices": {"price": 2.40, "strikethrough_price": 2.88,
+                   "is_club_price": True, "price_per_unit": 2.88,
+                   "measure_unit": "DOCENA"},
+    }, "t")
+    assert (club["price"], club["member_price"]) == (2.88, 2.40)
+    assert (club["unit_price"], club["unit"]) == (0.24, "ud")
     assert to_row({"object_id": "1"}, "t") is None
 
 
