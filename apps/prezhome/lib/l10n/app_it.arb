@@ -1640,5 +1640,11 @@
   "fsMacros": "Proteine {p} % · Carboidrati {c} % · Grassi {f} %",
   "fsTopFoods": "Annoti di più: {list}",
   "fsWeight": "Il tuo peso",
-  "fsWeightChange": "{change} dal {date}"
+  "fsWeightChange": "{change} dal {date}",
+  "tskSplitTitle": "Divisione della settimana",
+  "tskSplitBalanced": "Equilibrato",
+  "tskSplitUneven": "Un po' squilibrato",
+  "tskSplitCount": "{name} · {count, plural, =1{1 compito} other{{count} compiti}}",
+  "tskDoneOf": "{done} su {total} fatti",
+  "tskMaintInDays": "{days, plural, =0{Tocca oggi} =1{Tocca domani} other{Tra {days} giorni}}"
 }

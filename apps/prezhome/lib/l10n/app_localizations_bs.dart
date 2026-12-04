@@ -6411,4 +6411,43 @@ class AppLocalizationsBs extends AppLocalizations {
   String fsWeightChange(String change, String date) {
     return '$change od $date';
   }
+
+  @override
+  String get tskSplitTitle => 'Podjela sedmice';
+
+  @override
+  String get tskSplitBalanced => 'Uravnoteženo';
+
+  @override
+  String get tskSplitUneven => 'Malo neravnomjerno';
+
+  @override
+  String tskSplitCount(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zadataka',
+      few: '$count zadatka',
+      one: '1 zadatak',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String tskDoneOf(int done, int total) {
+    return '$done od $total gotovo';
+  }
+
+  @override
+  String tskMaintInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Za $days dana',
+      few: 'Za $days dana',
+      one: 'Sutra',
+      zero: 'Danas',
+    );
+    return '$_temp0';
+  }
 }

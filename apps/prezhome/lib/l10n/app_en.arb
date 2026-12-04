@@ -1640,5 +1640,11 @@
   "fsMacros": "Protein {p} % · Carbs {c} % · Fat {f} %",
   "fsTopFoods": "You log most: {list}",
   "fsWeight": "Your weight",
-  "fsWeightChange": "{change} since {date}"
+  "fsWeightChange": "{change} since {date}",
+  "tskSplitTitle": "This week's split",
+  "tskSplitBalanced": "Balanced",
+  "tskSplitUneven": "A bit uneven",
+  "tskSplitCount": "{name} · {count, plural, =1{1 task} other{{count} tasks}}",
+  "tskDoneOf": "{done} of {total} done",
+  "tskMaintInDays": "{days, plural, =0{Due today} =1{Due tomorrow} other{Due in {days} days}}"
 }
