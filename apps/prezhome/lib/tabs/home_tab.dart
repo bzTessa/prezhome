@@ -1100,12 +1100,14 @@ class HomeTabState extends State<HomeTab> {
         WarmTileData(
           label: context.l.warmToBuy,
           value: '$_pendingShopping',
+          icon: Icons.shopping_basket_outlined,
           tone: WarmTileTone.plain,
           onTap: widget.onNavigateToShopping,
         ),
         WarmTileData(
           label: context.l.warmUseUp,
           value: '${_expiringNames.length + _expired}',
+          icon: Icons.hourglass_bottom_rounded,
           // La cifra suma lo caducado: que el texto lo diga también.
           sub: _expiringNames.isEmpty
               ? (_expired > 0 ? context.l.homeExpiredLine(_expired) : null)
@@ -1120,6 +1122,7 @@ class HomeTabState extends State<HomeTab> {
           WarmTileData(
             label: context.l.warmTasks,
             value: '${_pendingTasks.length}',
+            icon: Icons.check_circle_outline_rounded,
             sub: overdue > 0
                 ? context.l.warmOverdue(overdue)
                 : _doneTodayTasks.isEmpty
@@ -1131,6 +1134,7 @@ class HomeTabState extends State<HomeTab> {
         WarmTileData(
           label: context.l.homeTomorrow,
           value: tomorrow?.title ?? context.l.warmNothingPlanned,
+          icon: Icons.wb_twilight_rounded,
           number: false,
           tone: WarmTileTone.plain,
           onTap: _openMealPlan,
@@ -1307,10 +1311,12 @@ class HomeTabState extends State<HomeTab> {
   /// La comida que toca ahora según la hora (desayuno por la mañana, comida a
   /// mediodía…). Si ya pasó todo, la última del día.
   _PlanItem? _nextMeal() {
-    if (_showingTomorrow) {
-      return _tomorrowItems.firstWhere((i) => !i.skipped);
-    }
-    final active = _todayItems.where((i) => !i.skipped).toList();
+    // Lo que no se cocina (café, yogur, fruta…) no va en grande: ya sale en
+    // Tu día. Si solo queda eso, no hay tarjeta grande.
+    bool big(_PlanItem i) =>
+        !i.skipped && (i.recipe == null || i.cooks || i.ready);
+    if (_showingTomorrow) return _tomorrowItems.where(big).firstOrNull;
+    final active = _todayItems.where(big).toList();
     if (active.isEmpty) return null;
     final h = DateTime.now().hour;
     final now = h < 11

@@ -1949,6 +1949,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get arPasteRecipe => 'Cola a receita';
 
   @override
+  String get arOpenPost => 'Abrir a publicação';
+
+  @override
+  String get arInstaHint =>
+      'O Instagram não deixa ler esta publicação. Abre-a, copia a descrição e volta: cola-se sozinha.';
+
+  @override
   String get arImportHint =>
       'Cola a ligação do TikTok, YouTube ou de um site, ou o texto da receita. No Instagram copia a descrição do post e cola-a aqui.';
 

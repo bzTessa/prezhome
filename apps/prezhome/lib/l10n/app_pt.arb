@@ -493,6 +493,8 @@
   "arFillError": "Não foi possível completar a receita",
   "arImport": "Importar receita",
   "arPasteRecipe": "Cola a receita",
+  "arOpenPost": "Abrir a publicação",
+  "arInstaHint": "O Instagram não deixa ler esta publicação. Abre-a, copia a descrição e volta: cola-se sozinha.",
   "arImportHint": "Cola a ligação do TikTok, YouTube ou de um site, ou o texto da receita. No Instagram copia a descrição do post e cola-a aqui.",
   "arLinkOrText": "Ligação ou texto da receita",
   "arRecipeText": "Texto da receita",

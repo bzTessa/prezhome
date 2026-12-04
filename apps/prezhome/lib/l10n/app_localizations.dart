@@ -3066,6 +3066,18 @@ abstract class AppLocalizations {
   /// **'Pega la receta'**
   String get arPasteRecipe;
 
+  /// No description provided for @arOpenPost.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir el post'**
+  String get arOpenPost;
+
+  /// No description provided for @arInstaHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Instagram no deja leer este post desde fuera. Ábrelo, copia la descripción y vuelve: se pega sola.'**
+  String get arInstaHint;
+
   /// No description provided for @arImportHint.
   ///
   /// In es, this message translates to:

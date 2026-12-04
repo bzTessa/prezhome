@@ -493,6 +493,8 @@
   "arFillError": "Impossibile completare la ricetta",
   "arImport": "Importa ricetta",
   "arPasteRecipe": "Incolla la ricetta",
+  "arOpenPost": "Apri il post",
+  "arInstaHint": "Instagram non lascia leggere questo post. Aprilo, copia la descrizione e torna: si incolla da sola.",
   "arImportHint": "Incolla il link di TikTok, YouTube o di un sito, o il testo della ricetta. Su Instagram copia la descrizione del post e incollala qui.",
   "arLinkOrText": "Link o testo della ricetta",
   "arRecipeText": "Testo della ricetta",

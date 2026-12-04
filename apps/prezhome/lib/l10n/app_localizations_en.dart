@@ -1947,6 +1947,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arPasteRecipe => 'Paste the recipe';
 
   @override
+  String get arOpenPost => 'Open the post';
+
+  @override
+  String get arInstaHint =>
+      'Instagram doesn\'t let apps read this post. Open it, copy the caption and come back: it pastes itself.';
+
+  @override
   String get arImportHint =>
       'Paste the TikTok, YouTube or website link, or the recipe text. On Instagram, copy the post\'s caption and paste it here.';
 

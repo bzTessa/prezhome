@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
 import '../theme/app_motion.dart';
+import 'cat_glow.dart';
 
 /// Estados de ánimo de la mascota. Cada uno mapea a una imagen.
 /// Si aún no tienes la imagen específica, cae a la imagen por defecto.
@@ -129,12 +130,14 @@ class _MiauCharacterState extends State<MiauCharacter>
       child: image,
     );
 
-    final Widget body = SizedBox(
-      width: widget.size,
-      height: widget.size,
-      child: widget.interactive
-          ? ScaleTransition(scale: _tapScale, child: switcher)
-          : switcher,
+    final Widget body = CatGlow(
+      child: SizedBox(
+        width: widget.size,
+        height: widget.size,
+        child: widget.interactive
+            ? ScaleTransition(scale: _tapScale, child: switcher)
+            : switcher,
+      ),
     );
 
     if (!widget.interactive) return body;
