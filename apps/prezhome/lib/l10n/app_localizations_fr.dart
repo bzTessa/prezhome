@@ -4351,7 +4351,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get offlineExplain =>
-      'Tu peux continuer à utiliser la liste de courses et le garde-manger : ce que tu notes est enregistré sur le téléphone et envoyé au retour de la connexion. Le reste se mettra à jour à ce moment-là.';
+      'Courses et garde-manger fonctionnent ; tout s\'enverra au retour du réseau.';
 
   @override
   String get offlineNow => 'Hors connexion pour le moment';
@@ -5441,8 +5441,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get captureToNote => 'Note';
 
   @override
-  String get captureHintNote =>
-      'N\'importe quoi : appeler le plombier, voir les promos d\'huile…';
+  String get captureHintNote => 'Ce qui te passe par la tête';
 
   @override
   String get inboxTitle => 'À trier';

@@ -4274,7 +4274,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get offlineExplain =>
-      'Možeš i dalje koristiti listu za kupovinu i ostavu: ono što upišeš čuva se na telefonu i šalje kad se veza vrati. Ostalo će se tada ažurirati.';
+      'Kupovina i ostava rade dalje; poslat će se kad se veza vrati.';
 
   @override
   String get offlineNow => 'Trenutno bez veze';
@@ -5360,8 +5360,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get captureToNote => 'Bilješka';
 
   @override
-  String get captureHintNote =>
-      'Bilo šta: nazvati vodoinstalatera, pogledati akcije ulja…';
+  String get captureHintNote => 'Šta god ti padne na pamet';
 
   @override
   String get inboxTitle => 'Za srediti';

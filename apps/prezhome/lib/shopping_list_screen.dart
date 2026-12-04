@@ -2956,22 +2956,25 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           ),
           if (_sugExpanded) ...[
             const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (var i = 0; i < tabs.length; i++)
-                  ChoiceChip(
-                    label: Text('${tabs[i].label} (${tabs[i].items.length})'),
-                    selected: i == tab,
-                    showCheckmark: false,
-                    onSelected: (_) => setState(() {
-                      _sugTab = i;
-                      _sugAll = false;
-                    }),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
+            // Con una sola pestaña la cabecera ya dice qué es: sin chip repetido.
+            if (tabs.length > 1) ...[
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (var i = 0; i < tabs.length; i++)
+                    ChoiceChip(
+                      label: Text('${tabs[i].label} (${tabs[i].items.length})'),
+                      selected: i == tab,
+                      showCheckmark: false,
+                      onSelected: (_) => setState(() {
+                        _sugTab = i;
+                        _sugAll = false;
+                      }),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
+            ],
             Builder(
               builder: (context) {
                 final items = tabs[tab].items;

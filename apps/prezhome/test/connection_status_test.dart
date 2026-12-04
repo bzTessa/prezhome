@@ -70,7 +70,7 @@ void main() {
       expect(find.text('Sin conexión ahora mismo'), findsOneWidget);
       expect(find.text('Volvemos en un rato.'), findsOneWidget);
       expect(
-        find.textContaining('Puedes seguir usando la lista'),
+        find.textContaining('siguen funcionando'),
         findsOneWidget,
       );
     });
@@ -82,7 +82,7 @@ void main() {
       );
       expect(find.text('Mantenimiento esta noche.'), findsOneWidget);
       expect(
-        find.textContaining('Puedes seguir usando la lista'),
+        find.textContaining('siguen funcionando'),
         findsNothing,
       );
     });

@@ -2113,8 +2113,9 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
     final last = days.last;
     final range = days.first.month == last.month
         ? '${days.first.day} – ${DateFormat.MMMMd(_locale).format(last)}'
-        : '${DateFormat.MMMMd(_locale).format(days.first)} – '
-              '${DateFormat.MMMMd(_locale).format(last)}';
+        // Entre dos meses, abreviados: así cabe en una línea en el móvil.
+        : '${DateFormat.MMMd(_locale).format(days.first)} – '
+              '${DateFormat.MMMd(_locale).format(last)}';
     final date = days[sel];
     final dayEntries = byDate[keyOf(date)] ?? const <MealPlanEntry>[];
     final dishes = _dishesByType(dayEntries);
@@ -2168,6 +2169,9 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                     ),
                     Text(
                       range,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,

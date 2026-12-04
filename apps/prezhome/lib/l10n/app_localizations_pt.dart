@@ -4335,7 +4335,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get offlineExplain =>
-      'Podes continuar a usar a lista de compras e a despensa: o que apontares fica guardado no telemóvel e é enviado quando a ligação voltar. O resto atualiza-se nessa altura.';
+      'Compras e despensa continuam a funcionar; envia-se quando a ligação voltar.';
 
   @override
   String get offlineNow => 'Sem ligação neste momento';
@@ -5420,8 +5420,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get captureToNote => 'Nota';
 
   @override
-  String get captureHintNote =>
-      'O que for: ligar ao canalizador, ver promoções de azeite…';
+  String get captureHintNote => 'O que te vier à cabeça';
 
   @override
   String get inboxTitle => 'Para arrumar';

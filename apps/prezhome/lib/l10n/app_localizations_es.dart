@@ -4332,7 +4332,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get offlineExplain =>
-      'Puedes seguir usando la lista de la compra y la despensa: lo que apuntes se guarda en el móvil y se envía solo cuando vuelva. Lo demás se actualizará entonces.';
+      'La compra y la despensa siguen funcionando; se enviará al volver.';
 
   @override
   String get offlineNow => 'Sin conexión ahora mismo';
@@ -5274,8 +5274,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Puedes hacer $count recetas tuyas ahora mismo',
-      one: 'Puedes hacer 1 receta tuya ahora mismo',
+      other: '$count recetas listas para hacer',
+      one: '1 receta lista para hacer',
     );
     return '$_temp0';
   }
@@ -5417,8 +5417,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get captureToNote => 'Nota';
 
   @override
-  String get captureHintNote =>
-      'Lo que sea: llamar al fontanero, mirar ofertas de aceite…';
+  String get captureHintNote => 'Lo que tengas en la cabeza';
 
   @override
   String get inboxTitle => 'Para ordenar';

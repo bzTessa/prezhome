@@ -4325,7 +4325,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineExplain =>
-      'You can keep using the shopping list and pantry: what you add is saved on your phone and sent when the connection is back. Everything else will update then.';
+      'Shopping and pantry still work; changes sync when you\'re back online.';
 
   @override
   String get offlineNow => 'Offline right now';
@@ -5407,8 +5407,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureToNote => 'Note';
 
   @override
-  String get captureHintNote =>
-      'Anything: call the plumber, check olive oil deals…';
+  String get captureHintNote => 'Whatever\'s on your mind';
 
   @override
   String get inboxTitle => 'To sort';
