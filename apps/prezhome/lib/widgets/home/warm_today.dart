@@ -6,6 +6,25 @@ import '../../theme/app_theme.dart';
 import '../dish_illustration.dart';
 import '../recipe_image.dart';
 
+/// Escena de la cabecera de Hoy según el momento del día. Del 18 de
+/// diciembre al 6 de enero, de día, la de Navidad.
+String daySceneAsset(DateTime now) {
+  final h = now.hour;
+  final night = h >= 21 || h < 6;
+  final christmas =
+      (now.month == 12 && now.day >= 18) || (now.month == 1 && now.day <= 6);
+  final name = night
+      ? 'noche'
+      : christmas
+      ? 'navidad'
+      : h < 12
+      ? 'manana'
+      : h < 16
+      ? 'mediodia'
+      : 'tarde';
+  return 'assets/images/hoy_$name.png';
+}
+
 /// Hoy en el estilo "Cocina cálida": la comida que toca en grande, en
 /// terracota, con el plato a la derecha y un botón para ponerse a cocinar.
 class WarmMealHero extends StatelessWidget {

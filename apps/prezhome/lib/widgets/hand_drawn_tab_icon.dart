@@ -143,18 +143,18 @@ class HandDrawnTabPainter extends CustomPainter {
           );
         return (strokes: [basket, handle, ribs], fill: basket);
       case HandDrawnTab.tareas:
-        // Círculo que no acaba de cerrar, como hecho de un solo trazo.
+        // Círculo a pulso y el visto centrado dentro.
         final ring = Path()
-          ..moveTo(19.6, 8.2)
-          ..cubicTo(21.6, 13.2, 18.6, 20.4, 12, 20.6)
-          ..cubicTo(5.6, 20.8, 3.2, 15.4, 3.5, 11.6)
-          ..cubicTo(3.9, 6.6, 8.2, 3.3, 12.2, 3.4)
-          ..cubicTo(14.8, 3.5, 16.6, 4.4, 17.8, 5.6);
+          ..moveTo(12.2, 3.3)
+          ..cubicTo(17.4, 3.2, 20.8, 7.0, 20.7, 12.1)
+          ..cubicTo(20.6, 17.2, 16.9, 20.8, 11.9, 20.7)
+          ..cubicTo(7.0, 20.6, 3.3, 17.0, 3.3, 12.0)
+          ..cubicTo(3.3, 7.2, 6.9, 3.4, 11.6, 3.3);
         final check = poly(const [
-          Offset(8, 12.2),
-          Offset(11, 15.4),
-          Offset(20.4, 4.8),
-        ], bend: 0.3);
+          Offset(8.1, 12.3),
+          Offset(10.9, 15.1),
+          Offset(16.0, 9.0),
+        ], bend: 0.25);
         final fill = Path()
           ..addOval(Rect.fromCircle(center: const Offset(12, 12), radius: 8.4));
         return (strokes: [ring, check], fill: fill);

@@ -1156,6 +1156,7 @@ class HomeTabState extends State<HomeTab> {
   /// Cabecera: gato reactivo al hogar, fecha, saludo y acceso a Mi hogar y
   /// Ajustes.
   Widget _header() {
+    if (AppColors.warm) return _warmHeader();
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -1196,6 +1197,69 @@ class HomeTabState extends State<HomeTab> {
           tooltip: '${context.l.homeYourHome} · ${context.l.settingsTitle}',
           filled: true,
           onTap: _openMeMenu,
+        ),
+      ],
+    );
+  }
+
+  /// Cocina cálida: fecha y botones arriba; debajo, el saludo y una escena
+  /// dibujada que cambia con la hora (mañana, mediodía, tarde, noche y
+  /// Navidad).
+  Widget _warmHeader() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                _todayLabel().toUpperCase(),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.8,
+                  color: AppColors.inkMuted,
+                ),
+              ),
+            ),
+            _roundButton(
+              icon: Icons.search_rounded,
+              tooltip: context.l.gsTitle,
+              onTap: _openSearch,
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            _roundButton(
+              icon: Icons.person_rounded,
+              label: _initial,
+              tooltip: '${context.l.homeYourHome} · ${context.l.settingsTitle}',
+              filled: true,
+              onTap: _openMeMenu,
+            ),
+          ],
+        ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: Text(
+                  _greeting(),
+                  style: AppTextStyles.display.copyWith(height: 1.1),
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            ExcludeSemantics(
+              child: Image.asset(
+                daySceneAsset(DateTime.now()),
+                height: 104,
+                width: 170,
+                fit: BoxFit.contain,
+                alignment: Alignment.bottomRight,
+              ),
+            ),
+          ],
         ),
       ],
     );
