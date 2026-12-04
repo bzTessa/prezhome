@@ -12,7 +12,6 @@ import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'utils/quick_capture.dart';
 import 'widgets/empty_state.dart';
-import 'widgets/miau_character.dart';
 import 'widgets/quick_capture_sheet.dart';
 
 /// Bandeja: lo apuntado con el "+" sin decidir qué era. Cada apunte se pasa a
@@ -252,7 +251,7 @@ class _InboxScreenState extends State<InboxScreen> {
           final notes = snap.data ?? const [];
           if (notes.isEmpty) {
             return EmptyState(
-              mood: MiauMood.sleeping,
+              image: 'assets/images/casa_notas.png',
               title: context.l.inboxEmptyTitle,
               message: context.l.inboxEmptyHint,
               actionLabel: context.l.captureTitle,

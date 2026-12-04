@@ -14,6 +14,7 @@ import 'services/recipe_photo_service.dart';
 import 'services/food_facts_service.dart';
 import 'services/price_memory.dart';
 import 'services/recipe_refiner.dart';
+import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
 import 'utils/approx_price.dart';
 import 'utils/pantry_ideas.dart';
@@ -762,6 +763,34 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           children: [
+            AnimatedContainer(
+              duration: AppMotion.reduceMotionOf(context)
+                  ? Duration.zero
+                  : AppMotion.normal,
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              decoration: BoxDecoration(
+                color: _pantryMode ? AppColors.sageBg : AppColors.peachBg,
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                border: Border.all(color: AppColors.cardEdge),
+              ),
+              child: Center(
+                child: AnimatedSwitcher(
+                  duration: AppMotion.reduceMotionOf(context)
+                      ? Duration.zero
+                      : AppMotion.normal,
+                  child: Image.asset(
+                    _pantryMode
+                        ? 'assets/images/zona_nevera.png'
+                        : 'assets/images/miau_cocinando.png',
+                    key: ValueKey(_pantryMode),
+                    width: 72,
+                    height: 72,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+            ),
             SegmentedButton<bool>(
               segments: [
                 ButtonSegment(

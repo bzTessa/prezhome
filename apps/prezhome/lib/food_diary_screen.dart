@@ -12,7 +12,6 @@ import 'photo_meal_screen.dart';
 import 'services/plan_diary.dart';
 import 'theme/app_theme.dart';
 import 'widgets/weight_card.dart';
-import 'widgets/miau_character.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/skeleton.dart';
 import 'widgets/animations/app_transitions.dart';
@@ -1343,7 +1342,12 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
       padding: const EdgeInsets.only(top: 24),
       child: Column(
         children: [
-          const MiauCharacter(mood: MiauMood.curious, size: 110),
+          Image.asset(
+            'assets/images/vacio_diario.png',
+            width: 148,
+            height: 148,
+            fit: BoxFit.contain,
+          ),
           const SizedBox(height: 12),
           Text(
             context.l.diaEmpty,

@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'l10n/l10n.dart';
+import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 
@@ -88,11 +89,19 @@ class HomeInfoScreen extends StatefulWidget {
   State<HomeInfoScreen> createState() => _HomeInfoScreenState();
 }
 
+String homeInfoIllustration(String kind) => switch (kind) {
+  'wifi' => 'assets/images/casa_wifi.png',
+  'contact' => 'assets/images/casa_contactos.png',
+  'appliance' => 'assets/images/casa_electrodomesticos.png',
+  _ => 'assets/images/casa_notas.png',
+};
+
 class _HomeInfoScreenState extends State<HomeInfoScreen> {
   final _client = Supabase.instance.client;
   List<HomeInfoItem> _items = const [];
   bool _loading = true;
   Object? _error;
+  String? _selectedKind;
 
   @override
   void initState() {
@@ -277,12 +286,127 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
     _ => context.l.hiNotes,
   };
 
-  IconData _kindIcon(String kind) => switch (kind) {
-    'wifi' => Icons.wifi_rounded,
-    'contact' => Icons.contact_phone_outlined,
-    'appliance' => Icons.kitchen_outlined,
-    _ => Icons.sticky_note_2_outlined,
+  Color _kindBg(String kind) => switch (kind) {
+    'wifi' => AppColors.frostBg,
+    'contact' => AppColors.terracottaBg,
+    'appliance' => AppColors.sageBg,
+    _ => AppColors.peachBg,
   };
+
+  Widget _overviewGrid() {
+    Widget tile(String kind) {
+      final count = _items.where((e) => e.kind == kind).length;
+      final selected = _selectedKind == kind;
+      final title = _kindTitle(kind);
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: selected,
+          label: '$title ($count)',
+          child: InkWell(
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            onTap: () => setState(
+              () => _selectedKind = _selectedKind == kind ? null : kind,
+            ),
+            child: AnimatedContainer(
+              duration: AppMotion.reduceMotionOf(context)
+                  ? Duration.zero
+                  : AppMotion.fast,
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: _kindBg(kind),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                border: Border.all(
+                  color: selected ? AppColors.terracotta : AppColors.cardEdge,
+                  width: selected ? 1.8 : 1,
+                ),
+              ),
+              child: Row(
+                children: [
+                  Image.asset(
+                    homeInfoIllustration(kind),
+                    width: 46,
+                    height: 46,
+                    fit: BoxFit.contain,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.ink,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: selected
+                                ? AppColors.terracotta
+                                : AppColors.card,
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
+                            border: Border.all(
+                              color: selected
+                                  ? AppColors.terracotta
+                                  : AppColors.cardEdge,
+                            ),
+                          ),
+                          child: Text(
+                            '$count',
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              color: selected
+                                  ? AppColors.onTerracotta
+                                  : AppColors.inkMuted,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 18),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              tile('wifi'),
+              const SizedBox(width: 10),
+              tile('contact'),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              tile('appliance'),
+              const SizedBox(width: 10),
+              tile('note'),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 
   List<String> _suggestions(String kind) => switch (kind) {
     'wifi' => [context.l.hiSugWifi],
@@ -323,7 +447,12 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
             padding: const EdgeInsets.fromLTRB(4, 0, 0, 4),
             child: Row(
               children: [
-                Icon(_kindIcon(kind), size: 18, color: AppColors.inkMuted),
+                Image.asset(
+                  homeInfoIllustration(kind),
+                  width: 28,
+                  height: 28,
+                  fit: BoxFit.contain,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -453,7 +582,10 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
                       style: AppTextStyles.bodyMuted,
                     ),
                   ),
-                  for (final k in HomeInfoItem.kinds) _section(k),
+                  _overviewGrid(),
+                  for (final k in HomeInfoItem.kinds)
+                    if (_selectedKind == null || _selectedKind == k)
+                      _section(k),
                 ],
               ),
             ),

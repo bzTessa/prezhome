@@ -72,6 +72,11 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   para evitar parpadeos en transiciones `Hero`. `MealPlanScreen` y
   `FoodDiaryScreen` no muestran FAB propio cuando van embebidos (`ComidasTab`),
   usando píldoras inline para no pisar contenido ni duplicar el `+` global.
+  Ilustraciones propias (`assets/images/`, `512×512` RGBA): además de
+  `miau_*`, `zona_*`, `onb_*`, `vacio_compra`/`vacio_despensa`/`vacio_recetas`,
+  se añaden `casa_*` (wifi/contactos/electrodomésticos/notas en `home_info_screen.dart`),
+  `ilust_*` (`ticket`, `cuentas`, `plan_semana`, `foto_plato`, `ahorro`,
+  `tanda`, `envases`) y `vacio_diario` en estados vacíos, captura y resumen.
 - El nombre de la mascota no sale en ningún texto ni se muestran iconos
   `auto_awesome`. `MiauCharacter` tiene coreografía por `mood` (aleteos/bote/
   inclinación), saltito con anticipación y efectos ambientales en `CustomPaint`

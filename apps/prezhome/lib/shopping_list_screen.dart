@@ -3276,7 +3276,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
 
   Widget _emptyState() {
     return EmptyState(
-      mood: MiauMood.shopping,
+      image: 'assets/images/vacio_compra.png',
       title: context.l.shopEmptyTitle,
       message: context.l.shopEmptyHint,
       actionLabel: context.l.shopFromPlanAction,

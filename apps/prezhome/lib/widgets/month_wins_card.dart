@@ -33,17 +33,37 @@ class MonthWinsCard extends StatelessWidget {
           else ...[
             Row(
               children: [
-                _tile(wins.rescued, l.winsRescued, AppColors.fresh),
+                _tile(
+                  wins.rescued,
+                  l.winsRescued,
+                  AppColors.fresh,
+                  AppColors.freshBg,
+                ),
                 const SizedBox(width: 10),
-                _tile(wins.thrown, l.winsThrown, AppColors.expired),
+                _tile(
+                  wins.thrown,
+                  l.winsThrown,
+                  AppColors.expired,
+                  AppColors.expiredBg,
+                ),
               ],
             ),
             const SizedBox(height: 10),
             Row(
               children: [
-                _tile(wins.mealsAtHome, l.winsMeals, AppColors.terracotta),
+                _tile(
+                  wins.mealsAtHome,
+                  l.winsMeals,
+                  AppColors.terracotta,
+                  AppColors.terracottaBg,
+                ),
                 const SizedBox(width: 10),
-                _tile(wins.tasksDone, l.winsTasks, AppColors.lilac),
+                _tile(
+                  wins.tasksDone,
+                  l.winsTasks,
+                  AppColors.lilac,
+                  AppColors.lilacBg,
+                ),
               ],
             ),
             if (wins.thrownLess > 0) ...[
@@ -62,27 +82,37 @@ class MonthWinsCard extends StatelessWidget {
     );
   }
 
-  Widget _tile(int value, String label, Color color) => Expanded(
+  Widget _tile(int value, String label, Color color, Color bg) => Expanded(
     child: Semantics(
       label: '$value $label',
       excludeSemantics: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '$value',
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.w800,
-              color: color,
-              height: 1.1,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '$value',
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                color: color,
+                height: 1.1,
+              ),
             ),
-          ),
-          Text(
-            label,
-            style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
-          ),
-        ],
+            const SizedBox(height: 2),
+            Text(
+              label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: AppColors.inkMuted, fontSize: 12.5),
+            ),
+          ],
+        ),
       ),
     ),
   );

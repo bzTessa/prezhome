@@ -256,13 +256,27 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
       appBar: AppBar(title: Text(context.l.phTitle)),
       body: _processing
           ? Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const CircularProgressIndicator(),
-                  const SizedBox(height: 16),
-                  Text(context.l.phLooking),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.xl),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image.asset(
+                      'assets/images/ilust_foto_plato.png',
+                      width: 128,
+                      height: 128,
+                      fit: BoxFit.contain,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    const CircularProgressIndicator(),
+                    const SizedBox(height: AppSpacing.md),
+                    Text(
+                      context.l.phLooking,
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.bodyMuted,
+                    ),
+                  ],
+                ),
               ),
             )
           : _hasResult
@@ -273,45 +287,72 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
 
   Widget _buildStart() {
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.photo_camera_outlined, size: 72, color: AppColors.wood),
-            const SizedBox(height: 16),
-            Text(
-              context.l.phStartTitle,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              context.l.phStartSub,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.inkMuted),
-            ),
-            const SizedBox(height: 24),
-            ElevatedButton.icon(
-              onPressed: () => _pickAndAnalyze(ImageSource.camera),
-              icon: const Icon(Icons.camera_alt_outlined),
-              label: Text(context.l.takePhoto),
-            ),
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: () => _pickAndAnalyze(ImageSource.gallery),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.ink,
-                minimumSize: const Size.fromHeight(50),
-                side: BorderSide(color: AppColors.wood, width: 1.5),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.xl),
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.xxl),
+          decoration: AppTheme.surfaceDecoration(radius: AppRadius.lg),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 148,
+                  height: 148,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppColors.peachBg,
+                    borderRadius: BorderRadius.circular(32),
+                  ),
+                  child: Image.asset(
+                    'assets/images/ilust_foto_plato.png',
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
-              icon: const Icon(Icons.photo_library_outlined),
-              label: Text(context.l.rdGallery),
-            ),
-          ],
+              const SizedBox(height: AppSpacing.lg),
+              Text(
+                context.l.phStartTitle,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.headline,
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                context.l.phStartSub,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.bodyMuted,
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              FilledButton.icon(
+                onPressed: () => _pickAndAnalyze(ImageSource.camera),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.terracotta,
+                  foregroundColor: AppColors.onTerracotta,
+                  minimumSize: const Size.fromHeight(50),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                  ),
+                ),
+                icon: const Icon(Icons.camera_alt_outlined),
+                label: Text(context.l.takePhoto),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              OutlinedButton.icon(
+                onPressed: () => _pickAndAnalyze(ImageSource.gallery),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.ink,
+                  minimumSize: const Size.fromHeight(50),
+                  side: BorderSide(color: AppColors.cardEdge, width: 1.5),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                  ),
+                ),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: Text(context.l.rdGallery),
+              ),
+            ],
+          ),
         ),
       ),
     );

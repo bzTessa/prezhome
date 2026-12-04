@@ -20,6 +20,7 @@ class AddRecipeChooser extends StatelessWidget {
       backgroundColor: AppColors.cream,
       isScrollControlled: true,
       useSafeArea: true,
+      showDragHandle: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -36,14 +37,29 @@ class AddRecipeChooser extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              context.l.arcTitle,
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            Row(
+              children: [
+                Image.asset(
+                  'assets/images/vacio_recetas.png',
+                  width: 52,
+                  height: 52,
+                  fit: BoxFit.contain,
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Text(
+                    context.l.arcTitle,
+                    style: AppTextStyles.sheetTitle,
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 16),
             _option(
               context,
               icon: Icons.link_rounded,
+              tileBg: AppColors.terracottaBg,
+              iconColor: AppColors.terracottaText,
               title: context.l.arcLinkTitle,
               subtitle: context.l.arcLinkSub,
               onTap: () async {
@@ -58,6 +74,8 @@ class AddRecipeChooser extends StatelessWidget {
             _option(
               context,
               icon: Icons.edit_rounded,
+              tileBg: AppColors.peachBg,
+              iconColor: AppColors.peach,
               title: context.l.arcNameTitle,
               subtitle: context.l.arcNameSub,
               onTap: () async {
@@ -72,6 +90,8 @@ class AddRecipeChooser extends StatelessWidget {
             _option(
               context,
               icon: Icons.storefront_outlined,
+              tileBg: AppColors.sageBg,
+              iconColor: AppColors.sage,
               title: context.l.arcIdeasTitle,
               subtitle: context.l.arcIdeasSub,
               onTap: () async {
@@ -86,6 +106,8 @@ class AddRecipeChooser extends StatelessWidget {
             _option(
               context,
               icon: Icons.edit_note,
+              tileBg: AppColors.frostBg,
+              iconColor: AppColors.frost,
               title: context.l.arcManualTitle,
               subtitle: context.l.arcManualSub,
               onTap: () async {
@@ -98,6 +120,8 @@ class AddRecipeChooser extends StatelessWidget {
             _option(
               context,
               icon: Icons.qr_code_2_rounded,
+              tileBg: AppColors.lilacBg,
+              iconColor: AppColors.lilac,
               title: context.l.arcCodeTitle,
               subtitle: context.l.arcCodeSub,
               onTap: () async {
@@ -194,6 +218,8 @@ class AddRecipeChooser extends StatelessWidget {
   Widget _option(
     BuildContext context, {
     required IconData icon,
+    required Color tileBg,
+    required Color iconColor,
     required String title,
     required String subtitle,
     required VoidCallback onTap,
@@ -212,10 +238,11 @@ class AddRecipeChooser extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: AppColors.wood,
+                  color: tileBg,
                   borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.cardEdge),
                 ),
-                child: Icon(icon, color: AppColors.ink),
+                child: Icon(icon, color: iconColor),
               ),
               const SizedBox(width: 14),
               Expanded(

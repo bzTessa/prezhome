@@ -119,6 +119,7 @@ class _PackSizesScreenState extends State<PackSizesScreen> {
           final packs = snap.data ?? const [];
           if (packs.isEmpty) {
             return EmptyState(
+              image: 'assets/images/ilust_envases.png',
               title: context.l.hhPacks,
               message: context.l.packsEmpty,
               actionLabel: context.l.packsAdd,

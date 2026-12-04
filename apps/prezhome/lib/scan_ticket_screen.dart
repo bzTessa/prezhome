@@ -523,13 +523,27 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
       ),
       body: _processing
           ? Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const CircularProgressIndicator(),
-                  const SizedBox(height: 16),
-                  Text(context.l.stkReading),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.xl),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image.asset(
+                      'assets/images/ilust_ticket.png',
+                      width: 128,
+                      height: 128,
+                      fit: BoxFit.contain,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    const CircularProgressIndicator(),
+                    const SizedBox(height: AppSpacing.md),
+                    Text(
+                      context.l.stkReading,
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.bodyMuted,
+                    ),
+                  ],
+                ),
               ),
             )
           : _hasResult
@@ -549,11 +563,19 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Center(
-                child: MiauCharacter(
-                  mood: MiauMood.shopping,
-                  size: 112,
-                  interactive: true,
+              Center(
+                child: Container(
+                  width: 148,
+                  height: 148,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppColors.sageBg,
+                    borderRadius: BorderRadius.circular(32),
+                  ),
+                  child: Image.asset(
+                    'assets/images/ilust_ticket.png',
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
