@@ -1238,6 +1238,8 @@
   "arFillError": "No se pudo completar la receta",
   "arImport": "Importar receta",
   "arPasteRecipe": "Pega la receta",
+  "arOpenPost": "Abrir el post",
+  "arInstaHint": "Instagram no deja leer este post desde fuera. Ábrelo, copia la descripción y vuelve: se pega sola.",
   "arImportHint": "Pega el enlace de TikTok, YouTube o una web, o el texto de la receta. En Instagram copia la descripción del post y pégala aquí.",
   "arLinkOrText": "Enlace o texto de la receta",
   "arRecipeText": "Texto de la receta",

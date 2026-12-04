@@ -493,6 +493,8 @@
   "arFillError": "Couldn't complete the recipe",
   "arImport": "Import recipe",
   "arPasteRecipe": "Paste the recipe",
+  "arOpenPost": "Open the post",
+  "arInstaHint": "Instagram doesn't let apps read this post. Open it, copy the caption and come back: it pastes itself.",
   "arImportHint": "Paste the TikTok, YouTube or website link, or the recipe text. On Instagram, copy the post's caption and paste it here.",
   "arLinkOrText": "Recipe link or text",
   "arRecipeText": "Recipe text",

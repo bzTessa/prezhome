@@ -493,6 +493,8 @@
   "arFillError": "Rezept konnte nicht vervollständigt werden",
   "arImport": "Rezept importieren",
   "arPasteRecipe": "Rezept einfügen",
+  "arOpenPost": "Beitrag öffnen",
+  "arInstaHint": "Instagram lässt diesen Beitrag nicht auslesen. Öffne ihn, kopiere die Beschreibung und komm zurück: Sie wird eingefügt.",
   "arImportHint": "Füge den Link von TikTok, YouTube oder einer Website oder den Rezepttext ein. Bei Instagram kopiere die Beschreibung des Beitrags und füge sie hier ein.",
   "arLinkOrText": "Rezeptlink oder -text",
   "arRecipeText": "Rezepttext",

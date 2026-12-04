@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import '../theme/app_motion.dart';
+import 'cat_glow.dart';
 import 'miau_character.dart';
 import 'tactile_button.dart';
 
@@ -46,7 +47,11 @@ class EmptyState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (image != null)
-              _Floating(child: Image.asset(image!, width: 160, height: 160))
+              _Floating(
+                child: CatGlow(
+                  child: Image.asset(image!, width: 160, height: 160),
+                ),
+              )
             else
               MiauCharacter(mood: mood, size: 112, interactive: true),
             const SizedBox(height: AppSpacing.lg),

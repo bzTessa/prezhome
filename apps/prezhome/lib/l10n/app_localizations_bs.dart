@@ -1943,6 +1943,13 @@ class AppLocalizationsBs extends AppLocalizations {
   String get arPasteRecipe => 'Zalijepi recept';
 
   @override
+  String get arOpenPost => 'Otvori objavu';
+
+  @override
+  String get arInstaHint =>
+      'Instagram ne dozvoljava čitanje ove objave. Otvori je, kopiraj opis i vrati se: zalijepit će se sam.';
+
+  @override
   String get arImportHint =>
       'Zalijepi link s TikToka, YouTubea ili web stranice, ili tekst recepta. Na Instagramu kopiraj opis objave i zalijepi ga ovdje.';
 

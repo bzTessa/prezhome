@@ -17,6 +17,7 @@ import 'widgets/skeleton.dart';
 import 'widgets/animations/app_transitions.dart';
 import 'l10n/l10n.dart';
 import 'widgets/hide_fab_on_scroll.dart';
+import 'widgets/cat_glow.dart';
 
 /// Diario de consumo personal del día: muestra lo que la persona ha comido
 /// un día concreto, el total de kcal frente a su objetivo del perfil, y
@@ -1342,11 +1343,13 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
       padding: const EdgeInsets.only(top: 24),
       child: Column(
         children: [
-          Image.asset(
-            'assets/images/vacio_diario.png',
-            width: 148,
-            height: 148,
-            fit: BoxFit.contain,
+          CatGlow(
+            child: Image.asset(
+              'assets/images/vacio_diario.png',
+              width: 148,
+              height: 148,
+              fit: BoxFit.contain,
+            ),
           ),
           const SizedBox(height: 12),
           Text(

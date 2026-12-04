@@ -9,6 +9,7 @@ import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'utils/money.dart';
 import 'widgets/empty_state.dart';
+import 'widgets/cat_glow.dart';
 
 /// Gastos compartidos: quién ha pagado qué, quién debe a quién (a partes
 /// iguales entre la gente de casa) y "Saldar cuentas".
@@ -232,11 +233,13 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
                 ),
               ),
               const SizedBox(width: 12),
-              Image.asset(
-                'assets/images/ilust_cuentas.png',
-                width: 72,
-                height: 72,
-                fit: BoxFit.contain,
+              CatGlow(
+                child: Image.asset(
+                  'assets/images/ilust_cuentas.png',
+                  width: 72,
+                  height: 72,
+                  fit: BoxFit.contain,
+                ),
               ),
             ],
           ),

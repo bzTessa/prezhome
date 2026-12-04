@@ -19,6 +19,7 @@ import 'utils/friendly_error.dart';
 import 'utils/ticket_date.dart';
 import 'widgets/list_skeleton.dart';
 import 'l10n/l10n.dart';
+import 'widgets/cat_glow.dart';
 
 class EconomyScreen extends StatefulWidget {
   const EconomyScreen({super.key, this.showPoints = true});
@@ -1243,11 +1244,13 @@ class _EconomyScreenState extends State<EconomyScreen> {
       padding: const EdgeInsets.only(top: 24),
       child: Column(
         children: [
-          Image.asset(
-            'assets/images/ilust_ticket.png',
-            width: 132,
-            height: 132,
-            fit: BoxFit.contain,
+          CatGlow(
+            child: Image.asset(
+              'assets/images/ilust_ticket.png',
+              width: 132,
+              height: 132,
+              fit: BoxFit.contain,
+            ),
           ),
           const SizedBox(height: 12),
           Text(

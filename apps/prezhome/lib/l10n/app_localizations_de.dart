@@ -1952,6 +1952,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get arPasteRecipe => 'Rezept einfügen';
 
   @override
+  String get arOpenPost => 'Beitrag öffnen';
+
+  @override
+  String get arInstaHint =>
+      'Instagram lässt diesen Beitrag nicht auslesen. Öffne ihn, kopiere die Beschreibung und komm zurück: Sie wird eingefügt.';
+
+  @override
   String get arImportHint =>
       'Füge den Link von TikTok, YouTube oder einer Website oder den Rezepttext ein. Bei Instagram kopiere die Beschreibung des Beitrags und füge sie hier ein.';
 

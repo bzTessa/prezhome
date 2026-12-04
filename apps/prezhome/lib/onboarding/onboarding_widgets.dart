@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import '../widgets/animations/press_scale.dart';
 import '../widgets/miau_character.dart';
 import '../widgets/tactile_button.dart';
+import '../widgets/cat_glow.dart';
 
 /// Piezas visuales del cuestionario inicial.
 
@@ -146,10 +147,12 @@ class QuestionScaffold extends StatelessWidget {
             StepProgress(step: step, total: total),
             SizedBox(height: illustration == null && catMood == null ? 32 : 12),
             if (illustration != null) ...[
-              Image.asset(
-                illustration!,
-                height: 104,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              CatGlow(
+                child: Image.asset(
+                  illustration!,
+                  height: 104,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
               ),
               const SizedBox(height: 12),
             ] else if (catMood != null) ...[

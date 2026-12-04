@@ -32,139 +32,164 @@ class WarmMealHero extends StatelessWidget {
   /// "Hoy no me apetece": cambia la comida por algo ya hecho.
   final VoidCallback? onNotCooking;
 
-  static const _plate = 184.0;
+  static const _photoH = 176.0;
 
   @override
   Widget build(BuildContext context) {
     final onT = AppColors.onTerracotta;
+    // En oscuro el terracota de marca es claro y chillón: la tarjeta grande
+    // va en un óxido profundo para que el texto crema se lea bien.
+    final bg = AppColors.dark ? const Color(0xFF8A3518) : AppColors.terracotta;
     final r = recipe;
+    // Foto entera arriba (sin recortes raros) y el texto debajo, en
+    // terracota: nada se monta encima de nada.
     return Material(
-      color: AppColors.terracotta,
+      color: bg,
       borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onOpen,
-        child: LayoutBuilder(
-          builder: (context, c) {
-            // El texto no se mete debajo del plato.
-            final textW = (c.maxWidth - _plate * 0.78 - 34).clamp(140.0, 260.0);
-            return SizedBox(
-              height: 256,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              height: _photoH,
               child: Stack(
+                fit: StackFit.expand,
                 children: [
+                  ExcludeSemantics(
+                    child: r != null
+                        ? RecipeImage(
+                            recipe: r,
+                            height: _photoH,
+                            radius: 0,
+                            cacheWidth: RecipeImage.fullCacheWidth,
+                          )
+                        : ColoredBox(
+                            color: AppColors.dark
+                                ? AppColors.card
+                                : const Color(0xFFF7EBD9),
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: DishIllustration(
+                                title: title,
+                                mealTypes: [mealType],
+                              ),
+                            ),
+                          ),
+                  ),
+                  // Funde la foto con el terracota de abajo.
                   Positioned(
-                    right: -_plate * 0.22,
-                    top: 40,
-                    child: ExcludeSemantics(
-                      child: Container(
-                        width: _plate,
-                        height: _plate,
-                        padding: const EdgeInsets.all(12),
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: 56,
+                    child: IgnorePointer(
+                      child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: AppColors.dark
-                              ? AppColors.card
-                              : const Color(0xFFF7EBD9),
-                          shape: BoxShape.circle,
-                        ),
-                        child: ClipOval(
-                          child: r != null
-                              ? RecipeImage(
-                                  recipe: r,
-                                  width: _plate - 24,
-                                  height: _plate - 24,
-                                  radius: 0,
-                                )
-                              : DishIllustration(
-                                  title: title,
-                                  mealTypes: [mealType],
-                                ),
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [bg.withValues(alpha: 0), bg],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(22),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          tag,
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1,
-                            color: onT,
-                          ),
+                  Positioned(
+                    left: 16,
+                    top: 16,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF241C15).withValues(alpha: 0.72),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        tag,
+                        style: const TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.8,
+                          color: Color(0xFFFFF8EE),
                         ),
-                        const SizedBox(height: 10),
-                        SizedBox(
-                          width: textW,
-                          child: Text(
-                            title,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                            // Nombres largos ("Tortilla de espinacas y queso
-                            // de cabra") en letra algo menor, para que se lean
-                            // enteros en vez de cortarse con "…".
-                            style: AppFonts.serif(
-                              fontSize: title.length > 28 ? 25 : 31,
-                              height: 1.05,
-                              color: onT,
-                            ),
-                          ),
-                        ),
-                        if (subtitle.isNotEmpty) ...[
-                          const SizedBox(height: 8),
-                          SizedBox(
-                            width: textW,
-                            child: Text(
-                              subtitle,
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: onT.withValues(alpha: 0.9),
-                              ),
-                            ),
-                          ),
-                        ],
-                        const Spacer(),
-                        Wrap(
-                          spacing: 4,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            FilledButton(
-                              onPressed: onOpen,
-                              style: FilledButton.styleFrom(
-                                backgroundColor: onT,
-                                foregroundColor: const Color(0xFF241C15),
-                                minimumSize: const Size(0, 48),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 22,
-                                ),
-                              ),
-                              child: Text(actionLabel),
-                            ),
-                            if (onNotCooking != null)
-                              TextButton(
-                                onPressed: onNotCooking,
-                                style: TextButton.styleFrom(
-                                  foregroundColor: onT,
-                                  minimumSize: const Size(0, 48),
-                                  textStyle: const TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                    decoration: TextDecoration.underline,
-                                  ),
-                                ),
-                                child: Text(context.l.ncAction),
-                              ),
-                          ],
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ],
               ),
-            );
-          },
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 4, 22, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppFonts.serif(
+                      fontSize: title.length > 30 ? 24 : 28,
+                      height: 1.08,
+                      color: onT,
+                    ),
+                  ),
+                  if (subtitle.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: onT.withValues(alpha: 0.9),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: FilledButton(
+                          onPressed: onOpen,
+                          style: FilledButton.styleFrom(
+                            backgroundColor: onT,
+                            foregroundColor: const Color(0xFF241C15),
+                            minimumSize: const Size(0, 48),
+                          ),
+                          child: Text(actionLabel, maxLines: 1),
+                        ),
+                      ),
+                      if (onNotCooking != null) ...[
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: onNotCooking,
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: onT,
+                              side: BorderSide(
+                                color: onT.withValues(alpha: 0.6),
+                              ),
+                              minimumSize: const Size(0, 48),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                              ),
+                            ),
+                            child: Text(
+                              context.l.ncAction,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -181,7 +206,11 @@ class WarmTileData {
     this.sub,
     this.onTap,
     this.number = true,
+    this.icon,
   });
+
+  /// Icono en una pastilla arriba, para leer la ficha de un vistazo.
+  final IconData? icon;
 
   final String label;
   final String value;
@@ -253,8 +282,35 @@ class _Tile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(d.label, style: TextStyle(fontSize: 13, color: fg)),
-              const SizedBox(height: 6),
+              Row(
+                children: [
+                  if (d.icon != null) ...[
+                    Container(
+                      width: 30,
+                      height: 30,
+                      decoration: BoxDecoration(
+                        color: fg.withValues(alpha: 0.12),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(d.icon, size: 17, color: fg),
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                  Expanded(
+                    child: Text(
+                      d.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: fg,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
               Text(
                 d.value,
                 maxLines: 2,

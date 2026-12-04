@@ -493,6 +493,8 @@
   "arFillError": "Recept nije dovršen",
   "arImport": "Uvezi recept",
   "arPasteRecipe": "Zalijepi recept",
+  "arOpenPost": "Otvori objavu",
+  "arInstaHint": "Instagram ne dozvoljava čitanje ove objave. Otvori je, kopiraj opis i vrati se: zalijepit će se sam.",
   "arImportHint": "Zalijepi link s TikToka, YouTubea ili web stranice, ili tekst recepta. Na Instagramu kopiraj opis objave i zalijepi ga ovdje.",
   "arLinkOrText": "Link ili tekst recepta",
   "arRecipeText": "Tekst recepta",

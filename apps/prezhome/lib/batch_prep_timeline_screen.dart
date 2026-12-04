@@ -11,6 +11,7 @@ import 'theme/app_theme.dart';
 import 'utils/recipe_steps.dart';
 import 'widgets/animations/staggered_entrance.dart';
 import 'l10n/l10n.dart';
+import 'widgets/cat_glow.dart';
 
 /// Cocina en lote: la vista previa tranquila de una tanda antes de cocinar.
 ///
@@ -209,11 +210,13 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset(
-              'assets/images/ilust_tanda.png',
-              width: 152,
-              height: 152,
-              fit: BoxFit.contain,
+            CatGlow(
+              child: Image.asset(
+                'assets/images/ilust_tanda.png',
+                width: 152,
+                height: 152,
+                fit: BoxFit.contain,
+              ),
             ),
             const SizedBox(height: AppSpacing.xl),
             Text(
@@ -272,11 +275,13 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
                   style: AppTextStyles.display.copyWith(fontSize: 28),
                 ),
               ),
-              Image.asset(
-                'assets/images/ilust_tanda.png',
-                width: 92,
-                height: 92,
-                fit: BoxFit.contain,
+              CatGlow(
+                child: Image.asset(
+                  'assets/images/ilust_tanda.png',
+                  width: 92,
+                  height: 92,
+                  fit: BoxFit.contain,
+                ),
               ),
             ],
           ),

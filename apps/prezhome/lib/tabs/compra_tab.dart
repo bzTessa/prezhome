@@ -51,6 +51,18 @@ class CompraTabState extends State<CompraTab> {
   int get currentSubTab => _subTab;
 
   @override
+  void initState() {
+    super.initState();
+    // Montar "En casa" por primera vez costaba ~110 ms al tocarlo (un tirón
+    // visible). Se prepara oculto un par de segundos después de abrir Compra,
+    // cuando nadie está tocando nada, y al cambiar ya está listo.
+    Future.delayed(const Duration(seconds: 2), () {
+      if (!mounted || _opened.containsAll(const {0, 1})) return;
+      setState(() => _opened.addAll(const {0, 1}));
+    });
+  }
+
+  @override
   void didUpdateWidget(CompraTab oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.initialSubTab != widget.initialSubTab) {

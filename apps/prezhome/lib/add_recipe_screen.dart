@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'models/ingredient.dart';
 import 'models/recipe.dart';
@@ -338,89 +339,120 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
             context: context,
             builder: (ctx) {
               final controller = TextEditingController();
-              return AlertDialog(
-                scrollable: true,
-                backgroundColor: AppColors.cream,
-                title: Text(
-                  link == null ? context.l.arImport : context.l.arPasteRecipe,
-                ),
-                content: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      note ?? context.l.arImportHint,
-                      style: const TextStyle(fontSize: 13),
-                    ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: controller,
-                      autofocus: true,
-                      minLines: 1,
-                      maxLines: 6,
-                      keyboardType: TextInputType.multiline,
-                      decoration: InputDecoration(
-                        hintText: link == null
-                            ? context.l.arLinkOrText
-                            : context.l.arRecipeText,
-                        suffixIcon: IconButton(
-                          tooltip: context.l.paste,
-                          icon: const Icon(Icons.content_paste_rounded),
-                          onPressed: () async {
-                            final clip = await Clipboard.getData(
-                              Clipboard.kTextPlain,
-                            );
-                            final text = clip?.text?.trim() ?? '';
-                            if (text.isNotEmpty) controller.text = text;
-                          },
+              final post = link == null ? null : Uri.tryParse(link);
+              final insta =
+                  post != null &&
+                  RegExp(
+                    r'(^|\.)(instagram\.com|instagr\.am)$',
+                  ).hasMatch(post.host);
+              return _PasteOnReturn(
+                // Al volver de Instagram con la descripción copiada, se pega.
+                enabled: insta,
+                onText: (t) => controller.text = t,
+                child: AlertDialog(
+                  scrollable: true,
+                  backgroundColor: AppColors.cream,
+                  title: Text(
+                    link == null ? context.l.arImport : context.l.arPasteRecipe,
+                  ),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        insta
+                            ? context.l.arInstaHint
+                            : note ?? context.l.arImportHint,
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                      if (insta) ...[
+                        const SizedBox(height: 10),
+                        FilledButton.icon(
+                          onPressed: () => launchUrl(
+                            post,
+                            mode: LaunchMode.externalApplication,
+                          ),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppColors.terracotta,
+                            foregroundColor: AppColors.onTerracotta,
+                          ),
+                          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                          label: Text(context.l.arOpenPost),
                         ),
-                        filled: true,
-                        fillColor: AppColors.card,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide.none,
+                      ],
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: controller,
+                        autofocus: true,
+                        minLines: 1,
+                        maxLines: 6,
+                        keyboardType: TextInputType.multiline,
+                        decoration: InputDecoration(
+                          hintText: link == null
+                              ? context.l.arLinkOrText
+                              : context.l.arRecipeText,
+                          suffixIcon: IconButton(
+                            tooltip: context.l.paste,
+                            icon: const Icon(Icons.content_paste_rounded),
+                            onPressed: () async {
+                              final clip = await Clipboard.getData(
+                                Clipboard.kTextPlain,
+                              );
+                              final text = clip?.text?.trim() ?? '';
+                              if (text.isNotEmpty) controller.text = text;
+                            },
+                          ),
+                          filled: true,
+                          fillColor: AppColors.card,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide.none,
+                          ),
                         ),
                       ),
+                      const SizedBox(height: 10),
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(
+                          ctx,
+                        ).pop(const _ImportDialogResult(pickPhoto: true)),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.terracottaText,
+                          side: BorderSide(color: AppColors.cardEdge),
+                        ),
+                        icon: const Icon(
+                          Icons.photo_library_outlined,
+                          size: 18,
+                        ),
+                        label: Text(context.l.arImportFromPhoto),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        context.l.arImportPhotoHint,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color: AppColors.inkMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(ctx).pop(),
+                      child: Text(context.l.cancel),
                     ),
-                    const SizedBox(height: 10),
-                    OutlinedButton.icon(
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.wood,
+                        foregroundColor: AppColors.ink,
+                        elevation: 0,
+                      ),
                       onPressed: () => Navigator.of(
                         ctx,
-                      ).pop(const _ImportDialogResult(pickPhoto: true)),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.terracottaText,
-                        side: BorderSide(color: AppColors.cardEdge),
-                      ),
-                      icon: const Icon(Icons.photo_library_outlined, size: 18),
-                      label: Text(context.l.arImportFromPhoto),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      context.l.arImportPhotoHint,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: AppColors.inkMuted,
-                      ),
+                      ).pop(_ImportDialogResult(text: controller.text.trim())),
+                      child: Text(context.l.arImportBtn),
                     ),
                   ],
                 ),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.of(ctx).pop(),
-                    child: Text(context.l.cancel),
-                  ),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.wood,
-                      foregroundColor: AppColors.ink,
-                      elevation: 0,
-                    ),
-                    onPressed: () => Navigator.of(
-                      ctx,
-                    ).pop(_ImportDialogResult(text: controller.text.trim())),
-                    child: Text(context.l.arImportBtn),
-                  ),
-                ],
               );
             },
           );
@@ -1437,6 +1469,49 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
     }
     return rows;
   }
+}
+
+/// Mientras está abierto, al volver a la app lee el portapapeles y, si trae
+/// texto de receta (no un enlace), lo pasa a [onText].
+class _PasteOnReturn extends StatefulWidget {
+  const _PasteOnReturn({
+    required this.child,
+    required this.onText,
+    this.enabled = true,
+  });
+
+  final Widget child;
+  final ValueChanged<String> onText;
+  final bool enabled;
+
+  @override
+  State<_PasteOnReturn> createState() => _PasteOnReturnState();
+}
+
+class _PasteOnReturnState extends State<_PasteOnReturn> {
+  AppLifecycleListener? _listener;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.enabled) _listener = AppLifecycleListener(onResume: _check);
+  }
+
+  Future<void> _check() async {
+    final clip = await Clipboard.getData(Clipboard.kTextPlain);
+    final text = clip?.text?.trim() ?? '';
+    if (!mounted || text.length < 40 || text.startsWith('http')) return;
+    widget.onText(text);
+  }
+
+  @override
+  void dispose() {
+    _listener?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _ImportDialogResult {
