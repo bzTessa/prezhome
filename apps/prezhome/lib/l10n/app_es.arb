@@ -232,6 +232,8 @@
     }
   },
   "homeExpiredLine": "{count, plural, =1{1 producto caducado} other{{count} productos caducados}}",
+  "homeExpiredShort": "{count, plural, =1{1 caducado} other{{count} caducados}}",
+  "@homeExpiredShort": {"placeholders": {"count": {"type": "int"}}},
   "@homeExpiredLine": {
     "placeholders": {
       "count": {

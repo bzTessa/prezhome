@@ -273,7 +273,7 @@ class _Tile extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   d.sub!,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 13, color: fg),
                 ),

@@ -98,6 +98,7 @@
   "homeDefrost": "Izvadi iz zamrzivača: {names}",
   "homeExpiringLine": "Uskoro ističe: {names}",
   "homeExpiredLine": "{count, plural, =1{1 proizvod je istekao} few{{count} proizvoda su istekla} other{{count} proizvoda je isteklo}}",
+  "homeExpiredShort": "{count, plural, =1{1 istekao} other{{count} isteklo}}",
   "homeMoreTasks": "{count, plural, =1{i još 1 zadatak} few{i još {count} zadatka} other{i još {count} zadataka}}",
   "homeShoppingLine": "{count, plural, =1{1 proizvod na spisku za kupovinu} few{{count} proizvoda na spisku za kupovinu} other{{count} proizvoda na spisku za kupovinu}}",
   "homeAllDone": "Kuća je u redu",

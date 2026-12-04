@@ -696,6 +696,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 producto caducado} other{{count} productos caducados}}'**
   String homeExpiredLine(int count);
 
+  /// No description provided for @homeExpiredShort.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 caducado} other{{count} caducados}}'**
+  String homeExpiredShort(int count);
+
   /// No description provided for @homeMoreTasks.
   ///
   /// In es, this message translates to:

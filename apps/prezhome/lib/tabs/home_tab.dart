@@ -1111,8 +1111,8 @@ class HomeTabState extends State<HomeTab> {
               ? (_expired > 0 ? context.l.homeExpiredLine(_expired) : null)
               : [
                   _expiringNames.take(3).join(', '),
-                  if (_expired > 0) context.l.homeExpiredLine(_expired),
-                ].join(' · '),
+                  if (_expired > 0) context.l.homeExpiredShort(_expired),
+                ].join('\n'),
           tone: WarmTileTone.terracotta,
           onTap: widget.onNavigateToDespensa,
         ),
