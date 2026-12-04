@@ -230,10 +230,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String onbProfileName(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'solo': 'A Solo',
-      'duo': 'O Duo',
-      'tribu': 'A Tribo',
-      'other': 'A Família',
+      'solo': 'A solo',
+      'duo': 'O duo',
+      'tribu': 'A tribo',
+      'other': 'A família',
     });
     return '$_temp0';
   }
@@ -896,7 +896,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get panHowManyServings => 'Quantas doses congelas?';
 
   @override
-  String get panTitle => 'Despensa e Frigorífico';
+  String get panTitle => 'Despensa e frigorífico';
 
   @override
   String get panAddTooltip => 'Adicionar à despensa';
@@ -1911,7 +1911,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get rdNeedProfile =>
-      'Completa um Perfil Nutricional para ver quantos gramas e calorias cabem a cada pessoa.';
+      'Completa um perfil nutricional para ver quantos gramas e calorias cabem a cada pessoa.';
 
   @override
   String get rdMember => 'Membro';

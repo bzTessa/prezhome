@@ -231,9 +231,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String onbProfileName(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'solo': 'In solitaria',
-      'duo': 'Il Duo',
-      'tribu': 'La Tribù',
-      'other': 'La Famiglia',
+      'duo': 'Il duo',
+      'tribu': 'La tribù',
+      'other': 'La famiglia',
     });
     return '$_temp0';
   }
@@ -897,7 +897,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get panHowManyServings => 'Quante porzioni congeli?';
 
   @override
-  String get panTitle => 'Dispensa e Frigo';
+  String get panTitle => 'Dispensa e frigo';
 
   @override
   String get panAddTooltip => 'Aggiungi alla dispensa';
@@ -1911,7 +1911,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get rdNeedProfile =>
-      'Completa un Profilo nutrizionale per vedere quanti grammi e calorie spettano a ciascuno.';
+      'Completa un profilo nutrizionale per vedere quanti grammi e calorie spettano a ciascuno.';
 
   @override
   String get rdMember => 'Membro';

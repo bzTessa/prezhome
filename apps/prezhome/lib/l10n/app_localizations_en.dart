@@ -231,9 +231,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String onbProfileName(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'solo': 'Solo',
-      'duo': 'The Duo',
-      'tribu': 'The Tribe',
-      'other': 'The Family',
+      'duo': 'The duo',
+      'tribu': 'The tribe',
+      'other': 'The family',
     });
     return '$_temp0';
   }
@@ -897,7 +897,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get panHowManyServings => 'How many servings are you freezing?';
 
   @override
-  String get panTitle => 'Pantry and Fridge';
+  String get panTitle => 'Pantry and fridge';
 
   @override
   String get panAddTooltip => 'Add to pantry';
@@ -1910,7 +1910,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rdNeedProfile =>
-      'Complete a Nutrition Profile to see how many grams and calories each person gets.';
+      'Complete a nutrition profile to see how many grams and calories each person gets.';
 
   @override
   String get rdMember => 'Member';
@@ -3873,7 +3873,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hhDeleteAccount => 'Delete my account';
 
   @override
-  String get hhMyHome => 'My Home';
+  String get hhMyHome => 'My home';
 
   @override
   String get hhSignOut => 'Sign out';

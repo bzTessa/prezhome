@@ -231,9 +231,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String onbProfileName(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'solo': 'En solo',
-      'duo': 'Le Duo',
-      'tribu': 'La Tribu',
-      'other': 'La Famille',
+      'duo': 'Le duo',
+      'tribu': 'La tribu',
+      'other': 'La famille',
     });
     return '$_temp0';
   }
@@ -899,7 +899,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get panHowManyServings => 'Combien de portions congèles-tu ?';
 
   @override
-  String get panTitle => 'Placards et Frigo';
+  String get panTitle => 'Placards et frigo';
 
   @override
   String get panAddTooltip => 'Ajouter aux placards';

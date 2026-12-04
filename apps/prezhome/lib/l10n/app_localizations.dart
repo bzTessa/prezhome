@@ -483,7 +483,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbProfileName.
   ///
   /// In es, this message translates to:
-  /// **'{kind, select, solo{En Solitario} duo{El Dúo} tribu{La Tribu} other{La Familia}}'**
+  /// **'{kind, select, solo{En solitario} duo{El dúo} tribu{La tribu} other{La familia}}'**
   String onbProfileName(String kind);
 
   /// No description provided for @onbProfileDescription.
@@ -1383,7 +1383,7 @@ abstract class AppLocalizations {
   /// No description provided for @panTitle.
   ///
   /// In es, this message translates to:
-  /// **'Despensa y Nevera'**
+  /// **'Despensa y nevera'**
   String get panTitle;
 
   /// No description provided for @panAddTooltip.
@@ -2997,7 +2997,7 @@ abstract class AppLocalizations {
   /// No description provided for @rdNeedProfile.
   ///
   /// In es, this message translates to:
-  /// **'Completa un Perfil Nutricional para ver cuántos gramos y calorías corresponden a cada persona.'**
+  /// **'Completa un perfil nutricional para ver cuántos gramos y calorías corresponden a cada persona.'**
   String get rdNeedProfile;
 
   /// No description provided for @rdMember.
@@ -3291,7 +3291,7 @@ abstract class AppLocalizations {
   /// No description provided for @arSaveRecipe.
   ///
   /// In es, this message translates to:
-  /// **'Guardar Receta'**
+  /// **'Guardar receta'**
   String get arSaveRecipe;
 
   /// No description provided for @arIngredient.
@@ -4767,7 +4767,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeModule.
   ///
   /// In es, this message translates to:
-  /// **'{module, select, points{Modo Puntos} tasks{Tareas} other{Cocina en lote}}'**
+  /// **'{module, select, points{Modo puntos} tasks{Tareas} other{Cocina en lote}}'**
   String homeModule(String module);
 
   /// No description provided for @homeModuleDesc.
@@ -6063,7 +6063,7 @@ abstract class AppLocalizations {
   /// No description provided for @hhMyHome.
   ///
   /// In es, this message translates to:
-  /// **'Mi Hogar'**
+  /// **'Mi hogar'**
   String get hhMyHome;
 
   /// No description provided for @hhSignOut.
