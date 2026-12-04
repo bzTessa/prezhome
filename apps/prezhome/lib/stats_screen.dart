@@ -456,12 +456,30 @@ class _StatsScreenState extends State<StatsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(context.l.stSoFar, style: AppTextStyles.labelMuted),
-          const SizedBox(height: AppSpacing.xs),
-          AnimatedCounter(
-            value: d.spent,
-            formatter: (v) => money(v),
-            style: AppTextStyles.display.copyWith(fontSize: 34),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(context.l.stSoFar, style: AppTextStyles.labelMuted),
+                    const SizedBox(height: AppSpacing.xs),
+                    AnimatedCounter(
+                      value: d.spent,
+                      formatter: (v) => money(v),
+                      style: AppTextStyles.display.copyWith(fontSize: 34),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Image.asset(
+                'assets/images/ilust_ahorro.png',
+                width: 80,
+                height: 80,
+                fit: BoxFit.contain,
+              ),
+            ],
           ),
           if (d.spent > 0 || avg > 0) ...[
             const SizedBox(height: AppSpacing.md),

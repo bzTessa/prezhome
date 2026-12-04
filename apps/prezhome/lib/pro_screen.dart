@@ -12,6 +12,7 @@ import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/tactile_button.dart';
 import 'widgets/list_skeleton.dart';
+import 'widgets/miau_character.dart';
 import 'widgets/month_wins_card.dart';
 
 /// Condiciones de uso estándar de Apple para suscripciones (EULA).
@@ -97,18 +98,46 @@ class _ProScreenState extends State<ProScreen> {
           return ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              Text(
-                context.l.proHeadline,
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 22,
-                  color: AppColors.ink,
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                decoration: BoxDecoration(
+                  color: AppColors.goldBg,
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                  border: Border.all(
+                    color: AppColors.gold.withValues(alpha: 0.45),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                context.l.proHeadlineSub,
-                style: TextStyle(color: AppColors.inkMuted, height: 1.35),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            context.l.proHeadline,
+                            style: AppTextStyles.headline.copyWith(
+                              fontSize: 23,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            context.l.proHeadlineSub,
+                            style: TextStyle(
+                              color: AppColors.inkMuted,
+                              height: 1.35,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    const MiauCharacter(
+                      mood: MiauMood.celebrating,
+                      size: 80,
+                      float: false,
+                    ),
+                  ],
+                ),
               ),
               if (!wins.isEmpty) ...[
                 const SizedBox(height: 20),

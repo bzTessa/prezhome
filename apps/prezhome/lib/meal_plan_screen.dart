@@ -2317,11 +2317,26 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
             if (_isSameDay(ev.date, date))
               PrepEventTile(event: ev, batches: _batchesFor(prepPlan, ev)),
           if (data.entries.isEmpty && !loading)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
-                context.l.planNoPlanYet,
-                style: TextStyle(color: AppColors.inkMuted),
+            Container(
+              margin: const EdgeInsets.only(bottom: AppSpacing.md),
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              decoration: AppTheme.surfaceDecoration(),
+              child: Row(
+                children: [
+                  Image.asset(
+                    'assets/images/ilust_plan_semana.png',
+                    width: 76,
+                    height: 76,
+                    fit: BoxFit.contain,
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Text(
+                      context.l.planNoPlanYet,
+                      style: AppTextStyles.bodyMuted,
+                    ),
+                  ),
+                ],
               ),
             ),
           for (final t in types)

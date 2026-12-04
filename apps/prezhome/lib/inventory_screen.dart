@@ -829,7 +829,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
             final items = snapshot.data ?? [];
             if (items.isEmpty) {
               return EmptyState(
-                mood: MiauMood.curious,
+                image: 'assets/images/vacio_despensa.png',
                 title: context.l.panEmptyTitle,
                 message: context.l.panEmptyHint,
                 actionLabel: context.l.panAddProduct,

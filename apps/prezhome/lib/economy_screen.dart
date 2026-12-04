@@ -1243,7 +1243,12 @@ class _EconomyScreenState extends State<EconomyScreen> {
       padding: const EdgeInsets.only(top: 24),
       child: Column(
         children: [
-          const MiauCharacter(mood: MiauMood.curious, size: 110),
+          Image.asset(
+            'assets/images/ilust_ticket.png',
+            width: 132,
+            height: 132,
+            fit: BoxFit.contain,
+          ),
           const SizedBox(height: 12),
           Text(
             context.l.ecoNoTickets,

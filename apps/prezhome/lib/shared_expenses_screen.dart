@@ -8,6 +8,7 @@ import 'services/shared_expenses.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'utils/money.dart';
+import 'widgets/empty_state.dart';
 
 /// Gastos compartidos: quién ha pagado qué, quién debe a quién (a partes
 /// iguales entre la gente de casa) y "Saldar cuentas".
@@ -159,18 +160,15 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
                 children: [
-                  _summary(transfers, total),
-                  const SizedBox(height: 20),
                   if (_expenses.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 24),
-                      child: Text(
-                        context.l.sxEmpty,
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.bodyMuted,
-                      ),
+                    EmptyState(
+                      image: 'assets/images/ilust_cuentas.png',
+                      title: context.l.sxEven,
+                      message: context.l.sxEmpty,
                     )
                   else ...[
+                    _summary(transfers, total),
+                    const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
                       child: Text(
@@ -208,21 +206,40 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
       decoration: BoxDecoration(
         color: even ? AppColors.sageBg : AppColors.terracottaBg,
         borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppColors.cardEdge),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            even ? context.l.sxEven : context.l.sxToSettle,
-            style: AppTextStyles.headline,
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      even ? context.l.sxEven : context.l.sxToSettle,
+                      style: AppTextStyles.headline,
+                    ),
+                    if (total > 0) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        context.l.sxTotal(money(total), _people.length),
+                        style: AppTextStyles.bodyMuted,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Image.asset(
+                'assets/images/ilust_cuentas.png',
+                width: 72,
+                height: 72,
+                fit: BoxFit.contain,
+              ),
+            ],
           ),
-          if (total > 0) ...[
-            const SizedBox(height: 4),
-            Text(
-              context.l.sxTotal(money(total), _people.length),
-              style: AppTextStyles.bodyMuted,
-            ),
-          ],
           for (final t in transfers) ...[
             const SizedBox(height: 10),
             Row(
