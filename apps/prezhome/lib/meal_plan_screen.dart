@@ -979,6 +979,14 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               title: Text(context.l.planChangeRecipe),
               onTap: () => Navigator.of(ctx).pop('change'),
             ),
+            // En el estilo cálido «Añadir otro plato» vive aquí, no en cada
+            // tarjeta.
+            if (AppColors.warm && !e.skipped && !extra)
+              ListTile(
+                leading: Icon(Icons.add_rounded, color: AppColors.woodDark),
+                title: Text(context.l.planAddDish),
+                onTap: () => Navigator.of(ctx).pop('dish'),
+              ),
             if (data.members.length > 1 && !e.skipped && !extra)
               ListTile(
                 leading: Icon(
@@ -1030,6 +1038,9 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
     switch (action) {
       case 'change':
         await _changeRecipe(data, e);
+        break;
+      case 'dish':
+        await _addDish(data, e);
         break;
       case 'who':
         await _chooseDiners(data, e);
@@ -2412,7 +2423,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                       onRemove: () => _removeEntry(x, _dishTitle(data, x)),
                     ),
                 ],
-                onAddDish: e == null || e.skipped
+                onAddDish: e == null || e.skipped || warm
                     ? null
                     : () => _addDish(data, e),
                 onTap: e == null
