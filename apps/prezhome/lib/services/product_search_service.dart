@@ -21,6 +21,7 @@ class SupermarketProduct {
     this.ean,
     this.memberPrice,
     this.priceStartsAt,
+    this.updatedAt,
   });
 
   final String code;
@@ -48,6 +49,9 @@ class SupermarketProduct {
 
   /// Desde cuándo vale [price], si el producto aún no está a la venta.
   final DateTime? priceStartsAt;
+
+  /// Última vez que el catálogo del súper trajo este producto.
+  final DateTime? updatedAt;
 
   /// [priceStartsAt] solo si todavía no ha llegado.
   DateTime? upcomingPriceFrom(DateTime now) {
@@ -777,7 +781,7 @@ List<String> catalogSearchWords(String query) => [
 ];
 
 const _catalogColumns =
-    'product_id,name,brand,size,price,unit_price,unit,ean,image_url,member_price,price_starts_at';
+    'product_id,name,brand,size,price,unit_price,unit,ean,image_url,member_price,price_starts_at,updated_at';
 
 /// Producto de supermarket_products de [store] a partir de su fila.
 SupermarketProduct catalogProductFromRow(
@@ -795,7 +799,30 @@ SupermarketProduct catalogProductFromRow(
   ean: r['ean'] as String?,
   memberPrice: (r['member_price'] as num?)?.toDouble(),
   priceStartsAt: DateTime.tryParse(r['price_starts_at'] as String? ?? ''),
+  updatedAt: DateTime.tryParse(r['updated_at'] as String? ?? ''),
 );
+
+/// Días que vale el precio de un catálogo: se cargan cada semana, así que uno
+/// que no se ha actualizado en 3 semanas ya no está a la venta o ha cambiado.
+const catalogPriceMaxAgeDays = 21;
+
+/// ¿El precio del catálogo tiene sentido para usarlo como "≈" de la lista?
+/// Reciente, ni cero ni disparatado, y con precio por kilo/litro creíble.
+bool plausibleCatalogPrice(SupermarketProduct p, {DateTime? now}) {
+  final price = p.price;
+  if (price == null || price <= 0 || price > 150) return false;
+  final updated = p.updatedAt;
+  if (updated != null &&
+      (now ?? DateTime.now()).difference(updated).inDays >
+          catalogPriceMaxAgeDays) {
+    return false;
+  }
+  final unitPrice = p.unitPrice;
+  if (unitPrice != null && (p.unit == 'kg' || p.unit == 'l')) {
+    if (unitPrice < 0.05 || unitPrice > 400) return false;
+  }
+  return true;
+}
 
 /// Producto de algún catálogo con ese código de barras, o null (también si
 /// falla la red).
@@ -1002,6 +1029,28 @@ class ProductSearchService {
           : const ProductSearchResult([], failed: true);
     }
   }
+
+  /// Solo los catálogos oficiales (sin Open Food Facts), en el orden de
+  /// [catalogSearchOrder]: el súper pedido, los del hogar y el resto del país.
+  Future<List<SupermarketProduct>> catalogsOnly(
+    String query, {
+    String? supermarketKey,
+  }) async {
+    final q = query.trim();
+    if (q.length < 2) return const [];
+    final stores = catalogSearchOrder(
+      supermarketKey,
+      HomeSupermarkets.lastKeys,
+    );
+    final lists = await Future.wait([
+      for (final s in stores) _catalogSafe(q, s),
+    ]);
+    return [for (final l in lists) ...l];
+  }
+
+  /// Catálogo de un solo súper (sin OFF). Vacío si no tiene o falla.
+  Future<List<SupermarketProduct>> catalogOf(String query, String store) =>
+      _catalogSafe(query.trim(), store);
 
   /// El catálogo nunca tumba la búsqueda: si falla, se sigue con OFF.
   Future<List<SupermarketProduct>> _catalogSafe(

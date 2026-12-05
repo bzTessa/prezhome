@@ -257,6 +257,20 @@ class Supermarket {
     return b.toString();
   }
 
+  /// Súper de una lista de la compra por su nombre ("Lidl", "Compra del
+  /// Mercadona", "Frutería Mari"), o null si el nombre no nombra ninguno.
+  /// Primero las tiendas propias del hogar ([homeKeys]).
+  static String? keyForListName(String name, Iterable<String> homeKeys) {
+    for (final k in homeKeys) {
+      if (isOwnKey(k) &&
+          ownSlug(name).contains(ownSlug(ownName(k))) &&
+          ownSlug(ownName(k)).isNotEmpty) {
+        return k;
+      }
+    }
+    return fromMerchant(name)?.key;
+  }
+
   // ── Tiendas propias (verdulería, carnicería, mercado…) ──────────────────
   // Se guardan en homes.supermarkets como `tienda:<Nombre>` y su ficha
   // (dirección, mapa) en la tabla local_stores.
