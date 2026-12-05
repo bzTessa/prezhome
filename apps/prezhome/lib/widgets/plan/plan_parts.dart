@@ -7,6 +7,7 @@ import '../../services/meal_prep_planner.dart';
 import '../../theme/app_motion.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/meal_states.dart';
+import 'warm_plan_parts.dart';
 
 /// Piezas visuales del plan semanal de comidas.
 
@@ -73,6 +74,7 @@ class WeekDayStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) return WarmWeekDayStrip(strip: this);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
       decoration: AppTheme.surfaceDecoration(radius: AppRadius.lg),
@@ -224,6 +226,7 @@ class MealSlotCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) return WarmMealSlotCard(card: this);
     final s = mealStyle(mealType);
     final empty = title == null;
     // La comida que toca cocinar ahora: tarjeta grande con el plato.

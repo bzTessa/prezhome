@@ -1861,6 +1861,14 @@ class AppLocalizationsBs extends AppLocalizations {
   }
 
   @override
+  String get rdCook => 'Kuhaj';
+
+  @override
+  String rdAddNToShop(int count) {
+    return 'Dodaj $count u kupovinu';
+  }
+
+  @override
   String get rdAtHome => 'Kod kuće';
 
   @override

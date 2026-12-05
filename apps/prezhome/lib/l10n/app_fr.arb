@@ -471,6 +471,8 @@
   "rdHaveAll": "Tu as tout à la maison",
   "rdHaveSome": "Tu as {have} sur {total} à la maison",
   "rdMissing": "Il en manque {count}",
+  "rdCook": "Cuisiner",
+  "rdAddNToShop": "Ajouter {count} aux courses",
   "rdAtHome": "À la maison",
   "rdLacking": "Manque",
   "rdNoSteps": "Cette recette n'a pas d'étapes. Tu peux les ajouter en la modifiant.",

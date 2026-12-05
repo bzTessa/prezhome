@@ -1866,6 +1866,14 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get rdCook => 'Cucina';
+
+  @override
+  String rdAddNToShop(int count) {
+    return 'Aggiungi $count alla spesa';
+  }
+
+  @override
   String get rdAtHome => 'In casa';
 
   @override

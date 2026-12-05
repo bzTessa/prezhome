@@ -2931,6 +2931,18 @@ abstract class AppLocalizations {
   /// **'Faltan {count}'**
   String rdMissing(int count);
 
+  /// No description provided for @rdCook.
+  ///
+  /// In es, this message translates to:
+  /// **'Cocinar'**
+  String get rdCook;
+
+  /// No description provided for @rdAddNToShop.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir {count} a la compra'**
+  String rdAddNToShop(int count);
+
   /// No description provided for @rdAtHome.
   ///
   /// In es, this message translates to:
