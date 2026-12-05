@@ -1640,5 +1640,11 @@
   "fsMacros": "Eiweiß {p} % · Kohlenhydrate {c} % · Fett {f} %",
   "fsTopFoods": "Am häufigsten eingetragen: {list}",
   "fsWeight": "Dein Gewicht",
-  "fsWeightChange": "{change} seit {date}"
+  "fsWeightChange": "{change} seit {date}",
+  "tskSplitTitle": "Aufteilung der Woche",
+  "tskSplitBalanced": "Ausgeglichen",
+  "tskSplitUneven": "Etwas ungleich",
+  "tskSplitCount": "{name} · {count, plural, =1{1 Aufgabe} other{{count} Aufgaben}}",
+  "tskDoneOf": "{done} von {total} erledigt",
+  "tskMaintInDays": "{days, plural, =0{Heute fällig} =1{Morgen fällig} other{In {days} Tagen fällig}}"
 }

@@ -1640,5 +1640,11 @@
   "fsMacros": "Proteína {p} % · Hidratos {c} % · Gordura {f} %",
   "fsTopFoods": "O que mais registas: {list}",
   "fsWeight": "O teu peso",
-  "fsWeightChange": "{change} desde {date}"
+  "fsWeightChange": "{change} desde {date}",
+  "tskSplitTitle": "Divisão da semana",
+  "tskSplitBalanced": "Equilibrado",
+  "tskSplitUneven": "Um pouco desigual",
+  "tskSplitCount": "{name} · {count, plural, =1{1 tarefa} other{{count} tarefas}}",
+  "tskDoneOf": "{done} de {total} feitas",
+  "tskMaintInDays": "{days, plural, =0{É hoje} =1{É amanhã} other{Daqui a {days} dias}}"
 }

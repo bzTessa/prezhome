@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -380,9 +381,17 @@ class _TasksScreenState extends State<TasksScreen> {
     );
     final pointRows = (pointsRes as List).cast<Map<String, dynamic>>();
     final scores = <String, int>{};
+    final weekDone = <String, int>{};
+    final now = DateTime.now();
+    final monday = DateTime(now.year, now.month, now.day - (now.weekday - 1));
     for (final row in pointRows) {
       final uid = row['user_id'] as String;
       scores[uid] = (scores[uid] ?? 0) + (row['points'] as int);
+      // Cada fila de puntos es una tarea hecha (award_task_points).
+      final at = DateTime.tryParse(row['created_at'] as String? ?? '');
+      if (at != null && !at.toLocal().isBefore(monday)) {
+        weekDone[uid] = (weekDone[uid] ?? 0) + 1;
+      }
     }
 
     return _TasksData(
@@ -391,6 +400,7 @@ class _TasksScreenState extends State<TasksScreen> {
       tasks: tasks,
       listTasks: tasks,
       scores: scores,
+      weekDone: weekDone,
       currentUserId: user.id,
       pointsEnabled: pointsEnabled,
     );
@@ -917,10 +927,17 @@ class _TasksScreenState extends State<TasksScreen> {
         ];
         final view = views.contains(_view) ? _view : _TaskView.pending;
 
-        Widget tile(HomeTask t) => _TaskTile(
+        // Estilo cálido: filas planas con la inicial de quién la hace a la
+        // derecha, como en el concepto de Casa.
+        final warm = AppColors.warmLight;
+        Widget tile(HomeTask t, {bool flat = false}) => _TaskTile(
           key: ValueKey(t.id),
           task: t,
-          // Agrupadas por persona, su nombre ya está en el título.
+          flat: flat,
+          avatar: flat && showWho && t.assignedTo != null
+              ? data.members[t.assignedTo]
+              : null,
+          // Agrupadas por persona (o con su inicial), su nombre ya se ve.
           who: t.assignedTo != null && !t.rotates ? null : who(t),
           overdue: _isOverdue(t),
           completing: _completing.contains(t.id),
@@ -954,35 +971,82 @@ class _TasksScreenState extends State<TasksScreen> {
                 onTap: () => _catchUp(today.where(_isOverdue).toList()),
               ),
             ],
-            const SizedBox(height: AppSpacing.lg),
-            if (today.isEmpty)
-              _TareasCelebracion(
-                visible: true,
-                nothingToday: upcoming.isNotEmpty,
-              )
-            else if (showWho)
-              // Una sección por persona, empezando por ti: ya hace de
-              // filtro.
-              for (final (gi, g) in groupByPerson(
-                today,
-                data.currentUserId,
-                data.members,
-              ).indexed) ...[
-                if (gi > 0) const SizedBox(height: AppSpacing.lg),
-                _SectionTitle(
-                  g.key == null
-                      ? context.l.tskAnyone
-                      : g.key == data.currentUserId
-                      ? context.l.tskYourTurn
-                      : data.members[g.key]!,
-                  count: g.value.length,
-                  avatar: g.key == null ? null : data.members[g.key],
+            if (warm) ...[
+              if (showWho && data.weekDone.values.any((c) => c > 0)) ...[
+                const SizedBox(height: AppSpacing.lg),
+                _WeekSplit(
+                  members: data.members,
+                  counts: data.weekDone,
+                  currentUserId: data.currentUserId,
                 ),
-                grid(g.value),
-              ]
-            else ...[
-              _SectionTitle(context.l.tskForToday, count: today.length),
-              grid(today),
+              ],
+              const SizedBox(height: AppSpacing.lg),
+              _TodayHeader(
+                done: doneToday.length,
+                total: doneToday.length + today.length,
+              ),
+              if (today.isEmpty)
+                _TareasCelebracion(
+                  visible: true,
+                  nothingToday: upcoming.isNotEmpty,
+                ),
+              for (final (i, t) in [
+                if (showWho)
+                  for (final g in groupByPerson(
+                    today,
+                    data.currentUserId,
+                    data.members,
+                  ))
+                    ...g.value
+                else
+                  ...today,
+              ].indexed)
+                StaggeredEntrance(
+                  key: ValueKey(t.id),
+                  index: i,
+                  child: tile(t, flat: true),
+                ),
+              for (final t in doneToday)
+                if (!today.any((x) => x.id == t.id))
+                  _DoneRow(
+                    key: ValueKey('done-${t.id}'),
+                    task: t,
+                    avatar: showWho
+                        ? data.members[t.completedBy ?? t.assignedTo]
+                        : null,
+                    onTap: () => _showActions(t, data),
+                  ),
+            ] else ...[
+              const SizedBox(height: AppSpacing.lg),
+              if (today.isEmpty)
+                _TareasCelebracion(
+                  visible: true,
+                  nothingToday: upcoming.isNotEmpty,
+                )
+              else if (showWho)
+                // Una sección por persona, empezando por ti: ya hace de
+                // filtro.
+                for (final (gi, g) in groupByPerson(
+                  today,
+                  data.currentUserId,
+                  data.members,
+                ).indexed) ...[
+                  if (gi > 0) const SizedBox(height: AppSpacing.lg),
+                  _SectionTitle(
+                    g.key == null
+                        ? context.l.tskAnyone
+                        : g.key == data.currentUserId
+                        ? context.l.tskYourTurn
+                        : data.members[g.key]!,
+                    count: g.value.length,
+                    avatar: g.key == null ? null : data.members[g.key],
+                  ),
+                  grid(g.value),
+                ]
+              else ...[
+                _SectionTitle(context.l.tskForToday, count: today.length),
+                grid(today),
+              ],
             ],
             if (upcoming.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.xl),
@@ -1066,12 +1130,15 @@ class _TasksScreenState extends State<TasksScreen> {
             120,
           ),
           children: [
-            _TodayHero(
-              done: doneToday.length,
-              left: today.length,
-              overdue: overdue,
-            ),
-            const SizedBox(height: AppSpacing.lg),
+            // En el cálido, "Hoy · X de Y hechas" ya dice cómo va el día.
+            if (!AppColors.warmLight) ...[
+              _TodayHero(
+                done: doneToday.length,
+                left: today.length,
+                overdue: overdue,
+              ),
+              const SizedBox(height: AppSpacing.lg),
+            ],
             SegmentedPill(
               labels: [for (final v in views) context.l.tskView(v.name)],
               selected: views.indexOf(view),
@@ -1226,6 +1293,10 @@ class _TasksData {
   final List<HomeTask> listTasks;
   final Map<String, int> scores;
 
+  /// Tareas hechas esta semana (de lunes a hoy) por persona, para el
+  /// "Reparto de la semana".
+  final Map<String, int> weekDone;
+
   final String? currentUserId;
 
   /// "Modo Puntos" activado: controla si se muestran el marcador y la gráfica.
@@ -1236,6 +1307,7 @@ class _TasksData {
     this.tasks = const [],
     this.listTasks = const [],
     this.scores = const {},
+    this.weekDone = const {},
     this.currentUserId,
     this.pointsEnabled = true,
   });
@@ -1432,14 +1504,7 @@ class _Avatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = [
-      (AppColors.terracottaBg, AppColors.terracottaText),
-      (AppColors.sageBg, AppColors.sage),
-      (AppColors.goldBg, AppColors.ink),
-      (AppColors.lilacBg, AppColors.lilac),
-      (AppColors.frostBg, AppColors.frost),
-    ];
-    final (bg, fg) = palette[name.hashCode.abs() % palette.length];
+    final (bg, fg) = _personColors(name);
     final initial = name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase();
     return SizedBox.square(
       dimension: size + 6,
@@ -1697,10 +1762,18 @@ class _TaskTile extends StatelessWidget {
     this.completing = false,
     this.points,
     this.onClaim,
+    this.flat = false,
+    this.avatar,
   });
   final HomeTask task;
   final String? who;
   final bool overdue;
+
+  /// Fila plana con línea debajo en vez de tarjeta (estilo cálido).
+  final bool flat;
+
+  /// Nombre de quien la hace: su inicial va a la derecha.
+  final String? avatar;
 
   /// Se está marcando como hecha: el botón se rellena y la tarjeta se apaga.
   final bool completing;
@@ -1740,8 +1813,15 @@ class _TaskTile extends StatelessWidget {
           duration: AppMotion.base,
           curve: AppMotion.easeOut,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-            decoration: AppTheme.tactileDecoration(radius: AppRadius.md),
+            padding: flat
+                ? const EdgeInsets.fromLTRB(4, 12, 4, 12)
+                : const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            decoration: flat
+                ? BoxDecoration(
+                    color: AppColors.cream,
+                    border: Border(bottom: BorderSide(color: AppColors.line)),
+                  )
+                : AppTheme.tactileDecoration(radius: AppRadius.md),
             child: Row(
               children: [
                 Semantics(
@@ -1812,10 +1892,225 @@ class _TaskTile extends StatelessWidget {
                   const SizedBox(width: AppSpacing.sm),
                   _PointsBadge(points: p),
                 ],
+                if (avatar case final a?) ...[
+                  const SizedBox(width: AppSpacing.sm),
+                  _Avatar(name: a, size: 30),
+                ],
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// "Hoy" en serif con "2 de 4 hechas" a la derecha (estilo cálido).
+class _TodayHeader extends StatelessWidget {
+  const _TodayHeader({required this.done, required this.total});
+  final int done;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(left: AppSpacing.xs, bottom: AppSpacing.xs),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
+      children: [
+        Expanded(
+          child: Text(
+            context.l.today,
+            style: AppTextStyles.headline.copyWith(fontSize: 24),
+          ),
+        ),
+        if (total > 0)
+          Text(
+            context.l.tskDoneOf(done, total),
+            style: AppTextStyles.bodyMuted.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+/// Tarea ya hecha hoy dentro de la lista: tachada, con el círculo verde.
+class _DoneRow extends StatelessWidget {
+  const _DoneRow({super.key, required this.task, this.avatar, this.onTap});
+  final HomeTask task;
+  final String? avatar;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => PressScale(
+    onTap: onTap,
+    pressedScale: 0.98,
+    child: Container(
+      padding: const EdgeInsets.fromLTRB(4, 12, 4, 12),
+      decoration: BoxDecoration(
+        color: AppColors.cream,
+        border: Border(bottom: BorderSide(color: AppColors.line)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.done,
+            ),
+            child: Icon(Icons.check_rounded, color: AppColors.cream, size: 20),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Text(
+              task.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: AppColors.inkMuted,
+                decoration: TextDecoration.lineThrough,
+                decorationColor: AppColors.inkMuted,
+              ),
+            ),
+          ),
+          if (avatar case final a?) ...[
+            const SizedBox(width: AppSpacing.sm),
+            Opacity(opacity: 0.6, child: _Avatar(name: a, size: 30)),
+          ],
+        ],
+      ),
+    ),
+  );
+}
+
+/// Color de cada persona en el reparto: el mismo que su inicial.
+(Color, Color) _personColors(String name) {
+  final palette = [
+    (AppColors.terracottaBg, AppColors.terracottaText),
+    (AppColors.sageBg, AppColors.sage),
+    (AppColors.goldBg, AppColors.ink),
+    (AppColors.lilacBg, AppColors.lilac),
+    (AppColors.frostBg, AppColors.frost),
+  ];
+  return palette[name.hashCode.abs() % palette.length];
+}
+
+/// Color de su trozo de barra en el reparto: el tono fuerte de su inicial.
+Color _personBar(String name) {
+  final bars = [
+    AppColors.terracotta,
+    AppColors.sage,
+    AppColors.gold,
+    AppColors.lilac,
+    AppColors.frost,
+  ];
+  return bars[name.hashCode.abs() % bars.length];
+}
+
+/// "Reparto de la semana": una barra partida con lo que ha hecho cada
+/// persona desde el lunes, y si va equilibrado.
+class _WeekSplit extends StatelessWidget {
+  const _WeekSplit({
+    required this.members,
+    required this.counts,
+    required this.currentUserId,
+  });
+  final Map<String, String> members;
+  final Map<String, int> counts;
+  final String? currentUserId;
+
+  @override
+  Widget build(BuildContext context) {
+    // Tú primero y luego de más a menos; solo quien sigue en casa.
+    final people = members.keys.toList()
+      ..sort((a, b) {
+        if (a == currentUserId) return -1;
+        if (b == currentUserId) return 1;
+        return (counts[b] ?? 0).compareTo(counts[a] ?? 0);
+      });
+    final total = people.fold<int>(0, (s, id) => s + (counts[id] ?? 0));
+    final most = people.fold<int>(0, (m, id) => max(m, counts[id] ?? 0));
+    // Equilibrado si nadie lleva más de la mitad otra vez de lo que tocaría.
+    final balanced = total < 3 || most <= total / people.length * 1.5;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.l.tskSplitTitle,
+                  style: AppTextStyles.bodyStrong,
+                ),
+              ),
+              Text(
+                balanced
+                    ? context.l.tskSplitBalanced
+                    : context.l.tskSplitUneven,
+                style: AppTextStyles.bodyMuted.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: balanced ? AppColors.sage : AppColors.terracottaText,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          SizedBox(
+            height: 12,
+            child: Row(
+              children: [
+                for (final (i, id) in people.indexed)
+                  if ((counts[id] ?? 0) > 0) ...[
+                    if (i > 0) const SizedBox(width: 3),
+                    Expanded(
+                      flex: counts[id]!,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: _personBar(members[id]!),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                      ),
+                    ),
+                  ],
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.lg,
+            runSpacing: AppSpacing.xs,
+            children: [
+              for (final id in people)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: _personBar(members[id]!),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      context.l.tskSplitCount(members[id]!, counts[id] ?? 0),
+                      style: AppTextStyles.bodyMuted,
+                    ),
+                  ],
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -1960,7 +2255,14 @@ class _MaintenanceSection extends StatelessWidget {
           ),
           child: Text(context.l.tskMaintHint, style: AppTextStyles.bodyMuted),
         ),
-        if (tasks.isNotEmpty)
+        // Estilo cálido: cada cosa en su tarjeta de madera con la llave.
+        if (tasks.isNotEmpty && AppColors.warmLight)
+          for (final (i, t) in tasks.indexed)
+            Padding(
+              padding: EdgeInsets.only(top: i == 0 ? 0 : AppSpacing.sm),
+              child: _MaintCard(task: t, onTap: () => onTapTask(t)),
+            )
+        else if (tasks.isNotEmpty)
           Container(
             decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
             clipBehavior: Clip.antiAlias,
@@ -2031,6 +2333,79 @@ class _MaintenanceSection extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// Mantenimiento en el estilo cálido: "Toca en 12 días · cada 3 meses".
+class _MaintCard extends StatelessWidget {
+  const _MaintCard({required this.task, required this.onTap});
+  final HomeTask task;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final due = task.nextDue ?? task.dueDate;
+    final now = DateTime.now();
+    final days = due == null
+        ? null
+        : DateTime(
+            due.year,
+            due.month,
+            due.day,
+          ).difference(DateTime(now.year, now.month, now.day)).inDays;
+    final sub = [
+      if (days != null) context.l.tskMaintInDays(max(0, days)),
+      if (task.recurrence != 'once') taskRepeatLabel(context, task),
+    ].join(' · ');
+    return PressScale(
+      onTap: onTap,
+      pressedScale: 0.98,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
+        decoration: BoxDecoration(
+          color: Color.alphaBlend(
+            AppColors.wood.withValues(alpha: 0.32),
+            AppColors.cream,
+          ),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: AppColors.card,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.build_outlined,
+                size: 20,
+                color: AppColors.woodDark,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    task.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.bodyStrong,
+                  ),
+                  if (sub.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(sub, style: AppTextStyles.bodyMuted),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

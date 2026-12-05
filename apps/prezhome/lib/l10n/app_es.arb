@@ -233,7 +233,13 @@
   },
   "homeExpiredLine": "{count, plural, =1{1 producto caducado} other{{count} productos caducados}}",
   "homeExpiredShort": "{count, plural, =1{1 caducado} other{{count} caducados}}",
-  "@homeExpiredShort": {"placeholders": {"count": {"type": "int"}}},
+  "@homeExpiredShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "@homeExpiredLine": {
     "placeholders": {
       "count": {
@@ -4149,6 +4155,39 @@
       },
       "date": {
         "type": "String"
+      }
+    }
+  },
+  "tskSplitTitle": "Reparto de la semana",
+  "tskSplitBalanced": "Equilibrado",
+  "tskSplitUneven": "Algo desigual",
+  "tskSplitCount": "{name} · {count, plural, =1{1 tarea} other{{count} tareas}}",
+  "tskDoneOf": "{done} de {total} hechas",
+  "tskMaintInDays": "{days, plural, =0{Toca hoy} =1{Toca mañana} other{Toca en {days} días}}",
+  "@tskSplitCount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tskDoneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@tskMaintInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
       }
     }
   }

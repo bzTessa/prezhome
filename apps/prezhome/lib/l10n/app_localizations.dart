@@ -9963,6 +9963,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{change} desde el {date}'**
   String fsWeightChange(String change, String date);
+
+  /// No description provided for @tskSplitTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Reparto de la semana'**
+  String get tskSplitTitle;
+
+  /// No description provided for @tskSplitBalanced.
+  ///
+  /// In es, this message translates to:
+  /// **'Equilibrado'**
+  String get tskSplitBalanced;
+
+  /// No description provided for @tskSplitUneven.
+  ///
+  /// In es, this message translates to:
+  /// **'Algo desigual'**
+  String get tskSplitUneven;
+
+  /// No description provided for @tskSplitCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} · {count, plural, =1{1 tarea} other{{count} tareas}}'**
+  String tskSplitCount(String name, int count);
+
+  /// No description provided for @tskDoneOf.
+  ///
+  /// In es, this message translates to:
+  /// **'{done} de {total} hechas'**
+  String tskDoneOf(int done, int total);
+
+  /// No description provided for @tskMaintInDays.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =0{Toca hoy} =1{Toca mañana} other{Toca en {days} días}}'**
+  String tskMaintInDays(int days);
 }
 
 class _AppLocalizationsDelegate

@@ -6489,4 +6489,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String fsWeightChange(String change, String date) {
     return '$change since $date';
   }
+
+  @override
+  String get tskSplitTitle => 'This week\'s split';
+
+  @override
+  String get tskSplitBalanced => 'Balanced';
+
+  @override
+  String get tskSplitUneven => 'A bit uneven';
+
+  @override
+  String tskSplitCount(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String tskDoneOf(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String tskMaintInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Due in $days days',
+      one: 'Due tomorrow',
+      zero: 'Due today',
+    );
+    return '$_temp0';
+  }
 }
