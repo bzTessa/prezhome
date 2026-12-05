@@ -5515,6 +5515,31 @@ class AppLocalizationsBs extends AppLocalizations {
       'Ono što si izabrala u «Brojati u» na listi za kupovinu.';
 
   @override
+  String get learnedZones => 'Gdje ga držiš';
+
+  @override
+  String get learnedZonesSub =>
+      'Proizvodi koje si premjestila. Sljedeći put kad dođu kući ići će tamo (posude i jela se ne računaju).';
+
+  @override
+  String get learnedExpiry => 'Koliko ti traju';
+
+  @override
+  String get learnedExpirySub =>
+      'Koliko traju proizvodi kad si ispravila datum, računajući od dana kad dođu kući.';
+
+  @override
+  String learnedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dana',
+      one: '1 dan',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get learnedEmpty =>
       'Još ništa nije naučila. Kad promijeniš pakovanje u kupovini ili ispraviš šta izlazi iz ostave nakon kuhanja, pojavit će se ovdje.';
 

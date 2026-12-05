@@ -3480,6 +3480,18 @@
   },
   "learnedCounting": "Cómo lo cuentas",
   "learnedCountingSub": "Lo que elegiste en «Contar en» de la lista de la compra.",
+  "learnedZones": "Dónde lo guardas",
+  "learnedZonesSub": "Los productos que cambiaste de sitio. La próxima vez que entren en casa irán ahí (los tápers y platos no cuentan).",
+  "learnedExpiry": "Cuánto te duran",
+  "learnedExpirySub": "Lo que duran los productos cuando corregiste su fecha, contando desde que entran en casa.",
+  "learnedDays": "{count, plural, =1{1 día} other{{count} días}}",
+  "@learnedDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "learnedEmpty": "Aún no ha aprendido nada. Cuando cambies un envase en la compra o corrijas lo que sale de la despensa al cocinar, aparecerá aquí.",
   "packsForStore": "En {store}",
   "@packsForStore": {

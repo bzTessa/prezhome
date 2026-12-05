@@ -5576,6 +5576,31 @@ class AppLocalizationsPt extends AppLocalizations {
       'O que escolheste em «Contar em» na lista de compras.';
 
   @override
+  String get learnedZones => 'Onde o guardas';
+
+  @override
+  String get learnedZonesSub =>
+      'Os produtos que mudaste de sítio. Da próxima vez vão para lá (as caixas e pratos não contam).';
+
+  @override
+  String get learnedExpiry => 'Quanto te duram';
+
+  @override
+  String get learnedExpirySub =>
+      'O que duram os produtos quando corrigiste a data, contando desde que entram em casa.';
+
+  @override
+  String learnedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias',
+      one: '1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get learnedEmpty =>
       'Ainda não aprendeu nada. Quando mudares uma embalagem na lista ou corrigires o que sai da despensa ao cozinhar, aparece aqui.';
 

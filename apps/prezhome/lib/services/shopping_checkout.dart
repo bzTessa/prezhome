@@ -392,6 +392,9 @@ class ShoppingCheckout {
     ShoppingListItem item, {
     required String homeId,
   }) async {
+    // Lo aprendido (sitio y caducidad de cada producto) antes de decidir.
+    final client = _tryClient();
+    if (client != null) await ShelfLifeMemory.ensureLoaded(client);
     // La categoría de la compra es el pasillo; en la despensa va a su zona.
     final zone = ShelfLife.pantryZoneFor(
       name: item.name,
@@ -415,8 +418,6 @@ class ShoppingCheckout {
       packSize ??= customPack.size;
     }
 
-    final client = _tryClient();
-    if (!isHome && client != null) await ShelfLifeMemory.ensureLoaded(client);
     final expires = isHome ? null : ShelfLife.estimateDate(item.name, zone);
 
     final existing = await _inventory.readCached();
@@ -493,7 +494,10 @@ class ShoppingCheckout {
       quantity: addQty,
       unit: addUnit,
       kind: 'ingredient',
-      expirationDate: expires,
+      // En el congelador cuenta desde que se congela (hoy).
+      expirationDate: zone == 'Congelador' ? null : expires,
+      frozenOn: zone == 'Congelador' && !isHome ? DateTime.now() : null,
+      bestBefore: zone == 'Congelador' ? expires : null,
       imageUrl: item.imageUrl,
     );
     await _inventory.applyLocalWrite(

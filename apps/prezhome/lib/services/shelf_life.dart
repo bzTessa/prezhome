@@ -255,6 +255,17 @@ class ShelfLife {
   static String learnedKey(String normalizedName, String zone) =>
       '$normalizedName|$zone';
 
+  /// Dónde guarda el hogar cada producto cuando corrigió la zona (el helado
+  /// que la app puso en la nevera y se pasó al congelador), por nombre
+  /// normalizado. Manda sobre las reglas de [suggestLocation].
+  static Map<String, String> learnedZones = const {};
+
+  /// Zona aprendida para [name], o null.
+  static String? learnedZoneFor(String name) {
+    final zone = learnedZones[normalizedName(name)];
+    return zone != null && pantryZones.contains(zone) ? zone : null;
+  }
+
   static int? estimateDays(String name, String category) {
     // Las especias no tienen fecha de caducidad relevante.
     if (category == 'Especias') return null;
@@ -414,6 +425,8 @@ class ShelfLife {
     // si se mueven allí).
     if (category == 'Bebidas') return 'Despensa';
     if (category != null && pantryZones.contains(category)) return category;
+    final mine = learnedZoneFor(name);
+    if (mine != null) return mine;
     final cat = CategoryIcons.categoryFor(name, itemType: itemType);
     // Lo de casa nunca va con la comida, aunque se apuntara como comida.
     if (CategoryIcons.isHousehold(cat)) return householdZone(name);
@@ -433,6 +446,10 @@ class ShelfLife {
   /// nombre. Solo propone 'Congelador' para lo que se vende congelado
   /// (helados, "congelado"…). Por defecto 'Despensa'.
   static String suggestLocation(String name) {
+    final mine = learnedZoneFor(name);
+    if (mine == 'Despensa' || mine == 'Nevera' || mine == 'Congelador') {
+      return mine!;
+    }
     final normalized = CategoryIcons.normalize(name);
     final tokens = normalized
         .split(RegExp(r'[^a-z0-9]+'))

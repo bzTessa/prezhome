@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'services/shelf_life_memory.dart';
+
 import 'add_inventory_item_screen.dart';
 import 'models/inventory_item.dart';
 import 'models/recipe.dart';
@@ -2101,7 +2103,19 @@ class _InventoryScreenState extends State<InventoryScreen> {
       'item_type': isHome ? 'hogar' : 'comida',
       if (item.kind == 'dish' && target == KitchenZone.nevera)
         'best_before': tomorrow,
+      // Un producto cambia de fecha con el sitio (al congelador, fuera…).
+      if (!isHome && item.itemType == 'comida')
+        ...zoneMoveDates(item, target.filterKey, today: now),
     };
+    // La próxima vez la app ya lo pone ahí (no en tápers ni platos).
+    if (item.kind == 'ingredient') {
+      final homeId = item.homeId.isNotEmpty ? item.homeId : await _homeId();
+      unawaited(
+        ShelfLifeMemory(
+          Supabase.instance.client,
+        ).rememberZone(homeId: homeId, name: item.name, zone: target.filterKey),
+      );
+    }
     try {
       await _repo.applyLocalWrite(
         buildUpdateOp(
