@@ -10078,7 +10078,7 @@ abstract class AppLocalizations {
   /// No description provided for @lsSharedHint.
   ///
   /// In es, this message translates to:
-  /// **'Solo se ve el nombre de la tienda y dónde está. Nunca tus precios ni quién la añadió.'**
+  /// **'Se ven el nombre y dónde está, nunca quién la añadió. Si compartes precios, sus tickets ayudan a otros (siempre anónimos).'**
   String get lsSharedHint;
 
   /// No description provided for @lsOnMap.
@@ -10110,6 +10110,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'«{name}» añadida a tus tiendas'**
   String stkNewStore(String name);
+
+  /// No description provided for @hhSharePrices.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir precios de mis tickets'**
+  String get hhSharePrices;
+
+  /// No description provided for @hhSharePricesHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayuda a que todos tengan precios al día, también de tiendas de barrio. Es anónimo: solo se usa la media cuando 3 o más casas compran lo mismo.'**
+  String get hhSharePricesHint;
 }
 
 class _AppLocalizationsDelegate

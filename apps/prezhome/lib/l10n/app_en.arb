@@ -1660,10 +1660,12 @@
   "lsHere": "I'm here",
   "lsOpenMaps": "Open in Maps",
   "lsShared": "Show it to people looking for shops nearby",
-  "lsSharedHint": "Only the shop's name and location are shown. Never your prices or who added it.",
+  "lsSharedHint": "Only the name and location are shown, never who added it. If you share prices, its receipts help others (always anonymous).",
   "lsOnMap": "On the map",
   "lsNoPlace": "No location yet",
   "lsNotFound": "We couldn't find that address",
   "lsRemove": "Remove shop",
-  "stkNewStore": "“{name}” added to your shops"
+  "stkNewStore": "“{name}” added to your shops",
+  "hhSharePrices": "Share prices from my receipts",
+  "hhSharePricesHint": "Helps everyone have up-to-date prices, local shops included. It's anonymous: only the average is used when 3 or more homes buy the same thing."
 }

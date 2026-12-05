@@ -147,12 +147,24 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
 
     final people = await HomePeople(_client).load(homeId);
 
+    // Aparte: si la migración 0104 aún no está, no rompe la pantalla.
+    var sharePrices = true;
+    try {
+      final row = await _client
+          .from('homes')
+          .select('share_prices')
+          .eq('id', homeId)
+          .maybeSingle();
+      sharePrices = row?['share_prices'] as bool? ?? true;
+    } catch (_) {}
+
     return _HouseholdData(
       homeId: homeId,
       homeName: (home?['name'] as String?) ?? 'Mi hogar',
       members: members,
       people: people,
       supermarkets: supermarkets,
+      sharePrices: sharePrices,
       pointsEnabled: pointsEnabled,
       invite: invite,
     );
@@ -1181,9 +1193,38 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                     ),
               ],
             ),
+          if (data.homeId != null) ...[
+            const SizedBox(height: 6),
+            SwitchListTile(
+              value: data.sharePrices,
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                context.l.hhSharePrices,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text(
+                context.l.hhSharePricesHint,
+                style: TextStyle(color: AppColors.inkMuted, fontSize: 12),
+              ),
+              onChanged: (v) => _setSharePrices(data.homeId!, v),
+            ),
+          ],
         ],
       ),
     );
+  }
+
+  Future<void> _setSharePrices(String homeId, bool value) async {
+    try {
+      await _client
+          .from('homes')
+          .update({'share_prices': value})
+          .eq('id', homeId);
+      _reload();
+    } catch (e) {
+      if (!mounted) return;
+      _snack(friendlyError(e, context.l.hhSaveError), error: true);
+    }
   }
 
   /// Elige el país del hogar (moneda y precios de referencia).
@@ -1669,6 +1710,9 @@ class _HouseholdData {
   int get peopleCount => members.length + people.length;
   final List<String> supermarkets; // claves canónicas de súper del hogar
 
+  /// Comparte (anónimos) los precios de sus tickets con otras casas.
+  final bool sharePrices;
+
   /// Código de invitación vigente (null si no hay).
   final HomeInvite? invite;
 
@@ -1682,6 +1726,7 @@ class _HouseholdData {
     this.members = const [],
     this.people = const {},
     this.supermarkets = const [],
+    this.sharePrices = true,
     this.pointsEnabled = true,
     this.invite,
   });

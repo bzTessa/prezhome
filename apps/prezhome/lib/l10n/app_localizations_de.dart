@@ -6589,7 +6589,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get lsSharedHint =>
-      'Solo se ve el nombre de la tienda y dónde está. Nunca tus precios ni quién la añadió.';
+      'Se ven el nombre y dónde está, nunca quién la añadió. Si compartes precios, sus tickets ayudan a otros (siempre anónimos).';
 
   @override
   String get lsOnMap => 'En el mapa';
@@ -6607,4 +6607,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String stkNewStore(String name) {
     return '«$name» añadida a tus tiendas';
   }
+
+  @override
+  String get hhSharePrices => 'Compartir precios de mis tickets';
+
+  @override
+  String get hhSharePricesHint =>
+      'Ayuda a que todos tengan precios al día, también de tiendas de barrio. Es anónimo: solo se usa la media cuando 3 o más casas compran lo mismo.';
 }
