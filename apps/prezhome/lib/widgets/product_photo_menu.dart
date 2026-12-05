@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import 'package:image_picker/image_picker.dart';
@@ -6,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../services/food_photo_service.dart';
 import '../services/count_prefs.dart';
 import '../services/price_memory.dart';
+import '../services/product_photo_resolver.dart';
 import '../services/product_search_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/friendly_error.dart';
@@ -74,6 +77,20 @@ Future<String?> pickProductPhoto(
               ),
             );
         url = client.storage.from('recipe-images').getPublicUrl(path);
+        // La IA la revisa y, si solo sale el producto, la ven todos. En
+        // segundo plano: no hace esperar ni falla nada.
+        unawaited(
+          client.functions
+              .invoke(
+                'product-photo-share',
+                body: {
+                  'name': name,
+                  'key': sharedPhotoKey(FoodPhotoService.cacheKey(name)),
+                  'url': url,
+                },
+              )
+              .then((_) {}, onError: (_) {}),
+        );
       case 'store':
         final product = await showProductSearchSheet(
           context,
