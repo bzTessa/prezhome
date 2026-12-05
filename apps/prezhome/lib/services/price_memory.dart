@@ -5,6 +5,27 @@ import '../utils/approx_price.dart';
 import '../utils/practical_quantity.dart';
 import '../widgets/food_category_icon.dart';
 
+/// Días que manda el precio de un ticket del hogar sobre el del catálogo.
+const ticketPriceMaxAgeDays = 120;
+
+/// ¿El precio actual del catálogo sustituye al del último ticket? Solo si el
+/// ticket es viejo y los dos se parecen (entre 1/4 y 4 veces): si no, el
+/// catálogo seguramente es otro envase u otro producto y se queda el ticket.
+bool catalogBeatsTicket({
+  required double catalogPrice,
+  required double? ticketPrice,
+  required DateTime? ticketSeen,
+  DateTime? now,
+}) {
+  if (ticketSeen == null || ticketPrice == null || ticketPrice <= 0) {
+    return true;
+  }
+  final age = (now ?? DateTime.now()).difference(ticketSeen).inDays;
+  if (age <= ticketPriceMaxAgeDays) return false;
+  final ratio = catalogPrice / ticketPrice;
+  return ratio >= 0.25 && ratio <= 4;
+}
+
 /// Precio conocido de un producto (aprendido de los tickets del hogar).
 class ProductPrice {
   final String nameNormalized;
@@ -163,13 +184,18 @@ class PriceMemory {
     try {
       final existing = await _client
           .from(_table)
-          .select('samples')
+          .select('samples, last_seen, last_unit_price')
           .eq('home_id', homeId)
           .eq('name_normalized', key)
           .maybeSingle();
-      // Si ya hay precio del hogar (tickets), no se pisa: ese manda.
+      // Si ya hay precio del hogar (tickets), manda mientras sea reciente.
       if (existing != null &&
-          ((existing['samples'] as num?)?.toInt() ?? 0) > 0) {
+          ((existing['samples'] as num?)?.toInt() ?? 0) > 0 &&
+          !catalogBeatsTicket(
+            catalogPrice: price,
+            ticketPrice: (existing['last_unit_price'] as num?)?.toDouble(),
+            ticketSeen: DateTime.tryParse('${existing['last_seen']}'),
+          )) {
         return;
       }
       await _client.from(_table).upsert({

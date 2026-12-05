@@ -165,6 +165,22 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
 
   // Súper del hogar (el primero es el principal) y el hogar al que pertenecen.
   List<String> _superKeys = [];
+
+  /// Súper de la lista [listId]: el que nombra la lista ("Lidl", "Frutería
+  /// Mari") o, si no nombra ninguno, el principal del hogar. Sus fotos y
+  /// precios van primero en esa lista.
+  String? _storeForList(String? listId) {
+    if (listId != null) {
+      for (final l in _lists) {
+        if (l.id != listId) continue;
+        final k = Supermarket.keyForListName(l.name, _superKeys);
+        if (k != null) return k;
+      }
+    }
+    return _superKeys.isEmpty ? null : _superKeys.first;
+  }
+
+  String? get _listStoreKey => _storeForList(_activeListId);
   String? _superHomeId;
 
   // ---- Multi-lista (migración 0045) --------------------------------------
@@ -317,43 +333,47 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     }
   }
 
-  /// Una vez por pantalla: a lo pendiente sin foto (o con foto de banco de
-  /// imágenes) se le pone la del envase de Open Food Facts, en segundo plano.
+  /// Una vez por pantalla, en segundo plano: a lo pendiente sin foto (o con
+  /// foto de banco de imágenes, de OFF o hecha por alguien) se le pone la del
+  /// súper; y a lo que tiene foto de otro súper, la del súper de SU lista
+  /// ("Lidl" lleva fotos de Lidl) si ese súper lo tiene.
   bool _photosUpgraded = false;
   void _upgradePhotosOnce(List<ShoppingListItem> items) {
     if (_photosUpgraded) return;
     final todo = [
       for (final i in items)
-        if (!i.checked &&
-            i.id != null &&
-            !isLocalId(i.id!) &&
-            // Las de OFF se comprueban (y se cambian si no son ese producto).
-            ((i.imageUrl ?? '').isEmpty ||
-                isStockPhoto(i.imageUrl) ||
-                isBrokenPhoto(i.imageUrl) ||
-                isSharablePhoto(i.imageUrl!)))
-          i,
-    ].take(60).toList();
+        if (!i.checked && i.id != null && !isLocalId(i.id!)) i,
+    ].take(80).toList();
     if (todo.isEmpty) return;
     _photosUpgraded = true;
-    _homeId()
-        .then(
-          (homeId) => PlanShoppingService(_client).fillMissingPhotos(
-            homeId,
-            todo,
-            supermarketKey: _superKeys.isEmpty ? null : _superKeys.first,
-            onFound: () {
-              if (mounted) _refreshFromRemote();
-            },
-          ),
-        )
-        .then((n) async {
-          // Los precios del catálogo recordados al buscar las fotos.
-          if (mounted) await _loadPrices();
-          if (n > 0 && mounted) _reload();
-          return n;
-        })
-        .catchError((_) => 0);
+    () async {
+      final homeId = await _homeId();
+      // Las listas hacen falta para saber de qué súper es cada una.
+      if (todo.any(
+        (i) => i.listId != null && !_lists.any((l) => l.id == i.listId),
+      )) {
+        await _loadListsAndCategories();
+      }
+      final byStore = <String?, List<ShoppingListItem>>{};
+      for (final i in todo) {
+        (byStore[_storeForList(i.listId)] ??= []).add(i);
+      }
+      var n = 0;
+      for (final e in byStore.entries) {
+        n += await PlanShoppingService(_client).fillMissingPhotos(
+          homeId,
+          e.value,
+          supermarketKey: e.key,
+          preferStore: true,
+          onFound: () {
+            if (mounted) _refreshFromRemote();
+          },
+        );
+      }
+      // Los precios del catálogo recordados al buscar las fotos.
+      if (mounted) await _loadPrices();
+      if (n > 0 && mounted) _reload();
+    }().catchError((_) {});
   }
 
   /// Carga best-effort de los precios conocidos del hogar para estimar coste.
@@ -1370,7 +1390,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         isMeasureUnit(item.unit) || (perPiece && isPieceUnit(item.unit));
     final canPack =
         canWeight &&
-        (catalogKeyFor(_superKeys.isEmpty ? null : _superKeys.first) != null ||
+        (catalogKeyFor(_listStoreKey) != null ||
             CountPrefs.customPackOf(item.name) != null);
     return [
       if (canPack) (CountMode.pack, context.l.shopCountPack),
@@ -1424,11 +1444,9 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       if (line == null) return;
       double? pack;
       if (mode == CountMode.pack) {
-        pack = await PlanShoppingService(_client).packSizeFor(
-          item.name,
-          line.unit,
-          supermarketKey: _superKeys.isEmpty ? null : _superKeys.first,
-        );
+        pack = await PlanShoppingService(
+          _client,
+        ).packSizeFor(item.name, line.unit, supermarketKey: _listStoreKey);
         if (pack == null) {
           messenger.showSnackBar(SnackBar(content: Text(notFound)));
           return;
@@ -1468,7 +1486,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         homeId: homeId,
         name: item.name,
         imageUrl: item.imageUrl,
-        supermarketKey: _superKeys.isEmpty ? null : _superKeys.first,
+        supermarketKey: _listStoreKey,
       );
       if (url == null) return;
       await _repo.applyLocalWrite(
@@ -1673,7 +1691,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     final product = await showProductSearchSheet(
       context,
       initialQuery: entry?.name ?? text,
-      supermarketKey: _superKeys.isEmpty ? null : _superKeys.first,
+      supermarketKey: _listStoreKey,
     );
     if (!mounted) return;
     if (product == null) {
@@ -1738,7 +1756,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             .resolveWithPrice(
               homeId: homeId,
               name: name,
-              supermarketKey: _superKeys.isEmpty ? null : _superKeys.first,
+              supermarketKey: _listStoreKey,
               // Acción DIRECTA de la persona (acaba de escribir el producto):
               // background: false para no caer en el límite de 4/min de fondo y
               // que la foto+precio del catálogo lleguen antes del timeout de 4 s.
@@ -1848,7 +1866,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             .fillMissingPhotos(
               homeId,
               added,
-              supermarketKey: _superKeys.isEmpty ? null : _superKeys.first,
+              supermarketKey: _listStoreKey,
               onFound: () {
                 if (mounted) _refreshFromRemote();
               },
@@ -2230,7 +2248,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       useSafeArea: true,
       builder: (ctx) => StoreComparisonSheet(
         itemNames: [for (final i in list) i.name],
-        currentStore: _superKeys.isEmpty ? null : _superKeys.first,
+        currentStore: _listStoreKey,
         homeStores: _superKeys,
         nearbyService: NearbyStoresService(),
         load: () => service.compare([
@@ -3177,7 +3195,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           final resolved = await ProductPhotoResolver(_client).resolveWithPrice(
             homeId: homeId,
             name: name,
-            supermarketKey: _superKeys.isEmpty ? null : _superKeys.first,
+            supermarketKey: _listStoreKey,
             // "Te toca" es acción DIRECTA de la persona (sugerencia que pidió
             // ver): background: false, como el alta por nombre, para que la
             // foto+precio del catálogo no queden throttled en el bucket de fondo.

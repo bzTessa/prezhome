@@ -46,6 +46,12 @@ bool isStockPhoto(String? url) {
 bool isSharablePhoto(String url) =>
     RegExp(r'^https://images\.openfoodfacts\.(org|net)/').hasMatch(url);
 
+/// Foto de producto hecha por alguien con el móvil (bucket recipe-images,
+/// `<hogar>/shop_<n>`): nunca gana a la del catálogo de un súper.
+bool isCommunityPhoto(String? url) =>
+    url != null &&
+    RegExp(r'/recipe-images/[0-9a-f-]{36}/shop_\d+\.(jpg|png)$').hasMatch(url);
+
 /// Clave en `product_photo_shared` de las fotos elegidas con la regla nueva;
 /// las filas antiguas (sin prefijo) se ignoran.
 String sharedPhotoKey(String key) => 'v2|$key';
@@ -192,6 +198,9 @@ class ProductPhotoResolver {
   }) async {
     final key = FoodPhotoService.cacheKey(name);
     if (key.isEmpty) return (url: null, price: null);
+    // Foto guardada que no es del súper (la puso alguien con el móvil): solo
+    // vale si ningún catálogo tiene foto de ese producto.
+    String? communityFallback;
     try {
       final cached = await _client
           .from('food_photo_cache')
@@ -206,18 +215,28 @@ class ProductPhotoResolver {
           !DrawnIcons.isDrawn(url)) {
         return (url: url, price: null);
       }
-      if (url.isNotEmpty &&
+      if (url.isNotEmpty && isCommunityPhoto(url) && !isBrokenPhoto(url)) {
+        communityFallback = url;
+      } else if (url.isNotEmpty &&
           !isStockPhoto(url) &&
           !isBrokenPhoto(url) &&
           await photoMatches(name, url) != false) {
-        return (url: url, price: null);
+        // La del súper de la lista manda sobre la guardada de otro súper.
+        final own = await _storeCatalogPick(name, supermarketKey);
+        if (own != null && own.url != url) {
+          await FoodPhotoService(
+            _client,
+          ).rememberPhoto(homeId: homeId, name: name, url: own.url);
+          return (url: own.url, price: own.price);
+        }
+        return (url: url, price: own?.price);
       }
     } catch (_) {}
     // Lo genérico (cebolla, leche...) lleva la foto de la sección de frescos
     // del súper; si no la hay, se busca en el catálogo como lo demás.
     final generic = ProductIcons.isGeneric(name);
     if (generic) {
-      // Frescos del primer súper del hogar que los tiene; si ninguno tiene
+      // Frescos del súper de la lista, luego los del hogar; si ninguno tiene
       // catálogo (Carrefour, Alcampo…), los del súper de referencia del país.
       String? url;
       for (final store in [
@@ -236,7 +255,23 @@ class ProductPhotoResolver {
       }
     }
 
-    // Otro hogar ya encontró este producto: se reutiliza sin buscar.
+    // 1. Catálogos de los súper (el de la lista, los del hogar, el resto del
+    //    país): sus fotos siempre van antes que las que sube la gente.
+    final catalog = [
+      for (final p in await _search.catalogsOnly(
+        name,
+        supermarketKey: supermarketKey,
+      ))
+        if (!isBrokenPhoto(p.imageUrl)) p,
+    ];
+    final fromCatalog = _pickFrom(name, catalog, supermarketKey);
+    if (fromCatalog.url != null) {
+      await _rememberAndShare(homeId, name, key, fromCatalog.url!);
+      return fromCatalog;
+    }
+
+    // 2. Foto compartida (de Open Food Facts o hecha por alguien y revisada
+    //    por la IA): solo si ningún súper la tiene.
     try {
       final shared = await _client
           .from('product_photo_shared')
@@ -251,47 +286,57 @@ class ProductPhotoResolver {
         await FoodPhotoService(
           _client,
         ).rememberPhoto(homeId: homeId, name: name, url: url);
-        // Foto compartida de OFF: sin precio de catálogo.
-        return (url: url, price: null);
+        return (url: url, price: fromCatalog.price);
       }
     } catch (_) {}
-
-    // El reparto del límite de OFF depende de [background] (ver doc): las
-    // rutas de FONDO (fillMissingPhotos, recheck de la despensa) buscan con
-    // background: true para reservar su cuota de 4/min; las ACCIONES DIRECTAS
-    // de la persona (añadir por nombre, "Te toca") pasan false para no caer en
-    // ese límite y que la foto+precio del catálogo lleguen antes del timeout de
-    // 4 s de _addItem. El límite general de OFF (8/min) se mantiene.
-    Future<ProductSearchResult> searchIn(String? store) async {
-      ProductSearchResult result;
-      var tries = 0;
-      do {
-        result = await _search.search(
-          name,
-          supermarketKey: store,
-          background: background,
-        );
-        if (!result.throttled) break;
-        await Future<void>.delayed(_throttleWait);
-      } while (++tries < 10);
-      return result;
+    if (communityFallback != null) {
+      return (url: communityFallback, price: fromCatalog.price);
     }
 
-    final result = await searchIn(supermarketKey);
+    // 3. Open Food Facts. El reparto de su límite depende de [background]:
+    //    las rutas de FONDO (fillMissingPhotos, recheck de la despensa) usan
+    //    su cuota de 4/min; las ACCIONES DIRECTAS de la persona (añadir por
+    //    nombre, "Te toca") pasan false para que la foto llegue antes del
+    //    timeout de 4 s. El límite general de OFF (8/min) se mantiene.
+    ProductSearchResult result;
+    var tries = 0;
+    do {
+      result = await _search.search(
+        name,
+        supermarketKey: supermarketKey,
+        background: background,
+      );
+      if (!result.throttled) break;
+      await Future<void>.delayed(_throttleWait);
+    } while (++tries < 10);
     final usable = [
       for (final p in result.products)
         if (!isBrokenPhoto(p.imageUrl)) p,
     ];
-    // Los súper del hogar mandan, en su orden: "Cerveza" de otra cadena
-    // casaba mejor por nombre que "Cerveza Amstel" de Mercadona y salía la
-    // foto de otra tienda. Antes solo contaba el principal; si su catálogo
-    // no lo tenía (Lidl vende poca comida en su web) saltaba al de cualquier
-    // súper, casi siempre Mercadona, aunque el hogar compre en bonÀrea.
+    final picked = _pickFrom(name, usable, supermarketKey);
+    var found = picked.url;
+    // Un envase de OFF no sirve para lo genérico (pondría una foto equivocada);
+    // la del catálogo del súper sí (isSharablePhoto solo marca las de OFF).
+    if (generic && found != null && isSharablePhoto(found)) found = null;
+    if (found != null) await _rememberAndShare(homeId, name, key, found);
+    return (url: found, price: picked.price ?? fromCatalog.price);
+  }
+
+  /// Foto y precio de [products]: primero el súper de la lista y los del
+  /// hogar, en su orden ("Cerveza" de otra cadena casaba mejor por nombre que
+  /// "Cerveza Amstel" de Mercadona y salía la foto de otra tienda); si
+  /// ninguno, cualquiera. El precio, del primer súper del hogar que lo tiene
+  /// con un precio que tiene sentido (reciente y no disparatado).
+  ({String? url, double? price}) _pickFrom(
+    String name,
+    List<SupermarketProduct> products,
+    String? supermarketKey,
+  ) {
     final home = homeCatalogs(supermarketKey, HomeSupermarkets.lastKeys);
     final byHomeStore = [
       for (final s in home)
         [
-          for (final p in usable)
+          for (final p in products)
             if (p.store == s) p,
         ],
     ];
@@ -300,45 +345,83 @@ class ProductPhotoResolver {
       found = confidentProductPhoto(name, list);
       if (found != null) break;
     }
-    found ??= confidentProductPhoto(name, usable);
-    // Un envase de OFF no sirve para lo genérico (pondría una foto equivocada);
-    // pero la foto del envase del catálogo del súper (image_url de
-    // supermarket_products, no openfoodfacts) SÍ vale para un genérico como
-    // leche/cerveza, igual que la enseña el buscador manual. isSharablePhoto
-    // solo descarta las de OFF, así que la del catálogo sobrevive.
-    if (generic && found != null && isSharablePhoto(found)) found = null;
-    // Precio real del producto de catálogo más probable (store != null), el
-    // mismo que enseña el buscador manual. También para lo genérico
-    // (leche/cerveza): antes el guard `if (!generic)` dejaba price=null y el
-    // "≈" caía al precio inventado por categoría. OFF no trae precio.
-    // El precio, del primer súper del hogar que lo tiene CON precio: si el
-    // principal lo tiene sin precio (Lidl) se mira el siguiente, no se deja
-    // el "≈" vacío ni se pone el más barato de una tienda a la que no va.
+    found ??= confidentProductPhoto(name, products);
     SupermarketProduct? best;
     for (final list in byHomeStore) {
-      final m = bestCatalogMatch(name, list);
-      if (m != null && m.price != null) {
+      final m = bestCatalogMatch(name, [
+        for (final p in list)
+          if (plausibleCatalogPrice(p)) p,
+      ]);
+      if (m != null) {
         best = m;
         break;
       }
     }
-    best ??= bestCatalogMatch(name, result.products);
-    final double? price = (best != null && best.store != null)
-        ? best.price
-        : null;
-    if (found != null) {
-      await FoodPhotoService(
-        _client,
-      ).rememberPhoto(homeId: homeId, name: name, url: found);
-      if (isSharablePhoto(found)) {
-        try {
-          await _client.from('product_photo_shared').upsert({
-            'name_normalized': sharedPhotoKey(key),
-            'url': found,
-          }, ignoreDuplicates: true);
-        } catch (_) {}
-      }
+    best ??= bestCatalogMatch(name, [
+      for (final p in products)
+        if (p.store != null && plausibleCatalogPrice(p)) p,
+    ]);
+    return (url: found, price: best?.price);
+  }
+
+  /// Foto (y precio) del catálogo del súper de la lista, si lo tiene seguro.
+  Future<({String url, double? price})?> _storeCatalogPick(
+    String name,
+    String? supermarketKey,
+  ) async {
+    final store = catalogKeyFor(supermarketKey);
+    if (store == null) return null;
+    final list = [
+      for (final p in await _search.catalogOf(name, store))
+        if (!isBrokenPhoto(p.imageUrl)) p,
+    ];
+    final url = confidentProductPhoto(name, list);
+    if (url == null) return null;
+    final best = bestCatalogMatch(name, [
+      for (final p in list)
+        if (plausibleCatalogPrice(p)) p,
+    ]);
+    return (url: url, price: best?.price);
+  }
+
+  /// Foto del súper [supermarketKey] para [name] cuando la que tiene el
+  /// producto es de otro sitio: null si la persona la eligió a mano o si ese
+  /// súper no lo tiene seguro. Solo catálogo, sin gastar Open Food Facts.
+  Future<({String url, double? price})?> storePhotoFor({
+    required String homeId,
+    required String name,
+    required String? supermarketKey,
+  }) async {
+    final key = FoodPhotoService.cacheKey(name);
+    if (key.isEmpty) return null;
+    try {
+      final cached = await _client
+          .from('food_photo_cache')
+          .select('manual')
+          .eq('home_id', homeId)
+          .eq('name_normalized', key)
+          .maybeSingle();
+      if (cached?['manual'] == true) return null;
+    } catch (_) {}
+    return _storeCatalogPick(name, supermarketKey);
+  }
+
+  Future<void> _rememberAndShare(
+    String homeId,
+    String name,
+    String key,
+    String url,
+  ) async {
+    await FoodPhotoService(
+      _client,
+    ).rememberPhoto(homeId: homeId, name: name, url: url);
+    if (isSharablePhoto(url)) {
+      try {
+        await _client.from('product_photo_shared').upsert({
+          'name_normalized': sharedPhotoKey(key),
+          'url': url,
+        }, ignoreDuplicates: true);
+      } catch (_) {}
     }
-    return (url: found, price: price);
   }
 }

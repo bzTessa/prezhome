@@ -498,6 +498,7 @@ class PlanShoppingService {
     String homeId,
     List<ShoppingListItem> items, {
     String? supermarketKey,
+    bool preferStore = false,
     void Function()? onFound,
   }) async {
     var found = 0;
@@ -524,7 +525,36 @@ class PlanShoppingService {
           current.isNotEmpty &&
               !isStockPhoto(current) &&
               await resolver.photoMatches(item.name, current) == false;
-      if (current.isNotEmpty && !isStockPhoto(current) && !wrong) continue;
+      final replaceable =
+          current.isEmpty ||
+          isStockPhoto(current) ||
+          wrong ||
+          isSharablePhoto(current) ||
+          isCommunityPhoto(current);
+      if (!replaceable) {
+        // Tiene foto de un súper: si es de otro, la del súper de esta lista.
+        if (!preferStore) continue;
+        try {
+          final own = await resolver.storePhotoFor(
+            homeId: homeId,
+            name: item.name,
+            supermarketKey: store,
+          );
+          if (own == null || own.url == current) continue;
+          if (own.price != null) {
+            await PriceMemory(
+              _client,
+            ).rememberCatalogPrice(homeId, item.name, own.price!);
+          }
+          await _client
+              .from('shopping_list_items')
+              .update({'image_url': own.url})
+              .eq('id', item.id!);
+          found++;
+          onFound?.call();
+        } catch (_) {}
+        continue;
+      }
       try {
         final resolved = await resolver.resolveWithPrice(
           homeId: homeId,
