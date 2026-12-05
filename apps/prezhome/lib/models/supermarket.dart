@@ -224,12 +224,24 @@ class Supermarket {
   /// Súper que nombra lo que pone un ticket ("MERCADONA, S.A." es
   /// Mercadona), o null si no es ninguno conocido.
   static Supermarket? fromMerchant(String merchant) {
-    final words = _plain(merchant).split(RegExp(r'[^a-z0-9]+'));
-    final joined = words.join();
+    final words = _plain(
+      merchant,
+    ).split(RegExp(r'[^a-z0-9]+')).where((w) => w.isNotEmpty).toList();
+    // Palabras enteras o seguidas ("bon area" es bonarea, "el corte ingles"
+    // elcorteingles), nunca un trozo: "Frutas Valdivia" no es Aldi.
+    final runs = <String>{};
+    for (var i = 0; i < words.length; i++) {
+      var run = '';
+      for (var j = i; j < words.length && j < i + 4; j++) {
+        run += words[j];
+        runs.add(run);
+      }
+    }
     for (final s in known) {
-      final k = s.key.split('_').first;
-      // Las claves cortas ("bm", "dia") solo como palabra entera.
-      if (k.length <= 3 ? words.contains(k) : joined.contains(k)) return s;
+      if (runs.contains(s.key.split('_').first)) return s;
+    }
+    if (runs.contains('hipercor') || runs.contains('supercor')) {
+      return byKey('elcorteingles');
     }
     return null;
   }
@@ -245,8 +257,81 @@ class Supermarket {
     return b.toString();
   }
 
+  // ── Tiendas propias (verdulería, carnicería, mercado…) ──────────────────
+  // Se guardan en homes.supermarkets como `tienda:<Nombre>` y su ficha
+  // (dirección, mapa) en la tabla local_stores.
+
+  static const ownPrefix = 'tienda:';
+
+  /// ¿Es una tienda propia del hogar (no una cadena)?
+  static bool isOwnKey(String key) => key.startsWith(ownPrefix);
+
+  /// Clave de la tienda propia llamada [name].
+  static String ownKey(String name) => '$ownPrefix${name.trim()}';
+
+  /// Nombre de la tienda propia de [key] (sin el prefijo).
+  static String ownName(String key) => key.substring(ownPrefix.length);
+
+  static const _legalWords = {
+    'sl', 'sa', 'slu', 'sll', 'cb', 'scp', 'sccl', 'slne', //
+  };
+
+  /// Clave estable del nombre: "CARNICERÍA PACO, S.L." → "carniceria-paco".
+  /// Igual que own_store_slug() en SQL (migración 0103).
+  static String ownSlug(String name) => _plain(name.replaceAll('.', ''))
+      .split(RegExp(r'[^a-z0-9]+'))
+      .where((w) => w.isNotEmpty && !_legalWords.contains(w))
+      .join('-');
+
+  /// Nombre presentable de lo que pone un ticket: sin "S.L." ni NIF y, si
+  /// viene todo en mayúsculas, con mayúscula inicial ("CARNICERIA PACO S.L."
+  /// → "Carniceria Paco"). Vacío si no queda nada útil.
+  static String cleanMerchantName(String merchant) {
+    final words = merchant
+        .replaceAll(RegExp(r'[,;]'), ' ')
+        .split(RegExp(r'\s+'))
+        .where((w) {
+          final plain = _plain(w.replaceAll('.', ''));
+          if (plain.isEmpty || _legalWords.contains(plain)) return false;
+          // NIF/CIF y números sueltos fuera.
+          return !RegExp(r'^[a-z]?\d{5,}[a-z]?$').hasMatch(plain);
+        })
+        .toList();
+    final text = words.join(' ').trim();
+    if (text.length < 2) return '';
+    final shouting = text == text.toUpperCase() && text != text.toLowerCase();
+    if (!shouting) return text;
+    const small = {'de', 'del', 'la', 'las', 'el', 'los', 'y', 'e'};
+    var first = true;
+    return text
+        .split(' ')
+        .map((w) {
+          final lower = w.toLowerCase();
+          final out = !first && small.contains(lower)
+              ? lower
+              : lower[0].toUpperCase() + lower.substring(1);
+          first = false;
+          return out;
+        })
+        .join(' ');
+  }
+
+  /// Tienda propia entre [homeKeys] que corresponde a [storeOrName] (una
+  /// clave `tienda:<slug>` de los tickets o un nombre), o null.
+  static String? matchOwnKey(String storeOrName, Iterable<String> homeKeys) {
+    final raw = isOwnKey(storeOrName) ? ownName(storeOrName) : storeOrName;
+    final slug = ownSlug(raw);
+    if (slug.isEmpty) return null;
+    for (final k in homeKeys) {
+      if (isOwnKey(k) && ownSlug(ownName(k)) == slug) return k;
+    }
+    return null;
+  }
+
   /// Súper de la clave [key] ("lidl_fr" es Lidl), o null si no se conoce.
+  /// Una tienda propia devuelve su nombre con insignia de iniciales.
   static Supermarket? byKey(String key) {
+    if (isOwnKey(key)) return Supermarket(key, labelFor(key), 0xFF7C8B5E);
     for (final s in [...all, ..._abroad.values.expand((l) => l)]) {
       if (s.key == key) return s;
     }
@@ -257,6 +342,13 @@ class Supermarket {
   /// Devuelve la etiqueta visible de una clave, o la propia clave capitalizada
   /// si no está en el catálogo (tolerante a datos antiguos o manuales).
   static String labelFor(String key) {
+    if (isOwnKey(key)) {
+      final name = ownName(key);
+      // Clave de ticket ('tienda:carniceria-paco'): la ponemos bonita.
+      if (!name.contains('-') || name.contains(' ')) return name;
+      final words = name.split('-').where((w) => w.isNotEmpty);
+      return words.map((w) => w[0].toUpperCase() + w.substring(1)).join(' ');
+    }
     for (final s in [...all, ..._abroad.values.expand((l) => l)]) {
       if (s.key == key) return s.label;
     }

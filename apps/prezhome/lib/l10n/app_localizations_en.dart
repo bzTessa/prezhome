@@ -6535,4 +6535,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get warmTapToPlan => 'Tap to plan';
+
+  @override
+  String get hhOwnStores => 'Your local shops';
+
+  @override
+  String get hhOwnStoresHint =>
+      'Greengrocer, butcher, market… Scan a receipt from a new shop and it\'s added automatically.';
+
+  @override
+  String get hhOwnStoreName => 'Name (e.g. Mary\'s Greengrocer)';
+
+  @override
+  String get hhOwnStoreAdd => 'Add';
+
+  @override
+  String get lsTitle => 'Shop details';
+
+  @override
+  String get lsAddress => 'Address';
+
+  @override
+  String get lsFindAddress => 'Find address';
+
+  @override
+  String get lsHere => 'I\'m here';
+
+  @override
+  String get lsOpenMaps => 'Open in Maps';
+
+  @override
+  String get lsShared => 'Show it to people looking for shops nearby';
+
+  @override
+  String get lsSharedHint =>
+      'Only the shop\'s name and location are shown. Never your prices or who added it.';
+
+  @override
+  String get lsOnMap => 'On the map';
+
+  @override
+  String get lsNoPlace => 'No location yet';
+
+  @override
+  String get lsNotFound => 'We couldn\'t find that address';
+
+  @override
+  String get lsRemove => 'Remove shop';
+
+  @override
+  String stkNewStore(String name) {
+    return '“$name” added to your shops';
+  }
 }

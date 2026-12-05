@@ -20,7 +20,9 @@ import 'models/supermarket.dart';
 import 'services/home_country.dart';
 import 'services/home_invites.dart';
 import 'services/home_people.dart';
+import 'services/local_stores.dart';
 import 'services/nearby_stores_service.dart';
+import 'widgets/local_store_sheet.dart';
 import 'services/offline_provider.dart';
 import 'services/push.dart';
 import 'services/reminders.dart';
@@ -1147,10 +1149,29 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: labels
-                  .map(
-                    (l) => Chip(
-                      label: Text(l),
+              children: [
+                for (final k in data.supermarkets.where(
+                  (k) => k.trim().isNotEmpty,
+                ))
+                  if (Supermarket.isOwnKey(k))
+                    ActionChip(
+                      avatar: Icon(
+                        Icons.storefront_outlined,
+                        size: 16,
+                        color: AppColors.sage,
+                      ),
+                      label: Text(Supermarket.labelFor(k)),
+                      onPressed: () => _openLocalStore(data, k),
+                      backgroundColor: AppColors.sageBg,
+                      side: BorderSide.none,
+                      labelStyle: TextStyle(
+                        color: AppColors.sage,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    )
+                  else
+                    Chip(
+                      label: Text(Supermarket.labelFor(k)),
                       backgroundColor: AppColors.sageBg,
                       side: BorderSide.none,
                       labelStyle: TextStyle(
@@ -1158,8 +1179,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                  )
-                  .toList(),
+              ],
             ),
         ],
       ),
@@ -1216,6 +1236,13 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     final placeCtrl = TextEditingController();
     var detecting = false;
     var showPlaceInput = false;
+    // Tiendas propias: las del hogar y las que se añadan aquí.
+    final ownKeys = [
+      for (final k in data.supermarkets)
+        if (Supermarket.isOwnKey(k)) k,
+    ];
+    var ownName = '';
+    var ownFieldSeq = 0;
     String? detectedPlace;
     String? detectError;
 
@@ -1244,7 +1271,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                 if (!ctx.mounted) return;
                 final matched = [
                   for (final k in res.storeKeys)
-                    if (availableKeys.contains(k)) k,
+                    if (availableKeys.contains(k) || Supermarket.isOwnKey(k)) k,
                 ];
                 setSheet(() {
                   detecting = false;
@@ -1253,8 +1280,13 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                   detectError = null;
                   if (matched.isNotEmpty) {
                     selected
-                      ..clear()
+                      ..removeWhere((k) => !Supermarket.isOwnKey(k))
                       ..addAll(matched);
+                    for (final k in matched) {
+                      if (Supermarket.isOwnKey(k) && !ownKeys.contains(k)) {
+                        ownKeys.add(k);
+                      }
+                    }
                   }
                 });
               } catch (e) {
@@ -1275,6 +1307,18 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                   };
                 });
               }
+            }
+
+            void addOwn() {
+              final name = ownName.trim();
+              if (Supermarket.ownSlug(name).isEmpty) return;
+              final key =
+                  Supermarket.matchOwnKey(name, ownKeys) ??
+                  Supermarket.ownKey(name);
+              if (!ownKeys.contains(key)) ownKeys.add(key);
+              selected.add(key);
+              ownName = '';
+              ownFieldSeq++;
             }
 
             return SafeArea(
@@ -1387,22 +1431,95 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                     Flexible(
                       child: ListView(
                         shrinkWrap: true,
-                        children: countryMarkets.map((s) {
-                          final isSel = selected.contains(s.key);
-                          return CheckboxListTile(
-                            value: isSel,
-                            activeColor: AppColors.woodDark,
-                            contentPadding: EdgeInsets.zero,
-                            title: Text(s.label),
-                            onChanged: (v) => setSheet(() {
-                              if (v == true) {
-                                selected.add(s.key);
-                              } else {
-                                selected.remove(s.key);
-                              }
-                            }),
-                          );
-                        }).toList(),
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: Text(
+                              ctx.l.hhOwnStores,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            ctx.l.hhOwnStoresHint,
+                            style: TextStyle(
+                              color: AppColors.inkMuted,
+                              fontSize: 13,
+                            ),
+                          ),
+                          for (final k in ownKeys)
+                            CheckboxListTile(
+                              value: selected.contains(k),
+                              activeColor: AppColors.woodDark,
+                              contentPadding: EdgeInsets.zero,
+                              secondary: Icon(
+                                Icons.storefront_outlined,
+                                color: AppColors.sage,
+                              ),
+                              title: Text(Supermarket.labelFor(k)),
+                              onChanged: (v) => setSheet(() {
+                                if (v == true) {
+                                  selected.add(k);
+                                } else {
+                                  selected.remove(k);
+                                }
+                              }),
+                            ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: TextField(
+                                    key: ValueKey('own-$ownFieldSeq'),
+                                    onChanged: (v) => ownName = v,
+                                    textCapitalization:
+                                        TextCapitalization.words,
+                                    textInputAction: TextInputAction.done,
+                                    onSubmitted: (_) => setSheet(addOwn),
+                                    decoration: InputDecoration(
+                                      isDense: true,
+                                      hintText: ctx.l.hhOwnStoreName,
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            horizontal: 12,
+                                            vertical: 10,
+                                          ),
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          AppRadius.sm,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                OutlinedButton(
+                                  onPressed: () => setSheet(addOwn),
+                                  child: Text(ctx.l.hhOwnStoreAdd),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Divider(),
+                          ...countryMarkets.map((s) {
+                            final isSel = selected.contains(s.key);
+                            return CheckboxListTile(
+                              value: isSel,
+                              activeColor: AppColors.woodDark,
+                              contentPadding: EdgeInsets.zero,
+                              title: Text(s.label),
+                              onChanged: (v) => setSheet(() {
+                                if (v == true) {
+                                  selected.add(s.key);
+                                } else {
+                                  selected.remove(s.key);
+                                }
+                              }),
+                            );
+                          }),
+                        ],
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -1431,7 +1548,48 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           .from('homes')
           .update({'supermarkets': result})
           .eq('id', data.homeId!);
+      // Fichas: las tiendas propias quitadas dejan de salir en el mapa.
+      final stores = LocalStoresService(_client);
+      for (final k in data.supermarkets) {
+        if (Supermarket.isOwnKey(k) && !result.contains(k)) {
+          await stores.delete(data.homeId!, Supermarket.ownName(k));
+        }
+      }
       _reload();
+    } catch (e) {
+      if (!mounted) return;
+      _snack(friendlyError(e, context.l.hhSaveError), error: true);
+    }
+  }
+
+  /// Ficha de una tienda propia (dirección y mapa). "Quitar" la saca del
+  /// hogar.
+  Future<void> _openLocalStore(_HouseholdData data, String key) async {
+    final homeId = data.homeId;
+    if (homeId == null) return;
+    final service = LocalStoresService(_client);
+    final name = Supermarket.ownName(key);
+    final saved = await service.list(homeId);
+    if (!mounted) return;
+    final store = saved.firstWhere(
+      (s) => s.name == name,
+      orElse: () => LocalStore(name: name),
+    );
+    final res = await showLocalStoreSheet(context, store);
+    if (res == null || !mounted) return;
+    try {
+      switch (res) {
+        case LocalStoreSaved(:final store):
+          await service.save(homeId, store);
+        case LocalStoreRemoved():
+          final next = [...data.supermarkets]..remove(key);
+          await _client
+              .from('homes')
+              .update({'supermarkets': next})
+              .eq('id', homeId);
+          await service.delete(homeId, name);
+          _reload();
+      }
     } catch (e) {
       if (!mounted) return;
       _snack(friendlyError(e, context.l.hhSaveError), error: true);
