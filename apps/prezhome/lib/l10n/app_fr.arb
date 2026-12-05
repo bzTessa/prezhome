@@ -1669,5 +1669,21 @@
   "tskMaintInDays": "{days, plural, =0{C'est aujourd'hui} =1{C'est demain} other{Dans {days} jours}}",
   "warmInList": "sur la liste",
   "warmAllDone": "tout est fait",
-  "warmTapToPlan": "Touchez pour planifier"
+  "warmTapToPlan": "Touchez pour planifier",
+  "stEditName": "Changer ton prénom",
+  "stNameHint": "C’est ainsi que ton foyer te verra",
+  "stNameSaved": "Prénom enregistré",
+  "stSecApp": "L’appli",
+  "stSecAlerts": "Notifications",
+  "stSecHome": "Ton foyer",
+  "stSecData": "Tes données",
+  "stSecAccount": "Compte",
+  "stSecHelp": "Aide",
+  "stLanguage": "Langue",
+  "stLanguageAuto": "Celle du téléphone",
+  "stSupport": "Écrire au support",
+  "stSupportSub": "Questions, bugs ou idées",
+  "stPersonalTitle": "Ton alimentation",
+  "stPrivacy": "Confidentialité",
+  "stPrivacySub": "Quelles données l’appli garde et pourquoi"
 }

@@ -260,7 +260,7 @@ void _dupes() {
             'expiration_date': now.add(Duration(days: days)).toIso8601String(),
           });
       final merges = findPantryDuplicates([
-        jamon('a', 100, 5),
+        jamon('a', 100, 3),
         jamon('b', 145, 2),
         _item('Leche', 'Nevera'),
       ]);
@@ -274,4 +274,27 @@ void _dupes() {
       );
     },
   );
+
+  test('lotes con caducidades separadas no se unen', () {
+    final now = DateTime.now();
+    InventoryItem leche(String id, int days) => InventoryItem.fromMap({
+      'id': id,
+      'home_id': 'h',
+      'name': 'Leche',
+      'category': 'Nevera',
+      'quantity': 1,
+      'unit': 'L',
+      'item_type': 'comida',
+      'kind': 'ingredient',
+      'expiration_date': now.add(Duration(days: days)).toIso8601String(),
+    });
+    final merges = findPantryDuplicates([
+      leche('vieja', 1),
+      leche('nueva', 12),
+      leche('nueva2', 13),
+    ]);
+    expect(merges, hasLength(1));
+    expect(merges.single.keep.id, 'nueva');
+    expect(merges.single.removeIds, ['nueva2']);
+  });
 }

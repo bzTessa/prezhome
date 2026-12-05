@@ -6590,4 +6590,52 @@ class AppLocalizationsBs extends AppLocalizations {
   @override
   String get hhSharePricesHint =>
       'Ayuda a que todos tengan precios al día, también de tiendas de barrio. Es anónimo: solo se usa la media cuando 3 o más casas compran lo mismo.';
+
+  @override
+  String get stEditName => 'Promijeni ime';
+
+  @override
+  String get stNameHint => 'Ovako će te vidjeti ukućani';
+
+  @override
+  String get stNameSaved => 'Ime sačuvano';
+
+  @override
+  String get stSecApp => 'Aplikacija';
+
+  @override
+  String get stSecAlerts => 'Obavijesti';
+
+  @override
+  String get stSecHome => 'Tvoj dom';
+
+  @override
+  String get stSecData => 'Tvoji podaci';
+
+  @override
+  String get stSecAccount => 'Račun';
+
+  @override
+  String get stSecHelp => 'Pomoć';
+
+  @override
+  String get stLanguage => 'Jezik';
+
+  @override
+  String get stLanguageAuto => 'Jezik telefona';
+
+  @override
+  String get stSupport => 'Piši podršci';
+
+  @override
+  String get stSupportSub => 'Pitanja, greške ili ideje';
+
+  @override
+  String get stPersonalTitle => 'Tvoja prehrana';
+
+  @override
+  String get stPrivacy => 'Privatnost';
+
+  @override
+  String get stPrivacySub => 'Koje podatke aplikacija čuva i zašto';
 }

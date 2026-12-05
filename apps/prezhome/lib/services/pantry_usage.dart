@@ -146,6 +146,16 @@ List<PantryUse> pantryUsesFor(
     final item = candidates.first;
     final unit = unitOf[item.id] ?? item.unit;
     var amount = convertMeasure(q * factor, ing.unit, unit);
+    // Ajo: 2 dientes de una malla gastan 2 de sus ~30 dientes, no la malla.
+    final cloves = garlicCloves(ing.name, q * factor, ing.unit);
+    final perUnit = garlicCloves(item.name, 1, unit);
+    if (amount == null && cloves != null && perUnit != null && perUnit > 0) {
+      // La fila pasa a contarse en dientes ("Malla de ajos: 28 dientes").
+      total[item.id] = (total[item.id] ?? item.quantity) * perUnit;
+      used[item.id] = (used[item.id] ?? 0) * perUnit;
+      unitOf[item.id] = 'dientes';
+      amount = cloves;
+    }
     if (amount == null && isPackUnit(unit)) {
       final pack = packSizes[item.id];
       final inPack = pack == null

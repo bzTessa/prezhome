@@ -15,8 +15,43 @@ bool ticketCovers(String ticketName, String listName) {
   // Igual o en plural: "tomate" ~ "tomates", pero "pan" no es "panceta".
   bool same(String a, String b) =>
       a == b || a == '${b}s' || a == '${b}es' || b == '${a}s' || b == '${a}es';
-  return list.every((l) => ticket.any((t) => same(t, l)));
+  if (!list.every((l) => ticket.any((t) => same(t, l)))) return false;
+  // "Tomate frito" o "Leche de coco" del ticket no son el "Tomate" ni la
+  // "Leche" de la lista.
+  return !ticket.any(
+    (t) => _otherProductWords.contains(t) && !list.any((l) => same(t, l)),
+  );
 }
+
+/// Palabras que convierten un producto en otro distinto.
+const Set<String> _otherProductWords = {
+  'frito',
+  'frita',
+  'fritos',
+  'triturado',
+  'tamizado',
+  'concentrado',
+  'zumo',
+  'coco',
+  'almendra',
+  'almendras',
+  'avena',
+  'soja',
+  'mermelada',
+  'salsa',
+  'polvo',
+  'rallado',
+  'rallada',
+  'condensada',
+  'evaporada',
+  'atun',
+  'sardinas',
+  'caldo',
+  'sopa',
+  'galletas',
+  'helado',
+  'yogur',
+};
 
 /// Registro reciente de productos pasados del carrito o ticket a "En casa",
 /// para evitar duplicarlos si después se escanea el mismo ticket.

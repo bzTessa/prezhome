@@ -84,6 +84,7 @@ class _PrezHomeAppState extends State<PrezHomeApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     ThemePreference.mode.addListener(_applyTheme);
     ThemePreference.look.addListener(_applyLook);
+    ThemePreference.language.addListener(_rebuildAll);
     HomeCountry.current.addListener(_rebuildAll);
     _authSub = Supabase.instance.client.auth.onAuthStateChange.listen((s) {
       // Al entrar (correo, Google o enlace de confirmación) el login suele
@@ -127,6 +128,7 @@ class _PrezHomeAppState extends State<PrezHomeApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     ThemePreference.mode.removeListener(_applyTheme);
     ThemePreference.look.removeListener(_applyLook);
+    ThemePreference.language.removeListener(_rebuildAll);
     HomeCountry.current.removeListener(_rebuildAll);
     _authSub.cancel();
     super.dispose();
@@ -191,6 +193,11 @@ class _PrezHomeAppState extends State<PrezHomeApp> with WidgetsBindingObserver {
       theme: AppTheme.build(context),
       // Idioma del móvil si la app lo tiene; si no, español. Intl.defaultLocale
       // decide el formato de números y moneda (utils/money.dart).
+      // Idioma elegido en Ajustes; sin elegir, el del móvil.
+      locale: switch (ThemePreference.language.value) {
+        final code? => Locale(code),
+        null => null,
+      },
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       localeResolutionCallback: (device, supported) {

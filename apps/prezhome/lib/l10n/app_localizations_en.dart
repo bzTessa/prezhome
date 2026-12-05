@@ -6666,4 +6666,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hhSharePricesHint =>
       'Helps everyone have up-to-date prices, local shops included. It\'s anonymous: only the average is used when 3 or more homes buy the same thing.';
+
+  @override
+  String get stEditName => 'Change your name';
+
+  @override
+  String get stNameHint => 'How your household will see you';
+
+  @override
+  String get stNameSaved => 'Name saved';
+
+  @override
+  String get stSecApp => 'The app';
+
+  @override
+  String get stSecAlerts => 'Notifications';
+
+  @override
+  String get stSecHome => 'Your home';
+
+  @override
+  String get stSecData => 'Your data';
+
+  @override
+  String get stSecAccount => 'Account';
+
+  @override
+  String get stSecHelp => 'Help';
+
+  @override
+  String get stLanguage => 'Language';
+
+  @override
+  String get stLanguageAuto => 'Phone language';
+
+  @override
+  String get stSupport => 'Contact support';
+
+  @override
+  String get stSupportSub => 'Questions, bugs or ideas for the app';
+
+  @override
+  String get stPersonalTitle => 'Your eating';
+
+  @override
+  String get stPrivacy => 'Privacy';
+
+  @override
+  String get stPrivacySub => 'What the app keeps and why';
 }

@@ -180,6 +180,9 @@ String _measure(double q, String key) {
   }
 
   return switch (key) {
+    // Menos de 1 kg o 1 L se lee mejor en g o ml: "330 g", no "0,33 kg".
+    'kg' when q < 1 => '${n((q * 1000).roundToDouble())} g',
+    'l' when q < 1 => '${n((q * 1000).roundToDouble())} ml',
     'g' when q >= 1000 => '${n(q / 1000)} kg',
     'ml' when q >= 1000 => '${n(q / 1000)} L',
     'l' => '${n(q)} L',

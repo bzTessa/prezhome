@@ -55,8 +55,8 @@ void main() {
 
     test('con unidades distintas no descuenta (mejor de más)', () {
       final needs = planShoppingNeeds(
-        [ing('Tomate', 3, 'unidad')],
-        const [PantryStock(name: 'Tomate', quantity: 500, unit: 'g')],
+        [ing('Queso', 3, 'unidad')],
+        const [PantryStock(name: 'Queso', quantity: 500, unit: 'g')],
       );
       expect(needs.single.quantity, 3);
     });

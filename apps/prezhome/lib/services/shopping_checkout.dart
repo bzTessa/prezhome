@@ -4,7 +4,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/inventory_item.dart';
 import '../models/shopping_list_item.dart';
+import '../utils/kitchen_zones.dart';
 import '../utils/offline_actions.dart';
+import '../utils/pantry_ideas.dart';
 import '../utils/shopping_display.dart';
 import '../utils/ticket_reconcile.dart';
 import '../widgets/food_category_icon.dart';
@@ -306,13 +308,15 @@ class ShoppingCheckout {
     if (bought) await checkoutToPantry([item], homeId: homeId);
   }
 
-  /// Pasa toda la lista (pendientes y en carrito) a "En casa" una sola vez y
-  /// limpia esas filas de la compra. Lo usa completar la tarea "Hacer la compra".
+  /// Pasa lo que está en el carrito a "En casa" una sola vez y limpia esas
+  /// filas de la compra. Lo usa completar la tarea "Hacer la compra". Lo que
+  /// sigue pendiente (no se ha comprado) se queda en la lista.
   Future<int> markAllBought({required String homeId, String? listId}) async {
     final rows = await _shopping.readCached();
     final targets = [
       for (final r in rows)
-        if (r['list_id'] == listId) ShoppingListItem.fromMap(r),
+        if (r['list_id'] == listId && r['checked'] == true)
+          ShoppingListItem.fromMap(r),
     ];
     if (targets.isEmpty) return 0;
     final saved = await checkoutToPantry(targets, homeId: homeId);
@@ -388,7 +392,6 @@ class ShoppingCheckout {
     ShoppingListItem item, {
     required String homeId,
   }) async {
-    final nKey = CategoryIcons.normalize(item.name);
     // La categoría de la compra es el pasillo; en la despensa va a su zona.
     final zone = ShelfLife.pantryZoneFor(
       name: item.name,
@@ -412,6 +415,10 @@ class ShoppingCheckout {
       packSize ??= customPack.size;
     }
 
+    final client = _tryClient();
+    if (!isHome && client != null) await ShelfLifeMemory.ensureLoaded(client);
+    final expires = isHome ? null : ShelfLife.estimateDate(item.name, zone);
+
     final existing = await _inventory.readCached();
     String? foundId;
     ({double quantity, String unit})? merged;
@@ -420,7 +427,15 @@ class ShoppingCheckout {
     for (final m in existing) {
       final rowIsHome = (m['item_type'] ?? 'comida').toString() == 'hogar';
       if (rowIsHome != isHome) continue;
-      if (CategoryIcons.normalize((m['name'] ?? '').toString()) != nKey) {
+      if (!sameWords((m['name'] ?? '').toString(), item.name)) continue;
+      // Lo recién comprado no hereda la fecha de lo que ya caduca: si las
+      // fechas se separan, va en otra fila (otro lote).
+      final prevExp = DateTime.tryParse(
+        (m['expiration_date'] ?? '').toString(),
+      );
+      if (prevExp != null &&
+          expires != null &&
+          expires.difference(prevExp).inDays.abs() > sameBatchDays) {
         continue;
       }
       // Se suma en la medida de la despensa (1 bote + 570 g = 2 botes, no
@@ -468,8 +483,6 @@ class ShoppingCheckout {
       );
     }
 
-    final client = _tryClient();
-    if (!isHome && client != null) await ShelfLifeMemory.ensureLoaded(client);
     final localId = newLocalId(nowMillis: now, seq: _nextSeq());
     final inv = InventoryItem(
       id: localId,
@@ -480,7 +493,7 @@ class ShoppingCheckout {
       quantity: addQty,
       unit: addUnit,
       kind: 'ingredient',
-      expirationDate: isHome ? null : ShelfLife.estimateDate(item.name, zone),
+      expirationDate: expires,
       imageUrl: item.imageUrl,
     );
     await _inventory.applyLocalWrite(

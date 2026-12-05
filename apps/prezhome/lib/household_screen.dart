@@ -28,6 +28,7 @@ import 'services/push.dart';
 import 'services/reminders.dart';
 import 'nutrition_profile_screen.dart';
 import 'pack_sizes_screen.dart';
+import 'privacy_screen.dart';
 import 'home_session_screen.dart';
 import 'login_screen.dart';
 import 'theme/app_theme.dart';
@@ -36,6 +37,8 @@ import 'widgets/miau_character.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/list_skeleton.dart';
 import 'widgets/segmented_pill.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'widgets/settings_parts.dart';
 
 class HouseholdScreen extends StatefulWidget {
   const HouseholdScreen({
@@ -652,10 +655,8 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                         Expanded(
                           child: Text(
                             data.homeName!,
-                            style: TextStyle(
-                              fontSize: 22,
-                              letterSpacing: -0.4,
-                              fontWeight: FontWeight.bold,
+                            style: AppFonts.serif(
+                              fontSize: 26,
                               color: AppColors.ink,
                             ),
                           ),
@@ -687,32 +688,17 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
         const SizedBox(height: 16),
         _supermarketsCard(data),
         const SizedBox(height: 16),
-        _card(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.l.hhMembers(data.peopleCount),
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
-              ),
-              const SizedBox(height: 8),
-              ...data.members.map((m) {
+        SettingsGroup(
+          title: context.l.hhMembers(data.peopleCount),
+          children: [
+            for (final m in data.members)
+              () {
                 final displayName = (m.name != null && m.name!.isNotEmpty)
                     ? m.name!
                     : context.l.rdMember;
-                return ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: _memberAvatar(displayName),
-                  title: Text(
-                    displayName,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                  subtitle: Text(
-                    m.role == 'owner' ? context.l.hhAdmin : context.l.rdMember,
-                  ),
+                return _personRow(
+                  displayName,
+                  m.role == 'owner' ? context.l.hhAdmin : context.l.rdMember,
                   trailing: !m.isMe && data.iAmOwner
                       ? IconButton(
                           tooltip: context.l.hhRemoveFromHome,
@@ -743,56 +729,77 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                         )
                       : null,
                 );
-              }),
-              for (final p in data.people.entries)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: _memberAvatar(p.value),
-                  title: Text(
-                    p.value,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
+              }(),
+            for (final p in data.people.entries)
+              _personRow(
+                p.value,
+                context.l.hhNoAccount,
+                trailing: IconButton(
+                  tooltip: context.l.remove,
+                  icon: Icon(
+                    Icons.person_remove_outlined,
+                    color: AppColors.inkMuted,
                   ),
-                  subtitle: Text(context.l.hhNoAccount),
-                  trailing: IconButton(
-                    tooltip: context.l.remove,
-                    icon: Icon(
-                      Icons.person_remove_outlined,
-                      color: AppColors.inkMuted,
-                    ),
-                    onPressed: () => _removePerson(p.key, p.value),
-                  ),
-                ),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: () => _addPerson(data.homeId!),
-                  icon: const Icon(Icons.person_add_alt_1_outlined, size: 18),
-                  label: Text(context.l.hhAddGuestTitle),
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.woodDark,
-                  ),
+                  onPressed: () => _removePerson(p.key, p.value),
                 ),
               ),
-              const SizedBox(height: 4),
-              TextButton.icon(
-                onPressed: _leaveHome,
-                icon: const Icon(Icons.logout_rounded, size: 18),
-                label: Text(context.l.hhLeaveHome),
-                style: TextButton.styleFrom(foregroundColor: AppColors.expired),
-              ),
-            ],
-          ),
+            SettingsRow(
+              icon: Icons.person_add_alt_1_outlined,
+              title: context.l.hhAddGuestTitle,
+              onTap: () => _addPerson(data.homeId!),
+            ),
+            SettingsRow(
+              icon: Icons.logout_rounded,
+              title: context.l.hhLeaveHome,
+              danger: true,
+              onTap: _leaveHome,
+            ),
+          ],
         ),
-        const SizedBox(height: 16),
-        _card(
-          child: _settingTile(
-            icon: Icons.settings_outlined,
-            title: context.l.settingsTitle,
-            subtitle: context.l.hhSettingsSub,
-            onTap: _openSettings,
-          ),
+        SettingsGroup(
+          children: [
+            SettingsRow(
+              icon: Icons.settings_outlined,
+              title: context.l.settingsTitle,
+              subtitle: context.l.hhSettingsSub,
+              onTap: _openSettings,
+            ),
+          ],
         ),
       ],
+    );
+  }
+
+  /// Persona del hogar: inicial en un círculo, nombre y su papel.
+  Widget _personRow(String name, String role, {Widget? trailing}) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+      child: Row(
+        children: [
+          SizedBox(width: 38, height: 38, child: _memberAvatar(name)),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: TextStyle(
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.ink,
+                  ),
+                ),
+                Text(
+                  role,
+                  style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+                ),
+              ],
+            ),
+          ),
+          ?trailing,
+        ],
+      ),
     );
   }
 
@@ -805,69 +812,116 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     if (mounted) _reload();
   }
 
-  /// Ajustes: modo de uso, apariencia, avisos, país y accesos a economía,
-  /// plan y perfil nutricional.
+  /// Ajustes en grupos: tu perfil arriba y luego la app, avisos, tu casa,
+  /// tus datos, cuenta y ayuda.
   Widget _buildSettings(_HouseholdData data) {
+    final me = data.members.where((m) => m.isMe).firstOrNull;
+    final myName = (me?.name?.trim().isNotEmpty ?? false)
+        ? me!.name!.trim()
+        : context.l.hhYou;
+    final homeId = data.homeId!;
+    void push(Widget screen) => Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => screen));
+    Text label(String t) => Text(
+      t,
+      style: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+        color: AppColors.ink,
+      ),
+    );
+
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
       children: [
-        if (widget.onCustomizeHome case final customize?)
-          _card(
-            child: _settingTile(
-              icon: Icons.tune_rounded,
-              title: context.l.homeCustomize,
-              subtitle: context.l.hhCustomizeHomeSub,
-              onTap: customize,
+        SettingsProfileCard(
+          name: myName,
+          email: _client.auth.currentUser?.email,
+          editLabel: context.l.stEditName,
+          onEdit: () => _editMyName(me?.name ?? ''),
+        ),
+        SettingsGroup(
+          title: context.l.stPersonalTitle,
+          children: [
+            SettingsRow(
+              icon: Icons.favorite_outline,
+              title: context.l.hhNutrition,
+              subtitle: context.l.hhNutritionSub,
+              iconBg: AppColors.terracottaBg,
+              iconFg: AppColors.terracotta,
+              onTap: () => push(const NutritionProfileScreen()),
             ),
-          ),
-        const SizedBox(height: 16),
-        _card(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              UsageModePicker(onChanged: _reload),
-              const SizedBox(height: 20),
-              Text(
-                context.l.hhAppearance,
-                style: TextStyle(fontWeight: FontWeight.w600),
+          ],
+        ),
+        SettingsGroup(
+          title: context.l.stSecApp,
+          children: [
+            if (widget.onCustomizeHome case final customize?)
+              SettingsRow(
+                icon: Icons.tune_rounded,
+                title: context.l.homeCustomize,
+                subtitle: context.l.hhCustomizeHomeSub,
+                onTap: customize,
               ),
-              const SizedBox(height: 8),
-              ValueListenableBuilder(
-                valueListenable: ThemePreference.mode,
-                builder: (context, mode, _) => SegmentedPill(
-                  labels: [
-                    for (final m in AppThemeMode.values)
-                      context.l.themeMode(m.name),
-                  ],
-                  selected: AppThemeMode.values.indexOf(mode),
-                  onChanged: (i) => ThemePreference.set(AppThemeMode.values[i]),
-                ),
+            SettingsBlock(child: UsageModePicker(onChanged: _reload)),
+            SettingsBlock(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  label(context.l.hhAppearance),
+                  const SizedBox(height: 8),
+                  ValueListenableBuilder(
+                    valueListenable: ThemePreference.mode,
+                    builder: (context, mode, _) => SegmentedPill(
+                      labels: [
+                        for (final m in AppThemeMode.values)
+                          context.l.themeMode(m.name),
+                      ],
+                      selected: AppThemeMode.values.indexOf(mode),
+                      onChanged: (i) =>
+                          ThemePreference.set(AppThemeMode.values[i]),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  label(context.l.hhLookTitle),
+                  const SizedBox(height: 8),
+                  ValueListenableBuilder(
+                    valueListenable: ThemePreference.look,
+                    builder: (context, look, _) => SegmentedPill(
+                      labels: [
+                        for (final l in AppLook.values)
+                          context.l.hhLookName(l.name),
+                      ],
+                      selected: AppLook.values.indexOf(look),
+                      onChanged: (i) =>
+                          ThemePreference.setLook(AppLook.values[i]),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 16),
-              Text(
-                context.l.hhLookTitle,
-                style: TextStyle(fontWeight: FontWeight.w600),
+            ),
+            ValueListenableBuilder(
+              valueListenable: ThemePreference.language,
+              builder: (context, code, _) => SettingsRow(
+                icon: Icons.translate_rounded,
+                title: context.l.stLanguage,
+                subtitle: code == null
+                    ? context.l.stLanguageAuto
+                    : appLanguageNames[code] ?? code,
+                onTap: _pickLanguage,
               ),
-              const SizedBox(height: 8),
-              ValueListenableBuilder(
-                valueListenable: ThemePreference.look,
-                builder: (context, look, _) => SegmentedPill(
-                  labels: [
-                    for (final l in AppLook.values)
-                      context.l.hhLookName(l.name),
-                  ],
-                  selected: AppLook.values.indexOf(look),
-                  onChanged: (i) => ThemePreference.setLook(AppLook.values[i]),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                context.l.hhPhoneAlerts,
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-              ValueListenableBuilder(
-                valueListenable: Reminders.off,
-                builder: (context, off, _) => Column(
+            ),
+          ],
+        ),
+        SettingsGroup(
+          title: context.l.stSecAlerts,
+          children: [
+            ValueListenableBuilder(
+              valueListenable: Reminders.off,
+              builder: (context, off, _) => Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
                   children: [
                     for (final k in Reminders.kinds)
                       SwitchListTile(
@@ -882,127 +936,211 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 8),
-              ValueListenableBuilder(
-                valueListenable: HomeCountry.current,
-                builder: (context, country, _) => _settingTile(
-                  icon: Icons.public_rounded,
-                  title:
-                      '${context.l.country}: ${country.flag} ${country.name}',
-                  subtitle: context.l.countryHint,
-                  onTap: () => _pickCountry(data.homeId!),
-                ),
+            ),
+          ],
+        ),
+        SettingsGroup(
+          title: context.l.stSecHome,
+          children: [
+            ValueListenableBuilder(
+              valueListenable: HomeCountry.current,
+              builder: (context, country, _) => SettingsRow(
+                icon: Icons.public_rounded,
+                title: '${context.l.country}: ${country.flag} ${country.name}',
+                subtitle: context.l.countryHint,
+                onTap: () => _pickCountry(homeId),
               ),
-              _settingTile(
-                icon: Icons.auto_awesome_outlined,
-                title: context.l.hhLearned,
-                subtitle: context.l.hhLearnedShort,
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => PackSizesScreen(homeId: data.homeId!),
-                  ),
-                ),
-              ),
-              // Gastos y tickets siempre; los puntos dentro solo con el
-              // "Modo Puntos".
-              _settingTile(
-                icon: Icons.bar_chart_rounded,
-                title: context.l.hhYourData,
-                subtitle: context.l.hhYourDataSub,
-                iconBg: AppColors.lilacBg,
-                iconFg: AppColors.lilac,
-                onTap: () => Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (_) => const StatsScreen())),
-              ),
-              _settingTile(
-                icon: Icons.receipt_long_outlined,
-                title: context.l.hhExpenses,
-                subtitle: context.l.hhExpensesSub,
+            ),
+            SettingsRow(
+              icon: Icons.home_work_outlined,
+              title: context.l.hiTile,
+              subtitle: context.l.hiTileSub,
+              iconBg: AppColors.terracottaBg,
+              iconFg: AppColors.terracotta,
+              onTap: () => push(HomeInfoScreen(homeId: homeId)),
+            ),
+            SettingsRow(
+              icon: Icons.auto_awesome_outlined,
+              title: context.l.hhLearned,
+              subtitle: context.l.hhLearnedShort,
+              onTap: () => push(PackSizesScreen(homeId: homeId)),
+            ),
+            if (data.peopleCount > 1)
+              SettingsRow(
+                icon: Icons.handshake_outlined,
+                title: context.l.sxTile,
+                subtitle: context.l.sxTileSub,
                 iconBg: AppColors.sageBg,
                 iconFg: AppColors.sage,
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        EconomyScreen(showPoints: data.pointsEnabled),
-                  ),
-                ),
+                onTap: () => push(SharedExpensesScreen(homeId: homeId)),
               ),
-              if (data.homeId != null)
-                _settingTile(
-                  icon: Icons.home_work_outlined,
-                  title: context.l.hiTile,
-                  subtitle: context.l.hiTileSub,
-                  iconBg: AppColors.terracottaBg,
-                  iconFg: AppColors.terracotta,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => HomeInfoScreen(homeId: data.homeId!),
-                    ),
-                  ),
-                ),
-              if (data.homeId != null)
-                _settingTile(
-                  icon: Icons.download_outlined,
-                  title: context.l.dxTile,
-                  subtitle: context.l.dxTileSub,
-                  iconBg: AppColors.sageBg,
-                  iconFg: AppColors.sage,
-                  onTap: () => _exportData(data.homeId!),
-                ),
-              if (data.peopleCount > 1 && data.homeId != null)
-                _settingTile(
-                  icon: Icons.handshake_outlined,
-                  title: context.l.sxTile,
-                  subtitle: context.l.sxTileSub,
-                  iconBg: AppColors.sageBg,
-                  iconFg: AppColors.sage,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          SharedExpensesScreen(homeId: data.homeId!),
-                    ),
-                  ),
-                ),
-              _settingTile(
-                icon: Icons.workspace_premium_outlined,
-                title: context.l.hhYourPlan,
-                subtitle: context.l.hhYourPlanSub,
-                iconBg: AppColors.sageBg,
-                iconFg: AppColors.sage,
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => PlanUsageScreen(homeId: data.homeId!),
-                  ),
-                ),
-              ),
-              _settingTile(
-                icon: Icons.favorite_outline,
-                title: context.l.hhNutrition,
-                subtitle: context.l.hhNutritionSub,
-                iconBg: AppColors.terracottaBg,
-                iconFg: AppColors.terracotta,
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => const NutritionProfileScreen(),
-                  ),
-                ),
-              ),
-            ],
-          ),
+          ],
         ),
-        const SizedBox(height: 8),
-        Center(
-          child: TextButton.icon(
-            onPressed: _logout,
-            icon: const Icon(Icons.logout_rounded, size: 18),
-            label: Text(context.l.hhSignOut),
-            style: TextButton.styleFrom(foregroundColor: AppColors.ink),
-          ),
+        SettingsGroup(
+          title: context.l.stSecData,
+          children: [
+            SettingsRow(
+              icon: Icons.bar_chart_rounded,
+              title: context.l.hhYourData,
+              subtitle: context.l.hhYourDataSub,
+              iconBg: AppColors.lilacBg,
+              iconFg: AppColors.lilac,
+              onTap: () => push(const StatsScreen()),
+            ),
+            // Gastos y tickets siempre; los puntos dentro solo con el
+            // "Modo Puntos".
+            SettingsRow(
+              icon: Icons.receipt_long_outlined,
+              title: context.l.hhExpenses,
+              subtitle: context.l.hhExpensesSub,
+              iconBg: AppColors.sageBg,
+              iconFg: AppColors.sage,
+              onTap: () => push(EconomyScreen(showPoints: data.pointsEnabled)),
+            ),
+            SettingsRow(
+              icon: Icons.download_outlined,
+              title: context.l.dxTile,
+              subtitle: context.l.dxTileSub,
+              onTap: () => _exportData(homeId),
+            ),
+          ],
         ),
-        Center(child: _deleteAccountButton()),
+        SettingsGroup(
+          title: context.l.stSecAccount,
+          children: [
+            SettingsRow(
+              icon: Icons.workspace_premium_outlined,
+              title: context.l.hhYourPlan,
+              subtitle: context.l.hhYourPlanSub,
+              iconBg: AppColors.goldBg,
+              iconFg: AppColors.woodDark,
+              onTap: () => push(PlanUsageScreen(homeId: homeId)),
+            ),
+            SettingsRow(
+              icon: Icons.logout_rounded,
+              title: context.l.hhSignOut,
+              onTap: _logout,
+            ),
+            SettingsRow(
+              icon: Icons.delete_outline_rounded,
+              title: context.l.hhDeleteAccount,
+              danger: true,
+              onTap: _deleteAccount,
+            ),
+          ],
+        ),
+        SettingsGroup(
+          title: context.l.stSecHelp,
+          children: [
+            SettingsRow(
+              icon: Icons.mail_outline_rounded,
+              title: context.l.stSupport,
+              subtitle: '${context.l.stSupportSub} · $supportEmail',
+              onTap: () => launchUrl(Uri.parse('mailto:$supportEmail')),
+            ),
+            SettingsRow(
+              icon: Icons.privacy_tip_outlined,
+              title: context.l.stPrivacy,
+              subtitle: context.l.stPrivacySub,
+              onTap: () => push(const PrivacyScreen()),
+            ),
+          ],
+        ),
       ],
     );
+  }
+
+  /// Tu nombre en el hogar (tareas, reparto, gastos...).
+  Future<void> _editMyName(String current) async {
+    final controller = TextEditingController(text: current);
+    final name = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        scrollable: true,
+        backgroundColor: AppColors.cream,
+        title: Text(context.l.stEditName),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(context.l.stNameHint, style: AppTextStyles.bodyMuted),
+            const SizedBox(height: 12),
+            TextField(
+              controller: controller,
+              autofocus: true,
+              textCapitalization: TextCapitalization.words,
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: AppColors.card,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(context.l.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(controller.text.trim()),
+            child: Text(context.l.save),
+          ),
+        ],
+      ),
+    );
+    if (name == null || name.isEmpty || name == current.trim()) return;
+    final uid = _client.auth.currentUser?.id;
+    if (uid == null) return;
+    try {
+      await _client.from('profiles').update({'full_name': name}).eq('id', uid);
+      if (!mounted) return;
+      _snack(context.l.stNameSaved);
+      _reload();
+    } catch (e) {
+      if (!mounted) return;
+      _snack(friendlyError(e), error: true);
+    }
+  }
+
+  /// Idioma de la app: el del móvil o uno de los que tiene.
+  Future<void> _pickLanguage() async {
+    final current = ThemePreference.language.value;
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppColors.cream,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Text(
+                context.l.stLanguage,
+                style: AppTextStyles.sheetTitle,
+              ),
+            ),
+            for (final entry in <MapEntry<String, String>>[
+              MapEntry('', context.l.stLanguageAuto),
+              ...appLanguageNames.entries,
+            ])
+              ListTile(
+                title: Text(entry.value),
+                trailing: (current ?? '') == entry.key
+                    ? Icon(Icons.check_rounded, color: AppColors.terracotta)
+                    : null,
+                onTap: () => Navigator.of(ctx).pop(entry.key),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null) return;
+    await ThemePreference.setLanguage(picked.isEmpty ? null : picked);
   }
 
   /// Tarjeta de supermercados del hogar: chips de los elegidos (o un texto si
@@ -1659,36 +1797,6 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     );
   }
 
-  /// Fila táctil de un acceso dentro de la tarjeta de hogar/ajustes.
-  Widget _settingTile({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required VoidCallback onTap,
-    Color? iconBg,
-    Color? iconFg,
-  }) {
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: Container(
-        width: 42,
-        height: 42,
-        decoration: BoxDecoration(
-          color: iconBg ?? AppColors.cream,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Icon(icon, color: iconFg ?? AppColors.woodDark),
-      ),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-      subtitle: Text(subtitle),
-      trailing: Icon(
-        Icons.chevron_right,
-        color: AppColors.inkMuted.withValues(alpha: 0.5),
-      ),
-      onTap: onTap,
-    );
-  }
-
   Widget _card({required Widget child}) {
     return Container(
       padding: const EdgeInsets.all(20),
@@ -1699,6 +1807,20 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     );
   }
 }
+
+/// Correo de soporte de la app.
+const supportEmail = 'prezhomeapp@gmail.com';
+
+/// Idiomas de la app, cada uno con su nombre en su idioma.
+const appLanguageNames = {
+  'es': 'Español',
+  'en': 'English',
+  'pt': 'Português',
+  'fr': 'Français',
+  'it': 'Italiano',
+  'de': 'Deutsch',
+  'bs': 'Bosanski',
+};
 
 class _HouseholdData {
   final String? homeId;

@@ -1,6 +1,8 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/task.dart';
+import '../utils/task_rotation.dart';
+import 'home_people.dart';
 
 /// Logica compartida de completar/reprogramar tareas, reutilizada por la
 /// pantalla de Tareas y por el Dashboard de Inicio para no duplicar el flujo:
@@ -68,6 +70,27 @@ class TaskScheduler {
           .update(HomeTask.rescheduleMap(next: next, completedBy: doneBy))
           .eq('id', task.id);
     }
+  }
+
+  /// Por turnos: tras hacerla [doneBy], la tarea pasa a la siguiente persona
+  /// del hogar. Lo usa Hoy, que no tiene la lista de miembros a mano.
+  Future<void> rotateAfter(HomeTask task, String doneBy) async {
+    if (!task.rotates || task.recurrence == 'once') return;
+    final profs = await _client
+        .from('profiles')
+        .select('id, full_name')
+        .eq('home_id', task.homeId);
+    final members = <String, String>{
+      for (final p in profs as List)
+        p['id'] as String: (p['full_name'] as String?)?.trim() ?? '',
+    };
+    try {
+      members.addAll(await HomePeople(_client).load(task.homeId));
+    } catch (_) {}
+    if (members.length <= 1) return;
+    final next = nextInRotation(rotationOrder(members), doneBy);
+    if (next == null) return;
+    await _client.from('tasks').update({'assigned_to': next}).eq('id', task.id);
   }
 
   /// Paso compartido por complete(): registra los puntos ganados y

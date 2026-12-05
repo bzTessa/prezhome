@@ -231,8 +231,14 @@ class PantryMerge {
   final List<String> removeIds;
 }
 
-/// Agrupa los productos iguales (mismo nombre, zona, unidad y tipo). Los platos
-/// y preparados (con receta) no se unen: cada táper es distinto.
+/// Días de diferencia de caducidad hasta los que dos filas iguales son el
+/// mismo lote. Más separadas (la leche de hoy y la de hace dos semanas) se
+/// quedan en filas distintas para no adelantar la fecha de la nueva.
+const int sameBatchDays = 2;
+
+/// Agrupa los productos iguales (mismo nombre, zona, unidad y tipo) y con
+/// caducidad parecida ([sameBatchDays]). Los platos y preparados (con
+/// receta) no se unen: cada táper es distinto.
 List<PantryMerge> findPantryDuplicates(List<InventoryItem> items) {
   final groups = <String, List<InventoryItem>>{};
   for (final i in items) {
@@ -245,8 +251,35 @@ List<PantryMerge> findPantryDuplicates(List<InventoryItem> items) {
     ].join('|');
     groups.putIfAbsent(key, () => []).add(i);
   }
+  final batches = <List<InventoryItem>>[];
+  for (final g in groups.values) {
+    final dated = g.where((i) => i.expirationDate != null).toList()
+      ..sort((a, b) => a.expirationDate!.compareTo(b.expirationDate!));
+    final undated = g.where((i) => i.expirationDate == null).toList();
+    final clusters = <List<InventoryItem>>[];
+    for (final i in dated) {
+      final last = clusters.isEmpty ? null : clusters.last;
+      if (last != null &&
+          i.expirationDate!.difference(last.first.expirationDate!).inDays <=
+              sameBatchDays) {
+        last.add(i);
+      } else {
+        clusters.add([i]);
+      }
+    }
+    if (clusters.isEmpty) {
+      clusters.add(undated);
+    } else {
+      clusters.first.addAll(undated);
+    }
+    // El que se queda es el primero de la lista (como antes).
+    for (final c in clusters) {
+      c.sort((a, b) => g.indexOf(a).compareTo(g.indexOf(b)));
+      batches.add(c);
+    }
+  }
   return [
-    for (final g in groups.values)
+    for (final g in batches)
       if (g.length > 1)
         PantryMerge(
           keep: g.first,

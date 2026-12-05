@@ -83,39 +83,59 @@ String _normalizeName(String input) {
   return buffer.toString();
 }
 
-/// ¿Es [name] un condimento o especia? Compara por PALABRAS del nombre contra
-/// [_condimentKeywords] (igualdad o prefijo claro para keywords de más de 3
-/// letras; igualdad exacta para las muy cortas como "sal", para no casar
-/// "salmon"). Lógica PURA.
+/// Palabras que pueden ir delante de la especia sin cambiar el producto
+/// ("hojas de laurel", "extracto de vainilla", "pizca de sal"). Cualquier
+/// otra palabra delante hace que la especia sea solo el sabor de otro
+/// alimento ("atún en aceite", "yogur de vainilla", "pollo al curry").
+const Set<String> _condimentLead = {
+  'hoja',
+  'hojas',
+  'rama',
+  'ramas',
+  'ramita',
+  'ramitas',
+  'extracto',
+  'esencia',
+  'aroma',
+  'pizca',
+  'chorro',
+  'chorrito',
+  'granos',
+  'grano',
+  'semillas',
+  'bote',
+  'un',
+  'una',
+  'de',
+};
+
+/// ¿Es [name] un condimento o especia? La especia tiene que ser el propio
+/// producto: al principio del nombre o tras [_condimentLead]. Compara por
+/// PALABRAS (igualdad o prefijo claro para keywords de más de 3 letras;
+/// igualdad exacta para las muy cortas como "sal", para no casar "salmon").
+/// Lógica PURA.
 bool isCondiment(String name) {
   final tokens = _normalizeName(
     name,
   ).split(RegExp(r'[^a-z0-9]+')).where((t) => t.isNotEmpty).toList();
   if (tokens.isEmpty) return false;
+  var start = 0;
+  while (start < tokens.length - 1 && _condimentLead.contains(tokens[start])) {
+    start++;
+  }
+  bool hit(String token, String k) =>
+      token == k || (k.length > 3 && token.startsWith(k));
   for (final kw in _condimentKeywords) {
     final parts = kw.split(' ').where((p) => p.isNotEmpty).toList();
-    if (parts.length == 1) {
-      final k = parts.first;
-      final exactOnly = k.length <= 3;
-      for (final token in tokens) {
-        if (token == k) return true;
-        if (!exactOnly && token.startsWith(k)) return true;
-      }
-    } else {
-      for (var i = 0; i + parts.length <= tokens.length; i++) {
-        var all = true;
-        for (var j = 0; j < parts.length; j++) {
-          final token = tokens[i + j];
-          final k = parts[j];
-          final exactOnly = k.length <= 3;
-          if (!(token == k || (!exactOnly && token.startsWith(k)))) {
-            all = false;
-            break;
-          }
-        }
-        if (all) return true;
+    if (start + parts.length > tokens.length) continue;
+    var all = true;
+    for (var j = 0; j < parts.length; j++) {
+      if (!hit(tokens[start + j], parts[j])) {
+        all = false;
+        break;
       }
     }
+    if (all) return true;
   }
   return false;
 }
@@ -320,6 +340,8 @@ PracticalQuantity makePractical(
   if (uNorm.contains('diente') ||
       uNorm == 'unidad' ||
       uNorm == 'unidades' ||
+      uNorm == 'ud' ||
+      uNorm == 'uds' ||
       uNorm.contains('loncha') ||
       uNorm.contains('rodaja') ||
       uNorm.contains('lata') ||
