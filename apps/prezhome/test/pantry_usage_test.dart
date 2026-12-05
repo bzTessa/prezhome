@@ -295,4 +295,21 @@ void main() {
       },
     );
   });
+
+  test('dos dientes de ajo no gastan la malla entera', () {
+    final uses = pantryUsesFor(
+      [Ingredient(name: 'Ajo', quantity: 2, unit: 'dientes')],
+      [_item('a', 'Malla de ajos', 1, 'ud')],
+    );
+    expect(uses.single.unitOut, 'dientes');
+    expect(uses.single.left, 28);
+  });
+
+  test('el atún en aceite se descuenta de la despensa', () {
+    final uses = pantryUsesFor(
+      [Ingredient(name: 'Atún en aceite', quantity: 1, unit: 'lata')],
+      [_item('t', 'Atún en aceite', 3, 'latas')],
+    );
+    expect(uses.single.used, 1);
+  });
 }

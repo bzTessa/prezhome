@@ -93,6 +93,43 @@ bool pantryNameMatches(String ingredient, String pantryName) {
   return a.length <= b.length ? b.containsAll(a) : a.containsAll(b);
 }
 
+/// Palabras que describen el producto sin cambiarlo: "Huevos camperos" son
+/// huevos y "Leche semidesnatada" es leche para la compra de una receta.
+const Set<String> _sameProductDescriptors = {
+  'entera',
+  'entero',
+  'semidesnatada',
+  'semidesnatado',
+  'desnatada',
+  'desnatado',
+  'grande',
+  'mediano',
+  'mediana',
+  'pequeno',
+  'pequena',
+  'campero',
+  'campera',
+  'ecologico',
+  'ecologica',
+  'eco',
+  'bio',
+  'maduro',
+  'madura',
+};
+
+/// Clave de producto: sus palabras en singular, sin conectores ni
+/// descripciones ("Huevos camperos" y "huevo" dan "huevo"). Sirve para
+/// juntar y comparar productos sin confundir "Tomate" con "Tomate frito".
+String productKey(String name) {
+  final words = _significantWords(name)..removeAll(_sameProductDescriptors);
+  if (words.isEmpty) return CategoryIcons.normalize(name.trim());
+  return (words.toList()..sort()).join(' ');
+}
+
+/// ¿[a] y [b] son el mismo producto ("Huevo" y "Huevos camperos" sí;
+/// "Tomate" y "Tomate frito" no)? Más estricto que [pantryNameMatches].
+bool sameProduct(String a, String b) => productKey(a) == productKey(b);
+
 /// Palabras que identifican el alimento, en singular aproximado
 /// ("tomates" → "tomate"), sin conectores ni medidas.
 Set<String> _significantWords(String name) {
