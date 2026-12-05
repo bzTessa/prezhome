@@ -813,73 +813,74 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                             : WarmRecipeStats(stats: _warmStats(r)),
                       )
                     : Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    if (widget.heroTag != null)
-                      Hero(
-                        tag: widget.heroTag!,
-                        flightShuttleBuilder: recipeHeroFlightShuttle(
-                          r,
-                          startRadius: AppRadius.lg,
-                          endRadius: 0,
-                          cacheWidth: RecipeImage.gridCacheWidth,
-                        ),
-                        child: RecipeImage(
-                          recipe: r,
-                          height: 360,
-                          radius: 0,
-                          placeholderCacheWidth: RecipeImage.gridCacheWidth,
-                        ),
-                      )
-                    else
-                      RecipeImage(
-                        recipe: r,
-                        height: 360,
-                        radius: 0,
-                        placeholderCacheWidth: RecipeImage.gridCacheWidth,
-                      ),
-                    Positioned(
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      height: 110,
-                      child: IgnorePointer(
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Colors.black.withValues(alpha: 0.45),
-                                Colors.transparent,
-                              ],
+                        fit: StackFit.expand,
+                        children: [
+                          if (widget.heroTag != null)
+                            Hero(
+                              tag: widget.heroTag!,
+                              flightShuttleBuilder: recipeHeroFlightShuttle(
+                                r,
+                                startRadius: AppRadius.lg,
+                                endRadius: 0,
+                                cacheWidth: RecipeImage.gridCacheWidth,
+                              ),
+                              child: RecipeImage(
+                                recipe: r,
+                                height: 360,
+                                radius: 0,
+                                placeholderCacheWidth:
+                                    RecipeImage.gridCacheWidth,
+                              ),
+                            )
+                          else
+                            RecipeImage(
+                              recipe: r,
+                              height: 360,
+                              radius: 0,
+                              placeholderCacheWidth: RecipeImage.gridCacheWidth,
+                            ),
+                          Positioned(
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            height: 110,
+                            child: IgnorePointer(
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Colors.black.withValues(alpha: 0.45),
+                                      Colors.transparent,
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: -1,
-                      height: 24,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: AppColors.cream,
-                          borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(28),
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            bottom: -1,
+                            height: 24,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: AppColors.cream,
+                                borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(28),
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
+                          if (_changingPhoto)
+                            Container(
+                              color: Colors.black26,
+                              alignment: Alignment.center,
+                              child: const CircularProgressIndicator(),
+                            ),
+                        ],
                       ),
-                    ),
-                    if (_changingPhoto)
-                      Container(
-                        color: Colors.black26,
-                        alignment: Alignment.center,
-                        child: const CircularProgressIndicator(),
-                      ),
-                  ],
-                ),
               ),
             ),
             SliverToBoxAdapter(
@@ -895,15 +896,15 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     // el tiempo y las calorías encima del título, en vez de
                     // las tres baldosas.
                     if (!warm)
-                    if (_kicker(r) case final k?) ...[
-                      Text(
-                        k.toUpperCase(),
-                        style: AppTextStyles.label.copyWith(
-                          color: AppColors.terracottaText,
+                      if (_kicker(r) case final k?) ...[
+                        Text(
+                          k.toUpperCase(),
+                          style: AppTextStyles.label.copyWith(
+                            color: AppColors.terracottaText,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 6),
-                    ],
+                        const SizedBox(height: 6),
+                      ],
                     if (!warm)
                       Text(
                         r.title,
