@@ -230,6 +230,9 @@ String? matchOsmSupermarket(Map<String, dynamic> tags, {String? countryCode}) {
   if (_hasWord(combined, 'gadis')) return 'gadis';
   if (_hasWord(combined, 'ahorramas')) return 'ahorramas';
   if (_hasWord(combined, 'caprabo')) return 'caprabo';
+  if (_hasWord(combined, 'bonpreu') || _hasWord(combined, 'esclat')) {
+    return 'bonpreu';
+  }
   if (_hasWord(combined, 'eroski')) return 'eroski';
   if (_hasWord(combined, 'super amara') || _hasWord(combined, 'bm')) {
     return 'bm';
@@ -414,6 +417,7 @@ List<String> spanishRegionalStores(String? regionOrProvince) {
       'bonarea',
       'consum',
       'caprabo',
+      'bonpreu',
       'eroski',
     ];
   }

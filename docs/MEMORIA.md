@@ -306,9 +306,13 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   `media.imageMap`. `consum_sync.py` importa Consum (foto buena de `media`,
   `OFFER_PRICE` y `100 ml`/`100 Gr`/`1 Dc` normalizados) y BM Supermercados
   (`bm`), `jsonld_sync.py` importa Ahorramás, Aldi España (`aldi`), Pingo Doce y
-  Auchan PT, `rewe_sync.py` importa REWE Alemania con precios de recogida
-  (`market=4040421`), `hiperdino_sync.py` (GraphQL), `gadis_sync.py`
-  (`__NEXT_DATA__`) y `condis_sync.py` (`__next_f` RSC + cookies). Comparador de
+  Auchan PT, Carrefour Italia (`carrefour_it`), EasyCoop Italia (`coop_it`) y
+  Konzum (`konzum`, BA/HR), `rewe_sync.py` importa REWE Alemania con precios de
+  recogida (`market=1356345`), `morrisons_sync.py` importa Morrisons Reino Unido
+  (API Ocado), `hiperdino_sync.py` (GraphQL), `gadis_sync.py`
+  (`__NEXT_DATA__`), `condis_sync.py` (`__next_f` RSC + cookies),
+  `elcorteingles_sync.py` (`__MOONSHINE_STATE__`) y `eroski_sync.py` (Eroski y
+  Caprabo, `supermarket:loadpage`). Comparador de
   súpers (`services/store_comparison.dart`,
   `widgets/shopping/store_comparison_sheet.dart`, `compare_catalog_basket` hasta
   20 tiendas en 0101): limpia marcas blancas, normaliza a igual cantidad (`€/kg`,

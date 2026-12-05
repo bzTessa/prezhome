@@ -178,6 +178,9 @@ void main() {
     expect(catalogKeyFor('elcorteingles'), 'elcorteingles');
     expect(catalogKeyFor('eroski'), 'eroski');
     expect(catalogKeyFor('caprabo'), 'caprabo');
+    expect(catalogKeyFor('carrefour'), 'carrefour');
+    expect(catalogKeyFor('alcampo'), 'alcampo');
+    expect(catalogKeyFor('bonpreu'), 'bonpreu');
     expect(catalogSearchOrder('gadis').first, 'gadis');
     expect(catalogSearchOrder('condis').first, 'condis');
     expect(catalogSearchOrder('hiperdino').first, 'hiperdino');
@@ -193,17 +196,28 @@ void main() {
     expect(catalogSearchOrder('lidl'), ['lidl_fr']);
     expect(catalogKeyFor('lidl'), 'lidl_fr');
     HomeCountry.current.value = Country.of('IT');
-    expect(catalogSearchOrder('conad'), ['lidl_it']);
+    expect(catalogSearchOrder('conad'), ['coop_it', 'carrefour_it', 'lidl_it']);
+    expect(catalogKeyFor('coop'), 'coop_it');
+    expect(catalogKeyFor('carrefour'), 'carrefour_it');
+    HomeCountry.current.value = Country.of('GB');
+    expect(catalogKeyFor('morrisons'), 'morrisons');
+    expect(catalogSearchOrder('tesco'), ['morrisons']);
+    HomeCountry.current.value = Country.of('HR');
+    expect(catalogKeyFor('konzum'), 'konzum');
+    expect(catalogSearchOrder('plodine'), ['konzum']);
+    // Bosnia paga en marcos: los precios en euros de Konzum Croacia no valen.
+    HomeCountry.current.value = Country.of('BA');
+    expect(catalogKeyFor('konzum'), isNull);
   });
 
   test('después del principal van los demás súper del hogar', () {
-    // Lidl principal y luego Carrefour (sin catálogo) y bonÀrea: bonÀrea va
+    // Lidl principal y luego un súper sin catálogo y bonÀrea: bonÀrea va
     // antes que Mercadona, que no es de este hogar.
-    final order = catalogSearchOrder('lidl', ['lidl', 'carrefour', 'bonarea']);
+    final order = catalogSearchOrder('lidl', ['lidl', 'otro_super', 'bonarea']);
     expect(order.take(2), ['lidl', 'bonarea']);
     expect(order, contains('mercadona'));
     expect(order.toSet().length, order.length);
-    expect(homeCatalogs(null, ['carrefour', 'alcampo']), isEmpty);
+    expect(homeCatalogs(null, ['otro_super', 'sin_catalogo']), isEmpty);
   });
 
   group('bestCatalogMatch', () {
@@ -449,6 +463,9 @@ void main() {
         'elcorteingles',
         'eroski',
         'caprabo',
+        'carrefour',
+        'alcampo',
+        'bonpreu',
       ]);
       expect(r.filteredByStore, isTrue);
     });

@@ -112,6 +112,7 @@ String? offStoreTag(String? supermarketKey) => switch (supermarketKey) {
   'condis' => 'condis',
   'caprabo' => 'caprabo',
   'hiperdino' => 'hiperdino',
+  'bonpreu' => 'bonpreu',
   // Alemania
   'edeka' => 'edeka',
   'rewe' => 'rewe',
@@ -636,7 +637,14 @@ const catalogStores = {
   'elcorteingles',
   'eroski',
   'caprabo',
+  'carrefour',
+  'alcampo',
+  'bonpreu',
   'rewe',
+  'morrisons',
+  'coop_it',
+  'carrefour_it',
+  'konzum',
   'pingodoce',
   'auchan',
   'lidl_fr',
@@ -662,11 +670,16 @@ const catalogStoresByCountry = {
     'elcorteingles',
     'eroski',
     'caprabo',
+    'carrefour',
+    'alcampo',
+    'bonpreu',
   ],
   'DE': ['rewe', 'lidl_de'],
+  'GB': ['morrisons'],
+  'HR': ['konzum'],
   'PT': ['pingodoce', 'auchan', 'lidl_pt'],
   'FR': ['lidl_fr'],
-  'IT': ['lidl_it'],
+  'IT': ['coop_it', 'carrefour_it', 'lidl_it'],
 };
 
 /// Catálogo del súper [supermarketKey] en [countryCode] (o el país del hogar),
@@ -727,9 +740,11 @@ List<String> catalogSearchOrder(
 const catalogForCountry = {
   'ES': 'mercadona',
   'DE': 'rewe',
+  'GB': 'morrisons',
+  'HR': 'konzum',
   'PT': 'pingodoce',
   'FR': 'lidl_fr',
-  'IT': 'lidl_it',
+  'IT': 'coop_it',
 };
 
 /// Secciones de producto fresco y sin envase de marca: su foto sirve para
@@ -758,6 +773,9 @@ const freshCategories = [
   'Pescado',
   'Obst & Gemüse',
   'Fleisch, Wurst & Fisch',
+  'Fruit & Veg',
+  'Meat & Fish',
+  'Fresh Foods',
   'Fruits et légumes',
   'Viandes',
   'Poissons et fruits de mer',
