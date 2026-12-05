@@ -5259,7 +5259,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopPackSizeHint =>
-      'For example, 570 g. The shopping list will count whole packs and the pantry will subtract only what each recipe uses.';
+      'For example, 570 g, or 2 pcs in a box of 2 lava cakes. The shopping list will count whole packs and the pantry will subtract only what each recipe uses.';
 
   @override
   String get shopLeaveStore => 'Leave store mode';

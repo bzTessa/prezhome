@@ -5271,7 +5271,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get shopPackSizeHint =>
-      'Por exemplo, 570 g. A lista contará embalagens inteiras e a despensa tirará só o que cada receita gasta.';
+      'Por exemplo, 570 g, ou 2 un numa caixa de 2 coulants. A lista contará embalagens inteiras e a despensa tirará só o que cada receita gasta.';
 
   @override
   String get shopLeaveStore => 'Sair do modo loja';

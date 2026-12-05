@@ -1253,7 +1253,8 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                       ).pop('count:${countOpts[i].$1.name}'),
                     ),
                   ],
-                  if (isMeasureUnit(item.unit) && !isCondiment(item.name)) ...[
+                  if ((isMeasureUnit(item.unit) || _boxed(item)) &&
+                      !isCondiment(item.name)) ...[
                     const SizedBox(height: AppSpacing.md),
                     Container(
                       decoration: AppTheme.surfaceDecoration(
@@ -1389,15 +1390,23 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     final canWeight =
         isMeasureUnit(item.unit) || (perPiece && isPieceUnit(item.unit));
     final canPack =
-        canWeight &&
-        (catalogKeyFor(_listStoreKey) != null ||
-            CountPrefs.customPackOf(item.name) != null);
+        (canWeight &&
+            (catalogKeyFor(_listStoreKey) != null ||
+                CountPrefs.customPackOf(item.name) != null)) ||
+        (_boxed(item) &&
+            (catalogKeyFor(_listStoreKey) != null ||
+                CountPrefs.customUnitPackOf(item.name) != null));
     return [
       if (canPack) (CountMode.pack, context.l.shopCountPack),
       if (canPiece) (CountMode.piece, context.l.shopCountPiece),
       if (canWeight) (CountMode.weight, context.l.shopCountWeight),
     ];
   }
+
+  /// ¿Se cuenta [item] en unidades que vienen en cajas (huevos, coulants,
+  /// yogures)? Lo que se pesa por piezas (patatas, ajos, fruta) no.
+  static bool _boxed(ShoppingListItem item) =>
+      isCountUnit(item.unit) && pieceGrams(item.name) == null;
 
   CountMode _currentCountMode(ShoppingListItem item) => item.packSize != null
       ? CountMode.pack
@@ -1435,12 +1444,15 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     final notFound = context.l.shopPackNotFound;
     final failed = context.l.couldNotUpdate;
     try {
-      final line = recountLine(
-        item.name,
-        item.quantity,
-        item.unit,
-        toPieces: mode == CountMode.piece,
-      );
+      // En cajas de unidades (huevos) la línea sigue en unidades.
+      final line = mode == CountMode.pack && _boxed(item)
+          ? (quantity: item.quantity!, unit: item.unit!)
+          : recountLine(
+              item.name,
+              item.quantity,
+              item.unit,
+              toPieces: mode == CountMode.piece,
+            );
       if (line == null) return;
       double? pack;
       if (mode == CountMode.pack) {
@@ -1702,6 +1714,25 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     final isHome = CategoryIcons.isHousehold(cat);
     // El envase del producto elegido. Sin unidad escrita, el número son
     // envases ("2 nata" = 2 briks); sin nada, uno.
+    // Cajas de unidades (huevos de 12, coulants de 2): si no se escribió una
+    // medida, se cuenta en unidades y la despensa recibe las de la caja.
+    final units = entry?.unit == null || isCountUnit(entry?.unit)
+        ? unitsPerCatalogPack(product)
+        : null;
+    if (units != null &&
+        (isCountUnit(entry?.unit) || _countsInUnits(product))) {
+      await _addItem(
+        name: product.displayName,
+        quantity: isCountUnit(entry?.unit)
+            ? entry?.quantity
+            : (entry?.quantity ?? 1) * units,
+        unit: entry?.unit ?? 'unidades',
+        itemType: isHome ? 'hogar' : 'comida',
+        imageUrl: product.imageUrl,
+        packSize: units,
+      );
+      return;
+    }
     final pack = parsePackageQuantity(product.quantity);
     final unit =
         entry?.unit ??
@@ -1721,6 +1752,16 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       imageUrl: product.imageUrl,
       packSize: packSize,
     );
+  }
+
+  /// ¿El producto del súper se cuenta en unidades aunque traiga peso? Sí si
+  /// el formato no dice peso ("12 ud") o el nombre dice las unidades
+  /// ("Coulant 2 u. 160 g"); no en multipacks de bebida ("6 x 1 L").
+  static bool _countsInUnits(SupermarketProduct product) {
+    final pack =
+        parsePackageQuantity(product.quantity) ??
+        parsePackageQuantity(product.name);
+    return pack == null || pack.unit == 'g' || pack.unit == 'kg';
   }
 
   /// Añade un producto a la lista activa (alta optimista, offline-first).
@@ -2586,6 +2627,17 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     );
   }
 
+  /// Cajas de unidades que se compran de cada producto de [items] (2 cajas
+  /// de 6 huevos), por nombre.
+  static int? Function(String) _boxesIn(List<ShoppingListItem> items) {
+    final boxes = <String, int>{
+      for (final i in items)
+        if (isCountUnit(i.unit))
+          i.name: ?shoppingPacks(i.quantity, i.unit, i.packSize),
+    };
+    return (name) => boxes[name];
+  }
+
   /// Coste estimado de lo pendiente (tickets o aproximado), o null si no
   /// conocemos ningún precio.
   CostEstimate? _estimate(List<ShoppingListItem> pendientes) {
@@ -2597,6 +2649,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       ],
       _prices,
       packOf: CountPrefs.customPackOf,
+      boxesOf: _boxesIn(pendientes),
     );
     return est.priced == 0 ? null : est;
   }
@@ -3336,6 +3389,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       [(name: item.name, quantity: item.boughtQuantity, unit: item.unit)],
       _prices,
       packOf: CountPrefs.customPackOf,
+      boxesOf: _boxesIn([item]),
     );
     return est.priced == 0 ? null : '≈ ${money(est.total)}';
   }

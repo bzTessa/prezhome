@@ -5292,7 +5292,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shopPackSizeHint =>
-      'Par exemple, 570 g. La liste comptera des emballages entiers et le garde-manger ne retirera que ce que chaque recette utilise.';
+      'Par exemple, 570 g, ou 2 u dans une boîte de 2 coulants. La liste comptera des emballages entiers et le garde-manger ne retirera que ce que chaque recette utilise.';
 
   @override
   String get shopLeaveStore => 'Quitter le mode magasin';

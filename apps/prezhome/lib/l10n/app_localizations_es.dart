@@ -5269,7 +5269,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shopPackSizeHint =>
-      'Por ejemplo, 570 g. La compra contará envases enteros y la despensa restará solo lo que gaste cada receta.';
+      'Por ejemplo, 570 g, o 2 ud en una caja de 2 coulants. La compra contará envases enteros y la despensa restará solo lo que gaste cada receta.';
 
   @override
   String get shopLeaveStore => 'Salir del modo tienda';

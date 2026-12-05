@@ -8051,7 +8051,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopPackSizeHint.
   ///
   /// In es, this message translates to:
-  /// **'Por ejemplo, 570 g. La compra contará envases enteros y la despensa restará solo lo que gaste cada receta.'**
+  /// **'Por ejemplo, 570 g, o 2 ud en una caja de 2 coulants. La compra contará envases enteros y la despensa restará solo lo que gaste cada receta.'**
   String get shopPackSizeHint;
 
   /// No description provided for @shopLeaveStore.

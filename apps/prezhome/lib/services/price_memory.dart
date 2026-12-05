@@ -286,16 +286,29 @@ class PriceMemory {
   ///
   /// Con [packOf] (lo que trae el envase cuyo precio se guardó: la malla de
   /// 1 kg de tomates a 1,99 €) el precio se reparte por peso, así que 2
-  /// tomates, 240 g o "1 × 1 kg" dan precios coherentes entre sí.
+  /// tomates, 240 g o "1 × 1 kg" dan precios coherentes entre sí. Con
+  /// [boxesOf] (cajas de unidades que se compran: 2 docenas de huevos) el
+  /// precio de la caja se multiplica por las cajas.
   static CostEstimate estimateCost(
     List<({String name, double? quantity, String? unit})> items,
     Map<String, ProductPrice> prices, {
     ({double size, String unit})? Function(String name)? packOf,
+    int? Function(String name)? boxesOf,
   }) {
     double total = 0;
     var priced = 0;
     for (final it in items) {
       final real = prices[keyFor(it.name)]?.bestPrice;
+      // Cajas de unidades (2 docenas de huevos): el precio es el de la caja.
+      final boxes = boxesOf?.call(it.name);
+      if (real != null && boxes != null && boxes > 0) {
+        final cost = real * boxes;
+        if (cost > 0 && cost <= _maxLineCost) {
+          total += cost;
+          priced++;
+        }
+        continue;
+      }
       final pack = packOf?.call(it.name);
       if (real != null && pack != null && pack.size > 0) {
         final base = measureInPackUnit(
