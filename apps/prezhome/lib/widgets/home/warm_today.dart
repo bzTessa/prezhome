@@ -343,7 +343,7 @@ class _TileList extends StatelessWidget {
                   if (sub != null && sub.isNotEmpty)
                     Text(
                       sub,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 13,

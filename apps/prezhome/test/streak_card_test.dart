@@ -35,14 +35,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byType(StreakView), findsOneWidget);
+    expect(find.text('4/7'), findsOneWidget);
     final initialHeight = tester.getSize(find.byType(StreakCard)).height;
     expect(initialHeight, greaterThan(40));
 
     unawaited(key.currentState!.refresh());
     await tester.pump();
 
-    expect(find.byType(StreakView), findsOneWidget);
+    expect(find.text('4/7'), findsOneWidget);
     expect(tester.getSize(find.byType(StreakCard)).height, initialHeight);
 
     pending!.complete(const Streak(days: 5, doneToday: true));

@@ -7,10 +7,15 @@ import '../collection_screen.dart';
 import '../l10n/l10n.dart';
 import '../services/streak.dart';
 import '../theme/app_theme.dart';
+import 'home/warm_today.dart';
 
 /// Tarjeta de la racha de "casa al día".
 class StreakCard extends StatefulWidget {
-  const StreakCard({super.key, this.loader});
+  const StreakCard({super.key, this.loader, this.warmExtra = const []});
+
+  /// Cocina cálida: filas que van en la misma lista de papel que la racha
+  /// (calorías, gasto del mes).
+  final List<WarmTileData> warmExtra;
 
   /// Cargador opcional (útil en tests; por defecto lee Supabase).
   final Future<Streak?> Function()? loader;
@@ -57,6 +62,18 @@ class StreakCardState extends State<StreakCard> {
   @override
   Widget build(BuildContext context) {
     final s = _streak;
+    if (AppColors.warm) {
+      final rows = [
+        if (s != null)
+          StreakView.warmRow(
+            context,
+            s,
+            widget.loader != null ? null : _openCollection,
+          ),
+        ...widget.warmExtra,
+      ];
+      return rows.isEmpty ? const SizedBox.shrink() : WarmTiles(tiles: rows);
+    }
     if (s == null) return const SizedBox.shrink();
     return StreakView(
       streak: s,
@@ -67,6 +84,10 @@ class StreakCardState extends State<StreakCard> {
             ).push(MaterialPageRoute(builder: (_) => const CollectionScreen())),
     );
   }
+
+  void _openCollection() => Navigator.of(
+    context,
+  ).push(MaterialPageRoute(builder: (_) => const CollectionScreen()));
 }
 
 /// La tarjeta ya con la racha calculada (separada para poder probarla).
@@ -78,14 +99,14 @@ class StreakView extends StatelessWidget {
   /// Abre Mi colección.
   final VoidCallback? onTap;
 
-  @override
-  Widget build(BuildContext context) {
-    final s = streak;
-    final next = Streak.milestones.firstWhere(
-      (m) => m > s.days,
-      orElse: () => s.days + 100,
-    );
-    final (title, subtitle) = switch (s) {
+  static int _next(Streak s) => Streak.milestones.firstWhere(
+    (m) => m > s.days,
+    orElse: () => s.days + 100,
+  );
+
+  static (String, String) _texts(BuildContext context, Streak s) {
+    final next = _next(s);
+    return switch (s) {
       _ when s.milestoneToday => (
         context.l.streakMilestone(s.days),
         context.l.streakMilestoneSub(next),
@@ -100,6 +121,32 @@ class StreakView extends StatelessWidget {
       ),
       _ => (context.l.streakStart, context.l.streakStartSub),
     };
+  }
+
+  /// La racha como fila de la lista de papel de Hoy (Cocina cálida).
+  static WarmTileData warmRow(
+    BuildContext context,
+    Streak s,
+    VoidCallback? onTap,
+  ) {
+    final (title, subtitle) = _texts(context, s);
+    return WarmTileData(
+      label: title,
+      value: '${s.days}/${_next(s)}',
+      sub: subtitle,
+      image: s.doneToday
+          ? 'assets/images/miau_celebrando.png'
+          : 'assets/images/miau_saludando.png',
+      tone: s.doneToday ? WarmTileTone.terracotta : WarmTileTone.peach,
+      onTap: onTap,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = streak;
+    final next = _next(s);
+    final (title, subtitle) = _texts(context, s);
     return Semantics(
       label: '$title. $subtitle',
       button: onTap != null,
