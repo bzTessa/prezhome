@@ -894,9 +894,9 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                 ),
               ),
               _settingTile(
-                icon: Icons.inventory_2_outlined,
-                title: context.l.hhPacks,
-                subtitle: context.l.hhPacksShort,
+                icon: Icons.auto_awesome_outlined,
+                title: context.l.hhLearned,
+                subtitle: context.l.hhLearnedShort,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => PackSizesScreen(homeId: data.homeId!),

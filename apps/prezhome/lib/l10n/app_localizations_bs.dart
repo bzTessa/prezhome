@@ -5352,6 +5352,26 @@ class AppLocalizationsBs extends AppLocalizations {
   String get pcNoIngredients => 'Nema sastojaka za oduzimanje u Kod kuće.';
 
   @override
+  String get pcAddFromPantry => 'Dodaj nešto iz ostave';
+
+  @override
+  String get pcEditHint =>
+      'Dodirni količine ako si potrošila nešto drugo: aplikacija će to naučiti.';
+
+  @override
+  String get pcLearnNote =>
+      'Dobro. Sljedeći put kad kuhaš ovaj recept uradit ću ovako.';
+
+  @override
+  String get pcNotUsed => 'Ne dira se';
+
+  @override
+  String get pcPickTitle => 'Šta si još koristila?';
+
+  @override
+  String get pcSearchPantry => 'Traži u ostavi';
+
+  @override
   String pcMoreItems(int count) {
     return 'i još $count';
   }
@@ -5458,6 +5478,50 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get packsNameHint => 'Proizvod (npr. slanutak)';
+
+  @override
+  String get hhLearned => 'Šta je aplikacija naučila';
+
+  @override
+  String get hhLearnedShort => 'Pakovanja po prodavnici i šta trošiš kad kuhaš';
+
+  @override
+  String get hhLearnedSub =>
+      'Šta je aplikacija naučila o tome kako kupuješ i kuhaš. Dodirni da promijeniš ili obriši i aplikacija će ponovo sama računati.';
+
+  @override
+  String get learnedWhichStore => 'U kojoj prodavnici?';
+
+  @override
+  String get learnedAnyStore => 'U bilo kojoj prodavnici';
+
+  @override
+  String get learnedCooking => 'Pri kuhanju';
+
+  @override
+  String get learnedCookingSub =>
+      'Ono što si ispravila u «Oduzmi iz Kod kuće». Koristi se svaki put kad kuhaš taj recept, i pri oduzimanju plana.';
+
+  @override
+  String learnedPerRecipe(String amount) {
+    return '$amount po receptu';
+  }
+
+  @override
+  String get learnedCounting => 'Kako brojiš';
+
+  @override
+  String get learnedCountingSub =>
+      'Ono što si izabrala u «Brojati u» na listi za kupovinu.';
+
+  @override
+  String get learnedEmpty =>
+      'Još ništa nije naučila. Kad promijeniš pakovanje u kupovini ili ispraviš šta izlazi iz ostave nakon kuhanja, pojavit će se ovdje.';
+
+  @override
+  String packsForStore(String store) {
+    return 'U $store';
+  }
 
   @override
   String get hhPacksShort => 'Slanutak 570 g, mlijeko 1 L…';

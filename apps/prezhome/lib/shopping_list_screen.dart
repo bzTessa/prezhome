@@ -1392,10 +1392,12 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     final canPack =
         (canWeight &&
             (catalogKeyFor(_listStoreKey) != null ||
-                CountPrefs.customPackOf(item.name) != null)) ||
+                CountPrefs.customPackOf(item.name, store: _listStoreKey) !=
+                    null)) ||
         (_boxed(item) &&
             (catalogKeyFor(_listStoreKey) != null ||
-                CountPrefs.customUnitPackOf(item.name) != null));
+                CountPrefs.customUnitPackOf(item.name, store: _listStoreKey) !=
+                    null));
     return [
       if (canPack) (CountMode.pack, context.l.shopCountPack),
       if (canPiece) (CountMode.piece, context.l.shopCountPiece),
@@ -1420,11 +1422,22 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     final pack = await askPackSize(
       context,
       name: shoppingCleanName(item.name),
-      current: CountPrefs.customPackOf(item.name),
+      current:
+          CountPrefs.customPackOf(item.name, store: _listStoreKey) ??
+          switch (CountPrefs.customUnitPackOf(
+            item.name,
+            store: _listStoreKey,
+          )) {
+            final n? => (size: n, unit: CountPrefs.unitPack),
+            null => null,
+          },
+      store: _listStoreKey,
     );
     if (pack == null || !mounted) return;
     try {
-      await CountPrefs(_client).savePack(await _homeId(), item.name, pack);
+      await CountPrefs(
+        _client,
+      ).savePack(await _homeId(), item.name, pack, store: _listStoreKey);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

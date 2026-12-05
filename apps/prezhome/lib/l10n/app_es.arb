@@ -3400,6 +3400,12 @@
     }
   },
   "pcNoIngredients": "No hay ingredientes que descontar en En casa.",
+  "pcAddFromPantry": "Añadir algo de la despensa",
+  "pcEditHint": "Toca las cantidades si gastaste otra cosa: la app lo aprenderá.",
+  "pcLearnNote": "Hecho. La próxima vez que cocines esta receta lo haré así.",
+  "pcNotUsed": "No se toca",
+  "pcPickTitle": "¿Qué más has usado?",
+  "pcSearchPantry": "Buscar en la despensa",
   "pcMoreItems": "y {count} más",
   "@pcMoreItems": {
     "placeholders": {
@@ -3457,6 +3463,32 @@
   "packsEmpty": "Aún no hay envases guardados. Añade los que compras siempre del mismo tamaño.",
   "packsAdd": "Añadir envase",
   "packsNameHint": "Producto (p. ej. garbanzos)",
+  "hhLearned": "Lo que ha aprendido la app",
+  "hhLearnedShort": "Envases por súper y lo que gastas al cocinar",
+  "hhLearnedSub": "Lo que la app ha aprendido de cómo compras y cocinas. Toca para cambiarlo, o bórralo y la app lo volverá a calcular sola.",
+  "learnedWhichStore": "¿En qué súper?",
+  "learnedAnyStore": "En cualquier súper",
+  "learnedCooking": "Al cocinar",
+  "learnedCookingSub": "Lo que corregiste en «Descontar de En casa». Se usa cada vez que cocinas esa receta, también al descontar el plan.",
+  "learnedPerRecipe": "{amount} por receta",
+  "@learnedPerRecipe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedCounting": "Cómo lo cuentas",
+  "learnedCountingSub": "Lo que elegiste en «Contar en» de la lista de la compra.",
+  "learnedEmpty": "Aún no ha aprendido nada. Cuando cambies un envase en la compra o corrijas lo que sale de la despensa al cocinar, aparecerá aquí.",
+  "packsForStore": "En {store}",
+  "@packsForStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
   "hhPacksShort": "Garbanzos 570 g, leche 1 L…",
   "captureToNote": "Nota",
   "captureHintNote": "Lo que tengas en la cabeza",

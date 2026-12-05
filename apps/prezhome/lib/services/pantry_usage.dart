@@ -9,11 +9,19 @@ import '../utils/offline_actions.dart';
 import '../utils/pantry_ideas.dart';
 import '../utils/practical_quantity.dart';
 import '../widgets/freeze_dish_sheet.dart';
+import 'cook_pantry_memory.dart';
 import 'count_prefs.dart';
 import 'offline_provider.dart';
 import 'offline_repository.dart';
 import 'plan_prefs.dart';
 import 'plan_shopping.dart';
+
+/// Vista previa del cierre de cocina: ver [PantryUsage.previewCook].
+typedef CookPreview = ({
+  List<PantryUse> auto,
+  List<CookPantryRow> rows,
+  List<InventoryItem> pantry,
+});
 
 /// Cuánto se gasta de un producto de la despensa.
 class PantryUse {
@@ -275,6 +283,7 @@ class PantryUsage {
         pantry,
         ingsByRecipe.values.expand((l) => l),
       );
+      final learned = await CookPantryMemory(client).load(homeId, recipeIds);
       var seq = 0;
       for (final e in due) {
         // Reclamar la comida: si otro móvil ya la descontó, no vuelve nada.
@@ -292,12 +301,21 @@ class PantryUsage {
         final factor = base > 0 && (e.servings ?? 0) > 0
             ? e.servings! / base
             : 1.0;
-        final uses = pantryUsesFor(
-          ingsByRecipe[e.recipeId] ?? const [],
-          pantry,
-          factor: factor,
-          packSizes: packSizes,
-        );
+        // Lo que el hogar corrigió otras veces al cocinar esta receta.
+        final uses = [
+          for (final r in applyCookPrefs(
+            pantryUsesFor(
+              ingsByRecipe[e.recipeId] ?? const [],
+              pantry,
+              factor: factor,
+              packSizes: packSizes,
+            ),
+            learned[e.recipeId] ?? const {},
+            pantry,
+            factor: factor,
+          ))
+            if (r.on && r.use.used > 0) r.use,
+        ];
         if (uses.isEmpty) continue;
         final nowMs = DateTime.now().millisecondsSinceEpoch;
         for (final u in uses) {
@@ -410,6 +428,76 @@ class PantryUsage {
 
   /// Calcula de antemano qué ingredientes de En casa se descontarían al cocinar
   /// [ingredients] (escalados por [factor]), usando el repositorio offline-first.
+  /// Lo que saldría de la despensa al cocinar [recipeId] [factor] veces: el
+  /// cálculo automático ([CookPreview.auto]) y las filas con lo aprendido
+  /// del hogar ([CookPreview.rows]), más la despensa para añadir a mano.
+  static Future<CookPreview> previewCook({
+    required List<Ingredient> ingredients,
+    String? recipeId,
+    double factor = 1.0,
+    SupabaseClient? client,
+    String? homeId,
+    OfflineRepository? inventoryRepo,
+  }) async {
+    final pantry = await _pantry(inventoryRepo, client);
+    final auto = await _usesFor(ingredients, pantry, factor, client, homeId);
+    var prefs = const <String, CookPantryPref>{};
+    if (client != null && homeId != null && recipeId != null) {
+      prefs =
+          (await CookPantryMemory(client).load(homeId, [recipeId]))[recipeId] ??
+          const {};
+    }
+    return (
+      auto: auto,
+      rows: applyCookPrefs(auto, prefs, pantry, factor: factor),
+      pantry: pantry,
+    );
+  }
+
+  static Future<List<InventoryItem>> _pantry(
+    OfflineRepository? inventoryRepo,
+    SupabaseClient? client,
+  ) async {
+    final repo = inventoryRepo ?? OfflineProvider.instance.inventory;
+    var rows = await repo.readCached();
+    if (rows.isEmpty && client != null) {
+      try {
+        rows = await repo.refreshFromRemote();
+      } catch (_) {}
+    }
+    return [
+      for (final r in rows)
+        if ((r['name'] ?? '').toString().trim().isNotEmpty)
+          InventoryItem.fromMap(r),
+    ];
+  }
+
+  static Future<List<PantryUse>> _usesFor(
+    List<Ingredient> ingredients,
+    List<InventoryItem> pantry,
+    double factor,
+    SupabaseClient? client,
+    String? homeId,
+  ) async {
+    final Map<String, PackMeasure> packSizes;
+    if (client != null && homeId != null) {
+      packSizes = await _packSizes(client, homeId, pantry, ingredients);
+    } else {
+      packSizes = <String, PackMeasure>{};
+      for (final p in pantry) {
+        if (!isPackUnit(p.unit) || p.kind != 'ingredient') continue;
+        final own = CountPrefs.customPackOf(p.name);
+        if (own != null) packSizes[p.id] = own;
+      }
+    }
+    return pantryUsesFor(
+      ingredients,
+      pantry,
+      factor: factor,
+      packSizes: packSizes,
+    );
+  }
+
   static Future<List<PantryUse>> previewForRecipe({
     required List<Ingredient> ingredients,
     double factor = 1.0,
