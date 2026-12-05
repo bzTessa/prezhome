@@ -5877,22 +5877,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String colIntro(int won, int total) {
-    return 'You have $won of $total. Each time your streak reaches a milestone, you win a new illustration.';
+    return 'You have $won of $total. Each complete house week (6 of 7 days on top of things) brings you closer to a new illustration.';
   }
 
   @override
   String colWon(int n) {
-    return 'Won at a $n-day streak';
+    return 'Won with $n complete weeks';
   }
 
   @override
   String colLocked(int n, int left) {
-    return 'At a $n-day streak. $left to go.';
+    return 'With $n complete weeks. $left to go.';
   }
 
   @override
   String colDays(int n) {
-    return '$n days';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n weeks',
+      one: '1 week',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -5903,8 +5909,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n days to go',
-      one: '1 day to go',
+      other: '$n weeks to go',
+      one: '1 week to go',
     );
     return '$_temp0';
   }
@@ -6714,4 +6720,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'What the app keeps and why';
+
+  @override
+  String get hwTitle => 'House week';
+
+  @override
+  String hwDaysDone(int n) {
+    return '$n of 7';
+  }
+
+  @override
+  String get hwTodayDone => 'Today counts. 6 days complete the week.';
+
+  @override
+  String get hwTodayPending => 'Tick a task or log a meal today.';
+
+  @override
+  String get hwComplete => 'Week complete! Check your collection.';
 }

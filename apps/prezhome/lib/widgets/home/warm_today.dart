@@ -228,7 +228,11 @@ class WarmTileData {
     this.number = true,
     this.icon,
     this.image,
+    this.extra,
   });
+
+  /// Algo dibujado bajo la línea de apoyo (los días de la semana de la casa).
+  final Widget? extra;
 
   /// Dibujo pequeño en la esquina de abajo a la derecha.
   final String? image;
@@ -351,6 +355,7 @@ class _TileList extends StatelessWidget {
                         color: d.number ? accent : AppColors.inkMuted,
                       ),
                     ),
+                  if (d.extra != null) ...[const SizedBox(height: 6), d.extra!],
                 ],
               ),
             ),
@@ -389,6 +394,64 @@ class _TileList extends StatelessWidget {
               color: AppColors.inkMuted,
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Los siete días de la semana de la casa: relleno si ese día la casa quedó
+/// al día, con un aro en el de hoy.
+class WeekDots extends StatelessWidget {
+  const WeekDots({super.key, required this.days, required this.todayIndex});
+
+  final List<bool> days;
+  final int todayIndex;
+
+  @override
+  Widget build(BuildContext context) {
+    // Iniciales de los días en el idioma de la app (empiezan en domingo).
+    final narrow = MaterialLocalizations.of(context).narrowWeekdays;
+    return Row(
+      children: [
+        for (var i = 0; i < 7; i++) ...[
+          if (i > 0) const SizedBox(width: 6),
+          _dot(
+            narrow[(i + 1) % 7],
+            done: days[i],
+            today: i == todayIndex,
+            future: i > todayIndex,
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _dot(
+    String letter, {
+    required bool done,
+    required bool today,
+    required bool future,
+  }) {
+    return Container(
+      width: 24,
+      height: 24,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: done ? AppColors.sage : AppColors.line,
+        border: today ? Border.all(color: AppColors.ink, width: 1.5) : null,
+      ),
+      child: Text(
+        letter,
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+          color: done
+              ? AppColors.card
+              : future
+              ? AppColors.inkMuted.withValues(alpha: 0.6)
+              : AppColors.inkMuted,
         ),
       ),
     );

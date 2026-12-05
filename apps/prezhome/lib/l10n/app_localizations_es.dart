@@ -5893,22 +5893,28 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String colIntro(int won, int total) {
-    return 'Tienes $won de $total. Cada vez que tu racha llega a un hito, ganas una ilustración nueva.';
+    return 'Tienes $won de $total. Cada semana de la casa completa (6 de 7 días al día) os acerca a una ilustración nueva.';
   }
 
   @override
   String colWon(int n) {
-    return 'Ganada a los $n días de racha';
+    return 'Ganada con $n semanas completas';
   }
 
   @override
   String colLocked(int n, int left) {
-    return 'A los $n días de racha. Te faltan $left.';
+    return 'Con $n semanas completas. Os faltan $left.';
   }
 
   @override
   String colDays(int n) {
-    return '$n días';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n semanas',
+      one: '1 semana',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -5919,8 +5925,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'Faltan $n días',
-      one: 'Falta 1 día',
+      other: 'Faltan $n semanas',
+      one: 'Falta 1 semana',
     );
     return '$_temp0';
   }
@@ -6739,4 +6745,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'Qué datos guarda la app y para qué';
+
+  @override
+  String get hwTitle => 'Semana de la casa';
+
+  @override
+  String hwDaysDone(int n) {
+    return '$n de 7';
+  }
+
+  @override
+  String get hwTodayDone => 'Hoy ya cuenta. Con 6 días se completa.';
+
+  @override
+  String get hwTodayPending => 'Tacha una tarea o apunta una comida hoy.';
+
+  @override
+  String get hwComplete => '¡Semana completa! Mira tu colección.';
 }
