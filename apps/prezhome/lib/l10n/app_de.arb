@@ -1665,5 +1665,7 @@
   "stLanguageAuto": "Wie das Handy",
   "stSupport": "Support schreiben",
   "stSupportSub": "Fragen, Fehler oder Ideen",
-  "stPersonalTitle": "Deine Ernährung"
+  "stPersonalTitle": "Deine Ernährung",
+  "stPrivacy": "Datenschutz",
+  "stPrivacySub": "Welche Daten die App speichert und wozu"
 }

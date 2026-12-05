@@ -6667,4 +6667,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stPersonalTitle => 'La tua alimentazione';
+
+  @override
+  String get stPrivacy => 'Privacy';
+
+  @override
+  String get stPrivacySub => 'Quali dati salva l’app e perché';
 }

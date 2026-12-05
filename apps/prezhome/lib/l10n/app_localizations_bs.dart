@@ -6568,4 +6568,10 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get stPersonalTitle => 'Tvoja prehrana';
+
+  @override
+  String get stPrivacy => 'Privatnost';
+
+  @override
+  String get stPrivacySub => 'Koje podatke aplikacija čuva i zašto';
 }

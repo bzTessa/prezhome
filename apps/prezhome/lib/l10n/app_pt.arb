@@ -1665,5 +1665,7 @@
   "stLanguageAuto": "O do telemóvel",
   "stSupport": "Escrever ao suporte",
   "stSupportSub": "Dúvidas, erros ou ideias",
-  "stPersonalTitle": "A tua alimentação"
+  "stPersonalTitle": "A tua alimentação",
+  "stPrivacy": "Privacidade",
+  "stPrivacySub": "Que dados a app guarda e para quê"
 }

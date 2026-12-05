@@ -1665,5 +1665,7 @@
   "stLanguageAuto": "Jezik telefona",
   "stSupport": "Piši podršci",
   "stSupportSub": "Pitanja, greške ili ideje",
-  "stPersonalTitle": "Tvoja prehrana"
+  "stPersonalTitle": "Tvoja prehrana",
+  "stPrivacy": "Privatnost",
+  "stPrivacySub": "Koje podatke aplikacija čuva i zašto"
 }

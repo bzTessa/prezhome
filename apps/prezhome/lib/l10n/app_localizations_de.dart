@@ -6664,4 +6664,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stPersonalTitle => 'Deine Ernährung';
+
+  @override
+  String get stPrivacy => 'Datenschutz';
+
+  @override
+  String get stPrivacySub => 'Welche Daten die App speichert und wozu';
 }

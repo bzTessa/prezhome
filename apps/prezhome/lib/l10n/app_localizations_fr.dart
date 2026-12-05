@@ -6693,4 +6693,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stPersonalTitle => 'Ton alimentation';
+
+  @override
+  String get stPrivacy => 'Confidentialité';
+
+  @override
+  String get stPrivacySub => 'Quelles données l’appli garde et pourquoi';
 }

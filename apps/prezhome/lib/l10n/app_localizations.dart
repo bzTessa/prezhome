@@ -10218,6 +10218,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Tu alimentación'**
   String get stPersonalTitle;
+
+  /// No description provided for @stPrivacy.
+  ///
+  /// In es, this message translates to:
+  /// **'Privacidad'**
+  String get stPrivacy;
+
+  /// No description provided for @stPrivacySub.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué datos guarda la app y para qué'**
+  String get stPrivacySub;
 }
 
 class _AppLocalizationsDelegate

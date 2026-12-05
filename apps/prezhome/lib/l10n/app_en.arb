@@ -1683,5 +1683,7 @@
   "stLanguageAuto": "Phone language",
   "stSupport": "Contact support",
   "stSupportSub": "Questions, bugs or ideas for the app",
-  "stPersonalTitle": "Your eating"
+  "stPersonalTitle": "Your eating",
+  "stPrivacy": "Privacy",
+  "stPrivacySub": "What the app keeps and why"
 }

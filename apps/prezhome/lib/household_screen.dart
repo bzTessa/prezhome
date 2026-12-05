@@ -28,6 +28,7 @@ import 'services/push.dart';
 import 'services/reminders.dart';
 import 'nutrition_profile_screen.dart';
 import 'pack_sizes_screen.dart';
+import 'privacy_screen.dart';
 import 'home_session_screen.dart';
 import 'login_screen.dart';
 import 'theme/app_theme.dart';
@@ -1036,6 +1037,12 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               title: context.l.stSupport,
               subtitle: '${context.l.stSupportSub} · $supportEmail',
               onTap: () => launchUrl(Uri.parse('mailto:$supportEmail')),
+            ),
+            SettingsRow(
+              icon: Icons.privacy_tip_outlined,
+              title: context.l.stPrivacy,
+              subtitle: context.l.stPrivacySub,
+              onTap: () => push(const PrivacyScreen()),
             ),
           ],
         ),

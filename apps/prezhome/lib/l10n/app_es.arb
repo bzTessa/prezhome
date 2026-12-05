@@ -4241,5 +4241,7 @@
   "stLanguageAuto": "El del móvil",
   "stSupport": "Escribir a soporte",
   "stSupportSub": "Dudas, fallos o ideas para la app",
-  "stPersonalTitle": "Tu alimentación"
+  "stPersonalTitle": "Tu alimentación",
+  "stPrivacy": "Privacidad",
+  "stPrivacySub": "Qué datos guarda la app y para qué"
 }

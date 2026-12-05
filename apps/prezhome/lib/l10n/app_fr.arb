@@ -1665,5 +1665,7 @@
   "stLanguageAuto": "Celle du téléphone",
   "stSupport": "Écrire au support",
   "stSupportSub": "Questions, bugs ou idées",
-  "stPersonalTitle": "Ton alimentation"
+  "stPersonalTitle": "Ton alimentation",
+  "stPrivacy": "Confidentialité",
+  "stPrivacySub": "Quelles données l’appli garde et pourquoi"
 }
