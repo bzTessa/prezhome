@@ -356,6 +356,7 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
         // Solo tiene sentido marcar basicos de comida como "no comprar".
         isStaple: isFood && _isStaple,
         imageUrl: imageUrl,
+        addedAt: editing?.addedAt,
       );
 
       final expiryPicked = _expirationDate;
@@ -371,6 +372,7 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
           estimatedDays: editing == null
               ? null
               : ShelfLife.estimateDays(editing.name, editing.category),
+          added: editing?.addedAt,
           today: DateTime.now(),
         );
         if (days != null) {
@@ -381,6 +383,18 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
             days: days,
           );
         }
+      }
+
+      // Si se cambió de sitio un producto (no un táper ni un plato), la app
+      // lo recuerda para la próxima vez.
+      if (editing != null &&
+          homeId != null &&
+          editing.kind == 'ingredient' &&
+          editing.category != item.category &&
+          name.isNotEmpty) {
+        await ShelfLifeMemory(
+          Supabase.instance.client,
+        ).rememberZone(homeId: homeId, name: name, zone: item.category);
       }
 
       // OFFLINE-FIRST: ya NO escribimos aquí en Supabase. Devolvemos el item

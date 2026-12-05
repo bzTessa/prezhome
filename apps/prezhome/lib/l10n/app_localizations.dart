@@ -8510,6 +8510,36 @@ abstract class AppLocalizations {
   /// **'Lo que elegiste en «Contar en» de la lista de la compra.'**
   String get learnedCountingSub;
 
+  /// No description provided for @learnedZones.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde lo guardas'**
+  String get learnedZones;
+
+  /// No description provided for @learnedZonesSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Los productos que cambiaste de sitio. La próxima vez que entren en casa irán ahí (los tápers y platos no cuentan).'**
+  String get learnedZonesSub;
+
+  /// No description provided for @learnedExpiry.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuánto te duran'**
+  String get learnedExpiry;
+
+  /// No description provided for @learnedExpirySub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que duran los productos cuando corregiste su fecha, contando desde que entran en casa.'**
+  String get learnedExpirySub;
+
+  /// No description provided for @learnedDays.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 día} other{{count} días}}'**
+  String learnedDays(int count);
+
   /// No description provided for @learnedEmpty.
   ///
   /// In es, this message translates to:
