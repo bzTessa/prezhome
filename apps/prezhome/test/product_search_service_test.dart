@@ -205,9 +205,9 @@ void main() {
     HomeCountry.current.value = Country.of('HR');
     expect(catalogKeyFor('konzum'), 'konzum');
     expect(catalogSearchOrder('plodine'), ['konzum']);
-    // Bosnia paga en marcos: los precios en euros de Konzum Croacia no valen.
     HomeCountry.current.value = Country.of('BA');
-    expect(catalogKeyFor('konzum'), isNull);
+    expect(catalogKeyFor('konzum'), 'konzum');
+    expect(catalogSearchOrder('bingo'), ['konzum']);
   });
 
   test('después del principal van los demás súper del hogar', () {
