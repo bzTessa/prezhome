@@ -119,6 +119,12 @@ class ShelfLife {
     'leche': (null, 5, null),
     'yogur': (null, 20, null),
     'queso': (null, 15, 120),
+    // Queso fresco o de Burgos dura una semana; el curado, más de un mes.
+    'queso fresco': (null, 7, null),
+    'queso de burgos': (null, 7, null),
+    'mozzarella': (null, 5, null),
+    'queso curado': (null, 45, 120),
+    'queso semicurado': (null, 30, 120),
     'mantequilla': (null, 40, 180),
     'nata': (null, 5, null),
     'huevo': (null, 25, null),
