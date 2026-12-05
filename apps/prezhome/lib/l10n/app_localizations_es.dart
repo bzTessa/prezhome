@@ -6551,4 +6551,13 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get warmInList => 'en la lista';
+
+  @override
+  String get warmAllDone => 'todo al día';
+
+  @override
+  String get warmTapToPlan => 'Toca para planificar';
 }

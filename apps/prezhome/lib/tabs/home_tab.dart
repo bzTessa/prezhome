@@ -1100,6 +1100,7 @@ class HomeTabState extends State<HomeTab> {
         WarmTileData(
           label: context.l.warmToBuy,
           value: '$_pendingShopping',
+          sub: context.l.warmInList,
           icon: Icons.shopping_basket_outlined,
           image: 'assets/images/vacio_compra.png',
           tone: WarmTileTone.peach,
@@ -1129,7 +1130,7 @@ class HomeTabState extends State<HomeTab> {
             sub: overdue > 0
                 ? context.l.warmOverdue(overdue)
                 : _doneTodayTasks.isEmpty
-                ? null
+                ? (_pendingTasks.isEmpty ? context.l.warmAllDone : null)
                 : context.l.warmDoneToday(_doneTodayTasks.length),
             tone: WarmTileTone.sage,
             onTap: widget.onNavigateToTasks,
@@ -1137,6 +1138,7 @@ class HomeTabState extends State<HomeTab> {
         WarmTileData(
           label: context.l.homeTomorrow,
           value: tomorrow?.title ?? context.l.warmNothingPlanned,
+          sub: tomorrow == null ? context.l.warmTapToPlan : null,
           icon: Icons.wb_twilight_rounded,
           number: false,
           image: 'assets/images/ilust_plan_semana.png',

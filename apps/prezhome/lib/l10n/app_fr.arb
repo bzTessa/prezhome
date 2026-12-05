@@ -1646,5 +1646,8 @@
   "tskSplitUneven": "Un peu inégal",
   "tskSplitCount": "{name} · {count, plural, =1{1 tâche} other{{count} tâches}}",
   "tskDoneOf": "{done} sur {total} faites",
-  "tskMaintInDays": "{days, plural, =0{C'est aujourd'hui} =1{C'est demain} other{Dans {days} jours}}"
+  "tskMaintInDays": "{days, plural, =0{C'est aujourd'hui} =1{C'est demain} other{Dans {days} jours}}",
+  "warmInList": "sur la liste",
+  "warmAllDone": "tout est fait",
+  "warmTapToPlan": "Touchez pour planifier"
 }

@@ -9999,6 +9999,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{days, plural, =0{Toca hoy} =1{Toca mañana} other{Toca en {days} días}}'**
   String tskMaintInDays(int days);
+
+  /// No description provided for @warmInList.
+  ///
+  /// In es, this message translates to:
+  /// **'en la lista'**
+  String get warmInList;
+
+  /// No description provided for @warmAllDone.
+  ///
+  /// In es, this message translates to:
+  /// **'todo al día'**
+  String get warmAllDone;
+
+  /// No description provided for @warmTapToPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para planificar'**
+  String get warmTapToPlan;
 }
 
 class _AppLocalizationsDelegate

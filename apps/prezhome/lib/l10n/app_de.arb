@@ -1646,5 +1646,8 @@
   "tskSplitUneven": "Etwas ungleich",
   "tskSplitCount": "{name} · {count, plural, =1{1 Aufgabe} other{{count} Aufgaben}}",
   "tskDoneOf": "{done} von {total} erledigt",
-  "tskMaintInDays": "{days, plural, =0{Heute fällig} =1{Morgen fällig} other{In {days} Tagen fällig}}"
+  "tskMaintInDays": "{days, plural, =0{Heute fällig} =1{Morgen fällig} other{In {days} Tagen fällig}}",
+  "warmInList": "auf der Liste",
+  "warmAllDone": "alles erledigt",
+  "warmTapToPlan": "Tippen zum Planen"
 }
