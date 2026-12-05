@@ -159,6 +159,10 @@ String shoppingQtyLabel(double? quantity, String? unit, {double? packSize}) {
     if (packs != null) return '$packs × ${_measure(packSize!, key)}';
     return _measure(quantity, key);
   }
+  // Cajas de varias unidades: "1 × 12 ud" (una docena de huevos).
+  if (packs != null) {
+    return '$packs × ${_fmtNum(packSize!)} ${_shortUnit(u, packSize)}';
+  }
   final short = _shortUnit(u, quantity);
   final num q = quantity;
   if (short.isEmpty) return _fmtNum(q);
@@ -187,14 +191,38 @@ String _measure(double q, String key) {
 bool isMeasureUnit(String? unit) =>
     const {'g', 'kg', 'ml', 'l'}.contains(_unitKey(unit ?? ''));
 
+/// ¿Se cuenta [unit] en unidades sueltas (ud, unidad, unidades)?
+bool isCountUnit(String? unit) => _unitKey(unit ?? '') == 'unidad';
+
 /// Envases que hay que comprar (redondeando hacia arriba) si se conoce el
-/// tamaño del envase y la cantidad va a peso o volumen; si no, null.
+/// tamaño del envase y la cantidad va a peso, volumen o unidades (huevos en
+/// cajas de 12); si no, null.
 int? shoppingPacks(double? quantity, String? unit, double? packSize) {
   if (quantity == null || packSize == null || packSize <= 0) return null;
-  if (!isMeasureUnit(unit)) return null;
+  if (!isMeasureUnit(unit) && !isCountUnit(unit)) return null;
   // Tolerancia para no comprar un envase de más por decimales (399,999 ml).
   final packs = (quantity / packSize - 1e-6).ceil();
   return packs < 1 ? 1 : packs;
+}
+
+/// Unidades que trae un envase según su formato o nombre del catálogo
+/// ("12 ud", "Huevos L 6 unidades", "2 x 90 g", "pack de 4", "1/2 docena").
+/// Null si no lo dice. Lógica pura.
+int? packUnitCount(String? text) {
+  final s = (text ?? '').toLowerCase();
+  if (s.isEmpty) return null;
+  if (RegExp(r'(media|1/2)\s*doc').hasMatch(s)) return 6;
+  if (RegExp(r'\bdecena').hasMatch(s)) return 10;
+  final dozens = RegExp(r'(\d+)\s*docenas?').firstMatch(s);
+  if (dozens != null) return int.parse(dozens.group(1)!) * 12;
+  if (RegExp(r'\bdocena').hasMatch(s)) return 12;
+  final m =
+      RegExp(
+        r'(\d+)\s*(?:uds?\b|u\.|u\b|unidades|unidad\b|unid\b|huevos|piezas|x(?![a-z])|×)',
+      ).firstMatch(s) ??
+      RegExp(r'\bpack\s*(?:de\s*)?(\d+)').firstMatch(s);
+  final n = m == null ? null : int.tryParse(m.group(1)!);
+  return n != null && n > 0 ? n : null;
 }
 
 /// Tamaño del envase [raw] del catálogo ("0.2 l", "500 g") expresado en

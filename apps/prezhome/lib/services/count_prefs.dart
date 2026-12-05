@@ -21,8 +21,21 @@ class CountPrefs {
   /// normalizado. Se rellena con [load] y manda sobre el catálogo del súper.
   static Map<String, PackMeasure> customPacks = const {};
 
-  /// Envase propio de [name], o null.
-  static PackMeasure? customPackOf(String name) => customPacks[key(name)];
+  /// Envase propio de [name] a peso o volumen (g o ml), o null.
+  static PackMeasure? customPackOf(String name) {
+    final pack = customPacks[key(name)];
+    return pack == null || pack.unit == unitPack ? null : pack;
+  }
+
+  /// Unidad de los envases que se cuentan por unidades (caja de 2 coulants).
+  static const String unitPack = 'ud';
+
+  /// Unidades que trae cada envase propio de [name] (caja de 2 coulants), o
+  /// null si el hogar no lo puso o lo puso a peso.
+  static double? customUnitPackOf(String name) {
+    final pack = customPacks[key(name)];
+    return pack != null && pack.unit == unitPack ? pack.size : null;
+  }
 
   Future<Map<String, CountMode>> load(String homeId) async {
     try {

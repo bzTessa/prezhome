@@ -401,14 +401,7 @@ String? comparisonRelaxedQuery(String cleanQuery) {
 
 /// Unidades del producto si el formato las dice ("12 ud", "6 x 33 cl",
 /// "6 huevos"). Null si no.
-int? _countInSize(String? size) {
-  final s = (size ?? '').toLowerCase();
-  final m = RegExp(
-    r'(\d+)\s*(?:uds?\b|u\b|unidades|unid\b|huevos|piezas|x\b|×)',
-  ).firstMatch(s);
-  final n = m == null ? null : int.tryParse(m.group(1)!);
-  return n != null && n > 0 ? n : null;
-}
+int? _countInSize(String? size) => packUnitCount(size);
 
 ({double qty, String unit})? _toBaseMeasure(
   ({double quantity, String unit})? parsed,

@@ -5206,7 +5206,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get shopPackSizeHint =>
-      'Na primjer, 570 g. Lista za kupovinu će brojati cijela pakovanja, a ostava će oduzeti samo ono što svaki recept potroši.';
+      'Na primjer, 570 g, ili 2 kom u kutiji od 2 kolača. Lista za kupovinu će brojati cijela pakovanja, a ostava će oduzeti samo ono što svaki recept potroši.';
 
   @override
   String get shopLeaveStore => 'Izađi iz načina prodavnice';

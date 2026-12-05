@@ -448,12 +448,18 @@ class PlanShoppingService {
       if (item.packSize != null || item.quantity == null) continue;
       final mode = modes[CountPrefs.key(item.name)];
       if (mode == CountMode.weight || mode == CountMode.piece) continue;
-      if (!isMeasureUnit(item.unit) ||
+      final counted = isCountUnit(item.unit);
+      if (!(isMeasureUnit(item.unit) || counted) ||
           isCondiment(item.name) ||
-          (mode == null && looseProduceGrams(item.name) != null)) {
+          (mode == null && looseProduceGrams(item.name) != null) ||
+          // Lo que se pesa por piezas (patatas, ajos) no va en cajas.
+          (counted && mode == null && pieceGrams(item.name) != null)) {
         continue;
       }
-      if (!hasCatalog && CountPrefs.customPackOf(item.name) == null) continue;
+      final own = counted
+          ? CountPrefs.customUnitPackOf(item.name)
+          : CountPrefs.customPackOf(item.name);
+      if (!hasCatalog && own == null) continue;
       try {
         final pack = await packSizeFor(
           item.name,
@@ -481,13 +487,19 @@ class PlanShoppingService {
     String? unit, {
     required String? supermarketKey,
   }) async {
-    final own = CountPrefs.customPackOf(name);
-    if (own != null) return convertMeasure(own.size, own.unit, unit);
+    if (isCountUnit(unit)) {
+      final own = CountPrefs.customUnitPackOf(name);
+      if (own != null) return own;
+    } else {
+      final own = CountPrefs.customPackOf(name);
+      if (own != null) return convertMeasure(own.size, own.unit, unit);
+    }
     final store =
         catalogKeyFor(supermarketKey) ??
         catalogSearchOrder(supermarketKey).firstOrNull;
     if (store == null) return null;
     final best = bestCatalogMatch(name, await searchCatalog(name, store));
+    if (isCountUnit(unit)) return unitsPerCatalogPack(best);
     return packSizeIn(parsePackageQuantity(best?.quantity), unit);
   }
 
@@ -587,4 +599,16 @@ class PlanShoppingService {
     }
     return found;
   }
+}
+
+/// Unidades que trae el envase de [product] del catálogo (huevos de 12,
+/// coulants de 2), si su formato o su nombre lo dicen. Una sola unidad o
+/// cifras raras (más de 60) no cuentan como caja. Lógica pura.
+double? unitsPerCatalogPack(SupermarketProduct? product) {
+  if (product == null) return null;
+  // El formato a veces solo trae el peso ("160 g") y las unidades van en el
+  // nombre ("Coulant de chocolate 2 u. 160 g").
+  final n = packUnitCount(product.quantity) ?? packUnitCount(product.name);
+  if (n == null || n < 2 || n > 60) return null;
+  return n.toDouble();
 }

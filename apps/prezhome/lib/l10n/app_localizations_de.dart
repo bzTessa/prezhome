@@ -5274,7 +5274,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shopPackSizeHint =>
-      'Zum Beispiel 570 g. Die Einkaufsliste zählt ganze Packungen und der Vorrat zieht nur ab, was jedes Rezept verbraucht.';
+      'Zum Beispiel 570 g, oder 2 Stk. in einer Packung mit 2 Lava Cakes. Die Einkaufsliste zählt ganze Packungen und der Vorrat zieht nur ab, was jedes Rezept verbraucht.';
 
   @override
   String get shopLeaveStore => 'Ladenmodus beenden';

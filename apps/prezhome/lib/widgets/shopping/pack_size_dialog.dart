@@ -5,7 +5,7 @@ import '../../l10n/l10n.dart';
 import '../../services/count_prefs.dart';
 import '../../theme/app_theme.dart';
 
-/// Pregunta lo que trae cada envase de [name] ("570 g"). Devuelve null si se
+/// Pregunta lo que trae cada envase de [name] ("570 g", "2 ud"). Devuelve null si se
 /// cancela. El diálogo es dueño de su controlador: se libera al cerrarse.
 Future<PackMeasure?> askPackSize(
   BuildContext context, {
@@ -85,9 +85,14 @@ class _PackSizeDialogState extends State<_PackSizeDialog> {
               ),
               const SizedBox(width: 12),
               SegmentedButton<String>(
-                segments: const [
-                  ButtonSegment(value: 'g', label: Text('g')),
-                  ButtonSegment(value: 'ml', label: Text('ml')),
+                segments: [
+                  const ButtonSegment(value: 'g', label: Text('g')),
+                  const ButtonSegment(value: 'ml', label: Text('ml')),
+                  // Cajas de unidades: 2 coulants, 12 huevos.
+                  ButtonSegment(
+                    value: CountPrefs.unitPack,
+                    label: Text(context.l.unitShort('unidad')),
+                  ),
                 ],
                 selected: {_unit},
                 showSelectedIcon: false,
