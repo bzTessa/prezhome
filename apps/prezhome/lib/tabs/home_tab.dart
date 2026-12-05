@@ -1138,7 +1138,6 @@ class HomeTabState extends State<HomeTab> {
         WarmTileData(
           label: context.l.homeTomorrow,
           value: tomorrow?.title ?? context.l.warmNothingPlanned,
-          sub: tomorrow == null ? context.l.warmTapToPlan : null,
           icon: Icons.wb_twilight_rounded,
           number: false,
           image: 'assets/images/ilust_plan_semana.png',
@@ -1253,13 +1252,13 @@ class HomeTabState extends State<HomeTab> {
             border: Border.all(color: AppColors.cardEdge),
           ),
           clipBehavior: Clip.antiAlias,
-          padding: const EdgeInsets.fromLTRB(20, 16, 12, 0),
+          padding: const EdgeInsets.fromLTRB(20, 8, 12, 8),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(bottom: 18),
+                  padding: EdgeInsets.zero,
                   child: Text(
                     _greeting(),
                     style: AppTextStyles.display.copyWith(height: 1.1),
@@ -1270,8 +1269,8 @@ class HomeTabState extends State<HomeTab> {
               ExcludeSemantics(
                 child: Image.asset(
                   daySceneAsset(DateTime.now()),
-                  height: 104,
-                  width: 160,
+                  height: 92,
+                  width: 150,
                   fit: BoxFit.contain,
                   alignment: Alignment.bottomRight,
                 ),

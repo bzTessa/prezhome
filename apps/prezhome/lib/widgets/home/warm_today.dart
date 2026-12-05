@@ -245,158 +245,147 @@ class WarmTileData {
   final bool number;
 }
 
-/// Fichas de dos en dos; si sobra una, ocupa todo el ancho.
+/// Resumen del día en una lista de papel.
 class WarmTiles extends StatelessWidget {
   const WarmTiles({super.key, required this.tiles});
 
   final List<WarmTileData> tiles;
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        for (var i = 0; i < tiles.length; i += 2) ...[
-          if (i > 0) const SizedBox(height: 12),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: _Tile(tiles[i])),
-                if (i + 1 < tiles.length) ...[
-                  const SizedBox(width: 12),
-                  Expanded(child: _Tile(tiles[i + 1])),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ],
-    );
-  }
+  Widget build(BuildContext context) => _TileList(tiles);
 }
 
-class _Tile extends StatelessWidget {
-  const _Tile(this.d);
+/// Una sola tarjeta de papel con una fila por dato: dibujo, nombre, línea de
+/// apoyo y la cifra a la derecha.
+class _TileList extends StatelessWidget {
+  const _TileList(this.tiles);
 
-  final WarmTileData d;
+  final List<WarmTileData> tiles;
 
   @override
   Widget build(BuildContext context) {
-    final dk = AppColors.dark;
-    final (Color bg, Color fg) = switch (d.tone) {
-      WarmTileTone.plain => (AppColors.card, AppColors.inkMuted),
-      WarmTileTone.terracotta => (
-        AppColors.terracottaBg,
-        dk ? AppColors.terracottaText : const Color(0xFF6E2A12),
-      ),
-      WarmTileTone.sage => (
-        AppColors.sageBg,
-        dk ? AppColors.sage : const Color(0xFF2F4D31),
-      ),
-      WarmTileTone.peach => (
-        AppColors.peachBg,
-        dk ? AppColors.peach : const Color(0xFF6B4614),
-      ),
-      WarmTileTone.frost => (
-        AppColors.frostBg,
-        dk ? AppColors.frost : const Color(0xFF2C4656),
-      ),
-    };
     return Material(
-      color: bg,
+      color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
-        side: BorderSide(color: fg.withValues(alpha: dk ? 0.22 : 0.14)),
+        side: BorderSide(color: AppColors.cardEdge),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: d.onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 150),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 12, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (d.icon != null && d.image == null) ...[
-                      Container(
-                        width: 30,
-                        height: 30,
-                        decoration: BoxDecoration(
-                          color: fg.withValues(alpha: 0.12),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(d.icon, size: 17, color: fg),
+      child: Column(
+        children: [
+          for (var i = 0; i < tiles.length; i++) ...[
+            if (i > 0)
+              Divider(
+                height: 1,
+                indent: 74,
+                endIndent: 16,
+                color: AppColors.line,
+              ),
+            _row(tiles[i]),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _row(WarmTileData d) {
+    final dk = AppColors.dark;
+    final (Color bg, Color accent) = switch (d.tone) {
+      WarmTileTone.terracotta => (
+        AppColors.terracottaBg,
+        AppColors.terracottaText,
+      ),
+      WarmTileTone.sage => (AppColors.sageBg, AppColors.sage),
+      WarmTileTone.peach => (AppColors.peachBg, AppColors.peach),
+      WarmTileTone.frost => (AppColors.frostBg, AppColors.frost),
+      WarmTileTone.plain => (AppColors.line, AppColors.inkMuted),
+    };
+    // Sin cifra (Mañana), el texto va en la línea de abajo.
+    final sub = d.number ? d.sub?.replaceAll('\n', ' · ') : d.value;
+    final zero = d.number && d.value == '0';
+    return InkWell(
+      onTap: d.onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+        child: Row(
+          children: [
+            SizedBox.square(
+              dimension: 44,
+              child: d.image != null
+                  ? ExcludeSemantics(
+                      child: Image.asset(
+                        d.image!,
+                        fit: BoxFit.contain,
+                        cacheWidth: 132,
                       ),
-                      const SizedBox(width: 8),
-                    ],
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(
-                          d.label,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: fg,
-                          ),
-                        ),
+                    )
+                  : Icon(d.icon, color: accent),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    d.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 15,
+                      height: 1.3,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.ink,
+                    ),
+                  ),
+                  if (sub != null && sub.isNotEmpty)
+                    Text(
+                      sub,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1.3,
+                        color: d.number ? accent : AppColors.inkMuted,
                       ),
                     ),
-                    if (d.image != null)
-                      // El dibujo entero, arriba a la derecha, sin recortar.
-                      ExcludeSemantics(
-                        child: Container(
-                          width: 58,
-                          height: 58,
-                          padding: const EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            color: AppColors.card.withValues(
-                              alpha: dk ? 0.35 : 0.7,
-                            ),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Image.asset(
-                            d.image!,
-                            fit: BoxFit.contain,
-                            cacheWidth: 174,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  d.value,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: d.number
-                      ? AppTextStyles.numeric(
-                          AppFonts.serif(
-                            fontSize: 36,
-                            height: 1,
-                            color: AppColors.ink,
-                          ),
-                        )
-                      : AppTextStyles.title.copyWith(height: 1.25),
-                ),
-                if (d.sub != null && d.sub!.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    d.sub!,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13, color: fg),
-                  ),
                 ],
-              ],
+              ),
             ),
-          ),
+            if (d.number) ...[
+              const SizedBox(width: 10),
+              Container(
+                constraints: const BoxConstraints(minWidth: 34),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: zero ? AppColors.line : bg,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text(
+                  d.value,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.numeric(
+                    TextStyle(
+                      fontSize: 15,
+                      height: 1.2,
+                      fontWeight: FontWeight.w700,
+                      color: zero
+                          ? AppColors.inkMuted
+                          : (dk ? accent : AppColors.ink),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+            const SizedBox(width: 4),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 20,
+              color: AppColors.inkMuted,
+            ),
+          ],
         ),
       ),
     );
