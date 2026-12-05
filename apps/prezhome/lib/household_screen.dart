@@ -147,7 +147,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
 
     return _HouseholdData(
       homeId: homeId,
-      homeName: (home?['name'] as String?) ?? 'Mi Hogar',
+      homeName: (home?['name'] as String?) ?? 'Mi hogar',
       members: members,
       people: people,
       supermarkets: supermarkets,

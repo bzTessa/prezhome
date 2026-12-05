@@ -47,7 +47,7 @@ enum QuickAction {
 /// módulo, sus pestañas/secciones se ocultan de la navegación. El id se guarda
 /// en las preferencias (profiles.dashboard_prefs); label/icon son para la UI.
 enum HomeModule {
-  points('points', 'Modo Puntos', Icons.emoji_events_outlined),
+  points('points', 'Modo puntos', Icons.emoji_events_outlined),
   tasks('tasks', 'Tareas', Icons.check_circle_outline),
   batchCooking('batch_cooking', 'Cocina en lote', Icons.restaurant);
 

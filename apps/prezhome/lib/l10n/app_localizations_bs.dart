@@ -894,7 +894,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get panHowManyServings => 'Koliko porcija zamrzavaš?';
 
   @override
-  String get panTitle => 'Ostava i Frižider';
+  String get panTitle => 'Ostava i frižider';
 
   @override
   String get panAddTooltip => 'Dodaj u ostavu';

@@ -230,10 +230,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String onbProfileName(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'solo': 'En Solitario',
-      'duo': 'El Dúo',
-      'tribu': 'La Tribu',
-      'other': 'La Familia',
+      'solo': 'En solitario',
+      'duo': 'El dúo',
+      'tribu': 'La tribu',
+      'other': 'La familia',
     });
     return '$_temp0';
   }
@@ -896,7 +896,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get panHowManyServings => '¿Cuántas raciones congelas?';
 
   @override
-  String get panTitle => 'Despensa y Nevera';
+  String get panTitle => 'Despensa y nevera';
 
   @override
   String get panAddTooltip => 'Añadir a la despensa';
@@ -1908,7 +1908,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get rdNeedProfile =>
-      'Completa un Perfil Nutricional para ver cuántos gramos y calorías corresponden a cada persona.';
+      'Completa un perfil nutricional para ver cuántos gramos y calorías corresponden a cada persona.';
 
   @override
   String get rdMember => 'Miembro';
@@ -2063,7 +2063,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get arSaveChanges => 'Guardar cambios';
 
   @override
-  String get arSaveRecipe => 'Guardar Receta';
+  String get arSaveRecipe => 'Guardar receta';
 
   @override
   String get arIngredient => 'Ingrediente';
@@ -3009,7 +3009,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String homeModule(String module) {
     String _temp0 = intl.Intl.selectLogic(module, {
-      'points': 'Modo Puntos',
+      'points': 'Modo puntos',
       'tasks': 'Tareas',
       'other': 'Cocina en lote',
     });
@@ -3882,7 +3882,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hhDeleteAccount => 'Borrar mi cuenta';
 
   @override
-  String get hhMyHome => 'Mi Hogar';
+  String get hhMyHome => 'Mi hogar';
 
   @override
   String get hhSignOut => 'Cerrar sesión';
