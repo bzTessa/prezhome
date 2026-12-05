@@ -12,4 +12,13 @@ void main() {
     expect(ticketCovers('Limones', 'limón'), isTrue);
     expect(ticketCovers('Pan', ''), isFalse);
   });
+
+  test('un producto distinto del ticket no tacha el de la lista', () {
+    expect(ticketCovers('Tomate frito Hacendado', 'Tomate'), isFalse);
+    expect(ticketCovers('Bebida de coco leche', 'Leche'), isFalse);
+    expect(ticketCovers('Atun aceite girasol', 'Aceite'), isFalse);
+    expect(ticketCovers('Yogur fresa', 'Fresas'), isFalse);
+    expect(ticketCovers('Tomate frito', 'Tomate frito'), isTrue);
+    expect(ticketCovers('Yogur natural', 'Yogur natural'), isTrue);
+  });
 }
