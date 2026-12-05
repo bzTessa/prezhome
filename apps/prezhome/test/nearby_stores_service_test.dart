@@ -228,12 +228,22 @@ void main() {
         client: client,
         fetchPosition: () async => (lat: 41.3874, lon: 2.1686),
         overpassEndpoints: ['https://overpass-1.example/api'],
+        localStoresNear: (lat, lon) async => lat > 41
+            ? const [
+                NearbyStore(key: 'tienda:Fruites Pep', distanceMeters: 300),
+              ]
+            : const [],
       );
       final bcn = await service.findNearCurrentLocation();
       expect(bcn.placeLabel, 'Barcelona');
       expect(bcn.countryCode, 'ES');
       expect(bcn.source, NearbySource.overpass);
-      expect(bcn.storeKeys, ['condis', 'mercadona', 'alcampo']);
+      expect(bcn.storeKeys, [
+        'condis',
+        'mercadona',
+        'alcampo',
+        'tienda:Fruites Pep',
+      ]);
       expect(bcn.catalogKeys, ['condis', 'mercadona']);
 
       final pt = await service.findNearCoordinates(38.7223, -9.1393);

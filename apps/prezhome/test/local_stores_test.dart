@@ -32,13 +32,17 @@ void main() {
       Supermarket.matchOwnKey('tienda:carniceria-paco', home),
       'tienda:Carnicería Paco',
     );
-    expect(Supermarket.matchOwnKey('CARNICERIA PACO SL', home),
-        'tienda:Carnicería Paco');
+    expect(
+      Supermarket.matchOwnKey('CARNICERIA PACO SL', home),
+      'tienda:Carnicería Paco',
+    );
     expect(Supermarket.matchOwnKey('tienda:fruteria-mari', home), isNull);
     expect(Supermarket.labelFor('tienda:Carnicería Paco'), 'Carnicería Paco');
     expect(Supermarket.labelFor('tienda:fruteria-mari'), 'Fruteria Mari');
-    expect(Supermarket.byKey('tienda:Carnicería Paco')?.label,
-        'Carnicería Paco');
+    expect(
+      Supermarket.byKey('tienda:Carnicería Paco')?.label,
+      'Carnicería Paco',
+    );
   });
 
   test('enlace a Maps de la ficha', () {

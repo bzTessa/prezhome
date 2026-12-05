@@ -225,7 +225,7 @@ class Supermarket {
   /// Mercadona), o null si no es ninguno conocido.
   static Supermarket? fromMerchant(String merchant) {
     final words = _plain(
-      merchant.replaceAll('.', ''),
+      merchant,
     ).split(RegExp(r'[^a-z0-9]+')).where((w) => w.isNotEmpty).toList();
     // Palabras enteras o seguidas ("bon area" es bonarea, "el corte ingles"
     // elcorteingles), nunca un trozo: "Frutas Valdivia" no es Aldi.
