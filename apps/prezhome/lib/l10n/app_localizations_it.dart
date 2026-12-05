@@ -748,7 +748,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get shopScanTicket => 'Scansiona scontrino';
 
   @override
-  String get shopAllBought => 'Tutto comprato';
+  String get shopAllBought => 'Tutto nel carrello';
 
   @override
   String get shopToBuy => 'Da comprare';
@@ -5572,6 +5572,31 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quello che hai scelto in «Contare in» nella lista della spesa.';
 
   @override
+  String get learnedZones => 'Dove lo tieni';
+
+  @override
+  String get learnedZonesSub =>
+      'I prodotti che hai spostato. La prossima volta andranno lì (vaschette e piatti non contano).';
+
+  @override
+  String get learnedExpiry => 'Quanto ti durano';
+
+  @override
+  String get learnedExpirySub =>
+      'Quanto durano i prodotti quando hai corretto la data, contando da quando entrano in casa.';
+
+  @override
+  String learnedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni',
+      one: '1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get learnedEmpty =>
       'Non ha ancora imparato niente. Quando cambi una confezione nella spesa o correggi cosa esce dalla dispensa dopo aver cucinato, apparirà qui.';
 
@@ -6743,6 +6768,29 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'Quali dati salva l’app e perché';
+
+  @override
+  String stkCartLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prodotti del carrello non sono nello scontrino',
+      one: '1 prodotto del carrello non è nello scontrino',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stkCartLeftHint => 'Forse ci sono con un altro nome.';
+
+  @override
+  String get stkCartLeftDrop => 'Già nello scontrino';
+
+  @override
+  String get stkCartLeftSave => 'Salvali anche';
+
+  @override
+  String get stkCartLeftKeep => 'Lasciali';
 
   @override
   String get hwTitle => 'Settimana della casa';

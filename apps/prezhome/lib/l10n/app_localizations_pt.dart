@@ -746,7 +746,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shopScanTicket => 'Ler talão';
 
   @override
-  String get shopAllBought => 'Tudo comprado';
+  String get shopAllBought => 'Tudo para o carrinho';
 
   @override
   String get shopToBuy => 'Por comprar';
@@ -5576,6 +5576,31 @@ class AppLocalizationsPt extends AppLocalizations {
       'O que escolheste em «Contar em» na lista de compras.';
 
   @override
+  String get learnedZones => 'Onde o guardas';
+
+  @override
+  String get learnedZonesSub =>
+      'Os produtos que mudaste de sítio. Da próxima vez vão para lá (as caixas e pratos não contam).';
+
+  @override
+  String get learnedExpiry => 'Quanto te duram';
+
+  @override
+  String get learnedExpirySub =>
+      'O que duram os produtos quando corrigiste a data, contando desde que entram em casa.';
+
+  @override
+  String learnedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias',
+      one: '1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get learnedEmpty =>
       'Ainda não aprendeu nada. Quando mudares uma embalagem na lista ou corrigires o que sai da despensa ao cozinhar, aparece aqui.';
 
@@ -6747,6 +6772,29 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'Que dados a app guarda e para quê';
+
+  @override
+  String stkCartLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count produtos do carrinho não estão no talão',
+      one: '1 produto do carrinho não está no talão',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stkCartLeftHint => 'Talvez venham com outro nome.';
+
+  @override
+  String get stkCartLeftDrop => 'Já vinham no talão';
+
+  @override
+  String get stkCartLeftSave => 'Guardá-los também';
+
+  @override
+  String get stkCartLeftKeep => 'Deixá-los';
 
   @override
   String get hwTitle => 'Semana da casa';

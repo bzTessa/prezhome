@@ -91,4 +91,12 @@ void main() {
   test('media unidad se redondea a una entera', () {
     expect(makePractical('Huevo', 1.5, 'ud').quantity, 2);
   });
+
+  test('elige el envase que cuadra con lo que hace falta', () {
+    expect(fittingPack([24, 6, 12], 12), 12);
+    expect(fittingPack([24, 6, 12], 8), 12);
+    expect(fittingPack([6, 12], 30), 12);
+    expect(fittingPack([1000, 500], 400), 500);
+    expect(fittingPack([12], null), isNull);
+  });
 }

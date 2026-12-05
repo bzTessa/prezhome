@@ -6,8 +6,10 @@ import 'models/supermarket.dart';
 import 'services/cook_pantry_memory.dart';
 import 'services/count_prefs.dart';
 import 'services/home_supermarkets.dart';
+import 'services/shelf_life_memory.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
+import 'utils/kitchen_zones.dart';
 import 'utils/measure_format.dart';
 import 'widgets/empty_state.dart';
 import 'widgets/shopping/pack_size_dialog.dart';
@@ -32,18 +34,27 @@ class _Learned {
     required this.cooking,
     required this.modes,
     required this.stores,
+    this.shelf = const [],
+    this.zones = const [],
   });
 
   final List<({String key, PackMeasure pack})> packs;
   final List<_StorePack> storePacks;
   final List<_CookPref> cooking;
   final List<({String key, CountMode mode})> modes;
+  final List<({String key, String zone, int days})> shelf;
+  final List<({String key, String zone})> zones;
 
   /// Súper del hogar, el principal primero.
   final List<String> stores;
 
   bool get isEmpty =>
-      packs.isEmpty && storePacks.isEmpty && cooking.isEmpty && modes.isEmpty;
+      packs.isEmpty &&
+      storePacks.isEmpty &&
+      cooking.isEmpty &&
+      modes.isEmpty &&
+      shelf.isEmpty &&
+      zones.isEmpty;
 }
 
 /// Mi hogar > Lo que ha aprendido la app.
@@ -68,6 +79,8 @@ class _PackSizesScreenState extends State<PackSizesScreen> {
       CookPantryMemory(_client).listAll(widget.homeId),
       prefs.modeList(widget.homeId),
       HomeSupermarkets(_client).load(),
+      ShelfLifeMemory(_client).shelfList(widget.homeId),
+      ShelfLifeMemory(_client).zoneList(widget.homeId),
     ]);
     final home = results[4] as ({String? homeId, List<String> keys});
     return _Learned(
@@ -76,6 +89,8 @@ class _PackSizesScreenState extends State<PackSizesScreen> {
       cooking: results[2] as List<_CookPref>,
       modes: results[3] as List<({String key, CountMode mode})>,
       stores: home.keys,
+      shelf: results[5] as List<({String key, String zone, int days})>,
+      zones: results[6] as List<({String key, String zone})>,
     );
   }
 
@@ -364,6 +379,65 @@ class _PackSizesScreenState extends State<PackSizesScreen> {
     ];
   }
 
+  String _zoneLabel(String zone) {
+    for (final z in KitchenZone.values) {
+      if (z.filterKey == zone) return context.l.kitchenZone(z.name);
+    }
+    return zone;
+  }
+
+  List<Widget> _shelfSection(_Learned d) {
+    if (d.shelf.isEmpty) return const [];
+    final memory = ShelfLifeMemory(_client);
+    return [
+      _sectionHeader(context.l.learnedExpiry, context.l.learnedExpirySub),
+      const SizedBox(height: AppSpacing.sm),
+      _card([
+        for (final e in d.shelf)
+          _tile(
+            title: _label(e.key),
+            subtitle:
+                '${_zoneLabel(e.zone)} · ${context.l.learnedDays(e.days)}',
+            onRemove: () => _undoable(
+              context.l.shopRemovedOne(_label(e.key)),
+              () => memory.forgetShelf(widget.homeId, e.key, e.zone),
+              () => memory.remember(
+                homeId: widget.homeId,
+                name: e.key,
+                zone: e.zone,
+                days: e.days,
+              ),
+            ),
+          ),
+      ]),
+    ];
+  }
+
+  List<Widget> _zonesSection(_Learned d) {
+    if (d.zones.isEmpty) return const [];
+    final memory = ShelfLifeMemory(_client);
+    return [
+      _sectionHeader(context.l.learnedZones, context.l.learnedZonesSub),
+      const SizedBox(height: AppSpacing.sm),
+      _card([
+        for (final z in d.zones)
+          _tile(
+            title: _label(z.key),
+            subtitle: _zoneLabel(z.zone),
+            onRemove: () => _undoable(
+              context.l.shopRemovedOne(_label(z.key)),
+              () => memory.forgetZone(widget.homeId, z.key),
+              () => memory.rememberZone(
+                homeId: widget.homeId,
+                name: z.key,
+                zone: z.zone,
+              ),
+            ),
+          ),
+      ]),
+    ];
+  }
+
   Widget _sectionHeader(String title, String sub) => Padding(
     padding: const EdgeInsets.fromLTRB(4, AppSpacing.xl, 4, 0),
     child: Column(
@@ -437,6 +511,8 @@ class _PackSizesScreenState extends State<PackSizesScreen> {
                 else
                   ...packs,
                 ..._cookingSection(data),
+                ..._zonesSection(data),
+                ..._shelfSection(data),
                 ..._modesSection(data),
               ],
             );

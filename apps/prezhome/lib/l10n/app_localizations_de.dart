@@ -746,7 +746,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shopScanTicket => 'Kassenbon scannen';
 
   @override
-  String get shopAllBought => 'Alles gekauft';
+  String get shopAllBought => 'Alles in den Wagen';
 
   @override
   String get shopToBuy => 'Zu kaufen';
@@ -5578,6 +5578,31 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was du bei „Zählen in“ auf der Einkaufsliste gewählt hast.';
 
   @override
+  String get learnedZones => 'Wo du es aufbewahrst';
+
+  @override
+  String get learnedZonesSub =>
+      'Produkte, die du umgeräumt hast. Beim nächsten Mal kommen sie dorthin (Dosen und Gerichte zählen nicht).';
+
+  @override
+  String get learnedExpiry => 'Wie lange sie halten';
+
+  @override
+  String get learnedExpirySub =>
+      'Wie lange Produkte halten, wenn du ihr Datum korrigiert hast, ab dem Tag, an dem sie ins Haus kommen.';
+
+  @override
+  String learnedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get learnedEmpty =>
       'Noch nichts gelernt. Wenn du eine Packung in der Einkaufsliste änderst oder korrigierst, was nach dem Kochen aus dem Vorrat geht, erscheint es hier.';
 
@@ -6741,6 +6766,30 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'Welche Daten die App speichert und wozu';
+
+  @override
+  String stkCartLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel im Wagen stehen nicht auf dem Kassenbon',
+      one: '1 Artikel im Wagen steht nicht auf dem Kassenbon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stkCartLeftHint =>
+      'Vielleicht stehen sie unter anderem Namen drauf.';
+
+  @override
+  String get stkCartLeftDrop => 'Sind schon drauf';
+
+  @override
+  String get stkCartLeftSave => 'Auch einräumen';
+
+  @override
+  String get stkCartLeftKeep => 'Lassen';
 
   @override
   String get hwTitle => 'Haushaltswoche';
