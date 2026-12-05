@@ -412,6 +412,17 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
         debugPrint('No se pudo tachar de la lista: $e');
       }
 
+      // 5a. Lo que queda en el carrito no salía en el ticket (o salía con
+      //     otro nombre): se pregunta para no meterlo dos veces en casa ni
+      //     dejarlo olvidado en el carrito.
+      if (_addToPantry && mounted) {
+        try {
+          await _askCartLeftovers(homeId.toString());
+        } catch (e) {
+          debugPrint('No se pudo revisar el carrito: $e');
+        }
+      }
+
       // 5b. Tienda que no es una cadena (Carnicería Paco…): a tus tiendas,
       //     para que sus precios cuenten al comparar. Secundario.
       final newStore = await LocalStoresService(
@@ -452,6 +463,42 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
       }
     } finally {
       if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _askCartLeftovers(String homeId) async {
+    final checkout = ShoppingCheckout(client: _client);
+    final left = await checkout.cartItems(listId: widget.shoppingListId);
+    if (left.isEmpty || !mounted) return;
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.l.stkCartLeft(left.length)),
+        content: Text(
+          '${left.take(6).map((i) => i.name).join(', ')}'
+          '${left.length > 6 ? '…' : ''}\n\n${ctx.l.stkCartLeftHint}',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, 'keep'),
+            child: Text(ctx.l.stkCartLeftKeep),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, 'save'),
+            child: Text(ctx.l.stkCartLeftSave),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, 'drop'),
+            child: Text(ctx.l.stkCartLeftDrop),
+          ),
+        ],
+      ),
+    );
+    if (choice == 'drop') {
+      await checkout.dropFromList(left);
+    } else if (choice == 'save') {
+      await checkout.checkoutToPantry(left, homeId: homeId);
+      await checkout.dropFromList(left);
     }
   }
 

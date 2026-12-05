@@ -748,7 +748,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopScanTicket => 'Scan receipt';
 
   @override
-  String get shopAllBought => 'All bought';
+  String get shopAllBought => 'All to cart';
 
   @override
   String get shopToBuy => 'To buy';
@@ -5274,11 +5274,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String shopAllBoughtAsk(int count) {
-    return 'Mark all $count items as bought?';
+    return 'Move all $count items to the cart?';
   }
 
   @override
-  String get shopAllBoughtAskHint => 'They will move to the cart.';
+  String get shopAllBoughtAskHint =>
+      'Then save them at home or scan the receipt.';
 
   @override
   String get panLevelHalf => 'Half left';
@@ -6714,4 +6715,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'What the app keeps and why';
+
+  @override
+  String stkCartLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items in the cart aren\'t on the receipt',
+      one: '1 item in the cart isn\'t on the receipt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stkCartLeftHint => 'They may be on it under another name.';
+
+  @override
+  String get stkCartLeftDrop => 'Already on it';
+
+  @override
+  String get stkCartLeftSave => 'Save them too';
+
+  @override
+  String get stkCartLeftKeep => 'Leave them';
 }

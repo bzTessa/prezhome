@@ -2021,6 +2021,18 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                     onSearch: _searchProduct,
                   ),
                 ),
+              // En la tienda, a mano: pasar todo al carrito de un toque.
+              if (_inStore && pendientes.length > 1)
+                SliverToBoxAdapter(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton.icon(
+                      onPressed: _checkAll,
+                      icon: const Icon(Icons.done_all_rounded, size: 18),
+                      label: Text(context.l.shopAllBought),
+                    ),
+                  ),
+                ),
               if (_view.showSuggestions && !_inStore)
                 SliverToBoxAdapter(child: _suggestions(items)),
               const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.md)),

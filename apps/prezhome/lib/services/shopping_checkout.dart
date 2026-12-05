@@ -335,6 +335,33 @@ class ShoppingCheckout {
     return saved;
   }
 
+  /// Lo que sigue en el carrito de [listId] (null = lista principal).
+  Future<List<ShoppingListItem>> cartItems({String? listId}) async {
+    final rows = await _shopping.readCached();
+    return [
+      for (final r in rows)
+        if (r['list_id'] == listId && r['checked'] == true)
+          ShoppingListItem.fromMap(r),
+    ];
+  }
+
+  /// Quita [items] de la compra sin tocar la despensa (ya entraron con el
+  /// ticket).
+  Future<void> dropFromList(List<ShoppingListItem> items) async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    for (final item in items) {
+      if (item.id == null) continue;
+      await _shopping.applyLocalWrite(
+        buildDeleteOp(
+          table: kShoppingTable,
+          id: item.id!,
+          nowMillis: now,
+          seq: _nextSeq(),
+        ),
+      );
+    }
+  }
+
   /// Quita de la lista y del carrito los productos cubiertos por [ticketNames]
   /// (en sentido ticket -> lista, para no borrar "Chocolate con leche" cuando
   /// el ticket dice "Leche"). Si se pasa [listId], limita la limpieza a esa lista.

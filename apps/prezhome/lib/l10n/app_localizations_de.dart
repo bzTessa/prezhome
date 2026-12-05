@@ -746,7 +746,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shopScanTicket => 'Kassenbon scannen';
 
   @override
-  String get shopAllBought => 'Alles gekauft';
+  String get shopAllBought => 'Alles in den Wagen';
 
   @override
   String get shopToBuy => 'Zu kaufen';
@@ -6735,4 +6735,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'Welche Daten die App speichert und wozu';
+
+  @override
+  String stkCartLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel im Wagen stehen nicht auf dem Kassenbon',
+      one: '1 Artikel im Wagen steht nicht auf dem Kassenbon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stkCartLeftHint =>
+      'Vielleicht stehen sie unter anderem Namen drauf.';
+
+  @override
+  String get stkCartLeftDrop => 'Sind schon drauf';
+
+  @override
+  String get stkCartLeftSave => 'Auch einräumen';
+
+  @override
+  String get stkCartLeftKeep => 'Lassen';
 }

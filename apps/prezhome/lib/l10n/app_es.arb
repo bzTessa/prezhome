@@ -463,7 +463,7 @@
     }
   },
   "shopScanTicket": "Escanear ticket",
-  "shopAllBought": "Todo comprado",
+  "shopAllBought": "Todo al carrito",
   "shopToBuy": "Por comprar",
   "shopUsual": "Lo habitual",
   "shopInCart": "En el carrito",
@@ -3323,8 +3323,8 @@
     }
   },
   "shopLeaveStore": "Salir del modo tienda",
-  "shopAllBoughtAsk": "¿Marcar los {count} productos como comprados?",
-  "shopAllBoughtAskHint": "Pasarán al carrito.",
+  "shopAllBoughtAsk": "¿Pasar los {count} productos al carrito?",
+  "shopAllBoughtAskHint": "Luego los guardas en casa o escaneas el ticket.",
   "@shopAllBoughtAsk": {
     "placeholders": {
       "count": {
@@ -4275,5 +4275,17 @@
   "stSupportSub": "Dudas, fallos o ideas para la app",
   "stPersonalTitle": "Tu alimentación",
   "stPrivacy": "Privacidad",
-  "stPrivacySub": "Qué datos guarda la app y para qué"
+  "stPrivacySub": "Qué datos guarda la app y para qué",
+  "stkCartLeft": "{count, plural, =1{1 producto del carrito no sale en el ticket} other{{count} productos del carrito no salen en el ticket}}",
+  "@stkCartLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stkCartLeftHint": "Puede que vengan con otro nombre.",
+  "stkCartLeftDrop": "Ya venían en el ticket",
+  "stkCartLeftSave": "Guardarlos también",
+  "stkCartLeftKeep": "Dejarlos"
 }

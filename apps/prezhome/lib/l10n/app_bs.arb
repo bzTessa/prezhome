@@ -172,7 +172,7 @@
   "shopFinish": "Završi kupovinu",
   "shopFinishCount": "Završi kupovinu ({count})",
   "shopScanTicket": "Skeniraj račun",
-  "shopAllBought": "Sve kupljeno",
+  "shopAllBought": "Sve u korpu",
   "shopToBuy": "Za kupiti",
   "shopUsual": "Uobičajeno",
   "shopInCart": "U korpi",
@@ -1685,5 +1685,10 @@
   "stSupportSub": "Pitanja, greške ili ideje",
   "stPersonalTitle": "Tvoja prehrana",
   "stPrivacy": "Privatnost",
-  "stPrivacySub": "Koje podatke aplikacija čuva i zašto"
+  "stPrivacySub": "Koje podatke aplikacija čuva i zašto",
+  "stkCartLeft": "{count, plural, =1{Još 1 u korpi, nije na računu} other{Još {count} u korpi, nisu na računu}}",
+  "stkCartLeftHint": "Možda su na računu pod drugim imenom.",
+  "stkCartLeftDrop": "Već su na računu",
+  "stkCartLeftSave": "Spremi i njih",
+  "stkCartLeftKeep": "Ostavi"
 }

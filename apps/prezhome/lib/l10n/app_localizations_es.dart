@@ -746,7 +746,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shopScanTicket => 'Escanear ticket';
 
   @override
-  String get shopAllBought => 'Todo comprado';
+  String get shopAllBought => 'Todo al carrito';
 
   @override
   String get shopToBuy => 'Por comprar';
@@ -5284,11 +5284,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String shopAllBoughtAsk(int count) {
-    return '¿Marcar los $count productos como comprados?';
+    return '¿Pasar los $count productos al carrito?';
   }
 
   @override
-  String get shopAllBoughtAskHint => 'Pasarán al carrito.';
+  String get shopAllBoughtAskHint =>
+      'Luego los guardas en casa o escaneas el ticket.';
 
   @override
   String get panLevelHalf => 'A medias';
@@ -6739,4 +6740,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'Qué datos guarda la app y para qué';
+
+  @override
+  String stkCartLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count productos del carrito no salen en el ticket',
+      one: '1 producto del carrito no sale en el ticket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stkCartLeftHint => 'Puede que vengan con otro nombre.';
+
+  @override
+  String get stkCartLeftDrop => 'Ya venían en el ticket';
+
+  @override
+  String get stkCartLeftSave => 'Guardarlos también';
+
+  @override
+  String get stkCartLeftKeep => 'Dejarlos';
 }

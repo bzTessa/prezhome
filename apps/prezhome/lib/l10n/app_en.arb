@@ -172,7 +172,7 @@
   "shopFinish": "Finish shopping",
   "shopFinishCount": "Finish shopping ({count})",
   "shopScanTicket": "Scan receipt",
-  "shopAllBought": "All bought",
+  "shopAllBought": "All to cart",
   "shopToBuy": "To buy",
   "shopUsual": "The usual",
   "shopInCart": "In the cart",
@@ -1327,8 +1327,8 @@
   "shopPackSizeTitle": "How much is in each pack of {name}?",
   "shopPackSizeHint": "For example, 570 g, or 2 pcs in a box of 2 lava cakes. The shopping list will count whole packs and the pantry will subtract only what each recipe uses.",
   "shopLeaveStore": "Leave store mode",
-  "shopAllBoughtAsk": "Mark all {count} items as bought?",
-  "shopAllBoughtAskHint": "They will move to the cart.",
+  "shopAllBoughtAsk": "Move all {count} items to the cart?",
+  "shopAllBoughtAskHint": "Then save them at home or scan the receipt.",
   "panLevelHalf": "Half left",
   "panLevelLow": "Running low",
   "planShowWeek": "Show the week",
@@ -1703,5 +1703,10 @@
   "stSupportSub": "Questions, bugs or ideas for the app",
   "stPersonalTitle": "Your eating",
   "stPrivacy": "Privacy",
-  "stPrivacySub": "What the app keeps and why"
+  "stPrivacySub": "What the app keeps and why",
+  "stkCartLeft": "{count, plural, =1{1 item in the cart isn't on the receipt} other{{count} items in the cart aren't on the receipt}}",
+  "stkCartLeftHint": "They may be on it under another name.",
+  "stkCartLeftDrop": "Already on it",
+  "stkCartLeftSave": "Save them too",
+  "stkCartLeftKeep": "Leave them"
 }

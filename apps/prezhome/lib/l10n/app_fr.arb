@@ -172,7 +172,7 @@
   "shopFinish": "Terminer les courses",
   "shopFinishCount": "Terminer les courses ({count})",
   "shopScanTicket": "Scanner le ticket",
-  "shopAllBought": "Tout acheté",
+  "shopAllBought": "Tout au panier",
   "shopToBuy": "À acheter",
   "shopUsual": "L'habituel",
   "shopInCart": "Dans le panier",
@@ -1685,5 +1685,10 @@
   "stSupportSub": "Questions, bugs ou idées",
   "stPersonalTitle": "Ton alimentation",
   "stPrivacy": "Confidentialité",
-  "stPrivacySub": "Quelles données l’appli garde et pourquoi"
+  "stPrivacySub": "Quelles données l’appli garde et pourquoi",
+  "stkCartLeft": "{count, plural, =1{1 article du panier n'est pas sur le ticket} other{{count} articles du panier ne sont pas sur le ticket}}",
+  "stkCartLeftHint": "Ils y sont peut-être sous un autre nom.",
+  "stkCartLeftDrop": "Déjà sur le ticket",
+  "stkCartLeftSave": "Les ranger aussi",
+  "stkCartLeftKeep": "Les laisser"
 }

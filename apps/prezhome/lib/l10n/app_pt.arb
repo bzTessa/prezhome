@@ -172,7 +172,7 @@
   "shopFinish": "Terminar compra",
   "shopFinishCount": "Terminar compras ({count})",
   "shopScanTicket": "Ler talão",
-  "shopAllBought": "Tudo comprado",
+  "shopAllBought": "Tudo para o carrinho",
   "shopToBuy": "Por comprar",
   "shopUsual": "O habitual",
   "shopInCart": "No carrinho",
@@ -1685,5 +1685,10 @@
   "stSupportSub": "Dúvidas, erros ou ideias",
   "stPersonalTitle": "A tua alimentação",
   "stPrivacy": "Privacidade",
-  "stPrivacySub": "Que dados a app guarda e para quê"
+  "stPrivacySub": "Que dados a app guarda e para quê",
+  "stkCartLeft": "{count, plural, =1{1 produto do carrinho não está no talão} other{{count} produtos do carrinho não estão no talão}}",
+  "stkCartLeftHint": "Talvez venham com outro nome.",
+  "stkCartLeftDrop": "Já vinham no talão",
+  "stkCartLeftSave": "Guardá-los também",
+  "stkCartLeftKeep": "Deixá-los"
 }
