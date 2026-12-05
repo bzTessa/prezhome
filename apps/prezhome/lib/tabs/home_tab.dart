@@ -913,8 +913,10 @@ class HomeTabState extends State<HomeTab> {
                 ],
                 // Lo grande de Hoy: Tu día (comidas, tareas, caducidades y
                 // compra). Tocar lleva a su pestaña.
+                // "Al día" solo si de verdad no queda nada: en Cocina cálida
+                // la compra, lo caducado y las tareas van en las fichas.
                 if (restLines.isNotEmpty ||
-                    next == null ||
+                    (next == null && _dayLines().isEmpty) ||
                     _todayItems.isNotEmpty ||
                     _doneTodayTasks.isNotEmpty) ...[
                   StaggeredEntrance(index: 1, child: _dayCard(restLines)),
@@ -1141,7 +1143,8 @@ class HomeTabState extends State<HomeTab> {
                 : _doneTodayTasks.isEmpty
                 ? (_pendingTasks.isEmpty ? context.l.warmAllDone : null)
                 : context.l.warmDoneToday(_doneTodayTasks.length),
-            tone: WarmTileTone.sage,
+            // Atrasadas en el tono de aviso, como lo caducado.
+            tone: overdue > 0 ? WarmTileTone.terracotta : WarmTileTone.sage,
             onTap: widget.onNavigateToTasks,
           ),
         WarmTileData(

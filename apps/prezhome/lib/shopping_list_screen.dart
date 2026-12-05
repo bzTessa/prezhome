@@ -2651,6 +2651,24 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     return (name) => boxes[name];
   }
 
+  /// Envase de cada producto a peso o volumen: el propio del hogar o el del
+  /// súper apuntado en la fila. Así "2 × 1 L" de leche cuesta dos briks.
+  static PackMeasure? Function(String) _packsIn(List<ShoppingListItem> items) {
+    final packs = <String, PackMeasure>{};
+    for (final i in items) {
+      final size = i.packSize;
+      if (size == null || size <= 0 || !isMeasureUnit(i.unit)) continue;
+      final u = i.unit!.trim().toLowerCase();
+      packs[i.name] = switch (u) {
+        'kg' => (size: size * 1000, unit: 'g'),
+        'l' || 'litro' || 'litros' => (size: size * 1000, unit: 'ml'),
+        'ml' => (size: size, unit: 'ml'),
+        _ => (size: size, unit: 'g'),
+      };
+    }
+    return (name) => CountPrefs.customPackOf(name) ?? packs[name];
+  }
+
   /// Coste estimado de lo pendiente (tickets o aproximado), o null si no
   /// conocemos ningún precio.
   CostEstimate? _estimate(List<ShoppingListItem> pendientes) {
@@ -2661,7 +2679,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           (name: i.name, quantity: i.boughtQuantity, unit: i.unit),
       ],
       _prices,
-      packOf: CountPrefs.customPackOf,
+      packOf: _packsIn(pendientes),
       boxesOf: _boxesIn(pendientes),
     );
     return est.priced == 0 ? null : est;
@@ -3401,7 +3419,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     final est = PriceMemory.estimateCost(
       [(name: item.name, quantity: item.boughtQuantity, unit: item.unit)],
       _prices,
-      packOf: CountPrefs.customPackOf,
+      packOf: _packsIn([item]),
       boxesOf: _boxesIn([item]),
     );
     return est.priced == 0 ? null : '≈ ${money(est.total)}';

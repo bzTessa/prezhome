@@ -126,6 +126,19 @@ List<PlanNeed> planShoppingNeeds(
   return needs;
 }
 
+/// Lógica PURA: de los envases que vende el súper ([sizes]), el que mejor
+/// cuadra con lo que hace falta ([need]): el más pequeño que llega (12
+/// huevos → la docena, no la caja de 24) o, si ninguno llega, el más grande.
+/// Sin [need], null (se queda el del producto más probable).
+double? fittingPack(List<double> sizes, double? need) {
+  final valid = sizes.where((s) => s > 0).toList()..sort();
+  if (valid.isEmpty || need == null || need <= 0) return null;
+  for (final s in valid) {
+    if (s >= need - 1e-9) return s;
+  }
+  return valid.last;
+}
+
 /// Lógica PURA: los ingredientes de una receta para [servings] raciones
 /// cuando la receta da [base]. Sin alguno de los dos, tal cual.
 List<Ingredient> scaleIngredients(
@@ -577,6 +590,7 @@ class PlanShoppingService {
           item.name,
           item.unit,
           supermarketKey: supermarketKey,
+          need: item.quantity,
         );
         if (pack == null) continue;
         await _client
@@ -598,6 +612,7 @@ class PlanShoppingService {
     String name,
     String? unit, {
     required String? supermarketKey,
+    double? need,
   }) async {
     if (isCountUnit(unit)) {
       final own = CountPrefs.customUnitPackOf(name, store: supermarketKey);
@@ -610,9 +625,19 @@ class PlanShoppingService {
         catalogKeyFor(supermarketKey) ??
         catalogSearchOrder(supermarketKey).firstOrNull;
     if (store == null) return null;
-    final best = bestCatalogMatch(name, await searchCatalog(name, store));
-    if (isCountUnit(unit)) return unitsPerCatalogPack(best);
-    return packSizeIn(parsePackageQuantity(best?.quantity), unit);
+    final found = await searchCatalog(name, store);
+    final best = bestCatalogMatch(name, found);
+    if (best == null) return null;
+    double? sizeOf(SupermarketProduct p) => isCountUnit(unit)
+        ? unitsPerCatalogPack(p)?.toDouble()
+        : packSizeIn(parsePackageQuantity(p.quantity), unit);
+    return fittingPack([
+          for (final p in rankProducts(name, found))
+            if (isProductFor(name, p) &&
+                productMatchScore(name, p) == productMatchScore(name, best))
+              ?sizeOf(p),
+        ], need) ??
+        sizeOf(best);
   }
 
   /// Pone la foto del envase (Open Food Facts) a los productos sin foto, con
