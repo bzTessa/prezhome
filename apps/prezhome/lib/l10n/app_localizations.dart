@@ -83,8 +83,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -92,9 +91,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -10017,6 +10014,102 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Toca para planificar'**
   String get warmTapToPlan;
+
+  /// No description provided for @hhOwnStores.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus tiendas de barrio'**
+  String get hhOwnStores;
+
+  /// No description provided for @hhOwnStoresHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Verdulería, carnicería, mercado… Si escaneas un ticket de una tienda nueva, se añade sola.'**
+  String get hhOwnStoresHint;
+
+  /// No description provided for @hhOwnStoreName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre (p. ej. Frutería Mari)'**
+  String get hhOwnStoreName;
+
+  /// No description provided for @hhOwnStoreAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir'**
+  String get hhOwnStoreAdd;
+
+  /// No description provided for @lsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ficha de la tienda'**
+  String get lsTitle;
+
+  /// No description provided for @lsAddress.
+  ///
+  /// In es, this message translates to:
+  /// **'Dirección'**
+  String get lsAddress;
+
+  /// No description provided for @lsFindAddress.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar dirección'**
+  String get lsFindAddress;
+
+  /// No description provided for @lsHere.
+  ///
+  /// In es, this message translates to:
+  /// **'Estoy aquí'**
+  String get lsHere;
+
+  /// No description provided for @lsOpenMaps.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver en Maps'**
+  String get lsOpenMaps;
+
+  /// No description provided for @lsShared.
+  ///
+  /// In es, this message translates to:
+  /// **'Que salga a quien busque súpers cerca'**
+  String get lsShared;
+
+  /// No description provided for @lsSharedHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo se ve el nombre de la tienda y dónde está. Nunca tus precios ni quién la añadió.'**
+  String get lsSharedHint;
+
+  /// No description provided for @lsOnMap.
+  ///
+  /// In es, this message translates to:
+  /// **'En el mapa'**
+  String get lsOnMap;
+
+  /// No description provided for @lsNoPlace.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún sin ubicación'**
+  String get lsNoPlace;
+
+  /// No description provided for @lsNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontramos esa dirección'**
+  String get lsNotFound;
+
+  /// No description provided for @lsRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar tienda'**
+  String get lsRemove;
+
+  /// No description provided for @stkNewStore.
+  ///
+  /// In es, this message translates to:
+  /// **'«{name}» añadida a tus tiendas'**
+  String stkNewStore(String name);
 }
 
 class _AppLocalizationsDelegate

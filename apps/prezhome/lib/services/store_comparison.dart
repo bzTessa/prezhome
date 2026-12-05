@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../utils/practical_quantity.dart';
 import '../utils/shopping_display.dart';
+import '../models/supermarket.dart';
+import 'home_supermarkets.dart';
 import 'product_search_service.dart';
 
 /// Un producto de la lista que se quiere comparar.
@@ -1227,7 +1229,17 @@ class StoreComparisonService {
 
     for (final r
         in ((results[1] as List?) ?? const []).cast<Map<String, dynamic>>()) {
-      final store = r['store'] as String;
+      var store = r['store'] as String;
+      // Tienda propia: el ticket trae 'tienda:carniceria-paco' y el hogar la
+      // guarda como 'tienda:Carnicería Paco'.
+      if (Supermarket.isOwnKey(store)) {
+        store =
+            Supermarket.matchOwnKey(store, [
+              ...?allowedHomeStores,
+              ...HomeSupermarkets.lastKeys,
+            ]) ??
+            store;
+      }
       if (allowedHomeStores != null &&
           !allowedHomeStores.contains(homeKeyForCatalog(store))) {
         continue;

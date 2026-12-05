@@ -6561,4 +6561,56 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get warmTapToPlan => 'Toca para planear';
+
+  @override
+  String get hhOwnStores => 'Tus tiendas de barrio';
+
+  @override
+  String get hhOwnStoresHint =>
+      'Verdulería, carnicería, mercado… Si escaneas un ticket de una tienda nueva, se añade sola.';
+
+  @override
+  String get hhOwnStoreName => 'Nombre (p. ej. Frutería Mari)';
+
+  @override
+  String get hhOwnStoreAdd => 'Añadir';
+
+  @override
+  String get lsTitle => 'Ficha de la tienda';
+
+  @override
+  String get lsAddress => 'Dirección';
+
+  @override
+  String get lsFindAddress => 'Buscar dirección';
+
+  @override
+  String get lsHere => 'Estoy aquí';
+
+  @override
+  String get lsOpenMaps => 'Ver en Maps';
+
+  @override
+  String get lsShared => 'Que salga a quien busque súpers cerca';
+
+  @override
+  String get lsSharedHint =>
+      'Solo se ve el nombre de la tienda y dónde está. Nunca tus precios ni quién la añadió.';
+
+  @override
+  String get lsOnMap => 'En el mapa';
+
+  @override
+  String get lsNoPlace => 'Aún sin ubicación';
+
+  @override
+  String get lsNotFound => 'No encontramos esa dirección';
+
+  @override
+  String get lsRemove => 'Quitar tienda';
+
+  @override
+  String stkNewStore(String name) {
+    return '«$name» añadida a tus tiendas';
+  }
 }

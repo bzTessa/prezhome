@@ -1649,5 +1649,21 @@
   "tskMaintInDays": "{days, plural, =0{Due today} =1{Due tomorrow} other{Due in {days} days}}",
   "warmInList": "on the list",
   "warmAllDone": "all done",
-  "warmTapToPlan": "Tap to plan"
+  "warmTapToPlan": "Tap to plan",
+  "hhOwnStores": "Your local shops",
+  "hhOwnStoresHint": "Greengrocer, butcher, market… Scan a receipt from a new shop and it's added automatically.",
+  "hhOwnStoreName": "Name (e.g. Mary's Greengrocer)",
+  "hhOwnStoreAdd": "Add",
+  "lsTitle": "Shop details",
+  "lsAddress": "Address",
+  "lsFindAddress": "Find address",
+  "lsHere": "I'm here",
+  "lsOpenMaps": "Open in Maps",
+  "lsShared": "Show it to people looking for shops nearby",
+  "lsSharedHint": "Only the shop's name and location are shown. Never your prices or who added it.",
+  "lsOnMap": "On the map",
+  "lsNoPlace": "No location yet",
+  "lsNotFound": "We couldn't find that address",
+  "lsRemove": "Remove shop",
+  "stkNewStore": "“{name}” added to your shops"
 }

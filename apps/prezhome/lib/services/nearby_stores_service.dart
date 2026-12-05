@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/supermarket.dart';
 import 'home_country.dart';
+import 'local_stores.dart';
 import 'product_search_service.dart';
 
 /// Alcance del comparador de súpers: los de la zona actual ("Cerca de ti"),
@@ -547,6 +548,10 @@ List<NearbyStore> fallbackStoresForArea(String countryCode, String? region) {
   ];
 }
 
+/// Tiendas propias compartidas cerca de un punto.
+typedef LocalStoresNear =
+    Future<List<NearbyStore>> Function(double lat, double lon);
+
 typedef PositionFetcher = Future<({double lat, double lon})> Function();
 
 /// Detecta los supermercados reales cerca de la ubicación del usuario o de una
@@ -557,9 +562,11 @@ class NearbyStoresService {
     http.Client? client,
     PositionFetcher? fetchPosition,
     List<String>? overpassEndpoints,
+    LocalStoresNear? localStoresNear,
   }) : _client = client ?? http.Client(),
        _fetchPosition = fetchPosition ?? _defaultFetchPosition,
-       _overpassEndpoints = overpassEndpoints ?? defaultOverpassEndpoints;
+       _overpassEndpoints = overpassEndpoints ?? defaultOverpassEndpoints,
+       _localStoresNear = localStoresNear ?? LocalStoresService.nearDefault;
 
   static const List<String> defaultOverpassEndpoints = [
     'https://overpass.openstreetmap.fr/api/interpreter',
@@ -578,6 +585,41 @@ class NearbyStoresService {
   final http.Client _client;
   final PositionFetcher _fetchPosition;
   final List<String> _overpassEndpoints;
+  final LocalStoresNear _localStoresNear;
+
+  /// Posición actual del móvil (pide permiso si hace falta).
+  Future<({double lat, double lon})> currentPosition() => _fetchPosition();
+
+  /// Punto de una dirección escrita ("Calle Mayor 3, Getafe"), o null.
+  Future<({double lat, double lon, String label})?> geocodeAddress(
+    String query,
+  ) async {
+    final q = query.trim();
+    if (q.isEmpty) return null;
+    final uri = Uri.https('nominatim.openstreetmap.org', '/search', {
+      'q': q,
+      'format': 'jsonv2',
+      'limit': '1',
+      'countrycodes': HomeCountry.current.value.code.toLowerCase(),
+    });
+    try {
+      final resp = await _client
+          .get(uri, headers: _headers)
+          .timeout(const Duration(seconds: 8));
+      if (resp.statusCode != 200) return null;
+      final parsed = jsonDecode(resp.body);
+      if (parsed is! List || parsed.isEmpty || parsed.first is! Map) {
+        return null;
+      }
+      final hit = parsed.first as Map;
+      final lat = double.tryParse(hit['lat']?.toString() ?? '');
+      final lon = double.tryParse(hit['lon']?.toString() ?? '');
+      if (lat == null || lon == null) return null;
+      return (lat: lat, lon: lon, label: hit['display_name']?.toString() ?? q);
+    } catch (_) {
+      return null;
+    }
+  }
 
   static Future<({double lat, double lon})> _defaultFetchPosition() async {
     final enabled = await Geolocator.isLocationServiceEnabled();
@@ -707,8 +749,16 @@ class NearbyStoresService {
             region: region,
           ));
     final rawOverpassFuture = _queryOverpass(lat, lon, 5000);
+    final localFuture = _localStoresNear(
+      lat,
+      lon,
+    ).then((v) => v, onError: (_) => const <NearbyStore>[]);
 
-    final (geo, rawBody) = await (geoFuture, rawOverpassFuture).wait;
+    final (geo, rawBody, local) = await (
+      geoFuture,
+      rawOverpassFuture,
+      localFuture,
+    ).wait;
     final resolvedCountry = (countryCode ?? geo.country).toUpperCase();
     final resolvedPlace = placeLabel ?? geo.place;
     final resolvedRegion = region ?? geo.region;
@@ -742,6 +792,8 @@ class NearbyStoresService {
     if (stores.isEmpty) {
       stores = fallbackStoresForArea(resolvedCountry, resolvedRegion);
     }
+    // Tiendas propias que la gente ha puesto en el mapa (verdulerías…).
+    if (local.isNotEmpty) stores = [...stores, ...local];
 
     final result = NearbyStoresResult(
       placeLabel: resolvedPlace,

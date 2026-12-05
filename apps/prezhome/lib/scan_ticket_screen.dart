@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:intl/intl.dart';
 
 import 'package:flutter/material.dart';
+import 'services/local_stores.dart';
 import 'services/ready_learning.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -411,7 +412,18 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
         debugPrint('No se pudo tachar de la lista: $e');
       }
 
+      // 5b. Tienda que no es una cadena (Carnicería Paco…): a tus tiendas,
+      //     para que sus precios cuenten al comparar. Secundario.
+      final newStore = await LocalStoresService(
+        _client,
+      ).addFromTicket(homeId as String, _merchantController.text);
+
       if (!mounted) return;
+      if (newStore != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l.stkNewStore(newStore))),
+        );
+      }
       if (crossed > 0) {
         ScaffoldMessenger.of(
           context,
@@ -421,7 +433,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
       await ReadyLearning.offer(
         context,
         _client,
-        homeId: homeId as String,
+        homeId: homeId,
         bought: [
           for (final it in _items)
             if (it.name.text.trim().isNotEmpty) it.name.text.trim(),

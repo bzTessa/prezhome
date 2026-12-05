@@ -4193,5 +4193,28 @@
   },
   "warmInList": "en la lista",
   "warmAllDone": "todo al día",
-  "warmTapToPlan": "Toca para planificar"
+  "warmTapToPlan": "Toca para planificar",
+  "hhOwnStores": "Tus tiendas de barrio",
+  "hhOwnStoresHint": "Verdulería, carnicería, mercado… Si escaneas un ticket de una tienda nueva, se añade sola.",
+  "hhOwnStoreName": "Nombre (p. ej. Frutería Mari)",
+  "hhOwnStoreAdd": "Añadir",
+  "lsTitle": "Ficha de la tienda",
+  "lsAddress": "Dirección",
+  "lsFindAddress": "Buscar dirección",
+  "lsHere": "Estoy aquí",
+  "lsOpenMaps": "Ver en Maps",
+  "lsShared": "Que salga a quien busque súpers cerca",
+  "lsSharedHint": "Solo se ve el nombre de la tienda y dónde está. Nunca tus precios ni quién la añadió.",
+  "lsOnMap": "En el mapa",
+  "lsNoPlace": "Aún sin ubicación",
+  "lsNotFound": "No encontramos esa dirección",
+  "lsRemove": "Quitar tienda",
+  "stkNewStore": "«{name}» añadida a tus tiendas",
+  "@stkNewStore": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
