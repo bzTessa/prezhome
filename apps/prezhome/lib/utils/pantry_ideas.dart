@@ -130,6 +130,17 @@ String productKey(String name) {
 /// "Tomate" y "Tomate frito" no)? Más estricto que [pantryNameMatches].
 bool sameProduct(String a, String b) => productKey(a) == productKey(b);
 
+/// ¿[a] y [b] tienen las mismas palabras salvo singular/plural ("Huevo" y
+/// "huevos" sí; "Leche entera" y "Leche" no)?
+bool sameWords(String a, String b) {
+  final wa = _significantWords(a), wb = _significantWords(b);
+  if (wa.isEmpty || wb.isEmpty) {
+    return CategoryIcons.normalize(a.trim()) ==
+        CategoryIcons.normalize(b.trim());
+  }
+  return wa.length == wb.length && wa.containsAll(wb);
+}
+
 /// Palabras que identifican el alimento, en singular aproximado
 /// ("tomates" → "tomate"), sin conectores ni medidas.
 Set<String> _significantWords(String name) {
