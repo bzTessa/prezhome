@@ -4204,7 +4204,7 @@
   "lsHere": "Estoy aquí",
   "lsOpenMaps": "Ver en Maps",
   "lsShared": "Que salga a quien busque súpers cerca",
-  "lsSharedHint": "Solo se ve el nombre de la tienda y dónde está. Nunca tus precios ni quién la añadió.",
+  "lsSharedHint": "Se ven el nombre y dónde está, nunca quién la añadió. Si compartes precios, sus tickets ayudan a otros (siempre anónimos).",
   "lsOnMap": "En el mapa",
   "lsNoPlace": "Aún sin ubicación",
   "lsNotFound": "No encontramos esa dirección",
@@ -4216,5 +4216,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "hhSharePrices": "Compartir precios de mis tickets",
+  "hhSharePricesHint": "Ayuda a que todos tengan precios al día, también de tiendas de barrio. Es anónimo: solo se usa la media cuando 3 o más casas compran lo mismo."
 }

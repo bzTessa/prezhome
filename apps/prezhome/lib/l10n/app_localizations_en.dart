@@ -6569,7 +6569,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lsSharedHint =>
-      'Only the shop\'s name and location are shown. Never your prices or who added it.';
+      'Only the name and location are shown, never who added it. If you share prices, its receipts help others (always anonymous).';
 
   @override
   String get lsOnMap => 'On the map';
@@ -6587,4 +6587,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String stkNewStore(String name) {
     return '“$name” added to your shops';
   }
+
+  @override
+  String get hhSharePrices => 'Share prices from my receipts';
+
+  @override
+  String get hhSharePricesHint =>
+      'Helps everyone have up-to-date prices, local shops included. It\'s anonymous: only the average is used when 3 or more homes buy the same thing.';
 }
