@@ -31,11 +31,11 @@ from mercadona_sync import save
 from open_prices_sync import normalize
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (PrezHome; prezhomeapp@gmail.com)"}
-WORKERS = 4
+WORKERS = 6
 MIN_PRODUCTS = 500
 
-# súper -> (índice de sitemaps, regex de fichas a leer). Solo los sitemaps de
-# producto ("-product") y, si la URL lo dice, solo secciones de súper.
+# súper -> (índice o sitemap, regex de fichas a leer). Si el índice tiene
+# sitemaps "-product", solo se leen esos; si es un urlset directo, se filtra.
 STORES = {
     "ahorramas": (
         "https://www.ahorramas.com/sitemap_index.xml",
@@ -53,6 +53,18 @@ STORES = {
         "https://www.auchan.pt/sitemap_index.xml",
         r"/pt/(alimentacao|bebidas-e-garrafeira|produtos-frescos|"
         r"limpeza-e-cuidados-do-lar|biologicos-e-alternativas)/",
+    ),
+    "carrefour_it": (
+        "https://www.carrefour.it/sitemap_index.xml",
+        r"^https://www\.carrefour\.it/p/.+\.html$",
+    ),
+    "coop_it": (
+        "https://www.easycoop.com/sitemap/sitemap.xml",
+        r"^https://www\.easycoop\.com/.+-\d{5,}\.html$",
+    ),
+    "konzum": (
+        "https://www.konzum.hr/sitemap_products.xml",
+        r"^https://www\.konzum\.hr/web/products/",
     ),
 }
 
@@ -72,15 +84,20 @@ def _locs(xml: str) -> list[str]:
 
 def product_urls(index: str, pattern: str) -> list[str]:
     host = re.match(r"https://[^/]+", index).group(0)
-    robots = urllib.robotparser.RobotFileParser(f"{host}/robots.txt")
-    robots.read()
-    urls = [
-        u
-        for sitemap in _locs(_get(index))
-        if "-product" in sitemap
-        for u in _locs(_get(sitemap))
-        if re.search(pattern, u)
-    ]
+    robots = urllib.robotparser.RobotFileParser()
+    robots.parse(_get(f"{host}/robots.txt").splitlines())
+    xml = _get(index)
+    if "<sitemapindex" in xml:
+        sitemaps = _locs(xml)
+        prod_sitemaps = [s for s in sitemaps if "-product" in s]
+        urls = [
+            u
+            for sitemap in (prod_sitemaps or sitemaps)
+            for u in _locs(_get(sitemap))
+            if re.search(pattern, u)
+        ]
+    else:
+        urls = [u for u in _locs(xml) if re.search(pattern, u)]
     return [u for u in dict.fromkeys(urls) if robots.can_fetch(HEADERS["User-Agent"], u)]
 
 
@@ -135,6 +152,13 @@ def unit_price_of(page: str) -> tuple[float, str] | None:
             m = re.search(
                 r'auc-measures--price-per-unit"[^>]*>\s*([\d.,]+)\s*(?:&euro;|€)\s*/\s*([^<\n]+)',
                 page,
+            ) or re.search(
+                r'Cijena za j\.m\.:\s*<strong>\s*([\d.,]+)\s*(?:&euro;|€)\s*/\s*([^<\n]+)',
+                page,
+            ) or re.search(
+                r'(?<![\d.,])([\d.,]+)\s*(?:&euro;|€)\s*/\s*(kg|l|lt|pz|kom|100\s*g|100\s*ml)\b',
+                page,
+                re.I,
             )
             if not m:
                 return None

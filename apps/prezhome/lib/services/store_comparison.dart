@@ -230,6 +230,8 @@ const Set<String> _storeBrandTokens = {
   'hiperdino',
   'condis',
   'caprabo',
+  'bonpreu',
+  'esclat',
   'lidl',
   'rewe',
   'continente',

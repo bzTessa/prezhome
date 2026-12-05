@@ -15,7 +15,7 @@ _TRANSIENT_HTTP = {429, 502, 503, 504}
 _RETRY_DELAYS = (2, 5, 12)
 
 _KG_UNITS = {"kg", "kilo", "kilos", "el kilo", "1 kg", "1 kilo"}
-_L_UNITS = {"l", "l.", "litro", "litros", "el litro", "1 l", "1 litro"}
+_L_UNITS = {"l", "l.", "lt", "litro", "litros", "el litro", "1 l", "1 litro"}
 _UD_UNITS = {
     "ud",
     "uds",
@@ -34,6 +34,10 @@ _UD_UNITS = {
     "piezas",
     "st",
     "stuck",
+    "pz",
+    "pezzo",
+    "pezzi",
+    "kom",
 }
 _100G_UNITS = {
     "100 g",
@@ -107,7 +111,7 @@ def _canon_measure_unit(raw: str) -> str:
     u = raw.lower()
     if u.startswith("gr") or u == "g":
         return "g"
-    if u.startswith("litro") or u == "l":
+    if u.startswith("litro") or u in ("l", "lt"):
         return "l"
     return u
 
@@ -117,7 +121,7 @@ def extract_size(text: str | None) -> str | None:
     if not text:
         return None
     s = " ".join(text.split())
-    unit_pat = r"(kg|gr?s?|ml|cl|litros?|l)\b"
+    unit_pat = r"(kg|gr?s?|ml|cl|litros?|lt|l)\b"
 
     multi = re.search(
         rf"(?<![a-zA-Z0-9.,])(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*{unit_pat}",
@@ -161,7 +165,7 @@ def unit_price_from_size(
         return None
     s = size.strip().lower()
     factors = {"kg": 1.0, "g": 1000.0, "l": 1.0, "ml": 1000.0, "cl": 100.0}
-    unit_pat = r"(kg|gr?s?|ml|cl|litros?|l)\b"
+    unit_pat = r"(kg|gr?s?|ml|cl|litros?|lt|l)\b"
 
     multi = re.search(rf"(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*{unit_pat}", s)
     if multi:

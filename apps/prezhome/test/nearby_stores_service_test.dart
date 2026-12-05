@@ -234,7 +234,7 @@ void main() {
       expect(bcn.countryCode, 'ES');
       expect(bcn.source, NearbySource.overpass);
       expect(bcn.storeKeys, ['condis', 'mercadona', 'alcampo']);
-      expect(bcn.catalogKeys, ['condis', 'mercadona']);
+      expect(bcn.catalogKeys, ['condis', 'mercadona', 'alcampo']);
 
       final pt = await service.findNearCoordinates(38.7223, -9.1393);
       expect(pt.placeLabel, 'Lisboa');
@@ -374,7 +374,7 @@ void main() {
         expect(radii.length, 2);
         expect(radii.first, contains('around:5000,'));
         expect(radii.last, contains('around:15000,'));
-        expect(res.storeKeys, ['bonarea', 'mercadona', 'consum']);
+        expect(res.storeKeys, ['bonarea', 'bonpreu', 'mercadona', 'consum']);
       },
     );
 

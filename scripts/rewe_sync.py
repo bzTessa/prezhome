@@ -21,7 +21,7 @@ from open_prices_sync import normalize
 API = "https://shop.rewe.de/api/products"
 HEADERS = {"User-Agent": "Mozilla/5.0 (PrezHome; prezhomeapp@gmail.com)"}
 STORE = "rewe"
-DEFAULT_MARKET = "4040421"
+DEFAULT_MARKET = "1356345"
 # Categorías de la tienda (sin las temáticas, que repiten productos).
 CATEGORIES = [
     "obst-gemuese", "fleisch-wurst-fisch", "kaese-eier-molkerei",
