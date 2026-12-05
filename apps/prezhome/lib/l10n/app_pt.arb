@@ -1651,5 +1651,21 @@
   "tskMaintInDays": "{days, plural, =0{É hoje} =1{É amanhã} other{Daqui a {days} dias}}",
   "warmInList": "na lista",
   "warmAllDone": "tudo em dia",
-  "warmTapToPlan": "Toca para planear"
+  "warmTapToPlan": "Toca para planear",
+  "stEditName": "Mudar o teu nome",
+  "stNameHint": "É assim que a tua casa te vê",
+  "stNameSaved": "Nome guardado",
+  "stSecApp": "A app",
+  "stSecAlerts": "Avisos",
+  "stSecHome": "A tua casa",
+  "stSecData": "Os teus dados",
+  "stSecAccount": "Conta",
+  "stSecHelp": "Ajuda",
+  "stLanguage": "Idioma",
+  "stLanguageAuto": "O do telemóvel",
+  "stSupport": "Escrever ao suporte",
+  "stSupportSub": "Dúvidas, erros ou ideias",
+  "stPersonalTitle": "A tua alimentação",
+  "stPrivacy": "Privacidade",
+  "stPrivacySub": "Que dados a app guarda e para quê"
 }

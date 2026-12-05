@@ -6627,4 +6627,52 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get hhSharePricesHint =>
       'Ayuda a que todos tengan precios al día, también de tiendas de barrio. Es anónimo: solo se usa la media cuando 3 o más casas compran lo mismo.';
+
+  @override
+  String get stEditName => 'Cambiar tu nombre';
+
+  @override
+  String get stNameHint => 'Así te verán en tu casa';
+
+  @override
+  String get stNameSaved => 'Nombre guardado';
+
+  @override
+  String get stSecApp => 'La app';
+
+  @override
+  String get stSecAlerts => 'Avisos';
+
+  @override
+  String get stSecHome => 'Tu casa';
+
+  @override
+  String get stSecData => 'Tus datos';
+
+  @override
+  String get stSecAccount => 'Cuenta';
+
+  @override
+  String get stSecHelp => 'Ayuda';
+
+  @override
+  String get stLanguage => 'Idioma';
+
+  @override
+  String get stLanguageAuto => 'El del móvil';
+
+  @override
+  String get stSupport => 'Escribir a soporte';
+
+  @override
+  String get stSupportSub => 'Dudas, fallos o ideas para la app';
+
+  @override
+  String get stPersonalTitle => 'Tu alimentación';
+
+  @override
+  String get stPrivacy => 'Privacidad';
+
+  @override
+  String get stPrivacySub => 'Qué datos guarda la app y para qué';
 }

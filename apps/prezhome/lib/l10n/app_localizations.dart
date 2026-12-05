@@ -10134,6 +10134,102 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ayuda a que todos tengan precios al día, también de tiendas de barrio. Es anónimo: solo se usa la media cuando 3 o más casas compran lo mismo.'**
   String get hhSharePricesHint;
+
+  /// No description provided for @stEditName.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar tu nombre'**
+  String get stEditName;
+
+  /// No description provided for @stNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Así te verán en tu casa'**
+  String get stNameHint;
+
+  /// No description provided for @stNameSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre guardado'**
+  String get stNameSaved;
+
+  /// No description provided for @stSecApp.
+  ///
+  /// In es, this message translates to:
+  /// **'La app'**
+  String get stSecApp;
+
+  /// No description provided for @stSecAlerts.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisos'**
+  String get stSecAlerts;
+
+  /// No description provided for @stSecHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu casa'**
+  String get stSecHome;
+
+  /// No description provided for @stSecData.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus datos'**
+  String get stSecData;
+
+  /// No description provided for @stSecAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta'**
+  String get stSecAccount;
+
+  /// No description provided for @stSecHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayuda'**
+  String get stSecHelp;
+
+  /// No description provided for @stLanguage.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma'**
+  String get stLanguage;
+
+  /// No description provided for @stLanguageAuto.
+  ///
+  /// In es, this message translates to:
+  /// **'El del móvil'**
+  String get stLanguageAuto;
+
+  /// No description provided for @stSupport.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribir a soporte'**
+  String get stSupport;
+
+  /// No description provided for @stSupportSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Dudas, fallos o ideas para la app'**
+  String get stSupportSub;
+
+  /// No description provided for @stPersonalTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu alimentación'**
+  String get stPersonalTitle;
+
+  /// No description provided for @stPrivacy.
+  ///
+  /// In es, this message translates to:
+  /// **'Privacidad'**
+  String get stPrivacy;
+
+  /// No description provided for @stPrivacySub.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué datos guarda la app y para qué'**
+  String get stPrivacySub;
 }
 
 class _AppLocalizationsDelegate

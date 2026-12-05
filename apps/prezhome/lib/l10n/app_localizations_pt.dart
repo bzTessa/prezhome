@@ -6628,4 +6628,52 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get hhSharePricesHint =>
       'Ayuda a que todos tengan precios al día, también de tiendas de barrio. Es anónimo: solo se usa la media cuando 3 o más casas compran lo mismo.';
+
+  @override
+  String get stEditName => 'Mudar o teu nome';
+
+  @override
+  String get stNameHint => 'É assim que a tua casa te vê';
+
+  @override
+  String get stNameSaved => 'Nome guardado';
+
+  @override
+  String get stSecApp => 'A app';
+
+  @override
+  String get stSecAlerts => 'Avisos';
+
+  @override
+  String get stSecHome => 'A tua casa';
+
+  @override
+  String get stSecData => 'Os teus dados';
+
+  @override
+  String get stSecAccount => 'Conta';
+
+  @override
+  String get stSecHelp => 'Ajuda';
+
+  @override
+  String get stLanguage => 'Idioma';
+
+  @override
+  String get stLanguageAuto => 'O do telemóvel';
+
+  @override
+  String get stSupport => 'Escrever ao suporte';
+
+  @override
+  String get stSupportSub => 'Dúvidas, erros ou ideias';
+
+  @override
+  String get stPersonalTitle => 'A tua alimentação';
+
+  @override
+  String get stPrivacy => 'Privacidade';
+
+  @override
+  String get stPrivacySub => 'Que dados a app guarda e para quê';
 }

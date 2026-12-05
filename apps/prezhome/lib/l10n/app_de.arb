@@ -1651,5 +1651,21 @@
   "tskMaintInDays": "{days, plural, =0{Heute fällig} =1{Morgen fällig} other{In {days} Tagen fällig}}",
   "warmInList": "auf der Liste",
   "warmAllDone": "alles erledigt",
-  "warmTapToPlan": "Tippen zum Planen"
+  "warmTapToPlan": "Tippen zum Planen",
+  "stEditName": "Namen ändern",
+  "stNameHint": "So sieht dich dein Haushalt",
+  "stNameSaved": "Name gespeichert",
+  "stSecApp": "Die App",
+  "stSecAlerts": "Benachrichtigungen",
+  "stSecHome": "Dein Zuhause",
+  "stSecData": "Deine Daten",
+  "stSecAccount": "Konto",
+  "stSecHelp": "Hilfe",
+  "stLanguage": "Sprache",
+  "stLanguageAuto": "Wie das Handy",
+  "stSupport": "Support schreiben",
+  "stSupportSub": "Fragen, Fehler oder Ideen",
+  "stPersonalTitle": "Deine Ernährung",
+  "stPrivacy": "Datenschutz",
+  "stPrivacySub": "Welche Daten die App speichert und wozu"
 }
