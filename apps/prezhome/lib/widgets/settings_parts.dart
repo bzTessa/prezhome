@@ -8,9 +8,10 @@ import '../theme/app_theme.dart';
 /// Un grupo de Ajustes: título pequeño en mayúsculas y una tarjeta de papel
 /// con sus filas.
 class SettingsGroup extends StatelessWidget {
-  const SettingsGroup({super.key, required this.title, required this.children});
+  const SettingsGroup({super.key, this.title, required this.children});
 
-  final String title;
+  /// Sin título, solo la tarjeta.
+  final String? title;
   final List<Widget> children;
 
   @override
@@ -27,18 +28,19 @@ class SettingsGroup extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(6, 0, 6, 8),
-            child: Text(
-              title.toUpperCase(),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
-                color: AppColors.inkMuted,
+          if (title != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(6, 0, 6, 8),
+              child: Text(
+                title!.toUpperCase(),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.2,
+                  color: AppColors.inkMuted,
+                ),
               ),
             ),
-          ),
           Material(
             color: AppColors.card,
             shape: RoundedRectangleBorder(

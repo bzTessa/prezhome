@@ -654,10 +654,8 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                         Expanded(
                           child: Text(
                             data.homeName!,
-                            style: TextStyle(
-                              fontSize: 22,
-                              letterSpacing: -0.4,
-                              fontWeight: FontWeight.bold,
+                            style: AppFonts.serif(
+                              fontSize: 26,
                               color: AppColors.ink,
                             ),
                           ),
@@ -689,32 +687,17 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
         const SizedBox(height: 16),
         _supermarketsCard(data),
         const SizedBox(height: 16),
-        _card(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.l.hhMembers(data.peopleCount),
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
-              ),
-              const SizedBox(height: 8),
-              ...data.members.map((m) {
+        SettingsGroup(
+          title: context.l.hhMembers(data.peopleCount),
+          children: [
+            for (final m in data.members)
+              () {
                 final displayName = (m.name != null && m.name!.isNotEmpty)
                     ? m.name!
                     : context.l.rdMember;
-                return ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: _memberAvatar(displayName),
-                  title: Text(
-                    displayName,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                  subtitle: Text(
-                    m.role == 'owner' ? context.l.hhAdmin : context.l.rdMember,
-                  ),
+                return _personRow(
+                  displayName,
+                  m.role == 'owner' ? context.l.hhAdmin : context.l.rdMember,
                   trailing: !m.isMe && data.iAmOwner
                       ? IconButton(
                           tooltip: context.l.hhRemoveFromHome,
@@ -745,56 +728,77 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                         )
                       : null,
                 );
-              }),
-              for (final p in data.people.entries)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: _memberAvatar(p.value),
-                  title: Text(
-                    p.value,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
+              }(),
+            for (final p in data.people.entries)
+              _personRow(
+                p.value,
+                context.l.hhNoAccount,
+                trailing: IconButton(
+                  tooltip: context.l.remove,
+                  icon: Icon(
+                    Icons.person_remove_outlined,
+                    color: AppColors.inkMuted,
                   ),
-                  subtitle: Text(context.l.hhNoAccount),
-                  trailing: IconButton(
-                    tooltip: context.l.remove,
-                    icon: Icon(
-                      Icons.person_remove_outlined,
-                      color: AppColors.inkMuted,
-                    ),
-                    onPressed: () => _removePerson(p.key, p.value),
-                  ),
-                ),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: () => _addPerson(data.homeId!),
-                  icon: const Icon(Icons.person_add_alt_1_outlined, size: 18),
-                  label: Text(context.l.hhAddGuestTitle),
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.woodDark,
-                  ),
+                  onPressed: () => _removePerson(p.key, p.value),
                 ),
               ),
-              const SizedBox(height: 4),
-              TextButton.icon(
-                onPressed: _leaveHome,
-                icon: const Icon(Icons.logout_rounded, size: 18),
-                label: Text(context.l.hhLeaveHome),
-                style: TextButton.styleFrom(foregroundColor: AppColors.expired),
-              ),
-            ],
-          ),
+            SettingsRow(
+              icon: Icons.person_add_alt_1_outlined,
+              title: context.l.hhAddGuestTitle,
+              onTap: () => _addPerson(data.homeId!),
+            ),
+            SettingsRow(
+              icon: Icons.logout_rounded,
+              title: context.l.hhLeaveHome,
+              danger: true,
+              onTap: _leaveHome,
+            ),
+          ],
         ),
-        const SizedBox(height: 16),
-        _card(
-          child: _settingTile(
-            icon: Icons.settings_outlined,
-            title: context.l.settingsTitle,
-            subtitle: context.l.hhSettingsSub,
-            onTap: _openSettings,
-          ),
+        SettingsGroup(
+          children: [
+            SettingsRow(
+              icon: Icons.settings_outlined,
+              title: context.l.settingsTitle,
+              subtitle: context.l.hhSettingsSub,
+              onTap: _openSettings,
+            ),
+          ],
         ),
       ],
+    );
+  }
+
+  /// Persona del hogar: inicial en un círculo, nombre y su papel.
+  Widget _personRow(String name, String role, {Widget? trailing}) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+      child: Row(
+        children: [
+          SizedBox(width: 38, height: 38, child: _memberAvatar(name)),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: TextStyle(
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.ink,
+                  ),
+                ),
+                Text(
+                  role,
+                  style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+                ),
+              ],
+            ),
+          ),
+          ?trailing,
+        ],
+      ),
     );
   }
 
@@ -1783,36 +1787,6 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
         initial,
         style: TextStyle(fontWeight: FontWeight.bold, color: fg),
       ),
-    );
-  }
-
-  /// Fila táctil de un acceso dentro de la tarjeta de hogar/ajustes.
-  Widget _settingTile({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required VoidCallback onTap,
-    Color? iconBg,
-    Color? iconFg,
-  }) {
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: Container(
-        width: 42,
-        height: 42,
-        decoration: BoxDecoration(
-          color: iconBg ?? AppColors.cream,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Icon(icon, color: iconFg ?? AppColors.woodDark),
-      ),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-      subtitle: Text(subtitle),
-      trailing: Icon(
-        Icons.chevron_right,
-        color: AppColors.inkMuted.withValues(alpha: 0.5),
-      ),
-      onTap: onTap,
     );
   }
 
