@@ -35,6 +35,7 @@ import 'theme/app_theme.dart';
 import 'widgets/post_cook_sheet.dart';
 import 'widgets/recipe_chip.dart';
 import 'widgets/recipe_image.dart';
+import 'widgets/recipe_warm_header.dart';
 import 'widgets/segmented_pill.dart';
 import 'utils/friendly_error.dart';
 import 'utils/pantry_ideas.dart';
@@ -754,6 +755,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final r = _recipe;
+    final warm = AppColors.warm;
     final steps = r.instructions == null
         ? const <String>[]
         : splitRecipeSteps(r.instructions!);
@@ -770,8 +772,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
           slivers: [
             SliverAppBar(
               pinned: true,
-              expandedHeight: 320,
-              backgroundColor: AppColors.cream,
+              expandedHeight: warm ? 380 : 320,
+              backgroundColor: warm ? AppColors.terracotta : AppColors.cream,
               surfaceTintColor: Colors.transparent,
               systemOverlayStyle: SystemUiOverlayStyle.light,
               automaticallyImplyLeading: false,
@@ -800,102 +802,117 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               ],
               flexibleSpace: FlexibleSpaceBar(
                 collapseMode: CollapseMode.parallax,
-                background: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    if (widget.heroTag != null)
-                      Hero(
-                        tag: widget.heroTag!,
-                        flightShuttleBuilder: recipeHeroFlightShuttle(
-                          r,
-                          startRadius: AppRadius.lg,
-                          endRadius: 0,
-                          cacheWidth: RecipeImage.gridCacheWidth,
-                        ),
-                        child: RecipeImage(
-                          recipe: r,
-                          height: 360,
-                          radius: 0,
-                          placeholderCacheWidth: RecipeImage.gridCacheWidth,
-                        ),
+                background: warm
+                    ? WarmRecipeHeader(
+                        title: r.title,
+                        overline: _warmOverline(r),
+                        busy: _changingPhoto,
+                        plate: _warmPlate(r),
+                        footer: _warmStats(r).isEmpty
+                            ? null
+                            : WarmRecipeStats(stats: _warmStats(r)),
                       )
-                    else
-                      RecipeImage(
-                        recipe: r,
-                        height: 360,
-                        radius: 0,
-                        placeholderCacheWidth: RecipeImage.gridCacheWidth,
-                      ),
-                    Positioned(
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      height: 110,
-                      child: IgnorePointer(
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Colors.black.withValues(alpha: 0.45),
-                                Colors.transparent,
-                              ],
+                    : Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          if (widget.heroTag != null)
+                            Hero(
+                              tag: widget.heroTag!,
+                              flightShuttleBuilder: recipeHeroFlightShuttle(
+                                r,
+                                startRadius: AppRadius.lg,
+                                endRadius: 0,
+                                cacheWidth: RecipeImage.gridCacheWidth,
+                              ),
+                              child: RecipeImage(
+                                recipe: r,
+                                height: 360,
+                                radius: 0,
+                                placeholderCacheWidth:
+                                    RecipeImage.gridCacheWidth,
+                              ),
+                            )
+                          else
+                            RecipeImage(
+                              recipe: r,
+                              height: 360,
+                              radius: 0,
+                              placeholderCacheWidth: RecipeImage.gridCacheWidth,
+                            ),
+                          Positioned(
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            height: 110,
+                            child: IgnorePointer(
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Colors.black.withValues(alpha: 0.45),
+                                      Colors.transparent,
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: -1,
-                      height: 24,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: AppColors.cream,
-                          borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(28),
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            bottom: -1,
+                            height: 24,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: AppColors.cream,
+                                borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(28),
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
+                          if (_changingPhoto)
+                            Container(
+                              color: Colors.black26,
+                              alignment: Alignment.center,
+                              child: const CircularProgressIndicator(),
+                            ),
+                        ],
                       ),
-                    ),
-                    if (_changingPhoto)
-                      Container(
-                        color: Colors.black26,
-                        alignment: Alignment.center,
-                        child: const CircularProgressIndicator(),
-                      ),
-                  ],
-                ),
               ),
             ),
             SliverToBoxAdapter(
               child: Container(
                 color: AppColors.cream,
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+                padding: EdgeInsets.fromLTRB(20, warm ? 16 : 8, 20, 32),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    // Estilo cálido: título en la banda y tres datos en
+                    // tarjetas que montan sobre su borde.
                     // Como en el concepto: una línea pequeña con el tipo,
                     // el tiempo y las calorías encima del título, en vez de
                     // las tres baldosas.
-                    if (_kicker(r) case final k?) ...[
-                      Text(
-                        k.toUpperCase(),
-                        style: AppTextStyles.label.copyWith(
-                          color: AppColors.terracottaText,
+                    if (!warm)
+                      if (_kicker(r) case final k?) ...[
+                        Text(
+                          k.toUpperCase(),
+                          style: AppTextStyles.label.copyWith(
+                            color: AppColors.terracottaText,
+                          ),
                         ),
+                        const SizedBox(height: 6),
+                      ],
+                    if (!warm)
+                      Text(
+                        r.title,
+                        style: AppTextStyles.display.copyWith(fontSize: 26),
                       ),
-                      const SizedBox(height: 6),
-                    ],
-                    Text(
-                      r.title,
-                      style: AppTextStyles.display.copyWith(fontSize: 26),
-                    ),
                     if (r.description != null &&
                         r.description!.trim().isNotEmpty) ...[
-                      const SizedBox(height: 8),
+                      SizedBox(height: warm ? 0 : 8),
                       Text(
                         r.description!,
                         style: AppTextStyles.bodyMuted.copyWith(height: 1.35),
@@ -1043,6 +1060,46 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     );
   }
 
+  /// «CENA» (el primer tipo de comida de la receta) sobre el título.
+  String? _warmOverline(Recipe r) {
+    final t = r.mealTypes.firstOrNull;
+    return t == null ? null : context.l.mealType(t);
+  }
+
+  /// El plato del círculo: la foto (con su vuelo desde la lista) o la
+  /// ilustración.
+  Widget _warmPlate(Recipe r) {
+    const size = WarmRecipeHeader.plateSize;
+    final image = RecipeImage(
+      recipe: r,
+      width: size,
+      height: size,
+      radius: 0,
+      placeholderCacheWidth: RecipeImage.gridCacheWidth,
+    );
+    if (widget.heroTag == null) return image;
+    return Hero(
+      tag: widget.heroTag!,
+      flightShuttleBuilder: recipeHeroFlightShuttle(
+        r,
+        startRadius: AppRadius.lg,
+        endRadius: size / 2,
+        cacheWidth: RecipeImage.gridCacheWidth,
+      ),
+      child: image,
+    );
+  }
+
+  /// Tiempo, kcal y coste por ración en tarjetas (lo que se sepa).
+  List<({String value, String label})> _warmStats(Recipe r) => [
+    if (r.totalTimeMinutes case final m? when m > 0)
+      (value: '$m min', label: context.l.cmTime),
+    if (r.calories case final c? when c > 0)
+      (value: '$c', label: context.l.rdKcalServing),
+    if (_cost case final c?)
+      (value: money(c.perServing), label: context.l.rdPerServingShort),
+  ];
+
   /// Tres datos clave de un vistazo: tiempo, calorías y coste por ración.
   /// "35 min · 560 kcal · 2,10 € por ración" (lo que se sepa).
   String? _kicker(Recipe r) {
@@ -1135,6 +1192,60 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         final split = splitByPantry([for (final i in ings) i.name], _pantry);
         final have = split.have.toSet();
         final missing = split.missing.toSet();
+        bool? inPantry(Ingredient ing) => _pantry.isEmpty
+            ? null
+            : have.contains(ing.name.trim())
+            ? true
+            : missing.contains(ing.name.trim())
+            ? false
+            : null;
+        if (AppColors.warm) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      _pantry.isEmpty || ings.isEmpty
+                          ? ''
+                          : split.missing.isEmpty
+                          ? context.l.rdHaveAll
+                          : context.l.rdHaveSome(
+                              have.length,
+                              have.length + split.missing.length,
+                            ),
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.inkMuted,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  WarmServingsStepper(
+                    label: _servingsText(_servingsNow),
+                    lessTooltip: context.l.less,
+                    moreTooltip: context.l.more,
+                    onLess: _servingsNow > 1
+                        ? () => setState(() => _servings = _servingsNow - 1)
+                        : null,
+                    onMore: _servingsNow < 99
+                        ? () => setState(() => _servings = _servingsNow + 1)
+                        : null,
+                  ),
+                ],
+              ),
+              _servingsHints(r),
+              const SizedBox(height: 4),
+              if (ings.isEmpty)
+                Text(context.l.rdNoIngredients, style: AppTextStyles.bodyMuted)
+              else
+                for (var i = 0; i < ings.length; i++)
+                  _warmIngredientRow(i, ings[i], inPantry: inPantry(ings[i])),
+            ],
+          );
+        }
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -1373,8 +1484,76 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     );
   }
 
+  /// Fila plana con línea debajo: «Calabacín · 2 uds» y, a la derecha, si
+  /// está en casa, en la lista o un toque para mandarlo a la compra.
+  Widget _warmIngredientRow(int i, Ingredient ing, {required bool? inPantry}) {
+    final checked = _checkedIngs.contains(i);
+    final p = _ingredientParts(ing);
+    final muted = checked ? AppColors.inkMuted : null;
+    return InkWell(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        setState(() => checked ? _checkedIngs.remove(i) : _checkedIngs.add(i));
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: AppColors.line)),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: p.name,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: muted ?? AppColors.ink,
+                      ),
+                    ),
+                    if (p.prefix.isNotEmpty)
+                      TextSpan(
+                        text: ' · ${p.prefix}',
+                        style: TextStyle(color: AppColors.inkMuted),
+                      ),
+                  ],
+                ),
+                style: TextStyle(
+                  fontSize: 16,
+                  decoration: checked ? TextDecoration.lineThrough : null,
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            if (inPantry == true)
+              _pill(context.l.rdAtHome, AppColors.sageBg, AppColors.sage)
+            else if (inPantry == false && _isInList(ing.name))
+              _pill(context.l.rdInList, AppColors.line, AppColors.inkMuted)
+            else if (inPantry == false)
+              InkWell(
+                borderRadius: BorderRadius.circular(999),
+                onTap: _addingMissing
+                    ? null
+                    : () => _addMissing([ing.name.trim()]),
+                child: _pill(
+                  context.l.rdToShopping,
+                  AppColors.terracottaBg,
+                  AppColors.terracottaText,
+                  icon: Icons.add_rounded,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _pill(String text, Color bg, Color fg, {IconData? icon}) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    padding: AppColors.warm
+        ? const EdgeInsets.symmetric(horizontal: 12, vertical: 6)
+        : const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(
       color: bg,
       borderRadius: BorderRadius.circular(999),
@@ -1581,7 +1760,124 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   }
 
   /// Barra fija de abajo: paso a paso + acceso directo "Ya lo cociné".
+  Future<void> _startCook(Recipe r, List<String> steps) async {
+    final ings = await _ingredientsFuture;
+    if (!mounted) return;
+    final done = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => CookModeScreen(
+          title: r.title,
+          steps: [for (final s in steps) CookStep.fromText(s)],
+          ingredients: [for (final i in ings) _ingredientLine(i)],
+        ),
+      ),
+    );
+    if (done == true && mounted) await _finishCooking();
+  }
+
+  /// Estilo cálido: a la izquierda, mandar lo que falta a la compra (o
+  /// «Hecho» si no falta nada); a la derecha, «Cocinar» en tinta.
+  Widget _warmCookBar(Recipe r, List<String> steps) {
+    final cooks = steps.isNotEmpty && r.needsCooking;
+    final pill = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(999),
+    );
+    const text = TextStyle(fontSize: 16, fontWeight: FontWeight.w700);
+    return ColoredBox(
+      color: AppColors.cream,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
+          child: FutureBuilder<List<Ingredient>>(
+            future: _ingredientsFuture,
+            builder: (context, snap) {
+              final ings = snap.data ?? const <Ingredient>[];
+              final toAdd = _pantry.isEmpty
+                  ? const <String>[]
+                  : [
+                      for (final m in splitByPantry([
+                        for (final i in ings) i.name,
+                      ], _pantry).missing)
+                        if (!_isInList(m)) m,
+                    ];
+              final left = toAdd.isNotEmpty
+                  ? OutlinedButton(
+                      onPressed: _addingMissing
+                          ? null
+                          : () => _addMissing(toAdd),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.ink,
+                        backgroundColor: AppColors.card,
+                        side: BorderSide(color: AppColors.cardEdge, width: 1.2),
+                        shape: pill,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        textStyle: text,
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(context.l.rdAddNToShop(toAdd.length)),
+                      ),
+                    )
+                  : OutlinedButton.icon(
+                      onPressed: _finishCooking,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.ink,
+                        backgroundColor: AppColors.card,
+                        side: BorderSide(color: AppColors.cardEdge, width: 1.2),
+                        shape: pill,
+                        textStyle: text,
+                      ),
+                      icon: const Icon(Icons.check_rounded, size: 20),
+                      label: Text(
+                        cooks ? context.l.rdCookedShort : context.l.kindDone,
+                      ),
+                    );
+              return Row(
+                children: [
+                  Expanded(child: SizedBox(height: 56, child: left)),
+                  if (cooks) ...[
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: SizedBox(
+                        height: 56,
+                        child: FilledButton(
+                          onPressed: () => _startCook(r, steps),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppColors.ink,
+                            foregroundColor: AppColors.card,
+                            shape: pill,
+                            textStyle: text,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  context.l.rdCook,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              const Icon(Icons.arrow_forward_rounded, size: 20),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _cookBar(Recipe r, List<String> steps) {
+    if (AppColors.warm) return _warmCookBar(r, steps);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.cream,
@@ -1623,24 +1919,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       child: SizedBox(
                         height: 56,
                         child: FilledButton.icon(
-                          onPressed: () async {
-                            final ings = await _ingredientsFuture;
-                            if (!mounted) return;
-                            final done = await Navigator.of(context).push<bool>(
-                              MaterialPageRoute(
-                                builder: (_) => CookModeScreen(
-                                  title: r.title,
-                                  steps: [
-                                    for (final s in steps) CookStep.fromText(s),
-                                  ],
-                                  ingredients: [
-                                    for (final i in ings) _ingredientLine(i),
-                                  ],
-                                ),
-                              ),
-                            );
-                            if (done == true && mounted) await _finishCooking();
-                          },
+                          onPressed: () => _startCook(r, steps),
                           style: FilledButton.styleFrom(
                             backgroundColor: AppColors.terracotta,
                             foregroundColor: AppColors.onTerracotta,

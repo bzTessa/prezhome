@@ -1201,6 +1201,15 @@
       }
     }
   },
+  "rdCook": "Cocinar",
+  "rdAddNToShop": "Añadir {count} a la compra",
+  "@rdAddNToShop": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "rdAtHome": "En casa",
   "rdLacking": "Falta",
   "rdNoSteps": "Esta receta no tiene pasos. Puedes añadirlos editándola.",

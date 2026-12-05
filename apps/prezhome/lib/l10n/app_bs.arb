@@ -471,6 +471,8 @@
   "rdHaveAll": "Imaš sve kod kuće",
   "rdHaveSome": "Imaš {have} od {total} kod kuće",
   "rdMissing": "Nedostaje {count}",
+  "rdCook": "Kuhaj",
+  "rdAddNToShop": "Dodaj {count} u kupovinu",
   "rdAtHome": "Kod kuće",
   "rdLacking": "Nedostaje",
   "rdNoSteps": "Ovaj recept nema koraka. Možeš ih dodati uređivanjem.",

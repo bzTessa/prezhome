@@ -26,8 +26,9 @@ void main() {
         ),
       ),
     );
-    expect(find.text('LUN'), findsOneWidget);
-    expect(find.text('DOM'), findsOneWidget);
+    // Estilo cálido (el de serie): una letra por día.
+    expect(find.text('L'), findsOneWidget);
+    expect(find.text('D'), findsOneWidget);
     await tester.tap(find.text('17'));
     expect(picked, 5);
     expect(tester.takeException(), isNull);

@@ -38,6 +38,7 @@ import 'widgets/animations/press_scale.dart';
 import 'widgets/miau_character.dart';
 import 'widgets/tactile_button.dart';
 import 'widgets/plan/plan_parts.dart';
+import 'widgets/plan/warm_plan_parts.dart';
 import 'utils/meal_states.dart';
 import 'utils/recipe_browse.dart';
 import 'widgets/recipe_category_chips.dart';
@@ -978,6 +979,14 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               title: Text(context.l.planChangeRecipe),
               onTap: () => Navigator.of(ctx).pop('change'),
             ),
+            // En el estilo cálido «Añadir otro plato» vive aquí, no en cada
+            // tarjeta.
+            if (AppColors.warm && !e.skipped && !extra)
+              ListTile(
+                leading: Icon(Icons.add_rounded, color: AppColors.woodDark),
+                title: Text(context.l.planAddDish),
+                onTap: () => Navigator.of(ctx).pop('dish'),
+              ),
             if (data.members.length > 1 && !e.skipped && !extra)
               ListTile(
                 leading: Icon(
@@ -1029,6 +1038,9 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
     switch (action) {
       case 'change':
         await _changeRecipe(data, e);
+        break;
+      case 'dish':
+        await _addDish(data, e);
         break;
       case 'who':
         await _chooseDiners(data, e);
@@ -2353,7 +2365,11 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               final recipe = e == null ? null : data.recipesById[e.recipeId];
               final ready = e == null ? null : data.readyById[e.readyMealId];
               // La que toca cocinar va en grande, con el plato a la vista.
-              final big = state == MealSlotState.next;
+              // En el estilo cálido todas llevan el plato en un círculo.
+              final warm = AppColors.warm;
+              final big = !warm && state == MealSlotState.next;
+              final px = warm ? 56.0 : (big ? 120.0 : 78.0);
+              final rad = warm ? 28.0 : (big ? 60.0 : 16.0);
               return MealSlotCard(
                 mealType: t,
                 state: state,
@@ -2363,16 +2379,16 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                 image: recipe != null
                     ? RecipeImage(
                         recipe: recipe,
-                        width: big ? 120 : 78,
-                        height: big ? 120 : 78,
-                        radius: big ? 60 : 16,
+                        width: px,
+                        height: px,
+                        radius: rad,
                       )
                     : ready != null
                     ? FoodImage(
                         name: ready.name,
                         imageUrl: ready.imageUrl,
-                        size: big ? 120 : 78,
-                        radius: big ? 60 : 16,
+                        size: px,
+                        radius: rad,
                       )
                     : null,
                 detail: e == null
@@ -2385,6 +2401,8 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                           color: AppColors.inkMuted,
                         ),
                       )
+                    : warm && recipe != null
+                    ? _warmDetail(data, e, recipe)
                     : _servingsLine(data, e),
                 leftover:
                     data.isAlternate &&
@@ -2405,7 +2423,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                       onRemove: () => _removeEntry(x, _dishTitle(data, x)),
                     ),
                 ],
-                onAddDish: e == null || e.skipped
+                onAddDish: e == null || e.skipped || warm
                     ? null
                     : () => _addDish(data, e),
                 onTap: e == null
@@ -2422,11 +2440,13 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
         const SizedBox(height: 12),
         Text(
           context.l.thisWeek,
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w900,
-            color: AppColors.ink,
-          ),
+          style: AppColors.warm
+              ? AppTextStyles.headline
+              : TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.ink,
+                ),
         ),
         const SizedBox(height: 12),
         _energyCard(),
@@ -2624,31 +2644,41 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
   /// prefs.isModuleEnabled(HomeModule.batchCooking). En este paso no se toca
   /// main_shell.dart para evitar colisión con el Paso 2.
   Widget _cookModeCard(_PlanData data) {
-    return PressScale(
-      onTap: () {
-        // Con plan de cocción se cocina lo del próximo día de tanda, con su
-        // reparto en tápers; si no, todo lo planificado de la semana.
-        final today = DateUtils.dateOnly(DateTime.now());
-        final day = data.isMealPrep
-            ? _buildMealPrepPlan(
-                data,
-              ).cookingDays.where((d) => !d.date.isBefore(today)).firstOrNull
-            : null;
-        final ids = day?.batches.map((b) => b.recipeId).toSet();
-        final recipes = [
-          for (final r in _plannedRecipes(data))
-            if (ids == null || ids.contains(r.id)) r,
-        ];
-        Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => BatchPrepTimelineScreen(
-              recipes: recipes,
-              batches: day?.batches ?? const [],
-              cookDay: day?.date,
-            ),
+    void open() {
+      // Con plan de cocción se cocina lo del próximo día de tanda, con su
+      // reparto en tápers; si no, todo lo planificado de la semana.
+      final today = DateUtils.dateOnly(DateTime.now());
+      final day = data.isMealPrep
+          ? _buildMealPrepPlan(
+              data,
+            ).cookingDays.where((d) => !d.date.isBefore(today)).firstOrNull
+          : null;
+      final ids = day?.batches.map((b) => b.recipeId).toSet();
+      final recipes = [
+        for (final r in _plannedRecipes(data))
+          if (ids == null || ids.contains(r.id)) r,
+      ];
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => BatchPrepTimelineScreen(
+            recipes: recipes,
+            batches: day?.batches ?? const [],
+            cookDay: day?.date,
           ),
-        );
-      },
+        ),
+      );
+    }
+
+    if (AppColors.warm) {
+      return WarmPlanPanel(
+        title: context.l.planCookMode,
+        subtitle: context.l.planCookWeek,
+        action: context.l.view,
+        onTap: open,
+      );
+    }
+    return PressScale(
+      onTap: open,
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: AppTheme.cardDecoration(radius: 20),
@@ -2969,6 +2999,30 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
 
   /// Línea de raciones por comida: "4 raciones: tú, Pablo". Si no hay miembros
   /// del hogar cargados, no mostramos nada.
+  /// Estilo cálido: «25 min · 210 kcal» y, debajo, quién come.
+  Widget _warmDetail(_PlanData data, MealPlanEntry e, Recipe recipe) {
+    final meta = [
+      if (recipe.totalTimeMinutes case final m? when m > 0) '$m min',
+      if (recipe.calories case final c? when c > 0) '$c kcal',
+    ].join(' · ');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (meta.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 3),
+            child: Text(
+              meta,
+              style: AppTextStyles.numeric(
+                TextStyle(fontSize: 14, color: AppColors.inkMuted),
+              ),
+            ),
+          ),
+        _servingsLine(data, e),
+      ],
+    );
+  }
+
   Widget _servingsLine(_PlanData data, MealPlanEntry e) {
     // Fuente de verdad: el nº de raciones PERSISTIDO en la entrada (e.servings),
     // que es el mismo que usa la logística de meal prep. Así la etiqueta visible

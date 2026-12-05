@@ -471,6 +471,8 @@
   "rdHaveAll": "Hai tutto in casa",
   "rdHaveSome": "Hai {have} su {total} in casa",
   "rdMissing": "Ne mancano {count}",
+  "rdCook": "Cucina",
+  "rdAddNToShop": "Aggiungi {count} alla spesa",
   "rdAtHome": "In casa",
   "rdLacking": "Manca",
   "rdNoSteps": "Questa ricetta non ha passaggi. Puoi aggiungerli modificandola.",
