@@ -24,6 +24,10 @@ class ThemePreference {
   static final look = ValueNotifier<AppLook>(AppLook.calida);
   static const _lookKey = 'app_look';
 
+  /// Idioma elegido en Ajustes ('es', 'en'...); null = el del móvil.
+  static final language = ValueNotifier<String?>(null);
+  static const _languageKey = 'language';
+
   static Future<void> load() async {
     try {
       final v = await _store.read(_key);
@@ -38,6 +42,17 @@ class ThemePreference {
         (m) => m.name == v,
         orElse: () => AppLook.calida,
       );
+    } catch (_) {}
+    try {
+      final v = await _store.read(_languageKey);
+      language.value = v != null && v.isNotEmpty ? v : null;
+    } catch (_) {}
+  }
+
+  static Future<void> setLanguage(String? code) async {
+    language.value = code;
+    try {
+      await _store.write(_languageKey, code ?? '');
     } catch (_) {}
   }
 

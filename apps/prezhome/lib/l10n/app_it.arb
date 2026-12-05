@@ -1651,5 +1651,19 @@
   "tskMaintInDays": "{days, plural, =0{Tocca oggi} =1{Tocca domani} other{Tra {days} giorni}}",
   "warmInList": "in lista",
   "warmAllDone": "tutto fatto",
-  "warmTapToPlan": "Tocca per pianificare"
+  "warmTapToPlan": "Tocca per pianificare",
+  "stEditName": "Cambia il tuo nome",
+  "stNameHint": "Così ti vedranno in casa",
+  "stNameSaved": "Nome salvato",
+  "stSecApp": "L’app",
+  "stSecAlerts": "Notifiche",
+  "stSecHome": "La tua casa",
+  "stSecData": "I tuoi dati",
+  "stSecAccount": "Account",
+  "stSecHelp": "Aiuto",
+  "stLanguage": "Lingua",
+  "stLanguageAuto": "Quella del telefono",
+  "stSupport": "Scrivi al supporto",
+  "stSupportSub": "Dubbi, errori o idee",
+  "stPersonalTitle": "La tua alimentazione"
 }

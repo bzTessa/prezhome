@@ -1669,5 +1669,19 @@
   "lsRemove": "Remove shop",
   "stkNewStore": "“{name}” added to your shops",
   "hhSharePrices": "Share prices from my receipts",
-  "hhSharePricesHint": "Helps everyone have up-to-date prices, local shops included. It's anonymous: only the average is used when 3 or more homes buy the same thing."
+  "hhSharePricesHint": "Helps everyone have up-to-date prices, local shops included. It's anonymous: only the average is used when 3 or more homes buy the same thing.",
+  "stEditName": "Change your name",
+  "stNameHint": "How your household will see you",
+  "stNameSaved": "Name saved",
+  "stSecApp": "The app",
+  "stSecAlerts": "Notifications",
+  "stSecHome": "Your home",
+  "stSecData": "Your data",
+  "stSecAccount": "Account",
+  "stSecHelp": "Help",
+  "stLanguage": "Language",
+  "stLanguageAuto": "Phone language",
+  "stSupport": "Contact support",
+  "stSupportSub": "Questions, bugs or ideas for the app",
+  "stPersonalTitle": "Your eating"
 }

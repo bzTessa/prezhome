@@ -6651,4 +6651,46 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get hhSharePricesHint =>
       'Ayuda a que todos tengan precios al día, también de tiendas de barrio. Es anónimo: solo se usa la media cuando 3 o más casas compran lo mismo.';
+
+  @override
+  String get stEditName => 'Changer ton prénom';
+
+  @override
+  String get stNameHint => 'C’est ainsi que ton foyer te verra';
+
+  @override
+  String get stNameSaved => 'Prénom enregistré';
+
+  @override
+  String get stSecApp => 'L’appli';
+
+  @override
+  String get stSecAlerts => 'Notifications';
+
+  @override
+  String get stSecHome => 'Ton foyer';
+
+  @override
+  String get stSecData => 'Tes données';
+
+  @override
+  String get stSecAccount => 'Compte';
+
+  @override
+  String get stSecHelp => 'Aide';
+
+  @override
+  String get stLanguage => 'Langue';
+
+  @override
+  String get stLanguageAuto => 'Celle du téléphone';
+
+  @override
+  String get stSupport => 'Écrire au support';
+
+  @override
+  String get stSupportSub => 'Questions, bugs ou idées';
+
+  @override
+  String get stPersonalTitle => 'Ton alimentation';
 }

@@ -1651,5 +1651,19 @@
   "tskMaintInDays": "{days, plural, =0{Danas} =1{Sutra} few{Za {days} dana} other{Za {days} dana}}",
   "warmInList": "na listi",
   "warmAllDone": "sve urađeno",
-  "warmTapToPlan": "Dodirni za planiranje"
+  "warmTapToPlan": "Dodirni za planiranje",
+  "stEditName": "Promijeni ime",
+  "stNameHint": "Ovako će te vidjeti ukućani",
+  "stNameSaved": "Ime sačuvano",
+  "stSecApp": "Aplikacija",
+  "stSecAlerts": "Obavijesti",
+  "stSecHome": "Tvoj dom",
+  "stSecData": "Tvoji podaci",
+  "stSecAccount": "Račun",
+  "stSecHelp": "Pomoć",
+  "stLanguage": "Jezik",
+  "stLanguageAuto": "Jezik telefona",
+  "stSupport": "Piši podršci",
+  "stSupportSub": "Pitanja, greške ili ideje",
+  "stPersonalTitle": "Tvoja prehrana"
 }

@@ -4227,5 +4227,19 @@
     }
   },
   "hhSharePrices": "Compartir precios de mis tickets",
-  "hhSharePricesHint": "Ayuda a que todos tengan precios al día, también de tiendas de barrio. Es anónimo: solo se usa la media cuando 3 o más casas compran lo mismo."
+  "hhSharePricesHint": "Ayuda a que todos tengan precios al día, también de tiendas de barrio. Es anónimo: solo se usa la media cuando 3 o más casas compran lo mismo.",
+  "stEditName": "Cambiar tu nombre",
+  "stNameHint": "Así te verán en tu casa",
+  "stNameSaved": "Nombre guardado",
+  "stSecApp": "La app",
+  "stSecAlerts": "Avisos",
+  "stSecHome": "Tu casa",
+  "stSecData": "Tus datos",
+  "stSecAccount": "Cuenta",
+  "stSecHelp": "Ayuda",
+  "stLanguage": "Idioma",
+  "stLanguageAuto": "El del móvil",
+  "stSupport": "Escribir a soporte",
+  "stSupportSub": "Dudas, fallos o ideas para la app",
+  "stPersonalTitle": "Tu alimentación"
 }
