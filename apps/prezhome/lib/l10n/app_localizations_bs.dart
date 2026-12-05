@@ -6450,4 +6450,13 @@ class AppLocalizationsBs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get warmInList => 'na listi';
+
+  @override
+  String get warmAllDone => 'sve urađeno';
+
+  @override
+  String get warmTapToPlan => 'Dodirni za planiranje';
 }

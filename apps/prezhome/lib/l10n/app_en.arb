@@ -1646,5 +1646,8 @@
   "tskSplitUneven": "A bit uneven",
   "tskSplitCount": "{name} · {count, plural, =1{1 task} other{{count} tasks}}",
   "tskDoneOf": "{done} of {total} done",
-  "tskMaintInDays": "{days, plural, =0{Due today} =1{Due tomorrow} other{Due in {days} days}}"
+  "tskMaintInDays": "{days, plural, =0{Due today} =1{Due tomorrow} other{Due in {days} days}}",
+  "warmInList": "on the list",
+  "warmAllDone": "all done",
+  "warmTapToPlan": "Tap to plan"
 }

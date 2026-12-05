@@ -4190,5 +4190,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "warmInList": "en la lista",
+  "warmAllDone": "todo al día",
+  "warmTapToPlan": "Toca para planificar"
 }

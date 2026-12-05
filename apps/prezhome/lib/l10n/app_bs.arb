@@ -1646,5 +1646,8 @@
   "tskSplitUneven": "Malo neravnomjerno",
   "tskSplitCount": "{name} · {count, plural, =1{1 zadatak} few{{count} zadatka} other{{count} zadataka}}",
   "tskDoneOf": "{done} od {total} gotovo",
-  "tskMaintInDays": "{days, plural, =0{Danas} =1{Sutra} few{Za {days} dana} other{Za {days} dana}}"
+  "tskMaintInDays": "{days, plural, =0{Danas} =1{Sutra} few{Za {days} dana} other{Za {days} dana}}",
+  "warmInList": "na listi",
+  "warmAllDone": "sve urađeno",
+  "warmTapToPlan": "Dodirni za planiranje"
 }

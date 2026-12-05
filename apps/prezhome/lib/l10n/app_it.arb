@@ -1646,5 +1646,8 @@
   "tskSplitUneven": "Un po' squilibrato",
   "tskSplitCount": "{name} · {count, plural, =1{1 compito} other{{count} compiti}}",
   "tskDoneOf": "{done} su {total} fatti",
-  "tskMaintInDays": "{days, plural, =0{Tocca oggi} =1{Tocca domani} other{Tra {days} giorni}}"
+  "tskMaintInDays": "{days, plural, =0{Tocca oggi} =1{Tocca domani} other{Tra {days} giorni}}",
+  "warmInList": "in lista",
+  "warmAllDone": "tutto fatto",
+  "warmTapToPlan": "Tocca per pianificare"
 }

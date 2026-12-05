@@ -304,58 +304,41 @@ class _Tile extends StatelessWidget {
     };
     return Material(
       color: bg,
-      borderRadius: BorderRadius.circular(22),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: fg.withValues(alpha: dk ? 0.22 : 0.14)),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: d.onTap,
-        child: Stack(
-          children: [
-            if (d.image != null)
-              Positioned(
-                right: -6,
-                bottom: -6,
-                child: ExcludeSemantics(
-                  child: Opacity(
-                    opacity: dk ? 0.85 : 1,
-                    child: Image.asset(
-                      d.image!,
-                      width: 76,
-                      height: 76,
-                      fit: BoxFit.contain,
-                      cacheWidth: 228,
-                    ),
-                  ),
-                ),
-              ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                16,
-                16,
-                16,
-                d.image != null ? 40 : 16,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      // Con dibujo, el icono sobra y el título cabe entero.
-                      if (d.icon != null && d.image == null) ...[
-                        Container(
-                          width: 30,
-                          height: 30,
-                          decoration: BoxDecoration(
-                            color: fg.withValues(alpha: 0.12),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(d.icon, size: 17, color: fg),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 150),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 12, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (d.icon != null && d.image == null) ...[
+                      Container(
+                        width: 30,
+                        height: 30,
+                        decoration: BoxDecoration(
+                          color: fg.withValues(alpha: 0.12),
+                          shape: BoxShape.circle,
                         ),
-                        const SizedBox(width: 8),
-                      ],
-                      Expanded(
+                        child: Icon(d.icon, size: 17, color: fg),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 4),
                         child: Text(
                           d.label,
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 13,
@@ -364,36 +347,56 @@ class _Tile extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
+                    ),
+                    if (d.image != null)
+                      // El dibujo entero, arriba a la derecha, sin recortar.
+                      ExcludeSemantics(
+                        child: Container(
+                          width: 58,
+                          height: 58,
+                          padding: const EdgeInsets.all(5),
+                          decoration: BoxDecoration(
+                            color: AppColors.card.withValues(
+                              alpha: dk ? 0.35 : 0.7,
+                            ),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Image.asset(
+                            d.image!,
+                            fit: BoxFit.contain,
+                            cacheWidth: 174,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  d.value,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: d.number
+                      ? AppTextStyles.numeric(
+                          AppFonts.serif(
+                            fontSize: 36,
+                            height: 1,
+                            color: AppColors.ink,
+                          ),
+                        )
+                      : AppTextStyles.title.copyWith(height: 1.25),
+                ),
+                if (d.sub != null && d.sub!.isNotEmpty) ...[
+                  const SizedBox(height: 4),
                   Text(
-                    d.value,
+                    d.sub!,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: d.number
-                        ? AppTextStyles.numeric(
-                            AppFonts.serif(
-                              fontSize: 32,
-                              height: 1,
-                              color: AppColors.ink,
-                            ),
-                          )
-                        : AppTextStyles.title.copyWith(height: 1.25),
+                    style: TextStyle(fontSize: 13, color: fg),
                   ),
-                  if (d.sub != null && d.sub!.isNotEmpty) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      d.sub!,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 13, color: fg),
-                    ),
-                  ],
                 ],
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

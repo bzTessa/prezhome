@@ -6575,4 +6575,13 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get warmInList => 'sur la liste';
+
+  @override
+  String get warmAllDone => 'tout est fait';
+
+  @override
+  String get warmTapToPlan => 'Touchez pour planifier';
 }
