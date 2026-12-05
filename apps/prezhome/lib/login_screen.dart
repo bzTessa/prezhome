@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'theme/app_theme.dart';
-import 'widgets/miau_character.dart';
 import 'widgets/tactile_button.dart';
 import 'services/native_google_sign_in.dart';
 import 'utils/friendly_error.dart';
@@ -185,7 +184,12 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const MiauCharacter(mood: MiauMood.greeting, size: 120),
+                  Image.asset(
+                    'assets/images/bienvenida_casa.png',
+                    height: 200,
+                    fit: BoxFit.contain,
+                    semanticLabel: 'PrezHome',
+                  ),
                   const SizedBox(height: 20),
                   Text(
                     _isLoginMode

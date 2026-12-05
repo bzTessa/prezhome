@@ -23,7 +23,9 @@ class Celebrate {
   ///
   /// Es seguro llamarla desde un `onPressed`/`onTap`: si no hay [Overlay] o si
   /// está activo "reducir movimiento", simplemente no hace nada.
-  static void show(BuildContext context, {double size = 120}) {
+  /// Con [image] (un asset de assets/images) se ve esa ilustración en lugar
+  /// del gato celebrando.
+  static void show(BuildContext context, {double size = 120, String? image}) {
     if (AppMotion.reduceMotionOf(context)) return;
 
     final OverlayState? overlay = Overlay.maybeOf(context);
@@ -31,8 +33,11 @@ class Celebrate {
 
     late final OverlayEntry entry;
     entry = OverlayEntry(
-      builder: (context) =>
-          _CelebrationBurst(size: size, onCompleted: () => entry.remove()),
+      builder: (context) => _CelebrationBurst(
+        size: size,
+        image: image,
+        onCompleted: () => entry.remove(),
+      ),
     );
     overlay.insert(entry);
   }
@@ -220,9 +225,14 @@ class _CheckPainter extends CustomPainter {
 /// ≤600 ms. Se destruye llamando a [onCompleted] cuando termina.
 class _CelebrationBurst extends StatefulWidget {
   final double size;
+  final String? image;
   final VoidCallback onCompleted;
 
-  const _CelebrationBurst({required this.size, required this.onCompleted});
+  const _CelebrationBurst({
+    required this.size,
+    required this.onCompleted,
+    this.image,
+  });
 
   @override
   State<_CelebrationBurst> createState() => _CelebrationBurstState();
@@ -270,11 +280,18 @@ class _CelebrationBurstState extends State<_CelebrationBurst>
           opacity: _opacity,
           child: ScaleTransition(
             scale: _scale,
-            child: MiauCharacter(
-              mood: MiauMood.celebrating,
-              size: widget.size,
-              float: false,
-            ),
+            child: widget.image != null
+                ? Image.asset(
+                    widget.image!,
+                    width: widget.size,
+                    height: widget.size,
+                    fit: BoxFit.contain,
+                  )
+                : MiauCharacter(
+                    mood: MiauMood.celebrating,
+                    size: widget.size,
+                    float: false,
+                  ),
           ),
         ),
       ),

@@ -442,7 +442,11 @@ class _TasksScreenState extends State<TasksScreen> {
         );
         if (lastOfToday) {
           HapticFeedback.heavyImpact();
-          Celebrate.show(context, size: 200);
+          Celebrate.show(
+            context,
+            size: 220,
+            image: 'assets/images/fin_tareas.png',
+          );
         }
       }
       // Hacer la compra: se tacha la lista y lo comprado va a la despensa.
@@ -1179,7 +1183,12 @@ class _TareasCelebracion extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    const MiauCharacter(mood: MiauMood.celebrating, size: 72),
+                    Image.asset(
+                      'assets/images/fin_tareas.png',
+                      width: 84,
+                      height: 84,
+                      fit: BoxFit.contain,
+                    ),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Column(

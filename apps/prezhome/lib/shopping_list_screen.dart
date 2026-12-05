@@ -41,7 +41,6 @@ import 'widgets/animations/swipe_action.dart';
 import 'widgets/food_category_icon.dart';
 import 'widgets/empty_state.dart';
 import 'widgets/food_image.dart';
-import 'widgets/miau_character.dart';
 import 'widgets/pending_sync_indicator.dart';
 import 'widgets/product_photo_menu.dart';
 import 'widgets/product_search_sheet.dart';
@@ -816,7 +815,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       await _reload();
       if (!mounted) return;
       if (!AppMotion.reduceMotionOf(context)) {
-        Celebrate.show(context);
+        Celebrate.show(
+          context,
+          size: 200,
+          image: 'assets/images/fin_despensa.png',
+        );
         setState(() => _finishConfetti = true);
       }
       ScaffoldMessenger.of(context)
@@ -3468,11 +3471,11 @@ class _CompraCelebracionState extends State<_CompraCelebracion>
     final reduceMotion = AppMotion.reduceMotionOf(context);
     final animar = widget.celebrar && !reduceMotion;
 
-    const gato = MiauCharacter(
-      mood: MiauMood.celebrating,
-      size: 78,
-      float: false,
-      interactive: true,
+    final gato = Image.asset(
+      'assets/images/fin_compra.png',
+      width: 84,
+      height: 84,
+      fit: BoxFit.contain,
     );
     final miau = animar ? ScaleTransition(scale: _scale, child: gato) : gato;
 

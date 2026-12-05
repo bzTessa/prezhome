@@ -1101,7 +1101,8 @@ class HomeTabState extends State<HomeTab> {
           label: context.l.warmToBuy,
           value: '$_pendingShopping',
           icon: Icons.shopping_basket_outlined,
-          tone: WarmTileTone.plain,
+          image: 'assets/images/vacio_compra.png',
+          tone: WarmTileTone.peach,
           onTap: widget.onNavigateToShopping,
         ),
         WarmTileData(
@@ -1115,6 +1116,7 @@ class HomeTabState extends State<HomeTab> {
                   _expiringNames.take(3).join(', '),
                   if (_expired > 0) context.l.homeExpiredShort(_expired),
                 ].join('\n'),
+          image: 'assets/images/zona_nevera.png',
           tone: WarmTileTone.terracotta,
           onTap: widget.onNavigateToDespensa,
         ),
@@ -1123,12 +1125,13 @@ class HomeTabState extends State<HomeTab> {
             label: context.l.warmTasks,
             value: '${_pendingTasks.length}',
             icon: Icons.check_circle_outline_rounded,
+            image: 'assets/images/vacio_tareas.png',
             sub: overdue > 0
                 ? context.l.warmOverdue(overdue)
                 : _doneTodayTasks.isEmpty
                 ? null
                 : context.l.warmDoneToday(_doneTodayTasks.length),
-            tone: overdue > 0 ? WarmTileTone.terracotta : WarmTileTone.sage,
+            tone: WarmTileTone.sage,
             onTap: widget.onNavigateToTasks,
           ),
         WarmTileData(
@@ -1136,7 +1139,8 @@ class HomeTabState extends State<HomeTab> {
           value: tomorrow?.title ?? context.l.warmNothingPlanned,
           icon: Icons.wb_twilight_rounded,
           number: false,
-          tone: WarmTileTone.plain,
+          image: 'assets/images/ilust_plan_semana.png',
+          tone: WarmTileTone.frost,
           onTap: _openMealPlan,
         ),
       ],
@@ -1156,6 +1160,7 @@ class HomeTabState extends State<HomeTab> {
   /// Cabecera: gato reactivo al hogar, fecha, saludo y acceso a Mi hogar y
   /// Ajustes.
   Widget _header() {
+    if (AppColors.warm) return _warmHeader();
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -1196,6 +1201,81 @@ class HomeTabState extends State<HomeTab> {
           tooltip: '${context.l.homeYourHome} · ${context.l.settingsTitle}',
           filled: true,
           onTap: _openMeMenu,
+        ),
+      ],
+    );
+  }
+
+  /// Cocina cálida: fecha y botones arriba; debajo, el saludo y una escena
+  /// dibujada que cambia con la hora (mañana, mediodía, tarde, noche y
+  /// Navidad).
+  Widget _warmHeader() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                _todayLabel().toUpperCase(),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.8,
+                  color: AppColors.inkMuted,
+                ),
+              ),
+            ),
+            _roundButton(
+              icon: Icons.search_rounded,
+              tooltip: context.l.gsTitle,
+              onTap: _openSearch,
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            _roundButton(
+              icon: Icons.person_rounded,
+              label: _initial,
+              tooltip: '${context.l.homeYourHome} · ${context.l.settingsTitle}',
+              filled: true,
+              onTap: _openMeMenu,
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.md),
+        // Saludo y escena en una tarjeta como las de debajo, para que la
+        // pantalla se lea como una sola pieza.
+        Container(
+          decoration: BoxDecoration(
+            color: AppColors.card,
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: AppColors.cardEdge),
+          ),
+          clipBehavior: Clip.antiAlias,
+          padding: const EdgeInsets.fromLTRB(20, 16, 12, 0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 18),
+                  child: Text(
+                    _greeting(),
+                    style: AppTextStyles.display.copyWith(height: 1.1),
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              ExcludeSemantics(
+                child: Image.asset(
+                  daySceneAsset(DateTime.now()),
+                  height: 104,
+                  width: 160,
+                  fit: BoxFit.contain,
+                  alignment: Alignment.bottomRight,
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );

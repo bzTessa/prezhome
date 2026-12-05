@@ -6,6 +6,25 @@ import '../../theme/app_theme.dart';
 import '../dish_illustration.dart';
 import '../recipe_image.dart';
 
+/// Escena de la cabecera de Hoy según el momento del día. Del 18 de
+/// diciembre al 6 de enero, de día, la de Navidad.
+String daySceneAsset(DateTime now) {
+  final h = now.hour;
+  final night = h >= 21 || h < 6;
+  final christmas =
+      (now.month == 12 && now.day >= 18) || (now.month == 1 && now.day <= 6);
+  final name = night
+      ? 'noche'
+      : christmas
+      ? 'navidad'
+      : h < 12
+      ? 'manana'
+      : h < 16
+      ? 'mediodia'
+      : 'tarde';
+  return 'assets/images/hoy_$name.png';
+}
+
 /// Hoy en el estilo "Cocina cálida": la comida que toca en grande, en
 /// terracota, con el plato a la derecha y un botón para ponerse a cocinar.
 class WarmMealHero extends StatelessWidget {
@@ -196,7 +215,7 @@ class WarmMealHero extends StatelessWidget {
   }
 }
 
-enum WarmTileTone { plain, terracotta, sage }
+enum WarmTileTone { plain, terracotta, sage, peach, frost }
 
 class WarmTileData {
   const WarmTileData({
@@ -207,7 +226,11 @@ class WarmTileData {
     this.onTap,
     this.number = true,
     this.icon,
+    this.image,
   });
+
+  /// Dibujo pequeño en la esquina de abajo a la derecha.
+  final String? image;
 
   /// Icono en una pastilla arriba, para leer la ficha de un vistazo.
   final IconData? icon;
@@ -270,6 +293,14 @@ class _Tile extends StatelessWidget {
         AppColors.sageBg,
         dk ? AppColors.sage : const Color(0xFF2F4D31),
       ),
+      WarmTileTone.peach => (
+        AppColors.peachBg,
+        dk ? AppColors.peach : const Color(0xFF6B4614),
+      ),
+      WarmTileTone.frost => (
+        AppColors.frostBg,
+        dk ? AppColors.frost : const Color(0xFF2C4656),
+      ),
     };
     return Material(
       color: bg,
@@ -277,65 +308,92 @@ class _Tile extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: d.onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  if (d.icon != null) ...[
-                    Container(
-                      width: 30,
-                      height: 30,
-                      decoration: BoxDecoration(
-                        color: fg.withValues(alpha: 0.12),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(d.icon, size: 17, color: fg),
-                    ),
-                    const SizedBox(width: 8),
-                  ],
-                  Expanded(
-                    child: Text(
-                      d.label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: fg,
-                      ),
+        child: Stack(
+          children: [
+            if (d.image != null)
+              Positioned(
+                right: -6,
+                bottom: -6,
+                child: ExcludeSemantics(
+                  child: Opacity(
+                    opacity: dk ? 0.85 : 1,
+                    child: Image.asset(
+                      d.image!,
+                      width: 76,
+                      height: 76,
+                      fit: BoxFit.contain,
+                      cacheWidth: 228,
                     ),
                   ),
+                ),
+              ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                16,
+                16,
+                16,
+                d.image != null ? 40 : 16,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      // Con dibujo, el icono sobra y el título cabe entero.
+                      if (d.icon != null && d.image == null) ...[
+                        Container(
+                          width: 30,
+                          height: 30,
+                          decoration: BoxDecoration(
+                            color: fg.withValues(alpha: 0.12),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(d.icon, size: 17, color: fg),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                      Expanded(
+                        child: Text(
+                          d.label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: fg,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    d.value,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: d.number
+                        ? AppTextStyles.numeric(
+                            AppFonts.serif(
+                              fontSize: 32,
+                              height: 1,
+                              color: AppColors.ink,
+                            ),
+                          )
+                        : AppTextStyles.title.copyWith(height: 1.25),
+                  ),
+                  if (d.sub != null && d.sub!.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      d.sub!,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 13, color: fg),
+                    ),
+                  ],
                 ],
               ),
-              const SizedBox(height: 12),
-              Text(
-                d.value,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: d.number
-                    ? AppTextStyles.numeric(
-                        AppFonts.serif(
-                          fontSize: 32,
-                          height: 1,
-                          color: AppColors.ink,
-                        ),
-                      )
-                    : AppTextStyles.title.copyWith(height: 1.25),
-              ),
-              if (d.sub != null && d.sub!.isNotEmpty) ...[
-                const SizedBox(height: 6),
-                Text(
-                  d.sub!,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13, color: fg),
-                ),
-              ],
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

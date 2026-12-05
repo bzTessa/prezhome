@@ -4,6 +4,7 @@ import 'package:device_calendar_plus/device_calendar_plus.dart' show Calendar;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'discover_recipes_screen.dart';
+import 'widgets/animations/celebrate.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -658,6 +659,9 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
         }
       }
       closeDialog();
+      if (rows.isNotEmpty && mounted) {
+        Celebrate.show(context, size: 220, image: 'assets/images/fin_plan.png');
+      }
       if (missing.isNotEmpty && mounted) _explainEmpty(missing);
       await _offerRemoveOldTapers(data.homeId!, start, end);
     } catch (e) {
