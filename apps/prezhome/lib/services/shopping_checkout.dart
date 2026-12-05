@@ -308,13 +308,15 @@ class ShoppingCheckout {
     if (bought) await checkoutToPantry([item], homeId: homeId);
   }
 
-  /// Pasa toda la lista (pendientes y en carrito) a "En casa" una sola vez y
-  /// limpia esas filas de la compra. Lo usa completar la tarea "Hacer la compra".
+  /// Pasa lo que está en el carrito a "En casa" una sola vez y limpia esas
+  /// filas de la compra. Lo usa completar la tarea "Hacer la compra". Lo que
+  /// sigue pendiente (no se ha comprado) se queda en la lista.
   Future<int> markAllBought({required String homeId, String? listId}) async {
     final rows = await _shopping.readCached();
     final targets = [
       for (final r in rows)
-        if (r['list_id'] == listId) ShoppingListItem.fromMap(r),
+        if (r['list_id'] == listId && r['checked'] == true)
+          ShoppingListItem.fromMap(r),
     ];
     if (targets.isEmpty) return 0;
     final saved = await checkoutToPantry(targets, homeId: homeId);

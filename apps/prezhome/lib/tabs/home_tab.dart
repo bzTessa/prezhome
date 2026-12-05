@@ -572,7 +572,15 @@ class HomeTabState extends State<HomeTab> {
   Future<void> _completeTaskFromDashboard(HomeTask task) async {
     try {
       HapticFeedback.lightImpact();
-      await TaskScheduler(_client).complete(task);
+      final scheduler = TaskScheduler(_client);
+      await scheduler.complete(task);
+      // Por turnos, igual que desde Tareas: la próxima vez le toca a otra.
+      final me = _client.auth.currentUser?.id;
+      if (me != null) {
+        try {
+          await scheduler.rotateAfter(task, me);
+        } catch (_) {}
+      }
       if (isShoppingTask(task.title)) {
         await ShoppingCheckout().markAllBoughtForCurrentUser();
       }
