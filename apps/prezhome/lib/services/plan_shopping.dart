@@ -548,7 +548,11 @@ class PlanShoppingService {
     void Function()? onFound,
   }) async {
     final hasCatalog = catalogSearchOrder(supermarketKey).isNotEmpty;
-    if (!hasCatalog && CountPrefs.customPacks.isEmpty) return 0;
+    if (!hasCatalog &&
+        CountPrefs.customPacks.isEmpty &&
+        CountPrefs.storePacks.isEmpty) {
+      return 0;
+    }
     var found = 0;
     for (final item in items.take(40)) {
       final id = item.id;
@@ -565,8 +569,8 @@ class PlanShoppingService {
         continue;
       }
       final own = counted
-          ? CountPrefs.customUnitPackOf(item.name)
-          : CountPrefs.customPackOf(item.name);
+          ? CountPrefs.customUnitPackOf(item.name, store: supermarketKey)
+          : CountPrefs.customPackOf(item.name, store: supermarketKey);
       if (!hasCatalog && own == null) continue;
       try {
         final pack = await packSizeFor(
@@ -596,10 +600,10 @@ class PlanShoppingService {
     required String? supermarketKey,
   }) async {
     if (isCountUnit(unit)) {
-      final own = CountPrefs.customUnitPackOf(name);
+      final own = CountPrefs.customUnitPackOf(name, store: supermarketKey);
       if (own != null) return own;
     } else {
-      final own = CountPrefs.customPackOf(name);
+      final own = CountPrefs.customPackOf(name, store: supermarketKey);
       if (own != null) return convertMeasure(own.size, own.unit, unit);
     }
     final store =

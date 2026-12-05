@@ -8282,6 +8282,42 @@ abstract class AppLocalizations {
   /// **'No hay ingredientes que descontar en En casa.'**
   String get pcNoIngredients;
 
+  /// No description provided for @pcAddFromPantry.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir algo de la despensa'**
+  String get pcAddFromPantry;
+
+  /// No description provided for @pcEditHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca las cantidades si gastaste otra cosa: la app lo aprenderá.'**
+  String get pcEditHint;
+
+  /// No description provided for @pcLearnNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecho. La próxima vez que cocines esta receta lo haré así.'**
+  String get pcLearnNote;
+
+  /// No description provided for @pcNotUsed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se toca'**
+  String get pcNotUsed;
+
+  /// No description provided for @pcPickTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué más has usado?'**
+  String get pcPickTitle;
+
+  /// No description provided for @pcSearchPantry.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar en la despensa'**
+  String get pcSearchPantry;
+
   /// No description provided for @pcMoreItems.
   ///
   /// In es, this message translates to:
@@ -8413,6 +8449,78 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Producto (p. ej. garbanzos)'**
   String get packsNameHint;
+
+  /// No description provided for @hhLearned.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que ha aprendido la app'**
+  String get hhLearned;
+
+  /// No description provided for @hhLearnedShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Envases por súper y lo que gastas al cocinar'**
+  String get hhLearnedShort;
+
+  /// No description provided for @hhLearnedSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que la app ha aprendido de cómo compras y cocinas. Toca para cambiarlo, o bórralo y la app lo volverá a calcular sola.'**
+  String get hhLearnedSub;
+
+  /// No description provided for @learnedWhichStore.
+  ///
+  /// In es, this message translates to:
+  /// **'¿En qué súper?'**
+  String get learnedWhichStore;
+
+  /// No description provided for @learnedAnyStore.
+  ///
+  /// In es, this message translates to:
+  /// **'En cualquier súper'**
+  String get learnedAnyStore;
+
+  /// No description provided for @learnedCooking.
+  ///
+  /// In es, this message translates to:
+  /// **'Al cocinar'**
+  String get learnedCooking;
+
+  /// No description provided for @learnedCookingSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que corregiste en «Descontar de En casa». Se usa cada vez que cocinas esa receta, también al descontar el plan.'**
+  String get learnedCookingSub;
+
+  /// No description provided for @learnedPerRecipe.
+  ///
+  /// In es, this message translates to:
+  /// **'{amount} por receta'**
+  String learnedPerRecipe(String amount);
+
+  /// No description provided for @learnedCounting.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo lo cuentas'**
+  String get learnedCounting;
+
+  /// No description provided for @learnedCountingSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que elegiste en «Contar en» de la lista de la compra.'**
+  String get learnedCountingSub;
+
+  /// No description provided for @learnedEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no ha aprendido nada. Cuando cambies un envase en la compra o corrijas lo que sale de la despensa al cocinar, aparecerá aquí.'**
+  String get learnedEmpty;
+
+  /// No description provided for @packsForStore.
+  ///
+  /// In es, this message translates to:
+  /// **'En {store}'**
+  String packsForStore(String store);
 
   /// No description provided for @hhPacksShort.
   ///

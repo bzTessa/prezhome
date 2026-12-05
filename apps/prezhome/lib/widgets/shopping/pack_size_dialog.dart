@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/l10n.dart';
+import '../../models/supermarket.dart';
 import '../../services/count_prefs.dart';
 import '../../theme/app_theme.dart';
 
@@ -11,16 +12,20 @@ Future<PackMeasure?> askPackSize(
   BuildContext context, {
   required String name,
   PackMeasure? current,
+  String? store,
 }) => showDialog<PackMeasure>(
   context: context,
-  builder: (_) => _PackSizeDialog(name: name, current: current),
+  builder: (_) => _PackSizeDialog(name: name, current: current, store: store),
 );
 
 class _PackSizeDialog extends StatefulWidget {
-  const _PackSizeDialog({required this.name, this.current});
+  const _PackSizeDialog({required this.name, this.current, this.store});
 
   final String name;
   final PackMeasure? current;
+
+  /// Súper para el que se guarda (null: en cualquier súper).
+  final String? store;
 
   @override
   State<_PackSizeDialog> createState() => _PackSizeDialogState();
@@ -62,6 +67,17 @@ class _PackSizeDialogState extends State<_PackSizeDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (widget.store case final store?) ...[
+            Text(
+              context.l.packsForStore(Supermarket.labelFor(store)),
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: AppColors.ink,
+              ),
+            ),
+            const SizedBox(height: 6),
+          ],
           Text(
             context.l.shopPackSizeHint,
             style: TextStyle(fontSize: 13, color: AppColors.inkMuted),

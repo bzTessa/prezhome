@@ -5418,6 +5418,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pcNoIngredients => 'Keine Zutaten zum Abziehen in Zuhause.';
 
   @override
+  String get pcAddFromPantry => 'Etwas aus dem Vorrat hinzufügen';
+
+  @override
+  String get pcEditHint =>
+      'Tippe die Mengen an, wenn du etwas anderes verbraucht hast: die App lernt es.';
+
+  @override
+  String get pcLearnNote =>
+      'Alles klar. Wenn du dieses Rezept das nächste Mal kochst, mache ich es so.';
+
+  @override
+  String get pcNotUsed => 'Nicht verwendet';
+
+  @override
+  String get pcPickTitle => 'Was hast du noch verwendet?';
+
+  @override
+  String get pcSearchPantry => 'Im Vorrat suchen';
+
+  @override
   String pcMoreItems(int count) {
     return 'und $count weitere';
   }
@@ -5520,6 +5540,51 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get packsNameHint => 'Produkt (z. B. Kichererbsen)';
+
+  @override
+  String get hhLearned => 'Was die App gelernt hat';
+
+  @override
+  String get hhLearnedShort =>
+      'Packungen pro Laden und was du beim Kochen verbrauchst';
+
+  @override
+  String get hhLearnedSub =>
+      'Was die App darüber gelernt hat, wie du einkaufst und kochst. Tippe zum Ändern oder lösche es, dann rechnet die App wieder selbst.';
+
+  @override
+  String get learnedWhichStore => 'In welchem Laden?';
+
+  @override
+  String get learnedAnyStore => 'In jedem Laden';
+
+  @override
+  String get learnedCooking => 'Beim Kochen';
+
+  @override
+  String get learnedCookingSub =>
+      'Was du bei „Von Zuhause abziehen“ korrigiert hast. Gilt jedes Mal, wenn du dieses Rezept kochst, auch beim Abziehen des Plans.';
+
+  @override
+  String learnedPerRecipe(String amount) {
+    return '$amount pro Rezept';
+  }
+
+  @override
+  String get learnedCounting => 'Wie du zählst';
+
+  @override
+  String get learnedCountingSub =>
+      'Was du bei „Zählen in“ auf der Einkaufsliste gewählt hast.';
+
+  @override
+  String get learnedEmpty =>
+      'Noch nichts gelernt. Wenn du eine Packung in der Einkaufsliste änderst oder korrigierst, was nach dem Kochen aus dem Vorrat geht, erscheint es hier.';
+
+  @override
+  String packsForStore(String store) {
+    return 'Bei $store';
+  }
 
   @override
   String get hhPacksShort => 'Kichererbsen 570 g, Milch 1 L…';

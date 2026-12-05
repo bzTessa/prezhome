@@ -5413,6 +5413,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pcNoIngredients => 'Nessun ingrediente da scalare in A casa.';
 
   @override
+  String get pcAddFromPantry => 'Aggiungi qualcosa dalla dispensa';
+
+  @override
+  String get pcEditHint =>
+      'Tocca le quantità se hai usato altro: l\'app lo imparerà.';
+
+  @override
+  String get pcLearnNote =>
+      'Fatto. La prossima volta che cucini questa ricetta farò così.';
+
+  @override
+  String get pcNotUsed => 'Non usato';
+
+  @override
+  String get pcPickTitle => 'Cos\'altro hai usato?';
+
+  @override
+  String get pcSearchPantry => 'Cerca nella dispensa';
+
+  @override
   String pcMoreItems(int count) {
     return 'e altri $count';
   }
@@ -5515,6 +5535,50 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get packsNameHint => 'Prodotto (es. ceci)';
+
+  @override
+  String get hhLearned => 'Cosa ha imparato l\'app';
+
+  @override
+  String get hhLearnedShort => 'Confezioni per negozio e cosa usi cucinando';
+
+  @override
+  String get hhLearnedSub =>
+      'Cosa ha imparato l\'app da come fai la spesa e cucini. Tocca per cambiarlo, o cancellalo e l\'app lo ricalcolerà da sola.';
+
+  @override
+  String get learnedWhichStore => 'In quale supermercato?';
+
+  @override
+  String get learnedAnyStore => 'In qualsiasi supermercato';
+
+  @override
+  String get learnedCooking => 'Cucinando';
+
+  @override
+  String get learnedCookingSub =>
+      'Quello che hai corretto in «Scala da A casa». Si usa ogni volta che cucini quella ricetta, anche quando il piano scala.';
+
+  @override
+  String learnedPerRecipe(String amount) {
+    return '$amount per ricetta';
+  }
+
+  @override
+  String get learnedCounting => 'Come lo conti';
+
+  @override
+  String get learnedCountingSub =>
+      'Quello che hai scelto in «Contare in» nella lista della spesa.';
+
+  @override
+  String get learnedEmpty =>
+      'Non ha ancora imparato niente. Quando cambi una confezione nella spesa o correggi cosa esce dalla dispensa dopo aver cucinato, apparirà qui.';
+
+  @override
+  String packsForStore(String store) {
+    return 'Da $store';
+  }
 
   @override
   String get hhPacksShort => 'Ceci 570 g, latte 1 L…';

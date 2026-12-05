@@ -5403,6 +5403,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pcNoIngredients => 'No ingredients to deduct from At home.';
 
   @override
+  String get pcAddFromPantry => 'Add something from the pantry';
+
+  @override
+  String get pcEditHint =>
+      'Tap the amounts if you used something else: the app will learn it.';
+
+  @override
+  String get pcLearnNote =>
+      'Got it. Next time you cook this recipe I\'ll do it this way.';
+
+  @override
+  String get pcNotUsed => 'Not used';
+
+  @override
+  String get pcPickTitle => 'What else did you use?';
+
+  @override
+  String get pcSearchPantry => 'Search the pantry';
+
+  @override
   String pcMoreItems(int count) {
     return 'and $count more';
   }
@@ -5505,6 +5525,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get packsNameHint => 'Product (e.g. chickpeas)';
+
+  @override
+  String get hhLearned => 'What the app has learned';
+
+  @override
+  String get hhLearnedShort => 'Packs per store and what you use when cooking';
+
+  @override
+  String get hhLearnedSub =>
+      'What the app has learned from how you shop and cook. Tap to change it, or delete it and the app will work it out again.';
+
+  @override
+  String get learnedWhichStore => 'Which store?';
+
+  @override
+  String get learnedAnyStore => 'Any store';
+
+  @override
+  String get learnedCooking => 'When cooking';
+
+  @override
+  String get learnedCookingSub =>
+      'What you corrected in “Deduct from At home”. Used every time you cook that recipe, also when the plan deducts.';
+
+  @override
+  String learnedPerRecipe(String amount) {
+    return '$amount per recipe';
+  }
+
+  @override
+  String get learnedCounting => 'How you count it';
+
+  @override
+  String get learnedCountingSub =>
+      'What you chose in “Count in” on the shopping list.';
+
+  @override
+  String get learnedEmpty =>
+      'Nothing learned yet. When you change a pack in the shopping list or correct what leaves the pantry after cooking, it will show here.';
+
+  @override
+  String packsForStore(String store) {
+    return 'At $store';
+  }
 
   @override
   String get hhPacksShort => 'Chickpeas 570 g, milk 1 L…';

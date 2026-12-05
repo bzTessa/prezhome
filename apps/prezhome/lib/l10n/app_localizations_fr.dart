@@ -5436,6 +5436,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pcNoIngredients => 'Aucun ingrédient à déduire de À la maison.';
 
   @override
+  String get pcAddFromPantry => 'Ajouter un produit du garde-manger';
+
+  @override
+  String get pcEditHint =>
+      'Touche les quantités si tu as utilisé autre chose : l\'app l\'apprendra.';
+
+  @override
+  String get pcLearnNote =>
+      'C\'est noté. La prochaine fois que tu cuisines cette recette, je ferai comme ça.';
+
+  @override
+  String get pcNotUsed => 'Pas utilisé';
+
+  @override
+  String get pcPickTitle => 'Qu\'as-tu utilisé d\'autre ?';
+
+  @override
+  String get pcSearchPantry => 'Chercher dans le garde-manger';
+
+  @override
   String pcMoreItems(int count) {
     return 'et $count de plus';
   }
@@ -5539,6 +5559,51 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get packsNameHint => 'Produit (ex. pois chiches)';
+
+  @override
+  String get hhLearned => 'Ce que l\'app a appris';
+
+  @override
+  String get hhLearnedShort =>
+      'Emballages par magasin et ce que tu utilises en cuisinant';
+
+  @override
+  String get hhLearnedSub =>
+      'Ce que l\'app a appris de ta façon de faire les courses et de cuisiner. Touche pour le changer, ou supprime-le et l\'app le recalculera seule.';
+
+  @override
+  String get learnedWhichStore => 'Dans quel magasin ?';
+
+  @override
+  String get learnedAnyStore => 'Dans n\'importe quel magasin';
+
+  @override
+  String get learnedCooking => 'En cuisinant';
+
+  @override
+  String get learnedCookingSub =>
+      'Ce que tu as corrigé dans « Déduire de À la maison ». Utilisé chaque fois que tu cuisines cette recette, aussi pour le plan.';
+
+  @override
+  String learnedPerRecipe(String amount) {
+    return '$amount par recette';
+  }
+
+  @override
+  String get learnedCounting => 'Comment tu comptes';
+
+  @override
+  String get learnedCountingSub =>
+      'Ce que tu as choisi dans « Compter en » de la liste de courses.';
+
+  @override
+  String get learnedEmpty =>
+      'Rien appris pour l\'instant. Quand tu changes un emballage dans les courses ou corriges ce qui sort du garde-manger après avoir cuisiné, ça apparaîtra ici.';
+
+  @override
+  String packsForStore(String store) {
+    return 'Chez $store';
+  }
 
   @override
   String get hhPacksShort => 'Pois chiches 570 g, lait 1 L…';

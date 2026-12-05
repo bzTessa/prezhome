@@ -18,6 +18,7 @@ import 'services/home_food_restrictions.dart';
 import 'services/plan_diary.dart';
 import 'services/plan_prefs.dart';
 import 'services/offline_provider.dart';
+import 'services/cook_pantry_memory.dart';
 import 'services/pantry_usage.dart';
 import 'services/recipe_photo_audit.dart';
 import 'services/recipe_photo_service.dart';
@@ -558,8 +559,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     _finishingCook = true;
     try {
       final ings = await _ingredientsFuture;
-      final uses = await PantryUsage.previewForRecipe(
+      final preview = await PantryUsage.previewCook(
         ingredients: ings,
+        recipeId: _recipe.id,
         factor: _servingsFactor,
         client: _client,
         homeId: _recipe.homeId,
@@ -570,12 +572,24 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         context,
         recipe: _recipe,
         servingsCooked: _servingsNow,
-        uses: uses,
+        rows: preview.rows,
+        pantry: preview.pantry,
         diaryKcal: diaryKcal,
       );
       if (!mounted || choice == null) return;
+      // Lo que se tocó en la lista se recuerda para la próxima vez (también
+      // para el descuento automático del plan).
+      if (choice.deductPantry) {
+        unawaited(
+          CookPantryMemory(_client).save(
+            _recipe.homeId,
+            _recipe.id,
+            cookPrefChanges(preview.auto, choice.rows, factor: _servingsFactor),
+          ),
+        );
+      }
       final logged = choice.logToDiary ? await _logToDiary() : null;
-      final usesToDeduct = choice.deductPantry ? uses : const <PantryUse>[];
+      final usesToDeduct = choice.uses;
       if (usesToDeduct.isEmpty &&
           choice.fridgeServings == 0 &&
           choice.freezerServings == 0) {

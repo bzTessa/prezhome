@@ -960,9 +960,9 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               onTap: () => push(HomeInfoScreen(homeId: homeId)),
             ),
             SettingsRow(
-              icon: Icons.inventory_2_outlined,
-              title: context.l.hhPacks,
-              subtitle: context.l.hhPacksShort,
+              icon: Icons.auto_awesome_outlined,
+              title: context.l.hhLearned,
+              subtitle: context.l.hhLearnedShort,
               onTap: () => push(PackSizesScreen(homeId: homeId)),
             ),
             if (data.peopleCount > 1)

@@ -5413,6 +5413,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pcNoIngredients => 'No hay ingredientes que descontar en En casa.';
 
   @override
+  String get pcAddFromPantry => 'Añadir algo de la despensa';
+
+  @override
+  String get pcEditHint =>
+      'Toca las cantidades si gastaste otra cosa: la app lo aprenderá.';
+
+  @override
+  String get pcLearnNote =>
+      'Hecho. La próxima vez que cocines esta receta lo haré así.';
+
+  @override
+  String get pcNotUsed => 'No se toca';
+
+  @override
+  String get pcPickTitle => '¿Qué más has usado?';
+
+  @override
+  String get pcSearchPantry => 'Buscar en la despensa';
+
+  @override
   String pcMoreItems(int count) {
     return 'y $count más';
   }
@@ -5515,6 +5535,50 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get packsNameHint => 'Producto (p. ej. garbanzos)';
+
+  @override
+  String get hhLearned => 'Lo que ha aprendido la app';
+
+  @override
+  String get hhLearnedShort => 'Envases por súper y lo que gastas al cocinar';
+
+  @override
+  String get hhLearnedSub =>
+      'Lo que la app ha aprendido de cómo compras y cocinas. Toca para cambiarlo, o bórralo y la app lo volverá a calcular sola.';
+
+  @override
+  String get learnedWhichStore => '¿En qué súper?';
+
+  @override
+  String get learnedAnyStore => 'En cualquier súper';
+
+  @override
+  String get learnedCooking => 'Al cocinar';
+
+  @override
+  String get learnedCookingSub =>
+      'Lo que corregiste en «Descontar de En casa». Se usa cada vez que cocinas esa receta, también al descontar el plan.';
+
+  @override
+  String learnedPerRecipe(String amount) {
+    return '$amount por receta';
+  }
+
+  @override
+  String get learnedCounting => 'Cómo lo cuentas';
+
+  @override
+  String get learnedCountingSub =>
+      'Lo que elegiste en «Contar en» de la lista de la compra.';
+
+  @override
+  String get learnedEmpty =>
+      'Aún no ha aprendido nada. Cuando cambies un envase en la compra o corrijas lo que sale de la despensa al cocinar, aparecerá aquí.';
+
+  @override
+  String packsForStore(String store) {
+    return 'En $store';
+  }
 
   @override
   String get hhPacksShort => 'Garbanzos 570 g, leche 1 L…';
