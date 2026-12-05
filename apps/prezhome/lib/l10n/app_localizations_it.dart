@@ -748,7 +748,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get shopScanTicket => 'Scansiona scontrino';
 
   @override
-  String get shopAllBought => 'Tutto comprato';
+  String get shopAllBought => 'Tutto nel carrello';
 
   @override
   String get shopToBuy => 'Da comprare';
@@ -6762,4 +6762,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'Quali dati salva l’app e perché';
+
+  @override
+  String stkCartLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prodotti del carrello non sono nello scontrino',
+      one: '1 prodotto del carrello non è nello scontrino',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stkCartLeftHint => 'Forse ci sono con un altro nome.';
+
+  @override
+  String get stkCartLeftDrop => 'Già nello scontrino';
+
+  @override
+  String get stkCartLeftSave => 'Salvali anche';
+
+  @override
+  String get stkCartLeftKeep => 'Lasciali';
 }

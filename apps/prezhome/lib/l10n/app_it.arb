@@ -172,7 +172,7 @@
   "shopFinish": "Finisci la spesa",
   "shopFinishCount": "Termina la spesa ({count})",
   "shopScanTicket": "Scansiona scontrino",
-  "shopAllBought": "Tutto comprato",
+  "shopAllBought": "Tutto nel carrello",
   "shopToBuy": "Da comprare",
   "shopUsual": "Il solito",
   "shopInCart": "Nel carrello",
@@ -1690,5 +1690,10 @@
   "stSupportSub": "Dubbi, errori o idee",
   "stPersonalTitle": "La tua alimentazione",
   "stPrivacy": "Privacy",
-  "stPrivacySub": "Quali dati salva l’app e perché"
+  "stPrivacySub": "Quali dati salva l’app e perché",
+  "stkCartLeft": "{count, plural, =1{1 prodotto del carrello non è nello scontrino} other{{count} prodotti del carrello non sono nello scontrino}}",
+  "stkCartLeftHint": "Forse ci sono con un altro nome.",
+  "stkCartLeftDrop": "Già nello scontrino",
+  "stkCartLeftSave": "Salvali anche",
+  "stkCartLeftKeep": "Lasciali"
 }

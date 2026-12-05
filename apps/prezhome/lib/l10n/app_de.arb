@@ -172,7 +172,7 @@
   "shopFinish": "Einkauf beenden",
   "shopFinishCount": "Einkauf beenden ({count})",
   "shopScanTicket": "Kassenbon scannen",
-  "shopAllBought": "Alles gekauft",
+  "shopAllBought": "Alles in den Wagen",
   "shopToBuy": "Zu kaufen",
   "shopUsual": "Das Übliche",
   "shopInCart": "Im Wagen",
@@ -1690,5 +1690,10 @@
   "stSupportSub": "Fragen, Fehler oder Ideen",
   "stPersonalTitle": "Deine Ernährung",
   "stPrivacy": "Datenschutz",
-  "stPrivacySub": "Welche Daten die App speichert und wozu"
+  "stPrivacySub": "Welche Daten die App speichert und wozu",
+  "stkCartLeft": "{count, plural, =1{1 Artikel im Wagen steht nicht auf dem Kassenbon} other{{count} Artikel im Wagen stehen nicht auf dem Kassenbon}}",
+  "stkCartLeftHint": "Vielleicht stehen sie unter anderem Namen drauf.",
+  "stkCartLeftDrop": "Sind schon drauf",
+  "stkCartLeftSave": "Auch einräumen",
+  "stkCartLeftKeep": "Lassen"
 }

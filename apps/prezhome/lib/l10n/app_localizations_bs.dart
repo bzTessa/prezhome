@@ -745,7 +745,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get shopScanTicket => 'Skeniraj račun';
 
   @override
-  String get shopAllBought => 'Sve kupljeno';
+  String get shopAllBought => 'Sve u korpu';
 
   @override
   String get shopToBuy => 'Za kupiti';
@@ -6663,4 +6663,27 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'Koje podatke aplikacija čuva i zašto';
+
+  @override
+  String stkCartLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Još $count u korpi, nisu na računu',
+      one: 'Još 1 u korpi, nije na računu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stkCartLeftHint => 'Možda su na računu pod drugim imenom.';
+
+  @override
+  String get stkCartLeftDrop => 'Već su na računu';
+
+  @override
+  String get stkCartLeftSave => 'Spremi i njih';
+
+  @override
+  String get stkCartLeftKeep => 'Ostavi';
 }
