@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/ingredient.dart';
 import '../models/shopping_list_item.dart';
 import '../utils/offline_actions.dart';
+import '../utils/pantry_ideas.dart';
 import '../utils/practical_quantity.dart';
 import '../utils/shopping_display.dart';
 import '../utils/shopping_categories.dart';
@@ -43,58 +44,140 @@ class PlanNeed {
   final String? unit;
 }
 
-/// Lógica PURA: suma los ingredientes del plan por nombre y unidad, quita los
-/// básicos "siempre en casa" y descuenta lo que ya hay cuando la medida
-/// es la misma (g y kg, ml y L). Ante la duda se compra (mejor de más que quedarse corto).
+/// Lógica PURA: suma los ingredientes del plan por producto (singular y
+/// plural juntos) y medida compatible, quita los básicos "siempre en casa" y
+/// descuenta lo que ya hay sumando todas las filas del mismo producto: g y
+/// kg, ml y L, piezas de fruta y verdura y su peso, y el ajo en dientes,
+/// cabezas o mallas. Ante la duda se compra (mejor de más que quedarse
+/// corto).
 List<PlanNeed> planShoppingNeeds(
   List<Ingredient> ingredients,
   List<PantryStock> pantry,
 ) {
-  final agg = <String, ({String name, String? unit, double? qty})>{};
+  final agg = <String, List<({String name, String? unit, double? qty})>>{};
   for (final ing in ingredients) {
     final name = ing.name.trim();
     if (name.isEmpty) continue;
-    final key =
-        '${name.toLowerCase()}|${(ing.unit ?? '').trim().toLowerCase()}';
-    final prev = agg[key];
-    if (prev == null) {
-      agg[key] = (name: name, unit: ing.unit, qty: ing.quantity);
-    } else {
+    final rows = agg.putIfAbsent(productKey(name), () => []);
+    var merged = false;
+    for (var i = 0; i < rows.length; i++) {
+      final prev = rows[i];
+      final sameUnit =
+          (prev.unit ?? '').trim().toLowerCase() ==
+          (ing.unit ?? '').trim().toLowerCase();
+      final add = ing.quantity == null
+          ? null
+          : convertMeasure(ing.quantity!, ing.unit, prev.unit);
+      if (!sameUnit && add == null) continue;
       // Si alguna no tiene cantidad no se puede sumar de forma fiable.
       final q = prev.qty == null || ing.quantity == null
           ? null
-          : prev.qty! + ing.quantity!;
-      agg[key] = (name: prev.name, unit: prev.unit, qty: q);
+          : prev.qty! + (add ?? ing.quantity!);
+      rows[i] = (name: prev.name, unit: prev.unit, qty: q);
+      merged = true;
+      break;
     }
-  }
-
-  final staples = <String>{};
-  final stock = <String, PantryStock>{};
-  for (final p in pantry) {
-    final k = CategoryIcons.normalize(p.name.trim());
-    if (k.isEmpty) continue;
-    if (p.isStaple) staples.add(k);
-    stock.putIfAbsent(k, () => p);
+    if (!merged) rows.add((name: name, unit: ing.unit, qty: ing.quantity));
   }
 
   final needs = <PlanNeed>[];
-  for (final item in agg.values) {
-    final k = CategoryIcons.normalize(item.name);
-    if (staples.contains(k)) continue;
-    final inv = stock[k];
-    // Lo de casa en la medida de la receta: 0,4 kg cubren 200 g.
-    final inHand = inv?.quantity == null
-        ? null
-        : convertMeasure(inv!.quantity!, inv.unit, item.unit);
-    if (item.qty != null && inHand != null) {
-      final left = item.qty! - inHand;
-      if (left <= 0) continue;
-      needs.add(PlanNeed(name: item.name, quantity: left, unit: item.unit));
-    } else {
-      needs.add(PlanNeed(name: item.name, quantity: item.qty, unit: item.unit));
+  for (final item in agg.values.expand((r) => r)) {
+    if (pantry.any((p) => p.isStaple && sameProduct(p.name, item.name))) {
+      continue;
     }
+    if (item.qty == null) {
+      needs.add(PlanNeed(name: item.name, unit: item.unit));
+      continue;
+    }
+    // El ajo se compara en dientes: la malla o las cabezas de casa cubren
+    // los dientes de la receta.
+    final cloves = garlicCloves(item.name, item.qty, item.unit);
+    if (cloves != null) {
+      var have = 0.0;
+      for (final p in pantry) {
+        have += garlicCloves(p.name, p.quantity, p.unit) ?? 0;
+      }
+      final left = cloves - have;
+      if (left > 0) {
+        needs.add(
+          PlanNeed(name: 'Diente de ajo', quantity: left, unit: 'dientes'),
+        );
+      }
+      continue;
+    }
+    // Lo de casa en la medida de la receta: 0,4 kg cubren 200 g y 4
+    // tomates cubren 300 g de tomate.
+    double? inHand;
+    for (final p in pantry) {
+      if (p.quantity == null || !sameProduct(p.name, item.name)) continue;
+      final q =
+          convertMeasure(p.quantity!, p.unit, item.unit) ??
+          _piecesOrWeight(item.name, p.quantity!, p.unit, item.unit);
+      if (q != null) inHand = (inHand ?? 0) + q;
+    }
+    if (inHand == null) {
+      needs.add(PlanNeed(name: item.name, quantity: item.qty, unit: item.unit));
+      continue;
+    }
+    final left = item.qty! - inHand;
+    if (left <= 1e-9) continue;
+    needs.add(PlanNeed(name: item.name, quantity: left, unit: item.unit));
   }
   return needs;
+}
+
+/// Lógica PURA: los ingredientes de una receta para [servings] raciones
+/// cuando la receta da [base]. Sin alguno de los dos, tal cual.
+List<Ingredient> scaleIngredients(
+  List<Ingredient> ingredients,
+  double? servings,
+  double? base,
+) {
+  if (servings == null || servings <= 0 || base == null || base <= 0) {
+    return ingredients;
+  }
+  final f = servings / base;
+  if ((f - 1).abs() < 1e-9) return ingredients;
+  return [
+    for (final i in ingredients)
+      Ingredient(
+        name: i.name,
+        unit: i.unit,
+        quantity: i.quantity == null ? null : i.quantity! * f,
+      ),
+  ];
+}
+
+/// [qty] piezas de fruta o verdura en gramos o al revés; null si no aplica.
+double? _piecesOrWeight(String name, double qty, String? from, String? to) {
+  final perPiece = pieceGrams(name);
+  if (perPiece == null) return null;
+  if (isPieceUnit(from)) {
+    final grams = convertMeasure(qty * perPiece, 'g', to);
+    if (grams != null) return grams;
+  }
+  if (isPieceUnit(to)) {
+    final grams = convertMeasure(qty, from, 'g');
+    if (grams != null) return grams / perPiece;
+  }
+  return null;
+}
+
+/// Dientes de ajo que son [quantity] [unit] de [name]: dientes, cabezas
+/// (unos 10 dientes) o mallas del súper ([garlicHeadsPerMesh] cabezas).
+/// Null si no es ajo fresco.
+double? garlicCloves(String name, double? quantity, String? unit) {
+  if (quantity == null) return null;
+  final cloves = garlicHeads(name, quantity, unit) == null ? null : quantity;
+  if (cloves != null) return cloves;
+  final n = CategoryIcons.normalize(name);
+  final u = (unit ?? '').trim().toLowerCase();
+  final pieceUnit = const {'', 'ud', 'uds', 'unidad', 'unidades'}.contains(u);
+  if (RegExp(r'^mallas? de ajos?$').hasMatch(n) && pieceUnit) {
+    return quantity * garlicHeadsPerMesh * 10;
+  }
+  final heads = _garlicHeadUnits(name, quantity, unit);
+  return heads == null ? null : heads * 10;
 }
 
 /// Lógica PURA: lo que hace falta para cocinar las [batches] de una tanda.
@@ -188,7 +271,7 @@ List<({String name, double? qty, String? unit})> shoppingLines(
     } else {
       unitKey = rawUnit;
     }
-    final key = '${CategoryIcons.normalize(name)}|$unitKey';
+    final key = '${productKey(name)}|$unitKey';
     final prev = merged[key];
     if (prev == null) {
       merged[key] = (name: name, qty: qty, unit: displayUnit);
@@ -284,6 +367,8 @@ class PlanShoppingService {
         .gte('plan_date', day(from))
         .lt('plan_date', day(to));
     final recipeIds = <String>[];
+    // Raciones que pide cada comida (null = las de la receta).
+    final entryServings = <double?>[];
     // Preparados del súper: se compran tal cual, una unidad por ración.
     final readyServings = <String, double>{};
     for (final row in planRes as List) {
@@ -299,6 +384,7 @@ class PlanShoppingService {
           row['skipped'] != true &&
           row['inventory_item_id'] == null) {
         recipeIds.add(id);
+        entryServings.add((row['servings'] as num?)?.toDouble());
       }
     }
     if (recipeIds.isEmpty && readyServings.isEmpty) return const [];
@@ -317,7 +403,29 @@ class PlanShoppingService {
           .putIfAbsent(map['recipe_id'] as String, () => [])
           .add(Ingredient.fromMap(map));
     }
-    final ingredients = [for (final id in recipeIds) ...?byRecipe[id]];
+    // Las cantidades de la receta son para sus raciones: una comida para 2
+    // de una receta de 4 compra la mitad (igual que se descuenta al cocinar).
+    final baseServings = <String, double>{};
+    if (recipeIds.isNotEmpty) {
+      final recRes = await _client
+          .from('recipes')
+          .select('id, servings')
+          .inFilter('id', recipeIds.toSet().toList());
+      for (final r in recRes as List) {
+        final s = (r['servings'] as num?)?.toDouble();
+        if (s != null && s > 0) baseServings[r['id'] as String] = s;
+      }
+    }
+    final ingredients = <Ingredient>[];
+    for (var i = 0; i < recipeIds.length; i++) {
+      ingredients.addAll(
+        scaleIngredients(
+          byRecipe[recipeIds[i]] ?? const [],
+          entryServings[i],
+          baseServings[recipeIds[i]],
+        ),
+      );
+    }
     if (readyServings.isNotEmpty) {
       final readyRes = await _client
           .from('ready_meals')
