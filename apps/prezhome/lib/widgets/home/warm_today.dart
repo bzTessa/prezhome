@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import '../../models/recipe.dart';
 import '../../theme/app_theme.dart';
+import '../cat_glow.dart';
 import '../dish_illustration.dart';
 import '../recipe_image.dart';
 
@@ -313,10 +314,12 @@ class _TileList extends StatelessWidget {
               dimension: 44,
               child: d.image != null
                   ? ExcludeSemantics(
-                      child: Image.asset(
-                        d.image!,
-                        fit: BoxFit.contain,
-                        cacheWidth: 132,
+                      child: CatGlow(
+                        child: Image.asset(
+                          d.image!,
+                          fit: BoxFit.contain,
+                          cacheWidth: 132,
+                        ),
                       ),
                     )
                   : Icon(d.icon, color: accent),

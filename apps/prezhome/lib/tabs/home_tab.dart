@@ -45,6 +45,7 @@ import '../widgets/skeleton.dart';
 import '../widgets/miau_character.dart';
 import '../widgets/plan/plan_parts.dart';
 import '../widgets/recipe_image.dart';
+import '../widgets/cat_glow.dart';
 import '../widgets/home/warm_today.dart';
 import '../widgets/home/not_cooking_sheet.dart';
 import '../services/not_cooking.dart';
@@ -1252,27 +1253,46 @@ class HomeTabState extends State<HomeTab> {
             border: Border.all(color: AppColors.cardEdge),
           ),
           clipBehavior: Clip.antiAlias,
-          padding: const EdgeInsets.fromLTRB(20, 8, 12, 8),
+          padding: const EdgeInsets.fromLTRB(20, 12, 12, 12),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(
-                child: Padding(
-                  padding: EdgeInsets.zero,
-                  child: Text(
-                    _greeting(),
-                    style: AppTextStyles.display.copyWith(height: 1.1),
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _greeting(),
+                      style: AppTextStyles.display.copyWith(height: 1.1),
+                    ),
+                    const SizedBox(height: 6),
+                    // Lo primero que toca hoy, para que el saludo diga algo.
+                    Text(
+                      _pendingTasks.isEmpty
+                          ? context.l.homeAllDoneSub
+                          : '${context.l.homeNextUp}: '
+                                '${_pendingTasks.first.title}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        height: 1.3,
+                        color: AppColors.inkMuted,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
               ExcludeSemantics(
-                child: Image.asset(
-                  daySceneAsset(DateTime.now()),
-                  height: 92,
-                  width: 150,
-                  fit: BoxFit.contain,
-                  alignment: Alignment.bottomRight,
+                child: CatGlow(
+                  child: Image.asset(
+                    daySceneAsset(DateTime.now()),
+                    height: 104,
+                    width: 140,
+                    fit: BoxFit.contain,
+                    alignment: Alignment.bottomRight,
+                  ),
                 ),
               ),
             ],
