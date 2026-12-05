@@ -143,6 +143,9 @@ jobs:
       - name: Desplegar product-icon
         run: supabase functions deploy product-icon --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}" --yes
 
+      - name: Desplegar product-photo-share
+        run: supabase functions deploy product-photo-share --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}" --yes
+
       - name: Desplegar recipe-photo
         run: supabase functions deploy recipe-photo --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}" --yes
 
