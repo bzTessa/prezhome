@@ -6714,4 +6714,92 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'What the app keeps and why';
+
+  @override
+  String get bpToFreezer => 'To the freezer';
+
+  @override
+  String get bpToFridge => 'To the fridge';
+
+  @override
+  String get bpSameDay => 'Make it on the day';
+
+  @override
+  String get bpTodayShort => 'today';
+
+  @override
+  String bpFreshLine(String days, int minutes) {
+    return '$days · $minutes min';
+  }
+
+  @override
+  String get keepFreezer => 'Freezer';
+
+  @override
+  String get keepFridge => 'Fridge';
+
+  @override
+  String get keepFresh => 'On the day';
+
+  @override
+  String get keepCardTitle => 'For batch cooking';
+
+  @override
+  String get keepChange => 'Change';
+
+  @override
+  String get keepSheetTitle => 'Where each part goes';
+
+  @override
+  String get keepSheetHint =>
+      'What you choose here is used to plan the containers.';
+
+  @override
+  String keepFreezesBetter(String part) {
+    return '$part (gets better)';
+  }
+
+  @override
+  String keepFridgeOnly(String part, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$part ($_temp0)';
+  }
+
+  @override
+  String keepFreshPart(String part, int minutes) {
+    return '$part ($minutes min)';
+  }
+
+  @override
+  String get keepTipPotato =>
+      'Potato turns grainy when frozen: add it when reheating.';
+
+  @override
+  String get keepTipBoiledEgg =>
+      'Boiled egg turns rubbery: add it when serving.';
+
+  @override
+  String get keepTipCreamSauce =>
+      'Cream or yogurt may split: stir while reheating.';
+
+  @override
+  String get keepTipMayo => 'With mayonnaise it doesn\'t freeze.';
+
+  @override
+  String get keepTipCrispy => 'Fried food loses its crunch: fry it on the day.';
+
+  @override
+  String get keepTipRawVeg => 'Raw food on the day so it stays fresh.';
+
+  @override
+  String get keepTipPasta => 'Cook the pasta while the rest heats up.';
+
+  @override
+  String get keepTipRice =>
+      'Cooked rice keeps one day in the fridge: make it while the rest heats up.';
 }

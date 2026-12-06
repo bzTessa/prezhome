@@ -59,6 +59,9 @@ class PrepRecipe {
   /// [kDiasCongeladorPorDefecto].
   final int? freezerDays;
 
+  /// Días que aguanta cocinada en la nevera (el arroz 1, el pescado 2…).
+  final int fridgeDays;
+
   /// Tiempos (opcionales) para ordenar qué cocinar primero dentro de un día:
   /// primero lo que más tarda (prep + cook), para aprovechar el horno/olla.
   final int? prepTimeMinutes;
@@ -69,9 +72,14 @@ class PrepRecipe {
     required this.title,
     this.freezable = false,
     this.freezerDays,
+    this.fridgeDays = kDiasNevera,
     this.prepTimeMinutes,
     this.cookTimeMinutes,
   });
+
+  /// Días que pasa en la nevera antes de ir al congelador (o de cocinarse
+  /// otro día, si no se congela).
+  int get fridgeWindow => fridgeDays < kDiasNevera ? fridgeDays : kDiasNevera;
 
   /// Tiempo total estimado (prep + cook) en minutos; 0 si no se conoce ninguno.
   int get totalTimeMinutes => (prepTimeMinutes ?? 0) + (cookTimeMinutes ?? 0);
@@ -222,16 +230,17 @@ class MealPrepPlanner {
       ..._chooseCookDates(mealDays, maxCookingDays, weekStartDay, dayLoads),
     ];
 
-    // Lo no congelable no puede pasar más de [kDiasNevera] días en la nevera:
+    // Lo no congelable no puede pasar más días en la nevera de los que aguanta:
     // si su día de cocción queda más lejos, se cocina el mismo día que se come
     // (un día de cocina más, aunque supere lo que pide la energía).
     for (final m in relevant) {
-      if (recipesById[m.recipeId]!.freezable) continue;
+      final r = recipesById[m.recipeId]!;
+      if (r.freezable) continue;
       final cook = cookDates.lastWhere(
         (d) => !m._day.isBefore(d),
         orElse: () => cookDates.first,
       );
-      if (m._day.difference(cook).inDays > kDiasNevera) {
+      if (m._day.difference(cook).inDays > r.fridgeDays) {
         cookDates
           ..add(m._day)
           ..sort();
@@ -240,7 +249,7 @@ class MealPrepPlanner {
 
     // Cada comida va al bloque que arranca en su día de cocción y acaba antes
     // del siguiente. Si la receta ya se cocina en un bloque anterior y aguanta
-    // en la nevera hasta ese día ([kDiasNevera]), se hace toda esa vez: así no
+    // en la nevera hasta ese día, se hace toda esa vez: así no
     // se cocinan las mismas lentejas dos días.
     final blockOf = <PrepMeal, int>{};
     final firstBlockOf = <String, int>{};
@@ -250,7 +259,8 @@ class MealPrepPlanner {
       final first = firstBlockOf[m.recipeId];
       if (first != null &&
           first < b &&
-          m._day.difference(cookDates[first]).inDays <= kDiasNevera) {
+          m._day.difference(cookDates[first]).inDays <=
+              recipesById[m.recipeId]!.fridgeWindow) {
         b = first;
       }
       firstBlockOf.putIfAbsent(m.recipeId, () => b);
@@ -376,7 +386,7 @@ class MealPrepPlanner {
 
       for (final meal in recipeMeals) {
         final daysAhead = meal._day.difference(cookDate).inDays;
-        final goesToFridge = daysAhead <= kDiasNevera;
+        final goesToFridge = daysAhead <= recipe.fridgeWindow;
         if (goesToFridge || !recipe.freezable) {
           // Consumo cercano, o receta no congelable: siempre a la nevera.
           fridge += meal.servings;

@@ -164,7 +164,7 @@ class _MonthCalendarScreenState extends State<MonthCalendarScreen> {
     if (batch && entries.isNotEmpty) {
       final recRes = await _client
           .from('recipes')
-          .select()
+          .select('*, recipe_ingredients(name)')
           .eq('home_id', homeId);
       final recipes = {
         for (final m in (recRes as List)) m['id'] as String: Recipe.fromMap(m),

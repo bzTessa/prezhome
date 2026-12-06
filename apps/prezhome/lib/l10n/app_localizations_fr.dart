@@ -6764,4 +6764,93 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'Quelles données l’appli garde et pourquoi';
+
+  @override
+  String get bpToFreezer => 'Al congelador';
+
+  @override
+  String get bpToFridge => 'A la nevera';
+
+  @override
+  String get bpSameDay => 'Lo haces el mismo día';
+
+  @override
+  String get bpTodayShort => 'hoy';
+
+  @override
+  String bpFreshLine(String days, int minutes) {
+    return '$days · $minutes min';
+  }
+
+  @override
+  String get keepFreezer => 'Congelador';
+
+  @override
+  String get keepFridge => 'Nevera';
+
+  @override
+  String get keepFresh => 'Al momento';
+
+  @override
+  String get keepCardTitle => 'Para cocinar en lote';
+
+  @override
+  String get keepChange => 'Cambiar';
+
+  @override
+  String get keepSheetTitle => 'Dónde va cada parte';
+
+  @override
+  String get keepSheetHint =>
+      'Lo que elijas aquí se usa al repartir los tápers.';
+
+  @override
+  String keepFreezesBetter(String part) {
+    return '$part (mejora)';
+  }
+
+  @override
+  String keepFridgeOnly(String part, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '1 día',
+    );
+    return '$part ($_temp0)';
+  }
+
+  @override
+  String keepFreshPart(String part, int minutes) {
+    return '$part ($minutes min)';
+  }
+
+  @override
+  String get keepTipPotato =>
+      'La patata queda arenosa al congelar: añádela al recalentar.';
+
+  @override
+  String get keepTipBoiledEgg =>
+      'El huevo cocido se queda gomoso: ponlo al servir.';
+
+  @override
+  String get keepTipCreamSauce =>
+      'La nata o el yogur pueden cortarse: remueve al calentar.';
+
+  @override
+  String get keepTipMayo => 'Con mayonesa no se congela.';
+
+  @override
+  String get keepTipCrispy =>
+      'Lo frito pierde lo crujiente: fríelo el mismo día.';
+
+  @override
+  String get keepTipRawVeg => 'Lo crudo, el mismo día para que esté fresco.';
+
+  @override
+  String get keepTipPasta => 'Cuece la pasta mientras se calienta lo demás.';
+
+  @override
+  String get keepTipRice =>
+      'El arroz cocido aguanta un día en la nevera: hazlo mientras se calienta lo demás.';
 }

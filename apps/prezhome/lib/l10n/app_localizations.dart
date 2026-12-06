@@ -10338,6 +10338,144 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Qué datos guarda la app y para qué'**
   String get stPrivacySub;
+
+  /// No description provided for @bpToFreezer.
+  ///
+  /// In es, this message translates to:
+  /// **'Al congelador'**
+  String get bpToFreezer;
+
+  /// No description provided for @bpToFridge.
+  ///
+  /// In es, this message translates to:
+  /// **'A la nevera'**
+  String get bpToFridge;
+
+  /// No description provided for @bpSameDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo haces el mismo día'**
+  String get bpSameDay;
+
+  /// No description provided for @bpTodayShort.
+  ///
+  /// In es, this message translates to:
+  /// **'hoy'**
+  String get bpTodayShort;
+
+  /// No description provided for @bpFreshLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{days} · {minutes} min'**
+  String bpFreshLine(String days, int minutes);
+
+  /// No description provided for @keepFreezer.
+  ///
+  /// In es, this message translates to:
+  /// **'Congelador'**
+  String get keepFreezer;
+
+  /// No description provided for @keepFridge.
+  ///
+  /// In es, this message translates to:
+  /// **'Nevera'**
+  String get keepFridge;
+
+  /// No description provided for @keepFresh.
+  ///
+  /// In es, this message translates to:
+  /// **'Al momento'**
+  String get keepFresh;
+
+  /// No description provided for @keepCardTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Para cocinar en lote'**
+  String get keepCardTitle;
+
+  /// No description provided for @keepChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar'**
+  String get keepChange;
+
+  /// No description provided for @keepSheetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde va cada parte'**
+  String get keepSheetTitle;
+
+  /// No description provided for @keepSheetHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que elijas aquí se usa al repartir los tápers.'**
+  String get keepSheetHint;
+
+  /// No description provided for @keepFreezesBetter.
+  ///
+  /// In es, this message translates to:
+  /// **'{part} (mejora)'**
+  String keepFreezesBetter(String part);
+
+  /// No description provided for @keepFridgeOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'{part} ({days, plural, =1{1 día} other{{days} días}})'**
+  String keepFridgeOnly(String part, int days);
+
+  /// No description provided for @keepFreshPart.
+  ///
+  /// In es, this message translates to:
+  /// **'{part} ({minutes} min)'**
+  String keepFreshPart(String part, int minutes);
+
+  /// No description provided for @keepTipPotato.
+  ///
+  /// In es, this message translates to:
+  /// **'La patata queda arenosa al congelar: añádela al recalentar.'**
+  String get keepTipPotato;
+
+  /// No description provided for @keepTipBoiledEgg.
+  ///
+  /// In es, this message translates to:
+  /// **'El huevo cocido se queda gomoso: ponlo al servir.'**
+  String get keepTipBoiledEgg;
+
+  /// No description provided for @keepTipCreamSauce.
+  ///
+  /// In es, this message translates to:
+  /// **'La nata o el yogur pueden cortarse: remueve al calentar.'**
+  String get keepTipCreamSauce;
+
+  /// No description provided for @keepTipMayo.
+  ///
+  /// In es, this message translates to:
+  /// **'Con mayonesa no se congela.'**
+  String get keepTipMayo;
+
+  /// No description provided for @keepTipCrispy.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo frito pierde lo crujiente: fríelo el mismo día.'**
+  String get keepTipCrispy;
+
+  /// No description provided for @keepTipRawVeg.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo crudo, el mismo día para que esté fresco.'**
+  String get keepTipRawVeg;
+
+  /// No description provided for @keepTipPasta.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuece la pasta mientras se calienta lo demás.'**
+  String get keepTipPasta;
+
+  /// No description provided for @keepTipRice.
+  ///
+  /// In es, this message translates to:
+  /// **'El arroz cocido aguanta un día en la nevera: hazlo mientras se calienta lo demás.'**
+  String get keepTipRice;
 }
 
 class _AppLocalizationsDelegate

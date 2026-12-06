@@ -4275,5 +4275,65 @@
   "stSupportSub": "Dudas, fallos o ideas para la app",
   "stPersonalTitle": "Tu alimentación",
   "stPrivacy": "Privacidad",
-  "stPrivacySub": "Qué datos guarda la app y para qué"
+  "stPrivacySub": "Qué datos guarda la app y para qué",
+  "bpToFreezer": "Al congelador",
+  "bpToFridge": "A la nevera",
+  "bpSameDay": "Lo haces el mismo día",
+  "bpTodayShort": "hoy",
+  "bpFreshLine": "{days} · {minutes} min",
+  "@bpFreshLine": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "keepFreezer": "Congelador",
+  "keepFridge": "Nevera",
+  "keepFresh": "Al momento",
+  "keepCardTitle": "Para cocinar en lote",
+  "keepChange": "Cambiar",
+  "keepSheetTitle": "Dónde va cada parte",
+  "keepSheetHint": "Lo que elijas aquí se usa al repartir los tápers.",
+  "keepFreezesBetter": "{part} (mejora)",
+  "@keepFreezesBetter": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "keepFridgeOnly": "{part} ({days, plural, =1{1 día} other{{days} días}})",
+  "@keepFridgeOnly": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "keepFreshPart": "{part} ({minutes} min)",
+  "@keepFreshPart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "keepTipPotato": "La patata queda arenosa al congelar: añádela al recalentar.",
+  "keepTipBoiledEgg": "El huevo cocido se queda gomoso: ponlo al servir.",
+  "keepTipCreamSauce": "La nata o el yogur pueden cortarse: remueve al calentar.",
+  "keepTipMayo": "Con mayonesa no se congela.",
+  "keepTipCrispy": "Lo frito pierde lo crujiente: fríelo el mismo día.",
+  "keepTipRawVeg": "Lo crudo, el mismo día para que esté fresco.",
+  "keepTipPasta": "Cuece la pasta mientras se calienta lo demás.",
+  "keepTipRice": "El arroz cocido aguanta un día en la nevera: hazlo mientras se calienta lo demás."
 }

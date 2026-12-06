@@ -82,7 +82,8 @@ class TaperSync {
         if (entries.isNotEmpty) {
           final recRes = await client
               .from('recipes')
-              .select()
+              // Con ingredientes: deciden qué se congela (como en el plan).
+              .select('*, recipe_ingredients(name)')
               .eq('home_id', homeId);
           final recipes = {
             for (final m in recRes as List)

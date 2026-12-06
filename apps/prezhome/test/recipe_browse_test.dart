@@ -75,6 +75,8 @@ void main() {
       'dinner': 1,
       'dessert': 1,
       'drink': 1,
+      // El pollo cocinado se congela bien.
+      'freezer': 1,
     });
   });
 

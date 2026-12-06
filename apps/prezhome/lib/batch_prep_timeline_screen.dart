@@ -5,12 +5,15 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'cook_mode_screen.dart';
 import 'models/recipe.dart';
 import 'services/meal_prep_orchestrator.dart';
+import 'services/batch_destinations.dart';
+import 'services/batch_keep.dart';
 import 'services/meal_prep_planner.dart';
 import 'services/plan_shopping.dart';
 import 'theme/app_theme.dart';
 import 'utils/recipe_steps.dart';
 import 'widgets/animations/staggered_entrance.dart';
 import 'l10n/l10n.dart';
+import 'widgets/batch_keep_card.dart';
 import 'widgets/cat_glow.dart';
 
 /// Cocina en lote: la vista previa tranquila de una tanda antes de cocinar.
@@ -45,6 +48,11 @@ class BatchPrepTimelineScreen extends StatefulWidget {
 class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
   late final TimelinePlan _plan;
 
+  /// Qué se adelanta y qué se hace al momento de cada receta.
+  late final Map<String, KeepPlan> _keep = {
+    for (final r in widget.recipes) r.id: r.keepPlan,
+  };
+
   @override
   void initState() {
     super.initState();
@@ -59,7 +67,8 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
             appliance: r.appliance,
             prepTimeMinutes: r.prepTimeMinutes,
             cookTimeMinutes: r.cookTimeMinutes,
-            instructions: r.instructions,
+            // Lo que se hace al momento no se cocina en la tanda.
+            instructions: aheadInstructions(r.instructions, _keep[r.id]!),
           ),
         )
         .toList();
@@ -81,7 +90,14 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
           .select()
           .inFilter('recipe_id', [for (final b in widget.batches) b.recipeId]);
       final lines = batchIngredientLines(
-        [for (final m in res as List) Map<String, dynamic>.from(m as Map)],
+        [
+          for (final m in res as List)
+            if (!isFreshIngredient(
+              '${m['name']}',
+              _keep[m['recipe_id']] ?? const KeepPlan(parts: []),
+            ))
+              Map<String, dynamic>.from(m as Map),
+        ],
         widget.batches,
         {for (final r in widget.recipes) r.id: r.servings},
       );
@@ -241,7 +257,10 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
   Widget _buildOverview() {
     final sections = [
       _buildHeader(),
-      _buildRecipes(),
+      if (widget.batches.isNotEmpty && widget.cookDay != null)
+        ..._buildDestinations()
+      else
+        _buildRecipes(),
       if (_ingredients.isNotEmpty) _buildIngredients(),
       _buildSteps(),
     ];
@@ -334,13 +353,40 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
     );
   }
 
-  Widget _section(String title, Widget child) {
+  Widget _section(
+    String title,
+    Widget child, {
+    IconData? icon,
+    Color? tone,
+    Color? toneBg,
+  }) {
+    final heading = Text(
+      title,
+      style: AppTextStyles.headline.copyWith(fontSize: 19),
+    );
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: AppTextStyles.headline.copyWith(fontSize: 19)),
+          if (icon == null)
+            heading
+          else
+            Row(
+              children: [
+                Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: toneBg,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, size: 16, color: tone),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(child: heading),
+              ],
+            ),
           const SizedBox(height: AppSpacing.md),
           Container(
             width: double.infinity,
@@ -365,6 +411,71 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
       ],
     ],
   );
+
+  /// La tanda en tres montones: al congelador, a la nevera y lo que se hace
+  /// el día que se come.
+  List<Widget> _buildDestinations() {
+    final d = batchDestinations(widget.batches, _keep);
+    final cookDay = widget.cookDay!;
+    String days(List<DateTime> list) => list
+        .map(
+          (x) => DateUtils.isSameDay(x, cookDay)
+              ? context.l.bpTodayShort
+              : context.l.weekdayShortName('${x.weekday}'),
+        )
+        .join(', ');
+    Widget row(DestRow r, String sub) => Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(r.name, style: AppTextStyles.bodyStrong),
+          const SizedBox(height: 2),
+          Text(sub, style: AppTextStyles.bodyMuted),
+          for (final t in r.tips)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                keepTipText(context, t),
+                style: AppTextStyles.labelMuted,
+              ),
+            ),
+        ],
+      ),
+    );
+    String servingsDays(DestRow r) =>
+        '${context.l.planServings(r.servings)} · ${days(r.days)}';
+    return [
+      if (d.freezer.isNotEmpty)
+        _section(
+          context.l.bpToFreezer,
+          _rows([for (final r in d.freezer) row(r, servingsDays(r))]),
+          icon: Icons.ac_unit_rounded,
+          tone: AppColors.frost,
+          toneBg: AppColors.frostBg,
+        ),
+      if (d.fridge.isNotEmpty)
+        _section(
+          context.l.bpToFridge,
+          _rows([for (final r in d.fridge) row(r, servingsDays(r))]),
+          icon: Icons.kitchen_rounded,
+          tone: AppColors.sage,
+          toneBg: AppColors.sageBg,
+        ),
+      if (d.sameDay.isNotEmpty)
+        _section(
+          context.l.bpSameDay,
+          _rows([
+            for (final r in d.sameDay)
+              row(r, context.l.bpFreshLine(days(r.days), r.minutes)),
+          ]),
+          icon: Icons.schedule_rounded,
+          tone: AppColors.peach,
+          toneBg: AppColors.peachBg,
+        ),
+    ];
+  }
 
   /// Qué se cocina, cuántas raciones y a qué táper va cada receta.
   Widget _buildRecipes() {

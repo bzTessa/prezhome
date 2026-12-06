@@ -94,7 +94,7 @@ void main() {
       _r('c', 'Ensalada de pasta'),
       _r('d', 'Tortilla francesa'),
       _r('e', 'Merluza al horno'),
-      _r('f', 'Pollo a la plancha'),
+      _r('f', 'Quiche de verduras'),
       _r('g', 'Wok de verduras'),
       _r('h', 'Salmón con patatas'),
     ];
