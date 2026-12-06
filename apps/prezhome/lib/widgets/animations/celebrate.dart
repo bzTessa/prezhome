@@ -104,7 +104,9 @@ class _CheckBurstState extends State<_CheckBurst>
                 rest: 0.65,
                 peak: 1.14,
               );
-              final draw = Curves.easeOutCubic.transform((t / 0.38).clamp(0, 1));
+              final draw = Curves.easeOutCubic.transform(
+                (t / 0.38).clamp(0, 1),
+              );
               final sparks = ((t - 0.16) / 0.62).clamp(0.0, 1.0);
               final fade =
                   1 - Curves.easeIn.transform(((t - 0.76) / 0.24).clamp(0, 1));
@@ -265,7 +267,8 @@ class _SparksPainter extends CustomPainter {
       canvas.drawCircle(
         center + dotDir * dotDist,
         3.5 * (1 - 0.5 * progress),
-        Paint()..color = colors[(i + 1) % colors.length].withValues(alpha: alpha),
+        Paint()
+          ..color = colors[(i + 1) % colors.length].withValues(alpha: alpha),
       );
     }
   }
