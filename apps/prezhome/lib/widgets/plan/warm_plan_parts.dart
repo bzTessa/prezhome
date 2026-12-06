@@ -5,6 +5,8 @@ import '../../l10n/l10n.dart';
 import '../../theme/app_motion.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/meal_states.dart';
+import '../cat_glow.dart';
+import '../recipe_category_chips.dart';
 import 'plan_parts.dart';
 
 /// Plan de la semana en el estilo «Cocina cálida»: tira de días con números
@@ -240,14 +242,46 @@ class WarmMealSlotCard extends StatelessWidget {
   }) {
     const size = 64.0;
     if (empty) {
-      return Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: AppColors.line, width: 1.5),
+      // El dibujo de la comida (desayuno, cena…) con un «+» pequeño.
+      return SizedBox.square(
+        dimension: size,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: Container(
+                padding: const EdgeInsets.all(11),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.line, width: 1.5),
+                ),
+                child: Opacity(
+                  opacity: 0.85,
+                  child: CatGlow(
+                    child: Image.asset(
+                      recipeCategoryImage(card.mealType),
+                      fit: BoxFit.contain,
+                      cacheWidth: 150,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              right: 0,
+              bottom: 0,
+              child: Container(
+                width: 22,
+                height: 22,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.ink,
+                  border: Border.all(color: AppColors.card, width: 2),
+                ),
+                child: Icon(Icons.add_rounded, color: AppColors.card, size: 14),
+              ),
+            ),
+          ],
         ),
-        child: Icon(Icons.add_rounded, color: AppColors.inkMuted, size: 24),
       );
     }
     return Container(

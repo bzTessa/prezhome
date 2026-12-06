@@ -5,6 +5,7 @@ import '../l10n/l10n.dart';
 import '../models/recipe.dart';
 import '../theme/app_theme.dart';
 import '../utils/recipe_browse.dart';
+import 'cat_glow.dart';
 import 'recipe_chip.dart';
 
 String recipeCategoryLabel(BuildContext context, String key) => switch (key) {
@@ -22,6 +23,21 @@ IconData recipeCategoryIcon(String key) => switch (key) {
   'freezer' => Icons.ac_unit_rounded,
   _ => mealTypeIcon(key),
 };
+
+/// Dibujo de la categoría (estilo Cocina cálida).
+String recipeCategoryImage(String key) =>
+    'assets/images/cat_${switch (key) {
+      'favorites' => 'favoritas',
+      'quick' => 'rapidas',
+      'light' => 'ligeras',
+      'freezer' => 'congelador',
+      'breakfast' => 'desayuno',
+      'dinner' => 'cena',
+      'snack' => 'merienda',
+      'dessert' => 'postre',
+      'drink' => 'bebida',
+      _ => 'comida',
+    }}.png';
 
 (Color bg, Color fg) recipeCategoryColors(String key) => switch (key) {
   'favorites' => (AppColors.terracottaBg, AppColors.terracotta),
@@ -160,9 +176,14 @@ class _Tile extends StatelessWidget {
                 width: 52,
                 height: 52,
                 decoration: BoxDecoration(
-                  color: selected ? fg : bg,
+                  color: AppColors.warm ? bg : (selected ? fg : bg),
                   shape: BoxShape.circle,
-                  border: selected
+                  border: AppColors.warm
+                      ? Border.all(
+                          color: selected ? AppColors.ink : AppColors.cardEdge,
+                          width: selected ? 2.5 : 1,
+                        )
+                      : selected
                       ? null
                       : Border.all(color: fg.withValues(alpha: 0.22), width: 1),
                   boxShadow: selected
@@ -175,11 +196,22 @@ class _Tile extends StatelessWidget {
                         ]
                       : null,
                 ),
-                child: Icon(
-                  recipeCategoryIcon(category),
-                  size: 24,
-                  color: selected ? AppColors.onTerracotta : fg,
-                ),
+                child: AppColors.warm
+                    ? Padding(
+                        padding: const EdgeInsets.all(7),
+                        child: CatGlow(
+                          child: Image.asset(
+                            recipeCategoryImage(category),
+                            fit: BoxFit.contain,
+                            cacheWidth: 120,
+                          ),
+                        ),
+                      )
+                    : Icon(
+                        recipeCategoryIcon(category),
+                        size: 24,
+                        color: selected ? AppColors.onTerracotta : fg,
+                      ),
               ),
               const SizedBox(height: 6),
               FittedBox(

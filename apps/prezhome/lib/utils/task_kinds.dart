@@ -22,6 +22,23 @@ enum TaskKind {
   const TaskKind(this.icon);
   final IconData icon;
 
+  /// Dibujo de la estancia (estilo Cocina cálida).
+  String get image =>
+      'assets/images/${switch (this) {
+        bano => 'est_bano',
+        ropa => 'est_lavadero',
+        compra => 'vacio_compra',
+        basura => 'est_basura',
+        platos || cocinar => 'est_cocina',
+        limpieza => 'est_salon',
+        plantas => 'est_exterior',
+        cama => 'est_dormitorio',
+        mascota => 'est_mascotas',
+        pagos => 'ilust_cuentas',
+        mantenimiento => 'est_mantenimiento',
+        otra => 'bienvenida_casa',
+      }}.png';
+
   /// Fondo suave y color del icono (claro u oscuro según el tema).
   (Color, Color) get colors => switch (this) {
     bano || plantas => (AppColors.frostBg, AppColors.frost),
