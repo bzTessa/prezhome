@@ -1720,5 +1720,7 @@
   "shopPlanEmpty": "Ton planning n'a pas de repas pour les prochains jours. Fais-le dans Repas et la liste se remplit toute seule.",
   "stkFromList": "{count, plural, =1{De ta liste : 1 produit} other{De ta liste : {count} produits}}",
   "stkFromListHint": "Ils sont barrés de la liste à l'enregistrement. Décoche ce que tu veux garder.",
-  "stkFromListLeft": "Il reste {qty} sur la liste"
+  "stkFromListLeft": "Il reste {qty} sur la liste",
+  "stkPackSize": "Format",
+  "stkPackSizeHint": "Ex. : 500 g ou 1,5 L. Je m'en souviendrai la prochaine fois"
 }

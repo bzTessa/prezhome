@@ -1720,5 +1720,7 @@
   "shopPlanEmpty": "O plano não tem refeições para os próximos dias. Faz o plano em Refeições e a lista enche-se sozinha.",
   "stkFromList": "{count, plural, =1{Da tua lista: 1 produto} other{Da tua lista: {count} produtos}}",
   "stkFromListHint": "São riscados da lista ao guardar. Desmarca o que quiseres manter.",
-  "stkFromListLeft": "Ficam {qty} na lista"
+  "stkFromListLeft": "Ficam {qty} na lista",
+  "stkPackSize": "Tamanho",
+  "stkPackSizeHint": "Ex.: 500 g ou 1,5 L. Vou lembrar-me da próxima vez"
 }

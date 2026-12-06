@@ -1720,5 +1720,7 @@
   "shopPlanEmpty": "Il piano non ha pasti per i prossimi giorni. Crealo in Pasti e la lista della spesa si riempie da sola.",
   "stkFromList": "{count, plural, =1{Dalla tua lista: 1 prodotto} other{Dalla tua lista: {count} prodotti}}",
   "stkFromListHint": "Vengono spuntati dalla lista quando salvi. Togli la spunta a ciò che vuoi tenere.",
-  "stkFromListLeft": "Restano {qty} nella lista"
+  "stkFromListLeft": "Restano {qty} nella lista",
+  "stkPackSize": "Formato",
+  "stkPackSizeHint": "Es.: 500 g o 1,5 L. Lo ricorderò la prossima volta"
 }

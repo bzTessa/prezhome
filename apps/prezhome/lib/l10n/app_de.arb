@@ -1720,5 +1720,7 @@
   "shopPlanEmpty": "Dein Plan hat für die nächsten Tage keine Mahlzeiten. Erstelle ihn unter Essen, dann füllt sich die Einkaufsliste von selbst.",
   "stkFromList": "{count, plural, =1{Von deiner Liste: 1 Produkt} other{Von deiner Liste: {count} Produkte}}",
   "stkFromListHint": "Beim Speichern werden sie von der Liste gestrichen. Entferne das Häkchen bei dem, was bleiben soll.",
-  "stkFromListLeft": "{qty} bleibt auf der Liste"
+  "stkFromListLeft": "{qty} bleibt auf der Liste",
+  "stkPackSize": "Größe",
+  "stkPackSizeHint": "z. B. 500 g oder 1,5 L. Wird beim nächsten Mal erkannt"
 }

@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/nutrition_profile.dart';
 import '../models/supermarket.dart';
 import '../utils/ticket_date.dart';
+import '../utils/ticket_pack.dart';
 import 'streak.dart';
 
 /// Lo gastado en un súper (6 meses).
@@ -262,6 +263,8 @@ class FunStats {
     final distinct = <String>{};
     // Producto → compras (fecha, precio por unidad, súper).
     final buys = <String, List<(DateTime, double, String?)>>{};
+    // Claves de [buys] con el tamaño del envase apuntado en el ticket.
+    final sizedKeys = <String>{};
     for (final it in ticketItems) {
       final name = _cap((it['name'] as String?) ?? '');
       if (name.isEmpty) continue;
@@ -283,7 +286,12 @@ class FunStats {
       final store =
           storeById['${it['ticket_id']}'] ??
           (ticket == null ? '' : storeName(ticket['merchant'] as String?));
-      (buys[name] ??= []).add((d, unit, store.isEmpty ? null : store));
+      // Cada tamaño es otro producto: la ensaladilla de 250 g no "sube" al
+      // comprar la de 500 g.
+      final pack = ticketPackLabel(it['pack_size'] as String?);
+      final key = pack == null ? name : '$name ($pack)';
+      if (pack != null) sizedKeys.add(key);
+      (buys[key] ??= []).add((d, unit, store.isEmpty ? null : store));
     }
 
     final changes = <PriceChange>[];
@@ -301,8 +309,12 @@ class FunStats {
         final first = s.first, last = s.last;
         if (last.$1.difference(first.$1).inDays < 21) continue;
         final c = PriceChange(e.key, first.$2, last.$2, first.$1);
-        // Menos de un 3 % es ruido (redondeos); más del triple, otro formato.
-        if (c.pct.abs() < 3 || c.pct > 200) continue;
+        // Menos de un 3 % es ruido (redondeos). Sin tamaño apuntado, un
+        // salto de más del 75 % suele ser otro formato (grande y pequeño);
+        // con el mismo tamaño solo se descarta más del triple.
+        final sized = sizedKeys.contains(e.key);
+        if (c.pct.abs() < 3 || c.pct > (sized ? 200 : 75)) continue;
+        if (!sized && c.pct < -43) continue;
         if (best == null || c.pct.abs() > best.pct.abs()) best = c;
       }
       if (best != null) changes.add(best);
@@ -317,7 +329,8 @@ class FunStats {
           ..sort((a, b) => a.value.compareTo(b.value));
         final lo = sorted.first, hi = sorted.last;
         // Un precio 3 veces mayor suele ser otro formato del producto.
-        if (hi.value - lo.value >= 0.05 && hi.value <= lo.value * 3) {
+        final maxRatio = sizedKeys.contains(e.key) ? 3 : 1.75;
+        if (hi.value - lo.value >= 0.05 && hi.value <= lo.value * maxRatio) {
           cheaper.add(CheaperAt(e.key, lo.key, lo.value, hi.key, hi.value));
         }
       }
@@ -511,7 +524,7 @@ class FunStats {
           () => client
               .from('ticket_items')
               .select(
-                'ticket_id, name, quantity, unit_price, total_price, '
+                'ticket_id, name, quantity, unit_price, total_price, pack_size, '
                 'created_at, tickets(merchant, purchased_at)',
               )
               .eq('home_id', homeId)

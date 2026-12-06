@@ -7026,4 +7026,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String stkFromListLeft(String qty) {
     return 'Ficam $qty na lista';
   }
+
+  @override
+  String get stkPackSize => 'Tamanho';
+
+  @override
+  String get stkPackSizeHint =>
+      'Ex.: 500 g ou 1,5 L. Vou lembrar-me da próxima vez';
 }
