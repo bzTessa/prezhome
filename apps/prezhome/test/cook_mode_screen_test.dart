@@ -1,8 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prezhome/cook_mode_screen.dart';
+import 'package:prezhome/theme/app_theme.dart';
 
 void main() {
+  setUp(() => AppColors.warm = false);
+  tearDown(() => AppColors.warm = true);
+
+  testWidgets('estilo cálido: ficha del paso y «¡A comer!» al terminar', (
+    tester,
+  ) async {
+    AppColors.warm = true;
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    bool? result;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () async {
+              result = await Navigator.of(context).push<bool>(
+                MaterialPageRoute(
+                  builder: (_) => CookModeScreen(
+                    title: 'Lentejas',
+                    steps: [CookStep.fromText('Cuece 30 minutos.')],
+                    ingredients: const [],
+                  ),
+                ),
+              );
+            },
+            child: const Text('abrir'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('abrir'));
+    await tester.pumpAndSettle();
+    expect(find.text('de 1', findRichText: true), findsNothing);
+    expect(find.textContaining('de 1', findRichText: true), findsOneWidget);
+    await tester.tap(find.text('Terminar'));
+    await tester.pumpAndSettle();
+    expect(find.text('¡A comer!'), findsOneWidget);
+    await tester.tap(find.text('Apuntarlo y descontar de casa'));
+    await tester.pumpAndSettle();
+    expect(result, isTrue);
+  });
+
   testWidgets('avanza paso a paso, ofrece temporizador y termina', (
     tester,
   ) async {

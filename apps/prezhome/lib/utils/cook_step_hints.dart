@@ -202,3 +202,17 @@ String _fold(String s) {
   }
   return b.toString();
 }
+
+/// Dibujo de lo que se hace en el paso, para el modo cocina en el estilo
+/// cálido. Provisional con los dibujos que ya hay; cuando lleguen los coc_*
+/// del encargo se cambian aquí.
+String stepActionImage(StepAction a) =>
+    'assets/images/${switch (a) {
+      StepAction.cut => 'pas_frutas_verduras',
+      StepAction.fry || StepAction.boil || StepAction.oven || StepAction.wash => 'est_cocina',
+      StepAction.mix || StepAction.blend => 'ilust_tanda',
+      StepAction.rest => 'miau_durmiendo',
+      StepAction.season => 'pas_condimentos',
+      StepAction.serve => 'cat_comida',
+      StepAction.other => 'vacio_recetas',
+    }}.png';

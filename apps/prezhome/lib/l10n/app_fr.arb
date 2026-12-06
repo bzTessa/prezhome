@@ -1728,5 +1728,11 @@
   "hhSecNumbers": "Vos chiffres",
   "hhSecPrices": "Prix",
   "stSecForYou": "Pour vous",
-  "stSecLook": "Apparence"
+  "stSecLook": "Apparence",
+  "cmDoneTitle": "À table !",
+  "cmDoneSub": "{steps, plural, =1{1 étape} other{{steps} étapes}} en {minutes} min",
+  "cmDoneSave": "Noter et mettre à jour le garde-manger",
+  "cmDoneLater": "Pas maintenant",
+  "cmFinish": "Terminer",
+  "cmOf": "sur {total}"
 }

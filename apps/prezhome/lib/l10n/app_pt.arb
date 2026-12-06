@@ -1728,5 +1728,11 @@
   "hhSecNumbers": "Os vossos números",
   "hhSecPrices": "Preços",
   "stSecForYou": "Para ti",
-  "stSecLook": "Aspeto"
+  "stSecLook": "Aspeto",
+  "cmDoneTitle": "Para a mesa!",
+  "cmDoneSub": "{steps, plural, =1{1 passo} other{{steps} passos}} em {minutes} min",
+  "cmDoneSave": "Registar e atualizar a despensa",
+  "cmDoneLater": "Agora não",
+  "cmFinish": "Terminar",
+  "cmOf": "de {total}"
 }

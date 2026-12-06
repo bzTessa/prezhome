@@ -6956,4 +6956,32 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get stSecLook => 'Izgled';
+
+  @override
+  String get cmDoneTitle => 'Prijatno!';
+
+  @override
+  String cmDoneSub(int steps, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps koraka',
+      one: '1 korak',
+    );
+    return '$_temp0 za $minutes min';
+  }
+
+  @override
+  String get cmDoneSave => 'Zapiši i ažuriraj ostavu';
+
+  @override
+  String get cmDoneLater => 'Ne sada';
+
+  @override
+  String get cmFinish => 'Završi';
+
+  @override
+  String cmOf(int total) {
+    return 'od $total';
+  }
 }
