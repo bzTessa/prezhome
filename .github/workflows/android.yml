@@ -9,6 +9,7 @@ on:
       - apps/prezhome/android/**
       - apps/prezhome/lib/services/home_screen_widget.dart
       - apps/prezhome/pubspec.yaml
+      - apps/prezhome/android/*.kts
       - .github/workflows/android.yml
 
 concurrency:
@@ -29,12 +30,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      # Flutter 3.50 pide Gradle 9.3 y AGP 9.1; el proyecto está en Gradle
-      # 8.14 y AGP 8.11.1, justo lo mínimo de 3.47. Se fija esa versión hasta
-      # que se suba Android de versión.
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.47.9
       - run: flutter pub get
       - run: flutter build apk --debug
