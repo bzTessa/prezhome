@@ -7079,4 +7079,60 @@ class AppLocalizationsCa extends AppLocalizations {
   String cmOf(int total) {
     return 'de $total';
   }
+
+  @override
+  String get swSaveWeek => 'Desa aquesta setmana';
+
+  @override
+  String get swSavedWeeks => 'Setmanes desades';
+
+  @override
+  String swDefaultName(String date) {
+    return 'Setmana del $date';
+  }
+
+  @override
+  String get swNameHint => 'P. ex.: Setmana d\'hivern';
+
+  @override
+  String swSaved(String name) {
+    return '«$name» desada. La tens a ⋯ > Setmanes desades.';
+  }
+
+  @override
+  String get swEmpty =>
+      'Encara no n\'has desat cap. Quan t\'agradi una setmana, ⋯ > Desa aquesta setmana.';
+
+  @override
+  String get swPickHint =>
+      'Toca\'n una per posar-la en aquesta setmana. Després canvia a mà el que vulguis.';
+
+  @override
+  String swMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count àpats',
+      one: '1 àpat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String swApplyTitle(String name) {
+    return 'Posar «$name»';
+  }
+
+  @override
+  String get swApplyHint =>
+      'Aquesta setmana ja té àpats. Omples només els buits o la substitueixes sencera? Els àpats que es repeteixen es queden.';
+
+  @override
+  String get swFillEmpty => 'Només buits';
+
+  @override
+  String get swReplace => 'Substituir';
+
+  @override
+  String get swNothingToAdd => 'No hi havia buits lliures en aquesta setmana.';
 }

@@ -1787,5 +1787,18 @@
   "cmDoneSave": "Apuntar-ho i descomptar de casa",
   "cmDoneLater": "Ara no",
   "cmFinish": "Acabar",
-  "cmOf": "de {total}"
+  "cmOf": "de {total}",
+  "swSaveWeek": "Desa aquesta setmana",
+  "swSavedWeeks": "Setmanes desades",
+  "swDefaultName": "Setmana del {date}",
+  "swNameHint": "P. ex.: Setmana d'hivern",
+  "swSaved": "«{name}» desada. La tens a ⋯ > Setmanes desades.",
+  "swEmpty": "Encara no n'has desat cap. Quan t'agradi una setmana, ⋯ > Desa aquesta setmana.",
+  "swPickHint": "Toca'n una per posar-la en aquesta setmana. Després canvia a mà el que vulguis.",
+  "swMeals": "{count, plural, =1{1 àpat} other{{count} àpats}}",
+  "swApplyTitle": "Posar «{name}»",
+  "swApplyHint": "Aquesta setmana ja té àpats. Omples només els buits o la substitueixes sencera? Els àpats que es repeteixen es queden.",
+  "swFillEmpty": "Només buits",
+  "swReplace": "Substituir",
+  "swNothingToAdd": "No hi havia buits lliures en aquesta setmana."
 }

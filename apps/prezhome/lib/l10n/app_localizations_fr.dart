@@ -7103,4 +7103,61 @@ class AppLocalizationsFr extends AppLocalizations {
   String cmOf(int total) {
     return 'sur $total';
   }
+
+  @override
+  String get swSaveWeek => 'Enregistrer cette semaine';
+
+  @override
+  String get swSavedWeeks => 'Semaines enregistrées';
+
+  @override
+  String swDefaultName(String date) {
+    return 'Semaine du $date';
+  }
+
+  @override
+  String get swNameHint => 'Ex. : Semaine d\'hiver';
+
+  @override
+  String swSaved(String name) {
+    return '« $name » enregistrée. Dans ⋯ > Semaines enregistrées.';
+  }
+
+  @override
+  String get swEmpty =>
+      'Aucune pour l\'instant. Quand une semaine te plaît : ⋯ > Enregistrer cette semaine.';
+
+  @override
+  String get swPickHint =>
+      'Touche-en une pour la mettre cette semaine. Ensuite, change ce que tu veux à la main.';
+
+  @override
+  String swMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repas',
+      one: '1 repas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String swApplyTitle(String name) {
+    return 'Utiliser « $name »';
+  }
+
+  @override
+  String get swApplyHint =>
+      'Cette semaine a déjà des repas. Remplir seulement les trous ou tout remplacer ? Les repas répétés restent.';
+
+  @override
+  String get swFillEmpty => 'Seulement les trous';
+
+  @override
+  String get swReplace => 'Remplacer';
+
+  @override
+  String get swNothingToAdd =>
+      'Il n\'y avait pas de place libre cette semaine.';
 }

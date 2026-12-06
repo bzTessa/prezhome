@@ -84,8 +84,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -93,9 +92,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -10847,6 +10844,84 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'de {total}'**
   String cmOf(int total);
+
+  /// No description provided for @swSaveWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar esta semana'**
+  String get swSaveWeek;
+
+  /// No description provided for @swSavedWeeks.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanas guardadas'**
+  String get swSavedWeeks;
+
+  /// No description provided for @swDefaultName.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana del {date}'**
+  String swDefaultName(String date);
+
+  /// No description provided for @swNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: Semana de invierno'**
+  String get swNameHint;
+
+  /// No description provided for @swSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'«{name}» guardada. La tienes en ⋯ > Semanas guardadas.'**
+  String swSaved(String name);
+
+  /// No description provided for @swEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has guardado ninguna. Cuando una semana te guste, ⋯ > Guardar esta semana.'**
+  String get swEmpty;
+
+  /// No description provided for @swPickHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca una para ponerla en esta semana. Luego cambia a mano lo que quieras.'**
+  String get swPickHint;
+
+  /// No description provided for @swMeals.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 comida} other{{count} comidas}}'**
+  String swMeals(int count);
+
+  /// No description provided for @swApplyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Poner «{name}»'**
+  String swApplyTitle(String name);
+
+  /// No description provided for @swApplyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta semana ya tiene comidas. ¿Llenas solo los huecos o la sustituyes entera? Las comidas que se repiten se quedan.'**
+  String get swApplyHint;
+
+  /// No description provided for @swFillEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo huecos'**
+  String get swFillEmpty;
+
+  /// No description provided for @swReplace.
+  ///
+  /// In es, this message translates to:
+  /// **'Sustituir'**
+  String get swReplace;
+
+  /// No description provided for @swNothingToAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'No había huecos libres para esa semana.'**
+  String get swNothingToAdd;
 }
 
 class _AppLocalizationsDelegate

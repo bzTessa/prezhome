@@ -1734,5 +1734,18 @@
   "cmDoneSave": "Annota e aggiorna la dispensa",
   "cmDoneLater": "Non ora",
   "cmFinish": "Fine",
-  "cmOf": "di {total}"
+  "cmOf": "di {total}",
+  "swSaveWeek": "Salva questa settimana",
+  "swSavedWeeks": "Settimane salvate",
+  "swDefaultName": "Settimana del {date}",
+  "swNameHint": "Es.: Settimana invernale",
+  "swSaved": "«{name}» salvata. La trovi in ⋯ > Settimane salvate.",
+  "swEmpty": "Nessuna ancora. Quando una settimana ti piace: ⋯ > Salva questa settimana.",
+  "swPickHint": "Toccane una per metterla in questa settimana. Poi cambia a mano quello che vuoi.",
+  "swMeals": "{count, plural, =1{1 pasto} other{{count} pasti}}",
+  "swApplyTitle": "Usa «{name}»",
+  "swApplyHint": "Questa settimana ha già dei pasti. Riempire solo i vuoti o sostituirla tutta? I pasti ripetuti restano.",
+  "swFillEmpty": "Solo i vuoti",
+  "swReplace": "Sostituisci",
+  "swNothingToAdd": "Non c'erano posti liberi in quella settimana."
 }

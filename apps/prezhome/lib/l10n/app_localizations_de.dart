@@ -7075,4 +7075,60 @@ class AppLocalizationsDe extends AppLocalizations {
   String cmOf(int total) {
     return 'von $total';
   }
+
+  @override
+  String get swSaveWeek => 'Diese Woche speichern';
+
+  @override
+  String get swSavedWeeks => 'Gespeicherte Wochen';
+
+  @override
+  String swDefaultName(String date) {
+    return 'Woche vom $date';
+  }
+
+  @override
+  String get swNameHint => 'z. B. Winterwoche';
+
+  @override
+  String swSaved(String name) {
+    return '„$name“ gespeichert. Unter ⋯ > Gespeicherte Wochen.';
+  }
+
+  @override
+  String get swEmpty =>
+      'Noch keine gespeichert. Gefällt dir eine Woche: ⋯ > Diese Woche speichern.';
+
+  @override
+  String get swPickHint =>
+      'Tippe auf eine, um sie in diese Woche zu übernehmen. Danach kannst du alles von Hand ändern.';
+
+  @override
+  String swMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mahlzeiten',
+      one: '1 Mahlzeit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String swApplyTitle(String name) {
+    return '„$name“ übernehmen';
+  }
+
+  @override
+  String get swApplyHint =>
+      'Diese Woche hat schon Mahlzeiten. Nur Lücken füllen oder alles ersetzen? Wiederkehrende Mahlzeiten bleiben.';
+
+  @override
+  String get swFillEmpty => 'Nur Lücken';
+
+  @override
+  String get swReplace => 'Ersetzen';
+
+  @override
+  String get swNothingToAdd => 'Für diese Woche gab es keine freien Plätze.';
 }
