@@ -373,15 +373,53 @@ class ShoppingCheckout {
     List<String> ticketNames, {
     String? listId,
     Map<String, ({double qty, int units})> bought = const {},
+    Set<String>? onlyIds,
+  }) async {
+    final found = await coveredByTicket(
+      ticketNames,
+      listId: listId,
+      bought: bought,
+    );
+    var n = 0;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    for (final (:item, :left) in found) {
+      if (onlyIds != null && !onlyIds.contains(item.id)) continue;
+      await _shopping.applyLocalWrite(
+        left != null
+            ? buildUpdateOp(
+                table: kShoppingTable,
+                id: item.id!,
+                changes: {'quantity': left, 'checked': false},
+                nowMillis: now,
+                seq: _nextSeq(),
+              )
+            : buildDeleteOp(
+                table: kShoppingTable,
+                id: item.id!,
+                nowMillis: now,
+                seq: _nextSeq(),
+              ),
+      );
+      n++;
+    }
+    return n;
+  }
+
+  /// Lo de la lista que trae el ticket, sin tocar nada: cada fila con lo que
+  /// quedaría por comprar ([left] null = sale entera). Para enseñarlo antes
+  /// de tachar.
+  Future<List<({ShoppingListItem item, double? left})>> coveredByTicket(
+    List<String> ticketNames, {
+    String? listId,
+    Map<String, ({double qty, int units})> bought = const {},
   }) async {
     final clean = [
       for (final t in ticketNames)
         if (t.trim().isNotEmpty) t.trim(),
     ];
-    if (clean.isEmpty) return 0;
+    if (clean.isEmpty) return const [];
     final rows = await _shopping.readCached();
-    var n = 0;
-    final now = DateTime.now().millisecondsSinceEpoch;
+    final out = <({ShoppingListItem item, double? left})>[];
     for (final r in rows) {
       if (listId != null && r['list_id'] != listId) continue;
       final item = ShoppingListItem.fromMap(r);
@@ -413,30 +451,9 @@ class ShoppingCheckout {
           );
         }
       }
-      if (left != null) {
-        await _shopping.applyLocalWrite(
-          buildUpdateOp(
-            table: kShoppingTable,
-            id: item.id!,
-            changes: {'quantity': left, 'checked': false},
-            nowMillis: now,
-            seq: _nextSeq(),
-          ),
-        );
-        n++;
-        continue;
-      }
-      await _shopping.applyLocalWrite(
-        buildDeleteOp(
-          table: kShoppingTable,
-          id: item.id!,
-          nowMillis: now,
-          seq: _nextSeq(),
-        ),
-      );
-      n++;
+      out.add((item: item, left: left));
     }
-    return n;
+    return out;
   }
 
   /// Igual que [markAllBought] pero averigua el hogar del usuario.

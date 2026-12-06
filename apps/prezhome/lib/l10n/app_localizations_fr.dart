@@ -7030,4 +7030,24 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get shopPlanEmpty =>
       'Ton planning n\'a pas de repas pour les prochains jours. Fais-le dans Repas et la liste se remplit toute seule.';
+
+  @override
+  String stkFromList(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'De ta liste : $count produits',
+      one: 'De ta liste : 1 produit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stkFromListHint =>
+      'Ils sont barrés de la liste à l\'enregistrement. Décoche ce que tu veux garder.';
+
+  @override
+  String stkFromListLeft(String qty) {
+    return 'Il reste $qty sur la liste';
+  }
 }

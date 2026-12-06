@@ -10740,6 +10740,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'El plan no tiene comidas para estos días. Hazlo en Comida y la compra sale sola.'**
   String get shopPlanEmpty;
+
+  /// No description provided for @stkFromList.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{De tu lista: 1 producto} other{De tu lista: {count} productos}}'**
+  String stkFromList(int count);
+
+  /// No description provided for @stkFromListHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Se tachan de la lista al guardar. Desmarca lo que no quieras tachar.'**
+  String get stkFromListHint;
+
+  /// No description provided for @stkFromListLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedan {qty} en la lista'**
+  String stkFromListLeft(String qty);
 }
 
 class _AppLocalizationsDelegate

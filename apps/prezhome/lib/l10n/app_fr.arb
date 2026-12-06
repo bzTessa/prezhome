@@ -1717,5 +1717,8 @@
   "aisleOther": "Sans catégorie",
   "zoneItemCount": "{count, plural, =1{1 produit} other{{count} produits}}",
   "planStarterRecipes": "Commencer avec des recettes maison",
-  "shopPlanEmpty": "Ton planning n'a pas de repas pour les prochains jours. Fais-le dans Repas et la liste se remplit toute seule."
+  "shopPlanEmpty": "Ton planning n'a pas de repas pour les prochains jours. Fais-le dans Repas et la liste se remplit toute seule.",
+  "stkFromList": "{count, plural, =1{De ta liste : 1 produit} other{De ta liste : {count} produits}}",
+  "stkFromListHint": "Ils sont barrés de la liste à l'enregistrement. Décoche ce que tu veux garder.",
+  "stkFromListLeft": "Il reste {qty} sur la liste"
 }
