@@ -248,8 +248,59 @@ class Supermarket {
     return b.toString();
   }
 
-  /// Súper de la clave [key] ("lidl_fr" es Lidl), o null si no se conoce.
+  /// Prefijo para tiendas locales creadas por el hogar en `homes.supermarkets`:
+  /// `custom:<nombre>` o `custom:<nombre>|<urlFoto>`.
+  static const customPrefix = 'custom:';
+
+  static const _customPalette = [
+    0xFFD85A32,
+    0xFF4E7A51,
+    0xFFE5A01D,
+    0xFF1D5C7A,
+    0xFF8D6E63,
+  ];
+
+  static bool isCustomKey(String key) => key.startsWith(customPrefix);
+
+  /// Construye la clave persistente de una tienda local del hogar.
+  static String customKey(String name, {String? photoUrl}) {
+    final clean = name.replaceAll('|', ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+    final url = photoUrl?.trim();
+    if (url != null && url.isNotEmpty) return '$customPrefix$clean|$url';
+    return '$customPrefix$clean';
+  }
+
+  /// Extrae nombre y foto opcional de una clave `custom:...`, o null si no lo es.
+  static ({String label, String? photoUrl})? parseCustomKey(String key) {
+    if (!isCustomKey(key)) return null;
+    final body = key.substring(customPrefix.length);
+    final sep = body.indexOf('|');
+    final label = (sep < 0 ? body : body.substring(0, sep)).trim();
+    if (label.isEmpty) return null;
+    final url = sep < 0 ? null : body.substring(sep + 1).trim();
+    return (label: label, photoUrl: (url == null || url.isEmpty) ? null : url);
+  }
+
+  static int _customColor(String label) {
+    var hash = 0;
+    for (final cu in label.codeUnits) {
+      hash = (hash * 31 + cu) & 0x7fffffff;
+    }
+    return _customPalette[hash % _customPalette.length];
+  }
+
+  /// Súper de la clave [key] ("lidl_fr" es Lidl, "custom:..." es tienda local),
+  /// o null si no se conoce.
   static Supermarket? byKey(String key) {
+    final custom = parseCustomKey(key);
+    if (custom != null) {
+      return Supermarket(
+        key,
+        custom.label,
+        _customColor(custom.label),
+        custom.photoUrl,
+      );
+    }
     for (final s in [...all, ..._abroad.values.expand((l) => l)]) {
       if (s.key == key) return s;
     }
@@ -260,6 +311,8 @@ class Supermarket {
   /// Devuelve la etiqueta visible de una clave, o la propia clave capitalizada
   /// si no está en el catálogo (tolerante a datos antiguos o manuales).
   static String labelFor(String key) {
+    final custom = parseCustomKey(key);
+    if (custom != null) return custom.label;
     for (final s in [...all, ..._abroad.values.expand((l) => l)]) {
       if (s.key == key) return s.label;
     }

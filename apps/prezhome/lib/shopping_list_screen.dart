@@ -2393,9 +2393,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                   style: TextStyle(color: AppColors.inkMuted),
                 ),
               ),
-              for (final s in Supermarket.forCountry(
-                HomeCountry.current.value.code,
-              ))
+              for (final s in [
+                for (final k in HomeSupermarkets.lastKeys)
+                  if (Supermarket.isCustomKey(k)) ?Supermarket.byKey(k),
+                ...Supermarket.forCountry(HomeCountry.current.value.code),
+              ])
                 ListTile(
                   title: Text(s.label),
                   trailing: s.key == current

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:intl/intl.dart';
@@ -33,6 +34,7 @@ import 'theme/theme_preference.dart';
 import 'widgets/miau_character.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/list_skeleton.dart';
+import 'widgets/supermarket_badge.dart';
 import 'widgets/segmented_pill.dart';
 
 class HouseholdScreen extends StatefulWidget {
@@ -1203,11 +1205,169 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     }
   }
 
+  /// Diálogo ligero para añadir una tienda local propia (nombre + foto opcional).
+  Future<String?> _createCustomSupermarket(String? homeId) async {
+    final nameCtrl = TextEditingController();
+    String? photoUrl;
+    var uploading = false;
+    String? uploadError;
+    try {
+      return await showDialog<String>(
+        context: context,
+        builder: (ctx) => StatefulBuilder(
+          builder: (ctx, setDlg) {
+            Future<void> pickPhoto(ImageSource source) async {
+              if (uploading) return;
+              final file = await ImagePicker().pickImage(
+                source: source,
+                maxWidth: 512,
+                imageQuality: 82,
+              );
+              if (file == null || !ctx.mounted) return;
+              setDlg(() {
+                uploading = true;
+                uploadError = null;
+              });
+              try {
+                final bytes = await file.readAsBytes();
+                final ext = file.name.toLowerCase().endsWith('.png')
+                    ? 'png'
+                    : 'jpg';
+                final path =
+                    '$homeId/store_${DateTime.now().millisecondsSinceEpoch}.$ext';
+                await _client.storage
+                    .from('recipe-images')
+                    .uploadBinary(
+                      path,
+                      bytes,
+                      fileOptions: FileOptions(
+                        contentType: ext == 'png' ? 'image/png' : 'image/jpeg',
+                        upsert: false,
+                      ),
+                    );
+                final url = _client.storage
+                    .from('recipe-images')
+                    .getPublicUrl(path);
+                if (!ctx.mounted) return;
+                setDlg(() {
+                  photoUrl = url;
+                  uploading = false;
+                });
+              } catch (e) {
+                if (!ctx.mounted) return;
+                setDlg(() {
+                  uploading = false;
+                  uploadError = friendlyError(e, ctx.l.phError);
+                });
+              }
+            }
+
+            final previewName = nameCtrl.text.trim();
+            final preview = Supermarket.byKey(
+              Supermarket.customKey(
+                previewName.isEmpty ? 'Tienda' : previewName,
+                photoUrl: photoUrl,
+              ),
+            )!;
+
+            return AlertDialog(
+              backgroundColor: AppColors.cream,
+              title: const Text('Añadir tienda local'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      SupermarketBadge(supermarket: preview, size: 44),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: TextField(
+                          controller: nameCtrl,
+                          autofocus: true,
+                          textCapitalization: TextCapitalization.words,
+                          onChanged: (_) => setDlg(() {}),
+                          decoration: const InputDecoration(
+                            hintText: 'Ej. Frutería Ana, Spar...',
+                            isDense: true,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: uploading || homeId == null
+                            ? null
+                            : () => pickPhoto(ImageSource.gallery),
+                        icon: uploading
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.photo_library_outlined, size: 18),
+                        label: Text(
+                          photoUrl == null ? 'Foto (opcional)' : 'Cambiar foto',
+                        ),
+                      ),
+                      if (photoUrl != null)
+                        TextButton(
+                          onPressed: () => setDlg(() => photoUrl = null),
+                          child: const Text('Quitar'),
+                        ),
+                    ],
+                  ),
+                  if (uploadError != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      uploadError!,
+                      style: AppTextStyles.label.copyWith(
+                        color: AppColors.terracottaText,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(ctx.l.cancel),
+                ),
+                FilledButton(
+                  onPressed: uploading || nameCtrl.text.trim().length < 2
+                      ? null
+                      : () => Navigator.of(ctx).pop(
+                          Supermarket.customKey(
+                            nameCtrl.text,
+                            photoUrl: photoUrl,
+                          ),
+                        ),
+                  child: Text(ctx.l.save),
+                ),
+              ],
+            );
+          },
+        ),
+      );
+    } finally {
+      nameCtrl.dispose();
+    }
+  }
+
   /// Bottom sheet para elegir uno o varios supermercados (opcional). Guarda la
   /// selección en homes.supermarkets. Cualquier miembro del hogar puede
   /// editarla (igual que el nombre del hogar).
   Future<void> _editSupermarkets(_HouseholdData data) async {
     final selected = {...data.supermarkets};
+    final customMarkets = [
+      for (final k in data.supermarkets)
+        if (Supermarket.isCustomKey(k)) ?Supermarket.byKey(k),
+    ];
     final countryMarkets = Supermarket.forCountry(
       HomeCountry.current.value.code,
     );
@@ -1324,6 +1484,24 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                               : const Icon(Icons.near_me_outlined, size: 18),
                           label: Text(ctx.l.hhDetectNearby),
                         ),
+                        OutlinedButton.icon(
+                          onPressed: () async {
+                            final key = await _createCustomSupermarket(
+                              data.homeId,
+                            );
+                            if (key == null || !ctx.mounted) return;
+                            final market = Supermarket.byKey(key);
+                            if (market == null) return;
+                            setSheet(() {
+                              if (!customMarkets.any((m) => m.key == key)) {
+                                customMarkets.insert(0, market);
+                              }
+                              selected.add(key);
+                            });
+                          },
+                          icon: const Icon(Icons.add_business_outlined, size: 18),
+                          label: const Text('Añadir tienda local'),
+                        ),
                         if (detectedPlace != null)
                           Text(
                             ctx.l.hhDetectedIn(detectedPlace!),
@@ -1387,12 +1565,18 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                     Flexible(
                       child: ListView(
                         shrinkWrap: true,
-                        children: countryMarkets.map((s) {
+                        children: [...customMarkets, ...countryMarkets].map((
+                          s,
+                        ) {
                           final isSel = selected.contains(s.key);
                           return CheckboxListTile(
                             value: isSel,
                             activeColor: AppColors.woodDark,
                             contentPadding: EdgeInsets.zero,
+                            secondary: SupermarketBadge(
+                              supermarket: s,
+                              size: 28,
+                            ),
                             title: Text(s.label),
                             onChanged: (v) => setSheet(() {
                               if (v == true) {

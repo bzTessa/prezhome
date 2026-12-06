@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:prezhome/models/country.dart';
+import 'package:prezhome/models/supermarket.dart';
 import 'package:prezhome/services/home_country.dart';
 import 'package:prezhome/services/product_search_service.dart';
 
@@ -208,6 +209,19 @@ void main() {
     expect(catalogSearchOrder('bingo'), ['dm_ba', 'konzum']);
     HomeCountry.current.value = Country.of('DE');
     expect(catalogKeyFor('dm'), 'dm_de');
+    expect(
+      offStoreTag(Supermarket.customKey('Spar del Barrio')),
+      'spar-barrio',
+    );
+    expect(
+      offStoreTag(
+        Supermarket.customKey(
+          'Frutería Ana',
+          photoUrl: 'https://example.com/a.jpg',
+        ),
+      ),
+      'fruteria-ana',
+    );
   });
 
   test('después del principal van los demás súper del hogar', () {

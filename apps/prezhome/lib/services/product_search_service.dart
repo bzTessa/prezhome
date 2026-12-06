@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../models/supermarket.dart';
 import 'home_country.dart';
 import 'home_supermarkets.dart';
 
@@ -91,7 +92,15 @@ class ProductSearchResult {
 }
 
 /// Etiqueta de tienda en Open Food Facts para cada clave de súper del hogar.
-String? offStoreTag(String? supermarketKey) => switch (supermarketKey) {
+/// Para tiendas locales (`custom:...`), intenta un slug limpio de su nombre
+/// (y si OFF no tiene resultados, la búsqueda amplía automáticamente al país).
+String? offStoreTag(String? supermarketKey) {
+  if (supermarketKey != null && Supermarket.isCustomKey(supermarketKey)) {
+    final label = Supermarket.parseCustomKey(supermarketKey)?.label ?? '';
+    final slug = _words(label).join('-');
+    return slug.length >= 2 ? slug : null;
+  }
+  return switch (supermarketKey) {
   'mercadona' => 'mercadona',
   'lidl' => 'lidl',
   'carrefour' => 'carrefour',
@@ -181,7 +190,8 @@ String? offStoreTag(String? supermarketKey) => switch (supermarketKey) {
   'lacomer' => 'la-comer',
   'oxxo' => 'oxxo',
   _ => null,
-};
+  };
+}
 
 /// URL de búsqueda de OFF (search-a-licious; la antigua cgi/search.pl ya no
 /// responde a apps sin cuenta): productos vendidos en el país del hogar y, si

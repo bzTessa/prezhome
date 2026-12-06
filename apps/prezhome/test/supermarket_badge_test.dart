@@ -30,4 +30,23 @@ void main() {
       expect(File(s.logo!).existsSync(), isTrue, reason: s.key);
     }
   });
+
+  test('tiendas locales custom: clave, etiqueta, foto opcional y color', () {
+    final plain = Supermarket.customKey('  Frutería | Ana  ');
+    expect(plain, 'custom:Frutería Ana');
+    expect(Supermarket.isCustomKey(plain), isTrue);
+    expect(Supermarket.labelFor(plain), 'Frutería Ana');
+    final m1 = Supermarket.byKey(plain)!;
+    expect(m1.label, 'Frutería Ana');
+    expect(m1.logo, isNull);
+
+    final withPhoto = Supermarket.customKey(
+      'Spar Barrio',
+      photoUrl: 'https://example.com/spar.jpg',
+    );
+    final m2 = Supermarket.byKey(withPhoto)!;
+    expect(m2.label, 'Spar Barrio');
+    expect(m2.logo, 'https://example.com/spar.jpg');
+    expect(Supermarket.labelFor(withPhoto), 'Spar Barrio');
+  });
 }

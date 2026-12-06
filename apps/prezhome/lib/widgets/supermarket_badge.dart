@@ -26,14 +26,7 @@ class SupermarketBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final logo = supermarket.logo;
-    if (logo != null) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(size * 0.24),
-        child: Image.asset(logo, width: size, height: size, fit: BoxFit.cover),
-      );
-    }
-    return Container(
+    final fallback = Container(
       width: size,
       height: size,
       alignment: Alignment.center,
@@ -50,5 +43,22 @@ class SupermarketBadge extends StatelessWidget {
         ),
       ),
     );
+    final logo = supermarket.logo;
+    if (logo != null) {
+      final isNet = logo.startsWith('http://') || logo.startsWith('https://');
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(size * 0.24),
+        child: isNet
+            ? Image.network(
+                logo,
+                width: size,
+                height: size,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => fallback,
+              )
+            : Image.asset(logo, width: size, height: size, fit: BoxFit.cover),
+      );
+    }
+    return fallback;
   }
 }
