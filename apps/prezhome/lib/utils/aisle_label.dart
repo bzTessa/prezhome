@@ -25,3 +25,24 @@ String aisleLabel(BuildContext context, String name) {
     _ => name,
   };
 }
+
+/// Dibujo del pasillo (estilo Cocina cálida); null en los que creó el hogar.
+String? aisleImage(String name) {
+  final f = switch (normalizeCategoryText(name)) {
+    'frutas y verduras' => 'frutas_verduras',
+    'carnes y pescados' => 'carnes_pescados',
+    'lacteos' => 'lacteos',
+    'platos preparados' => 'preparados',
+    'panaderia' => 'panaderia',
+    'congelados' => 'congelados',
+    'conservas' => 'conservas',
+    'pastas y cereales' => 'pastas_cereales',
+    'dulces y snacks' => 'dulces_snacks',
+    'bebidas' => 'bebidas',
+    'higiene' => 'higiene',
+    'limpieza y hogar' => 'limpieza_hogar',
+    'condimentos' => 'condimentos',
+    _ => null,
+  };
+  return f == null ? null : 'assets/images/pas_$f.png';
+}

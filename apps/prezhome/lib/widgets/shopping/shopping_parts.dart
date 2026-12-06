@@ -9,6 +9,7 @@ import '../../utils/aisle_label.dart';
 import '../../utils/shopping_display.dart';
 import '../animations/animated_counter.dart';
 import '../animations/spring_value.dart';
+import '../cat_glow.dart';
 import '../../utils/money.dart';
 import '../../l10n/l10n.dart';
 
@@ -591,7 +592,21 @@ class ShoppingAisleHeader extends StatelessWidget {
           ),
           child: Row(
             children: [
-              if (complete || icon != null) ...[
+              if (AppColors.warm && !complete && aisleImage(title) != null) ...[
+                ExcludeSemantics(
+                  child: SizedBox.square(
+                    dimension: 36,
+                    child: CatGlow(
+                      child: Image.asset(
+                        aisleImage(title)!,
+                        fit: BoxFit.contain,
+                        cacheWidth: 108,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+              ] else if (complete || icon != null) ...[
                 Container(
                   width: 28,
                   height: 28,
