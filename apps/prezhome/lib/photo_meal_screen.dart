@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:intl/intl.dart';
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'models/food_log_entry.dart';
+import 'services/home_country.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'l10n/l10n.dart';
@@ -38,6 +40,12 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
   List<_MealItemRow> _items = [];
   bool _hasResult = false;
   String _note = '';
+  Uint8List? _photo;
+
+  // Raciones que se ha comido respecto a lo que se ve en la foto: al cambiarla
+  // se escalan gramos, kcal y macros de todas las filas.
+  double _portion = 1;
+  static const _portions = [0.5, 1.0, 1.5, 2.0];
 
   // Tipo de comida y día elegidos para el registro.
   String? _mealType;
@@ -75,12 +83,17 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
         _processing = true;
       });
       final bytes = await file.readAsBytes();
+      _photo = bytes;
       final base64Image = base64Encode(bytes);
       final mime = file.mimeType ?? 'image/jpeg';
 
       final res = await _client.functions.invoke(
         'analyze-meal',
-        body: {'image_base64': base64Image, 'mime_type': mime},
+        body: {
+          'image_base64': base64Image,
+          'mime_type': mime,
+          ...HomeCountry.aiLocale,
+        },
       );
 
       final data = res.data;
@@ -176,10 +189,34 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
         );
       }
     }
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
     setState(() {
       _items = items;
       _note = s(meal['note']);
       _hasResult = true;
+      _portion = 1;
+      // Si es de hoy, la comida que toca por la hora (se puede cambiar).
+      if (_mealType == null && _logDate == today) {
+        _mealType = mealTypeForHour(now.hour);
+      }
+    });
+  }
+
+  static String _portionLabel(double p) => switch (p) {
+    0.5 => '½',
+    1.5 => '1½',
+    _ => p.round().toString(),
+  };
+
+  void _setPortion(double p) {
+    if (p == _portion) return;
+    final f = p / _portion;
+    setState(() {
+      for (final it in _items) {
+        it.scaleBy(f);
+      }
+      _portion = p;
     });
   }
 
@@ -376,6 +413,18 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (_photo != null) ...[
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.memory(
+                          _photo!,
+                          height: 160,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
                     Text(
                       context.l.phReview,
                       style: const TextStyle(fontWeight: FontWeight.bold),
@@ -415,6 +464,23 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
                         ),
                       ),
                     ],
+                    const SizedBox(height: 12),
+                    Text(
+                      context.l.phPortion,
+                      style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final p in _portions)
+                          ChoiceChip(
+                            label: Text('×${_portionLabel(p)}'),
+                            selected: _portion == p,
+                            onSelected: (_) => _setPortion(p),
+                          ),
+                      ],
+                    ),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<String>(
                       initialValue: _mealType,
@@ -540,6 +606,7 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
               Expanded(
                 child: TextField(
                   controller: it.grams,
+                  onChanged: (_) => setState(it.scaleToGrams),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
@@ -550,6 +617,7 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
               Expanded(
                 child: TextField(
                   controller: it.calories,
+                  onChanged: (_) => setState(it.captureRef),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
@@ -564,6 +632,7 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
               Expanded(
                 child: TextField(
                   controller: it.protein,
+                  onChanged: (_) => setState(it.captureRef),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
@@ -574,6 +643,7 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
               Expanded(
                 child: TextField(
                   controller: it.carbs,
+                  onChanged: (_) => setState(it.captureRef),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
@@ -584,6 +654,7 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
               Expanded(
                 child: TextField(
                   controller: it.fat,
+                  onChanged: (_) => setState(it.captureRef),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
@@ -677,7 +748,56 @@ class _MealItemRow {
        calories = TextEditingController(text: calories),
        protein = TextEditingController(text: protein),
        carbs = TextEditingController(text: carbs),
-       fat = TextEditingController(text: fat);
+       fat = TextEditingController(text: fat) {
+    captureRef();
+  }
+
+  // Gramos y valores de referencia: al cambiar los gramos, kcal y macros se
+  // recalculan en proporción desde aquí (sin arrastrar redondeos al teclear).
+  double? _refGrams;
+  List<double?> _refValues = const [];
+
+  List<TextEditingController> get _values => [calories, protein, carbs, fat];
+
+  static double? _parse(String v) {
+    final t = v.trim();
+    if (t.isEmpty) return null;
+    return double.tryParse(t.replaceAll(',', '.'));
+  }
+
+  static String _fmt(double v) {
+    if (v >= 10) return v.round().toString();
+    final r = (v * 10).round() / 10;
+    return r == r.roundToDouble() ? r.round().toString() : r.toString();
+  }
+
+  /// Toma lo escrito ahora como referencia (tras corregir un valor a mano).
+  void captureRef() {
+    _refGrams = _parse(grams.text);
+    _refValues = [for (final c in _values) _parse(c.text)];
+  }
+
+  /// Recalcula kcal y macros en proporción a los gramos escritos.
+  void scaleToGrams() {
+    final g = _parse(grams.text);
+    final ref = _refGrams;
+    if (g == null || g <= 0 || ref == null || ref <= 0) return;
+    final f = g / ref;
+    final values = _values;
+    for (var i = 0; i < values.length; i++) {
+      final v = _refValues[i];
+      if (v != null) values[i].text = _fmt(v * f);
+    }
+  }
+
+  /// Multiplica la porción entera (raciones): gramos, kcal y macros.
+  void scaleBy(double f) {
+    for (final c in [grams, ..._values]) {
+      final v = _parse(c.text);
+      if (v != null) c.text = _fmt(v * f);
+    }
+    captureRef();
+  }
 
   void dispose() {
     name.dispose();
@@ -687,4 +807,12 @@ class _MealItemRow {
     carbs.dispose();
     fat.dispose();
   }
+}
+
+/// Comida que toca a esta hora, para proponerla al registrar desde una foto.
+String mealTypeForHour(int hour) {
+  if (hour < 11) return 'breakfast';
+  if (hour < 16) return 'lunch';
+  if (hour < 20) return 'snack';
+  return 'dinner';
 }

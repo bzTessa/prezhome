@@ -17,6 +17,7 @@
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { aiLimitMessage, serveAi } from "../_shared/ai_limit.ts";
+import { recipeLocale } from "../_shared/recipe_locale.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -61,7 +62,7 @@ async function pickModels(apiKey: string): Promise<string[]> {
   }
 }
 
-function buildPrompt(): string {
+function buildPrompt(language: string): string {
   return `Eres un asistente de nutrición que mira la foto de un plato de comida.
 Identifica los ALIMENTOS que ves en la imagen y estima, para cada uno, su
 cantidad y sus valores nutricionales.
@@ -75,7 +76,7 @@ forma exacta:
 {
   "items": [
     {
-      "name": string,            // nombre del alimento en español
+      "name": string,            // nombre del alimento en ${language}
       "estimated_grams": number, // cantidad aproximada en gramos (opcional, 0 si no puedes estimarla)
       "calories": number,        // calorías aproximadas de esa cantidad (kcal)
       "protein": number,         // proteína aproximada en gramos
@@ -84,7 +85,7 @@ forma exacta:
     }
   ],
   "total_calories": number,      // suma aproximada de las calorías de todos los items
-  "note": string                // nota breve en español (p. ej. aviso de que es una estimación)
+  "note": string                // nota breve en ${language} (p. ej. qué cuesta ver en la foto)
 }
 
 Reglas:
@@ -156,7 +157,7 @@ serveAi("meal_photo", async (req, useCredit) => {
       contents: [
         {
           parts: [
-            { text: buildPrompt() },
+            { text: buildPrompt(recipeLocale(body).language) },
             { inline_data: { mime_type: mimeType, data: imageBase64 } },
           ],
         },

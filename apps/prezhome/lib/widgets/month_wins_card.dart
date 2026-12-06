@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../services/month_wins.dart';
 import '../theme/app_theme.dart';
+import 'animations/animated_counter.dart';
 
 /// "Tu mes en casa": cuatro cifras de lo que la app ha ayudado este mes.
 class MonthWinsCard extends StatelessWidget {
@@ -36,6 +37,7 @@ class MonthWinsCard extends StatelessWidget {
                 _tile(
                   wins.rescued,
                   l.winsRescued,
+                  Icons.eco_outlined,
                   AppColors.fresh,
                   AppColors.freshBg,
                 ),
@@ -43,6 +45,7 @@ class MonthWinsCard extends StatelessWidget {
                 _tile(
                   wins.thrown,
                   l.winsThrown,
+                  Icons.delete_outline_rounded,
                   AppColors.expired,
                   AppColors.expiredBg,
                 ),
@@ -54,6 +57,7 @@ class MonthWinsCard extends StatelessWidget {
                 _tile(
                   wins.mealsAtHome,
                   l.winsMeals,
+                  Icons.restaurant_menu_rounded,
                   AppColors.terracotta,
                   AppColors.terracottaBg,
                 ),
@@ -61,6 +65,7 @@ class MonthWinsCard extends StatelessWidget {
                 _tile(
                   wins.tasksDone,
                   l.winsTasks,
+                  Icons.check_circle_outline_rounded,
                   AppColors.lilac,
                   AppColors.lilacBg,
                 ),
@@ -82,38 +87,48 @@ class MonthWinsCard extends StatelessWidget {
     );
   }
 
-  Widget _tile(int value, String label, Color color, Color bg) => Expanded(
-    child: Semantics(
-      label: '$value $label',
-      excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '$value',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                color: color,
-                height: 1.1,
-              ),
+  Widget _tile(int value, String label, IconData icon, Color color, Color bg) =>
+      Expanded(
+        child: Semantics(
+          label: '$value $label',
+          excludeSemantics: true,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: bg,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: color.withValues(alpha: 0.22)),
             ),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: AppColors.inkMuted, fontSize: 12.5),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: AnimatedCounter(
+                        value: value.toDouble(),
+                        formatter: (v) => '${v.round()}',
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w800,
+                          color: color,
+                          height: 1.1,
+                        ),
+                      ),
+                    ),
+                    Icon(icon, size: 18, color: color.withValues(alpha: 0.85)),
+                  ],
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: AppColors.inkMuted, fontSize: 12.5),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
-      ),
-    ),
-  );
+      );
 }
