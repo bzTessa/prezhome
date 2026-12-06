@@ -1,5 +1,9 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:prez_ui/prez_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -17,6 +21,7 @@ import 'tabs/comidas_tab.dart';
 import 'tabs/compra_tab.dart';
 import 'tasks_screen.dart';
 import 'inbox_screen.dart';
+import 'scan_ticket_screen.dart';
 import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
 import 'utils/quick_capture.dart';
@@ -135,10 +140,50 @@ class MainShellState extends State<MainShell> {
     ConnectionStatus.instance.start();
     Reminders.opened.addListener(_openReminder);
     _openReminder();
+    _listenHomeWidgets();
+  }
+
+  StreamSubscription<Uri?>? _widgetClicks;
+
+  /// Al tocar un widget de la pantalla de inicio, abre lo que enseña.
+  void _listenHomeWidgets() {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      _widgetClicks = HomeWidget.widgetClicked.listen(
+        _openFromWidget,
+        onError: (_) {},
+      );
+      HomeWidget.initiallyLaunchedFromHomeWidget()
+          .then(_openFromWidget)
+          .catchError((_) {});
+    } catch (_) {
+      // Web, tests o sin el plugin: no hay widgets.
+    }
+  }
+
+  void _openFromWidget(Uri? uri) {
+    if (uri == null || uri.scheme != 'prezhome') return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      switch (uri.host) {
+        case 'compra':
+          _goToShopping();
+        case 'apuntar':
+          goToTab(_indexOf(TabId.inicio));
+          _openGlobalCapture();
+        case 'ticket':
+          Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const ScanTicketScreen()));
+        default:
+          goToTab(_indexOf(TabId.inicio));
+      }
+    });
   }
 
   @override
   void dispose() {
+    _widgetClicks?.cancel();
     Reminders.opened.removeListener(_openReminder);
     if (identical(MainShell.current, this)) MainShell.current = null;
     super.dispose();

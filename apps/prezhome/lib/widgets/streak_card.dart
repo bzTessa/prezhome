@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../collection_screen.dart';
 import '../l10n/l10n.dart';
+import '../services/home_screen_widget.dart';
 import '../services/house_week.dart';
 import '../services/streak.dart';
 import '../theme/app_theme.dart';
@@ -81,7 +82,19 @@ class StreakCardState extends State<StreakCard> {
         await (widget.weekLoader?.call() ??
             HouseWeek.load(Supabase.instance.client));
     if (!mounted || next == null) return;
-    if (widget.weekLoader == null) _cachedWeek = next;
+    if (widget.weekLoader == null) {
+      _cachedWeek = next;
+      final narrow = MaterialLocalizations.of(context).narrowWeekdays;
+      unawaited(
+        HomeScreenWidget.updateWeek(
+          title: context.l.hwTitle,
+          count: context.l.hwDaysDone(next.doneDays),
+          days: next.days,
+          todayIndex: next.todayIndex,
+          letters: [for (var i = 0; i < 7; i++) narrow[(i + 1) % 7]].join(),
+        ),
+      );
+    }
     setState(() => _week = next);
   }
 

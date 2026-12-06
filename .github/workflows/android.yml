@@ -1,0 +1,36 @@
+# Compila la app de Android (debug) cuando cambia algo nativo de Android o
+# los widgets de la pantalla de inicio: el CI normal no compila Kotlin ni los
+# recursos, y un error ahí no se vería hasta probar en el móvil.
+name: Android
+
+on:
+  pull_request:
+    paths:
+      - apps/prezhome/android/**
+      - apps/prezhome/lib/services/home_screen_widget.dart
+      - apps/prezhome/pubspec.yaml
+      - .github/workflows/android.yml
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compilar Android (debug)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: apps/prezhome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter build apk --debug

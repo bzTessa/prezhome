@@ -3,6 +3,7 @@ package com.example.prezhome
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.SharedPreferences
+import android.net.Uri
 import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetLaunchIntent
@@ -30,7 +31,11 @@ class TodayWidgetProvider : HomeWidgetProvider() {
                 setOrHide(this, R.id.w_line2, widgetData.getString("w_line2", null))
                 setOnClickPendingIntent(
                     R.id.w_root,
-                    HomeWidgetLaunchIntent.getActivity(context, MainActivity::class.java),
+                    HomeWidgetLaunchIntent.getActivity(
+                        context,
+                        MainActivity::class.java,
+                        Uri.parse("prezhome://hoy"),
+                    ),
                 )
             }
             appWidgetManager.updateAppWidget(id, views)

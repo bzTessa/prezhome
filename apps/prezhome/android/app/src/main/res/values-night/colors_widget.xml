@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wid_bg">#241F1A</color>
+    <color name="wid_edge">#3A322A</color>
+    <color name="wid_ink">#F5EDE0</color>
+    <color name="wid_muted">#B8A994</color>
+    <color name="wid_accent">#F08A62</color>
+    <color name="wid_done">#9DBB94</color>
+    <color name="wid_empty">#3A322A</color>
+    <color name="wid_button">#F5EDE0</color>
+    <color name="wid_on_button">#241F1A</color>
+</resources>
