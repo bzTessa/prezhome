@@ -7138,4 +7138,182 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get phPortion => 'Quant n\'has menjat?';
+
+  @override
+  String recAutoName(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'winter': 'D\'hivern',
+      'summer': 'D\'estiu',
+      'spoon': 'De cullera',
+      'beef': 'Amb vedella',
+      'chicken': 'Amb pollastre',
+      'pork': 'Amb porc',
+      'fish': 'Peix i marisc',
+      'legumes': 'Llegums',
+      'pasta': 'Pasta',
+      'rice': 'Arrossos',
+      'oven': 'Al forn',
+      'airfryer': 'A la fregidora d\'aire',
+      'other': 'Altres',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get recAutoTag => 'Automàtica';
+
+  @override
+  String get recYourBook => 'El teu receptari';
+
+  @override
+  String get recOrganize => 'Organitzar';
+
+  @override
+  String get recOrganizeTitle => 'Organitzar receptari';
+
+  @override
+  String get recOrganizeHint =>
+      'Arrossega per canviar l\'ordre i amaga el que no facis servir. És igual per a tota la casa.';
+
+  @override
+  String get recOrganizeAutoHint =>
+      'Les automàtiques les omple l\'app sola. Per triar tu quines hi van, fes-la teva des del seu menú.';
+
+  @override
+  String recSecOwnSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count receptes',
+      one: '1 recepta',
+    );
+    return '$_temp0 · teva';
+  }
+
+  @override
+  String recSecAutoSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count receptes',
+      one: '1 recepta',
+    );
+    return 'Automàtica · $_temp0';
+  }
+
+  @override
+  String get recSecOutOfSeason => 'Automàtica · fora de temporada';
+
+  @override
+  String recSuggestText(int count, String name) {
+    return 'Tens $count receptes que encaixen a «$name». Les ajuntem en una secció teva?';
+  }
+
+  @override
+  String get recSuggestCreate => 'Crear secció';
+
+  @override
+  String get recSuggestLater => 'Ara no';
+
+  @override
+  String get recNewSection => 'Nova secció';
+
+  @override
+  String get recSectionNameHint => 'Receptes de l\'àvia, Guisats…';
+
+  @override
+  String get recSectionName => 'Nom de la secció';
+
+  @override
+  String get recSaveIn => 'Desar a…';
+
+  @override
+  String get recSaveInHint => 'Pot estar en diverses alhora.';
+
+  @override
+  String get recSaveInNone =>
+      'Encara no tens seccions teves. Crea la primera, per exemple «Receptes de l\'àvia».';
+
+  @override
+  String recAlsoAuto(String names) {
+    return 'Ja surt sola a: $names.';
+  }
+
+  @override
+  String get recDone => 'Fet';
+
+  @override
+  String get recSecRename => 'Canviar el nom';
+
+  @override
+  String get recSecAddRecipes => 'Afegir receptes';
+
+  @override
+  String get recSecPlan => 'Planificar amb aquestes';
+
+  @override
+  String get recSecMakeOwn => 'Fer-la meva';
+
+  @override
+  String get recSecHide => 'Amagar la secció';
+
+  @override
+  String get recSecDelete => 'Esborrar la secció';
+
+  @override
+  String recSecDeleteConfirm(String name) {
+    return 'Esborrar la secció «$name»? Les receptes no s\'esborren.';
+  }
+
+  @override
+  String recSecRemoveFrom(String name) {
+    return 'Treure de «$name»';
+  }
+
+  @override
+  String get recSecEmpty =>
+      'Encara no té receptes. Afegeix-les aquí o des de cada recepta amb «Desar a…».';
+
+  @override
+  String recPickTitle(String name) {
+    return 'Afegir a «$name»';
+  }
+
+  @override
+  String recPickSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Desar $count receptes',
+      one: 'Desar 1 recepta',
+      zero: 'Desar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recPlanFocusTitle(String name) {
+    return 'Refer el pla donant prioritat a «$name»?';
+  }
+
+  @override
+  String get recPlanFocusBody =>
+      'Tries per quant de temps i el pla tira sobretot d\'aquestes receptes. La resta omple els buits.';
+
+  @override
+  String get recPlanFocusGo => 'Triar dates';
+
+  @override
+  String planFocusOn(String name) {
+    return 'Amb prioritat per a «$name»';
+  }
+
+  @override
+  String get recShowSection => 'Mostrar';
+
+  @override
+  String get recHideSection => 'Amagar';
+
+  @override
+  String get recSecMenu => 'Opcions de la secció';
 }
