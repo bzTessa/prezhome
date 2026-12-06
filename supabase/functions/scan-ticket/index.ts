@@ -15,6 +15,7 @@
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { aiLimitMessage, serveAi } from "../_shared/ai_limit.ts";
+import { recipeLocale } from "../_shared/recipe_locale.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -62,7 +63,10 @@ async function pickModels(apiKey: string): Promise<string[]> {
   }
 }
 
-function buildPrompt(aliases: { raw_name: string; correct_name: string }[]): string {
+function buildPrompt(
+  aliases: { raw_name: string; correct_name: string }[],
+  language: string,
+): string {
   const aliasText = aliases.length > 0
     ? "Correcciones aprendidas (si ves el texto de la izquierda, usa el nombre de la derecha):\n" +
       aliases.map((a) => `- "${a.raw_name}" => "${a.correct_name}"`).join("\n")
@@ -81,7 +85,7 @@ Devuelve SOLO un objeto JSON válido (sin markdown) con esta forma:
   "items": [
     {
       "raw_name": string,    // texto EXACTO tal como aparece en el ticket
-      "name": string,        // nombre legible y corregido en español
+      "name": string,        // nombre legible y corregido en ${language}
       "category": string,    // una de: verdura, fruta, carne, pescado, lacteos, preparados, panaderia, cereales, conservas, congelados, dulces, bebidas, especias, higiene, limpieza, hogar, otros
       "quantity": number,
       "units_per_pack": number, // unidades dentro de cada paquete (ver abajo)
@@ -97,8 +101,19 @@ croquetas, lasaña…); "cereales" = pasta, arroz, legumbres, avena y harina;
 frutos secos; "congelados" = helados y todo lo que se vende congelado;
 "higiene" = cuidado personal (gel, champú, pasta de dientes…); "hogar" = bolsas,
 pilas, bombillas, papel de aluminio. Usa "otros" solo si no encaja nada.
-El ticket puede estar en catalán u otro idioma (TRUITA = tortilla,
-XOCOLATA = chocolate, CIVADA = avena, LLET = leche): el "name" va en español.
+El ticket puede estar en catalán u otro idioma: el "name" va siempre en
+${language}, con la palabra que se usa de verdad en ese idioma. Traduce, no
+adaptes la palabra catalana: GALTES = carrilleras (nunca "galtas"), PERNIL =
+jamón, LLOM = lomo, BOTIFARRA = butifarra, PORC = cerdo, VEDELLA = ternera,
+XAI = cordero, POLLASTRE = pollo, LLUÇ = merluza, BACALLÀ = bacalao, SÍPIA =
+sepia, MUSCLOS = mejillones, TRUITA = tortilla, XOCOLATA = chocolate, CIVADA =
+avena, LLET = leche, FORMATGE = queso, MANTEGA = mantequilla, OUS = huevos,
+TOMÀQUET = tomate, PASTANAGA = zanahoria, CEBA = cebolla, ALL = ajo, ENCIAM =
+lechuga, PEBROT = pimiento, CARBASSÓ = calabacín, ALBERGÍNIA = berenjena,
+MONGETA = judía, PÈSOL = guisante, CIGRONS = garbanzos, LLENTIES = lentejas,
+POMA = manzana, PRÉSSEC = melocotón, MADUIXA = fresa, TARONJA = naranja,
+PLÀTAN = plátano, PA = pan, FARINA = harina, SUCRE = azúcar, OLI = aceite,
+AIGUA = agua, VI = vino, SABÓ = jabón, RENTAPLATS = lavavajillas.
 
 "quantity" es lo que dice el ticket (paquetes o kilos). "units_per_pack" es
 cuántas piezas iguales trae cada paquete: 2 si es una caja de 2 coulants, 4
@@ -189,7 +204,7 @@ serveAi("scan_ticket", async (req, useCredit) => {
       contents: [
         {
           parts: [
-            { text: buildPrompt(aliases) },
+            { text: buildPrompt(aliases, recipeLocale(body).language) },
             { inline_data: { mime_type: mimeType, data: imageBase64 } },
           ],
         },
