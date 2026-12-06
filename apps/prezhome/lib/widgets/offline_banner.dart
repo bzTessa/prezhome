@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 
 import '../theme/app_theme.dart';
+import 'cat_glow.dart';
 
 /// Aviso fijo arriba del shell cuando el servidor no responde, o cuando hay un
 /// aviso de incidencias publicado. Sin rojos de error: es informativo.
@@ -31,11 +32,21 @@ class OfflineBanner extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              online ? Icons.campaign_outlined : Icons.cloud_off_outlined,
-              size: 20,
-              color: AppColors.ink,
-            ),
+            if (!online && AppColors.warm)
+              CatGlow(
+                child: Image.asset(
+                  'assets/images/sin_conexion.png',
+                  width: 40,
+                  height: 40,
+                  excludeFromSemantics: true,
+                ),
+              )
+            else
+              Icon(
+                online ? Icons.campaign_outlined : Icons.cloud_off_outlined,
+                size: 20,
+                color: AppColors.ink,
+              ),
             const SizedBox(width: 10),
             Expanded(
               child: Column(

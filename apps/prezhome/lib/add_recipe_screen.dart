@@ -16,6 +16,7 @@ import 'services/link_text.dart';
 import 'utils/friendly_error.dart';
 import 'utils/nutrition_calc.dart';
 import 'theme/app_theme.dart';
+import 'widgets/animations/celebrate.dart';
 import 'widgets/list_skeleton.dart';
 import 'l10n/l10n.dart';
 import 'services/share_inbox.dart';
@@ -971,6 +972,13 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
         if (imageFailed) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(context.l.arPhotoFailed(imageError ?? ''))),
+          );
+        }
+        if (!widget.isEditing && AppColors.warm) {
+          Celebrate.show(
+            context,
+            size: 200,
+            image: 'assets/images/fin_receta.png',
           );
         }
         Navigator.of(context).pop(true);

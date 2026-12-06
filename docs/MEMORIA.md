@@ -16,7 +16,7 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
 - Migraciones que tocan RLS/grants/DROP: el check "Revisión manual requerida"
   de `ai-development.yml` falla a propósito; lo aprueba Tessa.
 - Supabase: proyecto `ubrihtnnkbwcbchvvlno`. RLS por `auth_home_id()`.
-  `pgcrypto` está en el esquema `extensions`. Última migración: 0101.
+  `pgcrypto` está en el esquema `extensions`. Última migración: 0112.
 - Límite de IA: cupo por hogar, función y mes. Cupos en `plan_quotas`
   (plan free/pro × scan_ticket, recipes, meal_photo, import_link; se cambian
   editando filas), uso en `ai_usage`. Las funciones usan `serveAi` de
@@ -233,6 +233,12 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   (`utils/recipe_browse.dart`, `widgets/recipe_category_chips.dart`, filtros
   combinables `categories` + `onlyReady` "Con lo que tengo" sin carrusel, `Hero`
   por sección y botón `+` junto al buscador cuando va embebida),
+  secciones del recetario = colecciones propias del hogar + automáticas
+  (`utils/recipe_sections.dart`: ingrediente, temporada, tipo de plato;
+  `services/recipe_collections.dart`, tablas `recipe_collections`,
+  `recipe_collection_items`, `recipe_sections` con orden/ocultas;
+  `widgets/recipe_collections_ui.dart`: «Guardar en…», Organizar, elegir
+  recetas; «Planificar con estas» = `MealPlanScreen.planWithFocus`),
   `recipe_detail_screen.dart`, `cook_mode_screen.dart` (paso a paso con
   `CookStep`, varios temporizadores, pantalla encendida, manos libres por voz:
   `services/hands_free.dart` + `utils/cook_voice.dart`), `utils/recipe_steps.dart`.

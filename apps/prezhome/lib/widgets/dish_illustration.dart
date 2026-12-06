@@ -154,6 +154,14 @@ const _platoWords = <String, List<String>>{
 String platoImageFor(String title, [List<String> mealTypes = const []]) {
   // Gana la palabra que sale antes en el título: «Bowl de pollo con arroz»
   // es pollo y «Espaguetis con gambas», pasta.
+  // Un postre o una bebida se dibujan como tal aunque lleven arroz o
+  // pollo en el nombre: «Arroz con leche» no es una paella.
+  if (mealTypes.isNotEmpty && mealTypes.every((m) => m == 'dessert')) {
+    return 'assets/images/plato_postre.jpg';
+  }
+  if (mealTypes.isNotEmpty && mealTypes.every((m) => m == 'drink')) {
+    return 'assets/images/plato_bebida.jpg';
+  }
   final t = '${title.toLowerCase()} ';
   String? best;
   var at = t.length;

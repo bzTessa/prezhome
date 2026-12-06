@@ -45,6 +45,7 @@ import 'utils/recipe_steps.dart';
 import 'utils/shopping_categories.dart';
 import 'widgets/list_skeleton.dart';
 import 'l10n/l10n.dart';
+import 'widgets/recipe_collections_ui.dart';
 
 class RecipeDetailScreen extends StatefulWidget {
   final Recipe recipe;
@@ -840,6 +841,17 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       ? context.l.recUnfavorite
                       : context.l.recFavorite,
                   onTap: _toggleFavorite,
+                ),
+                const SizedBox(width: 6),
+                _roundAction(
+                  icon: Icons.bookmark_add_outlined,
+                  color: AppColors.ink,
+                  tooltip: context.l.recSaveIn,
+                  onTap: () async {
+                    if (await showSaveToCollections(context, recipe: r)) {
+                      _changed = true;
+                    }
+                  },
                 ),
                 const SizedBox(width: 6),
                 _moreMenu(),
