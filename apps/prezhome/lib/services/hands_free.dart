@@ -29,6 +29,7 @@ class HandsFree {
     'it' => 'it-IT',
     'pt' => 'pt-PT',
     'bs' => 'bs-BA',
+    'ca' => 'ca-ES',
     _ => 'es-ES',
   };
 

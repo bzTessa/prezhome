@@ -9,6 +9,7 @@ const LANGUAGES: Record<string, string> = {
   it: "italiano",
   pt: "portugués",
   bs: "bosnio",
+  ca: "catalán",
 };
 
 const COUNTRIES: Record<string, [name: string, currency: string]> = {

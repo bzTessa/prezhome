@@ -54,6 +54,14 @@ const _words = <String, List<Set<String>>>{
     {'para', 'parar', 'pare', 'cancela'},
     {'ingredientes', 'ingrediente'},
   ],
+  'ca': [
+    {'seguent', 'continua', 'endavant', 'llest', 'fet'},
+    {'anterior', 'enrere', 'tornar'},
+    {'repeteix', 'repetir', 'repeteixo'},
+    {'temporitzador', 'cronometre', 'alarma'},
+    {'para', 'parar', 'atura', 'aturar', 'cancela'},
+    {'ingredients', 'ingredient'},
+  ],
   'bs': [
     {'dalje', 'sljedeci', 'gotovo'},
     {'nazad', 'prethodni'},
