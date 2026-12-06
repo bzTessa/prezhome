@@ -2,4 +2,11 @@
 <resources>
     <string name="today_widget_description">La comida de hoy y lo que queda por hacer</string>
     <string name="today_widget_empty">Abre PrezHome para ver tu día</string>
+    <string name="shopping_widget_description">Lo que falta en la lista de la compra</string>
+    <string name="week_widget_description">Los días de esta semana en que la casa quedó al día</string>
+    <string name="capture_widget_description">Apuntar algo o escanear un ticket</string>
+    <string name="shopping_widget_empty">La lista está vacía</string>
+    <string name="label_shopping_widget">PrezHome · Compra</string>
+    <string name="label_week_widget">PrezHome · Semana</string>
+    <string name="label_capture_widget">PrezHome · Apuntar</string>
 </resources>

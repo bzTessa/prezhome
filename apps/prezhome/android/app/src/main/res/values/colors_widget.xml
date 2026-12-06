@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widgets en Cocina cálida: papel crema con borde suave. -->
+    <color name="wid_bg">#FFFDF7</color>
+    <color name="wid_edge">#EADFCB</color>
+    <color name="wid_ink">#241C15</color>
+    <color name="wid_muted">#6B5C4C</color>
+    <color name="wid_accent">#A23C1A</color>
+    <color name="wid_done">#6E8B67</color>
+    <color name="wid_empty">#EADFCB</color>
+    <color name="wid_button">#241C15</color>
+    <color name="wid_on_button">#FFFDF7</color>
+</resources>

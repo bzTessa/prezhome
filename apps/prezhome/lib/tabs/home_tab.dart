@@ -138,6 +138,9 @@ class HomeTabState extends State<HomeTab> {
   // vistazo).
   int _pendingShopping = 0;
 
+  // Primeros nombres de la lista, para el widget de la Compra.
+  List<String> _shoppingNames = const [];
+
   // Preferencias de personalización del dashboard (orden/visibilidad de
   // tarjetas y accesos rápidos). Por usuario, en profiles.dashboard_prefs.
   DashboardPrefs _prefs = DashboardPrefs.defaults();
@@ -875,13 +878,17 @@ class HomeTabState extends State<HomeTab> {
       if (homeId == null) return;
       final shopRes = await _client
           .from('shopping_list_items')
-          .select('id')
+          .select('id, name')
           .eq('home_id', homeId)
           .eq('checked', false)
           // La lista principal, la que abre Compra: si no, sumaba también las
           // otras listas y no cuadraba con lo que se ve allí.
           .isFilter('list_id', null);
       final nextPending = (shopRes as List).length;
+      _shoppingNames = [
+        for (final r in shopRes.take(6))
+          if ((r['name'] as String?)?.trim() case final n? when n.isNotEmpty) n,
+      ];
       if (mounted && nextPending != _pendingShopping) {
         setState(() => _pendingShopping = nextPending);
       }
@@ -910,6 +917,19 @@ class HomeTabState extends State<HomeTab> {
         ? _nextMeal()
         : null;
     final meal = m == null ? null : context.l.mealType(m.mealType);
+    unawaited(
+      HomeScreenWidget.updateShopping(
+        title: context.l.shopListTitle,
+        count: context.l.wToBuy(_pendingShopping),
+        items: _shoppingNames,
+      ),
+    );
+    unawaited(
+      HomeScreenWidget.updateCapture(
+        add: '+ ${context.l.wtAdd}',
+        scan: context.l.shopScanTicket,
+      ),
+    );
     unawaited(
       HomeScreenWidget.update(
         date: _todayLabel().toUpperCase(),
