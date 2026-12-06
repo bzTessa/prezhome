@@ -4455,5 +4455,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "stkPackSize": "Tamaño",
+  "stkPackSizeHint": "Ej.: 500 g o 1,5 L. Lo recordaré la próxima vez"
 }

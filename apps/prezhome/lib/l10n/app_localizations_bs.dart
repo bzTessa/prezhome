@@ -6931,4 +6931,11 @@ class AppLocalizationsBs extends AppLocalizations {
   String stkFromListLeft(String qty) {
     return 'Na listi ostaje $qty';
   }
+
+  @override
+  String get stkPackSize => 'Veličina';
+
+  @override
+  String get stkPackSizeHint =>
+      'Npr. 500 g ili 1,5 L. Zapamtit ću za sljedeći put';
 }

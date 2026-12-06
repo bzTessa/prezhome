@@ -1720,5 +1720,7 @@
   "shopPlanEmpty": "Plan nema obroka za naredne dane. Napravi ga u Obroci i lista za kupovinu se sama popuni.",
   "stkFromList": "{count, plural, =1{Sa tvoje liste: 1 proizvod} other{Sa tvoje liste: {count} proizvoda}}",
   "stkFromListHint": "Precrtaju se s liste kad sačuvaš. Odznači ono što želiš zadržati.",
-  "stkFromListLeft": "Na listi ostaje {qty}"
+  "stkFromListLeft": "Na listi ostaje {qty}",
+  "stkPackSize": "Veličina",
+  "stkPackSizeHint": "Npr. 500 g ili 1,5 L. Zapamtit ću za sljedeći put"
 }

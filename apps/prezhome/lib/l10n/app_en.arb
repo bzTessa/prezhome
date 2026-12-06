@@ -1773,5 +1773,7 @@
   "shopPlanEmpty": "Your plan has no meals for the coming days. Make one in Meals and the shopping list fills itself.",
   "stkFromList": "{count, plural, =1{From your list: 1 item} other{From your list: {count} items}}",
   "stkFromListHint": "They're crossed off your list when you save. Untick anything you want to keep.",
-  "stkFromListLeft": "{qty} stays on the list"
+  "stkFromListLeft": "{qty} stays on the list",
+  "stkPackSize": "Size",
+  "stkPackSizeHint": "E.g. 500 g or 1.5 L. I'll remember it next time"
 }

@@ -10758,6 +10758,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Quedan {qty} en la lista'**
   String stkFromListLeft(String qty);
+
+  /// No description provided for @stkPackSize.
+  ///
+  /// In es, this message translates to:
+  /// **'Tamaño'**
+  String get stkPackSize;
+
+  /// No description provided for @stkPackSizeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: 500 g o 1,5 L. Lo recordaré la próxima vez'**
+  String get stkPackSizeHint;
 }
 
 class _AppLocalizationsDelegate

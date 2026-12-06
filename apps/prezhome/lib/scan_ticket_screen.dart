@@ -20,6 +20,7 @@ import 'utils/friendly_error.dart';
 import 'utils/offline_actions.dart';
 import 'utils/shopping_display.dart';
 import 'utils/ticket_date.dart';
+import 'utils/ticket_pack.dart';
 import 'utils/ticket_reconcile.dart';
 import 'widgets/food_category_icon.dart';
 import 'widgets/miau_character.dart';
@@ -79,7 +80,8 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
           .from('tickets')
           .select(
             'merchant, purchased_at, created_at, '
-            'ticket_items(raw_name, name, category, quantity, total_price, position)',
+            'ticket_items(raw_name, name, category, quantity, total_price, '
+            'pack_size, position)',
           )
           .eq('id', id)
           .single();
@@ -108,6 +110,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
               category: s(m['category']),
               quantity: n(m['quantity']),
               totalPrice: n(m['total_price']),
+              pack: s(m['pack_size']),
             ),
         ];
         _hasResult = true;
@@ -179,6 +182,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
         'category': it.category.label,
         'quantity': _num(it.quantity.text),
         'total_price': _num(it.totalPrice.text),
+        'pack_size': _packOf(it),
         'position': pos++,
       });
     }
@@ -262,6 +266,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
             quantity: s(m['quantity']),
             totalPrice: s(m['total_price']),
             unitsPerPack: ticketUnitsPerPack(m['units_per_pack']),
+            pack: guessTicketPack(s(m['raw_name']), s(m['name'])) ?? '',
           ),
         );
       }
@@ -280,7 +285,41 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
     });
     _reconcileFuture = _reconcileLoadedItems();
     unawaited(_reconcileFuture);
+    unawaited(_fillRememberedPacks());
   }
+
+  /// Tamaño puesto a mano otra vez para el mismo texto del ticket: la
+  /// ensaladilla de 500 g se reconoce sola la próxima vez.
+  Future<void> _fillRememberedPacks() async {
+    try {
+      final raws = {
+        for (final it in _items)
+          if (it.rawName.trim().isNotEmpty) it.rawName.trim(),
+      };
+      if (raws.isEmpty) return;
+      final rows = await _client
+          .from('product_aliases')
+          .select('raw_name, pack_size')
+          .inFilter('raw_name', raws.toList())
+          .not('pack_size', 'is', null);
+      final byRaw = {
+        for (final r in rows as List) '${r['raw_name']}': '${r['pack_size']}',
+      };
+      if (byRaw.isEmpty || !mounted) return;
+      setState(() {
+        for (final it in _items) {
+          final size = byRaw[it.rawName.trim()];
+          if (size != null) it.pack.text = size;
+        }
+      });
+    } catch (_) {
+      // Sin memoria sigue con lo que diga el ticket.
+    }
+  }
+
+  /// Tamaño normalizado de la línea ("500 g") o null si está vacío o no se
+  /// entiende.
+  String? _packOf(_ItemRow it) => ticketPackLabel(it.pack.text);
 
   Future<void> _reconcileLoadedItems() async {
     try {
@@ -393,12 +432,17 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
       for (final it in _items) {
         final raw = it.rawName.trim();
         final name = it.name.text.trim();
-        if (raw.isNotEmpty && name.isNotEmpty && raw != name) {
+        final pack = _packOf(it);
+        // El tamaño se recuerda aunque el nombre ya fuera bueno, salvo si
+        // el propio ticket lo dice (ya saldrá solo).
+        final learnPack = pack != null && pack != guessTicketPack(raw, name);
+        if (raw.isNotEmpty && name.isNotEmpty && (raw != name || learnPack)) {
           aliasByRaw[raw] = {
             'home_id': homeId,
             'raw_name': raw,
             'correct_name': name,
             'category': it.category.label,
+            'pack_size': learnPack ? pack : null,
             'updated_at': DateTime.now().toIso8601String(),
           };
         }
@@ -981,6 +1025,13 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
               ),
             ),
           const SizedBox(height: 8),
+          TextField(
+            controller: it.pack,
+            decoration: _dec(
+              context.l.stkPackSize,
+            ).copyWith(hintText: context.l.stkPackSizeHint),
+          ),
+          const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
@@ -1118,6 +1169,10 @@ class _ItemRow {
   final TextEditingController quantity;
   final TextEditingController totalPrice;
 
+  /// Tamaño del envase ("500 g", "1,5 L"): sin él, dos formatos del mismo
+  /// producto parecen una subida de precio.
+  final TextEditingController pack;
+
   _ItemRow({
     this.rawName = '',
     this.unitsPerPack = 1,
@@ -1125,7 +1180,9 @@ class _ItemRow {
     String category = '',
     String quantity = '1',
     String totalPrice = '',
+    String pack = '',
   }) : name = TextEditingController(text: name),
+       pack = TextEditingController(text: pack),
        category = guessTicketCategory(category, name, rawName),
        quantity = TextEditingController(text: quantity),
        totalPrice = TextEditingController(text: totalPrice);
@@ -1134,6 +1191,7 @@ class _ItemRow {
     name.dispose();
     quantity.dispose();
     totalPrice.dispose();
+    pack.dispose();
   }
 }
 
