@@ -10734,6 +10734,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Empezar con recetas caseras'**
   String get planStarterRecipes;
+
+  /// No description provided for @shopPlanEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'El plan no tiene comidas para estos días. Hazlo en Comida y la compra sale sola.'**
+  String get shopPlanEmpty;
 }
 
 class _AppLocalizationsDelegate

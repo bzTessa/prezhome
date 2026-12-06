@@ -1716,5 +1716,6 @@
   "aisleSpices": "Gewürze",
   "aisleOther": "Ohne Kategorie",
   "zoneItemCount": "{count, plural, =1{1 Artikel} other{{count} Artikel}}",
-  "planStarterRecipes": "Mit Hausmannskost starten"
+  "planStarterRecipes": "Mit Hausmannskost starten",
+  "shopPlanEmpty": "Dein Plan hat für die nächsten Tage keine Mahlzeiten. Erstelle ihn unter Essen, dann füllt sich die Einkaufsliste von selbst."
 }

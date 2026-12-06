@@ -6998,4 +6998,8 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get planStarterRecipes => 'Inizia con ricette casalinghe';
+
+  @override
+  String get shopPlanEmpty =>
+      'Il piano non ha pasti per i prossimi giorni. Crealo in Pasti e la lista della spesa si riempie da sola.';
 }

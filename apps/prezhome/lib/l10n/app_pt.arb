@@ -1716,5 +1716,6 @@
   "aisleSpices": "Condimentos",
   "aisleOther": "Sem categoria",
   "zoneItemCount": "{count, plural, =1{1 produto} other{{count} produtos}}",
-  "planStarterRecipes": "Começar com receitas caseiras"
+  "planStarterRecipes": "Começar com receitas caseiras",
+  "shopPlanEmpty": "O plano não tem refeições para os próximos dias. Faz o plano em Refeições e a lista enche-se sozinha."
 }

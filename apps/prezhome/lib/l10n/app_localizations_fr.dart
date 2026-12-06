@@ -7026,4 +7026,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get planStarterRecipes => 'Commencer avec des recettes maison';
+
+  @override
+  String get shopPlanEmpty =>
+      'Ton planning n\'a pas de repas pour les prochains jours. Fais-le dans Repas et la liste se remplit toute seule.';
 }
