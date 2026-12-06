@@ -7026,6 +7026,90 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stSecLook => 'Look and feel';
 
   @override
+  String get cmDoneTitle => 'Dinner\'s ready!';
+
+  @override
+  String cmDoneSub(int steps, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps steps',
+      one: '1 step',
+    );
+    return '$_temp0 in $minutes min';
+  }
+
+  @override
+  String get cmDoneSave => 'Log it and update the pantry';
+
+  @override
+  String get cmDoneLater => 'Not now';
+
+  @override
+  String get cmFinish => 'Finish';
+
+  @override
+  String cmOf(int total) {
+    return 'of $total';
+  }
+
+  @override
+  String get swSaveWeek => 'Save this week';
+
+  @override
+  String get swSavedWeeks => 'Saved weeks';
+
+  @override
+  String swDefaultName(String date) {
+    return 'Week of $date';
+  }
+
+  @override
+  String get swNameHint => 'E.g. Winter week';
+
+  @override
+  String swSaved(String name) {
+    return '“$name” saved. Find it in ⋯ > Saved weeks.';
+  }
+
+  @override
+  String get swEmpty =>
+      'None saved yet. When you like a week, use ⋯ > Save this week.';
+
+  @override
+  String get swPickHint =>
+      'Tap one to put it in this week. Then change anything by hand.';
+
+  @override
+  String swMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals',
+      one: '1 meal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String swApplyTitle(String name) {
+    return 'Use “$name”';
+  }
+
+  @override
+  String get swApplyHint =>
+      'This week already has meals. Fill only the gaps or replace it all? Repeating meals stay.';
+
+  @override
+  String get swFillEmpty => 'Only gaps';
+
+  @override
+  String get swReplace => 'Replace';
+
+  @override
+  String get swNothingToAdd => 'There were no free slots for that week.';
+
+  @override
   String recAutoName(String key) {
     String _temp0 = intl.Intl.selectLogic(key, {
       'winter': 'Winter dishes',

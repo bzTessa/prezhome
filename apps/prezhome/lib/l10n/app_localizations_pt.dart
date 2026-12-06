@@ -7053,6 +7053,90 @@ class AppLocalizationsPt extends AppLocalizations {
   String get stSecLook => 'Aspeto';
 
   @override
+  String get cmDoneTitle => 'Para a mesa!';
+
+  @override
+  String cmDoneSub(int steps, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps passos',
+      one: '1 passo',
+    );
+    return '$_temp0 em $minutes min';
+  }
+
+  @override
+  String get cmDoneSave => 'Registar e atualizar a despensa';
+
+  @override
+  String get cmDoneLater => 'Agora não';
+
+  @override
+  String get cmFinish => 'Terminar';
+
+  @override
+  String cmOf(int total) {
+    return 'de $total';
+  }
+
+  @override
+  String get swSaveWeek => 'Guardar esta semana';
+
+  @override
+  String get swSavedWeeks => 'Semanas guardadas';
+
+  @override
+  String swDefaultName(String date) {
+    return 'Semana de $date';
+  }
+
+  @override
+  String get swNameHint => 'Ex.: Semana de inverno';
+
+  @override
+  String swSaved(String name) {
+    return '«$name» guardada. Está em ⋯ > Semanas guardadas.';
+  }
+
+  @override
+  String get swEmpty =>
+      'Ainda não guardaste nenhuma. Quando gostares de uma semana: ⋯ > Guardar esta semana.';
+
+  @override
+  String get swPickHint =>
+      'Toca numa para a pôr nesta semana. Depois muda à mão o que quiseres.';
+
+  @override
+  String swMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count refeições',
+      one: '1 refeição',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String swApplyTitle(String name) {
+    return 'Pôr «$name»';
+  }
+
+  @override
+  String get swApplyHint =>
+      'Esta semana já tem refeições. Preenches só os espaços vazios ou substituis tudo? As refeições que se repetem ficam.';
+
+  @override
+  String get swFillEmpty => 'Só os vazios';
+
+  @override
+  String get swReplace => 'Substituir';
+
+  @override
+  String get swNothingToAdd => 'Não havia espaços livres nessa semana.';
+
+  @override
   String recAutoName(String key) {
     String _temp0 = intl.Intl.selectLogic(key, {
       'winter': 'De inverno',

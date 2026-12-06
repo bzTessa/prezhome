@@ -30,6 +30,7 @@ import 'services/taper_sync.dart';
 import 'services/plan_repeats.dart';
 import 'services/plan_prep.dart';
 import 'services/plan_shopping.dart';
+import 'services/saved_weeks.dart';
 import 'services/starter_week.dart';
 import 'shopping_list_screen.dart';
 import 'widgets/food_image.dart';
@@ -839,6 +840,150 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
         row['recipe_id'] = null;
         row['ready_meal_id'] = mains[i++ % mains.length];
       }
+    }
+  }
+
+  /// Guarda la semana que se ve como favorita, con el nombre que elija.
+  Future<void> _saveWeek(_PlanData data) async {
+    final homeId = data.homeId;
+    if (homeId == null) return;
+    final name = await showDialog<String>(
+      context: context,
+      builder: (_) => _NameDialog(
+        initial: context.l.swDefaultName(
+          DateFormat.MMMd(_locale).format(_weekStart),
+        ),
+      ),
+    );
+    if (name == null || name.trim().isEmpty || !mounted) return;
+    try {
+      await SavedWeeks(_client).save(homeId, name, data.entries);
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l.swSaved(name.trim()))));
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(friendlyError(e))));
+    }
+  }
+
+  /// Semanas guardadas: tocar una la pone en la semana que se ve (solo los
+  /// huecos o toda la semana); luego se cambia a mano lo que se quiera.
+  Future<void> _openSavedWeeks(_PlanData data) async {
+    final homeId = data.homeId;
+    if (homeId == null) return;
+    final service = SavedWeeks(_client);
+    List<SavedWeek> weeks;
+    try {
+      weeks = await service.list(homeId);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(friendlyError(e))));
+      return;
+    }
+    if (!mounted) return;
+    final picked = await showModalBottomSheet<SavedWeek>(
+      context: context,
+      useSafeArea: true,
+      backgroundColor: AppColors.card,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(ctx.l.swSavedWeeks, style: AppTextStyles.headline),
+                const SizedBox(height: 4),
+                Text(
+                  weeks.isEmpty ? ctx.l.swEmpty : ctx.l.swPickHint,
+                  style: TextStyle(color: AppColors.inkMuted),
+                ),
+                const SizedBox(height: 8),
+                for (final w in weeks)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.bookmark_rounded),
+                    title: Text(w.name),
+                    subtitle: Text(ctx.l.swMeals(w.meals.length)),
+                    onTap: () => Navigator.pop(ctx, w),
+                    trailing: IconButton(
+                      tooltip: ctx.l.delete,
+                      icon: const Icon(Icons.delete_outline_rounded),
+                      onPressed: () async {
+                        await service.delete(w.id);
+                        setSheet(() => weeks.remove(w));
+                      },
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    final hasMeals = data.entries.any((e) => !e.skipped);
+    var replace = false;
+    if (hasMeals) {
+      final choice = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(ctx.l.swApplyTitle(picked.name)),
+          content: Text(ctx.l.swApplyHint),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(ctx.l.cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(ctx.l.swFillEmpty),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(ctx.l.swReplace),
+            ),
+          ],
+        ),
+      );
+      if (choice == null) return;
+      replace = choice;
+    }
+    try {
+      final start = _weekStart;
+      final n = await service.apply(
+        week: picked,
+        homeId: homeId,
+        monday: start,
+        replace: replace,
+        knownRecipes: data.recipesById.keys.toSet(),
+        servingsFor: (type, weekday) =>
+            servingsCountForMeal(data.members, type, weekday),
+      );
+      _reload();
+      if (n > 0) {
+        await _fillShoppingFromPlan(
+          homeId,
+          start,
+          start.add(const Duration(days: 7)),
+        );
+      } else if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l.swNothingToAdd)));
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(friendlyError(e))));
     }
   }
 
@@ -2301,6 +2446,8 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               onSelected: (v) => switch (v) {
                 'week' => setState(() => _weekView = !_weekView),
                 'month' => _openCalendar(),
+                'save' => _saveWeek(data),
+                'saved' => _openSavedWeeks(data),
                 _ => _openPlanSettings(data),
               },
               itemBuilder: (_) => [
@@ -2326,6 +2473,23 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.calendar_month_outlined),
                     title: Text(context.l.planMonthCalendar),
+                  ),
+                ),
+                if (data.entries.any((e) => !e.skipped))
+                  PopupMenuItem(
+                    value: 'save',
+                    child: ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.bookmark_add_outlined),
+                      title: Text(context.l.swSaveWeek),
+                    ),
+                  ),
+                PopupMenuItem(
+                  value: 'saved',
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.bookmarks_outlined),
+                    title: Text(context.l.swSavedWeeks),
                   ),
                 ),
                 PopupMenuItem(
@@ -3514,4 +3678,47 @@ class _ReadyMealFormState extends State<_ReadyMealForm> {
       ],
     );
   }
+}
+
+/// Pide el nombre de la semana que se guarda. El controlador vive con el
+/// diálogo (si se libera al cerrar, el campo da error al animarse).
+class _NameDialog extends StatefulWidget {
+  const _NameDialog({required this.initial});
+  final String initial;
+
+  @override
+  State<_NameDialog> createState() => _NameDialogState();
+}
+
+class _NameDialogState extends State<_NameDialog> {
+  late final _ctrl = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(context.l.swSaveWeek),
+    content: TextField(
+      controller: _ctrl,
+      autofocus: true,
+      maxLength: 60,
+      textCapitalization: TextCapitalization.sentences,
+      decoration: InputDecoration(hintText: context.l.swNameHint),
+      onSubmitted: (v) => Navigator.pop(context, v),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: Text(context.l.cancel),
+      ),
+      FilledButton(
+        onPressed: () => Navigator.pop(context, _ctrl.text),
+        child: Text(context.l.save),
+      ),
+    ],
+  );
 }

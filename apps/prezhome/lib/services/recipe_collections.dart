@@ -3,7 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../utils/recipe_sections.dart';
 
 /// Colecciones de recetas del hogar y orden de las secciones del recetario
-/// (migración 0111: `recipe_collections`, `recipe_collection_items`,
+/// (migración 0112: `recipe_collections`, `recipe_collection_items`,
 /// `recipe_sections`). Todo es del hogar: lo ve y lo cambia toda la casa.
 class RecipeCollectionsService {
   RecipeCollectionsService([SupabaseClient? client])

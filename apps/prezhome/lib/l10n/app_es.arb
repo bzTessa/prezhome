@@ -4464,6 +4464,70 @@
   "hhSecPrices": "Precios",
   "stSecForYou": "Para ti",
   "stSecLook": "Cómo se ve",
+  "cmDoneTitle": "¡A comer!",
+  "cmDoneSub": "{steps, plural, =1{1 paso} other{{steps} pasos}} en {minutes} min",
+  "@cmDoneSub": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "cmDoneSave": "Apuntarlo y descontar de casa",
+  "cmDoneLater": "Ahora no",
+  "cmFinish": "Terminar",
+  "cmOf": "de {total}",
+  "@cmOf": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "swSaveWeek": "Guardar esta semana",
+  "swSavedWeeks": "Semanas guardadas",
+  "swDefaultName": "Semana del {date}",
+  "swNameHint": "Ej.: Semana de invierno",
+  "swSaved": "«{name}» guardada. La tienes en ⋯ > Semanas guardadas.",
+  "swEmpty": "Aún no has guardado ninguna. Cuando una semana te guste, ⋯ > Guardar esta semana.",
+  "swPickHint": "Toca una para ponerla en esta semana. Luego cambia a mano lo que quieras.",
+  "swMeals": "{count, plural, =1{1 comida} other{{count} comidas}}",
+  "swApplyTitle": "Poner «{name}»",
+  "swApplyHint": "Esta semana ya tiene comidas. ¿Llenas solo los huecos o la sustituyes entera? Las comidas que se repiten se quedan.",
+  "swFillEmpty": "Solo huecos",
+  "swReplace": "Sustituir",
+  "swNothingToAdd": "No había huecos libres para esa semana.",
+  "@swDefaultName": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@swSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@swApplyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@swMeals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "recAutoName": "{key, select, winter{De invierno} summer{De verano} spoon{De cuchara} beef{Con ternera} chicken{Con pollo} pork{Con cerdo} fish{Pescado y marisco} legumes{Legumbres} pasta{Pasta} rice{Arroces} oven{Al horno} airfryer{En freidora de aire} other{Otras}}",
   "@recAutoName": {
     "placeholders": {

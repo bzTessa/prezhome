@@ -6958,6 +6958,90 @@ class AppLocalizationsBs extends AppLocalizations {
   String get stSecLook => 'Izgled';
 
   @override
+  String get cmDoneTitle => 'Prijatno!';
+
+  @override
+  String cmDoneSub(int steps, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps koraka',
+      one: '1 korak',
+    );
+    return '$_temp0 za $minutes min';
+  }
+
+  @override
+  String get cmDoneSave => 'Zapiši i ažuriraj ostavu';
+
+  @override
+  String get cmDoneLater => 'Ne sada';
+
+  @override
+  String get cmFinish => 'Završi';
+
+  @override
+  String cmOf(int total) {
+    return 'od $total';
+  }
+
+  @override
+  String get swSaveWeek => 'Sačuvaj ovu sedmicu';
+
+  @override
+  String get swSavedWeeks => 'Sačuvane sedmice';
+
+  @override
+  String swDefaultName(String date) {
+    return 'Sedmica od $date';
+  }
+
+  @override
+  String get swNameHint => 'Npr. Zimska sedmica';
+
+  @override
+  String swSaved(String name) {
+    return '„$name“ sačuvana. Nalazi se u ⋯ > Sačuvane sedmice.';
+  }
+
+  @override
+  String get swEmpty =>
+      'Još nijedna. Kad ti se sedmica svidi: ⋯ > Sačuvaj ovu sedmicu.';
+
+  @override
+  String get swPickHint =>
+      'Dodirni jednu da je staviš u ovu sedmicu. Zatim ručno promijeni šta želiš.';
+
+  @override
+  String swMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count obroka',
+      one: '1 obrok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String swApplyTitle(String name) {
+    return 'Stavi „$name“';
+  }
+
+  @override
+  String get swApplyHint =>
+      'Ova sedmica već ima obroke. Popuniti samo praznine ili zamijeniti sve? Obroci koji se ponavljaju ostaju.';
+
+  @override
+  String get swFillEmpty => 'Samo praznine';
+
+  @override
+  String get swReplace => 'Zamijeni';
+
+  @override
+  String get swNothingToAdd => 'Nije bilo slobodnih mjesta za tu sedmicu.';
+
+  @override
   String recAutoName(String key) {
     String _temp0 = intl.Intl.selectLogic(key, {
       'winter': 'Zimska jela',

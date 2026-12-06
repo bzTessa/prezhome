@@ -7077,6 +7077,91 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stSecLook => 'Apparence';
 
   @override
+  String get cmDoneTitle => 'À table !';
+
+  @override
+  String cmDoneSub(int steps, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps étapes',
+      one: '1 étape',
+    );
+    return '$_temp0 en $minutes min';
+  }
+
+  @override
+  String get cmDoneSave => 'Noter et mettre à jour le garde-manger';
+
+  @override
+  String get cmDoneLater => 'Pas maintenant';
+
+  @override
+  String get cmFinish => 'Terminer';
+
+  @override
+  String cmOf(int total) {
+    return 'sur $total';
+  }
+
+  @override
+  String get swSaveWeek => 'Enregistrer cette semaine';
+
+  @override
+  String get swSavedWeeks => 'Semaines enregistrées';
+
+  @override
+  String swDefaultName(String date) {
+    return 'Semaine du $date';
+  }
+
+  @override
+  String get swNameHint => 'Ex. : Semaine d\'hiver';
+
+  @override
+  String swSaved(String name) {
+    return '« $name » enregistrée. Dans ⋯ > Semaines enregistrées.';
+  }
+
+  @override
+  String get swEmpty =>
+      'Aucune pour l\'instant. Quand une semaine te plaît : ⋯ > Enregistrer cette semaine.';
+
+  @override
+  String get swPickHint =>
+      'Touche-en une pour la mettre cette semaine. Ensuite, change ce que tu veux à la main.';
+
+  @override
+  String swMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repas',
+      one: '1 repas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String swApplyTitle(String name) {
+    return 'Utiliser « $name »';
+  }
+
+  @override
+  String get swApplyHint =>
+      'Cette semaine a déjà des repas. Remplir seulement les trous ou tout remplacer ? Les repas répétés restent.';
+
+  @override
+  String get swFillEmpty => 'Seulement les trous';
+
+  @override
+  String get swReplace => 'Remplacer';
+
+  @override
+  String get swNothingToAdd =>
+      'Il n\'y avait pas de place libre cette semaine.';
+
+  @override
   String recAutoName(String key) {
     String _temp0 = intl.Intl.selectLogic(key, {
       'winter': 'Plats d\'hiver',

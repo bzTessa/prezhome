@@ -10809,6 +10809,120 @@ abstract class AppLocalizations {
   /// **'Cómo se ve'**
   String get stSecLook;
 
+  /// No description provided for @cmDoneTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¡A comer!'**
+  String get cmDoneTitle;
+
+  /// No description provided for @cmDoneSub.
+  ///
+  /// In es, this message translates to:
+  /// **'{steps, plural, =1{1 paso} other{{steps} pasos}} en {minutes} min'**
+  String cmDoneSub(int steps, int minutes);
+
+  /// No description provided for @cmDoneSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntarlo y descontar de casa'**
+  String get cmDoneSave;
+
+  /// No description provided for @cmDoneLater.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora no'**
+  String get cmDoneLater;
+
+  /// No description provided for @cmFinish.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminar'**
+  String get cmFinish;
+
+  /// No description provided for @cmOf.
+  ///
+  /// In es, this message translates to:
+  /// **'de {total}'**
+  String cmOf(int total);
+
+  /// No description provided for @swSaveWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar esta semana'**
+  String get swSaveWeek;
+
+  /// No description provided for @swSavedWeeks.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanas guardadas'**
+  String get swSavedWeeks;
+
+  /// No description provided for @swDefaultName.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana del {date}'**
+  String swDefaultName(String date);
+
+  /// No description provided for @swNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: Semana de invierno'**
+  String get swNameHint;
+
+  /// No description provided for @swSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'«{name}» guardada. La tienes en ⋯ > Semanas guardadas.'**
+  String swSaved(String name);
+
+  /// No description provided for @swEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has guardado ninguna. Cuando una semana te guste, ⋯ > Guardar esta semana.'**
+  String get swEmpty;
+
+  /// No description provided for @swPickHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca una para ponerla en esta semana. Luego cambia a mano lo que quieras.'**
+  String get swPickHint;
+
+  /// No description provided for @swMeals.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 comida} other{{count} comidas}}'**
+  String swMeals(int count);
+
+  /// No description provided for @swApplyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Poner «{name}»'**
+  String swApplyTitle(String name);
+
+  /// No description provided for @swApplyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta semana ya tiene comidas. ¿Llenas solo los huecos o la sustituyes entera? Las comidas que se repiten se quedan.'**
+  String get swApplyHint;
+
+  /// No description provided for @swFillEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo huecos'**
+  String get swFillEmpty;
+
+  /// No description provided for @swReplace.
+  ///
+  /// In es, this message translates to:
+  /// **'Sustituir'**
+  String get swReplace;
+
+  /// No description provided for @swNothingToAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'No había huecos libres para esa semana.'**
+  String get swNothingToAdd;
+
   /// No description provided for @recAutoName.
   ///
   /// In es, this message translates to:
