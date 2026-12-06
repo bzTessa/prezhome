@@ -10,6 +10,9 @@ enum DayLineKind {
   moreTasks,
   expired,
   shopping,
+
+  /// "¿Qué tal estaba el curry descongelado?"
+  thawRating,
 }
 
 /// Una línea accionable de "Tu día": lo que toca hoy, ya decidido.
@@ -53,6 +56,7 @@ List<DayLine> buildDayBrief({
   List<HomeTask> tasks = const [],
   int shopping = 0,
   int maxTasks = 3,
+  List<String> thawRating = const [],
 }) {
   final t0 = _day(today);
   int rank(HomeTask t) {
@@ -96,5 +100,7 @@ List<DayLine> buildDayBrief({
       DayLine(DayLineKind.overdue, count: overdue.length, tasks: overdue),
     if (expired > 0) DayLine(DayLineKind.expired, count: expired),
     if (shopping > 0) DayLine(DayLineKind.shopping, count: shopping),
+    if (thawRating.isNotEmpty)
+      DayLine(DayLineKind.thawRating, names: thawRating.take(1).toList()),
   ];
 }

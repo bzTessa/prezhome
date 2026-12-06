@@ -9,6 +9,7 @@ import 'leftovers.dart';
 import 'meal_prep_planner.dart';
 import 'plan_prefs.dart';
 import 'plan_prep.dart';
+import 'thaw_feedback.dart';
 
 /// Pone solos en Mi cocina los tápers de la cocina en lote: el día de cocina
 /// van a la nevera o al congelador, la víspera pasan a la nevera y, una vez
@@ -82,7 +83,8 @@ class TaperSync {
         if (entries.isNotEmpty) {
           final recRes = await client
               .from('recipes')
-              .select()
+              // Con ingredientes: deciden qué se congela (como en el plan).
+              .select('*, recipe_ingredients(name)')
               .eq('home_id', homeId);
           final recipes = {
             for (final m in recRes as List)
@@ -198,12 +200,26 @@ class TaperSync {
     Recipe? recipe,
   ) async {
     String day(DateTime d) => d.toIso8601String().split('T').first;
+    // Antes el táper llevaba el título entero de la receta ("Pollo al curry
+    // con arroz"); ahora solo lo que se adelanta. Se busca por los dos.
+    final legacy = recipe == null
+        ? null
+        : TaperMove(
+            at: m.at,
+            step: m.step,
+            recipeId: m.recipeId,
+            title: recipe.title,
+            eatDay: m.eatDay,
+            servings: m.servings,
+            frozen: m.frozen,
+            cookDay: m.cookDay,
+          ).name;
     final rows = await client
         .from('inventory_items')
-        .select('id')
+        .select('id, frozen_on')
         .eq('home_id', homeId)
         .eq('kind', 'dish')
-        .eq('name', m.name);
+        .inFilter('name', [m.name, ?legacy]);
     final ids = [for (final r in rows as List) r['id'] as String];
     switch (m.step) {
       case TaperStep.guardar:
@@ -223,7 +239,9 @@ class TaperSync {
           bestBefore: m.frozen
               ? m.cookDay.add(
                   Duration(
-                    days: recipe?.freezerDays ?? kDiasCongeladorPorDefecto,
+                    days:
+                        recipe?.keepPlan.freezerDays ??
+                        kDiasCongeladorPorDefecto,
                   ),
                 )
               : m.eatDay,
@@ -239,6 +257,10 @@ class TaperSync {
       case TaperStep.comido:
         if (ids.isEmpty) return;
         await client.from('inventory_items').delete().inFilter('id', ids);
+        // Estaba congelado: en Hoy se pregunta qué tal estaba.
+        if ((rows as List).any((r) => r['frozen_on'] != null)) {
+          await ThawFeedback.add(m.recipeId, m.title);
+        }
     }
   }
 }

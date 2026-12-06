@@ -33,12 +33,15 @@ import '../services/pantry_usage.dart';
 import '../services/plan_diary.dart';
 import '../services/plan_repeats.dart';
 import '../services/recipe_photo_audit.dart';
+import '../services/batch_keep.dart';
 import '../services/taper_sync.dart';
+import '../services/thaw_feedback.dart';
 import '../services/plan_prefs.dart';
 import '../utils/meal_states.dart';
 import '../services/shopping_checkout.dart';
 import '../services/task_scheduler.dart';
 import '../theme/app_theme.dart';
+import '../widgets/tactile_button.dart';
 import '../widgets/streak_card.dart';
 import '../widgets/fasting_card.dart';
 import '../widgets/skeleton.dart';
@@ -167,6 +170,68 @@ class HomeTabState extends State<HomeTab> {
   // ni hacer saltar las tarjetas de debajo al cambiar a Hoy.
   final GlobalKey<StreakCardState> _streakKey = GlobalKey<StreakCardState>();
 
+  /// Tápers congelados ya comidos de los que preguntar qué tal estaban.
+  List<ThawPending> _thawPending = const [];
+
+  Future<void> _loadThawPending() async {
+    final list = await ThawFeedback.pending();
+    if (mounted) setState(() => _thawPending = list);
+  }
+
+  Future<void> _rateThaw(ThawPending p) async {
+    final good = await showModalBottomSheet<bool>(
+      context: context,
+      backgroundColor: AppColors.cream,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                ctx.l.thawRateTitle(p.name),
+                style: AppTextStyles.sheetTitle,
+              ),
+              const SizedBox(height: 4),
+              Text(ctx.l.thawRateHint, style: AppTextStyles.bodyMuted),
+              const SizedBox(height: 18),
+              TactileButton(
+                label: ctx.l.thawRateGood,
+                onPressed: () => Navigator.of(ctx).pop(true),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: () => Navigator.of(ctx).pop(false),
+                child: Text(ctx.l.thawRateBad),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (good == null) return;
+    HapticFeedback.lightImpact();
+    setState(
+      () => _thawPending = [
+        for (final x in _thawPending)
+          if (x.recipeId != p.recipeId) x,
+      ],
+    );
+    try {
+      await ThawFeedback.answer(_client, p.recipeId, good: good);
+      if (!mounted || good) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l.thawRateSaved(p.name))));
+    } catch (e) {
+      debugPrint('HomeTab._rateThaw error: $e');
+    }
+  }
+
   Future<void> _loadDashboard() async {
     _profileFuture = null; // perfil fresco en cada recarga
     unawaited(_streakKey.currentState?.refresh());
@@ -180,6 +245,7 @@ class HomeTabState extends State<HomeTab> {
       _loadExpirySummary(),
       _loadPendingShopping(),
       _loadWeekSummary(),
+      _loadThawPending(),
     ]);
     if (mounted && !_loaded) setState(() => _loaded = true);
   }
@@ -284,6 +350,31 @@ class HomeTabState extends State<HomeTab> {
           .eq('home_id', homeId)
           .inFilter('plan_date', [todayKey, tomorrowKey]);
 
+      // Tápers de la cocina en lote para hoy y mañana: esa comida ya está
+      // hecha (solo falta lo que se hace al momento) y, si estaba congelada,
+      // hay que sacarla la víspera.
+      final tapers = <String, Set<String>>{};
+      final frozenTapers = <String, Set<String>>{};
+      try {
+        final rows = await _client
+            .from('inventory_items')
+            .select('recipe_id, best_before, frozen_on')
+            .eq('home_id', homeId)
+            .eq('kind', 'dish')
+            .inFilter('best_before', [todayKey, tomorrowKey]);
+        for (final r in rows as List) {
+          final id = r['recipe_id'] as String?;
+          final day = (r['best_before'] as String?)?.split('T').first;
+          if (id == null || day == null) continue;
+          tapers.putIfAbsent(day, () => {}).add(id);
+          if (r['frozen_on'] != null) {
+            frozenTapers.putIfAbsent(day, () => {}).add(id);
+          }
+        }
+      } catch (_) {
+        // Sin tápers se enseña el plan como siempre.
+      }
+
       final items = <_PlanItem>[];
       final tomorrow = <_PlanItem>[];
       final position = <_PlanItem, int>{}; // plato principal antes que postre
@@ -308,6 +399,12 @@ class HomeTabState extends State<HomeTab> {
           recipe: recipe,
           ready: e.readyMealId != null,
           entry: e,
+          fromTaper:
+              e.recipeId != null &&
+              (tapers[row['plan_date']]?.contains(e.recipeId) ?? false),
+          frozenTaper:
+              e.recipeId != null &&
+              (frozenTapers[row['plan_date']]?.contains(e.recipeId) ?? false),
         );
         (row['plan_date'] == tomorrowKey ? tomorrow : items).add(item);
         position[item] = e.position;
@@ -1081,7 +1178,15 @@ class HomeTabState extends State<HomeTab> {
       subtitle: [
         if (m.ready)
           context.l.kindReady
-        else if (m.fromFreezer)
+        else if (m.fromTaper) ...[
+          context.l.kindFromTaper,
+          // Lo que se hace al momento: "Haz Arroz (15 min)".
+          for (final p in r?.keepPlan.fresh ?? const <KeepPart>[])
+            context.l.homeMakeFresh(
+              '${p.name[0].toLowerCase()}${p.name.substring(1)}',
+              p.freshMinutes,
+            ),
+        ] else if (m.fromFreezer)
           context.l.kindFromFreezer
         else if (r != null && !cooks)
           context.l.kindNoCook
@@ -1987,18 +2092,23 @@ class HomeTabState extends State<HomeTab> {
           ? const []
           : [
               for (final i in _todayItems)
-                if (i.fromFreezer && !i.skipped) i.title,
+                if ((i.fromFreezer && !i.fromTaper) && !i.skipped) i.title,
             ],
+      // Los tápers congelados de la tanda también se sacan la víspera.
       defrostTomorrow: _evening
           ? [
               for (final i in _tomorrowItems)
-                if (i.fromFreezer && !i.skipped) i.title,
+                if ((i.fromFreezer || i.frozenTaper) && !i.skipped)
+                  i.recipe?.keepPlan.fresh.isNotEmpty ?? false
+                      ? i.recipe!.keepPlan.ahead.map((p) => p.name).join(' y ')
+                      : i.title,
             ]
           : const [],
       expiring: _expiringNames,
       expired: _expired,
       tasks: tasksOn ? _todayTasks : const [],
       shopping: _pendingShopping,
+      thawRating: [for (final p in _thawPending) p.name],
     );
   }
 
@@ -2278,6 +2388,12 @@ class HomeTabState extends State<HomeTab> {
         null,
         widget.onNavigateToTasks,
       ),
+      DayLineKind.thawRating => (
+        Icons.ac_unit_rounded,
+        context.l.thawRateLine(line.names.first),
+        null,
+        _thawPending.isEmpty ? null : () => _rateThaw(_thawPending.first),
+      ),
     };
     // En el estilo cálido la comida de arriba ya es el bloque terracota: la
     // franja va en terracota suave para no tener dos bloques que griten.
@@ -2447,6 +2563,14 @@ class HomeTabState extends State<HomeTab> {
         color: AppColors.frost,
         text: context.l.homeShoppingLine(line.count),
         onTap: widget.onNavigateToShopping,
+      ),
+      DayLineKind.thawRating => _dayAction(
+        icon: Icons.ac_unit_rounded,
+        color: AppColors.frost,
+        text: context.l.thawRateLine(line.names.first),
+        onTap: _thawPending.isEmpty
+            ? null
+            : () => _rateThaw(_thawPending.first),
       ),
     };
   }
@@ -3040,10 +3164,20 @@ class _PlanItem {
     this.recipe,
     this.ready = false,
     this.entry,
+    this.fromTaper = false,
+    this.frozenTaper = false,
   });
 
-  /// Hay que ponerse a cocinar: ni preparado, ni del congelador, ni café.
-  bool get cooks => !ready && !fromFreezer && (recipe?.needsCooking ?? false);
+  /// Hay un táper de la cocina en lote para esta comida.
+  final bool fromTaper;
+
+  /// Ese táper estaba en el congelador.
+  final bool frozenTaper;
+
+  /// Hay que ponerse a cocinar: ni preparado, ni del congelador, ni táper,
+  /// ni café.
+  bool get cooks =>
+      !ready && !fromFreezer && !fromTaper && (recipe?.needsCooking ?? false);
 }
 
 /// Pantalla para PERSONALIZAR el Inicio: reordenar y mostrar/ocultar tarjetas

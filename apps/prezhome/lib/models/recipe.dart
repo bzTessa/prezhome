@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../services/batch_keep.dart';
+
 class Recipe {
   final String id;
   final String homeId;
@@ -145,37 +147,6 @@ class Recipe {
   String? get imageUrl =>
       _imageUrlFrom(imagePath) ?? _nonEmptyString(externalImageUrl);
 
-  /// Platos que aguantan bien congelados (caldos, guisos, legumbres…), para
-  /// las recetas que no lo tienen marcado.
-  static const _freezerWords = [
-    'caldo',
-    'sopa',
-    'crema de',
-    'guiso',
-    'estofado',
-    'potaje',
-    'cocido',
-    'fabada',
-    'lenteja',
-    'garbanzo',
-    'alubia',
-    'albóndiga',
-    'croqueta',
-    'boloñesa',
-    'ragú',
-    'curry',
-    'chili',
-    'salsa de tomate',
-    'tomate frito',
-    'pisto',
-    'lasaña',
-    'canelones',
-    'hamburguesa',
-    'empanadilla',
-    'puré',
-    'bizcocho',
-  ];
-
   /// Lo que se prepara sin fuego en un par de minutos: café, yogur, fruta,
   /// tostadas… No va al modo cocina ni a la cocina en lote.
   static const _noCookWords = [
@@ -246,14 +217,21 @@ class Recipe {
     return true;
   }
 
-  /// Se congela bien: marcada como congelable o es un plato que lo aguanta.
-  // shortcut: una receta desmarcada a mano que encaje con la lista cuenta
-  // igual como congelable; si molesta, guardar "no congelable" aparte.
-  bool get freezesWell {
-    if (freezable) return true;
-    final t = title.toLowerCase();
-    return _freezerWords.any(t.contains);
-  }
+  /// Cómo se cocina en lote: qué parte se congela, cuál va a la nevera y
+  /// cuál se hace al momento. Lo elegido a mano en las partes manda.
+  KeepPlan get keepPlan => keepPlanWith(ingredientNames);
+
+  /// [keepPlan] con los ingredientes que tenga a mano quien llama.
+  KeepPlan keepPlanWith(List<String> ingredients) => keepPlanFor(
+    title: title,
+    stored: [for (final c in components) (name: c.name, keep: c.keep)],
+    ingredients: ingredients,
+    freezable: freezable,
+    freezerDays: freezerDays,
+  );
+
+  /// Se congela bien lo que se cocina en la tanda.
+  bool get freezesWell => keepPlan.freezes;
 
   Map<String, dynamic> toMap() {
     return {
@@ -384,16 +362,25 @@ class RecipeComponent {
   final String name;
   final double proportion; // % del peso total del plato (0-100)
 
-  RecipeComponent({required this.name, required this.proportion});
+  /// Dónde va en la cocina en lote, si alguien lo eligió; null = lo decide
+  /// la app.
+  final Keep? keep;
+
+  RecipeComponent({required this.name, required this.proportion, this.keep});
 
   factory RecipeComponent.fromMap(Map<String, dynamic> m) {
     return RecipeComponent(
       name: (m['name'] ?? '').toString(),
       proportion: (m['proportion'] as num?)?.toDouble() ?? 0,
+      keep: Keep.parse(m['keep']),
     );
   }
 
-  Map<String, dynamic> toMap() => {'name': name, 'proportion': proportion};
+  Map<String, dynamic> toMap() => {
+    'name': name,
+    'proportion': proportion,
+    if (keep != null) 'keep': keep!.name,
+  };
 
   /// Gramos de este componente dado el peso total en gramos.
   double gramsFromTotal(double totalGrams) => totalGrams * proportion / 100;

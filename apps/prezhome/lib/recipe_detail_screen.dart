@@ -33,6 +33,7 @@ import 'models/nutrition_profile.dart';
 import 'models/recipe.dart';
 import 'models/shopping_list_item.dart';
 import 'theme/app_theme.dart';
+import 'widgets/batch_keep_card.dart';
 import 'widgets/post_cook_sheet.dart';
 import 'widgets/recipe_chip.dart';
 import 'widgets/recipe_image.dart';
@@ -116,6 +117,31 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     _loadPantry();
     _loadShopping();
     _loadRestrictions();
+  }
+
+  bool _batchHome = false;
+
+  /// Guarda dónde va cada parte del plato en la cocina en lote.
+  Future<void> _saveKeep(List<RecipeComponent> parts) async {
+    HapticFeedback.lightImpact();
+    try {
+      final r = await _client
+          .from('recipes')
+          .update({'components': parts.map((c) => c.toMap()).toList()})
+          .eq('id', _recipe.id)
+          .select()
+          .maybeSingle();
+      if (r != null && mounted) {
+        setState(() => _recipe = Recipe.fromMap(r));
+        _changed = true;
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(friendlyError(e))));
+      }
+    }
   }
 
   /// Alergia o dieta de casa con la que choca la receta (null si ninguna).
@@ -209,9 +235,14 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         .eq('home_id', _recipe.homeId);
     if (mounted) {
       setState(() {
-        final all = (rows as List)
-            .map((p) => NutritionProfile.fromMap(p))
-            .toList();
+        // Alguien de casa cocina en lote o cada dos días: se enseña qué parte
+        // se congela, cuál va a la nevera y cuál se hace al momento.
+        _batchHome = (rows as List).any(
+          (p) =>
+              p['cooking_mode'] == 'mealprep' ||
+              p['cooking_mode'] == 'alternate',
+        );
+        final all = rows.map((p) => NutritionProfile.fromMap(p)).toList();
         _profiles = all.where((p) => p.isComplete).toList();
       });
     }
@@ -935,6 +966,20 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     if (_blocker != null) _blockerBanner(_blocker!),
                     const SizedBox(height: 14),
                     _tagsWrap(r),
+                    if (_batchHome && r.needsCooking) ...[
+                      const SizedBox(height: 16),
+                      FutureBuilder<List<Ingredient>>(
+                        future: _ingredientsFuture,
+                        builder: (context, snap) => BatchKeepCard(
+                          recipe: r,
+                          ingredients: [
+                            for (final i in snap.data ?? const <Ingredient>[])
+                              i.name,
+                          ],
+                          onSave: _saveKeep,
+                        ),
+                      ),
+                    ],
                     if (r.videoUrl != null &&
                         r.videoUrl!.trim().isNotEmpty) ...[
                       const SizedBox(height: 14),
@@ -2123,17 +2168,22 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                 ],
               ),
               // Desglose por componentes del plato (pollo + arroz...)
-              if (r.hasComponents) ...[
+              if (r.components.any((c) => c.proportion > 0)) ...[
                 const SizedBox(height: 4),
-                ...r.components.map(
-                  (c) => Padding(
-                    padding: const EdgeInsets.only(left: 4, top: 2),
-                    child: Text(
-                      '· ${c.name}: ${c.gramsFromTotal(grams).toStringAsFixed(0)} g',
-                      style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+                ...r.components
+                    .where((c) => c.proportion > 0)
+                    .map(
+                      (c) => Padding(
+                        padding: const EdgeInsets.only(left: 4, top: 2),
+                        child: Text(
+                          '· ${c.name}: ${c.gramsFromTotal(grams).toStringAsFixed(0)} g',
+                          style: TextStyle(
+                            color: AppColors.inkMuted,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
               ],
             ],
           ),

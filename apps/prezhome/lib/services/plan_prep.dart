@@ -30,8 +30,15 @@ MealPrepPlan prepPlanForWeek({
     if (made == null || d.isBefore(made)) made = d;
   }
   final from = made != null && made.isAfter(weekStart) ? made : weekStart;
-  // El café o el yogur del desayuno no se cocinan en lote.
-  bool cooks(MealPlanEntry e) => recipesById[e.recipeId]?.needsCooking ?? true;
+  // El café o el yogur del desayuno no se cocinan en lote, ni lo que se hace
+  // entero al momento (una ensalada, algo frito).
+  final keep = {for (final r in recipesById.values) r.id: r.keepPlan};
+  bool cooks(MealPlanEntry e) {
+    final r = recipesById[e.recipeId];
+    if (r == null) return true;
+    return r.needsCooking && !keep[r.id]!.allFresh;
+  }
+
   final meals = <PrepMeal>[
     for (final e in entries)
       // Sin raciones (nadie come en casa o plan antiguo) no se cocina; lo que
@@ -83,9 +90,13 @@ MealPrepPlan prepPlanForWeek({
       for (final r in recipesById.values)
         r.id: PrepRecipe(
           id: r.id,
-          title: r.title,
-          freezable: r.freezesWell,
-          freezerDays: r.freezerDays,
+          // El táper lleva solo lo que se adelanta ("Pollo al curry").
+          title: keep[r.id]!.fresh.isEmpty || keep[r.id]!.ahead.isEmpty
+              ? r.title
+              : keep[r.id]!.ahead.map((p) => p.name).join(' y '),
+          freezable: keep[r.id]!.freezes,
+          freezerDays: keep[r.id]!.freezes ? keep[r.id]!.freezerDays : null,
+          fridgeDays: keep[r.id]!.allFresh ? 0 : keep[r.id]!.fridgeDays,
           prepTimeMinutes: r.prepTimeMinutes,
           cookTimeMinutes: r.cookTimeMinutes,
         ),
