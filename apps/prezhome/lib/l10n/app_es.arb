@@ -3701,7 +3701,7 @@
     }
   },
   "colTitle": "Mi colección",
-  "colIntro": "Tienes {won} de {total}. Cada vez que tu racha llega a un hito, ganas una ilustración nueva.",
+  "colIntro": "Tienes {won} de {total}. Cada semana de la casa completa (6 de 7 días al día) os acerca a una ilustración nueva.",
   "@colIntro": {
     "placeholders": {
       "won": {
@@ -3712,7 +3712,7 @@
       }
     }
   },
-  "colWon": "Ganada a los {n} días de racha",
+  "colWon": "Ganada con {n} semanas completas",
   "@colWon": {
     "placeholders": {
       "n": {
@@ -3720,7 +3720,7 @@
       }
     }
   },
-  "colLocked": "A los {n} días de racha. Te faltan {left}.",
+  "colLocked": "Con {n} semanas completas. Os faltan {left}.",
   "@colLocked": {
     "placeholders": {
       "n": {
@@ -3731,7 +3731,7 @@
       }
     }
   },
-  "colDays": "{n} días",
+  "colDays": "{n, plural, =1{1 semana} other{{n} semanas}}",
   "@colDays": {
     "placeholders": {
       "n": {
@@ -3740,7 +3740,7 @@
     }
   },
   "colWonShort": "Ganada",
-  "colMissing": "{n, plural, =1{Falta 1 día} other{Faltan {n} días}}",
+  "colMissing": "{n, plural, =1{Falta 1 semana} other{Faltan {n} semanas}}",
   "@colMissing": {
     "placeholders": {
       "n": {
@@ -4299,5 +4299,17 @@
   "stkCartLeftHint": "Puede que vengan con otro nombre.",
   "stkCartLeftDrop": "Ya venían en el ticket",
   "stkCartLeftSave": "Guardarlos también",
-  "stkCartLeftKeep": "Dejarlos"
+  "stkCartLeftKeep": "Dejarlos",
+  "hwTitle": "Semana de la casa",
+  "hwDaysDone": "{n} de 7",
+  "@hwDaysDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hwTodayDone": "Hoy ya cuenta. Con 6 días se completa.",
+  "hwTodayPending": "Tacha una tarea o apunta una comida hoy.",
+  "hwComplete": "¡Semana completa! Mira tu colección."
 }
