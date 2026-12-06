@@ -4067,7 +4067,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(id, {
       'scan_ticket': 'Scan receipts',
       'recipes': 'Ideas and recipes',
-      'meal_photo': 'Photo of your meal',
+      'meal_photo': 'Photos of meals and the fridge',
       'other': 'Recipes from a link',
     });
     return '$_temp0';
@@ -7111,4 +7111,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phPortion => 'How much did you eat?';
+
+  @override
+  String get ppTitle => 'Fridge photo';
+
+  @override
+  String get ppMenu => 'Photo of the fridge or pantry';
+
+  @override
+  String get ppMenuHint => 'Check what it finds before saving';
+
+  @override
+  String get ppStartTitle => 'Take a photo of your fridge or pantry';
+
+  @override
+  String get ppStartSub =>
+      'You get a list of what can be seen. Choose what to save, how many and where.';
+
+  @override
+  String get ppLooking => 'Looking at what’s there…';
+
+  @override
+  String get ppCantRead => 'Couldn’t read the photo';
+
+  @override
+  String get ppSaveError => 'Couldn’t save';
+
+  @override
+  String get ppReview => 'Check what was found';
+
+  @override
+  String get ppReviewSub =>
+      'Something may be missing or misnamed, and dates are approximate.';
+
+  @override
+  String get ppPlace => 'The photo is of the';
+
+  @override
+  String get ppNothing => 'No products were recognised. Add them by hand.';
+
+  @override
+  String get ppAddRow => 'Add product';
+
+  @override
+  String get ppChangeZone => 'Change where it’s kept';
+
+  @override
+  String get ppChangeDate => 'Change the date';
+
+  @override
+  String get ppNoDate => 'No date';
+
+  @override
+  String get ppHave => 'Already at home';
+
+  @override
+  String get ppName => 'Product';
+
+  @override
+  String get ppLess => 'One less';
+
+  @override
+  String get ppMore => 'One more';
+
+  @override
+  String ppExpires(String date) {
+    return 'until $date';
+  }
+
+  @override
+  String ppBestBefore(String date) {
+    return 'frozen, until $date';
+  }
+
+  @override
+  String ppSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Save $count products at home',
+      one: 'Save 1 product at home',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ppAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products saved at home',
+      one: '1 product saved at home',
+    );
+    return '$_temp0';
+  }
 }
