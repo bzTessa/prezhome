@@ -10809,6 +10809,42 @@ abstract class AppLocalizations {
   /// **'Cómo se ve'**
   String get stSecLook;
 
+  /// No description provided for @cmDoneTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¡A comer!'**
+  String get cmDoneTitle;
+
+  /// No description provided for @cmDoneSub.
+  ///
+  /// In es, this message translates to:
+  /// **'{steps, plural, =1{1 paso} other{{steps} pasos}} en {minutes} min'**
+  String cmDoneSub(int steps, int minutes);
+
+  /// No description provided for @cmDoneSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntarlo y descontar de casa'**
+  String get cmDoneSave;
+
+  /// No description provided for @cmDoneLater.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora no'**
+  String get cmDoneLater;
+
+  /// No description provided for @cmFinish.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminar'**
+  String get cmFinish;
+
+  /// No description provided for @cmOf.
+  ///
+  /// In es, this message translates to:
+  /// **'de {total}'**
+  String cmOf(int total);
+
   /// No description provided for @swSaveWeek.
   ///
   /// In es, this message translates to:

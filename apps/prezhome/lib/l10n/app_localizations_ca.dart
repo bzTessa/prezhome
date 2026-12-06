@@ -7053,58 +7053,86 @@ class AppLocalizationsCa extends AppLocalizations {
   String get stSecLook => 'Com es veu';
 
   @override
-  String get swSaveWeek => 'Guardar esta semana';
+  String get cmDoneTitle => 'A taula!';
 
   @override
-  String get swSavedWeeks => 'Semanas guardadas';
-
-  @override
-  String swDefaultName(String date) {
-    return 'Semana del $date';
+  String cmDoneSub(int steps, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps passos',
+      one: '1 pas',
+    );
+    return '$_temp0 en $minutes min';
   }
 
   @override
-  String get swNameHint => 'Ej.: Semana de invierno';
+  String get cmDoneSave => 'Apuntar-ho i descomptar de casa';
+
+  @override
+  String get cmDoneLater => 'Ara no';
+
+  @override
+  String get cmFinish => 'Acabar';
+
+  @override
+  String cmOf(int total) {
+    return 'de $total';
+  }
+
+  @override
+  String get swSaveWeek => 'Desa aquesta setmana';
+
+  @override
+  String get swSavedWeeks => 'Setmanes desades';
+
+  @override
+  String swDefaultName(String date) {
+    return 'Setmana del $date';
+  }
+
+  @override
+  String get swNameHint => 'P. ex.: Setmana d\'hivern';
 
   @override
   String swSaved(String name) {
-    return '«$name» guardada. La tienes en ⋯ > Semanas guardadas.';
+    return '«$name» desada. La tens a ⋯ > Setmanes desades.';
   }
 
   @override
   String get swEmpty =>
-      'Aún no has guardado ninguna. Cuando una semana te guste, ⋯ > Guardar esta semana.';
+      'Encara no n\'has desat cap. Quan t\'agradi una setmana, ⋯ > Desa aquesta setmana.';
 
   @override
   String get swPickHint =>
-      'Toca una para ponerla en esta semana. Luego cambia a mano lo que quieras.';
+      'Toca\'n una per posar-la en aquesta setmana. Després canvia a mà el que vulguis.';
 
   @override
   String swMeals(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count comidas',
-      one: '1 comida',
+      other: '$count àpats',
+      one: '1 àpat',
     );
     return '$_temp0';
   }
 
   @override
   String swApplyTitle(String name) {
-    return 'Poner «$name»';
+    return 'Posar «$name»';
   }
 
   @override
   String get swApplyHint =>
-      'Esta semana ya tiene comidas. ¿Llenas solo los huecos o la sustituyes entera? Las comidas que se repiten se quedan.';
+      'Aquesta setmana ja té àpats. Omples només els buits o la substitueixes sencera? Els àpats que es repeteixen es queden.';
 
   @override
-  String get swFillEmpty => 'Solo huecos';
+  String get swFillEmpty => 'Només buits';
 
   @override
-  String get swReplace => 'Sustituir';
+  String get swReplace => 'Substituir';
 
   @override
-  String get swNothingToAdd => 'No había huecos libres para esa semana.';
+  String get swNothingToAdd => 'No hi havia buits lliures en aquesta setmana.';
 }

@@ -7052,6 +7052,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stSecLook => 'Cómo se ve';
 
   @override
+  String get cmDoneTitle => '¡A comer!';
+
+  @override
+  String cmDoneSub(int steps, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps pasos',
+      one: '1 paso',
+    );
+    return '$_temp0 en $minutes min';
+  }
+
+  @override
+  String get cmDoneSave => 'Apuntarlo y descontar de casa';
+
+  @override
+  String get cmDoneLater => 'Ahora no';
+
+  @override
+  String get cmFinish => 'Terminar';
+
+  @override
+  String cmOf(int total) {
+    return 'de $total';
+  }
+
+  @override
   String get swSaveWeek => 'Guardar esta semana';
 
   @override

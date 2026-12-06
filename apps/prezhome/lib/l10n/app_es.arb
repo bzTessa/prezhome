@@ -4464,6 +4464,29 @@
   "hhSecPrices": "Precios",
   "stSecForYou": "Para ti",
   "stSecLook": "Cómo se ve",
+  "cmDoneTitle": "¡A comer!",
+  "cmDoneSub": "{steps, plural, =1{1 paso} other{{steps} pasos}} en {minutes} min",
+  "@cmDoneSub": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "cmDoneSave": "Apuntarlo y descontar de casa",
+  "cmDoneLater": "Ahora no",
+  "cmFinish": "Terminar",
+  "cmOf": "de {total}",
+  "@cmOf": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "swSaveWeek": "Guardar esta semana",
   "swSavedWeeks": "Semanas guardadas",
   "swDefaultName": "Semana del {date}",
