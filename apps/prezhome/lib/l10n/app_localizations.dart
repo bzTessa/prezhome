@@ -83,8 +83,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -92,9 +91,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -10431,6 +10428,96 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'¡Semana completa! Mira tu colección.'**
   String get hwComplete;
+
+  /// No description provided for @aisleFruitVeg.
+  ///
+  /// In es, this message translates to:
+  /// **'Frutas y Verduras'**
+  String get aisleFruitVeg;
+
+  /// No description provided for @aisleMeatFish.
+  ///
+  /// In es, this message translates to:
+  /// **'Carnes y Pescados'**
+  String get aisleMeatFish;
+
+  /// No description provided for @aisleDairy.
+  ///
+  /// In es, this message translates to:
+  /// **'Lácteos'**
+  String get aisleDairy;
+
+  /// No description provided for @aisleReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Platos preparados'**
+  String get aisleReady;
+
+  /// No description provided for @aisleBakery.
+  ///
+  /// In es, this message translates to:
+  /// **'Panadería'**
+  String get aisleBakery;
+
+  /// No description provided for @aisleFrozen.
+  ///
+  /// In es, this message translates to:
+  /// **'Congelados'**
+  String get aisleFrozen;
+
+  /// No description provided for @aisleTins.
+  ///
+  /// In es, this message translates to:
+  /// **'Conservas'**
+  String get aisleTins;
+
+  /// No description provided for @aislePastaCereal.
+  ///
+  /// In es, this message translates to:
+  /// **'Pastas y Cereales'**
+  String get aislePastaCereal;
+
+  /// No description provided for @aisleSweets.
+  ///
+  /// In es, this message translates to:
+  /// **'Dulces y snacks'**
+  String get aisleSweets;
+
+  /// No description provided for @aisleDrinks.
+  ///
+  /// In es, this message translates to:
+  /// **'Bebidas'**
+  String get aisleDrinks;
+
+  /// No description provided for @aisleHygiene.
+  ///
+  /// In es, this message translates to:
+  /// **'Higiene'**
+  String get aisleHygiene;
+
+  /// No description provided for @aisleCleaning.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpieza y Hogar'**
+  String get aisleCleaning;
+
+  /// No description provided for @aisleSpices.
+  ///
+  /// In es, this message translates to:
+  /// **'Condimentos'**
+  String get aisleSpices;
+
+  /// No description provided for @aisleOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin categorizar'**
+  String get aisleOther;
+
+  /// No description provided for @zoneItemCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 producto} other{{count} productos}}'**
+  String zoneItemCount(int count);
 }
 
 class _AppLocalizationsDelegate

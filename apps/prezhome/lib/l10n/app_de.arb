@@ -1700,5 +1700,20 @@
   "hwDaysDone": "{n} von 7",
   "hwTodayDone": "Heute zählt schon. 6 Tage machen die Woche voll.",
   "hwTodayPending": "Hake heute eine Aufgabe ab oder trage eine Mahlzeit ein.",
-  "hwComplete": "Woche geschafft! Schau in deine Sammlung."
+  "hwComplete": "Woche geschafft! Schau in deine Sammlung.",
+  "aisleFruitVeg": "Obst und Gemüse",
+  "aisleMeatFish": "Fleisch und Fisch",
+  "aisleDairy": "Milchprodukte",
+  "aisleReady": "Fertiggerichte",
+  "aisleBakery": "Backwaren",
+  "aisleFrozen": "Tiefkühlware",
+  "aisleTins": "Konserven",
+  "aislePastaCereal": "Nudeln und Getreide",
+  "aisleSweets": "Süßes und Snacks",
+  "aisleDrinks": "Getränke",
+  "aisleHygiene": "Körperpflege",
+  "aisleCleaning": "Putzen und Haushalt",
+  "aisleSpices": "Gewürze",
+  "aisleOther": "Ohne Kategorie",
+  "zoneItemCount": "{count, plural, =1{1 Artikel} other{{count} Artikel}}"
 }

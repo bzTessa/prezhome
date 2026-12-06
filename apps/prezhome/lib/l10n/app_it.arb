@@ -1700,5 +1700,20 @@
   "hwDaysDone": "{n} su 7",
   "hwTodayDone": "Oggi conta. Con 6 giorni la settimana è completa.",
   "hwTodayPending": "Spunta un'attività o annota un pasto oggi.",
-  "hwComplete": "Settimana completa! Guarda la tua collezione."
+  "hwComplete": "Settimana completa! Guarda la tua collezione.",
+  "aisleFruitVeg": "Frutta e verdura",
+  "aisleMeatFish": "Carne e pesce",
+  "aisleDairy": "Latticini",
+  "aisleReady": "Piatti pronti",
+  "aisleBakery": "Panetteria",
+  "aisleFrozen": "Surgelati",
+  "aisleTins": "Conserve",
+  "aislePastaCereal": "Pasta e cereali",
+  "aisleSweets": "Dolci e snack",
+  "aisleDrinks": "Bevande",
+  "aisleHygiene": "Igiene",
+  "aisleCleaning": "Pulizia e casa",
+  "aisleSpices": "Condimenti",
+  "aisleOther": "Senza categoria",
+  "zoneItemCount": "{count, plural, =1{1 prodotto} other{{count} prodotti}}"
 }

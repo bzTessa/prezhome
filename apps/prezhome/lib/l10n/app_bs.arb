@@ -1700,5 +1700,20 @@
   "hwDaysDone": "{n} od 7",
   "hwTodayDone": "Danas se računa. Sa 6 dana sedmica je puna.",
   "hwTodayPending": "Označi zadatak ili zapiši obrok danas.",
-  "hwComplete": "Sedmica je puna! Pogledaj svoju kolekciju."
+  "hwComplete": "Sedmica je puna! Pogledaj svoju kolekciju.",
+  "aisleFruitVeg": "Voće i povrće",
+  "aisleMeatFish": "Meso i riba",
+  "aisleDairy": "Mliječni proizvodi",
+  "aisleReady": "Gotova jela",
+  "aisleBakery": "Pekara",
+  "aisleFrozen": "Smrznuto",
+  "aisleTins": "Konzerve",
+  "aislePastaCereal": "Tjestenina i žitarice",
+  "aisleSweets": "Slatkiši i grickalice",
+  "aisleDrinks": "Pića",
+  "aisleHygiene": "Higijena",
+  "aisleCleaning": "Čišćenje i dom",
+  "aisleSpices": "Začini",
+  "aisleOther": "Bez kategorije",
+  "zoneItemCount": "{count, plural, =1{1 proizvod} few{{count} proizvoda} other{{count} proizvoda}}"
 }

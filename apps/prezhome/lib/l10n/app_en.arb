@@ -1718,5 +1718,20 @@
   "hwDaysDone": "{n} of 7",
   "hwTodayDone": "Today counts. 6 days complete the week.",
   "hwTodayPending": "Tick a task or log a meal today.",
-  "hwComplete": "Week complete! Check your collection."
+  "hwComplete": "Week complete! Check your collection.",
+  "aisleFruitVeg": "Fruit and veg",
+  "aisleMeatFish": "Meat and fish",
+  "aisleDairy": "Dairy",
+  "aisleReady": "Ready meals",
+  "aisleBakery": "Bakery",
+  "aisleFrozen": "Frozen",
+  "aisleTins": "Tins and jars",
+  "aislePastaCereal": "Pasta and cereals",
+  "aisleSweets": "Sweets and snacks",
+  "aisleDrinks": "Drinks",
+  "aisleHygiene": "Personal care",
+  "aisleCleaning": "Cleaning and home",
+  "aisleSpices": "Spices and sauces",
+  "aisleOther": "Uncategorised",
+  "zoneItemCount": "{count, plural, =1{1 item} other{{count} items}}"
 }

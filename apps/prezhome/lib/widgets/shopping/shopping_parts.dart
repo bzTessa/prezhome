@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../theme/app_motion.dart';
 import '../../theme/app_theme.dart';
+import '../../utils/aisle_label.dart';
 import '../../utils/shopping_display.dart';
 import '../animations/animated_counter.dart';
 import '../animations/spring_value.dart';
@@ -623,7 +624,7 @@ class ShoppingAisleHeader extends StatelessWidget {
                   children: [
                     Flexible(
                       child: Text(
-                        title,
+                        aisleLabel(context, title),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

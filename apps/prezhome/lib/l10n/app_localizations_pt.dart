@@ -6812,4 +6812,57 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hwComplete => 'Semana completa! Vê a tua coleção.';
+
+  @override
+  String get aisleFruitVeg => 'Frutas e legumes';
+
+  @override
+  String get aisleMeatFish => 'Carne e peixe';
+
+  @override
+  String get aisleDairy => 'Laticínios';
+
+  @override
+  String get aisleReady => 'Pratos prontos';
+
+  @override
+  String get aisleBakery => 'Padaria';
+
+  @override
+  String get aisleFrozen => 'Congelados';
+
+  @override
+  String get aisleTins => 'Conservas';
+
+  @override
+  String get aislePastaCereal => 'Massas e cereais';
+
+  @override
+  String get aisleSweets => 'Doces e snacks';
+
+  @override
+  String get aisleDrinks => 'Bebidas';
+
+  @override
+  String get aisleHygiene => 'Higiene';
+
+  @override
+  String get aisleCleaning => 'Limpeza e casa';
+
+  @override
+  String get aisleSpices => 'Condimentos';
+
+  @override
+  String get aisleOther => 'Sem categoria';
+
+  @override
+  String zoneItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count produtos',
+      one: '1 produto',
+    );
+    return '$_temp0';
+  }
 }
