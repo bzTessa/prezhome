@@ -2406,19 +2406,8 @@ class _MaintCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: AppColors.card,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.build_outlined,
-                size: 20,
-                color: AppColors.woodDark,
-              ),
-            ),
+            // La caja de herramientas dibujada (estilo cálido).
+            const _KindBadge(kind: TaskKind.mantenimiento, size: 52),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(
