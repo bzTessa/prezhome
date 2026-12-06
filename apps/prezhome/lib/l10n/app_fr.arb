@@ -1728,5 +1728,18 @@
   "hhSecNumbers": "Vos chiffres",
   "hhSecPrices": "Prix",
   "stSecForYou": "Pour vous",
-  "stSecLook": "Apparence"
+  "stSecLook": "Apparence",
+  "swSaveWeek": "Enregistrer cette semaine",
+  "swSavedWeeks": "Semaines enregistrées",
+  "swDefaultName": "Semaine du {date}",
+  "swNameHint": "Ex. : Semaine d'hiver",
+  "swSaved": "« {name} » enregistrée. Dans ⋯ > Semaines enregistrées.",
+  "swEmpty": "Aucune pour l'instant. Quand une semaine te plaît : ⋯ > Enregistrer cette semaine.",
+  "swPickHint": "Touche-en une pour la mettre cette semaine. Ensuite, change ce que tu veux à la main.",
+  "swMeals": "{count, plural, =1{1 repas} other{{count} repas}}",
+  "swApplyTitle": "Utiliser « {name} »",
+  "swApplyHint": "Cette semaine a déjà des repas. Remplir seulement les trous ou tout remplacer ? Les repas répétés restent.",
+  "swFillEmpty": "Seulement les trous",
+  "swReplace": "Remplacer",
+  "swNothingToAdd": "Il n'y avait pas de place libre cette semaine."
 }

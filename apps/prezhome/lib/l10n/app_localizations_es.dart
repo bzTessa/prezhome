@@ -7050,4 +7050,60 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stSecLook => 'Cómo se ve';
+
+  @override
+  String get swSaveWeek => 'Guardar esta semana';
+
+  @override
+  String get swSavedWeeks => 'Semanas guardadas';
+
+  @override
+  String swDefaultName(String date) {
+    return 'Semana del $date';
+  }
+
+  @override
+  String get swNameHint => 'Ej.: Semana de invierno';
+
+  @override
+  String swSaved(String name) {
+    return '«$name» guardada. La tienes en ⋯ > Semanas guardadas.';
+  }
+
+  @override
+  String get swEmpty =>
+      'Aún no has guardado ninguna. Cuando una semana te guste, ⋯ > Guardar esta semana.';
+
+  @override
+  String get swPickHint =>
+      'Toca una para ponerla en esta semana. Luego cambia a mano lo que quieras.';
+
+  @override
+  String swMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comidas',
+      one: '1 comida',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String swApplyTitle(String name) {
+    return 'Poner «$name»';
+  }
+
+  @override
+  String get swApplyHint =>
+      'Esta semana ya tiene comidas. ¿Llenas solo los huecos o la sustituyes entera? Las comidas que se repiten se quedan.';
+
+  @override
+  String get swFillEmpty => 'Solo huecos';
+
+  @override
+  String get swReplace => 'Sustituir';
+
+  @override
+  String get swNothingToAdd => 'No había huecos libres para esa semana.';
 }

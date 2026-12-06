@@ -1728,5 +1728,18 @@
   "hhSecNumbers": "Vaši brojevi",
   "hhSecPrices": "Cijene",
   "stSecForYou": "Za tebe",
-  "stSecLook": "Izgled"
+  "stSecLook": "Izgled",
+  "swSaveWeek": "Sačuvaj ovu sedmicu",
+  "swSavedWeeks": "Sačuvane sedmice",
+  "swDefaultName": "Sedmica od {date}",
+  "swNameHint": "Npr. Zimska sedmica",
+  "swSaved": "„{name}“ sačuvana. Nalazi se u ⋯ > Sačuvane sedmice.",
+  "swEmpty": "Još nijedna. Kad ti se sedmica svidi: ⋯ > Sačuvaj ovu sedmicu.",
+  "swPickHint": "Dodirni jednu da je staviš u ovu sedmicu. Zatim ručno promijeni šta želiš.",
+  "swMeals": "{count, plural, =1{1 obrok} other{{count} obroka}}",
+  "swApplyTitle": "Stavi „{name}“",
+  "swApplyHint": "Ova sedmica već ima obroke. Popuniti samo praznine ili zamijeniti sve? Obroci koji se ponavljaju ostaju.",
+  "swFillEmpty": "Samo praznine",
+  "swReplace": "Zamijeni",
+  "swNothingToAdd": "Nije bilo slobodnih mjesta za tu sedmicu."
 }

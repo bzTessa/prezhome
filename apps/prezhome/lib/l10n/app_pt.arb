@@ -1728,5 +1728,18 @@
   "hhSecNumbers": "Os vossos números",
   "hhSecPrices": "Preços",
   "stSecForYou": "Para ti",
-  "stSecLook": "Aspeto"
+  "stSecLook": "Aspeto",
+  "swSaveWeek": "Guardar esta semana",
+  "swSavedWeeks": "Semanas guardadas",
+  "swDefaultName": "Semana de {date}",
+  "swNameHint": "Ex.: Semana de inverno",
+  "swSaved": "«{name}» guardada. Está em ⋯ > Semanas guardadas.",
+  "swEmpty": "Ainda não guardaste nenhuma. Quando gostares de uma semana: ⋯ > Guardar esta semana.",
+  "swPickHint": "Toca numa para a pôr nesta semana. Depois muda à mão o que quiseres.",
+  "swMeals": "{count, plural, =1{1 refeição} other{{count} refeições}}",
+  "swApplyTitle": "Pôr «{name}»",
+  "swApplyHint": "Esta semana já tem refeições. Preenches só os espaços vazios ou substituis tudo? As refeições que se repetem ficam.",
+  "swFillEmpty": "Só os vazios",
+  "swReplace": "Substituir",
+  "swNothingToAdd": "Não havia espaços livres nessa semana."
 }

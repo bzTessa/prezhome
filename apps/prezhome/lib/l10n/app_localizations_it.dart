@@ -7047,4 +7047,60 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stSecLook => 'Aspetto';
+
+  @override
+  String get swSaveWeek => 'Salva questa settimana';
+
+  @override
+  String get swSavedWeeks => 'Settimane salvate';
+
+  @override
+  String swDefaultName(String date) {
+    return 'Settimana del $date';
+  }
+
+  @override
+  String get swNameHint => 'Es.: Settimana invernale';
+
+  @override
+  String swSaved(String name) {
+    return '«$name» salvata. La trovi in ⋯ > Settimane salvate.';
+  }
+
+  @override
+  String get swEmpty =>
+      'Nessuna ancora. Quando una settimana ti piace: ⋯ > Salva questa settimana.';
+
+  @override
+  String get swPickHint =>
+      'Toccane una per metterla in questa settimana. Poi cambia a mano quello che vuoi.';
+
+  @override
+  String swMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pasti',
+      one: '1 pasto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String swApplyTitle(String name) {
+    return 'Usa «$name»';
+  }
+
+  @override
+  String get swApplyHint =>
+      'Questa settimana ha già dei pasti. Riempire solo i vuoti o sostituirla tutta? I pasti ripetuti restano.';
+
+  @override
+  String get swFillEmpty => 'Solo i vuoti';
+
+  @override
+  String get swReplace => 'Sostituisci';
+
+  @override
+  String get swNothingToAdd => 'Non c\'erano posti liberi in quella settimana.';
 }
