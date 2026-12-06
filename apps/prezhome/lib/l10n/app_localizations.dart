@@ -10219,6 +10219,30 @@ abstract class AppLocalizations {
   /// **'Ver en Maps'**
   String get lsOpenMaps;
 
+  /// No description provided for @lsPhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto de la tienda'**
+  String get lsPhoto;
+
+  /// No description provided for @lsPhotoAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir foto'**
+  String get lsPhotoAdd;
+
+  /// No description provided for @lsPhotoChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar foto'**
+  String get lsPhotoChange;
+
+  /// No description provided for @lsPhotoRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar foto'**
+  String get lsPhotoRemove;
+
   /// No description provided for @lsShared.
   ///
   /// In es, this message translates to:

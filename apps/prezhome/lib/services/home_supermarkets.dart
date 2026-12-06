@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../models/supermarket.dart';
 import '../utils/pantry_ideas.dart';
+import 'local_stores.dart';
 
 /// Supermercados del hogar (`homes.supermarkets`). El PRIMERO de la lista es
 /// el súper principal: el que usan la IA al generar recetas, "Descubrir" y
@@ -37,6 +41,10 @@ class HomeSupermarkets {
           ? raw.map((e) => e.toString()).where((k) => k.isNotEmpty).toList()
           : <String>[];
       lastKeys = keys;
+      // Fotos de las tiendas propias para sus insignias, sin esperar.
+      if (keys.any(Supermarket.isOwnKey)) {
+        unawaited(LocalStoresService(_client).list(homeId));
+      }
       return (homeId: homeId, keys: keys);
     } catch (_) {
       return (homeId: null, keys: const <String>[]);

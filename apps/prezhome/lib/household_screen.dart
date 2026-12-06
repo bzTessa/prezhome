@@ -38,6 +38,7 @@ import 'utils/aisle_label.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/list_skeleton.dart';
 import 'widgets/segmented_pill.dart';
+import 'widgets/supermarket_badge.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'widgets/settings_parts.dart';
 
@@ -150,6 +151,9 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
         : <String>[];
 
     final people = await HomePeople(_client).load(homeId);
+    if (supermarkets.any(Supermarket.isOwnKey)) {
+      await LocalStoresService(_client).list(homeId);
+    }
 
     // Aparte: si la migración 0104 aún no está, no rompe la pantalla.
     var sharePrices = true;
@@ -1306,10 +1310,9 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                 ))
                   if (Supermarket.isOwnKey(k))
                     ActionChip(
-                      avatar: Icon(
-                        Icons.storefront_outlined,
-                        size: 16,
-                        color: AppColors.sage,
+                      avatar: SupermarketBadge(
+                        supermarket: Supermarket.byKey(k)!,
+                        size: 20,
                       ),
                       label: Text(Supermarket.labelFor(k)),
                       onPressed: () => _openLocalStore(data, k),
@@ -1755,7 +1758,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
       (s) => s.name == name,
       orElse: () => LocalStore(name: name),
     );
-    final res = await showLocalStoreSheet(context, store);
+    final res = await showLocalStoreSheet(context, store, homeId: homeId);
     if (res == null || !mounted) return;
     try {
       switch (res) {

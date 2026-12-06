@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/supermarket.dart';
@@ -15,6 +16,7 @@ class LocalStore {
     this.lat,
     this.lon,
     this.shared = true,
+    this.photoUrl,
   });
 
   final String? id;
@@ -26,6 +28,9 @@ class LocalStore {
   /// Visible para otros al buscar súpers cerca (solo nombre y sitio).
   final bool shared;
 
+  /// Foto opcional de la tienda (la sube el hogar) para su insignia.
+  final String? photoUrl;
+
   String get key => Supermarket.ownKey(name);
   bool get hasPlace => lat != null && lon != null;
 
@@ -36,6 +41,7 @@ class LocalStore {
     lat: (m['lat'] as num?)?.toDouble(),
     lon: (m['lon'] as num?)?.toDouble(),
     shared: m['shared'] as bool? ?? true,
+    photoUrl: m['photo_url'] as String?,
   );
 
   /// Enlace para abrir la tienda en el mapa del móvil.
@@ -53,14 +59,31 @@ class LocalStoresService {
 
   static const _table = 'local_stores';
 
+  /// Fotos de las tiendas propias del hogar por clave (`tienda:<Nombre>`),
+  /// para que [SupermarketBadge] las enseñe. Se rellena con [list] y [save].
+  static final photos = ValueNotifier<Map<String, String>>(const {});
+
+  static void _rememberPhoto(LocalStore s) {
+    final next = {...photos.value}..remove(s.key);
+    final url = s.photoUrl;
+    if (url != null && url.isNotEmpty) next[s.key] = url;
+    photos.value = next;
+  }
+
   /// Fichas de las tiendas propias del hogar.
   Future<List<LocalStore>> list(String homeId) async {
     try {
       final rows = await _client
           .from(_table)
-          .select('id, name, address, lat, lon, shared')
+          .select('id, name, address, lat, lon, shared, photo_url')
           .eq('home_id', homeId);
-      return [for (final r in rows) LocalStore.fromMap(r)];
+      final stores = [for (final r in rows) LocalStore.fromMap(r)];
+      photos.value = {
+        for (final st in stores)
+          if (st.photoUrl != null && st.photoUrl!.isNotEmpty)
+            st.key: st.photoUrl!,
+      };
+      return stores;
     } catch (_) {
       return const [];
     }
@@ -76,7 +99,9 @@ class LocalStoresService {
       'lat': s.lat,
       'lon': s.lon,
       'shared': s.shared,
+      'photo_url': s.photoUrl,
     }, onConflict: 'home_id,name');
+    _rememberPhoto(s);
   }
 
   Future<void> delete(String homeId, String name) async {

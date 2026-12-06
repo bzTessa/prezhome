@@ -6718,6 +6718,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lsOpenMaps => 'Ver en Maps';
 
   @override
+  String get lsPhoto => 'Foto de la tienda';
+
+  @override
+  String get lsPhotoAdd => 'Añadir foto';
+
+  @override
+  String get lsPhotoChange => 'Cambiar foto';
+
+  @override
+  String get lsPhotoRemove => 'Quitar foto';
+
+  @override
   String get lsShared => 'Que salga a quien busque súpers cerca';
 
   @override
