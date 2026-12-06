@@ -1716,5 +1716,6 @@
   "aisleSpices": "Začini",
   "aisleOther": "Bez kategorije",
   "zoneItemCount": "{count, plural, =1{1 proizvod} few{{count} proizvoda} other{{count} proizvoda}}",
-  "planStarterRecipes": "Počni s domaćim receptima"
+  "planStarterRecipes": "Počni s domaćim receptima",
+  "shopPlanEmpty": "Plan nema obroka za naredne dane. Napravi ga u Obroci i lista za kupovinu se sama popuni."
 }

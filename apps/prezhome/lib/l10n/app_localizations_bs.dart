@@ -6895,4 +6895,8 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get planStarterRecipes => 'Počni s domaćim receptima';
+
+  @override
+  String get shopPlanEmpty =>
+      'Plan nema obroka za naredne dane. Napravi ga u Obroci i lista za kupovinu se sama popuni.';
 }

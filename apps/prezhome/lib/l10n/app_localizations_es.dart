@@ -6989,4 +6989,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get planStarterRecipes => 'Empezar con recetas caseras';
+
+  @override
+  String get shopPlanEmpty =>
+      'El plan no tiene comidas para estos días. Hazlo en Comida y la compra sale sola.';
 }

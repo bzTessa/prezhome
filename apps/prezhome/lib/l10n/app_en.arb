@@ -1765,5 +1765,6 @@
   "thawRateGood": "Good, like freshly made",
   "thawRateBad": "So-so, better not freeze it",
   "thawRateSaved": "Done: {name} will go in the fridge.",
-  "planStarterRecipes": "Start with home-cooked recipes"
+  "planStarterRecipes": "Start with home-cooked recipes",
+  "shopPlanEmpty": "Your plan has no meals for the coming days. Make one in Meals and the shopping list fills itself."
 }

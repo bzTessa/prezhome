@@ -1874,9 +1874,24 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   }
 
   /// Lunes de esta semana (igual que meal_plan_screen.dart).
-  DateTime get _weekStart {
+  /// La compra sale de hoy y los 7 días siguientes, no de la semana en
+  /// curso: el domingo se compra para la semana que viene, no para lo que
+  /// ya se comió.
+  DateTime get _today {
     final now = DateTime.now();
-    return DateTime(now.year, now.month, now.day - (now.weekday - 1));
+    return DateTime(now.year, now.month, now.day);
+  }
+
+  Future<bool> _planHasMeals(String homeId) async {
+    String day(DateTime d) => d.toIso8601String().split('T').first;
+    final rows = await _client
+        .from('meal_plan_entries')
+        .select('id')
+        .eq('home_id', homeId)
+        .gte('plan_date', day(_today))
+        .lt('plan_date', day(_today.add(const Duration(days: 7))))
+        .limit(1);
+    return (rows as List).isNotEmpty;
   }
 
   /// Devuelve el id de la categoría del hogar cuyo nombre coincide (ignorando
@@ -1899,16 +1914,20 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       final service = PlanShoppingService(_client);
       final added = await service.syncFromPlan(
         homeId: homeId,
-        from: _weekStart,
-        to: _weekStart.add(const Duration(days: 7)),
+        from: _today,
+        to: _today.add(const Duration(days: 7)),
         listId: _activeListId,
       );
+      // Sin nada que añadir: o ya está todo en casa, o el plan está vacío.
+      final planEmpty = added.isEmpty && !await _planHasMeals(homeId);
       await _reload();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            added.isEmpty
+            planEmpty
+                ? context.l.shopPlanEmpty
+                : added.isEmpty
                 ? context.l.shopPlanAllAtHome
                 : context.l.shopAddedFromPlan(added.length),
           ),

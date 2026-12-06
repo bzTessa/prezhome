@@ -4433,5 +4433,6 @@
       }
     }
   },
-  "planStarterRecipes": "Empezar con recetas caseras"
+  "planStarterRecipes": "Empezar con recetas caseras",
+  "shopPlanEmpty": "El plan no tiene comidas para estos días. Hazlo en Comida y la compra sale sola."
 }

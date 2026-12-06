@@ -1716,5 +1716,6 @@
   "aisleSpices": "Condimenti",
   "aisleOther": "Senza categoria",
   "zoneItemCount": "{count, plural, =1{1 prodotto} other{{count} prodotti}}",
-  "planStarterRecipes": "Inizia con ricette casalinghe"
+  "planStarterRecipes": "Inizia con ricette casalinghe",
+  "shopPlanEmpty": "Il piano non ha pasti per i prossimi giorni. Crealo in Pasti e la lista della spesa si riempie da sola."
 }
