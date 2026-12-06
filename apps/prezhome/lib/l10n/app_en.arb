@@ -1713,5 +1713,20 @@
   "stkCartLeftHint": "They may be on it under another name.",
   "stkCartLeftDrop": "Already on it",
   "stkCartLeftSave": "Save them too",
-  "stkCartLeftKeep": "Leave them"
+  "stkCartLeftKeep": "Leave them",
+  "aisleFruitVeg": "Fruit and veg",
+  "aisleMeatFish": "Meat and fish",
+  "aisleDairy": "Dairy",
+  "aisleReady": "Ready meals",
+  "aisleBakery": "Bakery",
+  "aisleFrozen": "Frozen",
+  "aisleTins": "Tins and jars",
+  "aislePastaCereal": "Pasta and cereals",
+  "aisleSweets": "Sweets and snacks",
+  "aisleDrinks": "Drinks",
+  "aisleHygiene": "Personal care",
+  "aisleCleaning": "Cleaning and home",
+  "aisleSpices": "Spices and sauces",
+  "aisleOther": "Uncategorised",
+  "zoneItemCount": "{count, plural, =1{1 item} other{{count} items}}"
 }

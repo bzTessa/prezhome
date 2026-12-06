@@ -6784,4 +6784,57 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stkCartLeftKeep => 'Lassen';
+
+  @override
+  String get aisleFruitVeg => 'Obst und Gemüse';
+
+  @override
+  String get aisleMeatFish => 'Fleisch und Fisch';
+
+  @override
+  String get aisleDairy => 'Milchprodukte';
+
+  @override
+  String get aisleReady => 'Fertiggerichte';
+
+  @override
+  String get aisleBakery => 'Backwaren';
+
+  @override
+  String get aisleFrozen => 'Tiefkühlware';
+
+  @override
+  String get aisleTins => 'Konserven';
+
+  @override
+  String get aislePastaCereal => 'Nudeln und Getreide';
+
+  @override
+  String get aisleSweets => 'Süßes und Snacks';
+
+  @override
+  String get aisleDrinks => 'Getränke';
+
+  @override
+  String get aisleHygiene => 'Körperpflege';
+
+  @override
+  String get aisleCleaning => 'Putzen und Haushalt';
+
+  @override
+  String get aisleSpices => 'Gewürze';
+
+  @override
+  String get aisleOther => 'Ohne Kategorie';
+
+  @override
+  String zoneItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel',
+      one: '1 Artikel',
+    );
+    return '$_temp0';
+  }
 }

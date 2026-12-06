@@ -1695,5 +1695,20 @@
   "stkCartLeftHint": "Možda su na računu pod drugim imenom.",
   "stkCartLeftDrop": "Već su na računu",
   "stkCartLeftSave": "Spremi i njih",
-  "stkCartLeftKeep": "Ostavi"
+  "stkCartLeftKeep": "Ostavi",
+  "aisleFruitVeg": "Voće i povrće",
+  "aisleMeatFish": "Meso i riba",
+  "aisleDairy": "Mliječni proizvodi",
+  "aisleReady": "Gotova jela",
+  "aisleBakery": "Pekara",
+  "aisleFrozen": "Smrznuto",
+  "aisleTins": "Konzerve",
+  "aislePastaCereal": "Tjestenina i žitarice",
+  "aisleSweets": "Slatkiši i grickalice",
+  "aisleDrinks": "Pića",
+  "aisleHygiene": "Higijena",
+  "aisleCleaning": "Čišćenje i dom",
+  "aisleSpices": "Začini",
+  "aisleOther": "Bez kategorije",
+  "zoneItemCount": "{count, plural, =1{1 proizvod} few{{count} proizvoda} other{{count} proizvoda}}"
 }

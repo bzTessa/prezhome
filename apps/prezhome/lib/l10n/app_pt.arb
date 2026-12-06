@@ -1695,5 +1695,20 @@
   "stkCartLeftHint": "Talvez venham com outro nome.",
   "stkCartLeftDrop": "Já vinham no talão",
   "stkCartLeftSave": "Guardá-los também",
-  "stkCartLeftKeep": "Deixá-los"
+  "stkCartLeftKeep": "Deixá-los",
+  "aisleFruitVeg": "Frutas e legumes",
+  "aisleMeatFish": "Carne e peixe",
+  "aisleDairy": "Laticínios",
+  "aisleReady": "Pratos prontos",
+  "aisleBakery": "Padaria",
+  "aisleFrozen": "Congelados",
+  "aisleTins": "Conservas",
+  "aislePastaCereal": "Massas e cereais",
+  "aisleSweets": "Doces e snacks",
+  "aisleDrinks": "Bebidas",
+  "aisleHygiene": "Higiene",
+  "aisleCleaning": "Limpeza e casa",
+  "aisleSpices": "Condimentos",
+  "aisleOther": "Sem categoria",
+  "zoneItemCount": "{count, plural, =1{1 produto} other{{count} produtos}}"
 }
