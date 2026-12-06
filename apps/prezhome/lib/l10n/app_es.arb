@@ -3292,7 +3292,7 @@
   },
   "winsEmpty": "Cuando uses la despensa, el plan y las tareas, aquí verás lo que llevas este mes.",
   "proHeadline": "Más ayuda para lo que más tiempo te quita",
-  "proHeadlineSub": "Lee más tiques, saca más recetas de enlaces y fotos y te propone más ideas cada mes. Una suscripción vale para todo el hogar.",
+  "proHeadlineSub": "Lee más tickets, saca más recetas de enlaces y fotos y te propone más ideas cada mes. Una suscripción vale para todo el hogar.",
   "pantryShelf": "{shelf, select, preparados{Platos y preparados} verduraFruta{Verdura y fruta} carnePescado{Carne y pescado} lacteos{Lácteos y huevos} bebidas{Bebidas} panCereales{Pan, pasta y arroz} conservas{Conservas} dulces{Dulces y picoteo} otros{Otros} other{{shelf}}}",
   "@pantryShelf": {
     "placeholders": {
@@ -4529,6 +4529,125 @@
     }
   },
   "phPortion": "¿Cuánto te has comido?",
+  "recAutoName": "{key, select, winter{De invierno} summer{De verano} spoon{De cuchara} beef{Con ternera} chicken{Con pollo} pork{Con cerdo} fish{Pescado y marisco} legumes{Legumbres} pasta{Pasta} rice{Arroces} oven{Al horno} airfryer{En freidora de aire} other{Otras}}",
+  "@recAutoName": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "recAutoTag": "Automática",
+  "recYourBook": "Tu recetario",
+  "recOrganize": "Organizar",
+  "recOrganizeTitle": "Organizar recetario",
+  "recOrganizeHint": "Arrastra para cambiar el orden y oculta lo que no uses. Es igual para toda tu casa.",
+  "recOrganizeAutoHint": "Las automáticas las rellena la app sola con tus recetas. Si quieres elegir tú cuáles van, conviértela en tuya desde su menú.",
+  "recSecOwnSub": "{count, plural, =1{1 receta} other{{count} recetas}} · tuya",
+  "@recSecOwnSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recSecAutoSub": "Automática · {count, plural, =1{1 receta} other{{count} recetas}}",
+  "@recSecAutoSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recSecOutOfSeason": "Automática · fuera de temporada",
+  "recSuggestText": "Tienes {count} recetas que encajan en «{name}». ¿Las juntamos en una sección tuya?",
+  "@recSuggestText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recSuggestCreate": "Crear sección",
+  "recSuggestLater": "Ahora no",
+  "recNewSection": "Nueva sección",
+  "recSectionNameHint": "Recetas de la abuela, Cocidos…",
+  "recSectionName": "Nombre de la sección",
+  "recSaveIn": "Guardar en…",
+  "recSaveInHint": "Puede estar en varias a la vez.",
+  "recSaveInNone": "Aún no tienes secciones tuyas. Crea la primera, por ejemplo «Recetas de la abuela».",
+  "recAlsoAuto": "Ya sale sola en: {names}.",
+  "@recAlsoAuto": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "recDone": "Hecho",
+  "recSecRename": "Cambiar nombre",
+  "recSecAddRecipes": "Añadir recetas",
+  "recSecPlan": "Planificar con estas",
+  "recSecMakeOwn": "Hacerla mía",
+  "recSecHide": "Ocultar sección",
+  "recSecDelete": "Borrar sección",
+  "recSecDeleteConfirm": "¿Borrar la sección «{name}»? Las recetas no se borran.",
+  "@recSecDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recSecRemoveFrom": "Quitar de «{name}»",
+  "@recSecRemoveFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recSecEmpty": "Aún no tiene recetas. Añádelas aquí o desde cada receta con «Guardar en…».",
+  "recPickTitle": "Añadir a «{name}»",
+  "@recPickTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recPickSave": "{count, plural, =0{Guardar} =1{Guardar 1 receta} other{Guardar {count} recetas}}",
+  "@recPickSave": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recPlanFocusTitle": "¿Rehacer el plan dando prioridad a «{name}»?",
+  "@recPlanFocusTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recPlanFocusBody": "Eliges para cuánto tiempo y el plan tira sobre todo de estas recetas. Los huecos que no cubran se rellenan con el resto.",
+  "recPlanFocusGo": "Elegir fechas",
+  "planFocusOn": "Con prioridad para «{name}»",
+  "@planFocusOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recShowSection": "Mostrar",
+  "recHideSection": "Ocultar",
+  "recSecMenu": "Opciones de la sección",
   "ppTitle": "Foto de la nevera",
   "ppMenu": "Foto de la nevera o la despensa",
   "ppMenuHint": "Revisas lo que sale antes de guardarlo",

@@ -8035,7 +8035,7 @@ abstract class AppLocalizations {
   /// No description provided for @proHeadlineSub.
   ///
   /// In es, this message translates to:
-  /// **'Lee más tiques, saca más recetas de enlaces y fotos y te propone más ideas cada mes. Una suscripción vale para todo el hogar.'**
+  /// **'Lee más tickets, saca más recetas de enlaces y fotos y te propone más ideas cada mes. Una suscripción vale para todo el hogar.'**
   String get proHeadlineSub;
 
   /// No description provided for @pantryShelf.
@@ -10928,6 +10928,240 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'¿Cuánto te has comido?'**
   String get phPortion;
+
+  /// No description provided for @recAutoName.
+  ///
+  /// In es, this message translates to:
+  /// **'{key, select, winter{De invierno} summer{De verano} spoon{De cuchara} beef{Con ternera} chicken{Con pollo} pork{Con cerdo} fish{Pescado y marisco} legumes{Legumbres} pasta{Pasta} rice{Arroces} oven{Al horno} airfryer{En freidora de aire} other{Otras}}'**
+  String recAutoName(String key);
+
+  /// No description provided for @recAutoTag.
+  ///
+  /// In es, this message translates to:
+  /// **'Automática'**
+  String get recAutoTag;
+
+  /// No description provided for @recYourBook.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu recetario'**
+  String get recYourBook;
+
+  /// No description provided for @recOrganize.
+  ///
+  /// In es, this message translates to:
+  /// **'Organizar'**
+  String get recOrganize;
+
+  /// No description provided for @recOrganizeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Organizar recetario'**
+  String get recOrganizeTitle;
+
+  /// No description provided for @recOrganizeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Arrastra para cambiar el orden y oculta lo que no uses. Es igual para toda tu casa.'**
+  String get recOrganizeHint;
+
+  /// No description provided for @recOrganizeAutoHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Las automáticas las rellena la app sola con tus recetas. Si quieres elegir tú cuáles van, conviértela en tuya desde su menú.'**
+  String get recOrganizeAutoHint;
+
+  /// No description provided for @recSecOwnSub.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 receta} other{{count} recetas}} · tuya'**
+  String recSecOwnSub(int count);
+
+  /// No description provided for @recSecAutoSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Automática · {count, plural, =1{1 receta} other{{count} recetas}}'**
+  String recSecAutoSub(int count);
+
+  /// No description provided for @recSecOutOfSeason.
+  ///
+  /// In es, this message translates to:
+  /// **'Automática · fuera de temporada'**
+  String get recSecOutOfSeason;
+
+  /// No description provided for @recSuggestText.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes {count} recetas que encajan en «{name}». ¿Las juntamos en una sección tuya?'**
+  String recSuggestText(int count, String name);
+
+  /// No description provided for @recSuggestCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear sección'**
+  String get recSuggestCreate;
+
+  /// No description provided for @recSuggestLater.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora no'**
+  String get recSuggestLater;
+
+  /// No description provided for @recNewSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva sección'**
+  String get recNewSection;
+
+  /// No description provided for @recSectionNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Recetas de la abuela, Cocidos…'**
+  String get recSectionNameHint;
+
+  /// No description provided for @recSectionName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la sección'**
+  String get recSectionName;
+
+  /// No description provided for @recSaveIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar en…'**
+  String get recSaveIn;
+
+  /// No description provided for @recSaveInHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Puede estar en varias a la vez.'**
+  String get recSaveInHint;
+
+  /// No description provided for @recSaveInNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes secciones tuyas. Crea la primera, por ejemplo «Recetas de la abuela».'**
+  String get recSaveInNone;
+
+  /// No description provided for @recAlsoAuto.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya sale sola en: {names}.'**
+  String recAlsoAuto(String names);
+
+  /// No description provided for @recDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecho'**
+  String get recDone;
+
+  /// No description provided for @recSecRename.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar nombre'**
+  String get recSecRename;
+
+  /// No description provided for @recSecAddRecipes.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir recetas'**
+  String get recSecAddRecipes;
+
+  /// No description provided for @recSecPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Planificar con estas'**
+  String get recSecPlan;
+
+  /// No description provided for @recSecMakeOwn.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacerla mía'**
+  String get recSecMakeOwn;
+
+  /// No description provided for @recSecHide.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar sección'**
+  String get recSecHide;
+
+  /// No description provided for @recSecDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar sección'**
+  String get recSecDelete;
+
+  /// No description provided for @recSecDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar la sección «{name}»? Las recetas no se borran.'**
+  String recSecDeleteConfirm(String name);
+
+  /// No description provided for @recSecRemoveFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar de «{name}»'**
+  String recSecRemoveFrom(String name);
+
+  /// No description provided for @recSecEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tiene recetas. Añádelas aquí o desde cada receta con «Guardar en…».'**
+  String get recSecEmpty;
+
+  /// No description provided for @recPickTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir a «{name}»'**
+  String recPickTitle(String name);
+
+  /// No description provided for @recPickSave.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Guardar} =1{Guardar 1 receta} other{Guardar {count} recetas}}'**
+  String recPickSave(int count);
+
+  /// No description provided for @recPlanFocusTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Rehacer el plan dando prioridad a «{name}»?'**
+  String recPlanFocusTitle(String name);
+
+  /// No description provided for @recPlanFocusBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliges para cuánto tiempo y el plan tira sobre todo de estas recetas. Los huecos que no cubran se rellenan con el resto.'**
+  String get recPlanFocusBody;
+
+  /// No description provided for @recPlanFocusGo.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir fechas'**
+  String get recPlanFocusGo;
+
+  /// No description provided for @planFocusOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Con prioridad para «{name}»'**
+  String planFocusOn(String name);
+
+  /// No description provided for @recShowSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar'**
+  String get recShowSection;
+
+  /// No description provided for @recHideSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar'**
+  String get recHideSection;
+
+  /// No description provided for @recSecMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Opciones de la sección'**
+  String get recSecMenu;
 
   /// No description provided for @ppTitle.
   ///

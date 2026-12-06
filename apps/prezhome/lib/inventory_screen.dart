@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -840,10 +841,9 @@ class _InventoryScreenState extends State<InventoryScreen> {
               return const PantrySkeleton();
             }
             if (snapshot.hasError) {
-              return Center(
-                child: Text(
-                  friendlyError(snapshot.error, context.l.panLoadError),
-                ),
+              return ErrorView(
+                error: snapshot.error,
+                what: context.l.panLoadError,
               );
             }
 
@@ -2502,11 +2502,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
           builder: (ctx, snap) {
             if (!snap.hasData) {
               return snap.hasError
-                  ? Center(
-                      child: Text(
-                        friendlyError(snap.error, context.l.couldNotLoad),
-                      ),
-                    )
+                  ? ErrorView(error: snap.error, what: context.l.couldNotLoad)
                   : const ListSkeleton(rows: 5);
             }
             final list = snap.data!;
