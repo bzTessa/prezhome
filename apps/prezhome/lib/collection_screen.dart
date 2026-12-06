@@ -1,24 +1,25 @@
 import 'package:flutter/material.dart';
 
 import 'l10n/l10n.dart';
-import 'services/streak.dart';
+import 'services/house_week.dart';
 import 'theme/app_theme.dart';
 import 'widgets/cat_glow.dart';
 
-/// Mi colección: una ilustración por cada hito de la racha (3, 7, 14, 30 y
-/// 100 días). Las que aún no se han ganado salen en gris con lo que falta.
+/// Mi colección: una ilustración por cada hito de semanas de la casa
+/// completas (1, 2, 4, 8 y 16). Las que aún no se han ganado salen en gris
+/// con lo que falta.
 class CollectionScreen extends StatefulWidget {
   const CollectionScreen({super.key, this.best});
 
-  /// Mejor racha (tests). Si es null, se lee del móvil.
+  /// Semanas completas (tests). Si es null, se lee del móvil.
   final int? best;
 
   static const pieces = <(int, String)>[
-    (3, 'assets/images/miau_saludando.png'),
-    (7, 'assets/images/miau_cocinando.png'),
-    (14, 'assets/images/miau_comprando.png'),
-    (30, 'assets/images/miau_celebrando.png'),
-    (100, 'assets/images/miau_durmiendo.png'),
+    (1, 'assets/images/miau_saludando.png'),
+    (2, 'assets/images/miau_cocinando.png'),
+    (4, 'assets/images/miau_comprando.png'),
+    (8, 'assets/images/miau_celebrando.png'),
+    (16, 'assets/images/miau_durmiendo.png'),
   ];
 
   @override
@@ -32,7 +33,7 @@ class _CollectionScreenState extends State<CollectionScreen> {
   void initState() {
     super.initState();
     if (_best == null) {
-      Streak.best().then((b) {
+      HouseWeek.best().then((b) {
         if (mounted) setState(() => _best = b);
       });
     }

@@ -8957,25 +8957,25 @@ abstract class AppLocalizations {
   /// No description provided for @colIntro.
   ///
   /// In es, this message translates to:
-  /// **'Tienes {won} de {total}. Cada vez que tu racha llega a un hito, ganas una ilustración nueva.'**
+  /// **'Tienes {won} de {total}. Cada semana de la casa completa (6 de 7 días al día) os acerca a una ilustración nueva.'**
   String colIntro(int won, int total);
 
   /// No description provided for @colWon.
   ///
   /// In es, this message translates to:
-  /// **'Ganada a los {n} días de racha'**
+  /// **'Ganada con {n} semanas completas'**
   String colWon(int n);
 
   /// No description provided for @colLocked.
   ///
   /// In es, this message translates to:
-  /// **'A los {n} días de racha. Te faltan {left}.'**
+  /// **'Con {n} semanas completas. Os faltan {left}.'**
   String colLocked(int n, int left);
 
   /// No description provided for @colDays.
   ///
   /// In es, this message translates to:
-  /// **'{n} días'**
+  /// **'{n, plural, =1{1 semana} other{{n} semanas}}'**
   String colDays(int n);
 
   /// No description provided for @colWonShort.
@@ -8987,7 +8987,7 @@ abstract class AppLocalizations {
   /// No description provided for @colMissing.
   ///
   /// In es, this message translates to:
-  /// **'{n, plural, =1{Falta 1 día} other{Faltan {n} días}}'**
+  /// **'{n, plural, =1{Falta 1 semana} other{Faltan {n} semanas}}'**
   String colMissing(int n);
 
   /// No description provided for @wtTitle.
@@ -10398,6 +10398,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Dejarlos'**
   String get stkCartLeftKeep;
+
+  /// No description provided for @hwTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana de la casa'**
+  String get hwTitle;
+
+  /// No description provided for @hwDaysDone.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} de 7'**
+  String hwDaysDone(int n);
+
+  /// No description provided for @hwTodayDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy ya cuenta. Con 6 días se completa.'**
+  String get hwTodayDone;
+
+  /// No description provided for @hwTodayPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Tacha una tarea o apunta una comida hoy.'**
+  String get hwTodayPending;
+
+  /// No description provided for @hwComplete.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Semana completa! Mira tu colección.'**
+  String get hwComplete;
 
   /// No description provided for @aisleFruitVeg.
   ///

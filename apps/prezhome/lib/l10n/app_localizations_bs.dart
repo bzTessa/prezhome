@@ -5830,22 +5830,29 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String colIntro(int won, int total) {
-    return 'Imaš $won od $total. Svaki put kad niz dostigne cilj, dobiješ novu ilustraciju.';
+    return 'Imaš $won od $total. Svaka puna sedmica kuće (6 od 7 dana sređeno) vas približava novoj ilustraciji.';
   }
 
   @override
   String colWon(int n) {
-    return 'Osvojeno nakon $n dana niza';
+    return 'Osvojeno sa $n punih sedmica';
   }
 
   @override
   String colLocked(int n, int left) {
-    return 'Nakon $n dana niza. Još $left.';
+    return 'Sa $n punih sedmica. Fali još $left.';
   }
 
   @override
   String colDays(int n) {
-    return '$n dana';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sedmica',
+      few: '$n sedmice',
+      one: '1 sedmica',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -5853,7 +5860,13 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String colMissing(int n) {
-    return 'Još $n dana';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Fali $n sedmica',
+      one: 'Fali 1 sedmica',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -6686,6 +6699,23 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get stkCartLeftKeep => 'Ostavi';
+
+  @override
+  String get hwTitle => 'Sedmica kuće';
+
+  @override
+  String hwDaysDone(int n) {
+    return '$n od 7';
+  }
+
+  @override
+  String get hwTodayDone => 'Danas se računa. Sa 6 dana sedmica je puna.';
+
+  @override
+  String get hwTodayPending => 'Označi zadatak ili zapiši obrok danas.';
+
+  @override
+  String get hwComplete => 'Sedmica je puna! Pogledaj svoju kolekciju.';
 
   @override
   String get aisleFruitVeg => 'Voće i povrće';

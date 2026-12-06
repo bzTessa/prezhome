@@ -5,13 +5,22 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../collection_screen.dart';
 import '../l10n/l10n.dart';
+import '../services/house_week.dart';
 import '../services/streak.dart';
 import '../theme/app_theme.dart';
 import 'home/warm_today.dart';
 
 /// Tarjeta de la racha de "casa al día".
 class StreakCard extends StatefulWidget {
-  const StreakCard({super.key, this.loader, this.warmExtra = const []});
+  const StreakCard({
+    super.key,
+    this.loader,
+    this.weekLoader,
+    this.warmExtra = const [],
+  });
+
+  /// Cocina cálida: cargador de la semana de la casa (tests).
+  final Future<HouseWeek?> Function()? weekLoader;
 
   /// Cocina cálida: filas que van en la misma lista de papel que la racha
   /// (calorías, gasto del mes).
@@ -30,6 +39,10 @@ class StreakCardState extends State<StreakCard> {
   static Streak? _cached;
 
   late Streak? _streak = widget.loader == null ? _cached : null;
+
+  // Cocina cálida: en lugar de la racha, la semana de la casa.
+  static HouseWeek? _cachedWeek;
+  late HouseWeek? _week = widget.weekLoader == null ? _cachedWeek : null;
   bool _loading = false;
 
   @override
@@ -43,6 +56,10 @@ class StreakCardState extends State<StreakCard> {
     if (_loading) return;
     _loading = true;
     try {
+      if (AppColors.warm) {
+        await _refreshWeek();
+        return;
+      }
       final next =
           await (widget.loader?.call() ??
               Streak.load(Supabase.instance.client));
@@ -59,16 +76,34 @@ class StreakCardState extends State<StreakCard> {
     }
   }
 
+  Future<void> _refreshWeek() async {
+    final next =
+        await (widget.weekLoader?.call() ??
+            HouseWeek.load(Supabase.instance.client));
+    if (!mounted || next == null) return;
+    if (widget.weekLoader == null) _cachedWeek = next;
+    setState(() => _week = next);
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = _streak;
     if (AppColors.warm) {
+      final w = _week;
       final rows = [
-        if (s != null)
-          StreakView.warmRow(
-            context,
-            s,
-            widget.loader != null ? null : _openCollection,
+        if (w != null)
+          WarmTileData(
+            label: context.l.hwTitle,
+            value: context.l.hwDaysDone(w.doneDays),
+            sub: w.complete
+                ? context.l.hwComplete
+                : w.doneToday
+                ? context.l.hwTodayDone
+                : context.l.hwTodayPending,
+            image: 'assets/images/bienvenida_casa.png',
+            tone: WarmTileTone.sage,
+            extra: WeekDots(days: w.days, todayIndex: w.todayIndex),
+            onTap: widget.weekLoader != null ? null : _openCollection,
           ),
         ...widget.warmExtra,
       ];
@@ -121,25 +156,6 @@ class StreakView extends StatelessWidget {
       ),
       _ => (context.l.streakStart, context.l.streakStartSub),
     };
-  }
-
-  /// La racha como fila de la lista de papel de Hoy (Cocina cálida).
-  static WarmTileData warmRow(
-    BuildContext context,
-    Streak s,
-    VoidCallback? onTap,
-  ) {
-    final (title, subtitle) = _texts(context, s);
-    return WarmTileData(
-      label: title,
-      value: '${s.days}/${_next(s)}',
-      sub: subtitle,
-      image: s.doneToday
-          ? 'assets/images/miau_celebrando.png'
-          : 'assets/images/miau_saludando.png',
-      tone: s.doneToday ? WarmTileTone.terracotta : WarmTileTone.peach,
-      onTap: onTap,
-    );
   }
 
   @override

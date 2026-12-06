@@ -5943,22 +5943,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String colIntro(int won, int total) {
-    return 'Vous en avez $won sur $total. À chaque palier de série, vous gagnez une nouvelle illustration.';
+    return 'Tu en as $won sur $total. Chaque semaine de la maison complète (6 jours sur 7 à jour) vous rapproche d\'une nouvelle illustration.';
   }
 
   @override
   String colWon(int n) {
-    return 'Gagnée à $n jours de série';
+    return 'Gagnée avec $n semaines complètes';
   }
 
   @override
   String colLocked(int n, int left) {
-    return 'À $n jours de série. Encore $left.';
+    return 'Avec $n semaines complètes. Il en manque $left.';
   }
 
   @override
   String colDays(int n) {
-    return '$n jours';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n semaines',
+      one: '1 semaine',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -5969,8 +5975,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'Encore $n jours',
-      one: 'Encore 1 jour',
+      other: 'Il manque $n semaines',
+      one: 'Il manque 1 semaine',
     );
     return '$_temp0';
   }
@@ -6812,6 +6818,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stkCartLeftKeep => 'Les laisser';
+
+  @override
+  String get hwTitle => 'Semaine de la maison';
+
+  @override
+  String hwDaysDone(int n) {
+    return '$n sur 7';
+  }
+
+  @override
+  String get hwTodayDone =>
+      'Aujourd\'hui compte. 6 jours complètent la semaine.';
+
+  @override
+  String get hwTodayPending => 'Coche une tâche ou note un repas aujourd\'hui.';
+
+  @override
+  String get hwComplete => 'Semaine complète ! Regarde ta collection.';
 
   @override
   String get aisleFruitVeg => 'Fruits et légumes';
