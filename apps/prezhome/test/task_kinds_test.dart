@@ -25,5 +25,6 @@ void main() {
     expect(taskKindFor('Clean the bathroom'), TaskKind.bano);
     expect(taskKindFor('Bettwäsche wechseln'), TaskKind.cama);
     expect(taskKindFor('Očistiti kupatilo'), TaskKind.bano);
+    expect(taskKindFor('Netejar el bany'), TaskKind.bano);
   });
 }

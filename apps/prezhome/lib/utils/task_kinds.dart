@@ -41,49 +41,59 @@ const _keywords = <TaskKind, List<String>>{
     'bano', 'vater', 'inodoro', 'ducha', 'banera', 'lavabo', //
     'bath', 'toilet', 'shower', 'bad', 'bain', 'douche', 'bagno', 'doccia',
     'banho', 'sanita', 'kupatil',
+    'bany', 'dutxa', 'wc',
   ],
   TaskKind.ropa: [
     'lavadora', 'ropa', 'tender', 'plancha', 'secadora', //
     'laundry', 'clothes', 'iron', 'wasche', 'lessive', 'linge', 'bucato',
     'stirare', 'roupa', 'maquina', 'ves',
+    'renta', 'roba', 'planxa', 'assecadora',
   ],
   TaskKind.compra: [
     'compra', 'super', 'mercado', //
     'shopping', 'grocer', 'einkauf', 'courses', 'spesa', 'kupovin', 'namirnic',
+    'mercat',
   ],
   TaskKind.basura: [
     'basura', 'reciclar', 'reciclaje', 'contenedor', //
     'trash', 'garbage', 'rubbish', 'recycl', 'mull', 'abfall', 'poubelle',
     'dechet', 'spazzatur', 'rifiuti', 'lixo', 'smece', 'otpad',
+    'escombrari', 'reciclatge', 'contenidor',
   ],
   TaskKind.platos: [
     'plato', 'lavavajillas', 'vajilla', //
     'dish', 'geschirr', 'vaisselle', 'piatti', 'stovigli', 'loica', 'sude',
+    'plat', 'vaixella', 'rentaplats',
   ],
   TaskKind.plantas: [
     'planta', 'regar', 'jardin', 'flores', //
     'plant', 'garden', 'flower', 'pflanz', 'gies', 'garten', 'blume', 'arros',
     'jardim', 'piant', 'annaff', 'giardin', 'fiori', 'biljk', 'zali', 'basta',
+    'jardi', 'flor',
   ],
   TaskKind.cama: [
     'cama', 'sabana', //
     'bed', 'sheet', 'bett', 'drap', 'letto', 'lenzuol', 'lenco', 'krevet',
     'posteljin',
+    'llit', 'llencol',
   ],
   TaskKind.mascota: [
     'perro', 'gato', 'arena', 'mascota', 'pasear', //
     'dog', 'litter', 'hund', 'katze', 'gassi', 'chien', 'gatto', 'cao',
     'macka',
+    'gos', 'gat', 'sorra', 'passejar',
   ],
   TaskKind.cocinar: [
     'cocinar', 'comida', 'cena', 'batch', 'tupper', //
     'cook', 'meal', 'dinner', 'lunch', 'koch', 'cuisiner', 'cucinar', 'cozinh',
     'kuha',
+    'cuinar', 'sopar', 'dinar', 'carmanyola',
   ],
   TaskKind.pagos: [
     'pagar', 'factura', 'recibo', 'banco', //
     'pay', 'bill', 'invoice', 'bank', 'rechnung', 'zahl', 'bezahl', 'facture',
     'banque', 'bollett', 'racun', 'platit',
+    'rebut', 'banc',
   ],
   // Antes que limpieza: "Limpiar los filtros" es mantenimiento.
   TaskKind.mantenimiento: [
@@ -92,6 +102,7 @@ const _keywords = <TaskKind, List<String>>{
     'matratz', 'vorhang', 'chaudiere', 'filtre', 'controle', 'matelas',
     'rideau', 'caldaia', 'materass', 'tende', 'revision', 'caldeira',
     'inspec', 'colchao', 'bojler', 'pregled', 'madrac', 'zavjes',
+    'calder', 'matalas', 'cortines',
   ],
   TaskKind.limpieza: [
     'aspirar',
@@ -108,6 +119,7 @@ const _keywords = <TaskKind, List<String>>{
     'fridge', 'oven', 'putz', 'staub', 'saug', 'wisch', 'fenster', 'boden',
     'kuche', 'nettoy', 'aspir', 'balay', 'menage', 'pulir', 'pulizi',
     'spolver', 'limpa', 'ocist', 'cisc', 'usis', 'brisa', 'prozor',
+    'netej', 'escombr', 'fregar', 'pols', 'vidres', 'terra', 'cuina', 'forn',
   ],
 };
 
