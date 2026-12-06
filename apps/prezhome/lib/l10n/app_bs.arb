@@ -1747,5 +1747,6 @@
   "swApplyHint": "Ova sedmica već ima obroke. Popuniti samo praznine ili zamijeniti sve? Obroci koji se ponavljaju ostaju.",
   "swFillEmpty": "Samo praznine",
   "swReplace": "Zamijeni",
-  "swNothingToAdd": "Nije bilo slobodnih mjesta za tu sedmicu."
+  "swNothingToAdd": "Nije bilo slobodnih mjesta za tu sedmicu.",
+  "phPortion": "Koliko je pojedeno?"
 }

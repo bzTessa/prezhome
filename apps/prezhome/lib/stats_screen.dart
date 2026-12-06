@@ -554,30 +554,28 @@ class _StatsScreenState extends State<StatsScreen> {
   }
 
   Widget _pantryStatus(_StatsData d) {
-    Widget tile(
-      String label,
-      int n,
-      IconData icon,
-      Color bg,
-      Color fg,
-    ) => Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-        decoration: BoxDecoration(color: bg, borderRadius: AppRadius.mdRadius),
-        child: Column(
-          children: [
-            Icon(icon, color: fg, size: 20),
-            const SizedBox(height: AppSpacing.xs),
-            AnimatedCounter(
-              value: n.toDouble(),
-              formatter: (v) => '${v.round()}',
-              style: AppTextStyles.headline.copyWith(fontSize: 22),
+    Widget tile(String label, int n, IconData icon, Color bg, Color fg) =>
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+            decoration: BoxDecoration(
+              color: bg,
+              borderRadius: AppRadius.mdRadius,
             ),
-            Text(label, style: AppTextStyles.labelMuted),
-          ],
-        ),
-      ),
-    );
+            child: Column(
+              children: [
+                Icon(icon, color: fg, size: 20),
+                const SizedBox(height: AppSpacing.xs),
+                AnimatedCounter(
+                  value: n.toDouble(),
+                  formatter: (v) => '${v.round()}',
+                  style: AppTextStyles.headline.copyWith(fontSize: 22),
+                ),
+                Text(label, style: AppTextStyles.labelMuted),
+              ],
+            ),
+          ),
+        );
     return Row(
       children: [
         tile(

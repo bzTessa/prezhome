@@ -1800,5 +1800,6 @@
   "swApplyHint": "This week already has meals. Fill only the gaps or replace it all? Repeating meals stay.",
   "swFillEmpty": "Only gaps",
   "swReplace": "Replace",
-  "swNothingToAdd": "There were no free slots for that week."
+  "swNothingToAdd": "There were no free slots for that week.",
+  "phPortion": "How much did you eat?"
 }

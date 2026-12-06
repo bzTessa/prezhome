@@ -10922,6 +10922,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No había huecos libres para esa semana.'**
   String get swNothingToAdd;
+
+  /// No description provided for @phPortion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto te has comido?'**
+  String get phPortion;
 }
 
 class _AppLocalizationsDelegate

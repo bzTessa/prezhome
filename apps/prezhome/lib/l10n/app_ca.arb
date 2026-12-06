@@ -1800,5 +1800,6 @@
   "swApplyHint": "Aquesta setmana ja té àpats. Omples només els buits o la substitueixes sencera? Els àpats que es repeteixen es queden.",
   "swFillEmpty": "Només buits",
   "swReplace": "Substituir",
-  "swNothingToAdd": "No hi havia buits lliures en aquesta setmana."
+  "swNothingToAdd": "No hi havia buits lliures en aquesta setmana.",
+  "phPortion": "Quant n'has menjat?"
 }
