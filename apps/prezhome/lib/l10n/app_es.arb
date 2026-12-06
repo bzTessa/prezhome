@@ -4458,5 +4458,10 @@
   },
   "stkPackSize": "Tamaño",
   "stkPackSizeHint": "Ej.: 500 g o 1,5 L. Lo recordaré la próxima vez",
-  "rdAddIngredients": "Añadir ingredientes"
+  "rdAddIngredients": "Añadir ingredientes",
+  "hhSecHouse": "La casa",
+  "hhSecNumbers": "Vuestros números",
+  "hhSecPrices": "Precios",
+  "stSecForYou": "Para ti",
+  "stSecLook": "Cómo se ve"
 }

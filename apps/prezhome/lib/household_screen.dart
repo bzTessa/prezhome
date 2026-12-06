@@ -41,6 +41,7 @@ import 'widgets/segmented_pill.dart';
 import 'widgets/supermarket_badge.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'widgets/settings_parts.dart';
+import 'widgets/cat_glow.dart';
 
 class HouseholdScreen extends StatefulWidget {
   const HouseholdScreen({
@@ -649,7 +650,19 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           decoration: AppTheme.cardDecoration(),
           child: Row(
             children: [
-              const MiauCharacter(mood: MiauMood.greeting, size: 64),
+              if (AppColors.warm)
+                ExcludeSemantics(
+                  child: CatGlow(
+                    child: Image.asset(
+                      'assets/images/onb_hogar.png',
+                      width: 76,
+                      height: 76,
+                      cacheWidth: 228,
+                    ),
+                  ),
+                )
+              else
+                const MiauCharacter(mood: MiauMood.greeting, size: 64),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -690,8 +703,6 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
         ),
         const SizedBox(height: 16),
         _inviteCard(data),
-        const SizedBox(height: 16),
-        _supermarketsCard(data),
         const SizedBox(height: 16),
         SettingsGroup(
           title: context.l.hhMembers(data.peopleCount),
@@ -762,18 +773,102 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             ),
           ],
         ),
-        SettingsGroup(
-          children: [
-            SettingsRow(
-              icon: Icons.settings_outlined,
-              title: context.l.settingsTitle,
-              subtitle: context.l.hhSettingsSub,
-              onTap: _openSettings,
-            ),
-          ],
-        ),
+        ..._houseGroups(data),
       ],
     );
+  }
+
+  /// Todo lo de la casa, que antes estaba repartido con Ajustes: ficha,
+  /// súpers, país, gastos, lo aprendido, vuestros números y los precios.
+  List<Widget> _houseGroups(_HouseholdData data) {
+    final homeId = data.homeId!;
+    void push(Widget screen) => Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => screen));
+    return [
+      SettingsGroup(
+        title: context.l.hhSecHouse,
+        children: [
+          SettingsRow(
+            icon: Icons.home_work_outlined,
+            title: context.l.hiTile,
+            image: 'assets/images/casa_wifi.png',
+            subtitle: context.l.hiTileSub,
+            iconBg: AppColors.terracottaBg,
+            iconFg: AppColors.terracotta,
+            onTap: () => push(HomeInfoScreen(homeId: homeId)),
+          ),
+          _supermarketsRow(data),
+          ValueListenableBuilder(
+            valueListenable: HomeCountry.current,
+            builder: (context, country, _) => SettingsRow(
+              icon: Icons.public_rounded,
+              title: '${context.l.country}: ${country.flag} ${country.name}',
+              image: 'assets/images/onb_hogar.png',
+              subtitle: context.l.countryHint,
+              onTap: () => _pickCountry(homeId),
+            ),
+          ),
+          if (data.peopleCount > 1)
+            SettingsRow(
+              icon: Icons.handshake_outlined,
+              title: context.l.sxTile,
+              image: 'assets/images/ilust_cuentas.png',
+              subtitle: context.l.sxTileSub,
+              iconBg: AppColors.sageBg,
+              iconFg: AppColors.sage,
+              onTap: () => push(SharedExpensesScreen(homeId: homeId)),
+            ),
+          SettingsRow(
+            icon: Icons.auto_awesome_outlined,
+            title: context.l.hhLearned,
+            image: 'assets/images/ilust_envases.png',
+            subtitle: context.l.hhLearnedShort,
+            onTap: () => push(PackSizesScreen(homeId: homeId)),
+          ),
+        ],
+      ),
+      SettingsGroup(
+        title: context.l.hhSecNumbers,
+        children: [
+          // Gastos y tickets siempre; los puntos dentro solo con el
+          // "Modo Puntos".
+          SettingsRow(
+            icon: Icons.receipt_long_outlined,
+            title: context.l.hhExpenses,
+            image: 'assets/images/ilust_ahorro.png',
+            subtitle: context.l.hhExpensesSub,
+            iconBg: AppColors.sageBg,
+            iconFg: AppColors.sage,
+            onTap: () => push(EconomyScreen(showPoints: data.pointsEnabled)),
+          ),
+          SettingsRow(
+            icon: Icons.bar_chart_rounded,
+            title: context.l.hhYourData,
+            image: 'assets/images/ilust_plan_semana.png',
+            subtitle: context.l.hhYourDataSub,
+            iconBg: AppColors.lilacBg,
+            iconFg: AppColors.lilac,
+            onTap: () => push(const StatsScreen()),
+          ),
+        ],
+      ),
+      SettingsGroup(
+        title: context.l.hhSecPrices,
+        children: [
+          SettingsRow(
+            icon: Icons.sell_outlined,
+            title: context.l.hhSharePrices,
+            image: 'assets/images/ilust_ticket.png',
+            subtitle: context.l.hhSharePricesHint,
+            trailing: Switch(
+              value: data.sharePrices,
+              onChanged: (v) => _setSharePrices(homeId, v),
+            ),
+          ),
+        ],
+      ),
+    ];
   }
 
   /// Persona del hogar: inicial en un círculo, nombre y su papel.
@@ -809,15 +904,6 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     );
   }
 
-  Future<void> _openSettings() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => const HouseholdScreen(settingsOnly: true),
-      ),
-    );
-    if (mounted) _reload();
-  }
-
   /// Ajustes en grupos: tu perfil arriba y luego la app, avisos, tu casa,
   /// tus datos, cuenta y ayuda.
   Widget _buildSettings(_HouseholdData data) {
@@ -848,7 +934,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           onEdit: () => _editMyName(me?.name ?? ''),
         ),
         SettingsGroup(
-          title: context.l.stPersonalTitle,
+          title: context.l.stSecForYou,
           children: [
             SettingsRow(
               icon: Icons.favorite_outline,
@@ -948,80 +1034,14 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           ],
         ),
         SettingsGroup(
-          title: context.l.stSecHome,
+          title: context.l.stSecAccount,
           children: [
-            ValueListenableBuilder(
-              valueListenable: HomeCountry.current,
-              builder: (context, country, _) => SettingsRow(
-                icon: Icons.public_rounded,
-                title: '${context.l.country}: ${country.flag} ${country.name}',
-                image: 'assets/images/onb_compra.png',
-                subtitle: context.l.countryHint,
-                onTap: () => _pickCountry(homeId),
-              ),
-            ),
-            SettingsRow(
-              icon: Icons.home_work_outlined,
-              title: context.l.hiTile,
-              image: 'assets/images/casa_wifi.png',
-              subtitle: context.l.hiTileSub,
-              iconBg: AppColors.terracottaBg,
-              iconFg: AppColors.terracotta,
-              onTap: () => push(HomeInfoScreen(homeId: homeId)),
-            ),
-            SettingsRow(
-              icon: Icons.auto_awesome_outlined,
-              title: context.l.hhLearned,
-              image: 'assets/images/ilust_envases.png',
-              subtitle: context.l.hhLearnedShort,
-              onTap: () => push(PackSizesScreen(homeId: homeId)),
-            ),
-            if (data.peopleCount > 1)
-              SettingsRow(
-                icon: Icons.handshake_outlined,
-                title: context.l.sxTile,
-                image: 'assets/images/ilust_cuentas.png',
-                subtitle: context.l.sxTileSub,
-                iconBg: AppColors.sageBg,
-                iconFg: AppColors.sage,
-                onTap: () => push(SharedExpensesScreen(homeId: homeId)),
-              ),
-          ],
-        ),
-        SettingsGroup(
-          title: context.l.stSecData,
-          children: [
-            SettingsRow(
-              icon: Icons.bar_chart_rounded,
-              title: context.l.hhYourData,
-              image: 'assets/images/ilust_plan_semana.png',
-              subtitle: context.l.hhYourDataSub,
-              iconBg: AppColors.lilacBg,
-              iconFg: AppColors.lilac,
-              onTap: () => push(const StatsScreen()),
-            ),
-            // Gastos y tickets siempre; los puntos dentro solo con el
-            // "Modo Puntos".
-            SettingsRow(
-              icon: Icons.receipt_long_outlined,
-              title: context.l.hhExpenses,
-              image: 'assets/images/ilust_ahorro.png',
-              subtitle: context.l.hhExpensesSub,
-              iconBg: AppColors.sageBg,
-              iconFg: AppColors.sage,
-              onTap: () => push(EconomyScreen(showPoints: data.pointsEnabled)),
-            ),
             SettingsRow(
               icon: Icons.download_outlined,
               title: context.l.dxTile,
               subtitle: context.l.dxTileSub,
               onTap: () => _exportData(homeId),
             ),
-          ],
-        ),
-        SettingsGroup(
-          title: context.l.stSecAccount,
-          children: [
             SettingsRow(
               icon: Icons.workspace_premium_outlined,
               title: context.l.hhYourPlan,
@@ -1264,111 +1284,66 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     }
   }
 
-  Widget _supermarketsCard(_HouseholdData data) {
-    final labels = Supermarket.labelsFor(data.supermarkets);
-    return _card(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: AppColors.sageBg,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(Icons.storefront_outlined, color: AppColors.sage),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  context.l.drSupers,
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                ),
-              ),
-              TextButton(
-                onPressed: () => _editSupermarkets(data),
-                style: TextButton.styleFrom(
-                  foregroundColor: AppColors.woodDark,
-                ),
-                child: Text(
-                  labels.isEmpty ? context.l.hhChoose : context.l.edit,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            context.l.hhSupersHint,
-            style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
-          ),
-          const SizedBox(height: 10),
-          if (labels.isEmpty)
-            Text(
-              context.l.hhNoSuper,
-              style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+  /// Súpers del hogar: fila con su dibujo (toca para elegirlos) y debajo
+  /// los elegidos con su logo. Las tiendas propias abren su ficha.
+  Widget _supermarketsRow(_HouseholdData data) {
+    final keys = data.supermarkets.where((k) => k.trim().isNotEmpty).toList();
+    Widget chip(String k) {
+      final sm = Supermarket.byKey(k);
+      final avatar = sm == null
+          ? null
+          : SupermarketBadge(supermarket: sm, size: 20);
+      final style = TextStyle(
+        color: AppColors.sage,
+        fontWeight: FontWeight.w600,
+      );
+      return Supermarket.isOwnKey(k)
+          ? ActionChip(
+              avatar: avatar,
+              label: Text(Supermarket.labelFor(k)),
+              onPressed: () => _openLocalStore(data, k),
+              backgroundColor: AppColors.sageBg,
+              side: BorderSide.none,
+              labelStyle: style,
             )
-          else
-            Wrap(
+          : Chip(
+              avatar: avatar,
+              label: Text(Supermarket.labelFor(k)),
+              backgroundColor: AppColors.sageBg,
+              side: BorderSide.none,
+              labelStyle: style,
+            );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SettingsRow(
+          icon: Icons.storefront_outlined,
+          title: context.l.drSupers,
+          image: 'assets/images/onb_compra.png',
+          subtitle: keys.isEmpty ? context.l.hhSupersHint : null,
+          iconBg: AppColors.sageBg,
+          iconFg: AppColors.sage,
+          trailing: Text(
+            keys.isEmpty ? context.l.hhChoose : context.l.edit,
+            style: TextStyle(
+              color: AppColors.woodDark,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          onTap: () => _editSupermarkets(data),
+        ),
+        if (keys.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(72, 0, 12, 12),
+            child: Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: [
-                for (final k in data.supermarkets.where(
-                  (k) => k.trim().isNotEmpty,
-                ))
-                  if (Supermarket.isOwnKey(k))
-                    ActionChip(
-                      avatar: SupermarketBadge(
-                        supermarket: Supermarket.byKey(k)!,
-                        size: 20,
-                      ),
-                      label: Text(Supermarket.labelFor(k)),
-                      onPressed: () => _openLocalStore(data, k),
-                      backgroundColor: AppColors.sageBg,
-                      side: BorderSide.none,
-                      labelStyle: TextStyle(
-                        color: AppColors.sage,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    )
-                  else
-                    Chip(
-                      avatar: Supermarket.byKey(k) == null
-                          ? null
-                          : SupermarketBadge(
-                              supermarket: Supermarket.byKey(k)!,
-                              size: 20,
-                            ),
-                      label: Text(Supermarket.labelFor(k)),
-                      backgroundColor: AppColors.sageBg,
-                      side: BorderSide.none,
-                      labelStyle: TextStyle(
-                        color: AppColors.sage,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-              ],
+              children: [for (final k in keys) chip(k)],
             ),
-          if (data.homeId != null) ...[
-            const SizedBox(height: 6),
-            SwitchListTile(
-              value: data.sharePrices,
-              contentPadding: EdgeInsets.zero,
-              title: Text(
-                context.l.hhSharePrices,
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-              subtitle: Text(
-                context.l.hhSharePricesHint,
-                style: TextStyle(color: AppColors.inkMuted, fontSize: 12),
-              ),
-              onChanged: (v) => _setSharePrices(data.homeId!, v),
-            ),
-          ],
-        ],
-      ),
+          ),
+      ],
     );
   }
 

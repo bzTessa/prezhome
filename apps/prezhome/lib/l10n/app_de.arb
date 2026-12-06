@@ -1723,5 +1723,10 @@
   "stkFromListLeft": "{qty} bleibt auf der Liste",
   "stkPackSize": "Größe",
   "stkPackSizeHint": "z. B. 500 g oder 1,5 L. Wird beim nächsten Mal erkannt",
-  "rdAddIngredients": "Zutaten hinzufügen"
+  "rdAddIngredients": "Zutaten hinzufügen",
+  "hhSecHouse": "Das Zuhause",
+  "hhSecNumbers": "Eure Zahlen",
+  "hhSecPrices": "Preise",
+  "stSecForYou": "Für dich",
+  "stSecLook": "Aussehen"
 }

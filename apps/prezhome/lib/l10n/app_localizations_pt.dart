@@ -7036,4 +7036,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get rdAddIngredients => 'Adicionar ingredientes';
+
+  @override
+  String get hhSecHouse => 'A casa';
+
+  @override
+  String get hhSecNumbers => 'Os vossos números';
+
+  @override
+  String get hhSecPrices => 'Preços';
+
+  @override
+  String get stSecForYou => 'Para ti';
+
+  @override
+  String get stSecLook => 'Aspeto';
 }

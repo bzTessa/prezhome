@@ -1723,5 +1723,10 @@
   "stkFromListLeft": "Restano {qty} nella lista",
   "stkPackSize": "Formato",
   "stkPackSizeHint": "Es.: 500 g o 1,5 L. Lo ricorderò la prossima volta",
-  "rdAddIngredients": "Aggiungi ingredienti"
+  "rdAddIngredients": "Aggiungi ingredienti",
+  "hhSecHouse": "La casa",
+  "hhSecNumbers": "I vostri numeri",
+  "hhSecPrices": "Prezzi",
+  "stSecForYou": "Per te",
+  "stSecLook": "Aspetto"
 }

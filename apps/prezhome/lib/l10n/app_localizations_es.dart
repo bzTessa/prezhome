@@ -7035,4 +7035,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get rdAddIngredients => 'Añadir ingredientes';
+
+  @override
+  String get hhSecHouse => 'La casa';
+
+  @override
+  String get hhSecNumbers => 'Vuestros números';
+
+  @override
+  String get hhSecPrices => 'Precios';
+
+  @override
+  String get stSecForYou => 'Para ti';
+
+  @override
+  String get stSecLook => 'Cómo se ve';
 }

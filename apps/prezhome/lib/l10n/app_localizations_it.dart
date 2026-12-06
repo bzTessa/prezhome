@@ -7032,4 +7032,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get rdAddIngredients => 'Aggiungi ingredienti';
+
+  @override
+  String get hhSecHouse => 'La casa';
+
+  @override
+  String get hhSecNumbers => 'I vostri numeri';
+
+  @override
+  String get hhSecPrices => 'Prezzi';
+
+  @override
+  String get stSecForYou => 'Per te';
+
+  @override
+  String get stSecLook => 'Aspetto';
 }

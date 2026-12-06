@@ -7036,4 +7036,19 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get rdAddIngredients => 'Afegir ingredients';
+
+  @override
+  String get hhSecHouse => 'La casa';
+
+  @override
+  String get hhSecNumbers => 'Els vostres números';
+
+  @override
+  String get hhSecPrices => 'Preus';
+
+  @override
+  String get stSecForYou => 'Per a tu';
+
+  @override
+  String get stSecLook => 'Com es veu';
 }
