@@ -168,8 +168,8 @@ class _PlanUsageScreenState extends State<PlanUsageScreen> {
               child: CatGlow(
                 child: Image.asset(
                   plan == 'pro'
-                      ? 'assets/images/miau_celebrando.png'
-                      : 'assets/images/miau_saludando.png',
+                      ? 'assets/images/pro_gato.png'
+                      : 'assets/images/pro_corona.png',
                   width: 92,
                   height: 92,
                   cacheWidth: 276,
@@ -184,7 +184,7 @@ class _PlanUsageScreenState extends State<PlanUsageScreen> {
 
   static String _featureImage(String f) =>
       'assets/images/${switch (f) {
-        'scan_ticket' => 'ilust_ticket',
+        'scan_ticket' => 'tic_escanear',
         'recipes' => 'vacio_recetas',
         'meal_photo' => 'ilust_foto_plato',
         _ => 'onb_cabeza',

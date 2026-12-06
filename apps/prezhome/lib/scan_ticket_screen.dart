@@ -776,7 +776,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                   ),
                   child: CatGlow(
                     child: Image.asset(
-                      'assets/images/ilust_ticket.png',
+                      'assets/images/tic_escanear.png',
                       fit: BoxFit.contain,
                     ),
                   ),

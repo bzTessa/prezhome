@@ -251,7 +251,7 @@ class _InboxScreenState extends State<InboxScreen> {
           final notes = snap.data ?? const [];
           if (notes.isEmpty) {
             return EmptyState(
-              image: 'assets/images/casa_notas.png',
+              image: 'assets/images/vacio_bandeja.png',
               title: context.l.inboxEmptyTitle,
               message: context.l.inboxEmptyHint,
               actionLabel: context.l.captureTitle,

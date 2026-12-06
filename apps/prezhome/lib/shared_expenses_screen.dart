@@ -163,7 +163,7 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
                 children: [
                   if (_expenses.isEmpty)
                     EmptyState(
-                      image: 'assets/images/ilust_cuentas.png',
+                      image: 'assets/images/gas_saldado.png',
                       title: context.l.sxEven,
                       message: context.l.sxEmpty,
                     )

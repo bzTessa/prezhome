@@ -1131,7 +1131,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
                 child: ExcludeSemantics(
                   child: CatGlow(
                     child: Image.asset(
-                      'assets/images/miau_celebrando.png',
+                      'assets/images/fin_cocina.png',
                       height: 220,
                       fit: BoxFit.contain,
                       cacheWidth: 660,

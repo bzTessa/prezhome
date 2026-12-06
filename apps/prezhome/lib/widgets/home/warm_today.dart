@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
 import '../../models/recipe.dart';
+import '../../theme/app_motion.dart';
 import '../../theme/app_theme.dart';
+import '../animations/animated_counter.dart';
 import '../cat_glow.dart';
 import '../dish_illustration.dart';
 import '../recipe_image.dart';
@@ -282,6 +284,20 @@ class _TileList extends StatelessWidget {
     );
   }
 
+  /// La cifra de la pastilla: sube contando cuando es un número entero.
+  Widget _pillNumber(String value, TextStyle style) {
+    final n = int.tryParse(value);
+    if (n == null) {
+      return Text(value, textAlign: TextAlign.center, style: style);
+    }
+    return AnimatedCounter(
+      value: n.toDouble(),
+      formatter: (v) => v.round().toString(),
+      style: style,
+      duration: const Duration(milliseconds: 600),
+    );
+  }
+
   Widget _row(WarmTileData d) {
     final dk = AppColors.dark;
     final (Color bg, Color accent) = switch (d.tone) {
@@ -360,10 +376,9 @@ class _TileList extends StatelessWidget {
                   color: zero ? AppColors.line : bg,
                   borderRadius: BorderRadius.circular(99),
                 ),
-                child: Text(
+                child: _pillNumber(
                   d.value,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.numeric(
+                  AppTextStyles.numeric(
                     TextStyle(
                       fontSize: 15,
                       height: 1.2,
@@ -401,6 +416,7 @@ class WeekDots extends StatelessWidget {
   Widget build(BuildContext context) {
     // Iniciales de los días en el idioma de la app (empiezan en domingo).
     final narrow = MaterialLocalizations.of(context).narrowWeekdays;
+    final instant = AppMotion.reduceMotionOf(context);
     return Row(
       children: [
         for (var i = 0; i < 7; i++) ...[
@@ -410,6 +426,7 @@ class WeekDots extends StatelessWidget {
             done: days[i],
             today: i == todayIndex,
             future: i > todayIndex,
+            instant: instant,
           ),
         ],
       ],
@@ -421,8 +438,12 @@ class WeekDots extends StatelessWidget {
     required bool done,
     required bool today,
     required bool future,
+    required bool instant,
   }) {
-    return Container(
+    // Al tachar algo hoy, el día se rellena con un pequeño rebote.
+    return AnimatedContainer(
+      duration: instant ? Duration.zero : const Duration(milliseconds: 420),
+      curve: Curves.easeOutBack,
       width: 24,
       height: 24,
       alignment: Alignment.center,

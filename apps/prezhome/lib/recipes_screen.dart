@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'add_recipe_chooser.dart';
 import 'add_recipe_screen.dart';
+import 'widgets/cat_glow.dart';
 import 'widgets/plan/add_to_plan_sheet.dart';
 import 'discover_recipes_screen.dart';
 import 'recipe_detail_screen.dart';
@@ -1415,7 +1416,14 @@ class _NoSearchResults extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const MiauCharacter(mood: MiauMood.curious, size: 96),
+            CatGlow(
+              child: Image.asset(
+                'assets/images/vacio_busqueda.png',
+                width: 120,
+                height: 120,
+                cacheWidth: 360,
+              ),
+            ),
             const SizedBox(height: 16),
             Text(
               query.isEmpty
