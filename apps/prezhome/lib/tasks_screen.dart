@@ -32,6 +32,7 @@ import 'widgets/miau_character.dart';
 import 'utils/friendly_error.dart';
 import 'utils/task_kinds.dart';
 import 'utils/task_rotation.dart';
+import 'widgets/cat_glow.dart';
 import 'utils/task_share.dart';
 import 'l10n/l10n.dart';
 import 'widgets/hide_fab_on_scroll.dart';
@@ -1573,6 +1574,20 @@ class _KindBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (bg, fg) = kind.colors;
+    if (AppColors.warm) {
+      // Cocina cálida: el dibujo de la estancia, sin caja.
+      final img = SizedBox.square(
+        dimension: size,
+        child: CatGlow(
+          child: Image.asset(
+            kind.image,
+            fit: BoxFit.contain,
+            cacheWidth: (size * 3).round(),
+          ),
+        ),
+      );
+      return faded ? Opacity(opacity: 0.45, child: img) : img;
+    }
     return Container(
       width: size,
       height: size,
@@ -1856,6 +1871,12 @@ class _TaskTile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),
+                // Cocina cálida: el dibujo de la estancia, para reconocer la
+                // tarea sin leer.
+                if (AppColors.warm) ...[
+                  ExcludeSemantics(child: _KindBadge(kind: kind, size: 38)),
+                  const SizedBox(width: 10),
+                ],
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -2046,6 +2067,19 @@ class _WeekSplit extends StatelessWidget {
         children: [
           Row(
             children: [
+              if (AppColors.warm) ...[
+                ExcludeSemantics(
+                  child: CatGlow(
+                    child: Image.asset(
+                      'assets/images/reparto_semana.png',
+                      width: 36,
+                      height: 36,
+                      cacheWidth: 108,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+              ],
               Expanded(
                 child: Text(
                   context.l.tskSplitTitle,
