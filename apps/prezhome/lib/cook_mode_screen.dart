@@ -10,6 +10,7 @@ import 'theme/app_theme.dart';
 import 'utils/cook_step_hints.dart';
 import 'utils/cook_voice.dart';
 import 'utils/recipe_steps.dart';
+import 'widgets/cat_glow.dart';
 import 'widgets/miau_character.dart';
 import 'l10n/l10n.dart';
 
@@ -69,6 +70,21 @@ class _CookModeScreenState extends State<CookModeScreen> {
   bool _voiceOn = false;
 
   int get _total => widget.steps.length;
+
+  /// Para el «¡A comer!» del final: cuánto se ha tardado.
+  final DateTime _startedAt = DateTime.now();
+
+  /// Estilo cálido: se ha tocado «Terminar» y se ve la pantalla final.
+  bool _finished = false;
+
+  void _finish() {
+    HapticFeedback.heavyImpact();
+    if (_voiceOn) _voice.stop();
+    setState(() {
+      _finished = true;
+      _voiceOn = false;
+    });
+  }
 
   /// Paso que se ve; -1 en la página de ingredientes.
   int get _step => _page - _prep;
@@ -339,6 +355,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_finished) return _doneView();
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
@@ -405,8 +422,11 @@ class _CookModeScreenState extends State<CookModeScreen> {
               physics: const CookStepPhysics(),
               itemCount: _total + _prep,
               onPageChanged: _onPageChanged,
-              itemBuilder: (_, p) =>
-                  p < _prep ? _prepPage() : _stepPage(p - _prep),
+              itemBuilder: (_, p) => p < _prep
+                  ? _prepPage()
+                  : AppColors.warm
+                  ? _warmStepPage(p - _prep)
+                  : _stepPage(p - _prep),
             ),
           ),
           _bottomBar(),
@@ -936,9 +956,245 @@ class _CookModeScreenState extends State<CookModeScreen> {
     );
   }
 
+  /// Paso en el estilo cálido: una ficha de papel con el número grande en
+  /// serif, el dibujo de lo que toca hacer, el texto y lo que necesitas.
+  Widget _warmStepPage(int i) {
+    final step = widget.steps[i];
+    final needs = _stepIngredients[i];
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.md,
+        AppSpacing.lg,
+        AppSpacing.xl,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.fromLTRB(20, 16, 16, 20),
+            decoration: BoxDecoration(
+              color: AppColors.card,
+              borderRadius: BorderRadius.circular(28),
+              border: Border.all(color: AppColors.cardEdge),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                text: '${i + 1}',
+                                style: AppFonts.serif(
+                                  fontSize: 64,
+                                  height: 1,
+                                  color: AppColors.terracottaText,
+                                ),
+                              ),
+                              TextSpan(
+                                text: '  ${context.l.cmOf(_total)}',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.inkMuted,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    ExcludeSemantics(
+                      child: CatGlow(
+                        child: Image.asset(
+                          stepActionImage(stepAction(step.text)),
+                          width: 92,
+                          height: 92,
+                          fit: BoxFit.contain,
+                          cacheWidth: 276,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (step.note != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    children: [
+                      for (final tag in step.note!.split(' · '))
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.goldBg,
+                            borderRadius: AppRadius.pillRadius,
+                          ),
+                          child: Text(
+                            tag,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.lg),
+                _stepText(step.text, size: 26),
+                if (needs.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.xl),
+                  Text(
+                    context.l.cmYouNeed.toUpperCase(),
+                    style: TextStyle(
+                      fontSize: 12,
+                      letterSpacing: 1.2,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.inkMuted,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    children: [for (final n in needs) _needChip(n)],
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (step.minutes != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            _timerCard(i, step.minutes!),
+          ],
+          if (i < _total - 1) ...[
+            const SizedBox(height: AppSpacing.lg),
+            _nextPreview(i + 1),
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// Estilo cálido, al terminar: el gato celebrando (imagen fija que entra
+  /// suave), «¡A comer!», cuánto ha llevado y apuntarlo de un toque.
+  Widget _doneView() {
+    final minutes = DateTime.now()
+        .difference(_startedAt)
+        .inMinutes
+        .clamp(1, 999);
+    final instant = AppMotion.reduceMotionOf(context);
+    return Scaffold(
+      backgroundColor: AppColors.cream,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.xl,
+            AppSpacing.md,
+            AppSpacing.xl,
+            AppSpacing.lg,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: IconButton(
+                  icon: const Icon(Icons.close_rounded),
+                  tooltip: context.l.cmExit,
+                  onPressed: () => Navigator.of(context).pop(false),
+                ),
+              ),
+              const Spacer(),
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: instant ? 1 : 0, end: 1),
+                duration: instant
+                    ? Duration.zero
+                    : const Duration(milliseconds: 520),
+                curve: Curves.easeOutBack,
+                builder: (_, v, child) => Opacity(
+                  opacity: v.clamp(0, 1),
+                  child: Transform.scale(scale: 0.8 + 0.2 * v, child: child),
+                ),
+                child: ExcludeSemantics(
+                  child: CatGlow(
+                    child: Image.asset(
+                      'assets/images/miau_celebrando.png',
+                      height: 220,
+                      fit: BoxFit.contain,
+                      cacheWidth: 660,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Text(
+                context.l.cmDoneTitle,
+                textAlign: TextAlign.center,
+                style: AppFonts.serif(fontSize: 40, color: AppColors.ink),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                widget.title,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.ink,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                context.l.cmDoneSub(_total, minutes),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 15, color: AppColors.inkMuted),
+              ),
+              const Spacer(),
+              SizedBox(
+                height: 58,
+                child: FilledButton(
+                  onPressed: () => Navigator.of(context).pop(true),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.terracotta,
+                    foregroundColor: AppColors.onTerracotta,
+                    shape: const StadiumBorder(),
+                    textStyle: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  child: Text(context.l.cmDoneSave),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: Text(context.l.cmDoneLater),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   /// El texto del paso en grande, con los ingredientes en color y las
   /// cantidades, tiempos y temperaturas marcados.
-  Widget _stepText(String raw) {
+  Widget _stepText(String raw, {double size = 30}) {
     // Número y unidad juntos: "200 °C" o "50 min" no se parten.
     final text = raw.replaceAllMapped(
       RegExp(r'(\d) (?=[°ºa-zA-Z%])'),
@@ -968,7 +1224,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
     return Text.rich(
       TextSpan(children: spans),
       style: TextStyle(
-        fontSize: 30,
+        fontSize: size,
         letterSpacing: -0.5,
         height: 1.3,
         fontWeight: FontWeight.w700,
@@ -1079,10 +1335,16 @@ class _CookModeScreenState extends State<CookModeScreen> {
     final left = running ? _left(i) : Duration(minutes: minutes);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: AppTheme.surfaceDecoration(
-        radius: AppRadius.lg,
-        color: running ? AppColors.goldBg : null,
-      ),
+      decoration: AppColors.warm
+          ? BoxDecoration(
+              color: running ? AppColors.goldBg : AppColors.card,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: AppColors.cardEdge),
+            )
+          : AppTheme.surfaceDecoration(
+              radius: AppRadius.lg,
+              color: running ? AppColors.goldBg : null,
+            ),
       child: Row(
         children: [
           SizedBox(
@@ -1165,15 +1427,24 @@ class _CookModeScreenState extends State<CookModeScreen> {
           child: Row(
             children: [
               ExcludeSemantics(
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: look.bg,
-                    borderRadius: AppRadius.mdRadius,
-                  ),
-                  child: Icon(look.icon, size: 22, color: look.fg),
-                ),
+                child: AppColors.warm
+                    ? CatGlow(
+                        child: Image.asset(
+                          stepActionImage(stepAction(widget.steps[next].text)),
+                          width: 44,
+                          height: 44,
+                          cacheWidth: 132,
+                        ),
+                      )
+                    : Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: look.bg,
+                          borderRadius: AppRadius.mdRadius,
+                        ),
+                        child: Icon(look.icon, size: 22, color: look.fg),
+                      ),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
@@ -1240,7 +1511,9 @@ class _CookModeScreenState extends State<CookModeScreen> {
                 height: 60,
                 child: FilledButton.icon(
                   onPressed: _isLast
-                      ? () => Navigator.of(context).pop(true)
+                      ? (AppColors.warm
+                            ? _finish
+                            : () => Navigator.of(context).pop(true))
                       : () => _go(_page + 1),
                   iconAlignment: IconAlignment.end,
                   icon: Icon(
@@ -1252,7 +1525,9 @@ class _CookModeScreenState extends State<CookModeScreen> {
                   ),
                   label: Text(
                     _isLast
-                        ? context.l.ready
+                        ? (AppColors.warm
+                              ? context.l.cmFinish
+                              : context.l.ready)
                         : _step < 0
                         ? context.l.cmLetsGo
                         : context.l.cmNextStep,

@@ -1781,5 +1781,11 @@
   "hhSecNumbers": "Els vostres números",
   "hhSecPrices": "Preus",
   "stSecForYou": "Per a tu",
-  "stSecLook": "Com es veu"
+  "stSecLook": "Com es veu",
+  "cmDoneTitle": "A taula!",
+  "cmDoneSub": "{steps, plural, =1{1 pas} other{{steps} passos}} en {minutes} min",
+  "cmDoneSave": "Apuntar-ho i descomptar de casa",
+  "cmDoneLater": "Ara no",
+  "cmFinish": "Acabar",
+  "cmOf": "de {total}"
 }

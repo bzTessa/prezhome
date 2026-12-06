@@ -1728,5 +1728,11 @@
   "hhSecNumbers": "Vaši brojevi",
   "hhSecPrices": "Cijene",
   "stSecForYou": "Za tebe",
-  "stSecLook": "Izgled"
+  "stSecLook": "Izgled",
+  "cmDoneTitle": "Prijatno!",
+  "cmDoneSub": "{steps, plural, =1{1 korak} other{{steps} koraka}} za {minutes} min",
+  "cmDoneSave": "Zapiši i ažuriraj ostavu",
+  "cmDoneLater": "Ne sada",
+  "cmFinish": "Završi",
+  "cmOf": "od {total}"
 }
