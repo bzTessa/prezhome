@@ -6,7 +6,9 @@ import 'pro_screen.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/tactile_button.dart';
+import 'widgets/cat_glow.dart';
 import 'widgets/list_skeleton.dart';
+import 'theme/app_motion.dart';
 
 /// Una función con cupo mensual: cuántas veces se ha usado este mes.
 class PlanUsage {
@@ -89,31 +91,35 @@ class _PlanUsageScreenState extends State<PlanUsageScreen> {
           }
           final (plan, rows) = snapshot.data!;
           return ListView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
             children: [
-              Text(
-                context.l.puPlanName(plan),
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 20,
+              _hero(plan),
+              const SizedBox(height: 16),
+              Material(
+                color: AppColors.card,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(22),
+                  side: BorderSide(color: AppColors.cardEdge),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  children: [
+                    for (var i = 0; i < rows.length; i++) ...[
+                      if (i > 0)
+                        Divider(height: 1, indent: 72, color: AppColors.line),
+                      _usageRow(rows[i]),
+                    ],
+                  ],
                 ),
               ),
-              const SizedBox(height: 4),
-              Text(
-                context.l.puExplain,
-                style: TextStyle(color: AppColors.inkMuted),
-              ),
-              const SizedBox(height: 20),
-              for (final r in rows) _usageRow(r),
               if (plan != 'pro') ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: 20),
                 TactileButton(
                   label: context.l.puGoPro,
                   onPressed: () async {
                     final pro = await Navigator.of(context).push<bool>(
                       MaterialPageRoute(builder: (_) => const ProScreen()),
                     );
-                    // El servidor recibe la compra por webhook; se recarga.
                     if (pro == true) setState(() => _future = _load());
                   },
                 ),
@@ -125,31 +131,127 @@ class _PlanUsageScreenState extends State<PlanUsageScreen> {
     );
   }
 
-  Widget _usageRow(PlanUsage r) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  /// Cabecera: el plan en grande, con el gato en el estilo cálido.
+  Widget _hero(String plan) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 18, 16, 18),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: AppColors.cardEdge),
+      ),
+      child: Row(
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  context.l.planFeature(r.feature),
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.l.puPlanName(plan),
+                  style: AppFonts.serif(fontSize: 28, color: AppColors.ink),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  context.l.puExplain,
+                  style: TextStyle(
+                    fontSize: 14,
+                    height: 1.35,
+                    color: AppColors.inkMuted,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (AppColors.warm) ...[
+            const SizedBox(width: 12),
+            ExcludeSemantics(
+              child: CatGlow(
+                child: Image.asset(
+                  plan == 'pro'
+                      ? 'assets/images/miau_celebrando.png'
+                      : 'assets/images/miau_saludando.png',
+                  width: 92,
+                  height: 92,
+                  cacheWidth: 276,
                 ),
               ),
-              Text(context.l.puLeft(r.left, r.limit)),
-            ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  static String _featureImage(String f) =>
+      'assets/images/${switch (f) {
+        'scan_ticket' => 'ilust_ticket',
+        'recipes' => 'vacio_recetas',
+        'meal_photo' => 'ilust_foto_plato',
+        _ => 'onb_cabeza',
+      }}.png';
+
+  /// Lo que queda de cada cosa este mes: la barra se ve llena cuando queda
+  /// todo y se vacía al gastarlo.
+  Widget _usageRow(PlanUsage r) {
+    final left = r.limit == 0 ? 0.0 : r.left / r.limit;
+    final instant = AppMotion.reduceMotionOf(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 12, 16, 14),
+      child: Row(
+        children: [
+          SizedBox.square(
+            dimension: 44,
+            child: AppColors.warm
+                ? ExcludeSemantics(
+                    child: CatGlow(
+                      child: Image.asset(
+                        _featureImage(r.feature),
+                        fit: BoxFit.contain,
+                        cacheWidth: 132,
+                      ),
+                    ),
+                  )
+                : null,
           ),
-          const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(
-              value: r.limit == 0 ? 1 : r.used / r.limit,
-              minHeight: 8,
-              backgroundColor: AppColors.sageBg,
-              color: r.left == 0 ? AppColors.expired : AppColors.sage,
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.l.planFeature(r.feature),
+                  style: TextStyle(
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.ink,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  context.l.puLeft(r.left, r.limit),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: r.left == 0 ? AppColors.expired : AppColors.inkMuted,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: instant ? left : 0, end: left),
+                    duration: instant
+                        ? Duration.zero
+                        : const Duration(milliseconds: 700),
+                    curve: Curves.easeOutCubic,
+                    builder: (_, v, _) => LinearProgressIndicator(
+                      value: v,
+                      minHeight: 8,
+                      backgroundColor: AppColors.line,
+                      color: r.left == 0 ? AppColors.expired : AppColors.sage,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],

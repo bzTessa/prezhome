@@ -346,7 +346,7 @@ class _StatsScreenState extends State<StatsScreen> {
       _spendHero(d),
       if (!d.wins.isEmpty) MonthWinsCard(wins: d.wins),
       ?f.facts(),
-      StatSectionHeader(l.fsSecMoney),
+      StatSectionHeader(l.fsSecMoney, image: 'assets/images/ilust_ahorro.png'),
       _card(
         title: context.l.stSpendByMonth,
         icon: Icons.bar_chart_rounded,
@@ -387,7 +387,10 @@ class _StatsScreenState extends State<StatsScreen> {
             : BarList(items: d.topProducts, color: AppColors.sage),
       ),
       ?f.boughtThisMonth(),
-      StatSectionHeader(l.fsSecKitchen),
+      StatSectionHeader(
+        l.fsSecKitchen,
+        image: 'assets/images/miau_cocinando.png',
+      ),
       f.topRecipes(),
       _card(
         title: context.l.stMealsHome,
@@ -415,7 +418,10 @@ class _StatsScreenState extends State<StatsScreen> {
         ),
       ),
       ?f.waste(),
-      StatSectionHeader(l.fsSecHome),
+      StatSectionHeader(
+        l.fsSecHome,
+        image: 'assets/images/bienvenida_casa.png',
+      ),
       _card(
         title: context.l.stTasksDone,
         icon: Icons.check_circle_outline_rounded,
@@ -437,7 +443,11 @@ class _StatsScreenState extends State<StatsScreen> {
       ),
       ?f.topTasks(),
       ?f.taskWhen(),
-      StatSectionHeader(l.fsSecYou, note: l.fsSecYouNote),
+      StatSectionHeader(
+        l.fsSecYou,
+        note: l.fsSecYouNote,
+        image: 'assets/images/onb_cabeza.png',
+      ),
       f.activity(),
       ?f.kcal(),
       ?f.weight(),

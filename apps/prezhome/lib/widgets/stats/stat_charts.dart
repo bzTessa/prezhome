@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import '../../theme/app_motion.dart';
 import '../../theme/app_theme.dart';
+import '../cat_glow.dart';
 import '../../utils/money.dart';
 
 /// Columnas de una sola serie con el valor al tocar. [lastGhost] dibuja en
@@ -782,10 +783,13 @@ class StatCard extends StatelessWidget {
 
 /// Título de un bloque de estadísticas, en serif, con una nota opcional.
 class StatSectionHeader extends StatelessWidget {
-  const StatSectionHeader(this.title, {super.key, this.note});
+  const StatSectionHeader(this.title, {super.key, this.note, this.image});
 
   final String title;
   final String? note;
+
+  /// Dibujo junto al título en el estilo cálido.
+  final String? image;
 
   @override
   Widget build(BuildContext context) {
@@ -794,9 +798,24 @@ class StatSectionHeader extends StatelessWidget {
       child: Semantics(
         header: true,
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
+          crossAxisAlignment: AppColors.warm && image != null
+              ? CrossAxisAlignment.center
+              : CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
           children: [
+            if (AppColors.warm && image != null) ...[
+              ExcludeSemantics(
+                child: CatGlow(
+                  child: Image.asset(
+                    image!,
+                    width: 48,
+                    height: 48,
+                    cacheWidth: 144,
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+            ],
             Text(title, style: AppTextStyles.headline.copyWith(fontSize: 24)),
             if (note != null) ...[
               const SizedBox(width: AppSpacing.sm),

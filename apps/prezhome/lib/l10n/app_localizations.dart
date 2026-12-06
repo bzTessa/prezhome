@@ -8038,7 +8038,7 @@ abstract class AppLocalizations {
   /// No description provided for @proHeadlineSub.
   ///
   /// In es, this message translates to:
-  /// **'Lee más tiques, saca más recetas de enlaces y fotos y te propone más ideas cada mes. Una suscripción vale para todo el hogar.'**
+  /// **'Lee más tickets, saca más recetas de enlaces y fotos y te propone más ideas cada mes. Una suscripción vale para todo el hogar.'**
   String get proHeadlineSub;
 
   /// No description provided for @pantryShelf.
