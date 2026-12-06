@@ -1747,5 +1747,15 @@
   "swApplyHint": "Esta semana já tem refeições. Preenches só os espaços vazios ou substituis tudo? As refeições que se repetem ficam.",
   "swFillEmpty": "Só os vazios",
   "swReplace": "Substituir",
-  "swNothingToAdd": "Não havia espaços livres nessa semana."
+  "swNothingToAdd": "Não havia espaços livres nessa semana.",
+  "bwMenu": "Semana equilibrada com IA",
+  "bwTitle": "Semana equilibrada",
+  "bwExplain": "Preparo esta semana com receitas novas pensadas para quem vive em casa: idade, objetivo, calorias, alergias e o que não gostam. Leguminosas, peixe e ovo distribuídos e legumes todos os dias.\n\nSubstitui as refeições desta semana (as que se repetem ficam) e refaz a lista de compras. Gasta 1 uso de IA do mês.",
+  "bwGo": "Preparar",
+  "bwWorking": "A preparar uma semana equilibrada… demora até um minuto.",
+  "bwDoneTitle": "{count, plural, =1{1 refeição na tua semana} other{{count} refeições na tua semana}}",
+  "bwDoneHint": "São receitas novas: só aparecem em Receitas quando as guardares na própria receita. Muda à mão a refeição que quiseres.",
+  "bwTrialHint": "Receita nova da tua semana equilibrada. Ficas com ela?",
+  "bwKeep": "Guardar",
+  "bwKept": "Guardada nas tuas receitas"
 }

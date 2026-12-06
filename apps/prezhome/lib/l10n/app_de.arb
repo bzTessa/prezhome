@@ -1747,5 +1747,15 @@
   "swApplyHint": "Diese Woche hat schon Mahlzeiten. Nur Lücken füllen oder alles ersetzen? Wiederkehrende Mahlzeiten bleiben.",
   "swFillEmpty": "Nur Lücken",
   "swReplace": "Ersetzen",
-  "swNothingToAdd": "Für diese Woche gab es keine freien Plätze."
+  "swNothingToAdd": "Für diese Woche gab es keine freien Plätze.",
+  "bwMenu": "Ausgewogene Woche mit KI",
+  "bwTitle": "Ausgewogene Woche",
+  "bwExplain": "Ich plane diese Woche mit neuen Rezepten für die Menschen im Haushalt: Alter, Ziel, Kalorien, Allergien und Abneigungen. Hülsenfrüchte, Fisch und Eier verteilt, jeden Tag Gemüse.\n\nErsetzt die Mahlzeiten dieser Woche (wiederkehrende bleiben) und erstellt die Einkaufsliste neu. Verbraucht 1 KI-Nutzung dieses Monats.",
+  "bwGo": "Planen",
+  "bwWorking": "Plane eine ausgewogene Woche… dauert bis zu einer Minute.",
+  "bwDoneTitle": "{count, plural, =1{1 Mahlzeit in deiner Woche} other{{count} Mahlzeiten in deiner Woche}}",
+  "bwDoneHint": "Das sind neue Rezepte: Sie erscheinen erst in Rezepte, wenn du sie im Rezept behältst. Ändere jede Mahlzeit von Hand.",
+  "bwTrialHint": "Neues Rezept aus deiner ausgewogenen Woche. Behalten?",
+  "bwKeep": "Behalten",
+  "bwKept": "In deinen Rezepten gespeichert"
 }

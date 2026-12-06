@@ -10922,6 +10922,66 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No había huecos libres para esa semana.'**
   String get swNothingToAdd;
+
+  /// No description provided for @bwMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana equilibrada con IA'**
+  String get bwMenu;
+
+  /// No description provided for @bwTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana equilibrada'**
+  String get bwTitle;
+
+  /// No description provided for @bwExplain.
+  ///
+  /// In es, this message translates to:
+  /// **'Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso de IA del mes.'**
+  String get bwExplain;
+
+  /// No description provided for @bwGo.
+  ///
+  /// In es, this message translates to:
+  /// **'Prepárala'**
+  String get bwGo;
+
+  /// No description provided for @bwWorking.
+  ///
+  /// In es, this message translates to:
+  /// **'Preparando una semana equilibrada… tarda hasta un minuto.'**
+  String get bwWorking;
+
+  /// No description provided for @bwDoneTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 comida en tu semana} other{{count} comidas en tu semana}}'**
+  String bwDoneTitle(int count);
+
+  /// No description provided for @bwDoneHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Son recetas nuevas: no salen en Recetas hasta que las guardes desde la propia receta. Cambia a mano la comida que quieras.'**
+  String get bwDoneHint;
+
+  /// No description provided for @bwTrialHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Receta nueva de tu semana equilibrada. ¿Te la quedas?'**
+  String get bwTrialHint;
+
+  /// No description provided for @bwKeep.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get bwKeep;
+
+  /// No description provided for @bwKept.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardada en tus recetas'**
+  String get bwKept;
 }
 
 class _AppLocalizationsDelegate

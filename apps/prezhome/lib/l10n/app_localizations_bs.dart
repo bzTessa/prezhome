@@ -7040,4 +7040,45 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get swNothingToAdd => 'Nije bilo slobodnih mjesta za tu sedmicu.';
+
+  @override
+  String get bwMenu => 'Uravnotežena sedmica s AI';
+
+  @override
+  String get bwTitle => 'Uravnotežena sedmica';
+
+  @override
+  String get bwExplain =>
+      'Pripremit ću ovu sedmicu s novim receptima za ukućane: dob, cilj, kalorije, alergije i ono što ne volite. Mahunarke, riba i jaja raspoređeni, i povrće svaki dan.\n\nZamjenjuje obroke ove sedmice (ponavljajući ostaju) i ponovo pravi listu za kupovinu. Troši 1 AI korištenje ovog mjeseca.';
+
+  @override
+  String get bwGo => 'Pripremi';
+
+  @override
+  String get bwWorking => 'Pripremam uravnoteženu sedmicu… traje do minute.';
+
+  @override
+  String bwDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count obroka u tvojoj sedmici',
+      one: '1 obrok u tvojoj sedmici',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bwDoneHint =>
+      'Ovo su novi recepti: ne pojavljuju se u Receptima dok ih ne zadržiš iz samog recepta. Ručno promijeni obrok koji želiš.';
+
+  @override
+  String get bwTrialHint =>
+      'Novi recept iz tvoje uravnotežene sedmice. Zadržati?';
+
+  @override
+  String get bwKeep => 'Zadrži';
+
+  @override
+  String get bwKept => 'Sačuvano u tvojim receptima';
 }

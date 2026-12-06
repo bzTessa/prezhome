@@ -1747,5 +1747,15 @@
   "swApplyHint": "Questa settimana ha già dei pasti. Riempire solo i vuoti o sostituirla tutta? I pasti ripetuti restano.",
   "swFillEmpty": "Solo i vuoti",
   "swReplace": "Sostituisci",
-  "swNothingToAdd": "Non c'erano posti liberi in quella settimana."
+  "swNothingToAdd": "Non c'erano posti liberi in quella settimana.",
+  "bwMenu": "Settimana equilibrata con l'IA",
+  "bwTitle": "Settimana equilibrata",
+  "bwExplain": "Preparo questa settimana con ricette nuove pensate per chi vive in casa: età, obiettivo, calorie, allergie e ciò che non piace. Legumi, pesce e uova distribuiti e verdura ogni giorno.\n\nSostituisce i pasti di questa settimana (quelli ripetuti restano) e rifà la lista della spesa. Usa 1 credito IA del mese.",
+  "bwGo": "Preparala",
+  "bwWorking": "Preparo una settimana equilibrata… ci vuole fino a un minuto.",
+  "bwDoneTitle": "{count, plural, =1{1 pasto nella tua settimana} other{{count} pasti nella tua settimana}}",
+  "bwDoneHint": "Sono ricette nuove: non compaiono in Ricette finché non le tieni dalla ricetta stessa. Cambia a mano il pasto che vuoi.",
+  "bwTrialHint": "Ricetta nuova della tua settimana equilibrata. La tieni?",
+  "bwKeep": "Tieni",
+  "bwKept": "Salvata nelle tue ricette"
 }

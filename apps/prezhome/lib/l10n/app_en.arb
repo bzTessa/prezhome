@@ -1800,5 +1800,15 @@
   "swApplyHint": "This week already has meals. Fill only the gaps or replace it all? Repeating meals stay.",
   "swFillEmpty": "Only gaps",
   "swReplace": "Replace",
-  "swNothingToAdd": "There were no free slots for that week."
+  "swNothingToAdd": "There were no free slots for that week.",
+  "bwMenu": "Balanced week with AI",
+  "bwTitle": "Balanced week",
+  "bwExplain": "I'll plan this week with new recipes made for the people at home: age, goal, calories, allergies and dislikes. Legumes, fish and eggs spread out, and vegetables every day.\n\nIt replaces this week's meals (repeating ones stay) and redoes the shopping list. Uses 1 AI credit this month.",
+  "bwGo": "Plan it",
+  "bwWorking": "Planning a balanced week… this takes up to a minute.",
+  "bwDoneTitle": "{count, plural, =1{1 meal in your week} other{{count} meals in your week}}",
+  "bwDoneHint": "These are new recipes: they don't show in Recipes until you keep them from the recipe itself. Change any meal by hand.",
+  "bwTrialHint": "New recipe from your balanced week. Keep it?",
+  "bwKeep": "Keep",
+  "bwKept": "Saved to your recipes"
 }
