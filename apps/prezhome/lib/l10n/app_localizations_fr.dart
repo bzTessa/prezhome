@@ -7060,4 +7060,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rdAddIngredients => 'Ajouter des ingrédients';
+
+  @override
+  String get hhSecHouse => 'La maison';
+
+  @override
+  String get hhSecNumbers => 'Vos chiffres';
+
+  @override
+  String get hhSecPrices => 'Prix';
+
+  @override
+  String get stSecForYou => 'Pour vous';
+
+  @override
+  String get stSecLook => 'Apparence';
 }

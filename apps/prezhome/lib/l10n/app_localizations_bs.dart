@@ -6941,4 +6941,19 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get rdAddIngredients => 'Dodaj sastojke';
+
+  @override
+  String get hhSecHouse => 'Kuća';
+
+  @override
+  String get hhSecNumbers => 'Vaši brojevi';
+
+  @override
+  String get hhSecPrices => 'Cijene';
+
+  @override
+  String get stSecForYou => 'Za tebe';
+
+  @override
+  String get stSecLook => 'Izgled';
 }

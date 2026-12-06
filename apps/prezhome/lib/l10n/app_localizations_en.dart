@@ -7009,4 +7009,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rdAddIngredients => 'Add ingredients';
+
+  @override
+  String get hhSecHouse => 'The house';
+
+  @override
+  String get hhSecNumbers => 'Your numbers';
+
+  @override
+  String get hhSecPrices => 'Prices';
+
+  @override
+  String get stSecForYou => 'For you';
+
+  @override
+  String get stSecLook => 'Look and feel';
 }

@@ -10781,6 +10781,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Añadir ingredientes'**
   String get rdAddIngredients;
+
+  /// No description provided for @hhSecHouse.
+  ///
+  /// In es, this message translates to:
+  /// **'La casa'**
+  String get hhSecHouse;
+
+  /// No description provided for @hhSecNumbers.
+  ///
+  /// In es, this message translates to:
+  /// **'Vuestros números'**
+  String get hhSecNumbers;
+
+  /// No description provided for @hhSecPrices.
+  ///
+  /// In es, this message translates to:
+  /// **'Precios'**
+  String get hhSecPrices;
+
+  /// No description provided for @stSecForYou.
+  ///
+  /// In es, this message translates to:
+  /// **'Para ti'**
+  String get stSecForYou;
+
+  /// No description provided for @stSecLook.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo se ve'**
+  String get stSecLook;
 }
 
 class _AppLocalizationsDelegate
