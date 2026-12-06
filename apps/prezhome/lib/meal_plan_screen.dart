@@ -30,6 +30,7 @@ import 'services/taper_sync.dart';
 import 'services/plan_repeats.dart';
 import 'services/plan_prep.dart';
 import 'services/plan_shopping.dart';
+import 'services/starter_week.dart';
 import 'shopping_list_screen.dart';
 import 'widgets/food_image.dart';
 import 'widgets/product_search_sheet.dart';
@@ -1962,7 +1963,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               return Center(child: Text(context.l.planNoHome));
             }
             if (data.recipes.isEmpty) {
-              return _needRecipes();
+              return _needRecipes(data);
             }
             return Stack(
               children: [
@@ -2056,7 +2057,33 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
     );
   }
 
-  Widget _needRecipes() {
+  bool _seeding = false;
+
+  /// Hogar sin recetas (entró sin el cuestionario): recetas caseras de
+  /// ejemplo con la semana planificada y la compra hecha, de un toque.
+  Future<void> _seedStarter(_PlanData data) async {
+    final homeId = data.homeId;
+    if (homeId == null || _seeding) return;
+    setState(() => _seeding = true);
+    try {
+      await StarterWeek.buildIfEmpty(
+        _client,
+        homeId,
+        data.members.isEmpty ? 2 : data.members.length,
+      );
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(friendlyError(e))));
+      }
+    } finally {
+      if (mounted) setState(() => _seeding = false);
+    }
+    _reload();
+  }
+
+  Widget _needRecipes(_PlanData data) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -2074,6 +2101,18 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               context.l.planNeedRecipesHint,
               textAlign: TextAlign.center,
               style: TextStyle(color: AppColors.inkMuted),
+            ),
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              onPressed: _seeding ? null : () => _seedStarter(data),
+              icon: _seeding
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.restaurant_menu_rounded),
+              label: Text(context.l.planStarterRecipes),
             ),
           ],
         ),

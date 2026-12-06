@@ -916,7 +916,7 @@
   "planMake": "Hacer plan",
   "planRemake": "Rehacer plan",
   "planNeedRecipes": "Añade algunas recetas primero",
-  "planNeedRecipesHint": "El planificador reparte tus recetas por la semana. Guarda unas cuantas en la pestaña Comidas.",
+  "planNeedRecipesHint": "El planificador reparte tus recetas por la semana. Guarda unas cuantas en Recetas o empieza con unas caseras y te preparo la semana y la compra.",
   "planPrevWeek": "Semana anterior",
   "planNextWeekLabel": "La próxima semana",
   "planLastWeek": "La semana pasada",
@@ -4432,5 +4432,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "planStarterRecipes": "Empezar con recetas caseras"
 }

@@ -337,7 +337,7 @@
   "planMake": "Napravi plan",
   "planRemake": "Ponovo napravi plan",
   "planNeedRecipes": "Prvo dodaj nekoliko recepata",
-  "planNeedRecipesHint": "Planer raspoređuje tvoje recepte kroz sedmicu. Sačuvaj nekoliko u kartici Obroci.",
+  "planNeedRecipesHint": "Planer raspoređuje tvoje recepte kroz sedmicu. Sačuvaj nekoliko u Receptima ili počni s domaćim pa ću pripremiti sedmicu i kupovinu.",
   "planPrevWeek": "Prethodna sedmica",
   "planNextWeekLabel": "Sljedeće sedmice",
   "planLastWeek": "Prošle sedmice",
@@ -1715,5 +1715,6 @@
   "aisleCleaning": "Čišćenje i dom",
   "aisleSpices": "Začini",
   "aisleOther": "Bez kategorije",
-  "zoneItemCount": "{count, plural, =1{1 proizvod} few{{count} proizvoda} other{{count} proizvoda}}"
+  "zoneItemCount": "{count, plural, =1{1 proizvod} few{{count} proizvoda} other{{count} proizvoda}}",
+  "planStarterRecipes": "Počni s domaćim receptima"
 }

@@ -1382,7 +1382,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get planNeedRecipesHint =>
-      'Il pianificatore distribuisce le tue ricette nella settimana. Salvane qualcuna nella scheda Pasti.';
+      'Il pianificatore distribuisce le tue ricette nella settimana. Salvane qualcuna in Ricette o parti da alcune casalinghe e preparo settimana e spesa.';
 
   @override
   String get planPrevWeek => 'Settimana precedente';
@@ -6983,4 +6983,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String thawRateSaved(String name) {
     return 'Hecho: $name irá a la nevera.';
   }
+
+  @override
+  String get planStarterRecipes => 'Inizia con ricette casalinghe';
 }

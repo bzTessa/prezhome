@@ -337,7 +337,7 @@
   "planMake": "Faire le planning",
   "planRemake": "Refaire le planning",
   "planNeedRecipes": "Ajoute d'abord quelques recettes",
-  "planNeedRecipesHint": "Le planificateur répartit tes recettes sur la semaine. Enregistres-en quelques-unes dans l'onglet Repas.",
+  "planNeedRecipesHint": "Le planificateur répartit tes recettes sur la semaine. Enregistres-en quelques-unes dans Recettes, ou commence avec des recettes maison et je prépare la semaine et les courses.",
   "planPrevWeek": "Semaine précédente",
   "planNextWeekLabel": "La semaine prochaine",
   "planLastWeek": "La semaine dernière",
@@ -1715,5 +1715,6 @@
   "aisleCleaning": "Ménage et maison",
   "aisleSpices": "Condiments",
   "aisleOther": "Sans catégorie",
-  "zoneItemCount": "{count, plural, =1{1 produit} other{{count} produits}}"
+  "zoneItemCount": "{count, plural, =1{1 produit} other{{count} produits}}",
+  "planStarterRecipes": "Commencer avec des recettes maison"
 }

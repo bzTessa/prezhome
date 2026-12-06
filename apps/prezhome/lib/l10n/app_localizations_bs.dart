@@ -1379,7 +1379,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get planNeedRecipesHint =>
-      'Planer raspoređuje tvoje recepte kroz sedmicu. Sačuvaj nekoliko u kartici Obroci.';
+      'Planer raspoređuje tvoje recepte kroz sedmicu. Sačuvaj nekoliko u Receptima ili počni s domaćim pa ću pripremiti sedmicu i kupovinu.';
 
   @override
   String get planPrevWeek => 'Prethodna sedmica';
@@ -6892,4 +6892,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String thawRateSaved(String name) {
     return 'Hecho: $name irá a la nevera.';
   }
+
+  @override
+  String get planStarterRecipes => 'Počni s domaćim receptima';
 }

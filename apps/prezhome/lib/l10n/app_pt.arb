@@ -337,7 +337,7 @@
   "planMake": "Fazer plano",
   "planRemake": "Refazer plano",
   "planNeedRecipes": "Adiciona primeiro algumas receitas",
-  "planNeedRecipesHint": "O planeador distribui as tuas receitas pela semana. Guarda algumas no separador Refeições.",
+  "planNeedRecipesHint": "O planeador distribui as tuas receitas pela semana. Guarda algumas em Receitas ou começa com umas caseiras e preparo a semana e as compras.",
   "planPrevWeek": "Semana anterior",
   "planNextWeekLabel": "Próxima semana",
   "planLastWeek": "Semana passada",
@@ -1715,5 +1715,6 @@
   "aisleCleaning": "Limpeza e casa",
   "aisleSpices": "Condimentos",
   "aisleOther": "Sem categoria",
-  "zoneItemCount": "{count, plural, =1{1 produto} other{{count} produtos}}"
+  "zoneItemCount": "{count, plural, =1{1 produto} other{{count} produtos}}",
+  "planStarterRecipes": "Começar com receitas caseiras"
 }

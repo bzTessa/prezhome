@@ -1381,7 +1381,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get planNeedRecipesHint =>
-      'Der Planer verteilt deine Rezepte über die Woche. Speichere ein paar im Tab Essen.';
+      'Der Planer verteilt deine Rezepte über die Woche. Speichere ein paar unter Rezepte oder starte mit Hausmannskost, dann plane ich Woche und Einkauf.';
 
   @override
   String get planPrevWeek => 'Vorherige Woche';
@@ -6983,4 +6983,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String thawRateSaved(String name) {
     return 'Hecho: $name irá a la nevera.';
   }
+
+  @override
+  String get planStarterRecipes => 'Mit Hausmannskost starten';
 }
