@@ -1161,7 +1161,7 @@
   "errRecipeImport": "Nije moguće uvesti recept s tog linka",
   "someone": "Neko",
   "reward": "Nagrada",
-  "remKind": "{kind, select, tasks{Zadaci sa vremenom} notes{Bilješke s podsjetnikom} kitchen{Zamrzivač i kuhanje} expiry{Proizvodi kojima ističe rok} other{Niz za dom}}",
+  "remKind": "{kind, select, tasks{Zadaci sa vremenom} notes{Bilješke s podsjetnikom} kitchen{Zamrzivač i kuhanje} expiry{Proizvodi kojima ističe rok} other{Sedmica doma}}",
   "remTaskOne": "Na redu: {title}",
   "remTaskMany": "{count} zadataka na redu",
   "remTaskOneBody": "Kad završiš, označi ga i osvoji bodove.",
@@ -1722,5 +1722,6 @@
   "stkFromListHint": "Precrtaju se s liste kad sačuvaš. Odznači ono što želiš zadržati.",
   "stkFromListLeft": "Na listi ostaje {qty}",
   "stkPackSize": "Veličina",
-  "stkPackSizeHint": "Npr. 500 g ili 1,5 L. Zapamtit ću za sljedeći put"
+  "stkPackSizeHint": "Npr. 500 g ili 1,5 L. Zapamtit ću za sljedeći put",
+  "rdAddIngredients": "Dodaj sastojke"
 }

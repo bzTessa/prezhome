@@ -33,7 +33,10 @@ class WarmRecipeHeader extends StatelessWidget {
   final bool busy;
 
   /// Alto del plato. La cabecera lo deja asomar recortado por la derecha.
-  static const double plateSize = 250;
+  static const double plateSize = 220;
+
+  /// Parte del plato que queda fuera de la pantalla, por la derecha.
+  static const double _hidden = 0.14;
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +64,7 @@ class WarmRecipeHeader extends StatelessWidget {
         // El plato asoma por la derecha y baja un poco por debajo de la
         // banda, detrás de las tarjetas.
         Positioned(
-          right: -plateSize * 0.28,
+          right: -plateSize * _hidden,
           bottom: below - 24,
           width: plateSize,
           height: plateSize,
@@ -90,7 +93,7 @@ class WarmRecipeHeader extends StatelessWidget {
           left: 20,
           bottom: below + 58,
           // El título no se mete debajo del plato.
-          right: plateSize * 0.72 + 8,
+          right: plateSize * (1 - _hidden) + 4,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -138,42 +141,51 @@ class WarmRecipeStats extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (stats.isEmpty) return const SizedBox.shrink();
+    // Siempre a un tercio del ancho: con uno o dos datos no tapan el plato.
     return Row(
       children: [
-        for (var i = 0; i < stats.length; i++) ...[
+        for (var i = 0; i < 3; i++) ...[
           if (i > 0) const SizedBox(width: 10),
           Expanded(
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
-              decoration: BoxDecoration(
-                color: AppColors.card,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(
-                  color: AppColors.cardEdge.withValues(alpha: 0.6),
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      stats[i].value,
-                      maxLines: 1,
-                      style: AppFonts.serif(fontSize: 23, color: AppColors.ink),
+            child: i >= stats.length
+                ? const SizedBox.shrink()
+                : Container(
+                    padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+                    decoration: BoxDecoration(
+                      color: AppColors.card,
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(
+                        color: AppColors.cardEdge.withValues(alpha: 0.6),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            stats[i].value,
+                            maxLines: 1,
+                            style: AppFonts.serif(
+                              fontSize: 23,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          stats[i].label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: AppColors.inkMuted,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    stats[i].label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
-                  ),
-                ],
-              ),
-            ),
           ),
         ],
       ],

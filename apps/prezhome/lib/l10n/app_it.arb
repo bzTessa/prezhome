@@ -1161,7 +1161,7 @@
   "errRecipeImport": "Non sono riuscito a importare la ricetta da quel link",
   "someone": "Qualcuno",
   "reward": "Premio",
-  "remKind": "{kind, select, tasks{Compiti con orario} notes{Note con promemoria} kitchen{Congelatore e cucina} expiry{Prodotti in scadenza} other{Serie della casa}}",
+  "remKind": "{kind, select, tasks{Compiti con orario} notes{Note con promemoria} kitchen{Congelatore e cucina} expiry{Prodotti in scadenza} other{Settimana della casa}}",
   "remTaskOne": "Tocca a: {title}",
   "remTaskMany": "{count} compiti da fare",
   "remTaskOneBody": "Quando hai finito, spuntalo per guadagnare punti.",
@@ -1722,5 +1722,6 @@
   "stkFromListHint": "Vengono spuntati dalla lista quando salvi. Togli la spunta a ciò che vuoi tenere.",
   "stkFromListLeft": "Restano {qty} nella lista",
   "stkPackSize": "Formato",
-  "stkPackSizeHint": "Es.: 500 g o 1,5 L. Lo ricorderò la prossima volta"
+  "stkPackSizeHint": "Es.: 500 g o 1,5 L. Lo ricorderò la prossima volta",
+  "rdAddIngredients": "Aggiungi ingredienti"
 }

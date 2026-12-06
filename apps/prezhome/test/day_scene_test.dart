@@ -9,6 +9,7 @@ void main() {
   test('escena según la hora', () {
     expect(at(6, 1, 7), 'manana');
     expect(at(6, 1, 13), 'mediodia');
+    expect(at(6, 1, 15), 'tarde');
     expect(at(6, 1, 18), 'tarde');
     expect(at(6, 1, 22), 'noche');
     expect(at(6, 1, 3), 'noche');

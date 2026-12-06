@@ -4453,7 +4453,7 @@ class AppLocalizationsBs extends AppLocalizations {
       'notes': 'Bilješke s podsjetnikom',
       'kitchen': 'Zamrzivač i kuhanje',
       'expiry': 'Proizvodi kojima ističe rok',
-      'other': 'Niz za dom',
+      'other': 'Sedmica doma',
     });
     return '$_temp0';
   }
@@ -6938,4 +6938,7 @@ class AppLocalizationsBs extends AppLocalizations {
   @override
   String get stkPackSizeHint =>
       'Npr. 500 g ili 1,5 L. Zapamtit ću za sljedeći put';
+
+  @override
+  String get rdAddIngredients => 'Dodaj sastojke';
 }

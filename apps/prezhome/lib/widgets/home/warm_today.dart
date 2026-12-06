@@ -20,7 +20,7 @@ String daySceneAsset(DateTime now) {
       ? 'navidad'
       : h < 12
       ? 'manana'
-      : h < 16
+      : h < 15
       ? 'mediodia'
       : 'tarde';
   return 'assets/images/hoy_$name.png';
@@ -271,7 +271,7 @@ class _TileList extends StatelessWidget {
             if (i > 0)
               Divider(
                 height: 1,
-                indent: 74,
+                indent: 80,
                 endIndent: 16,
                 color: AppColors.line,
               ),
@@ -300,18 +300,18 @@ class _TileList extends StatelessWidget {
     return InkWell(
       onTap: d.onTap,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+        padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
         child: Row(
           children: [
             SizedBox.square(
-              dimension: 44,
+              dimension: 52,
               child: d.image != null
                   ? ExcludeSemantics(
                       child: CatGlow(
                         child: Image.asset(
                           d.image!,
                           fit: BoxFit.contain,
-                          cacheWidth: 132,
+                          cacheWidth: 156,
                         ),
                       ),
                     )

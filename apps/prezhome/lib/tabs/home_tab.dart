@@ -2652,6 +2652,29 @@ class HomeTabState extends State<HomeTab> {
   /// Atajos elegidos por el usuario como pastillas compactas (icono +
   /// texto) que caben en una o dos líneas, con feedback táctil (PressScale).
   Widget _quickAccessRow() {
+    // En el estilo cálido, los atajos son filas de la misma lista de papel,
+    // con su dibujo, en vez de pastillas sueltas al final.
+    if (AppColors.warm) {
+      return WarmTiles(
+        tiles: [
+          for (final q in _shortcuts)
+            WarmTileData(
+              label: context.l.quickAction(q.id),
+              value: '',
+              number: false,
+              tone: WarmTileTone.plain,
+              icon: q.icon,
+              image: switch (q) {
+                QuickAction.scanTicket => 'assets/images/ilust_ticket.png',
+                QuickAction.addRecipe => 'assets/images/vacio_recetas.png',
+                QuickAction.diary => 'assets/images/vacio_diario.png',
+                _ => null,
+              },
+              onTap: () => _runQuickAction(q),
+            ),
+        ],
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

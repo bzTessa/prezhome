@@ -1161,7 +1161,7 @@
   "errRecipeImport": "No he pogut importar la recepta d’aquest enllaç",
   "someone": "Algú",
   "reward": "Recompensa",
-  "remKind": "{kind, select, tasks{Tasques amb hora} notes{Apunts amb avís} kitchen{Congelador i cuina} expiry{Productes que caduquen} other{Ratxa de casa al dia}}",
+  "remKind": "{kind, select, tasks{Tasques amb hora} notes{Apunts amb avís} kitchen{Congelador i cuina} expiry{Productes que caduquen} other{Setmana de la casa}}",
   "remTaskOne": "Toca: {title}",
   "remTaskMany": "Toquen {count} tasques",
   "remTaskOneBody": "Quan l’acabis, marca-la per sumar punts.",
@@ -1775,5 +1775,6 @@
   "stkFromListHint": "Es marquen a la llista en desar. Desmarca el que no vulguis marcar.",
   "stkFromListLeft": "En queden {qty} a la llista",
   "stkPackSize": "Mida",
-  "stkPackSizeHint": "Ex.: 500 g o 1,5 L. Ho recordaré la propera vegada"
+  "stkPackSizeHint": "Ex.: 500 g o 1,5 L. Ho recordaré la propera vegada",
+  "rdAddIngredients": "Afegir ingredients"
 }

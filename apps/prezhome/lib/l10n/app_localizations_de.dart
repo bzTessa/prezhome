@@ -4517,7 +4517,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'notes': 'Notizen mit Erinnerung',
       'kitchen': 'Gefrierfach und Kochen',
       'expiry': 'Ablaufende Produkte',
-      'other': 'Haushalts-Serie',
+      'other': 'Haushaltswoche',
     });
     return '$_temp0';
   }
@@ -7029,4 +7029,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stkPackSizeHint =>
       'z. B. 500 g oder 1,5 L. Wird beim nächsten Mal erkannt';
+
+  @override
+  String get rdAddIngredients => 'Zutaten hinzufügen';
 }

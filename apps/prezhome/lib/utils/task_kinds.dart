@@ -197,3 +197,16 @@ const maintenancePresets =
       ),
       (key: 'car', count: 1, unit: 'year', icon: Icons.directions_car_rounded),
     ];
+
+/// Dibujo de cada mantenimiento sugerido, para el estilo cálido.
+String maintenanceImage(String key) =>
+    'assets/images/${switch (key) {
+      'fridge' => 'zona_nevera',
+      'washer' => 'est_lavadero',
+      'oven' => 'est_cocina',
+      'mattress' => 'est_dormitorio',
+      'curtains' => 'est_salon',
+      'boiler' => 'casa_electrodomesticos',
+      'car' => 'est_exterior',
+      _ => 'est_mantenimiento',
+    }}.png';
