@@ -268,6 +268,63 @@ void main() {
     );
 
     test(
+      'clearCoveredByTicket en una compra pequeña deja en la lista lo que falta',
+      () async {
+        await seedShopping(
+          ShoppingListItem(
+            id: 'm1',
+            homeId: 'h',
+            name: 'Leche',
+            quantity: 6000,
+            unit: 'ml',
+            packSize: 1000,
+          ),
+          seq: 1,
+        );
+        await seedShopping(
+          ShoppingListItem(
+            id: 'm2',
+            homeId: 'h',
+            name: 'Manzana',
+            quantity: 1500,
+            unit: 'g',
+          ),
+          seq: 2,
+        );
+        await seedShopping(
+          ShoppingListItem(
+            id: 'm3',
+            homeId: 'h',
+            name: 'Patata',
+            quantity: 4,
+            unit: 'ud',
+          ),
+          seq: 3,
+        );
+
+        final cleared = await checkout.clearCoveredByTicket(
+          const ['Leche entera', 'Manzana golden', 'Patata'],
+          bought: const {
+            'Leche entera': (qty: 2, units: 1),
+            'Manzana golden': (qty: 0.6, units: 1),
+            'Patata': (qty: 1, units: 1),
+          },
+        );
+
+        expect(cleared, 3);
+        final rows = {
+          for (final r in await shoppingRepo.readCached()) r['id']: r,
+        };
+        // 6 briks pedidos, 2 comprados: quedan 4.
+        expect(rows['m1']?['quantity'], 4000);
+        // 1,5 kg pedidos, 0,6 kg comprados: quedan 900 g.
+        expect((rows['m2']?['quantity'] as num).round(), 900);
+        // "1" patata puede ser una malla: sale entera de la lista.
+        expect(rows.containsKey('m3'), isFalse);
+      },
+    );
+
+    test(
       'undoCheckout revierte tanto altas nuevas como sumas en En casa y limpia el histórico',
       () async {
         await checkout.checkoutToPantry([

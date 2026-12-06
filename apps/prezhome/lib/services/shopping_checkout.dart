@@ -365,9 +365,14 @@ class ShoppingCheckout {
   /// Quita de la lista y del carrito los productos cubiertos por [ticketNames]
   /// (en sentido ticket -> lista, para no borrar "Chocolate con leche" cuando
   /// el ticket dice "Leche"). Si se pasa [listId], limita la limpieza a esa lista.
+  ///
+  /// Con [bought] (nombre del ticket → paquetes o kilos y unidades por
+  /// paquete) una compra parcial resta en vez de quitar: quedan en la lista
+  /// los briks que faltan (ver [leftAfterTicket]).
   Future<int> clearCoveredByTicket(
     List<String> ticketNames, {
     String? listId,
+    Map<String, ({double qty, int units})> bought = const {},
   }) async {
     final clean = [
       for (final t in ticketNames)
@@ -382,8 +387,45 @@ class ShoppingCheckout {
       final item = ShoppingListItem.fromMap(r);
       if (item.id == null) continue;
       final cleanName = shoppingCleanName(item.name);
-      final covered = clean.any((t) => ticketCovers(t, cleanName));
-      if (!covered) continue;
+      final covering = [
+        for (final t in clean)
+          if (ticketCovers(t, cleanName)) t,
+      ];
+      if (covering.isEmpty) continue;
+      // Si todas las líneas del ticket dicen cuánto traen, se resta.
+      double? left;
+      if (covering.every(bought.containsKey)) {
+        var rest = item;
+        for (final t in covering) {
+          final b = bought[t]!;
+          final l = leftAfterTicket(rest, b.qty, unitsPerPack: b.units);
+          if (l == null) {
+            left = null;
+            break;
+          }
+          left = l;
+          rest = ShoppingListItem(
+            homeId: item.homeId,
+            name: item.name,
+            quantity: l,
+            unit: item.unit,
+            packSize: item.packSize,
+          );
+        }
+      }
+      if (left != null) {
+        await _shopping.applyLocalWrite(
+          buildUpdateOp(
+            table: kShoppingTable,
+            id: item.id!,
+            changes: {'quantity': left, 'checked': false},
+            nowMillis: now,
+            seq: _nextSeq(),
+          ),
+        );
+        n++;
+        continue;
+      }
       await _shopping.applyLocalWrite(
         buildDeleteOp(
           table: kShoppingTable,
