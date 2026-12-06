@@ -35,11 +35,13 @@ import '../services/plan_repeats.dart';
 import '../services/recipe_photo_audit.dart';
 import '../services/batch_keep.dart';
 import '../services/taper_sync.dart';
+import '../services/thaw_feedback.dart';
 import '../services/plan_prefs.dart';
 import '../utils/meal_states.dart';
 import '../services/shopping_checkout.dart';
 import '../services/task_scheduler.dart';
 import '../theme/app_theme.dart';
+import '../widgets/tactile_button.dart';
 import '../widgets/streak_card.dart';
 import '../widgets/fasting_card.dart';
 import '../widgets/skeleton.dart';
@@ -168,6 +170,68 @@ class HomeTabState extends State<HomeTab> {
   // ni hacer saltar las tarjetas de debajo al cambiar a Hoy.
   final GlobalKey<StreakCardState> _streakKey = GlobalKey<StreakCardState>();
 
+  /// Tápers congelados ya comidos de los que preguntar qué tal estaban.
+  List<ThawPending> _thawPending = const [];
+
+  Future<void> _loadThawPending() async {
+    final list = await ThawFeedback.pending();
+    if (mounted) setState(() => _thawPending = list);
+  }
+
+  Future<void> _rateThaw(ThawPending p) async {
+    final good = await showModalBottomSheet<bool>(
+      context: context,
+      backgroundColor: AppColors.cream,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                ctx.l.thawRateTitle(p.name),
+                style: AppTextStyles.sheetTitle,
+              ),
+              const SizedBox(height: 4),
+              Text(ctx.l.thawRateHint, style: AppTextStyles.bodyMuted),
+              const SizedBox(height: 18),
+              TactileButton(
+                label: ctx.l.thawRateGood,
+                onPressed: () => Navigator.of(ctx).pop(true),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: () => Navigator.of(ctx).pop(false),
+                child: Text(ctx.l.thawRateBad),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (good == null) return;
+    HapticFeedback.lightImpact();
+    setState(
+      () => _thawPending = [
+        for (final x in _thawPending)
+          if (x.recipeId != p.recipeId) x,
+      ],
+    );
+    try {
+      await ThawFeedback.answer(_client, p.recipeId, good: good);
+      if (!mounted || good) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l.thawRateSaved(p.name))));
+    } catch (e) {
+      debugPrint('HomeTab._rateThaw error: $e');
+    }
+  }
+
   Future<void> _loadDashboard() async {
     _profileFuture = null; // perfil fresco en cada recarga
     unawaited(_streakKey.currentState?.refresh());
@@ -181,6 +245,7 @@ class HomeTabState extends State<HomeTab> {
       _loadExpirySummary(),
       _loadPendingShopping(),
       _loadWeekSummary(),
+      _loadThawPending(),
     ]);
     if (mounted && !_loaded) setState(() => _loaded = true);
   }
@@ -2043,6 +2108,7 @@ class HomeTabState extends State<HomeTab> {
       expired: _expired,
       tasks: tasksOn ? _todayTasks : const [],
       shopping: _pendingShopping,
+      thawRating: [for (final p in _thawPending) p.name],
     );
   }
 
@@ -2322,6 +2388,12 @@ class HomeTabState extends State<HomeTab> {
         null,
         widget.onNavigateToTasks,
       ),
+      DayLineKind.thawRating => (
+        Icons.ac_unit_rounded,
+        context.l.thawRateLine(line.names.first),
+        null,
+        _thawPending.isEmpty ? null : () => _rateThaw(_thawPending.first),
+      ),
     };
     // En el estilo cálido la comida de arriba ya es el bloque terracota: la
     // franja va en terracota suave para no tener dos bloques que griten.
@@ -2491,6 +2563,14 @@ class HomeTabState extends State<HomeTab> {
         color: AppColors.frost,
         text: context.l.homeShoppingLine(line.count),
         onTap: widget.onNavigateToShopping,
+      ),
+      DayLineKind.thawRating => _dayAction(
+        icon: Icons.ac_unit_rounded,
+        color: AppColors.frost,
+        text: context.l.thawRateLine(line.names.first),
+        onTap: _thawPending.isEmpty
+            ? null
+            : () => _rateThaw(_thawPending.first),
       ),
     };
   }

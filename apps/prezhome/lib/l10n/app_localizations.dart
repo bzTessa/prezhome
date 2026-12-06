@@ -10578,6 +10578,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Haz {part} ({minutes} min)'**
   String homeMakeFresh(String part, int minutes);
+
+  /// No description provided for @thawRateLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} descongelado: ¿qué tal estaba?'**
+  String thawRateLine(String name);
+
+  /// No description provided for @thawRateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{name}: ¿qué tal estaba?'**
+  String thawRateTitle(String name);
+
+  /// No description provided for @thawRateHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Era del congelador. Con tu respuesta, la próxima tanda lo guarda donde mejor queda.'**
+  String get thawRateHint;
+
+  /// No description provided for @thawRateGood.
+  ///
+  /// In es, this message translates to:
+  /// **'Bien, como recién hecho'**
+  String get thawRateGood;
+
+  /// No description provided for @thawRateBad.
+  ///
+  /// In es, this message translates to:
+  /// **'Regular, mejor no congelarlo'**
+  String get thawRateBad;
+
+  /// No description provided for @thawRateSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecho: {name} irá a la nevera.'**
+  String thawRateSaved(String name);
 }
 
 class _AppLocalizationsDelegate

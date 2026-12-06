@@ -1743,5 +1743,11 @@
   "keepTipPasta": "Cook the pasta while the rest heats up.",
   "keepTipRice": "Cooked rice keeps one day in the fridge: make it while the rest heats up.",
   "kindFromTaper": "From the container",
-  "homeMakeFresh": "Make the {part} ({minutes} min)"
+  "homeMakeFresh": "Make the {part} ({minutes} min)",
+  "thawRateLine": "Thawed {name}: how was it?",
+  "thawRateTitle": "{name}: how was it?",
+  "thawRateHint": "It came from the freezer. Your answer decides where it goes next time.",
+  "thawRateGood": "Good, like freshly made",
+  "thawRateBad": "So-so, better not freeze it",
+  "thawRateSaved": "Done: {name} will go in the fridge."
 }

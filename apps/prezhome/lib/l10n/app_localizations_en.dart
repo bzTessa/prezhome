@@ -6882,4 +6882,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeMakeFresh(String part, int minutes) {
     return 'Make the $part ($minutes min)';
   }
+
+  @override
+  String thawRateLine(String name) {
+    return 'Thawed $name: how was it?';
+  }
+
+  @override
+  String thawRateTitle(String name) {
+    return '$name: how was it?';
+  }
+
+  @override
+  String get thawRateHint =>
+      'It came from the freezer. Your answer decides where it goes next time.';
+
+  @override
+  String get thawRateGood => 'Good, like freshly made';
+
+  @override
+  String get thawRateBad => 'So-so, better not freeze it';
+
+  @override
+  String thawRateSaved(String name) {
+    return 'Done: $name will go in the fridge.';
+  }
 }

@@ -6908,4 +6908,29 @@ class AppLocalizationsEs extends AppLocalizations {
   String homeMakeFresh(String part, int minutes) {
     return 'Haz $part ($minutes min)';
   }
+
+  @override
+  String thawRateLine(String name) {
+    return '$name descongelado: ¿qué tal estaba?';
+  }
+
+  @override
+  String thawRateTitle(String name) {
+    return '$name: ¿qué tal estaba?';
+  }
+
+  @override
+  String get thawRateHint =>
+      'Era del congelador. Con tu respuesta, la próxima tanda lo guarda donde mejor queda.';
+
+  @override
+  String get thawRateGood => 'Bien, como recién hecho';
+
+  @override
+  String get thawRateBad => 'Regular, mejor no congelarlo';
+
+  @override
+  String thawRateSaved(String name) {
+    return 'Hecho: $name irá a la nevera.';
+  }
 }

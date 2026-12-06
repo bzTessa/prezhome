@@ -9,6 +9,7 @@ import 'leftovers.dart';
 import 'meal_prep_planner.dart';
 import 'plan_prefs.dart';
 import 'plan_prep.dart';
+import 'thaw_feedback.dart';
 
 /// Pone solos en Mi cocina los tápers de la cocina en lote: el día de cocina
 /// van a la nevera o al congelador, la víspera pasan a la nevera y, una vez
@@ -215,7 +216,7 @@ class TaperSync {
           ).name;
     final rows = await client
         .from('inventory_items')
-        .select('id')
+        .select('id, frozen_on')
         .eq('home_id', homeId)
         .eq('kind', 'dish')
         .inFilter('name', [m.name, ?legacy]);
@@ -256,6 +257,10 @@ class TaperSync {
       case TaperStep.comido:
         if (ids.isEmpty) return;
         await client.from('inventory_items').delete().inFilter('id', ids);
+        // Estaba congelado: en Hoy se pregunta qué tal estaba.
+        if ((rows as List).any((r) => r['frozen_on'] != null)) {
+          await ThawFeedback.add(m.recipeId, m.title);
+        }
     }
   }
 }

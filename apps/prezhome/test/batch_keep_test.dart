@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prezhome/services/batch_destinations.dart';
 import 'package:prezhome/services/batch_keep.dart';
+import 'package:prezhome/models/recipe.dart';
 import 'package:prezhome/services/meal_prep_planner.dart';
+import 'package:prezhome/services/thaw_feedback.dart';
 
 void main() {
   KeepPlan plan(String title, {List<String> ing = const []}) =>
@@ -165,5 +167,26 @@ void main() {
       expect(isFreshIngredient('Arroz basmati', curry), isTrue);
       expect(isFreshIngredient('Pechuga de pollo', curry), isFalse);
     });
+  });
+
+  test('si descongelado no estaba bien, la próxima vez va a la nevera', () {
+    final r = Recipe(
+      id: 'c',
+      homeId: 'h',
+      title: 'Pollo al curry con arroz',
+      servings: 4,
+    );
+    final bad = learnFromThaw(r, good: false);
+    expect(bad.map((c) => c.keep), [Keep.fridge, Keep.fresh]);
+    final learned = Recipe(
+      id: 'c',
+      homeId: 'h',
+      title: r.title,
+      servings: 4,
+      components: bad,
+    );
+    expect(learned.freezesWell, isFalse);
+    expect(learned.keepPlan.parts.first.manual, isTrue);
+    expect(learnFromThaw(r, good: true).first.keep, Keep.freezer);
   });
 }

@@ -4383,5 +4383,32 @@
         "type": "int"
       }
     }
+  },
+  "thawRateLine": "{name} descongelado: ¿qué tal estaba?",
+  "thawRateTitle": "{name}: ¿qué tal estaba?",
+  "thawRateHint": "Era del congelador. Con tu respuesta, la próxima tanda lo guarda donde mejor queda.",
+  "thawRateGood": "Bien, como recién hecho",
+  "thawRateBad": "Regular, mejor no congelarlo",
+  "thawRateSaved": "Hecho: {name} irá a la nevera.",
+  "@thawRateLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@thawRateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@thawRateSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }
