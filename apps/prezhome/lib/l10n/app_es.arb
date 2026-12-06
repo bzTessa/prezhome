@@ -4438,5 +4438,22 @@
     }
   },
   "planStarterRecipes": "Empezar con recetas caseras",
-  "shopPlanEmpty": "El plan no tiene comidas para estos días. Hazlo en Comida y la compra sale sola."
+  "shopPlanEmpty": "El plan no tiene comidas para estos días. Hazlo en Comida y la compra sale sola.",
+  "stkFromList": "{count, plural, =1{De tu lista: 1 producto} other{De tu lista: {count} productos}}",
+  "stkFromListHint": "Se tachan de la lista al guardar. Desmarca lo que no quieras tachar.",
+  "stkFromListLeft": "Quedan {qty} en la lista",
+  "@stkFromList": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@stkFromListLeft": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1770,5 +1770,8 @@
   "thawRateBad": "So-so, better not freeze it",
   "thawRateSaved": "Done: {name} will go in the fridge.",
   "planStarterRecipes": "Start with home-cooked recipes",
-  "shopPlanEmpty": "Your plan has no meals for the coming days. Make one in Meals and the shopping list fills itself."
+  "shopPlanEmpty": "Your plan has no meals for the coming days. Make one in Meals and the shopping list fills itself.",
+  "stkFromList": "{count, plural, =1{From your list: 1 item} other{From your list: {count} items}}",
+  "stkFromListHint": "They're crossed off your list when you save. Untick anything you want to keep.",
+  "stkFromListLeft": "{qty} stays on the list"
 }

@@ -1717,5 +1717,8 @@
   "aisleOther": "Ohne Kategorie",
   "zoneItemCount": "{count, plural, =1{1 Artikel} other{{count} Artikel}}",
   "planStarterRecipes": "Mit Hausmannskost starten",
-  "shopPlanEmpty": "Dein Plan hat für die nächsten Tage keine Mahlzeiten. Erstelle ihn unter Essen, dann füllt sich die Einkaufsliste von selbst."
+  "shopPlanEmpty": "Dein Plan hat für die nächsten Tage keine Mahlzeiten. Erstelle ihn unter Essen, dann füllt sich die Einkaufsliste von selbst.",
+  "stkFromList": "{count, plural, =1{Von deiner Liste: 1 Produkt} other{Von deiner Liste: {count} Produkte}}",
+  "stkFromListHint": "Beim Speichern werden sie von der Liste gestrichen. Entferne das Häkchen bei dem, was bleiben soll.",
+  "stkFromListLeft": "{qty} bleibt auf der Liste"
 }

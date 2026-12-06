@@ -1717,5 +1717,8 @@
   "aisleOther": "Bez kategorije",
   "zoneItemCount": "{count, plural, =1{1 proizvod} few{{count} proizvoda} other{{count} proizvoda}}",
   "planStarterRecipes": "Počni s domaćim receptima",
-  "shopPlanEmpty": "Plan nema obroka za naredne dane. Napravi ga u Obroci i lista za kupovinu se sama popuni."
+  "shopPlanEmpty": "Plan nema obroka za naredne dane. Napravi ga u Obroci i lista za kupovinu se sama popuni.",
+  "stkFromList": "{count, plural, =1{Sa tvoje liste: 1 proizvod} other{Sa tvoje liste: {count} proizvoda}}",
+  "stkFromListHint": "Precrtaju se s liste kad sačuvaš. Odznači ono što želiš zadržati.",
+  "stkFromListLeft": "Na listi ostaje {qty}"
 }

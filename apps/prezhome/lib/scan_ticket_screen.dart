@@ -56,6 +56,12 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
   bool _addToPantry = true;
   bool _pantryToggledByUser = false;
   TicketReconcileResult? _reconcile;
+
+  /// Lo de la lista que trae este ticket, para enseñarlo antes de guardar.
+  List<({ShoppingListItem item, double? left})> _fromList = const [];
+
+  /// Filas de [_fromList] que la persona prefiere no tachar.
+  final Set<String> _keepOnList = {};
   Future<void>? _reconcileFuture;
   bool _autoSkippedPantry = false;
 
@@ -289,8 +295,17 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
         recentCheckouts: recent,
         now: DateTime.now(),
       );
+      final fromList = widget.ticketId != null
+          ? const <({ShoppingListItem item, double? left})>[]
+          : await ShoppingCheckout(client: _client).coveredByTicket(
+              [for (final it in _items) it.name.text.trim()],
+              listId: widget.shoppingListId,
+              bought: _bought(),
+            );
       if (!mounted) return;
       setState(() {
+        _fromList = fromList;
+        _keepOnList.clear();
         _reconcile = result;
         if (result.likelyAlreadySavedToPantry && !_pantryToggledByUser) {
           _addToPantry = false;
@@ -300,6 +315,20 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
     } catch (_) {
       // Sin caché local sigue el comportamiento estándar.
     }
+  }
+
+  /// Lo que trae el ticket por nombre: paquetes (o kilos) y unidades por
+  /// paquete, para restar de la lista en compras pequeñas.
+  Map<String, ({double qty, int units})> _bought() {
+    final bought = <String, ({double qty, int units})>{};
+    for (final it in _items) {
+      final name = it.name.text.trim();
+      final q = _num(it.quantity.text);
+      if (name.isEmpty || q <= 0) continue;
+      final prev = bought[name];
+      bought[name] = (qty: (prev?.qty ?? 0) + q, units: it.unitsPerPack);
+    }
+    return bought;
   }
 
   double _num(String v) => double.tryParse(v.trim().replaceAll(',', '.')) ?? 0;
@@ -404,21 +433,21 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
       // 5. Quitar de la lista y del carrito lo que trae el ticket. Secundario.
       var crossed = 0;
       try {
-        final bought = <String, ({double qty, int units})>{};
-        for (final it in _items) {
-          final name = it.name.text.trim();
-          final q = _num(it.quantity.text);
-          if (name.isEmpty || q <= 0) continue;
-          final prev = bought[name];
-          bought[name] = (qty: (prev?.qty ?? 0) + q, units: it.unitsPerPack);
-        }
         crossed = await ShoppingCheckout(client: _client).clearCoveredByTicket(
           [
             for (final it in _items)
               if (it.name.text.trim().isNotEmpty) it.name.text.trim(),
           ],
           listId: widget.shoppingListId,
-          bought: bought,
+          bought: _bought(),
+          // Lo que se ve en "De tu lista" menos lo que se desmarcó; si el
+          // ticket se editó después, lo nuevo que coincida también se tacha.
+          onlyIds: _keepOnList.isEmpty
+              ? null
+              : {
+                  for (final f in _fromList)
+                    if (!_keepOnList.contains(f.item.id)) f.item.id!,
+                },
         );
       } catch (e) {
         debugPrint('No se pudo tachar de la lista: $e');
@@ -840,6 +869,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                           });
                         },
                       ),
+                    if (_fromList.isNotEmpty) ..._fromListSection(),
                   ],
                 ),
               ),
@@ -872,6 +902,47 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
       ],
     );
   }
+
+  /// "De tu lista": lo que el ticket ha encontrado en la lista de la compra,
+  /// marcado para tachar al guardar (sin haber usado el carrito).
+  List<Widget> _fromListSection() => [
+    const SizedBox(height: 8),
+    Text(
+      context.l.stkFromList(_fromList.length),
+      style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.ink),
+    ),
+    Text(
+      context.l.stkFromListHint,
+      style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
+    ),
+    for (final f in _fromList)
+      CheckboxListTile(
+        contentPadding: EdgeInsets.zero,
+        dense: true,
+        controlAffinity: ListTileControlAffinity.leading,
+        activeColor: AppColors.wood,
+        value: !_keepOnList.contains(f.item.id),
+        title: Text(f.item.name),
+        subtitle: f.left == null
+            ? null
+            : Text(
+                context.l.stkFromListLeft(
+                  shoppingQtyLabel(
+                    f.left,
+                    f.item.unit,
+                    packSize: f.item.packSize,
+                  ),
+                ),
+              ),
+        onChanged: (v) => setState(() {
+          if (v == true) {
+            _keepOnList.remove(f.item.id);
+          } else {
+            _keepOnList.add(f.item.id!);
+          }
+        }),
+      ),
+  ];
 
   Widget _itemCard(int index, _ItemRow it) {
     return Container(

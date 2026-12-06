@@ -6911,4 +6911,24 @@ class AppLocalizationsBs extends AppLocalizations {
   @override
   String get shopPlanEmpty =>
       'Plan nema obroka za naredne dane. Napravi ga u Obroci i lista za kupovinu se sama popuni.';
+
+  @override
+  String stkFromList(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sa tvoje liste: $count proizvoda',
+      one: 'Sa tvoje liste: 1 proizvod',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stkFromListHint =>
+      'Precrtaju se s liste kad sačuvaš. Odznači ono što želiš zadržati.';
+
+  @override
+  String stkFromListLeft(String qty) {
+    return 'Na listi ostaje $qty';
+  }
 }

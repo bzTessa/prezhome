@@ -325,6 +325,36 @@ void main() {
     );
 
     test(
+      'coveredByTicket enseña lo de la lista y onlyIds respeta lo desmarcado',
+      () async {
+        await seedShopping(
+          ShoppingListItem(id: 'x1', homeId: 'h', name: 'Leche'),
+          seq: 1,
+        );
+        await seedShopping(
+          ShoppingListItem(id: 'x2', homeId: 'h', name: 'Pan'),
+          seq: 2,
+        );
+        final found = await checkout.coveredByTicket(const [
+          'Leche entera',
+          'Pan de molde',
+          'Chicles',
+        ]);
+        expect(found.map((f) => f.item.id).toSet(), {'x1', 'x2'});
+        // Nada cambia solo por mirarlo.
+        expect((await shoppingRepo.readCached()).length, 2);
+
+        final n = await checkout.clearCoveredByTicket(
+          const ['Leche entera', 'Pan de molde'],
+          onlyIds: const {'x1'},
+        );
+        expect(n, 1);
+        final left = await shoppingRepo.readCached();
+        expect(left.map((r) => r['id']).toList(), ['x2']);
+      },
+    );
+
+    test(
       'undoCheckout revierte tanto altas nuevas como sumas en En casa y limpia el histórico',
       () async {
         await checkout.checkoutToPantry([
