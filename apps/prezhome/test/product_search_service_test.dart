@@ -203,8 +203,11 @@ void main() {
     expect(catalogKeyFor('morrisons'), 'morrisons');
     expect(catalogSearchOrder('tesco'), ['morrisons']);
     HomeCountry.current.value = Country.of('BA');
+    expect(catalogKeyFor('dm'), 'dm_ba');
     expect(catalogKeyFor('konzum'), 'konzum');
-    expect(catalogSearchOrder('bingo'), ['konzum']);
+    expect(catalogSearchOrder('bingo'), ['dm_ba', 'konzum']);
+    HomeCountry.current.value = Country.of('DE');
+    expect(catalogKeyFor('dm'), 'dm_de');
   });
 
   test('después del principal van los demás súper del hogar', () {

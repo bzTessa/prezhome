@@ -309,7 +309,8 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   Auchan PT, Carrefour Italia (`carrefour_it`), EasyCoop Italia (`coop_it`) y
   Konzum (`konzum`, BA/HR), `rewe_sync.py` importa REWE Alemania con precios de
   recogida (`market=1356345`), `morrisons_sync.py` importa Morrisons Reino Unido
-  (API Ocado), `hiperdino_sync.py` (GraphQL), `gadis_sync.py`
+  (API Ocado), `dm_sync.py` importa dm Bosnia (`dm_ba`, KM) y dm Alemania
+  (`dm_de`, EUR), `hiperdino_sync.py` (GraphQL), `gadis_sync.py`
   (`__NEXT_DATA__`), `condis_sync.py` (`__next_f` RSC + cookies),
   `elcorteingles_sync.py` (`__MOONSHINE_STATE__`) y `eroski_sync.py` (Eroski y
   Caprabo, `supermarket:loadpage`). Comparador de

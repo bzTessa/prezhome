@@ -105,7 +105,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        store: [ahorramas, aldi, condis, elcorteingles, eroski, caprabo, pingodoce, auchan, carrefour_it, coop_it, konzum]
+        store: [ahorramas, aldi, condis, elcorteingles, eroski, caprabo, pingodoce, auchan, carrefour_it, coop_it, konzum, dm_ba, dm_de]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -122,6 +122,10 @@ jobs:
             python scripts/elcorteingles_sync.py
           elif [ "${{ matrix.store }}" = "eroski" ] || [ "${{ matrix.store }}" = "caprabo" ]; then
             python scripts/eroski_sync.py ${{ matrix.store }}
+          elif [ "${{ matrix.store }}" = "dm_ba" ]; then
+            python scripts/dm_sync.py ba
+          elif [ "${{ matrix.store }}" = "dm_de" ]; then
+            python scripts/dm_sync.py de
           else
             python scripts/jsonld_sync.py ${{ matrix.store }}
           fi
