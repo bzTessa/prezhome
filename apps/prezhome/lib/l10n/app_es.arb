@@ -4528,6 +4528,7 @@
       }
     }
   },
+  "phPortion": "¿Cuánto te has comido?",
   "recAutoName": "{key, select, winter{De invierno} summer{De verano} spoon{De cuchara} beef{Con ternera} chicken{Con pollo} pork{Con cerdo} fish{Pescado y marisco} legumes{Legumbres} pasta{Pasta} rice{Arroces} oven{Al horno} airfryer{En freidora de aire} other{Otras}}",
   "@recAutoName": {
     "placeholders": {

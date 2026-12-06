@@ -1801,6 +1801,7 @@
   "swFillEmpty": "Only gaps",
   "swReplace": "Replace",
   "swNothingToAdd": "There were no free slots for that week.",
+  "phPortion": "How much did you eat?",
   "recAutoName": "{key, select, winter{Winter dishes} summer{Summer dishes} spoon{Soups and stews} beef{With beef} chicken{With chicken} pork{With pork} fish{Fish and seafood} legumes{Legumes} pasta{Pasta} rice{Rice dishes} oven{Oven-baked} airfryer{Air fryer} other{Other}}",
   "recAutoTag": "Automatic",
   "recYourBook": "Your recipe book",

@@ -7137,6 +7137,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get swNothingToAdd => 'No hi havia buits lliures en aquesta setmana.';
 
   @override
+  String get phPortion => 'Quant n\'has menjat?';
+
+  @override
   String recAutoName(String key) {
     String _temp0 = intl.Intl.selectLogic(key, {
       'winter': 'D\'hivern',

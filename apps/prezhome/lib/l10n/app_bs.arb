@@ -1748,6 +1748,7 @@
   "swFillEmpty": "Samo praznine",
   "swReplace": "Zamijeni",
   "swNothingToAdd": "Nije bilo slobodnih mjesta za tu sedmicu.",
+  "phPortion": "Koliko je pojedeno?",
   "recAutoName": "{key, select, winter{Zimska jela} summer{Ljetna jela} spoon{Supe i variva} beef{Sa junetinom} chicken{Sa piletinom} pork{Sa svinjetinom} fish{Riba i plodovi mora} legumes{Mahunarke} pasta{Tjestenina} rice{Jela s rižom} oven{Iz rerne} airfryer{Air fryer} other{Ostalo}}",
   "recAutoTag": "Automatski",
   "recYourBook": "Tvoja kuharica",

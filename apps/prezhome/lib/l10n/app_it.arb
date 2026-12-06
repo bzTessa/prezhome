@@ -1748,6 +1748,7 @@
   "swFillEmpty": "Solo i vuoti",
   "swReplace": "Sostituisci",
   "swNothingToAdd": "Non c'erano posti liberi in quella settimana.",
+  "phPortion": "Quanto ne hai mangiato?",
   "recAutoName": "{key, select, winter{Invernali} summer{Estive} spoon{Zuppe e stufati} beef{Con manzo} chicken{Con pollo} pork{Con maiale} fish{Pesce e frutti di mare} legumes{Legumi} pasta{Pasta} rice{Risi} oven{Al forno} airfryer{Friggitrice ad aria} other{Altre}}",
   "recAutoTag": "Automatica",
   "recYourBook": "Il tuo ricettario",

@@ -7133,6 +7133,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get swNothingToAdd => 'Für diese Woche gab es keine freien Plätze.';
 
   @override
+  String get phPortion => 'Wie viel hast du gegessen?';
+
+  @override
   String recAutoName(String key) {
     String _temp0 = intl.Intl.selectLogic(key, {
       'winter': 'Winterküche',

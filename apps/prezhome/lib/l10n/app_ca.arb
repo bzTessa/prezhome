@@ -1801,6 +1801,7 @@
   "swFillEmpty": "Només buits",
   "swReplace": "Substituir",
   "swNothingToAdd": "No hi havia buits lliures en aquesta setmana.",
+  "phPortion": "Quant n'has menjat?",
   "recAutoName": "{key, select, winter{D'hivern} summer{D'estiu} spoon{De cullera} beef{Amb vedella} chicken{Amb pollastre} pork{Amb porc} fish{Peix i marisc} legumes{Llegums} pasta{Pasta} rice{Arrossos} oven{Al forn} airfryer{A la fregidora d'aire} other{Altres}}",
   "recAutoTag": "Automàtica",
   "recYourBook": "El teu receptari",

@@ -1748,6 +1748,7 @@
   "swFillEmpty": "Só os vazios",
   "swReplace": "Substituir",
   "swNothingToAdd": "Não havia espaços livres nessa semana.",
+  "phPortion": "Quanto comeste?",
   "recAutoName": "{key, select, winter{De inverno} summer{De verão} spoon{De colher} beef{Com vitela} chicken{Com frango} pork{Com porco} fish{Peixe e marisco} legumes{Leguminosas} pasta{Massa} rice{Arrozes} oven{No forno} airfryer{Na airfryer} other{Outras}}",
   "recAutoTag": "Automática",
   "recYourBook": "O teu livro de receitas",

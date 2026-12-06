@@ -1748,6 +1748,7 @@
   "swFillEmpty": "Seulement les trous",
   "swReplace": "Remplacer",
   "swNothingToAdd": "Il n'y avait pas de place libre cette semaine.",
+  "phPortion": "Combien en as-tu mangé ?",
   "recAutoName": "{key, select, winter{Plats d'hiver} summer{Plats d'été} spoon{Soupes et mijotés} beef{Au bœuf} chicken{Au poulet} pork{Au porc} fish{Poisson et fruits de mer} legumes{Légumineuses} pasta{Pâtes} rice{Riz} oven{Au four} airfryer{Friteuse à air} other{Autres}}",
   "recAutoTag": "Automatique",
   "recYourBook": "Ton livre de recettes",
