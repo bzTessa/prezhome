@@ -52,5 +52,9 @@ void main() {
     expect(platoImageFor('Espaguetis con gambas'), endsWith('pasta.jpg'));
     expect(platoImageFor('Café con leche y tostada'), endsWith('desayuno.jpg'));
     expect(platoImageFor('Algo raro', ['dessert']), endsWith('postre.jpg'));
+    expect(
+      platoImageFor('Arroz con leche', ['dessert']),
+      endsWith('postre.jpg'),
+    );
   });
 }

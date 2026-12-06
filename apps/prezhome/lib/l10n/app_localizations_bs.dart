@@ -6956,4 +6956,182 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get stSecLook => 'Izgled';
+
+  @override
+  String recAutoName(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'winter': 'Zimska jela',
+      'summer': 'Ljetna jela',
+      'spoon': 'Supe i variva',
+      'beef': 'Sa junetinom',
+      'chicken': 'Sa piletinom',
+      'pork': 'Sa svinjetinom',
+      'fish': 'Riba i plodovi mora',
+      'legumes': 'Mahunarke',
+      'pasta': 'Tjestenina',
+      'rice': 'Jela s rižom',
+      'oven': 'Iz rerne',
+      'airfryer': 'Air fryer',
+      'other': 'Ostalo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get recAutoTag => 'Automatski';
+
+  @override
+  String get recYourBook => 'Tvoja kuharica';
+
+  @override
+  String get recOrganize => 'Organizuj';
+
+  @override
+  String get recOrganizeTitle => 'Organizuj kuharicu';
+
+  @override
+  String get recOrganizeHint =>
+      'Povuci da promijeniš redoslijed i sakrij ono što ne koristiš. Isto je za cijelo domaćinstvo.';
+
+  @override
+  String get recOrganizeAutoHint =>
+      'Automatske sekcije aplikacija puni sama. Da sam biraš, pretvori je u svoju iz njenog menija.';
+
+  @override
+  String recSecOwnSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recepata',
+      one: '1 recept',
+    );
+    return '$_temp0 · tvoja';
+  }
+
+  @override
+  String recSecAutoSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recepata',
+      one: '1 recept',
+    );
+    return 'Automatski · $_temp0';
+  }
+
+  @override
+  String get recSecOutOfSeason => 'Automatski · van sezone';
+
+  @override
+  String recSuggestText(int count, String name) {
+    return 'Imaš $count recepata za „$name“. Da ih spojimo u tvoju sekciju?';
+  }
+
+  @override
+  String get recSuggestCreate => 'Napravi sekciju';
+
+  @override
+  String get recSuggestLater => 'Ne sada';
+
+  @override
+  String get recNewSection => 'Nova sekcija';
+
+  @override
+  String get recSectionNameHint => 'Bakini recepti, Variva…';
+
+  @override
+  String get recSectionName => 'Naziv sekcije';
+
+  @override
+  String get recSaveIn => 'Sačuvaj u…';
+
+  @override
+  String get recSaveInHint => 'Može biti u više njih odjednom.';
+
+  @override
+  String get recSaveInNone =>
+      'Još nemaš svoje sekcije. Napravi prvu, npr. „Bakini recepti“.';
+
+  @override
+  String recAlsoAuto(String names) {
+    return 'Već se pojavljuje u: $names.';
+  }
+
+  @override
+  String get recDone => 'Gotovo';
+
+  @override
+  String get recSecRename => 'Preimenuj';
+
+  @override
+  String get recSecAddRecipes => 'Dodaj recepte';
+
+  @override
+  String get recSecPlan => 'Planiraj s ovima';
+
+  @override
+  String get recSecMakeOwn => 'Neka bude moja';
+
+  @override
+  String get recSecHide => 'Sakrij sekciju';
+
+  @override
+  String get recSecDelete => 'Obriši sekciju';
+
+  @override
+  String recSecDeleteConfirm(String name) {
+    return 'Obrisati sekciju „$name“? Recepti ostaju.';
+  }
+
+  @override
+  String recSecRemoveFrom(String name) {
+    return 'Ukloni iz „$name“';
+  }
+
+  @override
+  String get recSecEmpty =>
+      'Još nema recepata. Dodaj ih ovdje ili iz recepta sa „Sačuvaj u…“.';
+
+  @override
+  String recPickTitle(String name) {
+    return 'Dodaj u „$name“';
+  }
+
+  @override
+  String recPickSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sačuvaj $count recepata',
+      one: 'Sačuvaj 1 recept',
+      zero: 'Sačuvaj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recPlanFocusTitle(String name) {
+    return 'Ponovo napraviti plan s prednošću za „$name“?';
+  }
+
+  @override
+  String get recPlanFocusBody =>
+      'Biraš koliko dugo, a plan uzima uglavnom ove recepte. Ostali popunjavaju praznine.';
+
+  @override
+  String get recPlanFocusGo => 'Izaberi datume';
+
+  @override
+  String planFocusOn(String name) {
+    return 'S prednošću za „$name“';
+  }
+
+  @override
+  String get recShowSection => 'Prikaži';
+
+  @override
+  String get recHideSection => 'Sakrij';
+
+  @override
+  String get recSecMenu => 'Opcije sekcije';
 }
