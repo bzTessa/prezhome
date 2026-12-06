@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import '../../theme/app_motion.dart';
 import '../../theme/app_theme.dart';
-import '../cat_glow.dart';
 import '../../utils/money.dart';
+import '../cat_glow.dart';
 
 /// Columnas de una sola serie con el valor al tocar. [lastGhost] dibuja en
 /// claro, detrás de la última columna, hasta dónde se espera que llegue;
@@ -781,14 +781,13 @@ class StatCard extends StatelessWidget {
   }
 }
 
-/// Título de un bloque de estadísticas, en serif, con una nota opcional.
+/// Título de un bloque de estadísticas, en serif, con ilustración y nota
+/// opcionales.
 class StatSectionHeader extends StatelessWidget {
   const StatSectionHeader(this.title, {super.key, this.note, this.image});
 
   final String title;
   final String? note;
-
-  /// Dibujo junto al título en el estilo cálido.
   final String? image;
 
   @override
@@ -798,35 +797,40 @@ class StatSectionHeader extends StatelessWidget {
       child: Semantics(
         header: true,
         child: Row(
-          crossAxisAlignment: AppColors.warm && image != null
-              ? CrossAxisAlignment.center
-              : CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            if (AppColors.warm && image != null) ...[
+            if (image != null) ...[
               ExcludeSemantics(
                 child: CatGlow(
                   child: Image.asset(
                     image!,
                     width: 48,
                     height: 48,
-                    cacheWidth: 144,
+                    fit: BoxFit.contain,
                   ),
                 ),
               ),
-              const SizedBox(width: AppSpacing.sm),
+              const SizedBox(width: AppSpacing.md),
             ],
-            Text(title, style: AppTextStyles.headline.copyWith(fontSize: 24)),
-            if (note != null) ...[
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Text(
-                  note!,
-                  style: AppTextStyles.labelMuted,
-                  overflow: TextOverflow.ellipsis,
-                ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    title,
+                    style: AppTextStyles.headline.copyWith(fontSize: 24),
+                  ),
+                  if (note != null)
+                    Text(
+                      note!,
+                      style: AppTextStyles.labelMuted,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                ],
               ),
-            ],
+            ),
           ],
         ),
       ),

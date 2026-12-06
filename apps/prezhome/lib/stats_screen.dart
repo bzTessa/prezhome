@@ -11,6 +11,7 @@ import 'services/fun_stats.dart';
 import 'services/month_wins.dart';
 import 'services/spend_forecast.dart';
 import 'services/home_people.dart';
+import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'utils/ticket_date.dart';
@@ -346,7 +347,7 @@ class _StatsScreenState extends State<StatsScreen> {
       _spendHero(d),
       if (!d.wins.isEmpty) MonthWinsCard(wins: d.wins),
       ?f.facts(),
-      StatSectionHeader(l.fsSecMoney, image: 'assets/images/ilust_ahorro.png'),
+      StatSectionHeader(l.fsSecMoney, image: 'assets/images/dat_dinero.png'),
       _card(
         title: context.l.stSpendByMonth,
         icon: Icons.bar_chart_rounded,
@@ -387,10 +388,7 @@ class _StatsScreenState extends State<StatsScreen> {
             : BarList(items: d.topProducts, color: AppColors.sage),
       ),
       ?f.boughtThisMonth(),
-      StatSectionHeader(
-        l.fsSecKitchen,
-        image: 'assets/images/miau_cocinando.png',
-      ),
+      StatSectionHeader(l.fsSecKitchen, image: 'assets/images/dat_cocina.png'),
       f.topRecipes(),
       _card(
         title: context.l.stMealsHome,
@@ -418,10 +416,7 @@ class _StatsScreenState extends State<StatsScreen> {
         ),
       ),
       ?f.waste(),
-      StatSectionHeader(
-        l.fsSecHome,
-        image: 'assets/images/bienvenida_casa.png',
-      ),
+      StatSectionHeader(l.fsSecHome, image: 'assets/images/dat_casa.png'),
       _card(
         title: context.l.stTasksDone,
         icon: Icons.check_circle_outline_rounded,
@@ -446,7 +441,7 @@ class _StatsScreenState extends State<StatsScreen> {
       StatSectionHeader(
         l.fsSecYou,
         note: l.fsSecYouNote,
-        image: 'assets/images/onb_cabeza.png',
+        image: 'assets/images/dat_tu.png',
       ),
       f.activity(),
       ?f.kcal(),
@@ -486,9 +481,9 @@ class _StatsScreenState extends State<StatsScreen> {
               const SizedBox(width: AppSpacing.md),
               CatGlow(
                 child: Image.asset(
-                  'assets/images/ilust_ahorro.png',
-                  width: 80,
-                  height: 80,
+                  'assets/images/dat_resumen.png',
+                  width: 84,
+                  height: 84,
                   fit: BoxFit.contain,
                 ),
               ),
@@ -573,7 +568,11 @@ class _StatsScreenState extends State<StatsScreen> {
           children: [
             Icon(icon, color: fg, size: 20),
             const SizedBox(height: AppSpacing.xs),
-            Text('$n', style: AppTextStyles.headline.copyWith(fontSize: 22)),
+            AnimatedCounter(
+              value: n.toDouble(),
+              formatter: (v) => '${v.round()}',
+              style: AppTextStyles.headline.copyWith(fontSize: 22),
+            ),
             Text(label, style: AppTextStyles.labelMuted),
           ],
         ),
@@ -647,22 +646,30 @@ class _BudgetBar extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ClipRRect(
-          borderRadius: AppRadius.pillRadius,
-          child: SizedBox(
-            height: 10,
-            child: Stack(
-              children: [
-                Container(color: AppColors.line),
-                FractionallySizedBox(
-                  widthFactor: (forecast / budget).clamp(0.0, 1.0),
-                  child: Container(color: color.withValues(alpha: 0.35)),
-                ),
-                FractionallySizedBox(
-                  widthFactor: (spent / budget).clamp(0.0, 1.0),
-                  child: Container(color: color),
-                ),
-              ],
+        TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: AppMotion.effectiveDuration(
+            AppMotion.slow,
+            reduceMotion: AppMotion.reduceMotionOf(context),
+          ),
+          curve: Curves.easeOutCubic,
+          builder: (_, t, _) => ClipRRect(
+            borderRadius: AppRadius.pillRadius,
+            child: SizedBox(
+              height: 10,
+              child: Stack(
+                children: [
+                  Container(color: AppColors.line),
+                  FractionallySizedBox(
+                    widthFactor: (forecast / budget).clamp(0.0, 1.0) * t,
+                    child: Container(color: color.withValues(alpha: 0.35)),
+                  ),
+                  FractionallySizedBox(
+                    widthFactor: (spent / budget).clamp(0.0, 1.0) * t,
+                    child: Container(color: color),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
