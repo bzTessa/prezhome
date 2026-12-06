@@ -1161,7 +1161,7 @@
   "errRecipeImport": "Das Rezept aus dem Link konnte nicht importiert werden",
   "someone": "Jemand",
   "reward": "Belohnung",
-  "remKind": "{kind, select, tasks{Aufgaben mit Uhrzeit} notes{Notizen mit Erinnerung} kitchen{Gefrierfach und Kochen} expiry{Ablaufende Produkte} other{Haushalts-Serie}}",
+  "remKind": "{kind, select, tasks{Aufgaben mit Uhrzeit} notes{Notizen mit Erinnerung} kitchen{Gefrierfach und Kochen} expiry{Ablaufende Produkte} other{Haushaltswoche}}",
   "remTaskOne": "Jetzt: {title}",
   "remTaskMany": "{count} Aufgaben stehen an",
   "remTaskOneBody": "Wenn du fertig bist, hake sie ab und sammle Punkte.",
@@ -1722,5 +1722,6 @@
   "stkFromListHint": "Beim Speichern werden sie von der Liste gestrichen. Entferne das Häkchen bei dem, was bleiben soll.",
   "stkFromListLeft": "{qty} bleibt auf der Liste",
   "stkPackSize": "Größe",
-  "stkPackSizeHint": "z. B. 500 g oder 1,5 L. Wird beim nächsten Mal erkannt"
+  "stkPackSizeHint": "z. B. 500 g oder 1,5 L. Wird beim nächsten Mal erkannt",
+  "rdAddIngredients": "Zutaten hinzufügen"
 }

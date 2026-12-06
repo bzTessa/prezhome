@@ -4515,7 +4515,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'notes': 'Apuntes con aviso',
       'kitchen': 'Congelador y cocina',
       'expiry': 'Productos que caducan',
-      'other': 'Racha de casa al día',
+      'other': 'Semana de la casa',
     });
     return '$_temp0';
   }
@@ -7032,4 +7032,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get stkPackSizeHint =>
       'Ej.: 500 g o 1,5 L. Lo recordaré la próxima vez';
+
+  @override
+  String get rdAddIngredients => 'Añadir ingredientes';
 }

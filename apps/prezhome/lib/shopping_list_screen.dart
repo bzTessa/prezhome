@@ -2528,8 +2528,9 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       if (!mounted) return;
       setState(
         () => _view = raw == null || raw.isEmpty
-            // Sin elegir nada aún: en el estilo cálido, cuadrícula.
-            ? ShoppingViewPrefs(grid: AppColors.warmLight)
+            // Sin elegir nada aún: en filas, que aprovechan el ancho y no
+            // cortan nombres. La cuadrícula se elige en las opciones.
+            ? const ShoppingViewPrefs(grid: false)
             : ShoppingViewPrefs.decode(raw),
       );
     } catch (_) {

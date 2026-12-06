@@ -1297,9 +1297,18 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               ),
               _servingsHints(r),
               const SizedBox(height: 4),
-              if (ings.isEmpty)
-                Text(context.l.rdNoIngredients, style: AppTextStyles.bodyMuted)
-              else
+              if (ings.isEmpty) ...[
+                Text(context.l.rdNoIngredients, style: AppTextStyles.bodyMuted),
+                const SizedBox(height: 12),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    onPressed: _edit,
+                    icon: const Icon(Icons.add_rounded, size: 18),
+                    label: Text(context.l.rdAddIngredients),
+                  ),
+                ),
+              ] else
                 for (var i = 0; i < ings.length; i++)
                   _warmIngredientRow(i, ings[i], inPantry: inPantry(ings[i])),
             ],

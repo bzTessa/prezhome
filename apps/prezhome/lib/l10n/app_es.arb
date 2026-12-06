@@ -2708,7 +2708,7 @@
   "errRecipeImport": "No pude importar la receta de ese enlace",
   "someone": "Alguien",
   "reward": "Recompensa",
-  "remKind": "{kind, select, tasks{Tareas con hora} notes{Apuntes con aviso} kitchen{Congelador y cocina} expiry{Productos que caducan} other{Racha de casa al día}}",
+  "remKind": "{kind, select, tasks{Tareas con hora} notes{Apuntes con aviso} kitchen{Congelador y cocina} expiry{Productos que caducan} other{Semana de la casa}}",
   "@remKind": {
     "placeholders": {
       "kind": {
@@ -4457,5 +4457,6 @@
     }
   },
   "stkPackSize": "Tamaño",
-  "stkPackSizeHint": "Ej.: 500 g o 1,5 L. Lo recordaré la próxima vez"
+  "stkPackSizeHint": "Ej.: 500 g o 1,5 L. Lo recordaré la próxima vez",
+  "rdAddIngredients": "Añadir ingredientes"
 }

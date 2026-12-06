@@ -1161,7 +1161,7 @@
   "errRecipeImport": "Couldn't import the recipe from that link",
   "someone": "Someone",
   "reward": "Reward",
-  "remKind": "{kind, select, tasks{Tasks with a time} notes{Notes with a reminder} kitchen{Freezer and cooking} expiry{Expiring products} other{Home streak}}",
+  "remKind": "{kind, select, tasks{Tasks with a time} notes{Notes with a reminder} kitchen{Freezer and cooking} expiry{Expiring products} other{House week}}",
   "remTaskOne": "Time for: {title}",
   "remTaskMany": "{count} tasks due",
   "remTaskOneBody": "When you finish, tick it off to earn points.",
@@ -1775,5 +1775,6 @@
   "stkFromListHint": "They're crossed off your list when you save. Untick anything you want to keep.",
   "stkFromListLeft": "{qty} stays on the list",
   "stkPackSize": "Size",
-  "stkPackSizeHint": "E.g. 500 g or 1.5 L. I'll remember it next time"
+  "stkPackSizeHint": "E.g. 500 g or 1.5 L. I'll remember it next time",
+  "rdAddIngredients": "Add ingredients"
 }

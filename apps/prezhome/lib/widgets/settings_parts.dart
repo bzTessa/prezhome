@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'cat_glow.dart';
 
 /// Piezas de Ajustes: grupos con título y filas separadas por una línea, y la
 /// tarjeta de tu perfil arriba del todo.
@@ -19,7 +20,12 @@ class SettingsGroup extends StatelessWidget {
     final rows = [
       for (var i = 0; i < children.length; i++) ...[
         if (i > 0)
-          Divider(height: 1, thickness: 1, indent: 66, color: AppColors.line),
+          Divider(
+            height: 1,
+            thickness: 1,
+            indent: AppColors.warm ? 72 : 66,
+            color: AppColors.line,
+          ),
         children[i],
       ],
     ];
@@ -71,9 +77,13 @@ class SettingsRow extends StatelessWidget {
     this.iconBg,
     this.iconFg,
     this.danger = false,
+    this.image,
   });
 
   final IconData icon;
+
+  /// Dibujo de la fila en el estilo cálido (en vez del icono).
+  final String? image;
   final String title;
   final String? subtitle;
   final VoidCallback? onTap;
@@ -93,23 +103,42 @@ class SettingsRow extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
         child: Row(
           children: [
-            Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                color: danger
-                    ? AppColors.expired.withValues(alpha: 0.1)
-                    : iconBg ?? AppColors.cream,
-                borderRadius: BorderRadius.circular(12),
+            if (AppColors.warm && !danger && image != null)
+              SizedBox.square(
+                dimension: 44,
+                child: ExcludeSemantics(
+                  child: CatGlow(
+                    child: Image.asset(
+                      image!,
+                      fit: BoxFit.contain,
+                      cacheWidth: 132,
+                    ),
+                  ),
+                ),
+              )
+            else if (AppColors.warm && !danger)
+              SizedBox.square(
+                dimension: 44,
+                child: Icon(icon, size: 24, color: AppColors.woodDark),
+              )
+            else
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: danger
+                      ? AppColors.expired.withValues(alpha: 0.1)
+                      : iconBg ?? AppColors.cream,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  icon,
+                  size: 20,
+                  color: danger
+                      ? AppColors.expired
+                      : iconFg ?? AppColors.woodDark,
+                ),
               ),
-              child: Icon(
-                icon,
-                size: 20,
-                color: danger
-                    ? AppColors.expired
-                    : iconFg ?? AppColors.woodDark,
-              ),
-            ),
             const SizedBox(width: 14),
             Expanded(
               child: Column(

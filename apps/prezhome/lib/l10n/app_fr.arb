@@ -1161,7 +1161,7 @@
   "errRecipeImport": "Impossible d'importer la recette depuis ce lien",
   "someone": "Quelqu'un",
   "reward": "Récompense",
-  "remKind": "{kind, select, tasks{Tâches avec horaire} notes{Notes avec rappel} kitchen{Congélateur et cuisine} expiry{Produits qui expirent} other{Série du foyer}}",
+  "remKind": "{kind, select, tasks{Tâches avec horaire} notes{Notes avec rappel} kitchen{Congélateur et cuisine} expiry{Produits qui expirent} other{Semaine de la maison}}",
   "remTaskOne": "C'est l'heure : {title}",
   "remTaskMany": "{count} tâches à faire",
   "remTaskOneBody": "Quand tu as fini, coche-la pour gagner des points.",
@@ -1722,5 +1722,6 @@
   "stkFromListHint": "Ils sont barrés de la liste à l'enregistrement. Décoche ce que tu veux garder.",
   "stkFromListLeft": "Il reste {qty} sur la liste",
   "stkPackSize": "Format",
-  "stkPackSizeHint": "Ex. : 500 g ou 1,5 L. Je m'en souviendrai la prochaine fois"
+  "stkPackSizeHint": "Ex. : 500 g ou 1,5 L. Je m'en souviendrai la prochaine fois",
+  "rdAddIngredients": "Ajouter des ingrédients"
 }

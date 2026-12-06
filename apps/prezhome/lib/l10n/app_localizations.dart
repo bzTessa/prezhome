@@ -7079,7 +7079,7 @@ abstract class AppLocalizations {
   /// No description provided for @remKind.
   ///
   /// In es, this message translates to:
-  /// **'{kind, select, tasks{Tareas con hora} notes{Apuntes con aviso} kitchen{Congelador y cocina} expiry{Productos que caducan} other{Racha de casa al día}}'**
+  /// **'{kind, select, tasks{Tareas con hora} notes{Apuntes con aviso} kitchen{Congelador y cocina} expiry{Productos que caducan} other{Semana de la casa}}'**
   String remKind(String kind);
 
   /// No description provided for @remTaskOne.
@@ -10775,6 +10775,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ej.: 500 g o 1,5 L. Lo recordaré la próxima vez'**
   String get stkPackSizeHint;
+
+  /// No description provided for @rdAddIngredients.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir ingredientes'**
+  String get rdAddIngredients;
 }
 
 class _AppLocalizationsDelegate

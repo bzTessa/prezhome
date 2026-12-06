@@ -4505,7 +4505,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'notes': 'Notes with a reminder',
       'kitchen': 'Freezer and cooking',
       'expiry': 'Expiring products',
-      'other': 'Home streak',
+      'other': 'House week',
     });
     return '$_temp0';
   }
@@ -7006,4 +7006,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stkPackSizeHint =>
       'E.g. 500 g or 1.5 L. I\'ll remember it next time';
+
+  @override
+  String get rdAddIngredients => 'Add ingredients';
 }

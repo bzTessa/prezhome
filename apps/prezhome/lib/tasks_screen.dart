@@ -2354,6 +2354,7 @@ class _MaintenanceSection extends StatelessWidget {
                         title: context.l.maintPreset(p.key),
                         selected: false,
                         icon: p.icon,
+                        image: maintenanceImage(p.key),
                         kind: TaskKind.mantenimiento,
                         onTap: () {
                           HapticFeedback.selectionClick();
@@ -2413,10 +2414,11 @@ class _MaintCard extends StatelessWidget {
                 color: AppColors.card,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                Icons.build_outlined,
-                size: 20,
-                color: AppColors.woodDark,
+              padding: const EdgeInsets.all(4),
+              child: Image.asset(
+                maintenanceImage(''),
+                fit: BoxFit.contain,
+                cacheWidth: 126,
               ),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -3100,10 +3102,14 @@ class _PresetTile extends StatelessWidget {
     required this.onTap,
     this.icon,
     this.kind,
+    this.image,
   });
   final String title;
   final bool selected;
   final VoidCallback onTap;
+
+  /// Dibujo propio en el estilo cálido; si no, el del tipo de tarea.
+  final String? image;
 
   /// Icono y tipo propios; si no, salen del título.
   final IconData? icon;
@@ -3131,15 +3137,29 @@ class _PresetTile extends StatelessWidget {
           ),
           child: Column(
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: bg,
-                  borderRadius: BorderRadius.circular(13),
+              if (AppColors.warm)
+                SizedBox.square(
+                  dimension: 44,
+                  child: ExcludeSemantics(
+                    child: CatGlow(
+                      child: Image.asset(
+                        image ?? kind.image,
+                        fit: BoxFit.contain,
+                        cacheWidth: 132,
+                      ),
+                    ),
+                  ),
+                )
+              else
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: bg,
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: Icon(icon ?? kind.icon, color: fg, size: 22),
                 ),
-                child: Icon(icon ?? kind.icon, color: fg, size: 22),
-              ),
               const SizedBox(height: 6),
               Text(
                 title,

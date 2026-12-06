@@ -62,9 +62,12 @@ const _usualMin = 2;
 /// luego por momento del día. Cada receta va en una sola sección de comida;
 /// dentro, favoritas primero, luego las que más coméis y luego las nuevas.
 /// [eaten] = veces en el plan por receta. Solo devuelve secciones con recetas.
+/// Con menos de [usualFrom] recetas no hay "Las de siempre": se verían las
+/// mismas tarjetas dos veces seguidas.
 List<MapEntry<String, List<Recipe>>> groupRecipesBySection(
   List<Recipe> recipes, {
   Map<String, int> eaten = const {},
+  int usualFrom = 12,
 }) {
   final order = {for (var i = 0; i < recipes.length; i++) recipes[i].id: i};
   int byUse(Recipe a, Recipe b) {
@@ -85,8 +88,9 @@ List<MapEntry<String, List<Recipe>>> groupRecipesBySection(
   }
   groups['usual'] =
       [
-        for (final r in recipes)
-          if ((eaten[r.id] ?? 0) >= _usualMin) r,
+        if (recipes.length >= usualFrom)
+          for (final r in recipes)
+            if ((eaten[r.id] ?? 0) >= _usualMin) r,
       ]..sort((a, b) {
         final e = (eaten[b.id] ?? 0).compareTo(eaten[a.id] ?? 0);
         return e != 0 ? e : byUse(a, b);

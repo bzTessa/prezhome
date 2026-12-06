@@ -751,6 +751,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.person_add_alt_1_outlined,
               title: context.l.hhAddGuestTitle,
+              image: 'assets/images/onb_personas.png',
               onTap: () => _addPerson(data.homeId!),
             ),
             SettingsRow(
@@ -852,6 +853,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.favorite_outline,
               title: context.l.hhNutrition,
+              image: 'assets/images/onb_cabeza.png',
               subtitle: context.l.hhNutritionSub,
               iconBg: AppColors.terracottaBg,
               iconFg: AppColors.terracotta,
@@ -866,6 +868,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               SettingsRow(
                 icon: Icons.tune_rounded,
                 title: context.l.homeCustomize,
+                image: 'assets/images/casa_notas.png',
                 subtitle: context.l.hhCustomizeHomeSub,
                 onTap: customize,
               ),
@@ -952,6 +955,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               builder: (context, country, _) => SettingsRow(
                 icon: Icons.public_rounded,
                 title: '${context.l.country}: ${country.flag} ${country.name}',
+                image: 'assets/images/onb_compra.png',
                 subtitle: context.l.countryHint,
                 onTap: () => _pickCountry(homeId),
               ),
@@ -959,6 +963,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.home_work_outlined,
               title: context.l.hiTile,
+              image: 'assets/images/casa_wifi.png',
               subtitle: context.l.hiTileSub,
               iconBg: AppColors.terracottaBg,
               iconFg: AppColors.terracotta,
@@ -967,6 +972,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.auto_awesome_outlined,
               title: context.l.hhLearned,
+              image: 'assets/images/ilust_envases.png',
               subtitle: context.l.hhLearnedShort,
               onTap: () => push(PackSizesScreen(homeId: homeId)),
             ),
@@ -974,6 +980,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               SettingsRow(
                 icon: Icons.handshake_outlined,
                 title: context.l.sxTile,
+                image: 'assets/images/ilust_cuentas.png',
                 subtitle: context.l.sxTileSub,
                 iconBg: AppColors.sageBg,
                 iconFg: AppColors.sage,
@@ -987,6 +994,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.bar_chart_rounded,
               title: context.l.hhYourData,
+              image: 'assets/images/ilust_plan_semana.png',
               subtitle: context.l.hhYourDataSub,
               iconBg: AppColors.lilacBg,
               iconFg: AppColors.lilac,
@@ -997,6 +1005,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.receipt_long_outlined,
               title: context.l.hhExpenses,
+              image: 'assets/images/ilust_ahorro.png',
               subtitle: context.l.hhExpensesSub,
               iconBg: AppColors.sageBg,
               iconFg: AppColors.sage,
@@ -1016,6 +1025,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.workspace_premium_outlined,
               title: context.l.hhYourPlan,
+              image: 'assets/images/miau_celebrando.png',
               subtitle: context.l.hhYourPlanSub,
               iconBg: AppColors.goldBg,
               iconFg: AppColors.woodDark,
@@ -1325,6 +1335,12 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                     )
                   else
                     Chip(
+                      avatar: Supermarket.byKey(k) == null
+                          ? null
+                          : SupermarketBadge(
+                              supermarket: Supermarket.byKey(k)!,
+                              size: 20,
+                            ),
                       label: Text(Supermarket.labelFor(k)),
                       backgroundColor: AppColors.sageBg,
                       side: BorderSide.none,

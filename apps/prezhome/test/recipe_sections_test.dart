@@ -42,11 +42,22 @@ void main() {
         _r('Paella', ['lunch'], fav: true),
       ],
       eaten: {'Lentejas': 5, 'Pollo': 2},
+      usualFrom: 0,
     );
     expect(_titles(groups), {
       'usual': ['Lentejas', 'Pollo'],
       'lunch': ['Paella', 'Lentejas', 'Pollo', 'Nueva'],
     });
     expect(groups.first.key, 'usual');
+  });
+  test('con pocas recetas no se repiten en "Las de siempre"', () {
+    final groups = groupRecipesBySection(
+      [
+        _r('Pollo', ['lunch']),
+        _r('Lentejas', ['lunch']),
+      ],
+      eaten: {'Lentejas': 5, 'Pollo': 2},
+    );
+    expect(groups.map((e) => e.key), ['lunch']);
   });
 }
