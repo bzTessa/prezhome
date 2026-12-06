@@ -81,6 +81,7 @@ class Supermarket {
       Supermarket('netto', 'Netto', 0xFFFFD500, '${_logos}netto.png'),
       Supermarket('penny', 'Penny', 0xFFCD1414, '${_logos}penny.png'),
       Supermarket('globus', 'Globus', 0xFF00653A, '${_logos}globus.png'),
+      Supermarket('dm', 'dm', 0xFF004F9F),
     ],
     'FR': [
       Supermarket('leclerc', 'E.Leclerc', 0xFF0066B3),
@@ -151,6 +152,7 @@ class Supermarket {
       Supermarket('robot', 'Robot', 0xFFE30613),
       Supermarket('mercator', 'Mercator', 0xFFE30613),
       Supermarket('hose', 'Hoše', 0xFF00843D),
+      Supermarket('dm', 'dm', 0xFF004F9F),
     ],
     'HR': [
       Supermarket('konzum', 'Konzum', 0xFFE30613),

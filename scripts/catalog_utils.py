@@ -36,10 +36,15 @@ _UD_UNITS = {
     "piezas",
     "st",
     "stuck",
+    "1 st",
+    "1 stuck",
+    "1 stk",
     "pz",
+    "1 pz",
     "pezzo",
     "pezzi",
     "kom",
+    "1 kom",
 }
 _100G_UNITS = {
     "100 g",
