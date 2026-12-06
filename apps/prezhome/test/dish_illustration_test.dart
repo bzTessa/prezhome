@@ -36,4 +36,21 @@ void main() {
     }
     expect(find.byType(DishIllustration), findsOneWidget);
   });
+
+  test('elige el dibujo de plato por el título', () {
+    expect(
+      platoImageFor('Salmón al horno con patatas'),
+      endsWith('pescado.jpg'),
+    );
+    expect(platoImageFor('Tortilla de patata'), endsWith('huevos.jpg'));
+    expect(platoImageFor('Lentejas con chorizo'), endsWith('legumbres.jpg'));
+    expect(platoImageFor('Pollo asado'), endsWith('pollo.jpg'));
+    expect(
+      platoImageFor('Bowl de pollo salteado con arroz'),
+      endsWith('pollo.jpg'),
+    );
+    expect(platoImageFor('Espaguetis con gambas'), endsWith('pasta.jpg'));
+    expect(platoImageFor('Café con leche y tostada'), endsWith('desayuno.jpg'));
+    expect(platoImageFor('Algo raro', ['dessert']), endsWith('postre.jpg'));
+  });
 }

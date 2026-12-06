@@ -95,6 +95,88 @@ DishKind dishKindFor(String title, [List<String> mealTypes = const []]) {
   return DishKind.plate;
 }
 
+// Dibujos de platos (Cocina cálida), por palabras del título.
+const _platoWords = <String, List<String>>{
+  'bebida': ['batido', 'smoothie', 'zumo', 'limonada', 'infusión', 'té '],
+  'postre': [
+    'tarta', 'bizcocho', 'pastel', 'galleta', 'brownie', 'flan', //
+    'natillas', 'helado', 'postre', 'mousse', 'cookie', 'magdalena',
+  ],
+  'desayuno': [
+    'tostada', 'tortitas', 'pancake', 'avena', 'porridge', 'yogur', //
+    'desayuno', 'café', 'cafe', 'granola', 'muesli',
+  ],
+  'bocadillo': [
+    'bocadillo', 'sándwich', 'sandwich', 'wrap', 'burrito', 'hamburguesa', //
+    'tosta', 'pita', 'montadito', 'pizza', 'quesadilla', 'fajita',
+  ],
+  'huevos': [
+    'tortilla',
+    'huevo',
+    'revuelto',
+    'frittata',
+    'quiche',
+    'shakshuka',
+  ],
+  'sopa': [
+    'sopa', 'crema', 'caldo', 'puré', 'pure', 'gazpacho', 'salmorejo', //
+    'consomé', 'ramen',
+  ],
+  'legumbres': [
+    'lenteja', 'garbanzo', 'alubia', 'judías', 'potaje', 'cocido', //
+    'fabada', 'hummus', 'legumbre', 'chili',
+  ],
+  'pasta': [
+    'pasta', 'espagueti', 'spaghetti', 'macarrones', 'tallarines', 'lasaña', //
+    'lasana', 'fideo', 'noodle', 'ñoquis', 'gnocchi', 'ravioli', 'canelones',
+  ],
+  'arroz': ['arroz', 'paella', 'risotto', 'quinoa', 'cuscús', 'cuscus', 'poke'],
+  'pescado': [
+    'salmón', 'salmon', 'merluza', 'bacalao', 'atún', 'atun', 'pescado', //
+    'dorada', 'lubina', 'gamba', 'langostino', 'calamar', 'sepia', 'mejillon',
+    'mejillón', 'sardina', 'boquerón', 'pulpo', 'marisco',
+  ],
+  'pollo': ['pollo', 'pavo', 'pechuga', 'muslo', 'alitas', 'nuggets'],
+  'carne': [
+    'ternera', 'cerdo', 'filete', 'carne', 'lomo', 'solomillo', 'chuleta', //
+    'albóndiga', 'albondiga', 'costilla', 'cordero', 'entrecot', 'secreto',
+    'salchicha', 'hamburguesa', 'estofado', 'guiso',
+  ],
+  'ensalada': ['ensalada', 'salad'],
+  'verduras': [
+    'verdura', 'vegetal', 'wok', 'calabacín', 'berenjena', 'brócoli', //
+    'brocoli', 'coliflor', 'espinaca', 'champiñ', 'pisto', 'menestra',
+    'parrillada', 'asad',
+  ],
+};
+
+/// Dibujo de plato de Gemini para una receta sin foto (Cocina cálida).
+String platoImageFor(String title, [List<String> mealTypes = const []]) {
+  // Gana la palabra que sale antes en el título: «Bowl de pollo con arroz»
+  // es pollo y «Espaguetis con gambas», pasta.
+  final t = '${title.toLowerCase()} ';
+  String? best;
+  var at = t.length;
+  for (final e in _platoWords.entries) {
+    for (final w in e.value) {
+      final i = t.indexOf(w);
+      if (i >= 0 && i < at) {
+        at = i;
+        best = e.key;
+      }
+    }
+  }
+  if (best != null) return 'assets/images/plato_$best.jpg';
+  final kind = mealTypes.contains('dessert')
+      ? 'postre'
+      : mealTypes.contains('drink')
+      ? 'bebida'
+      : mealTypes.contains('breakfast') || mealTypes.contains('snack')
+      ? 'desayuno'
+      : 'verduras';
+  return 'assets/images/plato_$kind.jpg';
+}
+
 /// Plato visto desde arriba, dibujado en código, para las recetas sin foto.
 /// El mismo título da siempre el mismo dibujo.
 class DishIllustration extends StatelessWidget {
@@ -109,6 +191,16 @@ class DishIllustration extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) {
+      return Image.asset(
+        platoImageFor(title, mealTypes),
+        fit: BoxFit.cover,
+        alignment: const Alignment(0, -0.4),
+        cacheWidth: 640,
+        width: double.infinity,
+        height: double.infinity,
+      );
+    }
     final kind = dishKindFor(title, mealTypes);
     return CustomPaint(
       painter: _DishPainter(

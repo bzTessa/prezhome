@@ -85,18 +85,7 @@ class WarmMealHero extends StatelessWidget {
                             radius: 0,
                             cacheWidth: RecipeImage.fullCacheWidth,
                           )
-                        : ColoredBox(
-                            color: AppColors.dark
-                                ? AppColors.card
-                                : const Color(0xFFF7EBD9),
-                            child: Padding(
-                              padding: const EdgeInsets.all(24),
-                              child: DishIllustration(
-                                title: title,
-                                mealTypes: [mealType],
-                              ),
-                            ),
-                          ),
+                        : DishIllustration(title: title, mealTypes: [mealType]),
                   ),
                   // Funde la foto con el terracota de abajo.
                   Positioned(

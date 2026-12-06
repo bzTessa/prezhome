@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prezhome/models/recipe.dart';
+import 'package:prezhome/theme/app_theme.dart';
 import 'package:prezhome/widgets/recipe_image.dart';
 
 Recipe _recipeWithPhoto() => Recipe(
@@ -13,6 +14,11 @@ Recipe _recipeWithPhoto() => Recipe(
 );
 
 void main() {
+  // Aquí se mira la foto de red; en Cocina cálida el hueco mientras carga
+  // es otra imagen (el dibujo del plato) y habría dos.
+  setUp(() => AppColors.warm = false);
+  tearDown(() => AppColors.warm = true);
+
   testWidgets(
     'RecipeImage miniatura usa gaplessPlayback y cacheWidth constante al cambiar ancho',
     (tester) async {
