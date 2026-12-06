@@ -404,10 +404,22 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
       // 5. Quitar de la lista y del carrito lo que trae el ticket. Secundario.
       var crossed = 0;
       try {
-        crossed = await ShoppingCheckout(client: _client).clearCoveredByTicket([
-          for (final it in _items)
-            if (it.name.text.trim().isNotEmpty) it.name.text.trim(),
-        ], listId: widget.shoppingListId);
+        final bought = <String, ({double qty, int units})>{};
+        for (final it in _items) {
+          final name = it.name.text.trim();
+          final q = _num(it.quantity.text);
+          if (name.isEmpty || q <= 0) continue;
+          final prev = bought[name];
+          bought[name] = (qty: (prev?.qty ?? 0) + q, units: it.unitsPerPack);
+        }
+        crossed = await ShoppingCheckout(client: _client).clearCoveredByTicket(
+          [
+            for (final it in _items)
+              if (it.name.text.trim().isNotEmpty) it.name.text.trim(),
+          ],
+          listId: widget.shoppingListId,
+          bought: bought,
+        );
       } catch (e) {
         debugPrint('No se pudo tachar de la lista: $e');
       }

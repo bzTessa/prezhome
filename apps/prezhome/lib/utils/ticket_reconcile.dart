@@ -173,3 +173,34 @@ TicketReconcileResult reconcileTicket({
     totalTicketItems: nonEmptyCount,
   );
 }
+
+/// Lo que queda por comprar de [item] tras un ticket que trae [ticketQty]
+/// (paquetes, o kilos si va a peso) con [unitsPerPack] unidades por paquete.
+/// Null = ya no queda nada o no se puede saber: la fila se quita entera.
+///
+/// Sirve para compras pequeñas: la lista pide 6 briks de leche para la
+/// semana, el ticket trae 2 y quedan 4 en la lista. Solo resta cuando la
+/// cuenta es segura: envases conocidos ([ShoppingListItem.packSize]) con un
+/// ticket en paquetes enteros, o peso (g/kg) con un ticket en kilos. Una
+/// "Patata 4 ud" con "1" en el ticket puede ser una malla: se quita entera.
+double? leftAfterTicket(
+  ShoppingListItem item,
+  double ticketQty, {
+  int unitsPerPack = 1,
+}) {
+  final need = item.quantity;
+  if (need == null || need <= 0 || ticketQty <= 0) return null;
+  final whole = (ticketQty - ticketQty.roundToDouble()).abs() < 1e-6;
+  final unit = (item.unit ?? '').trim().toLowerCase();
+  double? left;
+  if (!whole && (unit == 'g' || unit == 'kg')) {
+    left = need - (unit == 'g' ? ticketQty * 1000 : ticketQty);
+  } else if (whole && (item.packSize ?? 0) > 0) {
+    final per = isCountUnit(item.unit) && unitsPerPack > 1
+        ? unitsPerPack.toDouble()
+        : item.packSize!;
+    left = need - ticketQty * per;
+  }
+  if (left == null || left <= 1e-6) return null;
+  return left;
+}
