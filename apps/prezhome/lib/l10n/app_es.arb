@@ -2437,7 +2437,7 @@
   "bcSearching": "Buscando el producto…",
   "bcNoPermission": "Necesito permiso para usar la cámara y poder escanear el código. Puedes concederlo en los ajustes del teléfono.",
   "bcCameraError": "No pude abrir la cámara para escanear. Puedes añadir el producto a mano desde el inventario.",
-  "planFeature": "{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Foto de lo que comes} other{Recetas desde un enlace}}",
+  "planFeature": "{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Fotos del plato y la nevera} other{Recetas desde un enlace}}",
   "@planFeature": {
     "placeholders": {
       "id": {
@@ -4647,5 +4647,57 @@
   },
   "recShowSection": "Mostrar",
   "recHideSection": "Ocultar",
-  "recSecMenu": "Opciones de la sección"
+  "recSecMenu": "Opciones de la sección",
+  "ppTitle": "Foto de la nevera",
+  "ppMenu": "Foto de la nevera o la despensa",
+  "ppMenuHint": "Revisas lo que sale antes de guardarlo",
+  "ppStartTitle": "Haz una foto a la nevera o la despensa",
+  "ppStartSub": "Saldrá una lista con lo que se ve. Eliges qué guardar, cuántos y dónde.",
+  "ppLooking": "Mirando lo que hay…",
+  "ppCantRead": "No se pudo leer la foto",
+  "ppSaveError": "No se pudo guardar",
+  "ppReview": "Revisa lo que se ve",
+  "ppReviewSub": "Puede faltar algo o haber un nombre mal, y las fechas son aproximadas.",
+  "ppPlace": "La foto es de",
+  "ppNothing": "No se ha reconocido ningún producto. Añádelos a mano.",
+  "ppAddRow": "Añadir producto",
+  "ppChangeZone": "Cambiar dónde se guarda",
+  "ppChangeDate": "Cambiar la fecha",
+  "ppNoDate": "Sin fecha",
+  "ppHave": "Ya lo tienes",
+  "ppName": "Producto",
+  "ppLess": "Uno menos",
+  "ppMore": "Uno más",
+  "ppExpires": "hasta el {date}",
+  "@ppExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ppBestBefore": "congelado, hasta el {date}",
+  "@ppBestBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ppSave": "{count, plural, =1{Guardar 1 producto en casa} other{Guardar {count} productos en casa}}",
+  "@ppSave": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ppAdded": "{count, plural, =1{1 producto guardado en casa} other{{count} productos guardados en casa}}",
+  "@ppAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
