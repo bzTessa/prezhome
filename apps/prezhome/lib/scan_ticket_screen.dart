@@ -11,6 +11,7 @@ import 'utils/money.dart';
 
 import 'models/shopping_list_item.dart';
 import 'services/count_prefs.dart';
+import 'services/home_country.dart';
 import 'services/offline_provider.dart';
 import 'services/price_memory.dart';
 import 'services/product_photo_resolver.dart';
@@ -218,7 +219,13 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
       final res = await _client.functions
           .invoke(
             'scan-ticket',
-            body: {'image_base64': base64Image, 'mime_type': mime},
+            body: {
+              'image_base64': base64Image,
+              'mime_type': mime,
+              // Nombres en el idioma de la app aunque el ticket venga en
+              // catalán ("GALTES" → "Carrilleras").
+              ...HomeCountry.aiLocale,
+            },
           )
           .timeout(
             const Duration(seconds: 75),
