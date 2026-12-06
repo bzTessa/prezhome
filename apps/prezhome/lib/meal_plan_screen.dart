@@ -17,6 +17,7 @@ import 'models/ready_meal.dart';
 import 'models/recipe.dart';
 import 'month_calendar_screen.dart';
 import 'services/calendar_sync.dart';
+import 'services/home_people.dart';
 import 'services/household_servings.dart';
 import 'services/leftovers.dart';
 import 'services/home_food_restrictions.dart';
@@ -237,6 +238,12 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
           mealsAtHome: p.mealsAtHome,
         ),
       );
+    }
+    // Personas sin cuenta (niños, quien no usa la app): comen siempre en
+    // casa y un niño cuenta menos.
+    final today = DateTime.now();
+    for (final p in await HomePeople(_client).loadPeople(homeId)) {
+      members.add(HouseholdMember(name: p.name, portion: p.portionOn(today)));
     }
     // Garantizamos al menos al usuario actual (si profiles no lo devolviera).
     if (!members.any((m) => m.isMe)) {

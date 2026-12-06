@@ -27,8 +27,17 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     await _tapText(tester, 'Comenzar');
-    expect(find.text('¿Cuántas personas vivís?'), findsOneWidget);
-    expect(find.text('2 personas'), findsOneWidget);
+    expect(find.text('¿Quién vive en casa?'), findsOneWidget);
+    expect(find.text('Tú'), findsOneWidget);
+    // Añade a una niña con su año de nacimiento.
+    await _tapText(tester, 'Añadir a alguien');
+    await tester.enterText(find.byType(TextField), 'Ana');
+    await tester.pump();
+    await _tapText(tester, 'Niño o niña (3 a 12)');
+    await _tapText(tester, '${DateTime.now().year - 6}');
+    await _tapText(tester, 'Guardar');
+    expect(find.text('Ana'), findsOneWidget);
+    expect(find.text('Niño o niña · 6 años'), findsOneWidget);
     await _tapText(tester, 'Continuar');
 
     expect(find.text('¿Qué quieres quitarte de la cabeza?'), findsOneWidget);
@@ -86,8 +95,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     await _tapText(tester, 'Get started');
-    expect(find.text('How many people live with you?'), findsOneWidget);
-    expect(find.text('2 people'), findsOneWidget);
+    expect(find.text('Who lives at home?'), findsOneWidget);
+    expect(find.text('You'), findsOneWidget);
   });
 
   testWidgets(
@@ -111,7 +120,7 @@ void main() {
       await _tapText(tester, 'Ver mi hogar');
 
       expect(find.text('Así queda tu hogar'), findsOneWidget);
-      expect(find.text('2 personas'), findsOneWidget);
+      expect(find.text('Solo yo'), findsOneWidget);
       expect(find.text('REWE'), findsOneWidget);
 
       await tester.tap(find.byIcon(Icons.arrow_back_rounded));

@@ -147,10 +147,11 @@ class AppLocalizationsBs extends AppLocalizations {
   String get onbSectionHome => 'Tvoj dom';
 
   @override
-  String get onbPeopleTitle => 'Koliko vas živi u domu?';
+  String get onbPeopleTitle => 'Ko živi u kući?';
 
   @override
-  String get onbPeopleHint => 'Za porcije, kupovinu i podjelu zadataka.';
+  String get onbPeopleHint =>
+      'I one koji neće koristiti aplikaciju. Tako se računaju porcije, zadaci i prostor za djecu.';
 
   @override
   String get onbSectionGoals => 'Šta te zaokuplja';
@@ -6983,5 +6984,75 @@ class AppLocalizationsBs extends AppLocalizations {
   @override
   String cmOf(int total) {
     return 'od $total';
+  }
+
+  @override
+  String get onbMe => 'Ti';
+
+  @override
+  String onbMeNamed(String name) {
+    return '$name (ti)';
+  }
+
+  @override
+  String get onbMeHint => 'Dodirni da upišeš svoje ime';
+
+  @override
+  String get onbAddPerson => 'Dodaj nekoga';
+
+  @override
+  String get onbPersonName => 'Ime';
+
+  @override
+  String get onbYourName => 'Tvoje ime';
+
+  @override
+  String get onbRemovePerson => 'Ukloni';
+
+  @override
+  String get onbBornIn => 'Rođen/a';
+
+  @override
+  String ageGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Beba (do 3 godine)',
+      'child': 'Dijete (3 do 12)',
+      'teen': 'Tinejdžer',
+      'other': 'Odrasla osoba',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ageGroupShort(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Beba',
+      'child': 'Dijete',
+      'teen': 'Tinejdžer',
+      'other': 'Odrasla osoba',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ageMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mjeseci',
+      one: '1 mjesec',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ageYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count godina',
+      one: '1 godina',
+    );
+    return '$_temp0';
   }
 }

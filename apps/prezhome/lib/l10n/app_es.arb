@@ -62,8 +62,8 @@
   "homeJoin": "Unirme a un hogar",
   "sessionLoadError": "No se pudo cargar tu perfil.",
   "onbSectionHome": "Tu hogar",
-  "onbPeopleTitle": "¿Cuántas personas vivís?",
-  "onbPeopleHint": "Para calcular raciones, la compra y el reparto de tareas.",
+  "onbPeopleTitle": "¿Quién vive en casa?",
+  "onbPeopleHint": "También quien no vaya a usar la app. Así salen las raciones, el reparto de tareas y lo de los peques.",
   "onbSectionGoals": "Lo que te ocupa",
   "onbGoalsTitle": "¿Qué quieres quitarte de la cabeza?",
   "onbGoalsHint": "Elige todo lo que quieras. Lo demás quedará escondido.",
@@ -4483,6 +4483,53 @@
   "@cmOf": {
     "placeholders": {
       "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onbMe": "Tú",
+  "onbMeNamed": "{name} (tú)",
+  "@onbMeNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onbMeHint": "Toca para poner tu nombre",
+  "onbAddPerson": "Añadir a alguien",
+  "onbPersonName": "Nombre",
+  "onbYourName": "Tu nombre",
+  "onbRemovePerson": "Quitar",
+  "onbBornIn": "Nació en",
+  "ageGroup": "{group, select, baby{Bebé (menos de 3 años)} child{Niño o niña (3 a 12)} teen{Adolescente} other{Adulto}}",
+  "@ageGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "ageGroupShort": "{group, select, baby{Bebé} child{Niño o niña} teen{Adolescente} other{Adulto}}",
+  "@ageGroupShort": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "ageMonths": "{count, plural, =1{1 mes} other{{count} meses}}",
+  "@ageMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageYears": "{count, plural, =1{1 año} other{{count} años}}",
+  "@ageYears": {
+    "placeholders": {
+      "count": {
         "type": "int"
       }
     }

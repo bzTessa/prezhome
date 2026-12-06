@@ -5,6 +5,7 @@ import '../models/country.dart';
 import '../models/dashboard_prefs.dart';
 import '../models/onboarding_answers.dart';
 import 'home_country.dart';
+import 'home_people.dart';
 import 'offline_provider.dart';
 import 'starter_week.dart';
 
@@ -38,12 +39,17 @@ class OnboardingApplier {
       if (user == null) return false;
       final row = await client
           .from('profiles')
-          .select('home_id, dashboard_prefs, diet, allergies')
+          .select(
+            'home_id, full_name, dashboard_prefs, diet, allergies, cook_time_pref',
+          )
           .eq('id', user.id)
           .maybeSingle();
       final homeId = row?['home_id'] as String?;
       if (homeId == null) return false; // aún sin hogar: esperar
 
+      final myName = answers.members.isEmpty
+          ? ''
+          : answers.members.first.name.trim();
       final raw = row?['dashboard_prefs'];
       final base = raw is Map
           ? DashboardPrefs.fromJson(Map<String, dynamic>.from(raw))
@@ -62,8 +68,15 @@ class OnboardingApplier {
               }.toList(),
             if (answers.diet != null && row?['diet'] == null)
               'diet': answers.diet,
+            if (answers.cookTime != null && row?['cook_time_pref'] == null)
+              'cook_time_pref': answers.cookTime,
+            if (myName.isNotEmpty &&
+                ((row?['full_name'] as String?)?.trim().isEmpty ?? true))
+              'full_name': myName,
           })
           .eq('id', user.id);
+
+      await _addPeople(client, homeId, user.id, answers);
 
       if (answers.countryCode != null && answers.countryCode!.isNotEmpty) {
         await HomeCountry.set(client, homeId, Country.of(answers.countryCode));
@@ -90,7 +103,7 @@ class OnboardingApplier {
         weekBuilt = await StarterWeek.buildIfEmpty(
           client,
           homeId,
-          answers.people,
+          answers.servingsOn(DateTime.now()),
         );
       } catch (e) {
         debugPrint('StarterWeek error: $e');
@@ -101,6 +114,30 @@ class OnboardingApplier {
     } catch (e) {
       debugPrint('OnboardingApplier error: $e');
       return false;
+    }
+  }
+
+  /// Apunta como personas sin cuenta a los demás de casa (el primero eres
+  /// tú). Solo en una casa recién creada: si ya hay más cuentas o personas,
+  /// quien se une no duplica a nadie.
+  static Future<void> _addPeople(
+    SupabaseClient client,
+    String homeId,
+    String myId,
+    OnboardingAnswers answers,
+  ) async {
+    final others = answers.members.skip(1).toList();
+    if (others.isEmpty) return;
+    final accounts = await client
+        .from('profiles')
+        .select('id')
+        .eq('home_id', homeId);
+    if ((accounts as List).any((r) => r['id'] != myId)) return;
+    final people = HomePeople(client);
+    if ((await people.loadPeople(homeId)).isNotEmpty) return;
+    for (final p in others) {
+      if (p.name.trim().isEmpty) continue;
+      await people.add(homeId, p.name, person: p);
     }
   }
 }

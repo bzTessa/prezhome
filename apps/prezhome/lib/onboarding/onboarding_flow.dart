@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../l10n/l10n.dart';
 import '../login_screen.dart';
 import '../models/country.dart';
+import '../models/home_person.dart';
 import '../models/onboarding_answers.dart';
 import '../models/supermarket.dart';
 import '../services/home_country.dart';
@@ -14,6 +15,7 @@ import '../utils/miau_mood_resolver.dart';
 import '../widgets/animations/press_scale.dart';
 import '../widgets/miau_character.dart';
 import '../widgets/supermarket_badge.dart';
+import 'members_editor.dart';
 import 'onboarding_widgets.dart';
 
 /// Primer arranque: bienvenida + cuestionario + perfil de hogar. Las
@@ -37,7 +39,9 @@ class OnboardingFlow extends StatefulWidget {
 class _OnboardingFlowState extends State<OnboardingFlow> {
   /// 0 = bienvenida; 1..[_questions] = preguntas; [_questions]+1 = resultado.
   late int _page = widget.initialPage;
-  late OnboardingAnswers _a = widget.initialAnswers;
+  late OnboardingAnswers _a = widget.initialAnswers.members.isEmpty
+      ? widget.initialAnswers.copyWith(members: const [HomePerson(name: '')])
+      : widget.initialAnswers;
   bool _goingForward = true;
 
   static const int _questions = 5;
@@ -113,9 +117,9 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           subtitle: context.l.onbPeopleHint,
           onBack: _back,
           onContinue: _next,
-          child: _PeoplePicker(
-            value: _a.people,
-            onChanged: (v) => setState(() => _a = _a.copyWith(people: v)),
+          child: MembersEditor(
+            members: _a.members,
+            onChanged: (v) => setState(() => _a = _a.copyWith(members: v)),
           ),
         );
       case 2:
@@ -550,119 +554,6 @@ class _IntroFeatureTile extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-// ---- Personas ------------------------------------------------------------------
-
-class _PeoplePicker extends StatelessWidget {
-  const _PeoplePicker({required this.value, required this.onChanged});
-
-  final int value;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final reduced = AppMotion.reduceMotionOf(context);
-    Widget round(IconData icon, VoidCallback? onTap, String tip) => IconButton(
-      onPressed: onTap == null
-          ? null
-          : () {
-              HapticFeedback.selectionClick();
-              onTap();
-            },
-      tooltip: tip,
-      iconSize: 30,
-      style: IconButton.styleFrom(
-        backgroundColor: AppColors.card,
-        disabledBackgroundColor: AppColors.card.withValues(alpha: 0.5),
-        fixedSize: const Size(64, 64),
-        side: BorderSide(color: AppColors.cardEdge),
-      ),
-      icon: Icon(icon, color: AppColors.ink),
-    );
-
-    return Column(
-      children: [
-        const SizedBox(height: 24),
-        // Se reduce en móviles estrechos en lugar de desbordar.
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              round(
-                Icons.remove_rounded,
-                value > 1 ? () => onChanged(value - 1) : null,
-                context.l.onbOneLess,
-              ),
-              const SizedBox(width: 24),
-              AnimatedSwitcher(
-                duration: AppMotion.effectiveDuration(
-                  AppMotion.fast,
-                  reduceMotion: reduced,
-                ),
-                transitionBuilder: (c, a) =>
-                    ScaleTransition(scale: a, child: c),
-                child: Container(
-                  key: ValueKey(value),
-                  width: 130,
-                  height: 130,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppColors.woodDark.withValues(alpha: 0.12),
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.woodDark, width: 3),
-                  ),
-                  child: Text(
-                    value >= 8 ? '8+' : '$value',
-                    style: TextStyle(
-                      fontSize: 56,
-                      letterSpacing: -0.6,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.woodDark,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 24),
-              round(
-                Icons.add_rounded,
-                value < 8 ? () => onChanged(value + 1) : null,
-                context.l.onbOneMore,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 24),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 4,
-          children: [
-            for (var i = 0; i < value.clamp(1, 8); i++)
-              Icon(
-                Icons.person_rounded,
-                size: 34,
-                color: [
-                  AppColors.terracotta,
-                  AppColors.sage,
-                  AppColors.frost,
-                  AppColors.peach,
-                ][i % 4],
-              ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Text(
-          context.l.onbPeopleCount(value),
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            color: AppColors.inkMuted,
-          ),
-        ),
-      ],
     );
   }
 }

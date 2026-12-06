@@ -84,8 +84,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -93,9 +92,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -353,13 +350,13 @@ abstract class AppLocalizations {
   /// No description provided for @onbPeopleTitle.
   ///
   /// In es, this message translates to:
-  /// **'¿Cuántas personas vivís?'**
+  /// **'¿Quién vive en casa?'**
   String get onbPeopleTitle;
 
   /// No description provided for @onbPeopleHint.
   ///
   /// In es, this message translates to:
-  /// **'Para calcular raciones, la compra y el reparto de tareas.'**
+  /// **'También quien no vaya a usar la app. Así salen las raciones, el reparto de tareas y lo de los peques.'**
   String get onbPeopleHint;
 
   /// No description provided for @onbSectionGoals.
@@ -10847,6 +10844,78 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'de {total}'**
   String cmOf(int total);
+
+  /// No description provided for @onbMe.
+  ///
+  /// In es, this message translates to:
+  /// **'Tú'**
+  String get onbMe;
+
+  /// No description provided for @onbMeNamed.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} (tú)'**
+  String onbMeNamed(String name);
+
+  /// No description provided for @onbMeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para poner tu nombre'**
+  String get onbMeHint;
+
+  /// No description provided for @onbAddPerson.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir a alguien'**
+  String get onbAddPerson;
+
+  /// No description provided for @onbPersonName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get onbPersonName;
+
+  /// No description provided for @onbYourName.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu nombre'**
+  String get onbYourName;
+
+  /// No description provided for @onbRemovePerson.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get onbRemovePerson;
+
+  /// No description provided for @onbBornIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Nació en'**
+  String get onbBornIn;
+
+  /// No description provided for @ageGroup.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, baby{Bebé (menos de 3 años)} child{Niño o niña (3 a 12)} teen{Adolescente} other{Adulto}}'**
+  String ageGroup(String group);
+
+  /// No description provided for @ageGroupShort.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, baby{Bebé} child{Niño o niña} teen{Adolescente} other{Adulto}}'**
+  String ageGroupShort(String group);
+
+  /// No description provided for @ageMonths.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 mes} other{{count} meses}}'**
+  String ageMonths(int count);
+
+  /// No description provided for @ageYears.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 año} other{{count} años}}'**
+  String ageYears(int count);
 }
 
 class _AppLocalizationsDelegate

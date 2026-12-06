@@ -149,11 +149,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onbSectionHome => 'Tu hogar';
 
   @override
-  String get onbPeopleTitle => '¿Cuántas personas vivís?';
+  String get onbPeopleTitle => '¿Quién vive en casa?';
 
   @override
   String get onbPeopleHint =>
-      'Para calcular raciones, la compra y el reparto de tareas.';
+      'También quien no vaya a usar la app. Así salen las raciones, el reparto de tareas y lo de los peques.';
 
   @override
   String get onbSectionGoals => 'Lo que te ocupa';
@@ -7077,5 +7077,75 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String cmOf(int total) {
     return 'de $total';
+  }
+
+  @override
+  String get onbMe => 'Tú';
+
+  @override
+  String onbMeNamed(String name) {
+    return '$name (tú)';
+  }
+
+  @override
+  String get onbMeHint => 'Toca para poner tu nombre';
+
+  @override
+  String get onbAddPerson => 'Añadir a alguien';
+
+  @override
+  String get onbPersonName => 'Nombre';
+
+  @override
+  String get onbYourName => 'Tu nombre';
+
+  @override
+  String get onbRemovePerson => 'Quitar';
+
+  @override
+  String get onbBornIn => 'Nació en';
+
+  @override
+  String ageGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Bebé (menos de 3 años)',
+      'child': 'Niño o niña (3 a 12)',
+      'teen': 'Adolescente',
+      'other': 'Adulto',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ageGroupShort(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Bebé',
+      'child': 'Niño o niña',
+      'teen': 'Adolescente',
+      'other': 'Adulto',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ageMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meses',
+      one: '1 mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ageYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count años',
+      one: '1 año',
+    );
+    return '$_temp0';
   }
 }
