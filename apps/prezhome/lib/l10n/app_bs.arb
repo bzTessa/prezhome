@@ -1748,6 +1748,7 @@
   "swFillEmpty": "Samo praznine",
   "swReplace": "Zamijeni",
   "swNothingToAdd": "Nije bilo slobodnih mjesta za tu sedmicu.",
+  "phPortion": "Koliko je pojedeno?",
   "bwMenu": "Uravnotežena sedmica s AI",
   "bwTitle": "Uravnotežena sedmica",
   "bwExplain": "Pripremit ću ovu sedmicu s novim receptima za ukućane: dob, cilj, kalorije, alergije i ono što ne volite. Mahunarke, riba i jaja raspoređeni, i povrće svaki dan.\n\nZamjenjuje obroke ove sedmice (ponavljajući ostaju) i ponovo pravi listu za kupovinu. Troši 1 AI korištenje ovog mjeseca.",

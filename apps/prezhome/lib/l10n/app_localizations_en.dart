@@ -7110,6 +7110,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get swNothingToAdd => 'There were no free slots for that week.';
 
   @override
+  String get phPortion => 'How much did you eat?';
+
+  @override
   String get bwMenu => 'Balanced week with AI';
 
   @override

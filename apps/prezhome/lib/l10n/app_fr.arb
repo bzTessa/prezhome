@@ -1748,6 +1748,7 @@
   "swFillEmpty": "Seulement les trous",
   "swReplace": "Remplacer",
   "swNothingToAdd": "Il n'y avait pas de place libre cette semaine.",
+  "phPortion": "Combien en as-tu mangé ?",
   "bwMenu": "Semaine équilibrée avec l'IA",
   "bwTitle": "Semaine équilibrée",
   "bwExplain": "Je prépare cette semaine avec de nouvelles recettes pensées pour ceux qui vivent à la maison : âge, objectif, calories, allergies et ce que vous n'aimez pas. Légumineuses, poisson et œufs répartis, et des légumes chaque jour.\n\nRemplace les repas de cette semaine (les répétés restent) et refait la liste de courses. Utilise 1 crédit d'IA du mois.",

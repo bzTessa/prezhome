@@ -7162,6 +7162,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Il n\'y avait pas de place libre cette semaine.';
 
   @override
+  String get phPortion => 'Combien en as-tu mangé ?';
+
+  @override
   String get bwMenu => 'Semaine équilibrée avec l\'IA';
 
   @override

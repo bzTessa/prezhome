@@ -7133,6 +7133,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get swNothingToAdd => 'Für diese Woche gab es keine freien Plätze.';
 
   @override
+  String get phPortion => 'Wie viel hast du gegessen?';
+
+  @override
   String get bwMenu => 'Ausgewogene Woche mit KI';
 
   @override

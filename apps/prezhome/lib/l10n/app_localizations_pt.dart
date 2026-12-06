@@ -7137,6 +7137,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get swNothingToAdd => 'Não havia espaços livres nessa semana.';
 
   @override
+  String get phPortion => 'Quanto comeste?';
+
+  @override
   String get bwMenu => 'Semana equilibrada com IA';
 
   @override

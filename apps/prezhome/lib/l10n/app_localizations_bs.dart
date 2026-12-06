@@ -7042,6 +7042,9 @@ class AppLocalizationsBs extends AppLocalizations {
   String get swNothingToAdd => 'Nije bilo slobodnih mjesta za tu sedmicu.';
 
   @override
+  String get phPortion => 'Koliko je pojedeno?';
+
+  @override
   String get bwMenu => 'Uravnotežena sedmica s AI';
 
   @override

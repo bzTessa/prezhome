@@ -7137,6 +7137,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get swNothingToAdd => 'No hi havia buits lliures en aquesta setmana.';
 
   @override
+  String get phPortion => 'Quant n\'has menjat?';
+
+  @override
   String get bwMenu => 'Setmana equilibrada amb IA';
 
   @override

@@ -1801,6 +1801,7 @@
   "swFillEmpty": "Only gaps",
   "swReplace": "Replace",
   "swNothingToAdd": "There were no free slots for that week.",
+  "phPortion": "How much did you eat?",
   "bwMenu": "Balanced week with AI",
   "bwTitle": "Balanced week",
   "bwExplain": "I'll plan this week with new recipes made for the people at home: age, goal, calories, allergies and dislikes. Legumes, fish and eggs spread out, and vegetables every day.\n\nIt replaces this week's meals (repeating ones stay) and redoes the shopping list. Uses 1 AI credit this month.",
