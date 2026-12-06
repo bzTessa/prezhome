@@ -1795,9 +1795,13 @@
   "onbPersonName": "Ime",
   "onbYourName": "Tvoje ime",
   "onbRemovePerson": "Ukloni",
-  "onbBornIn": "Rođen/a",
+  "onbBornIn": "Kada je rođen/a?",
   "ageGroup": "{group, select, baby{Beba (do 3 godine)} child{Dijete (3 do 12)} teen{Tinejdžer} other{Odrasla osoba}}",
   "ageGroupShort": "{group, select, baby{Beba} child{Dijete} teen{Tinejdžer} other{Odrasla osoba}}",
   "ageMonths": "{count, plural, =1{1 mjesec} other{{count} mjeseci}}",
-  "ageYears": "{count, plural, =1{1 godina} other{{count} godina}}"
+  "ageYears": "{count, plural, =1{1 godina} other{{count} godina}}",
+  "onbYou": "Ti",
+  "onbNewPerson": "Još neko u kući",
+  "onbAgeTitle": "Dob",
+  "ageGroupRange": "{group, select, baby{Do 3 godine} child{Od 3 do 12} teen{Od 12 do 17} other{18 i više}}"
 }

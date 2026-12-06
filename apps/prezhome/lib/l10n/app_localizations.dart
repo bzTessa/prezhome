@@ -11208,7 +11208,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbBornIn.
   ///
   /// In es, this message translates to:
-  /// **'Nació en'**
+  /// **'¿Cuándo nació?'**
   String get onbBornIn;
 
   /// No description provided for @ageGroup.
@@ -11234,6 +11234,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{1 año} other{{count} años}}'**
   String ageYears(int count);
+
+  /// No description provided for @onbYou.
+  ///
+  /// In es, this message translates to:
+  /// **'Tú'**
+  String get onbYou;
+
+  /// No description provided for @onbNewPerson.
+  ///
+  /// In es, this message translates to:
+  /// **'Alguien más en casa'**
+  String get onbNewPerson;
+
+  /// No description provided for @onbAgeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Edad'**
+  String get onbAgeTitle;
+
+  /// No description provided for @ageGroupRange.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, baby{Hasta 3 años} child{De 3 a 12} teen{De 12 a 17} other{18 o más}}'**
+  String ageGroupRange(String group);
 }
 
 class _AppLocalizationsDelegate

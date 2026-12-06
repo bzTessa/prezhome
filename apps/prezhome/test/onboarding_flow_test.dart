@@ -33,8 +33,7 @@ void main() {
     await _tapText(tester, 'Añadir a alguien');
     await tester.enterText(find.byType(TextField), 'Ana');
     await tester.pump();
-    await _tapText(tester, 'Niño o niña (3 a 12)');
-    await _tapText(tester, '${DateTime.now().year - 6}');
+    await _tapText(tester, 'Niño o niña');
     await _tapText(tester, 'Guardar');
     expect(find.text('Ana'), findsOneWidget);
     expect(find.text('Niño o niña · 6 años'), findsOneWidget);

@@ -7366,7 +7366,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onbRemovePerson => 'Retirer';
 
   @override
-  String get onbBornIn => 'Né(e) en';
+  String get onbBornIn => 'Né(e) quand ?';
 
   @override
   String ageGroup(String group) {
@@ -7409,6 +7409,26 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$count ans',
       one: '1 an',
     );
+    return '$_temp0';
+  }
+
+  @override
+  String get onbYou => 'Toi';
+
+  @override
+  String get onbNewPerson => 'Quelqu\'un d\'autre à la maison';
+
+  @override
+  String get onbAgeTitle => 'Âge';
+
+  @override
+  String ageGroupRange(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Moins de 3 ans',
+      'child': '3 à 12 ans',
+      'teen': '12 à 17 ans',
+      'other': '18 ans ou plus',
+    });
     return '$_temp0';
   }
 }

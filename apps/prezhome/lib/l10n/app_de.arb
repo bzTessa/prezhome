@@ -1795,9 +1795,13 @@
   "onbPersonName": "Name",
   "onbYourName": "Dein Name",
   "onbRemovePerson": "Entfernen",
-  "onbBornIn": "Geboren",
+  "onbBornIn": "Wann geboren?",
   "ageGroup": "{group, select, baby{Baby (unter 3)} child{Kind (3 bis 12)} teen{Jugendliche(r)} other{Erwachsen}}",
   "ageGroupShort": "{group, select, baby{Baby} child{Kind} teen{Jugendliche(r)} other{Erwachsen}}",
   "ageMonths": "{count, plural, =1{1 Monat} other{{count} Monate}}",
-  "ageYears": "{count, plural, =1{1 Jahr} other{{count} Jahre}}"
+  "ageYears": "{count, plural, =1{1 Jahr} other{{count} Jahre}}",
+  "onbYou": "Du",
+  "onbNewPerson": "Noch jemand im Haushalt",
+  "onbAgeTitle": "Alter",
+  "ageGroupRange": "{group, select, baby{Unter 3} child{3 bis 12} teen{12 bis 17} other{Ab 18}}"
 }

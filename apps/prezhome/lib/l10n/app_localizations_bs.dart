@@ -7247,7 +7247,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get onbRemovePerson => 'Ukloni';
 
   @override
-  String get onbBornIn => 'Rođen/a';
+  String get onbBornIn => 'Kada je rođen/a?';
 
   @override
   String ageGroup(String group) {
@@ -7290,6 +7290,26 @@ class AppLocalizationsBs extends AppLocalizations {
       other: '$count godina',
       one: '1 godina',
     );
+    return '$_temp0';
+  }
+
+  @override
+  String get onbYou => 'Ti';
+
+  @override
+  String get onbNewPerson => 'Još neko u kući';
+
+  @override
+  String get onbAgeTitle => 'Dob';
+
+  @override
+  String ageGroupRange(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Do 3 godine',
+      'child': 'Od 3 do 12',
+      'teen': 'Od 12 do 17',
+      'other': '18 i više',
+    });
     return '$_temp0';
   }
 }

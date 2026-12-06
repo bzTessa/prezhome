@@ -4662,7 +4662,7 @@
   "onbPersonName": "Nombre",
   "onbYourName": "Tu nombre",
   "onbRemovePerson": "Quitar",
-  "onbBornIn": "Nació en",
+  "onbBornIn": "¿Cuándo nació?",
   "ageGroup": "{group, select, baby{Bebé (menos de 3 años)} child{Niño o niña (3 a 12)} teen{Adolescente} other{Adulto}}",
   "@ageGroup": {
     "placeholders": {
@@ -4692,6 +4692,17 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "onbYou": "Tú",
+  "onbNewPerson": "Alguien más en casa",
+  "onbAgeTitle": "Edad",
+  "ageGroupRange": "{group, select, baby{Hasta 3 años} child{De 3 a 12} teen{De 12 a 17} other{18 o más}}",
+  "@ageGroupRange": {
+    "placeholders": {
+      "group": {
+        "type": "String"
       }
     }
   }

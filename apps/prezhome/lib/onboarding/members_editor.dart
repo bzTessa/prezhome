@@ -1,11 +1,12 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 
 import '../l10n/l10n.dart';
 import '../models/home_person.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animations/press_scale.dart';
+import 'onboarding_widgets.dart';
 
 /// Texto corto de la edad: «Bebé · 9 meses», «Niño o niña · 6 años»,
 /// «Adulto».
@@ -204,8 +205,7 @@ Future<HomePerson?> showPersonSheet(
   builder: (_) => PersonSheet(initial: initial, isMe: isMe),
 );
 
-/// Nombre, grupo de edad y, si es un peque, cuándo nació (mes para bebés,
-/// año para niños).
+/// Nombre, grupo de edad y, si es un peque, mes y año en que nació.
 class PersonSheet extends StatefulWidget {
   const PersonSheet({super.key, this.initial, this.isMe = false});
 
@@ -219,8 +219,7 @@ class PersonSheet extends StatefulWidget {
 class _PersonSheetState extends State<PersonSheet> {
   late final _name = TextEditingController(text: widget.initial?.name ?? '');
   late AgeGroup _group = widget.initial?.group ?? AgeGroup.adult;
-  late int? _year = widget.initial?.birthDate?.year;
-  late int? _month = widget.initial?.birthDate?.month;
+  late DateTime? _birth = widget.initial?.birthDate;
 
   @override
   void dispose() {
@@ -228,62 +227,125 @@ class _PersonSheetState extends State<PersonSheet> {
     super.dispose();
   }
 
-  bool get _valid {
-    if (!widget.isMe && _name.text.trim().isEmpty) return false;
-    if (_group == AgeGroup.baby) return _year != null && _month != null;
-    if (_group == AgeGroup.child) return _year != null;
-    return true;
+  bool get _valid => widget.isMe || _name.text.trim().isNotEmpty;
+
+  /// Límites de la rueda según el grupo: bebé hasta 3 años, niño de 3 a 12.
+  (DateTime, DateTime) _range(AgeGroup g) {
+    final now = DateTime.now();
+    final thisMonth = DateTime(now.year, now.month);
+    return g == AgeGroup.baby
+        ? (DateTime(now.year - 3, now.month + 1), thisMonth)
+        : (
+            DateTime(now.year - 13, now.month + 1),
+            DateTime(now.year - 3, now.month),
+          );
+  }
+
+  DateTime _birthFor(AgeGroup g) {
+    final (min, max) = _range(g);
+    final b = _birth;
+    if (b != null && !b.isBefore(min) && !b.isAfter(max)) return b;
+    final now = DateTime.now();
+    return g == AgeGroup.baby
+        ? DateTime(now.year, now.month - 6)
+        : DateTime(now.year - 6, now.month);
   }
 
   HomePerson _result() => HomePerson(
     id: widget.initial?.id,
     name: _name.text.trim(),
     group: _group,
-    birthDate: switch (_group) {
-      AgeGroup.baby => DateTime(_year!, _month!),
-      AgeGroup.child => DateTime(_year!, 7),
-      _ => null,
-    },
+    birthDate: _group.asksBirth ? _birthFor(_group) : null,
   );
 
-  static List<int> _yearsFor(AgeGroup g, int thisYear) => g == AgeGroup.baby
-      ? [for (var y = thisYear; y >= thisYear - 2; y--) y]
-      : [for (var y = thisYear - 2; y >= thisYear - 13; y--) y];
+  static IconData _icon(AgeGroup g) => switch (g) {
+    AgeGroup.adult => Icons.person_rounded,
+    AgeGroup.teen => Icons.headphones_rounded,
+    AgeGroup.child => Icons.backpack_rounded,
+    AgeGroup.baby => Icons.child_friendly_rounded,
+  };
+
+  static Color _tone(AgeGroup g) => switch (g) {
+    AgeGroup.adult => AppColors.terracotta,
+    AgeGroup.teen => AppColors.frost,
+    AgeGroup.child => AppColors.sage,
+    AgeGroup.baby => AppColors.peach,
+  };
+
+  void _pick(AgeGroup g) => setState(() {
+    HapticFeedback.selectionClick();
+    _group = g;
+    if (g.asksBirth) _birth = _birthFor(g);
+  });
+
+  Widget _tile(AgeGroup g) {
+    final on = _group == g;
+    final tone = _tone(g);
+    return PressScale(
+      onTap: () => _pick(g),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+        decoration: BoxDecoration(
+          color: on ? tone.withValues(alpha: 0.12) : AppColors.card,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: on ? tone : AppColors.cardEdge,
+            width: on ? 2 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: tone.withValues(alpha: 0.16),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(_icon(g), color: tone, size: 22),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l.ageGroupShort(g.id),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.bodyStrong.copyWith(fontSize: 15),
+                  ),
+                  Text(
+                    context.l.ageGroupRange(g.id),
+                    style: AppTextStyles.bodyMuted.copyWith(fontSize: 12.5),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final now = DateTime.now();
     final groups = widget.isMe
         ? const [AgeGroup.adult, AgeGroup.teen]
         : const [AgeGroup.adult, AgeGroup.teen, AgeGroup.child, AgeGroup.baby];
-    final years = _yearsFor(_group, now.year);
-    final months = [
-      for (var m = 1; m <= 12; m++)
-        if (_year != now.year || m <= now.month) m,
-    ];
-    final locale = Localizations.localeOf(context).toLanguageTag();
-
-    Widget chip(String label, bool on, VoidCallback onTap) => ChoiceChip(
-      label: Text(label),
-      selected: on,
-      showCheckmark: false,
-      onSelected: (_) => setState(onTap),
-      selectedColor: AppColors.ink,
-      backgroundColor: AppColors.card,
-      side: BorderSide(color: on ? AppColors.ink : AppColors.cardEdge),
-      labelStyle: AppTextStyles.body.copyWith(
-        fontSize: 15,
-        color: on ? AppColors.cream : AppColors.ink,
-        fontWeight: FontWeight.w500,
-      ),
-      shape: const StadiumBorder(),
-    );
+    final (min, max) = _range(_group);
+    final title = widget.isMe
+        ? context.l.onbYou
+        : (widget.initial == null
+              ? context.l.onbNewPerson
+              : widget.initial!.name);
 
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(
           20,
-          16,
+          8,
           20,
           16 + MediaQuery.viewInsetsOf(context).bottom,
         ),
@@ -292,75 +354,91 @@ class _PersonSheetState extends State<PersonSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Text(title, style: AppTextStyles.headline),
+              const SizedBox(height: 14),
               TextField(
                 controller: _name,
-                autofocus: widget.initial == null,
+                autofocus: widget.initial == null && !widget.isMe,
                 textCapitalization: TextCapitalization.words,
                 maxLength: 40,
                 onChanged: (_) => setState(() {}),
+                style: AppTextStyles.body.copyWith(fontSize: 16),
                 decoration: InputDecoration(
-                  labelText: widget.isMe
+                  hintText: widget.isMe
                       ? context.l.onbYourName
                       : context.l.onbPersonName,
                   counterText: '',
-                ),
-              ),
-              const SizedBox(height: 14),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final g in groups)
-                    chip(context.l.ageGroup(g.id), _group == g, () {
-                      _group = g;
-                      if (!_yearsFor(g, now.year).contains(_year)) {
-                        _year = null;
-                      }
-                    }),
-                ],
-              ),
-              if (_group.asksBirth) ...[
-                const SizedBox(height: 16),
-                Text(context.l.onbBornIn, style: AppTextStyles.bodyStrong),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final y in years)
-                      chip('$y', _year == y, () {
-                        _year = y;
-                        if (y == now.year && (_month ?? 0) > now.month) {
-                          _month = null;
-                        }
-                      }),
-                  ],
-                ),
-                if (_group == AgeGroup.baby && _year != null) ...[
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final m in months)
-                        chip(
-                          DateFormat.MMM(locale).format(DateTime(2000, m)),
-                          _month == m,
-                          () => _month = m,
-                        ),
-                    ],
+                  filled: true,
+                  fillColor: AppColors.card,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide(color: AppColors.cardEdge),
                   ),
-                ],
-              ],
-              const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: _valid
-                      ? () => Navigator.of(context).pop(_result())
-                      : null,
-                  child: Text(context.l.save),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide(color: AppColors.cardEdge),
+                  ),
                 ),
+              ),
+              const SizedBox(height: 18),
+              Text(context.l.onbAgeTitle, style: AppTextStyles.bodyStrong),
+              const SizedBox(height: 8),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 2.5,
+                children: [for (final g in groups) _tile(g)],
+              ),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 200),
+                child: !_group.asksBirth
+                    ? const SizedBox(width: double.infinity)
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 18),
+                          Text(
+                            context.l.onbBornIn,
+                            style: AppTextStyles.bodyStrong,
+                          ),
+                          const SizedBox(height: 6),
+                          Container(
+                            height: 150,
+                            decoration: BoxDecoration(
+                              color: AppColors.card,
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(color: AppColors.cardEdge),
+                            ),
+                            child: CupertinoTheme(
+                              data: CupertinoThemeData(
+                                textTheme: CupertinoTextThemeData(
+                                  dateTimePickerTextStyle: AppTextStyles.body
+                                      .copyWith(fontSize: 19),
+                                ),
+                              ),
+                              child: CupertinoDatePicker(
+                                key: ValueKey(_group),
+                                mode: CupertinoDatePickerMode.monthYear,
+                                initialDateTime: _birthFor(_group),
+                                minimumDate: min,
+                                maximumDate: max,
+                                onDateTimeChanged: (d) =>
+                                    _birth = DateTime(d.year, d.month),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
+              const SizedBox(height: 20),
+              OnboardingButton(
+                label: context.l.save,
+                onPressed: _valid
+                    ? () => Navigator.of(context).pop(_result())
+                    : null,
               ),
             ],
           ),

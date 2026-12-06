@@ -1848,9 +1848,13 @@
   "onbPersonName": "Nom",
   "onbYourName": "El teu nom",
   "onbRemovePerson": "Treure",
-  "onbBornIn": "Va néixer el",
+  "onbBornIn": "Quan va néixer?",
   "ageGroup": "{group, select, baby{Nadó (menys de 3 anys)} child{Nen o nena (3 a 12)} teen{Adolescent} other{Adult}}",
   "ageGroupShort": "{group, select, baby{Nadó} child{Nen o nena} teen{Adolescent} other{Adult}}",
   "ageMonths": "{count, plural, =1{1 mes} other{{count} mesos}}",
-  "ageYears": "{count, plural, =1{1 any} other{{count} anys}}"
+  "ageYears": "{count, plural, =1{1 any} other{{count} anys}}",
+  "onbYou": "Tu",
+  "onbNewPerson": "Algú més a casa",
+  "onbAgeTitle": "Edat",
+  "ageGroupRange": "{group, select, baby{Fins a 3 anys} child{De 3 a 12} teen{De 12 a 17} other{18 o més}}"
 }
