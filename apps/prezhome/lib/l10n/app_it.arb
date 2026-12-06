@@ -1747,5 +1747,6 @@
   "swApplyHint": "Questa settimana ha già dei pasti. Riempire solo i vuoti o sostituirla tutta? I pasti ripetuti restano.",
   "swFillEmpty": "Solo i vuoti",
   "swReplace": "Sostituisci",
-  "swNothingToAdd": "Non c'erano posti liberi in quella settimana."
+  "swNothingToAdd": "Non c'erano posti liberi in quella settimana.",
+  "phPortion": "Quanto ne hai mangiato?"
 }

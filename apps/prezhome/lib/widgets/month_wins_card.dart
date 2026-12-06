@@ -87,53 +87,48 @@ class MonthWinsCard extends StatelessWidget {
     );
   }
 
-  Widget _tile(
-    int value,
-    String label,
-    IconData icon,
-    Color color,
-    Color bg,
-  ) => Expanded(
-    child: Semantics(
-      label: '$value $label',
-      excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: color.withValues(alpha: 0.22)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+  Widget _tile(int value, String label, IconData icon, Color color, Color bg) =>
+      Expanded(
+        child: Semantics(
+          label: '$value $label',
+          excludeSemantics: true,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: bg,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: color.withValues(alpha: 0.22)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: AnimatedCounter(
-                    value: value.toDouble(),
-                    formatter: (v) => '${v.round()}',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w800,
-                      color: color,
-                      height: 1.1,
+                Row(
+                  children: [
+                    Expanded(
+                      child: AnimatedCounter(
+                        value: value.toDouble(),
+                        formatter: (v) => '${v.round()}',
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w800,
+                          color: color,
+                          height: 1.1,
+                        ),
+                      ),
                     ),
-                  ),
+                    Icon(icon, size: 18, color: color.withValues(alpha: 0.85)),
+                  ],
                 ),
-                Icon(icon, size: 18, color: color.withValues(alpha: 0.85)),
+                const SizedBox(height: 3),
+                Text(
+                  label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: AppColors.inkMuted, fontSize: 12.5),
+                ),
               ],
             ),
-            const SizedBox(height: 3),
-            Text(
-              label,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: AppColors.inkMuted, fontSize: 12.5),
-            ),
-          ],
+          ),
         ),
-      ),
-    ),
-  );
+      );
 }

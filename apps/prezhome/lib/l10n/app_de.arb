@@ -1747,5 +1747,6 @@
   "swApplyHint": "Diese Woche hat schon Mahlzeiten. Nur Lücken füllen oder alles ersetzen? Wiederkehrende Mahlzeiten bleiben.",
   "swFillEmpty": "Nur Lücken",
   "swReplace": "Ersetzen",
-  "swNothingToAdd": "Für diese Woche gab es keine freien Plätze."
+  "swNothingToAdd": "Für diese Woche gab es keine freien Plätze.",
+  "phPortion": "Wie viel hast du gegessen?"
 }

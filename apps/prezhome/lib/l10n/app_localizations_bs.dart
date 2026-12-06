@@ -7040,4 +7040,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get swNothingToAdd => 'Nije bilo slobodnih mjesta za tu sedmicu.';
+
+  @override
+  String get phPortion => 'Koliko je pojedeno?';
 }

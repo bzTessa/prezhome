@@ -7131,4 +7131,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get swNothingToAdd => 'Für diese Woche gab es keine freien Plätze.';
+
+  @override
+  String get phPortion => 'Wie viel hast du gegessen?';
 }

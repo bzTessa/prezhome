@@ -1747,5 +1747,6 @@
   "swApplyHint": "Cette semaine a déjà des repas. Remplir seulement les trous ou tout remplacer ? Les repas répétés restent.",
   "swFillEmpty": "Seulement les trous",
   "swReplace": "Remplacer",
-  "swNothingToAdd": "Il n'y avait pas de place libre cette semaine."
+  "swNothingToAdd": "Il n'y avait pas de place libre cette semaine.",
+  "phPortion": "Combien en as-tu mangé ?"
 }
