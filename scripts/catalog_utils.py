@@ -7,7 +7,9 @@ pueda importarlo en GitHub Actions sin instalar dependencias.
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+import urllib.robotparser
 
 from open_prices_sync import normalize
 
@@ -15,7 +17,7 @@ _TRANSIENT_HTTP = {429, 502, 503, 504}
 _RETRY_DELAYS = (2, 5, 12)
 
 _KG_UNITS = {"kg", "kilo", "kilos", "el kilo", "1 kg", "1 kilo"}
-_L_UNITS = {"l", "l.", "litro", "litros", "el litro", "1 l", "1 litro"}
+_L_UNITS = {"l", "l.", "lt", "litro", "litros", "el litro", "1 l", "1 litro"}
 _UD_UNITS = {
     "ud",
     "uds",
@@ -34,6 +36,10 @@ _UD_UNITS = {
     "piezas",
     "st",
     "stuck",
+    "pz",
+    "pezzo",
+    "pezzi",
+    "kom",
 }
 _100G_UNITS = {
     "100 g",
@@ -107,7 +113,7 @@ def _canon_measure_unit(raw: str) -> str:
     u = raw.lower()
     if u.startswith("gr") or u == "g":
         return "g"
-    if u.startswith("litro") or u == "l":
+    if u.startswith("litro") or u in ("l", "lt"):
         return "l"
     return u
 
@@ -117,7 +123,7 @@ def extract_size(text: str | None) -> str | None:
     if not text:
         return None
     s = " ".join(text.split())
-    unit_pat = r"(kg|gr?s?|ml|cl|litros?|l)\b"
+    unit_pat = r"(kg|gr?s?|ml|cl|litros?|lt|l)\b"
 
     multi = re.search(
         rf"(?<![a-zA-Z0-9.,])(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*{unit_pat}",
@@ -161,7 +167,7 @@ def unit_price_from_size(
         return None
     s = size.strip().lower()
     factors = {"kg": 1.0, "g": 1000.0, "l": 1.0, "ml": 1000.0, "cl": 100.0}
-    unit_pat = r"(kg|gr?s?|ml|cl|litros?|l)\b"
+    unit_pat = r"(kg|gr?s?|ml|cl|litros?|lt|l)\b"
 
     multi = re.search(rf"(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*{unit_pat}", s)
     if multi:
@@ -243,6 +249,26 @@ def sentence_case_if_all_caps(name: str) -> str:
                 break
         return "".join(chars)
     return cleaned
+
+
+# Los importadores se identifican siempre como PrezHome (nunca como un
+# navegador) y solo leen lo que robots.txt permite. Si una web bloquea esta
+# identidad, el importador falla y no se intenta esquivar el bloqueo.
+HONEST_UA = "Mozilla/5.0 (PrezHome; prezhomeapp@gmail.com)"
+_ROBOTS: dict[str, urllib.robotparser.RobotFileParser] = {}
+
+
+def ensure_allowed(url: str, user_agent: str = HONEST_UA) -> None:
+    """Lanza PermissionError si robots.txt del sitio no permite leer [url]."""
+    parts = urllib.parse.urlsplit(url)
+    base = f"{parts.scheme}://{parts.netloc}"
+    robots = _ROBOTS.get(base)
+    if robots is None:
+        robots = urllib.robotparser.RobotFileParser(f"{base}/robots.txt")
+        robots.read()
+        _ROBOTS[base] = robots
+    if not robots.can_fetch(user_agent, url):
+        raise PermissionError(f"robots.txt no permite leer {url}")
 
 
 def fetch_with_retry(

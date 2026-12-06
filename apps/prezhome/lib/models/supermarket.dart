@@ -43,6 +43,12 @@ class Supermarket {
     Supermarket('condis', 'Condis', 0xFF1D5C7A, '${_logos}condis.png'),
     Supermarket('caprabo', 'Caprabo', 0xFF29ABE2, '${_logos}caprabo.png'),
     Supermarket('hiperdino', 'HiperDino', 0xFF009640, '${_logos}hiperdino.png'),
+    Supermarket(
+      'bonpreu',
+      'Bonpreu / Esclat',
+      0xFFEA5B0C,
+      '${_logos}bonpreu.png',
+    ),
   ];
 
   static const _carrefour = Supermarket(

@@ -839,7 +839,12 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(calls.length, 1);
-      expect(calls.last.catalogs, ['condis', 'mercadona']);
+      expect(calls.last.catalogs, [
+        'condis',
+        'mercadona',
+        'carrefour',
+        'alcampo',
+      ]);
       expect(calls.last.allowed, {
         'condis',
         'mercadona',
@@ -849,7 +854,6 @@ void main() {
       expect(calls.last.includeTickets, isTrue);
       expect(find.text('Barcelona'), findsOneWidget);
       expect(find.textContaining('350 m'), findsOneWidget);
-      expect(find.textContaining('Carrefour, Alcampo'), findsOneWidget);
 
       // 2. Tus súpers.
       await tester.tap(find.text('Tus súpers'));
