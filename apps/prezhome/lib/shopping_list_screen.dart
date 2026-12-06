@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -1983,7 +1984,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             final all = _shown ?? snapshot.data;
             if (all == null) {
               if (snapshot.hasError) {
-                return Center(child: Text(friendlyError(snapshot.error)));
+                return ErrorView(error: snapshot.error);
               }
               return const ShoppingSkeleton();
             }

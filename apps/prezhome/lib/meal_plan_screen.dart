@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'dart:async';
 
 import 'package:device_calendar_plus/device_calendar_plus.dart' show Calendar;
@@ -66,6 +67,12 @@ class MealPlanScreen extends StatefulWidget {
   /// la semana que viene"): el plan va a esa semana y la genera.
   static final generateWeek = ValueNotifier<DateTime?>(null);
 
+  /// "Planificar con estas" desde una sección de Recetas: el plan pregunta
+  /// para cuánto tiempo y da prioridad a esas recetas ([ids]).
+  static final planWithFocus = ValueNotifier<({String name, Set<String> ids})?>(
+    null,
+  );
+
   @override
   State<MealPlanScreen> createState() => _MealPlanScreenState();
 }
@@ -129,6 +136,9 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
   }
 
   bool _generating = false;
+
+  // Recetas con prioridad para el próximo plan ("Planificar con estas").
+  ({String name, Set<String> ids})? _focus;
   int get _energyLevel => PlanPrefs.current.value.energy;
 
   // Día elegido en la tira de la semana (0 = lunes). null = hoy.
@@ -160,13 +170,32 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
     super.initState();
     _future = _load();
     MealPlanScreen.generateWeek.addListener(_onGenerateWeek);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _onGenerateWeek());
+    MealPlanScreen.planWithFocus.addListener(_onPlanWithFocus);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _onGenerateWeek();
+      _onPlanWithFocus();
+    });
   }
 
   @override
   void dispose() {
     MealPlanScreen.generateWeek.removeListener(_onGenerateWeek);
+    MealPlanScreen.planWithFocus.removeListener(_onPlanWithFocus);
     super.dispose();
+  }
+
+  Future<void> _onPlanWithFocus() async {
+    final focus = MealPlanScreen.planWithFocus.value;
+    if (focus == null || !mounted || _generating) return;
+    MealPlanScreen.planWithFocus.value = null;
+    final data = await _future;
+    if (!mounted || data.homeId == null) return;
+    _focus = focus;
+    try {
+      await _askPlanRange(data);
+    } finally {
+      _focus = null;
+    }
   }
 
   Future<void> _onGenerateWeek() async {
@@ -370,6 +399,14 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                 style: AppTextStyles.sheetTitle,
               ),
             ),
+            if (_focus case final f?)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+                child: Text(
+                  context.l.planFocusOn(f.name),
+                  style: AppTextStyles.bodyMuted,
+                ),
+              ),
             for (final (n, label) in [
               (1, context.l.thisWeek),
               (2, context.l.planWeeks(2)),
@@ -469,6 +506,11 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       for (final f in (fbRes as List)) {
         final id = f['recipe_id'] as String;
         scores[id] = (scores[id] ?? 0) + (f['action'] == 'accepted' ? 1 : -1);
+      }
+      // "Planificar con estas": mucho más probables que el resto (los huecos
+      // que no cubran se llenan con las demás).
+      for (final id in _focus?.ids ?? const <String>{}) {
+        scores[id] = (scores[id] ?? 0) + 12;
       }
 
       // Platos ya congelados disponibles (kind='dish' en Congelador con receta).
@@ -2205,7 +2247,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               return const PlanSkeleton();
             }
             if (snapshot.hasError) {
-              return Center(child: Text(friendlyError(snapshot.error)));
+              return ErrorView(error: snapshot.error);
             }
             final data = snapshot.data!;
             if (data.homeId == null) {

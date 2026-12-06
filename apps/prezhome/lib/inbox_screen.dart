@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -244,14 +245,12 @@ class _InboxScreenState extends State<InboxScreen> {
             return const Center(child: CircularProgressIndicator());
           }
           if (snap.hasError) {
-            return Center(
-              child: Text(friendlyError(snap.error, context.l.couldNotLoad)),
-            );
+            return ErrorView(error: snap.error, what: context.l.couldNotLoad);
           }
           final notes = snap.data ?? const [];
           if (notes.isEmpty) {
             return EmptyState(
-              image: 'assets/images/casa_notas.png',
+              image: 'assets/images/vacio_bandeja.png',
               title: context.l.inboxEmptyTitle,
               message: context.l.inboxEmptyHint,
               actionLabel: context.l.captureTitle,

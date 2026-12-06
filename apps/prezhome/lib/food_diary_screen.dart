@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -12,7 +13,6 @@ import 'photo_meal_screen.dart';
 import 'services/plan_diary.dart';
 import 'theme/app_theme.dart';
 import 'widgets/weight_card.dart';
-import 'utils/friendly_error.dart';
 import 'widgets/skeleton.dart';
 import 'widgets/animations/app_transitions.dart';
 import 'l10n/l10n.dart';
@@ -635,7 +635,7 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
               return const DiarySkeleton();
             }
             if (snapshot.hasError) {
-              return Center(child: Text(friendlyError(snapshot.error)));
+              return ErrorView(error: snapshot.error);
             }
             final data = snapshot.data!;
 

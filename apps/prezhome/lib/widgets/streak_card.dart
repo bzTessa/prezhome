@@ -9,6 +9,7 @@ import '../services/home_screen_widget.dart';
 import '../services/house_week.dart';
 import '../services/streak.dart';
 import '../theme/app_theme.dart';
+import 'animations/celebrate.dart';
 import 'home/warm_today.dart';
 
 /// Tarjeta de la racha de "casa al día".
@@ -95,7 +96,12 @@ class StreakCardState extends State<StreakCard> {
         ),
       );
     }
+    // La semana se completa ahora mismo: se celebra una vez.
+    final was = _week;
     setState(() => _week = next);
+    if (was != null && !was.complete && next.complete) {
+      Celebrate.show(context, size: 200, image: 'assets/images/fin_semana.png');
+    }
   }
 
   @override

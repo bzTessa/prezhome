@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -155,7 +156,7 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
-          ? Center(child: Text(friendlyError(_error)))
+          ? ErrorView(error: _error)
           : RefreshIndicator(
               onRefresh: _load,
               child: ListView(
@@ -163,7 +164,7 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
                 children: [
                   if (_expenses.isEmpty)
                     EmptyState(
-                      image: 'assets/images/ilust_cuentas.png',
+                      image: 'assets/images/gas_saldado.png',
                       title: context.l.sxEven,
                       message: context.l.sxEmpty,
                     )

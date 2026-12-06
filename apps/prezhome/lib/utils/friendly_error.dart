@@ -38,19 +38,7 @@ String _reason(Object? error) {
   final t = (error?.toString() ?? '').toLowerCase();
   bool has(List<String> needles) => needles.any(t.contains);
 
-  if (has([
-    'socketexception',
-    'failed host lookup',
-    'clientexception',
-    'connection refused',
-    'connection closed',
-    'network is unreachable',
-    'timeoutexception',
-    'timed out',
-    'xmlhttprequest',
-  ])) {
-    return appL10n.errNoConnection;
-  }
+  if (isNetworkError(error)) return appL10n.errNoConnection;
   if (has(['invalid login credentials', 'invalid_credentials'])) {
     return appL10n.errBadLogin;
   }
@@ -88,3 +76,19 @@ String? _serverMessage(dynamic details) {
 }
 
 String get _generic => appL10n.errGeneric;
+
+/// `true` si el fallo es de conexión (sin red, servidor que no responde…).
+bool isNetworkError(Object? error) {
+  final t = (error?.toString() ?? '').toLowerCase();
+  return const [
+    'socketexception',
+    'failed host lookup',
+    'clientexception',
+    'connection refused',
+    'connection closed',
+    'network is unreachable',
+    'timeoutexception',
+    'timed out',
+    'xmlhttprequest',
+  ].any(t.contains);
+}

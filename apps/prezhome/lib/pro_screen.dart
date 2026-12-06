@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'package:flutter/material.dart';
 import 'l10n/l10n.dart';
 import 'package:flutter/services.dart';
@@ -87,7 +88,7 @@ class _ProScreenState extends State<ProScreen> {
             return const ListSkeleton(rows: 4, leading: false);
           }
           if (snapshot.hasError) {
-            return Center(child: Text(friendlyError(snapshot.error)));
+            return ErrorView(error: snapshot.error);
           }
           final (quotas, packages, wins) = snapshot.data!;
           final free = {

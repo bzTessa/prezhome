@@ -7136,6 +7136,184 @@ class AppLocalizationsIt extends AppLocalizations {
   String get phPortion => 'Quanto ne hai mangiato?';
 
   @override
+  String recAutoName(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'winter': 'Invernali',
+      'summer': 'Estive',
+      'spoon': 'Zuppe e stufati',
+      'beef': 'Con manzo',
+      'chicken': 'Con pollo',
+      'pork': 'Con maiale',
+      'fish': 'Pesce e frutti di mare',
+      'legumes': 'Legumi',
+      'pasta': 'Pasta',
+      'rice': 'Risi',
+      'oven': 'Al forno',
+      'airfryer': 'Friggitrice ad aria',
+      'other': 'Altre',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get recAutoTag => 'Automatica';
+
+  @override
+  String get recYourBook => 'Il tuo ricettario';
+
+  @override
+  String get recOrganize => 'Organizza';
+
+  @override
+  String get recOrganizeTitle => 'Organizza ricettario';
+
+  @override
+  String get recOrganizeHint =>
+      'Trascina per riordinare e nascondi ciò che non usi. Vale per tutta la casa.';
+
+  @override
+  String get recOrganizeAutoHint =>
+      'Le sezioni automatiche si riempiono da sole. Per scegliere tu, rendila tua dal suo menu.';
+
+  @override
+  String recSecOwnSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ricette',
+      one: '1 ricetta',
+    );
+    return '$_temp0 · tua';
+  }
+
+  @override
+  String recSecAutoSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ricette',
+      one: '1 ricetta',
+    );
+    return 'Automatica · $_temp0';
+  }
+
+  @override
+  String get recSecOutOfSeason => 'Automatica · fuori stagione';
+
+  @override
+  String recSuggestText(int count, String name) {
+    return 'Hai $count ricette che rientrano in «$name». Le raccogliamo in una tua sezione?';
+  }
+
+  @override
+  String get recSuggestCreate => 'Crea sezione';
+
+  @override
+  String get recSuggestLater => 'Non ora';
+
+  @override
+  String get recNewSection => 'Nuova sezione';
+
+  @override
+  String get recSectionNameHint => 'Ricette della nonna, Stufati…';
+
+  @override
+  String get recSectionName => 'Nome della sezione';
+
+  @override
+  String get recSaveIn => 'Salva in…';
+
+  @override
+  String get recSaveInHint => 'Può stare in più sezioni insieme.';
+
+  @override
+  String get recSaveInNone =>
+      'Non hai ancora sezioni tue. Crea la prima, per esempio «Ricette della nonna».';
+
+  @override
+  String recAlsoAuto(String names) {
+    return 'Compare già in: $names.';
+  }
+
+  @override
+  String get recDone => 'Fatto';
+
+  @override
+  String get recSecRename => 'Rinomina';
+
+  @override
+  String get recSecAddRecipes => 'Aggiungi ricette';
+
+  @override
+  String get recSecPlan => 'Pianifica con queste';
+
+  @override
+  String get recSecMakeOwn => 'Rendila mia';
+
+  @override
+  String get recSecHide => 'Nascondi sezione';
+
+  @override
+  String get recSecDelete => 'Elimina sezione';
+
+  @override
+  String recSecDeleteConfirm(String name) {
+    return 'Eliminare la sezione «$name»? Le ricette restano.';
+  }
+
+  @override
+  String recSecRemoveFrom(String name) {
+    return 'Togli da «$name»';
+  }
+
+  @override
+  String get recSecEmpty =>
+      'Ancora nessuna ricetta. Aggiungile qui o da ogni ricetta con «Salva in…».';
+
+  @override
+  String recPickTitle(String name) {
+    return 'Aggiungi a «$name»';
+  }
+
+  @override
+  String recPickSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Salva $count ricette',
+      one: 'Salva 1 ricetta',
+      zero: 'Salva',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recPlanFocusTitle(String name) {
+    return 'Rifare il piano dando priorità a «$name»?';
+  }
+
+  @override
+  String get recPlanFocusBody =>
+      'Scegli per quanto tempo e il piano usa soprattutto queste ricette. Le altre riempiono i buchi.';
+
+  @override
+  String get recPlanFocusGo => 'Scegli le date';
+
+  @override
+  String planFocusOn(String name) {
+    return 'Con priorità a «$name»';
+  }
+
+  @override
+  String get recShowSection => 'Mostra';
+
+  @override
+  String get recHideSection => 'Nascondi';
+
+  @override
+  String get recSecMenu => 'Opzioni sezione';
+
+  @override
   String get bwMenu => 'Settimana equilibrata con l\'IA';
 
   @override

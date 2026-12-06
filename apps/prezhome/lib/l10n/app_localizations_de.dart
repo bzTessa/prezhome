@@ -7136,6 +7136,184 @@ class AppLocalizationsDe extends AppLocalizations {
   String get phPortion => 'Wie viel hast du gegessen?';
 
   @override
+  String recAutoName(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'winter': 'Winterküche',
+      'summer': 'Sommerküche',
+      'spoon': 'Suppen und Eintöpfe',
+      'beef': 'Mit Rind',
+      'chicken': 'Mit Hähnchen',
+      'pork': 'Mit Schwein',
+      'fish': 'Fisch und Meeresfrüchte',
+      'legumes': 'Hülsenfrüchte',
+      'pasta': 'Pasta',
+      'rice': 'Reisgerichte',
+      'oven': 'Aus dem Ofen',
+      'airfryer': 'Heißluftfritteuse',
+      'other': 'Andere',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get recAutoTag => 'Automatisch';
+
+  @override
+  String get recYourBook => 'Dein Rezeptbuch';
+
+  @override
+  String get recOrganize => 'Ordnen';
+
+  @override
+  String get recOrganizeTitle => 'Rezeptbuch ordnen';
+
+  @override
+  String get recOrganizeHint =>
+      'Zum Umsortieren ziehen, Unbenutztes ausblenden. Gilt für den ganzen Haushalt.';
+
+  @override
+  String get recOrganizeAutoHint =>
+      'Automatische Abschnitte füllt die App selbst. Um selbst zu wählen, mach ihn über sein Menü zu deinem.';
+
+  @override
+  String recSecOwnSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rezepte',
+      one: '1 Rezept',
+    );
+    return '$_temp0 · deins';
+  }
+
+  @override
+  String recSecAutoSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rezepte',
+      one: '1 Rezept',
+    );
+    return 'Automatisch · $_temp0';
+  }
+
+  @override
+  String get recSecOutOfSeason => 'Automatisch · außerhalb der Saison';
+
+  @override
+  String recSuggestText(int count, String name) {
+    return 'Du hast $count Rezepte für „$name“. In einem eigenen Abschnitt sammeln?';
+  }
+
+  @override
+  String get recSuggestCreate => 'Abschnitt anlegen';
+
+  @override
+  String get recSuggestLater => 'Jetzt nicht';
+
+  @override
+  String get recNewSection => 'Neuer Abschnitt';
+
+  @override
+  String get recSectionNameHint => 'Omas Rezepte, Eintöpfe…';
+
+  @override
+  String get recSectionName => 'Name des Abschnitts';
+
+  @override
+  String get recSaveIn => 'Speichern in…';
+
+  @override
+  String get recSaveInHint => 'Es kann in mehreren gleichzeitig sein.';
+
+  @override
+  String get recSaveInNone =>
+      'Du hast noch keine eigenen Abschnitte. Leg den ersten an, z. B. „Omas Rezepte“.';
+
+  @override
+  String recAlsoAuto(String names) {
+    return 'Erscheint schon in: $names.';
+  }
+
+  @override
+  String get recDone => 'Fertig';
+
+  @override
+  String get recSecRename => 'Umbenennen';
+
+  @override
+  String get recSecAddRecipes => 'Rezepte hinzufügen';
+
+  @override
+  String get recSecPlan => 'Damit planen';
+
+  @override
+  String get recSecMakeOwn => 'Zu meinem machen';
+
+  @override
+  String get recSecHide => 'Abschnitt ausblenden';
+
+  @override
+  String get recSecDelete => 'Abschnitt löschen';
+
+  @override
+  String recSecDeleteConfirm(String name) {
+    return 'Abschnitt „$name“ löschen? Die Rezepte bleiben.';
+  }
+
+  @override
+  String recSecRemoveFrom(String name) {
+    return 'Aus „$name“ entfernen';
+  }
+
+  @override
+  String get recSecEmpty =>
+      'Noch keine Rezepte. Füge sie hier oder im Rezept mit „Speichern in…“ hinzu.';
+
+  @override
+  String recPickTitle(String name) {
+    return 'Zu „$name“ hinzufügen';
+  }
+
+  @override
+  String recPickSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rezepte speichern',
+      one: '1 Rezept speichern',
+      zero: 'Speichern',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recPlanFocusTitle(String name) {
+    return 'Plan neu erstellen mit Vorrang für „$name“?';
+  }
+
+  @override
+  String get recPlanFocusBody =>
+      'Du wählst den Zeitraum, der Plan nimmt vor allem diese Rezepte. Lücken füllen die übrigen.';
+
+  @override
+  String get recPlanFocusGo => 'Zeitraum wählen';
+
+  @override
+  String planFocusOn(String name) {
+    return 'Mit Vorrang für „$name“';
+  }
+
+  @override
+  String get recShowSection => 'Anzeigen';
+
+  @override
+  String get recHideSection => 'Ausblenden';
+
+  @override
+  String get recSecMenu => 'Abschnittsoptionen';
+
+  @override
   String get bwMenu => 'Ausgewogene Woche mit KI';
 
   @override
