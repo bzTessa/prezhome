@@ -1,10 +1,10 @@
+import 'widgets/error_view.dart';
 import 'package:flutter/material.dart';
 import 'l10n/l10n.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'pro_screen.dart';
 import 'theme/app_theme.dart';
-import 'utils/friendly_error.dart';
 import 'widgets/tactile_button.dart';
 import 'widgets/cat_glow.dart';
 import 'widgets/list_skeleton.dart';
@@ -87,7 +87,7 @@ class _PlanUsageScreenState extends State<PlanUsageScreen> {
             return const ListSkeleton(rows: 4, leading: false);
           }
           if (snapshot.hasError) {
-            return Center(child: Text(friendlyError(snapshot.error)));
+            return ErrorView(error: snapshot.error);
           }
           final (plan, rows) = snapshot.data!;
           return ListView(

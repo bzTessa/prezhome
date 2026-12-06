@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -14,7 +15,6 @@ import 'services/task_scheduler.dart';
 import 'theme/app_theme.dart';
 import 'widgets/miau_character.dart';
 import 'widgets/plan/plan_parts.dart';
-import 'utils/friendly_error.dart';
 import 'widgets/list_skeleton.dart';
 
 /// Calendario MENSUAL del hogar, todo junto: comidas planificadas, tareas
@@ -222,7 +222,7 @@ class _MonthCalendarScreenState extends State<MonthCalendarScreen> {
             return const ListSkeleton(leading: false);
           }
           if (snapshot.hasError) {
-            return Center(child: Text(friendlyError(snapshot.error)));
+            return ErrorView(error: snapshot.error);
           }
           final data = snapshot.data!;
           if (data.homeId == null) {

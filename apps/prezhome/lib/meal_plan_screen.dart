@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'dart:async';
 
 import 'package:device_calendar_plus/device_calendar_plus.dart' show Calendar;
@@ -1956,7 +1957,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               return const PlanSkeleton();
             }
             if (snapshot.hasError) {
-              return Center(child: Text(friendlyError(snapshot.error)));
+              return ErrorView(error: snapshot.error);
             }
             final data = snapshot.data!;
             if (data.homeId == null) {

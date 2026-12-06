@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -865,7 +866,7 @@ class _TasksScreenState extends State<TasksScreen> {
           return const TasksSkeleton();
         }
         if (snapshot.hasError) {
-          return Center(child: Text(friendlyError(snapshot.error)));
+          return ErrorView(error: snapshot.error);
         }
         final data = snapshot.data!;
         if (data.homeId == null) {

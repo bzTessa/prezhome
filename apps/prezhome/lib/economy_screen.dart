@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
@@ -501,7 +502,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
             return const ListSkeleton(rows: 5, leading: false);
           }
           if (snapshot.hasError) {
-            return Center(child: Text(friendlyError(snapshot.error)));
+            return ErrorView(error: snapshot.error);
           }
           final data = snapshot.data!;
           if (data.homeId == null) {

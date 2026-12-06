@@ -17,6 +17,7 @@ import 'services/price_memory.dart';
 import 'services/product_photo_resolver.dart';
 import 'services/shopping_checkout.dart';
 import 'theme/app_theme.dart';
+import 'widgets/animations/celebrate.dart';
 import 'utils/friendly_error.dart';
 import 'utils/offline_actions.dart';
 import 'utils/shopping_display.dart';
@@ -543,6 +544,13 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
         ],
       );
       if (!mounted) return;
+      if (AppColors.warm) {
+        Celebrate.show(
+          context,
+          size: 200,
+          image: 'assets/images/fin_ticket.png',
+        );
+      }
       Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {
