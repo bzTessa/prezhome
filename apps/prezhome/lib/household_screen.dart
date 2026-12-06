@@ -34,6 +34,7 @@ import 'login_screen.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_preference.dart';
 import 'widgets/miau_character.dart';
+import 'utils/aisle_label.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/list_skeleton.dart';
 import 'widgets/segmented_pill.dart';
@@ -1383,7 +1384,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             for (final c in Country.all)
               ListTile(
                 leading: Text(c.flag, style: const TextStyle(fontSize: 24)),
-                title: Text(c.name),
+                title: Text(aisleLabel(context, c.name)),
                 trailing: c == HomeCountry.current.value
                     ? Icon(Icons.check_rounded, color: AppColors.woodDark)
                     : null,

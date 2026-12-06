@@ -88,7 +88,7 @@ class KitchenZonesGrid extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   Text(
-                    '$total productos',
+                    context.l.zoneItemCount(total),
                     style: TextStyle(color: AppColors.inkMuted),
                   ),
                 ],
@@ -156,7 +156,7 @@ class _ZoneTile extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: '$label: $count productos',
+      label: '$label: ${context.l.zoneItemCount(count)}',
       excludeSemantics: true,
       child: PressScale(
         onTap: onTap,

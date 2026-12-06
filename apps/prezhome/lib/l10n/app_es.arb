@@ -4312,6 +4312,28 @@
   "hwTodayDone": "Hoy ya cuenta. Con 6 días se completa.",
   "hwTodayPending": "Tacha una tarea o apunta una comida hoy.",
   "hwComplete": "¡Semana completa! Mira tu colección.",
+  "aisleFruitVeg": "Frutas y Verduras",
+  "aisleMeatFish": "Carnes y Pescados",
+  "aisleDairy": "Lácteos",
+  "aisleReady": "Platos preparados",
+  "aisleBakery": "Panadería",
+  "aisleFrozen": "Congelados",
+  "aisleTins": "Conservas",
+  "aislePastaCereal": "Pastas y Cereales",
+  "aisleSweets": "Dulces y snacks",
+  "aisleDrinks": "Bebidas",
+  "aisleHygiene": "Higiene",
+  "aisleCleaning": "Limpieza y Hogar",
+  "aisleSpices": "Condimentos",
+  "aisleOther": "Sin categorizar",
+  "zoneItemCount": "{count, plural, =1{1 producto} other{{count} productos}}",
+  "@zoneItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "bpToFreezer": "Al congelador",
   "bpToFridge": "A la nevera",
   "bpSameDay": "Lo haces el mismo día",

@@ -6718,6 +6718,60 @@ class AppLocalizationsBs extends AppLocalizations {
   String get hwComplete => 'Sedmica je puna! Pogledaj svoju kolekciju.';
 
   @override
+  String get aisleFruitVeg => 'Voće i povrće';
+
+  @override
+  String get aisleMeatFish => 'Meso i riba';
+
+  @override
+  String get aisleDairy => 'Mliječni proizvodi';
+
+  @override
+  String get aisleReady => 'Gotova jela';
+
+  @override
+  String get aisleBakery => 'Pekara';
+
+  @override
+  String get aisleFrozen => 'Smrznuto';
+
+  @override
+  String get aisleTins => 'Konzerve';
+
+  @override
+  String get aislePastaCereal => 'Tjestenina i žitarice';
+
+  @override
+  String get aisleSweets => 'Slatkiši i grickalice';
+
+  @override
+  String get aisleDrinks => 'Pića';
+
+  @override
+  String get aisleHygiene => 'Higijena';
+
+  @override
+  String get aisleCleaning => 'Čišćenje i dom';
+
+  @override
+  String get aisleSpices => 'Začini';
+
+  @override
+  String get aisleOther => 'Bez kategorije';
+
+  @override
+  String zoneItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count proizvoda',
+      few: '$count proizvoda',
+      one: '1 proizvod',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get bpToFreezer => 'Al congelador';
 
   @override
