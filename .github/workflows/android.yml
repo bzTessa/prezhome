@@ -29,10 +29,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      # Flutter 3.50 pide Gradle 9.3 y AGP 9.1; el proyecto está en Gradle
+      # 8.14 y AGP 8.11.1, justo lo mínimo de 3.47. Se fija esa versión hasta
+      # que se suba Android de versión.
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.47.9
       - run: flutter pub get
-      # El último Flutter pide Gradle 9.3.1 y el proyecto usa 8.14: subirlo es
-      # otro cambio. Aquí solo queremos saber si compila nuestro código.
-      - run: flutter build apk --debug --android-skip-build-dependency-validation
+      - run: flutter build apk --debug
