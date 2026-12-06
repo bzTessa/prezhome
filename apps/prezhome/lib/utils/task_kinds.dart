@@ -27,16 +27,16 @@ enum TaskKind {
       'assets/images/${switch (this) {
         bano => 'est_bano',
         ropa => 'est_lavadero',
-        compra => 'vacio_compra',
+        compra => 'est_compra',
         basura => 'est_basura',
         platos || cocinar => 'est_cocina',
         limpieza => 'est_salon',
         plantas => 'est_exterior',
         cama => 'est_dormitorio',
         mascota => 'est_mascotas',
-        pagos => 'ilust_cuentas',
+        pagos => 'est_pagos',
         mantenimiento => 'est_mantenimiento',
-        otra => 'bienvenida_casa',
+        otra => 'est_otra',
       }}.png';
 
   /// Fondo suave y color del icono (claro u oscuro según el tema).

@@ -5243,7 +5243,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get proHeadlineSub =>
-      'Lee más tiques, saca más recetas de enlaces y fotos y te propone más ideas cada mes. Una suscripción vale para todo el hogar.';
+      'Lee más tickets, saca más recetas de enlaces y fotos y te propone más ideas cada mes. Una suscripción vale para todo el hogar.';
 
   @override
   String pantryShelf(String shelf) {

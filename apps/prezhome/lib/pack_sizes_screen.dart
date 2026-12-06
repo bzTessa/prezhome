@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -473,9 +474,7 @@ class _PackSizesScreenState extends State<PackSizesScreen> {
               return const Center(child: CircularProgressIndicator());
             }
             if (snap.hasError || data == null) {
-              return Center(
-                child: Text(friendlyError(snap.error, context.l.couldNotLoad)),
-              );
+              return ErrorView(error: snap.error, what: context.l.couldNotLoad);
             }
             if (data.isEmpty) {
               return EmptyState(

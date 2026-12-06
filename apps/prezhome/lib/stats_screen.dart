@@ -1,3 +1,4 @@
+import 'widgets/error_view.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -13,7 +14,6 @@ import 'services/spend_forecast.dart';
 import 'services/home_people.dart';
 import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
-import 'utils/friendly_error.dart';
 import 'utils/ticket_date.dart';
 import 'widgets/animations/animated_counter.dart';
 import 'widgets/animations/staggered_entrance.dart';
@@ -312,7 +312,7 @@ class _StatsScreenState extends State<StatsScreen> {
             return const ListSkeleton(rows: 4, leading: false);
           }
           if (snap.hasError) {
-            return Center(child: Text(friendlyError(snap.error)));
+            return ErrorView(error: snap.error);
           }
           final d = snap.data;
           if (d == null) {
