@@ -6669,6 +6669,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lsOpenMaps => 'Open in Maps';
 
   @override
+  String get lsPhoto => 'Shop photo';
+
+  @override
+  String get lsPhotoAdd => 'Add photo';
+
+  @override
+  String get lsPhotoChange => 'Change photo';
+
+  @override
+  String get lsPhotoRemove => 'Remove photo';
+
+  @override
   String get lsShared => 'Show it to people looking for shops nearby';
 
   @override

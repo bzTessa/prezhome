@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/l10n.dart';
+import '../utils/friendly_error.dart';
 import '../services/local_stores.dart';
 import '../services/nearby_stores_service.dart';
 import '../theme/app_theme.dart';
@@ -16,11 +19,12 @@ class LocalStoreSaved extends LocalStoreSheetResult {
 
 class LocalStoreRemoved extends LocalStoreSheetResult {}
 
-/// Abre la ficha de una tienda propia: dirección, punto en el mapa y si se
-/// enseña a otros al buscar súpers cerca.
+/// Abre la ficha de una tienda propia: foto, dirección, punto en el mapa y si
+/// se enseña a otros al buscar súpers cerca. Sin [homeId] no se sube foto.
 Future<LocalStoreSheetResult?> showLocalStoreSheet(
   BuildContext context,
   LocalStore store, {
+  String? homeId,
   NearbyStoresService? geo,
 }) => showModalBottomSheet<LocalStoreSheetResult>(
   context: context,
@@ -28,12 +32,13 @@ Future<LocalStoreSheetResult?> showLocalStoreSheet(
   isScrollControlled: true,
   useSafeArea: true,
   showDragHandle: true,
-  builder: (_) => _LocalStoreSheet(store: store, geo: geo),
+  builder: (_) => _LocalStoreSheet(store: store, homeId: homeId, geo: geo),
 );
 
 class _LocalStoreSheet extends StatefulWidget {
-  const _LocalStoreSheet({required this.store, this.geo});
+  const _LocalStoreSheet({required this.store, this.homeId, this.geo});
   final LocalStore store;
+  final String? homeId;
   final NearbyStoresService? geo;
 
   @override
@@ -46,6 +51,8 @@ class _LocalStoreSheetState extends State<_LocalStoreSheet> {
   late double? _lat = widget.store.lat;
   late double? _lon = widget.store.lon;
   late bool _shared = widget.store.shared;
+  late String? _photoUrl = widget.store.photoUrl;
+  bool _uploading = false;
   bool _busy = false;
   String? _error;
 
@@ -62,7 +69,45 @@ class _LocalStoreSheetState extends State<_LocalStoreSheet> {
     lat: _lat,
     lon: _lon,
     shared: _shared,
+    photoUrl: _photoUrl,
   );
+
+  /// Sube una foto de la galería al bucket recipe-images (carpeta del hogar).
+  Future<void> _pickPhoto() async {
+    final homeId = widget.homeId;
+    if (homeId == null || _uploading) return;
+    final file = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 512,
+      imageQuality: 82,
+    );
+    if (file == null || !mounted) return;
+    setState(() {
+      _uploading = true;
+      _error = null;
+    });
+    try {
+      final bytes = await file.readAsBytes();
+      final ext = file.name.toLowerCase().endsWith('.png') ? 'png' : 'jpg';
+      final path =
+          '$homeId/store_${DateTime.now().millisecondsSinceEpoch}.$ext';
+      final storage = Supabase.instance.client.storage.from('recipe-images');
+      await storage.uploadBinary(
+        path,
+        bytes,
+        fileOptions: FileOptions(
+          contentType: ext == 'png' ? 'image/png' : 'image/jpeg',
+        ),
+      );
+      if (!mounted) return;
+      setState(() => _photoUrl = storage.getPublicUrl(path));
+    } catch (e) {
+      if (mounted)
+        setState(() => _error = friendlyError(e, context.l.hhSaveError));
+    } finally {
+      if (mounted) setState(() => _uploading = false);
+    }
+  }
 
   Future<void> _findAddress() async {
     final q = _address.text.trim();
@@ -127,6 +172,61 @@ class _LocalStoreSheetState extends State<_LocalStoreSheet> {
           Text(
             l.lsTitle,
             style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadius.sm),
+                child: Container(
+                  width: 56,
+                  height: 56,
+                  color: AppColors.sageBg,
+                  alignment: Alignment.center,
+                  child: _uploading
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : _photoUrl == null
+                      ? Icon(Icons.storefront_outlined, color: AppColors.sage)
+                      : Image.network(
+                          _photoUrl!,
+                          width: 56,
+                          height: 56,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, _, _) => Icon(
+                            Icons.storefront_outlined,
+                            color: AppColors.sage,
+                          ),
+                        ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Wrap(
+                  spacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    TextButton.icon(
+                      onPressed: widget.homeId == null || _uploading
+                          ? null
+                          : _pickPhoto,
+                      icon: const Icon(Icons.photo_library_outlined, size: 18),
+                      label: Text(
+                        _photoUrl == null ? l.lsPhotoAdd : l.lsPhotoChange,
+                      ),
+                    ),
+                    if (_photoUrl != null && !_uploading)
+                      TextButton(
+                        onPressed: () => setState(() => _photoUrl = null),
+                        child: Text(l.lsPhotoRemove),
+                      ),
+                  ],
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 14),
           TextField(
