@@ -10476,6 +10476,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'El arroz cocido aguanta un día en la nevera: hazlo mientras se calienta lo demás.'**
   String get keepTipRice;
+
+  /// No description provided for @kindFromTaper.
+  ///
+  /// In es, this message translates to:
+  /// **'Del táper'**
+  String get kindFromTaper;
+
+  /// No description provided for @homeMakeFresh.
+  ///
+  /// In es, this message translates to:
+  /// **'Haz {part} ({minutes} min)'**
+  String homeMakeFresh(String part, int minutes);
 }
 
 class _AppLocalizationsDelegate

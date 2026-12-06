@@ -4335,5 +4335,17 @@
   "keepTipCrispy": "Lo frito pierde lo crujiente: fríelo el mismo día.",
   "keepTipRawVeg": "Lo crudo, el mismo día para que esté fresco.",
   "keepTipPasta": "Cuece la pasta mientras se calienta lo demás.",
-  "keepTipRice": "El arroz cocido aguanta un día en la nevera: hazlo mientras se calienta lo demás."
+  "keepTipRice": "El arroz cocido aguanta un día en la nevera: hazlo mientras se calienta lo demás.",
+  "kindFromTaper": "Del táper",
+  "homeMakeFresh": "Haz {part} ({minutes} min)",
+  "@homeMakeFresh": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }

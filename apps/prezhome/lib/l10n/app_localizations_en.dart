@@ -6802,4 +6802,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get keepTipRice =>
       'Cooked rice keeps one day in the fridge: make it while the rest heats up.';
+
+  @override
+  String get kindFromTaper => 'From the container';
+
+  @override
+  String homeMakeFresh(String part, int minutes) {
+    return 'Make the $part ($minutes min)';
+  }
 }

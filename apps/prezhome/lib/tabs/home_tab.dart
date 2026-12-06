@@ -33,6 +33,7 @@ import '../services/pantry_usage.dart';
 import '../services/plan_diary.dart';
 import '../services/plan_repeats.dart';
 import '../services/recipe_photo_audit.dart';
+import '../services/batch_keep.dart';
 import '../services/taper_sync.dart';
 import '../services/plan_prefs.dart';
 import '../utils/meal_states.dart';
@@ -284,6 +285,31 @@ class HomeTabState extends State<HomeTab> {
           .eq('home_id', homeId)
           .inFilter('plan_date', [todayKey, tomorrowKey]);
 
+      // Tápers de la cocina en lote para hoy y mañana: esa comida ya está
+      // hecha (solo falta lo que se hace al momento) y, si estaba congelada,
+      // hay que sacarla la víspera.
+      final tapers = <String, Set<String>>{};
+      final frozenTapers = <String, Set<String>>{};
+      try {
+        final rows = await _client
+            .from('inventory_items')
+            .select('recipe_id, best_before, frozen_on')
+            .eq('home_id', homeId)
+            .eq('kind', 'dish')
+            .inFilter('best_before', [todayKey, tomorrowKey]);
+        for (final r in rows as List) {
+          final id = r['recipe_id'] as String?;
+          final day = (r['best_before'] as String?)?.split('T').first;
+          if (id == null || day == null) continue;
+          tapers.putIfAbsent(day, () => {}).add(id);
+          if (r['frozen_on'] != null) {
+            frozenTapers.putIfAbsent(day, () => {}).add(id);
+          }
+        }
+      } catch (_) {
+        // Sin tápers se enseña el plan como siempre.
+      }
+
       final items = <_PlanItem>[];
       final tomorrow = <_PlanItem>[];
       final position = <_PlanItem, int>{}; // plato principal antes que postre
@@ -308,6 +334,12 @@ class HomeTabState extends State<HomeTab> {
           recipe: recipe,
           ready: e.readyMealId != null,
           entry: e,
+          fromTaper:
+              e.recipeId != null &&
+              (tapers[row['plan_date']]?.contains(e.recipeId) ?? false),
+          frozenTaper:
+              e.recipeId != null &&
+              (frozenTapers[row['plan_date']]?.contains(e.recipeId) ?? false),
         );
         (row['plan_date'] == tomorrowKey ? tomorrow : items).add(item);
         position[item] = e.position;
@@ -1073,7 +1105,15 @@ class HomeTabState extends State<HomeTab> {
       subtitle: [
         if (m.ready)
           context.l.kindReady
-        else if (m.fromFreezer)
+        else if (m.fromTaper) ...[
+          context.l.kindFromTaper,
+          // Lo que se hace al momento: "Haz Arroz (15 min)".
+          for (final p in r?.keepPlan.fresh ?? const <KeepPart>[])
+            context.l.homeMakeFresh(
+              '${p.name[0].toLowerCase()}${p.name.substring(1)}',
+              p.freshMinutes,
+            ),
+        ] else if (m.fromFreezer)
           context.l.kindFromFreezer
         else if (r != null && !cooks)
           context.l.kindNoCook
@@ -1807,12 +1847,16 @@ class HomeTabState extends State<HomeTab> {
           ? const []
           : [
               for (final i in _todayItems)
-                if (i.fromFreezer && !i.skipped) i.title,
+                if ((i.fromFreezer && !i.fromTaper) && !i.skipped) i.title,
             ],
+      // Los tápers congelados de la tanda también se sacan la víspera.
       defrostTomorrow: _evening
           ? [
               for (final i in _tomorrowItems)
-                if (i.fromFreezer && !i.skipped) i.title,
+                if ((i.fromFreezer || i.frozenTaper) && !i.skipped)
+                  i.recipe?.keepPlan.fresh.isNotEmpty ?? false
+                      ? i.recipe!.keepPlan.ahead.map((p) => p.name).join(' y ')
+                      : i.title,
             ]
           : const [],
       expiring: _expiringNames,
@@ -2860,10 +2904,20 @@ class _PlanItem {
     this.recipe,
     this.ready = false,
     this.entry,
+    this.fromTaper = false,
+    this.frozenTaper = false,
   });
 
-  /// Hay que ponerse a cocinar: ni preparado, ni del congelador, ni café.
-  bool get cooks => !ready && !fromFreezer && (recipe?.needsCooking ?? false);
+  /// Hay un táper de la cocina en lote para esta comida.
+  final bool fromTaper;
+
+  /// Ese táper estaba en el congelador.
+  final bool frozenTaper;
+
+  /// Hay que ponerse a cocinar: ni preparado, ni del congelador, ni táper,
+  /// ni café.
+  bool get cooks =>
+      !ready && !fromFreezer && !fromTaper && (recipe?.needsCooking ?? false);
 }
 
 /// Pantalla para PERSONALIZAR el Inicio: reordenar y mostrar/ocultar tarjetas

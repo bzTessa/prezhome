@@ -199,12 +199,26 @@ class TaperSync {
     Recipe? recipe,
   ) async {
     String day(DateTime d) => d.toIso8601String().split('T').first;
+    // Antes el táper llevaba el título entero de la receta ("Pollo al curry
+    // con arroz"); ahora solo lo que se adelanta. Se busca por los dos.
+    final legacy = recipe == null
+        ? null
+        : TaperMove(
+            at: m.at,
+            step: m.step,
+            recipeId: m.recipeId,
+            title: recipe.title,
+            eatDay: m.eatDay,
+            servings: m.servings,
+            frozen: m.frozen,
+            cookDay: m.cookDay,
+          ).name;
     final rows = await client
         .from('inventory_items')
         .select('id')
         .eq('home_id', homeId)
         .eq('kind', 'dish')
-        .eq('name', m.name);
+        .inFilter('name', [m.name, ?legacy]);
     final ids = [for (final r in rows as List) r['id'] as String];
     switch (m.step) {
       case TaperStep.guardar:
@@ -224,7 +238,9 @@ class TaperSync {
           bestBefore: m.frozen
               ? m.cookDay.add(
                   Duration(
-                    days: recipe?.freezerDays ?? kDiasCongeladorPorDefecto,
+                    days:
+                        recipe?.keepPlan.freezerDays ??
+                        kDiasCongeladorPorDefecto,
                   ),
                 )
               : m.eatDay,

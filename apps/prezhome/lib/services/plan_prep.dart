@@ -90,7 +90,10 @@ MealPrepPlan prepPlanForWeek({
       for (final r in recipesById.values)
         r.id: PrepRecipe(
           id: r.id,
-          title: r.title,
+          // El táper lleva solo lo que se adelanta ("Pollo al curry").
+          title: keep[r.id]!.fresh.isEmpty || keep[r.id]!.ahead.isEmpty
+              ? r.title
+              : keep[r.id]!.ahead.map((p) => p.name).join(' y '),
           freezable: keep[r.id]!.freezes,
           freezerDays: keep[r.id]!.freezes ? keep[r.id]!.freezerDays : null,
           fridgeDays: keep[r.id]!.allFresh ? 0 : keep[r.id]!.fridgeDays,

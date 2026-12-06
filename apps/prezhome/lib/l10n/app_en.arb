@@ -1726,5 +1726,7 @@
   "keepTipCrispy": "Fried food loses its crunch: fry it on the day.",
   "keepTipRawVeg": "Raw food on the day so it stays fresh.",
   "keepTipPasta": "Cook the pasta while the rest heats up.",
-  "keepTipRice": "Cooked rice keeps one day in the fridge: make it while the rest heats up."
+  "keepTipRice": "Cooked rice keeps one day in the fridge: make it while the rest heats up.",
+  "kindFromTaper": "From the container",
+  "homeMakeFresh": "Make the {part} ({minutes} min)"
 }
