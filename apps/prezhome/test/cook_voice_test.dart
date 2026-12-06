@@ -25,6 +25,7 @@ void main() {
     expect(parseCookCommand('Répète', 'fr'), CookCommand.repeat);
     expect(parseCookCommand('ingredienti?', 'it'), CookCommand.ingredients);
     expect(parseCookCommand('Sljedeći', 'bs'), CookCommand.next);
+    expect(parseCookCommand('Següent', 'ca'), CookCommand.next);
     // Las palabras de otro idioma no cuentan.
     expect(parseCookCommand('siguiente', 'en'), isNull);
   });

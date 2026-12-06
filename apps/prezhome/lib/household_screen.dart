@@ -1824,6 +1824,7 @@ const appLanguageNames = {
   'it': 'Italiano',
   'de': 'Deutsch',
   'bs': 'Bosanski',
+  'ca': 'Català',
 };
 
 class _HouseholdData {
