@@ -1384,7 +1384,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get planNeedRecipesHint =>
-      'Le planificateur répartit tes recettes sur la semaine. Enregistres-en quelques-unes dans l\'onglet Repas.';
+      'Le planificateur répartit tes recettes sur la semaine. Enregistres-en quelques-unes dans Recettes, ou commence avec des recettes maison et je prépare la semaine et les courses.';
 
   @override
   String get planPrevWeek => 'Semaine précédente';
@@ -7011,4 +7011,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String thawRateSaved(String name) {
     return 'Hecho: $name irá a la nevera.';
   }
+
+  @override
+  String get planStarterRecipes => 'Commencer avec des recettes maison';
 }

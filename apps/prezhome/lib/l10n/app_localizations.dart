@@ -2130,7 +2130,7 @@ abstract class AppLocalizations {
   /// No description provided for @planNeedRecipesHint.
   ///
   /// In es, this message translates to:
-  /// **'El planificador reparte tus recetas por la semana. Guarda unas cuantas en la pestaña Comidas.'**
+  /// **'El planificador reparte tus recetas por la semana. Guarda unas cuantas en Recetas o empieza con unas caseras y te preparo la semana y la compra.'**
   String get planNeedRecipesHint;
 
   /// No description provided for @planPrevWeek.
@@ -10704,6 +10704,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Hecho: {name} irá a la nevera.'**
   String thawRateSaved(String name);
+
+  /// No description provided for @planStarterRecipes.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar con recetas caseras'**
+  String get planStarterRecipes;
 }
 
 class _AppLocalizationsDelegate

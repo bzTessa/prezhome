@@ -337,7 +337,7 @@
   "planMake": "Crea piano",
   "planRemake": "Rifai piano",
   "planNeedRecipes": "Aggiungi prima qualche ricetta",
-  "planNeedRecipesHint": "Il pianificatore distribuisce le tue ricette nella settimana. Salvane qualcuna nella scheda Pasti.",
+  "planNeedRecipesHint": "Il pianificatore distribuisce le tue ricette nella settimana. Salvane qualcuna in Ricette o parti da alcune casalinghe e preparo settimana e spesa.",
   "planPrevWeek": "Settimana precedente",
   "planNextWeekLabel": "La prossima settimana",
   "planLastWeek": "La settimana scorsa",
@@ -1715,5 +1715,6 @@
   "aisleCleaning": "Pulizia e casa",
   "aisleSpices": "Condimenti",
   "aisleOther": "Senza categoria",
-  "zoneItemCount": "{count, plural, =1{1 prodotto} other{{count} prodotti}}"
+  "zoneItemCount": "{count, plural, =1{1 prodotto} other{{count} prodotti}}",
+  "planStarterRecipes": "Inizia con ricette casalinghe"
 }

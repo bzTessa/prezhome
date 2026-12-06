@@ -337,7 +337,7 @@
   "planMake": "Plan erstellen",
   "planRemake": "Plan neu erstellen",
   "planNeedRecipes": "Füge zuerst ein paar Rezepte hinzu",
-  "planNeedRecipesHint": "Der Planer verteilt deine Rezepte über die Woche. Speichere ein paar im Tab Essen.",
+  "planNeedRecipesHint": "Der Planer verteilt deine Rezepte über die Woche. Speichere ein paar unter Rezepte oder starte mit Hausmannskost, dann plane ich Woche und Einkauf.",
   "planPrevWeek": "Vorherige Woche",
   "planNextWeekLabel": "Nächste Woche",
   "planLastWeek": "Letzte Woche",
@@ -1715,5 +1715,6 @@
   "aisleCleaning": "Putzen und Haushalt",
   "aisleSpices": "Gewürze",
   "aisleOther": "Ohne Kategorie",
-  "zoneItemCount": "{count, plural, =1{1 Artikel} other{{count} Artikel}}"
+  "zoneItemCount": "{count, plural, =1{1 Artikel} other{{count} Artikel}}",
+  "planStarterRecipes": "Mit Hausmannskost starten"
 }

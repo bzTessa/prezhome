@@ -337,7 +337,7 @@
   "planMake": "Make plan",
   "planRemake": "Redo plan",
   "planNeedRecipes": "Add some recipes first",
-  "planNeedRecipesHint": "The planner spreads your recipes across the week. Save a few in the Meals tab.",
+  "planNeedRecipesHint": "The planner spreads your recipes across the week. Save a few in Recipes, or start with some home-cooked ones and I'll plan the week and the shopping.",
   "planPrevWeek": "Previous week",
   "planNextWeekLabel": "Next week",
   "planLastWeek": "Last week",
@@ -1764,5 +1764,6 @@
   "thawRateHint": "It came from the freezer. Your answer decides where it goes next time.",
   "thawRateGood": "Good, like freshly made",
   "thawRateBad": "So-so, better not freeze it",
-  "thawRateSaved": "Done: {name} will go in the fridge."
+  "thawRateSaved": "Done: {name} will go in the fridge.",
+  "planStarterRecipes": "Start with home-cooked recipes"
 }
