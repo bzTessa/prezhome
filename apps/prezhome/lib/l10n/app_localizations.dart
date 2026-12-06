@@ -1140,7 +1140,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopAllBought.
   ///
   /// In es, this message translates to:
-  /// **'Todo comprado'**
+  /// **'Todo al carrito'**
   String get shopAllBought;
 
   /// No description provided for @shopToBuy.
@@ -8075,13 +8075,13 @@ abstract class AppLocalizations {
   /// No description provided for @shopAllBoughtAsk.
   ///
   /// In es, this message translates to:
-  /// **'¿Marcar los {count} productos como comprados?'**
+  /// **'¿Pasar los {count} productos al carrito?'**
   String shopAllBoughtAsk(int count);
 
   /// No description provided for @shopAllBoughtAskHint.
   ///
   /// In es, this message translates to:
-  /// **'Pasarán al carrito.'**
+  /// **'Luego los guardas en casa o escaneas el ticket.'**
   String get shopAllBoughtAskHint;
 
   /// No description provided for @panLevelHalf.
@@ -8510,6 +8510,36 @@ abstract class AppLocalizations {
   /// **'Lo que elegiste en «Contar en» de la lista de la compra.'**
   String get learnedCountingSub;
 
+  /// No description provided for @learnedZones.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde lo guardas'**
+  String get learnedZones;
+
+  /// No description provided for @learnedZonesSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Los productos que cambiaste de sitio. La próxima vez que entren en casa irán ahí (los tápers y platos no cuentan).'**
+  String get learnedZonesSub;
+
+  /// No description provided for @learnedExpiry.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuánto te duran'**
+  String get learnedExpiry;
+
+  /// No description provided for @learnedExpirySub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que duran los productos cuando corregiste su fecha, contando desde que entran en casa.'**
+  String get learnedExpirySub;
+
+  /// No description provided for @learnedDays.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 día} other{{count} días}}'**
+  String learnedDays(int count);
+
   /// No description provided for @learnedEmpty.
   ///
   /// In es, this message translates to:
@@ -8927,25 +8957,25 @@ abstract class AppLocalizations {
   /// No description provided for @colIntro.
   ///
   /// In es, this message translates to:
-  /// **'Tienes {won} de {total}. Cada vez que tu racha llega a un hito, ganas una ilustración nueva.'**
+  /// **'Tienes {won} de {total}. Cada semana de la casa completa (6 de 7 días al día) os acerca a una ilustración nueva.'**
   String colIntro(int won, int total);
 
   /// No description provided for @colWon.
   ///
   /// In es, this message translates to:
-  /// **'Ganada a los {n} días de racha'**
+  /// **'Ganada con {n} semanas completas'**
   String colWon(int n);
 
   /// No description provided for @colLocked.
   ///
   /// In es, this message translates to:
-  /// **'A los {n} días de racha. Te faltan {left}.'**
+  /// **'Con {n} semanas completas. Os faltan {left}.'**
   String colLocked(int n, int left);
 
   /// No description provided for @colDays.
   ///
   /// In es, this message translates to:
-  /// **'{n} días'**
+  /// **'{n, plural, =1{1 semana} other{{n} semanas}}'**
   String colDays(int n);
 
   /// No description provided for @colWonShort.
@@ -8957,7 +8987,7 @@ abstract class AppLocalizations {
   /// No description provided for @colMissing.
   ///
   /// In es, this message translates to:
-  /// **'{n, plural, =1{Falta 1 día} other{Faltan {n} días}}'**
+  /// **'{n, plural, =1{Falta 1 semana} other{Faltan {n} semanas}}'**
   String colMissing(int n);
 
   /// No description provided for @wtTitle.
@@ -10338,6 +10368,66 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Qué datos guarda la app y para qué'**
   String get stPrivacySub;
+
+  /// No description provided for @stkCartLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 producto del carrito no sale en el ticket} other{{count} productos del carrito no salen en el ticket}}'**
+  String stkCartLeft(int count);
+
+  /// No description provided for @stkCartLeftHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Puede que vengan con otro nombre.'**
+  String get stkCartLeftHint;
+
+  /// No description provided for @stkCartLeftDrop.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya venían en el ticket'**
+  String get stkCartLeftDrop;
+
+  /// No description provided for @stkCartLeftSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardarlos también'**
+  String get stkCartLeftSave;
+
+  /// No description provided for @stkCartLeftKeep.
+  ///
+  /// In es, this message translates to:
+  /// **'Dejarlos'**
+  String get stkCartLeftKeep;
+
+  /// No description provided for @hwTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana de la casa'**
+  String get hwTitle;
+
+  /// No description provided for @hwDaysDone.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} de 7'**
+  String hwDaysDone(int n);
+
+  /// No description provided for @hwTodayDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy ya cuenta. Con 6 días se completa.'**
+  String get hwTodayDone;
+
+  /// No description provided for @hwTodayPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Tacha una tarea o apunta una comida hoy.'**
+  String get hwTodayPending;
+
+  /// No description provided for @hwComplete.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Semana completa! Mira tu colección.'**
+  String get hwComplete;
 
   /// No description provided for @bpToFreezer.
   ///

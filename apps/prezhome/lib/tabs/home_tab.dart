@@ -916,7 +916,7 @@ class HomeTabState extends State<HomeTab> {
             ),
             children: [
               StaggeredEntrance(index: 0, child: _header()),
-              const SizedBox(height: AppSpacing.xl),
+              SizedBox(height: AppColors.warm ? AppSpacing.md : AppSpacing.xl),
 
               if (!_loaded)
                 const HomeSkeleton()
@@ -927,7 +927,7 @@ class HomeTabState extends State<HomeTab> {
                 ],
                 if (warm) ...[
                   StaggeredEntrance(index: 1, child: _warmTiles()),
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.md),
                 ],
                 if (_week != null) ...[
                   StaggeredEntrance(
@@ -945,8 +945,10 @@ class HomeTabState extends State<HomeTab> {
                 ],
                 // Lo grande de Hoy: Tu día (comidas, tareas, caducidades y
                 // compra). Tocar lleva a su pestaña.
+                // "Al día" solo si de verdad no queda nada: en Cocina cálida
+                // la compra, lo caducado y las tareas van en las fichas.
                 if (restLines.isNotEmpty ||
-                    next == null ||
+                    (next == null && !warm) ||
                     _todayItems.isNotEmpty ||
                     _doneTodayTasks.isNotEmpty) ...[
                   StaggeredEntrance(index: 1, child: _dayCard(restLines)),
@@ -977,15 +979,21 @@ class HomeTabState extends State<HomeTab> {
                 if (_prefs.activeCards.contains(DashboardCard.meals)) ...[
                   if (_todayItems.isEmpty && warmMeal == null) ...[
                     StaggeredEntrance(index: 1, child: _todayMealHero()),
-                    const SizedBox(height: AppSpacing.lg),
+                    SizedBox(height: warm ? AppSpacing.md : AppSpacing.lg),
                   ],
-                  if (_nextWeekPlanned == false) ...[
+                  if (_nextWeekPlanned == false && !warm) ...[
                     StaggeredEntrance(index: 2, child: _nextWeekCard()),
                     const SizedBox(height: AppSpacing.lg),
                   ],
                 ],
 
-                StaggeredEntrance(index: 3, child: StreakCard(key: _streakKey)),
+                StaggeredEntrance(
+                  index: 3,
+                  child: StreakCard(
+                    key: _streakKey,
+                    warmExtra: warm ? _warmNumberRows(numbers) : const [],
+                  ),
+                ),
                 const SizedBox(height: AppSpacing.md),
 
                 if (_prefs.activeCards.contains(DashboardCard.calories) &&
@@ -996,7 +1004,7 @@ class HomeTabState extends State<HomeTab> {
                   const SizedBox(height: AppSpacing.md),
                 ],
 
-                if (numbers.isNotEmpty) ...[
+                if (numbers.isNotEmpty && !warm) ...[
                   StaggeredEntrance(index: 4, child: _numbersCard(numbers)),
                   const SizedBox(height: AppSpacing.md),
                 ],
@@ -1181,7 +1189,8 @@ class HomeTabState extends State<HomeTab> {
                 : _doneTodayTasks.isEmpty
                 ? (_pendingTasks.isEmpty ? context.l.warmAllDone : null)
                 : context.l.warmDoneToday(_doneTodayTasks.length),
-            tone: WarmTileTone.sage,
+            // Atrasadas en el tono de aviso, como lo caducado.
+            tone: overdue > 0 ? WarmTileTone.terracotta : WarmTileTone.sage,
             onTap: widget.onNavigateToTasks,
           ),
         WarmTileData(
@@ -1193,8 +1202,56 @@ class HomeTabState extends State<HomeTab> {
           tone: WarmTileTone.frost,
           onTap: _openMealPlan,
         ),
+        if (_nextWeekPlanned == false &&
+            _prefs.activeCards.contains(DashboardCard.meals))
+          WarmTileData(
+            label: context.l.homeNextWeekEmpty,
+            value: context.l.homeNextWeekGo,
+            number: false,
+            image: 'assets/images/ilust_tanda.png',
+            tone: WarmTileTone.frost,
+            onTap: _prepareNextWeek,
+          ),
       ],
     );
+  }
+
+  /// Cocina cálida: calorías y gasto como filas bajo la racha.
+  List<WarmTileData> _warmNumberRows(List<DashboardCard> cards) {
+    String line(String value, double? target, String Function(double) f) =>
+        target != null && target > 0
+        ? '$value ${context.l.homeOf(f(target))}'
+        : value;
+    return [
+      for (final c in cards)
+        if (c == DashboardCard.calories)
+          WarmTileData(
+            label: context.l.homeCaloriesToday,
+            value: line(
+              context.l.homeKcal(_todayCalories.round()),
+              _targetCalories?.toDouble(),
+              (v) => context.l.homeKcal(v.round()),
+            ),
+            number: false,
+            image: 'assets/images/vacio_diario.png',
+            tone: WarmTileTone.terracotta,
+            onTap: () async {
+              await Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const FoodDiaryScreen()),
+              );
+              _loadCaloriesSummary();
+            },
+          )
+        else
+          WarmTileData(
+            label: context.l.homeMonthSpend,
+            value: line(formatEuros(_monthSpent), _monthBudget, formatEuros),
+            number: false,
+            image: 'assets/images/ilust_ahorro.png',
+            tone: WarmTileTone.sage,
+            onTap: _openStats,
+          ),
+    ];
   }
 
   MiauMood _homeCatMood() => resolveHomeCatMood(
@@ -1309,25 +1366,53 @@ class HomeTabState extends State<HomeTab> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      _greeting(),
-                      style: AppTextStyles.display.copyWith(height: 1.1),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        _greeting(),
+                        maxLines: 1,
+                        style: AppTextStyles.display.copyWith(height: 1.1),
+                      ),
                     ),
                     const SizedBox(height: 6),
                     // Lo primero que toca hoy, para que el saludo diga algo.
-                    Text(
-                      _pendingTasks.isEmpty
-                          ? context.l.homeAllDoneSub
-                          : '${context.l.homeNextUp}: '
-                                '${_pendingTasks.first.title}',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13.5,
-                        height: 1.3,
-                        color: AppColors.inkMuted,
+                    // La etiqueta en una línea y la tarea debajo: así no se
+                    // parte a media frase.
+                    if (_pendingTasks.isEmpty)
+                      Text(
+                        context.l.homeAllDoneSub,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          height: 1.3,
+                          color: AppColors.inkMuted,
+                        ),
+                      )
+                    else ...[
+                      Text(
+                        context.l.homeNextUp.toUpperCase(),
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.8,
+                          color: AppColors.inkMuted,
+                        ),
                       ),
-                    ),
+                      const SizedBox(height: 2),
+                      Text(
+                        _pendingTasks.first.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 15,
+                          height: 1.3,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.ink,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -1700,6 +1785,100 @@ class HomeTabState extends State<HomeTab> {
   }
 
   /// Desde el viernes, si la semana que viene está vacía.
+  /// Cocina cálida: sin plan para hoy, una tarjeta de papel como las de
+  /// arriba con el dibujo a la derecha y dos botones del mismo ancho.
+  Widget _warmEmptyMeal() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 16, 16, 20),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppColors.cardEdge),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.l.homeWhatToEat,
+                      style: AppTextStyles.sheetTitle.copyWith(fontSize: 22),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      context.l.homeNothingPlanned,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        height: 1.3,
+                        color: AppColors.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              ExcludeSemantics(
+                child: CatGlow(
+                  child: Image.asset(
+                    'assets/images/miau_cocinando.png',
+                    height: 72,
+                    cacheWidth: 216,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (_suggestion case final r?) ...[
+            const SizedBox(height: AppSpacing.md),
+            _suggestionRow(r),
+          ],
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton(
+                  onPressed: _openMealPlan,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.ink,
+                    foregroundColor: AppColors.cream,
+                    minimumSize: const Size(0, 46),
+                  ),
+                  child: Text(context.l.homePlan, maxLines: 1),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          const DiscoverRecipesScreen(pantryMode: true),
+                    ),
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.ink,
+                    side: BorderSide(color: AppColors.cardEdge, width: 1.5),
+                    minimumSize: const Size(0, 46),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                  ),
+                  child: Text(
+                    context.l.homeWithWhatIHave,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _nextWeekCard() {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -1737,6 +1916,7 @@ class HomeTabState extends State<HomeTab> {
   }
 
   Widget _emptyMealHero() {
+    if (AppColors.warm) return _warmEmptyMeal();
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xl),
       decoration: AppTheme.surfaceDecoration(

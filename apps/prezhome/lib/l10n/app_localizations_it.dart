@@ -748,7 +748,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get shopScanTicket => 'Scansiona scontrino';
 
   @override
-  String get shopAllBought => 'Tutto comprato';
+  String get shopAllBought => 'Tutto nel carrello';
 
   @override
   String get shopToBuy => 'Da comprare';
@@ -5572,6 +5572,31 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quello che hai scelto in «Contare in» nella lista della spesa.';
 
   @override
+  String get learnedZones => 'Dove lo tieni';
+
+  @override
+  String get learnedZonesSub =>
+      'I prodotti che hai spostato. La prossima volta andranno lì (vaschette e piatti non contano).';
+
+  @override
+  String get learnedExpiry => 'Quanto ti durano';
+
+  @override
+  String get learnedExpirySub =>
+      'Quanto durano i prodotti quando hai corretto la data, contando da quando entrano in casa.';
+
+  @override
+  String learnedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni',
+      one: '1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get learnedEmpty =>
       'Non ha ancora imparato niente. Quando cambi una confezione nella spesa o correggi cosa esce dalla dispensa dopo aver cucinato, apparirà qui.';
 
@@ -5893,22 +5918,28 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String colIntro(int won, int total) {
-    return 'Ne hai $won su $total. Ogni volta che la serie raggiunge un traguardo, vinci una nuova illustrazione.';
+    return 'Ne hai $won su $total. Ogni settimana della casa completa (6 giorni su 7 in ordine) vi avvicina a una nuova illustrazione.';
   }
 
   @override
   String colWon(int n) {
-    return 'Vinta a $n giorni di serie';
+    return 'Vinta con $n settimane complete';
   }
 
   @override
   String colLocked(int n, int left) {
-    return 'A $n giorni di serie. Ne mancano $left.';
+    return 'Con $n settimane complete. Ne mancano $left.';
   }
 
   @override
   String colDays(int n) {
-    return '$n giorni';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n settimane',
+      one: '1 settimana',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -5919,8 +5950,8 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'Mancano $n giorni',
-      one: 'Manca 1 giorno',
+      other: 'Mancano $n settimane',
+      one: 'Manca 1 settimana',
     );
     return '$_temp0';
   }
@@ -6737,6 +6768,46 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stPrivacySub => 'Quali dati salva l’app e perché';
+
+  @override
+  String stkCartLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prodotti del carrello non sono nello scontrino',
+      one: '1 prodotto del carrello non è nello scontrino',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stkCartLeftHint => 'Forse ci sono con un altro nome.';
+
+  @override
+  String get stkCartLeftDrop => 'Già nello scontrino';
+
+  @override
+  String get stkCartLeftSave => 'Salvali anche';
+
+  @override
+  String get stkCartLeftKeep => 'Lasciali';
+
+  @override
+  String get hwTitle => 'Settimana della casa';
+
+  @override
+  String hwDaysDone(int n) {
+    return '$n su 7';
+  }
+
+  @override
+  String get hwTodayDone => 'Oggi conta. Con 6 giorni la settimana è completa.';
+
+  @override
+  String get hwTodayPending => 'Spunta un\'attività o annota un pasto oggi.';
+
+  @override
+  String get hwComplete => 'Settimana completa! Guarda la tua collezione.';
 
   @override
   String get bpToFreezer => 'Al congelador';

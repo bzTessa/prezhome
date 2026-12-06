@@ -335,6 +335,33 @@ class ShoppingCheckout {
     return saved;
   }
 
+  /// Lo que sigue en el carrito de [listId] (null = lista principal).
+  Future<List<ShoppingListItem>> cartItems({String? listId}) async {
+    final rows = await _shopping.readCached();
+    return [
+      for (final r in rows)
+        if (r['list_id'] == listId && r['checked'] == true)
+          ShoppingListItem.fromMap(r),
+    ];
+  }
+
+  /// Quita [items] de la compra sin tocar la despensa (ya entraron con el
+  /// ticket).
+  Future<void> dropFromList(List<ShoppingListItem> items) async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    for (final item in items) {
+      if (item.id == null) continue;
+      await _shopping.applyLocalWrite(
+        buildDeleteOp(
+          table: kShoppingTable,
+          id: item.id!,
+          nowMillis: now,
+          seq: _nextSeq(),
+        ),
+      );
+    }
+  }
+
   /// Quita de la lista y del carrito los productos cubiertos por [ticketNames]
   /// (en sentido ticket -> lista, para no borrar "Chocolate con leche" cuando
   /// el ticket dice "Leche"). Si se pasa [listId], limita la limpieza a esa lista.
@@ -392,6 +419,9 @@ class ShoppingCheckout {
     ShoppingListItem item, {
     required String homeId,
   }) async {
+    // Lo aprendido (sitio y caducidad de cada producto) antes de decidir.
+    final client = _tryClient();
+    if (client != null) await ShelfLifeMemory.ensureLoaded(client);
     // La categoría de la compra es el pasillo; en la despensa va a su zona.
     final zone = ShelfLife.pantryZoneFor(
       name: item.name,
@@ -415,8 +445,6 @@ class ShoppingCheckout {
       packSize ??= customPack.size;
     }
 
-    final client = _tryClient();
-    if (!isHome && client != null) await ShelfLifeMemory.ensureLoaded(client);
     final expires = isHome ? null : ShelfLife.estimateDate(item.name, zone);
 
     final existing = await _inventory.readCached();
@@ -493,7 +521,10 @@ class ShoppingCheckout {
       quantity: addQty,
       unit: addUnit,
       kind: 'ingredient',
-      expirationDate: expires,
+      // En el congelador cuenta desde que se congela (hoy).
+      expirationDate: zone == 'Congelador' ? null : expires,
+      frozenOn: zone == 'Congelador' && !isHome ? DateTime.now() : null,
+      bestBefore: zone == 'Congelador' ? expires : null,
       imageUrl: item.imageUrl,
     );
     await _inventory.applyLocalWrite(

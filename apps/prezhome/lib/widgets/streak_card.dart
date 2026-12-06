@@ -5,12 +5,26 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../collection_screen.dart';
 import '../l10n/l10n.dart';
+import '../services/house_week.dart';
 import '../services/streak.dart';
 import '../theme/app_theme.dart';
+import 'home/warm_today.dart';
 
 /// Tarjeta de la racha de "casa al día".
 class StreakCard extends StatefulWidget {
-  const StreakCard({super.key, this.loader});
+  const StreakCard({
+    super.key,
+    this.loader,
+    this.weekLoader,
+    this.warmExtra = const [],
+  });
+
+  /// Cocina cálida: cargador de la semana de la casa (tests).
+  final Future<HouseWeek?> Function()? weekLoader;
+
+  /// Cocina cálida: filas que van en la misma lista de papel que la racha
+  /// (calorías, gasto del mes).
+  final List<WarmTileData> warmExtra;
 
   /// Cargador opcional (útil en tests; por defecto lee Supabase).
   final Future<Streak?> Function()? loader;
@@ -25,6 +39,10 @@ class StreakCardState extends State<StreakCard> {
   static Streak? _cached;
 
   late Streak? _streak = widget.loader == null ? _cached : null;
+
+  // Cocina cálida: en lugar de la racha, la semana de la casa.
+  static HouseWeek? _cachedWeek;
+  late HouseWeek? _week = widget.weekLoader == null ? _cachedWeek : null;
   bool _loading = false;
 
   @override
@@ -38,6 +56,10 @@ class StreakCardState extends State<StreakCard> {
     if (_loading) return;
     _loading = true;
     try {
+      if (AppColors.warm) {
+        await _refreshWeek();
+        return;
+      }
       final next =
           await (widget.loader?.call() ??
               Streak.load(Supabase.instance.client));
@@ -54,9 +76,39 @@ class StreakCardState extends State<StreakCard> {
     }
   }
 
+  Future<void> _refreshWeek() async {
+    final next =
+        await (widget.weekLoader?.call() ??
+            HouseWeek.load(Supabase.instance.client));
+    if (!mounted || next == null) return;
+    if (widget.weekLoader == null) _cachedWeek = next;
+    setState(() => _week = next);
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = _streak;
+    if (AppColors.warm) {
+      final w = _week;
+      final rows = [
+        if (w != null)
+          WarmTileData(
+            label: context.l.hwTitle,
+            value: context.l.hwDaysDone(w.doneDays),
+            sub: w.complete
+                ? context.l.hwComplete
+                : w.doneToday
+                ? context.l.hwTodayDone
+                : context.l.hwTodayPending,
+            image: 'assets/images/bienvenida_casa.png',
+            tone: WarmTileTone.sage,
+            extra: WeekDots(days: w.days, todayIndex: w.todayIndex),
+            onTap: widget.weekLoader != null ? null : _openCollection,
+          ),
+        ...widget.warmExtra,
+      ];
+      return rows.isEmpty ? const SizedBox.shrink() : WarmTiles(tiles: rows);
+    }
     if (s == null) return const SizedBox.shrink();
     return StreakView(
       streak: s,
@@ -67,6 +119,10 @@ class StreakCardState extends State<StreakCard> {
             ).push(MaterialPageRoute(builder: (_) => const CollectionScreen())),
     );
   }
+
+  void _openCollection() => Navigator.of(
+    context,
+  ).push(MaterialPageRoute(builder: (_) => const CollectionScreen()));
 }
 
 /// La tarjeta ya con la racha calculada (separada para poder probarla).
@@ -78,14 +134,14 @@ class StreakView extends StatelessWidget {
   /// Abre Mi colección.
   final VoidCallback? onTap;
 
-  @override
-  Widget build(BuildContext context) {
-    final s = streak;
-    final next = Streak.milestones.firstWhere(
-      (m) => m > s.days,
-      orElse: () => s.days + 100,
-    );
-    final (title, subtitle) = switch (s) {
+  static int _next(Streak s) => Streak.milestones.firstWhere(
+    (m) => m > s.days,
+    orElse: () => s.days + 100,
+  );
+
+  static (String, String) _texts(BuildContext context, Streak s) {
+    final next = _next(s);
+    return switch (s) {
       _ when s.milestoneToday => (
         context.l.streakMilestone(s.days),
         context.l.streakMilestoneSub(next),
@@ -100,6 +156,13 @@ class StreakView extends StatelessWidget {
       ),
       _ => (context.l.streakStart, context.l.streakStartSub),
     };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = streak;
+    final next = _next(s);
+    final (title, subtitle) = _texts(context, s);
     return Semantics(
       label: '$title. $subtitle',
       button: onTap != null,

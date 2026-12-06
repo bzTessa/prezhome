@@ -40,6 +40,10 @@ class InventoryItem {
   /// ilustración cozy de la categoría en su lugar.
   final String? imageUrl;
 
+  /// Cuándo entró en casa (created_at de la fila). Null en filas nuevas aún
+  /// sin sincronizar.
+  final DateTime? addedAt;
+
   InventoryItem({
     required this.id,
     required this.homeId,
@@ -56,6 +60,7 @@ class InventoryItem {
     this.frozenOn,
     this.bestBefore,
     this.imageUrl,
+    this.addedAt,
   });
 
   // Devuelve el valor como String si no es null ni vacío; si no, null. Trata
@@ -86,6 +91,7 @@ class InventoryItem {
       frozenOn: _date(map['frozen_on']),
       bestBefore: _date(map['best_before']),
       imageUrl: _nonEmptyString(map['image_url']),
+      addedAt: _date(map['created_at']),
     );
   }
 
@@ -131,6 +137,7 @@ class InventoryItem {
       'frozen_on': frozenOn?.toIso8601String().split('T').first,
       'best_before': bestBefore?.toIso8601String().split('T').first,
       'image_url': imageUrl,
+      if (addedAt != null) 'created_at': addedAt!.toUtc().toIso8601String(),
     };
   }
 
