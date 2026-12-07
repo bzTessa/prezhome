@@ -4019,7 +4019,7 @@ class AppLocalizationsBs extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(id, {
       'scan_ticket': 'Skeniranje računa',
       'recipes': 'Ideje i recepti',
-      'meal_photo': 'Fotografija obroka',
+      'meal_photo': 'Fotografije obroka i frižidera',
       'other': 'Recepti iz linka',
     });
     return '$_temp0';
@@ -7221,6 +7221,100 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get recSecMenu => 'Opcije sekcije';
+
+  @override
+  String get ppTitle => 'Fotografija frižidera';
+
+  @override
+  String get ppMenu => 'Fotografija frižidera ili ostave';
+
+  @override
+  String get ppMenuHint => 'Provjeriš prije spremanja';
+
+  @override
+  String get ppStartTitle => 'Fotografiši frižider ili ostavu';
+
+  @override
+  String get ppStartSub =>
+      'Dobiješ popis onoga što se vidi. Biraš šta, koliko i gdje.';
+
+  @override
+  String get ppLooking => 'Gledam šta ima…';
+
+  @override
+  String get ppCantRead => 'Fotografija se nije mogla pročitati';
+
+  @override
+  String get ppSaveError => 'Nije spremljeno';
+
+  @override
+  String get ppReview => 'Provjeri šta se vidi';
+
+  @override
+  String get ppReviewSub =>
+      'Nešto može nedostajati ili biti pogrešno nazvano, a datumi su približni.';
+
+  @override
+  String get ppPlace => 'Fotografija je od';
+
+  @override
+  String get ppNothing => 'Nijedan proizvod nije prepoznat. Dodaj ih ručno.';
+
+  @override
+  String get ppAddRow => 'Dodaj proizvod';
+
+  @override
+  String get ppChangeZone => 'Promijeni gdje se čuva';
+
+  @override
+  String get ppChangeDate => 'Promijeni datum';
+
+  @override
+  String get ppNoDate => 'Bez datuma';
+
+  @override
+  String get ppHave => 'Već imaš';
+
+  @override
+  String get ppName => 'Proizvod';
+
+  @override
+  String get ppLess => 'Jedan manje';
+
+  @override
+  String get ppMore => 'Jedan više';
+
+  @override
+  String ppExpires(String date) {
+    return 'do $date';
+  }
+
+  @override
+  String ppBestBefore(String date) {
+    return 'zamrznuto, do $date';
+  }
+
+  @override
+  String ppSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Spremi proizvode: $count',
+      one: 'Spremi 1 proizvod',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ppAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Spremljeno proizvoda: $count',
+      one: '1 proizvod spremljen',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get bwMenu => 'Uravnotežena sedmica s AI';
