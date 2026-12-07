@@ -1177,7 +1177,7 @@
   "remHowIsHomeBody": "Un gest n’hi ha prou per sumar un dia més a la teva ratxa.",
   "remStreakAlive": "La teva ratxa continua viva",
   "remStreakAliveBody": "Apunta el que has menjat o marca una tasca abans d’anar a dormir.",
-  "listAnd": "{items} i {last}",
+  "listAnd": "{head} i {last}",
   "listMore": "{items} i {count} més",
   "planMovedLater": "El deixo per a un altre moment",
   "planTheDish": "el plat",
@@ -1353,7 +1353,7 @@
   "captureRecipe": "Recepta",
   "onbCountryLabel": "País",
   "onbPickCountry": "Tria el teu país",
-  "onbSummaryTitle": "Així queda la teva llar",
+  "onbSummaryTitle": "Així queda casa teva",
   "recFilterReady": "Amb el que tinc",
   "recPantryReadySubtitle": "{count, plural, =1{1 recepta a punt per fer} other{{count} receptes a punt per fer}}",
   "rdCookedIt": "Ja l’he cuinat",
@@ -1893,5 +1893,13 @@
   "onbYou": "Tu",
   "onbNewPerson": "Algú més a casa",
   "onbAgeTitle": "Edat",
-  "ageGroupRange": "{group, select, baby{Fins a 3 anys} child{De 3 a 12} teen{De 12 a 17} other{18 o més}}"
+  "ageGroupRange": "{group, select, baby{Fins a 3 anys} child{De 3 a 12} teen{De 12 a 17} other{18 o més}}",
+  "onbCookTimeTitle": "Entre setmana, per cuinar teniu",
+  "onbAppliancesTitle": "A la cuina hi ha",
+  "onbSummaryEditHint": "Toca qualsevol línia per canviar-la.",
+  "onbSumGoalsNone": "Una mica de tot",
+  "onbSumGoalsSub": "El que et vols treure del cap",
+  "onbSumBasicKitchen": "Foc i olla",
+  "onbSumFoodSub": "El que no es menja a casa",
+  "onbSumNoStores": "Cap súper triat"
 }

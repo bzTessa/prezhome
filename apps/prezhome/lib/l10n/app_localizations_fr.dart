@@ -4606,8 +4606,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Note ce que tu as mangé ou coche une tâche avant de dormir.';
 
   @override
-  String listAnd(String items, String last) {
-    return '$items et $last';
+  String listAnd(String head, String last) {
+    return '$head et $last';
   }
 
   @override
@@ -5393,7 +5393,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onbPickCountry => 'Choisis ton pays';
 
   @override
-  String get onbSummaryTitle => 'Ta configuration';
+  String get onbSummaryTitle => 'Voilà ta maison';
 
   @override
   String get recFilterReady => 'Avec ce que j\'ai';
@@ -7576,4 +7576,28 @@ class AppLocalizationsFr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get onbCookTimeTitle => 'En semaine, pour cuisiner vous avez';
+
+  @override
+  String get onbAppliancesTitle => 'Dans la cuisine il y a';
+
+  @override
+  String get onbSummaryEditHint => 'Touche une ligne pour la modifier.';
+
+  @override
+  String get onbSumGoalsNone => 'Un peu de tout';
+
+  @override
+  String get onbSumGoalsSub => 'Ce que tu veux te sortir de la tête';
+
+  @override
+  String get onbSumBasicKitchen => 'Plaque et casserole';
+
+  @override
+  String get onbSumFoodSub => 'Ce qu\'on ne mange pas à la maison';
+
+  @override
+  String get onbSumNoStores => 'Aucun supermarché choisi';
 }

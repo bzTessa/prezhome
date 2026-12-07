@@ -4524,8 +4524,8 @@ class AppLocalizationsBs extends AppLocalizations {
       'Upiši šta si jeo ili označi zadatak prije spavanja.';
 
   @override
-  String listAnd(String items, String last) {
-    return '$items i $last';
+  String listAnd(String head, String last) {
+    return '$head i $last';
   }
 
   @override
@@ -7456,4 +7456,28 @@ class AppLocalizationsBs extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get onbCookTimeTitle => 'Radnim danima za kuhanje imate';
+
+  @override
+  String get onbAppliancesTitle => 'U kuhinji imate';
+
+  @override
+  String get onbSummaryEditHint => 'Dodirni red da ga promijeniš.';
+
+  @override
+  String get onbSumGoalsNone => 'Pomalo od svega';
+
+  @override
+  String get onbSumGoalsSub => 'Ono što želiš izbaciti iz glave';
+
+  @override
+  String get onbSumBasicKitchen => 'Ringla i lonac';
+
+  @override
+  String get onbSumFoodSub => 'Ono što se ne jede kod kuće';
+
+  @override
+  String get onbSumNoStores => 'Nije odabran supermarket';
 }

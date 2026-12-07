@@ -4587,8 +4587,8 @@ class AppLocalizationsCa extends AppLocalizations {
       'Apunta el que has menjat o marca una tasca abans d’anar a dormir.';
 
   @override
-  String listAnd(String items, String last) {
-    return '$items i $last';
+  String listAnd(String head, String last) {
+    return '$head i $last';
   }
 
   @override
@@ -5375,7 +5375,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get onbPickCountry => 'Tria el teu país';
 
   @override
-  String get onbSummaryTitle => 'Així queda la teva llar';
+  String get onbSummaryTitle => 'Així queda casa teva';
 
   @override
   String get recFilterReady => 'Amb el que tinc';
@@ -7551,4 +7551,28 @@ class AppLocalizationsCa extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get onbCookTimeTitle => 'Entre setmana, per cuinar teniu';
+
+  @override
+  String get onbAppliancesTitle => 'A la cuina hi ha';
+
+  @override
+  String get onbSummaryEditHint => 'Toca qualsevol línia per canviar-la.';
+
+  @override
+  String get onbSumGoalsNone => 'Una mica de tot';
+
+  @override
+  String get onbSumGoalsSub => 'El que et vols treure del cap';
+
+  @override
+  String get onbSumBasicKitchen => 'Foc i olla';
+
+  @override
+  String get onbSumFoodSub => 'El que no es menja a casa';
+
+  @override
+  String get onbSumNoStores => 'Cap súper triat';
 }

@@ -1177,7 +1177,7 @@
   "remHowIsHomeBody": "Jedan potez je dovoljan za još jedan dan niza.",
   "remStreakAlive": "Tvoj niz još traje",
   "remStreakAliveBody": "Upiši šta si jeo ili označi zadatak prije spavanja.",
-  "listAnd": "{items} i {last}",
+  "listAnd": "{head} i {last}",
   "listMore": "{items} i još {count}",
   "planMovedLater": "Ostavljam za drugi put",
   "planTheDish": "jelo",
@@ -1840,5 +1840,13 @@
   "onbYou": "Ti",
   "onbNewPerson": "Još neko u kući",
   "onbAgeTitle": "Dob",
-  "ageGroupRange": "{group, select, baby{Do 3 godine} child{Od 3 do 12} teen{Od 12 do 17} other{18 i više}}"
+  "ageGroupRange": "{group, select, baby{Do 3 godine} child{Od 3 do 12} teen{Od 12 do 17} other{18 i više}}",
+  "onbCookTimeTitle": "Radnim danima za kuhanje imate",
+  "onbAppliancesTitle": "U kuhinji imate",
+  "onbSummaryEditHint": "Dodirni red da ga promijeniš.",
+  "onbSumGoalsNone": "Pomalo od svega",
+  "onbSumGoalsSub": "Ono što želiš izbaciti iz glave",
+  "onbSumBasicKitchen": "Ringla i lonac",
+  "onbSumFoodSub": "Ono što se ne jede kod kuće",
+  "onbSumNoStores": "Nije odabran supermarket"
 }

@@ -1177,7 +1177,7 @@
   "remHowIsHomeBody": "One small thing adds another day to your streak.",
   "remStreakAlive": "Your streak is still alive",
   "remStreakAliveBody": "Log what you ate or tick off a task before bed.",
-  "listAnd": "{items} and {last}",
+  "listAnd": "{head} and {last}",
   "listMore": "{items} and {count} more",
   "planMovedLater": "I'll leave it for another time",
   "planTheDish": "the dish",
@@ -1353,7 +1353,7 @@
   "captureRecipe": "Recipe",
   "onbCountryLabel": "Country",
   "onbPickCountry": "Choose your country",
-  "onbSummaryTitle": "Your home setup",
+  "onbSummaryTitle": "Your home at a glance",
   "recFilterReady": "With what I have",
   "recPantryReadySubtitle": "{count, plural, =1{You can make 1 of your recipes right now} other{You can make {count} of your recipes right now}}",
   "rdCookedIt": "I cooked it",
@@ -1893,5 +1893,13 @@
   "onbYou": "You",
   "onbNewPerson": "Someone else at home",
   "onbAgeTitle": "Age",
-  "ageGroupRange": "{group, select, baby{Under 3} child{3 to 12} teen{12 to 17} other{18 or older}}"
+  "ageGroupRange": "{group, select, baby{Under 3} child{3 to 12} teen{12 to 17} other{18 or older}}",
+  "onbCookTimeTitle": "On weekdays you have time for",
+  "onbAppliancesTitle": "In the kitchen there's",
+  "onbSummaryEditHint": "Tap any line to change it.",
+  "onbSumGoalsNone": "A bit of everything",
+  "onbSumGoalsSub": "What you want off your mind",
+  "onbSumBasicKitchen": "Hob and pot",
+  "onbSumFoodSub": "What isn't eaten at home",
+  "onbSumNoStores": "No supermarket chosen"
 }
