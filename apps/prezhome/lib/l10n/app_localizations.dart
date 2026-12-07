@@ -11817,6 +11817,258 @@ abstract class AppLocalizations {
   /// **'Lo puedes cambiar cuando quieras en Ajustes.'**
   String get onbStyleHint;
 
+  /// No description provided for @dlyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo de cada día'**
+  String get dlyTitle;
+
+  /// No description provided for @dlyTileSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que haces o tomáis a diario: kéfir, pan, café…'**
+  String get dlyTileSub;
+
+  /// No description provided for @dlyEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Apunta lo que haces o tomáis cada día. La app lo lleva sola: lo descuenta de En casa, lo apunta en el diario y te avisa en la compra antes de que se acabe.'**
+  String get dlyEmpty;
+
+  /// No description provided for @dlyAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir'**
+  String get dlyAdd;
+
+  /// No description provided for @dlyNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo'**
+  String get dlyNew;
+
+  /// No description provided for @dlyName.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué es'**
+  String get dlyName;
+
+  /// No description provided for @dlyNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Kéfir, pan, café…'**
+  String get dlyNameHint;
+
+  /// No description provided for @dlyMade.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo hago yo'**
+  String get dlyMade;
+
+  /// No description provided for @dlyBought.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo compro'**
+  String get dlyBought;
+
+  /// No description provided for @dlyRecipe.
+  ///
+  /// In es, this message translates to:
+  /// **'Receta'**
+  String get dlyRecipe;
+
+  /// No description provided for @dlyRecipeNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin receta'**
+  String get dlyRecipeNone;
+
+  /// No description provided for @dlyRecipeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Al marcarlo hecho, gasta sus ingredientes de En casa'**
+  String get dlyRecipeHint;
+
+  /// No description provided for @dlySearchRecipe.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar receta'**
+  String get dlySearchRecipe;
+
+  /// No description provided for @dlyEvery.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada cuánto lo haces'**
+  String get dlyEvery;
+
+  /// No description provided for @dlyEveryDays.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Todos los días} other{Cada {count} días}}'**
+  String dlyEveryDays(int count);
+
+  /// No description provided for @dlyLess.
+  ///
+  /// In es, this message translates to:
+  /// **'Menos'**
+  String get dlyLess;
+
+  /// No description provided for @dlyMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Más'**
+  String get dlyMore;
+
+  /// No description provided for @dlyBatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuánto sale cada vez'**
+  String get dlyBatch;
+
+  /// No description provided for @dlyUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo lo cuentas'**
+  String get dlyUnit;
+
+  /// No description provided for @dlyPortion.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuánto toma cada persona al día'**
+  String get dlyPortion;
+
+  /// No description provided for @dlyWho.
+  ///
+  /// In es, this message translates to:
+  /// **'Quién lo toma'**
+  String get dlyWho;
+
+  /// No description provided for @dlyMeal.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuándo'**
+  String get dlyMeal;
+
+  /// No description provided for @dlyMe.
+  ///
+  /// In es, this message translates to:
+  /// **'Yo'**
+  String get dlyMe;
+
+  /// No description provided for @dlyDiary.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntarlo en mi diario'**
+  String get dlyDiary;
+
+  /// No description provided for @dlyDiarySub.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada día, a su hora'**
+  String get dlyDiarySub;
+
+  /// No description provided for @dlyKcal.
+  ///
+  /// In es, this message translates to:
+  /// **'Por toma'**
+  String get dlyKcal;
+
+  /// No description provided for @dlyActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activo'**
+  String get dlyActive;
+
+  /// No description provided for @dlyActiveSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Apágalo si lo dejas una temporada'**
+  String get dlyActiveSub;
+
+  /// No description provided for @dlyPaused.
+  ///
+  /// In es, this message translates to:
+  /// **'En pausa'**
+  String get dlyPaused;
+
+  /// No description provided for @dlyEach.
+  ///
+  /// In es, this message translates to:
+  /// **'{qty} cada uno'**
+  String dlyEach(String qty);
+
+  /// No description provided for @dlyPeople.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} personas'**
+  String dlyPeople(int count);
+
+  /// No description provided for @dlyDeleteQ.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar {name}?'**
+  String dlyDeleteQ(String name);
+
+  /// No description provided for @dlyDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecho'**
+  String get dlyDone;
+
+  /// No description provided for @dlyDue.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca hacerlo hoy'**
+  String get dlyDue;
+
+  /// No description provided for @dlyMadeToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecho hoy'**
+  String get dlyMadeToday;
+
+  /// No description provided for @dlyNext.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Toca mañana} other{Toca en {count} días}}'**
+  String dlyNext(int count);
+
+  /// No description provided for @dlyMadeSnack.
+  ///
+  /// In es, this message translates to:
+  /// **'{name}: hecho'**
+  String dlyMadeSnack(String name);
+
+  /// No description provided for @dlyUsed.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastado: {list}'**
+  String dlyUsed(String list);
+
+  /// No description provided for @dlyToFridge.
+  ///
+  /// In es, this message translates to:
+  /// **'{qty} a la nevera'**
+  String dlyToFridge(String qty);
+
+  /// No description provided for @dlyShopFor.
+  ///
+  /// In es, this message translates to:
+  /// **'Para hacer {name}'**
+  String dlyShopFor(String name);
+
+  /// No description provided for @dlyShopDaily.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo tomáis cada día'**
+  String get dlyShopDaily;
+
+  /// No description provided for @dlyFromRecipe.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo hago cada día'**
+  String get dlyFromRecipe;
+
   /// No description provided for @xtTile.
   ///
   /// In es, this message translates to:
@@ -12057,17 +12309,17 @@ abstract class AppLocalizations {
   /// **'Se repite'**
   String get careRhythm;
 
-  /// No description provided for @careYear.
-  ///
-  /// In es, this message translates to:
-  /// **'Cada año'**
-  String get careYear;
-
   /// No description provided for @careOnce.
   ///
   /// In es, this message translates to:
   /// **'Una vez'**
   String get careOnce;
+
+  /// No description provided for @careYear.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada año'**
+  String get careYear;
 
   /// No description provided for @careEvery.
   ///

@@ -17,6 +17,7 @@ import 'services/count_prefs.dart';
 import 'services/home_supermarkets.dart';
 import 'services/offline_provider.dart';
 import 'services/offline_repository.dart';
+import 'services/daily_items.dart';
 import 'services/pantry_usage.dart';
 import 'services/product_photo_resolver.dart';
 import 'services/proactive_suggestions_service.dart';
@@ -140,7 +141,10 @@ class _InventoryScreenState extends State<InventoryScreen> {
   /// Quita de la despensa lo que se ha usado en las comidas del plan que ya
   /// han pasado y lo avisa.
   Future<void> _usePlanIngredients() async {
-    final cooked = await PantryUsage.syncPlan(Supabase.instance.client);
+    final client = Supabase.instance.client;
+    final drank = await DailyItems(client).syncConsumption();
+    if (drank > 0 && mounted) await _reload();
+    final cooked = await PantryUsage.syncPlan(client);
     if (cooked.isEmpty || !mounted) return;
     await _reload();
     if (!mounted) return;

@@ -79,6 +79,9 @@ import '../pets_screen.dart';
 import '../services/home_extras.dart';
 import '../utils/quick_capture.dart' show CaptureTarget;
 import '../widgets/quick_capture_sheet.dart' show saveCapture;
+import '../daily_items_screen.dart';
+import '../services/daily_items.dart';
+import '../widgets/home/daily_today.dart';
 
 /// Pestaña de Inicio: dashboard con el resumen del día del hogar (comidas de
 /// hoy, calorías, tareas y gasto). El plan semanal/mensual vive ahora en la
@@ -131,6 +134,11 @@ class HomeTabState extends State<HomeTab> {
   /// facturas…), solo si el hogar los tiene encendidos.
   List<HouseDue> _house = const [];
   String? _houseHomeId;
+
+  /// Lo casero de "Lo de cada día" (kéfir…), con su "Hecho".
+  List<DailyToday> _daily = const [];
+  String? _dailyHomeId;
+  final Set<String> _dailyBusy = {};
 
   // Resumen de tareas pendientes del hogar (is_done == false).
   List<HomeTask> _pendingTasks = [];
@@ -273,6 +281,7 @@ class HomeTabState extends State<HomeTab> {
       _loadWeekSummary(),
       _loadThawPending(),
       _loadHouse(),
+      _loadDaily(),
     ]);
     if (mounted && !_loaded) setState(() => _loaded = true);
   }
@@ -797,6 +806,7 @@ class HomeTabState extends State<HomeTab> {
         Future.wait([
           PantryUsage.syncPlan(_client),
           TaperSync.sync(_client),
+          DailyItems(_client).syncConsumption(),
         ]).then((_) {
           if (mounted) _loadExpirySummary();
         }, onError: (_) {}),
@@ -1051,6 +1061,10 @@ class HomeTabState extends State<HomeTab> {
                     index: 1,
                     child: WarmTiles(tiles: [_houseTile()]),
                   ),
+                  const SizedBox(height: AppSpacing.md),
+                ],
+                if (_daily.isNotEmpty && !warm) ...[
+                  StaggeredEntrance(index: 1, child: _dailyCard()),
                   const SizedBox(height: AppSpacing.md),
                 ],
                 if (_week != null) ...[
@@ -1316,6 +1330,15 @@ class HomeTabState extends State<HomeTab> {
             // Atrasadas en el tono de aviso, como lo caducado.
             tone: overdue > 0 ? WarmTileTone.terracotta : WarmTileTone.sage,
             onTap: widget.onNavigateToTasks,
+          ),
+        // Lo casero de cada día, con su "Hecho".
+        for (final d in _daily)
+          dailyTile(
+            context,
+            d,
+            busy: _dailyBusy.contains(d.item.id),
+            onDone: () => _markDaily(d),
+            onOpen: _openDaily,
           ),
         if (_kids.isNotEmpty)
           WarmTileData(
@@ -1998,6 +2021,95 @@ class HomeTabState extends State<HomeTab> {
     );
     if (mounted) await _loadHouse();
   }
+
+  Future<void> _loadDaily() async {
+    try {
+      final homeId = (await _profile())?['home_id'] as String?;
+      if (homeId == null) return;
+      final all = await DailyItems(_client).today(homeId);
+      if (!mounted) return;
+      setState(() {
+        _dailyHomeId = homeId;
+        _daily = [
+          for (final d in all)
+            if (d.item.homemade) d,
+        ];
+      });
+    } catch (e) {
+      debugPrint('HomeTab._loadDaily error: $e');
+    }
+  }
+
+  Future<void> _openDaily() async {
+    final homeId = _dailyHomeId;
+    if (homeId == null) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => DailyItemsScreen(homeId: homeId)),
+    );
+    if (mounted) await _loadDaily();
+  }
+
+  /// "Hecho": gasta una tanda de En casa, deja lo hecho en la Nevera y
+  /// avisa de todo con Deshacer.
+  Future<void> _markDaily(DailyToday d) async {
+    final id = d.item.id;
+    if (id == null || _dailyBusy.contains(id)) return;
+    HapticFeedback.mediumImpact();
+    setState(() => _dailyBusy.add(id));
+    final svc = DailyItems(_client);
+    try {
+      final r = await svc.markMade(d.item);
+      await _loadDaily();
+      unawaited(_loadExpirySummary());
+      if (!mounted) return;
+      final l = context.l;
+      final parts = [
+        l.dlyMadeSnack(d.item.name),
+        if (r.deducted.isNotEmpty)
+          l.dlyUsed(
+            r.deducted
+                .map((u) => '${u.item.name} ${dailyQty(u.used, u.unitOut)}')
+                .join(', '),
+          ),
+        if (r.addedId != null)
+          l.dlyToFridge(dailyQty(d.item.batchQty, d.item.unit)),
+      ];
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(parts.join(' · ')),
+            duration: const Duration(seconds: 6),
+            persist: false,
+            action: SnackBarAction(
+              label: l.undo,
+              onPressed: () async {
+                await svc.undoMade(r);
+                await _loadDaily();
+                unawaited(_loadExpirySummary());
+              },
+            ),
+          ),
+        );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(friendlyError(e, context.l.couldNotSave)),
+          backgroundColor: AppColors.expired,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _dailyBusy.remove(id));
+    }
+  }
+
+  Widget _dailyCard() => DailyTodayCard(
+    items: _daily,
+    busy: _dailyBusy,
+    onDone: _markDaily,
+    onOpen: _openDaily,
+  );
 
   void _openPeques() {
     final homeId = _kidsHomeId;
