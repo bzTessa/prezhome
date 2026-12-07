@@ -4717,6 +4717,9 @@
       }
     }
   },
+  "phEditFood": "Corregir alimento",
+  "phLess": "10 g menos",
+  "phMore": "10 g más",
   "onbMe": "Tú",
   "onbMeNamed": "{name} (tú)",
   "@onbMeNamed": {

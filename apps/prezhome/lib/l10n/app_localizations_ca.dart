@@ -7454,6 +7454,15 @@ class AppLocalizationsCa extends AppLocalizations {
   String get bwKept => 'Desada a les teves receptes';
 
   @override
+  String get phEditFood => 'Corregir aliment';
+
+  @override
+  String get phLess => '10 g menys';
+
+  @override
+  String get phMore => '10 g més';
+
+  @override
   String get onbMe => 'Tu';
 
   @override
