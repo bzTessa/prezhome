@@ -41,6 +41,23 @@ class HomePeople {
       .update(person.toJson()..remove('id'))
       .eq('id', person.id!);
 
+  /// Alimentos que un peque ya ha probado: id -> 'YYYY-MM-DD'. Aparte de
+  /// [loadPeople] para que Tareas y Hogar no dependan de esta columna.
+  Future<Map<String, String>> triedFoods(String id) async {
+    final row = await _client
+        .from('home_people')
+        .select('tried_foods')
+        .eq('id', id)
+        .maybeSingle();
+    final raw = row?['tried_foods'];
+    return raw is Map
+        ? {for (final e in raw.entries) '${e.key}': '${e.value}'}
+        : {};
+  }
+
+  Future<void> setTriedFoods(String id, Map<String, String> tried) =>
+      _client.from('home_people').update({'tried_foods': tried}).eq('id', id);
+
   /// Al borrarla, la base de datos le quita sus tareas y sus puntos.
   Future<void> remove(String id) =>
       _client.from('home_people').delete().eq('id', id);

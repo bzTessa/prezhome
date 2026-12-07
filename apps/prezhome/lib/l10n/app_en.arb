@@ -1917,5 +1917,22 @@
   "hintComidas": "Here's your week. Tap a meal to swap it or see the recipe.",
   "hintCompra": "What you tick goes to the cart. Back home, tap \"Save at home\" to move it to At home.",
   "hintTareas": "Tap a chore to mark it done. Repeating ones come back on their own.",
-  "hintOk": "Got it"
+  "hintOk": "Got it",
+  "pqTitle": "Little ones",
+  "pqAgeTitle": "Watch out at this age",
+  "pqDoctor": "General guidance from Spanish paediatric and food safety bodies (AEP, AESAN). If in doubt, ask their paediatrician.",
+  "pqRule": "{rule, select, milkOnly{Until 6 months, only milk (breast or formula). Their paediatrician will tell you when to start other foods.} honey{No honey before age 1.} saltSugar{No added salt or sugar before age 1.} cowMilk{Cow's milk not as a drink yet (until age 1).} leafy{No spinach or chard before age 1.} bigFish{No swordfish, shark, bluefin tuna or pike until age 3.} bigFishLimit{Swordfish, shark, bluefin tuna or pike: at most 50 g a week until age 12.} nuts{Nuts only ground or as butter, never whole, until age 5.} other{Grapes, cherry tomatoes and olives always cut lengthwise into quarters.}}",
+  "pqFoodsTitle": "New foods",
+  "pqTriedCount": "{n} of {total} tried",
+  "pqFoodsHint": "Tap what they've already tried to see what's left at a glance.",
+  "pqFoodGroup": "{group, select, allergen{Allergens} veg{Vegetables} fruit{Fruit} other{And also}}",
+  "pqAllergenHint": "One at a time, with a few days between each new one.",
+  "pqFood": "{food, select, egg{Egg} fish{White fish} gluten{Gluten (bread, pasta)} dairy{Plain yoghurt} peanut{Peanut butter} nuts{Ground nuts} soy{Soy} sesame{Sesame (tahini)} zucchini{Courgette} carrot{Carrot} pumpkin{Pumpkin} broccoli{Broccoli} potato{Potato} greenBeans{Green beans} banana{Banana} pear{Pear} apple{Apple} avocado{Avocado} orange{Orange} strawberry{Strawberries} chicken{Chicken} beef{Beef} lentils{Lentils} chickpeas{Chickpeas} rice{Rice} other{Oats}}",
+  "pqBabyTitle": "Baby things",
+  "pqBabyHint": "The stuff that runs out without warning. One tap adds it to the list.",
+  "pqBabyItem": "{item, select, diapers{Nappies} wipes{Baby wipes} formula{Formula milk} other{Nappy cream}}",
+  "pqAddToList": "Add to list",
+  "pqInList": "On the list",
+  "pqAdded": "{name} added to the list",
+  "pqOpen": "Open Little ones"
 }

@@ -1864,5 +1864,22 @@
   "hintComidas": "Aqui está a tua semana. Toca numa refeição para a trocar ou ver a receita.",
   "hintCompra": "O que riscas vai para o carrinho. Ao voltar, «Guardar em casa» e passa para Em casa.",
   "hintTareas": "Toca numa tarefa para a marcar feita. As que se repetem voltam sozinhas.",
-  "hintOk": "Entendido"
+  "hintOk": "Entendido",
+  "pqTitle": "Pequenos",
+  "pqAgeTitle": "Atenção à idade",
+  "pqDoctor": "Guia geral baseado na AEP e na AESAN. Em caso de dúvida, pergunta ao pediatra.",
+  "pqRule": "{rule, select, milkOnly{Até aos 6 meses, só leite (materno ou de fórmula). O pediatra dirá quando começar o resto.} honey{Nada de mel antes de 1 ano.} saltSugar{Sem sal nem açúcar adicionados até 1 ano.} cowMilk{Leite de vaca ainda não como bebida (até 1 ano).} leafy{Nem espinafres nem acelgas antes de 1 ano.} bigFish{Nada de espadarte, tubarão, atum-rabilho nem lúcio até aos 3 anos.} bigFishLimit{Espadarte, tubarão, atum-rabilho ou lúcio: no máximo 50 g por semana até aos 12 anos.} nuts{Frutos secos só moídos ou em pasta, nunca inteiros, até aos 5 anos.} other{Uvas, tomate cherry e azeitonas sempre cortados em quartos ao comprido.}}",
+  "pqFoodsTitle": "Alimentos novos",
+  "pqTriedCount": "{n} de {total} provados",
+  "pqFoodsHint": "Toca no que já provou e vês num instante o que falta.",
+  "pqFoodGroup": "{group, select, allergen{Alergénios} veg{Legumes} fruit{Fruta} other{E ainda}}",
+  "pqAllergenHint": "Um de cada vez, com uns dias entre cada novo.",
+  "pqFood": "{food, select, egg{Ovo} fish{Peixe branco} gluten{Glúten (pão, massa)} dairy{Iogurte natural} peanut{Manteiga de amendoim} nuts{Frutos secos moídos} soy{Soja} sesame{Sésamo (tahini)} zucchini{Curgete} carrot{Cenoura} pumpkin{Abóbora} broccoli{Brócolos} potato{Batata} greenBeans{Feijão-verde} banana{Banana} pear{Pera} apple{Maçã} avocado{Abacate} orange{Laranja} strawberry{Morangos} chicken{Frango} beef{Vitela} lentils{Lentilhas} chickpeas{Grão-de-bico} rice{Arroz} other{Aveia}}",
+  "pqBabyTitle": "Coisas do bebé",
+  "pqBabyHint": "O que acaba sem avisar. Um toque e vai para a lista.",
+  "pqBabyItem": "{item, select, diapers{Fraldas} wipes{Toalhitas} formula{Leite de fórmula} other{Creme da fralda}}",
+  "pqAddToList": "Para a lista",
+  "pqInList": "Na lista",
+  "pqAdded": "{name} na lista",
+  "pqOpen": "Abrir Pequenos"
 }

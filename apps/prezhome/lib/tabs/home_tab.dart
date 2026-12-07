@@ -11,6 +11,8 @@ import '../discover_recipes_screen.dart';
 import '../food_diary_screen.dart';
 import '../global_search_screen.dart';
 import '../household_screen.dart';
+import '../peques_screen.dart';
+import '../onboarding/members_editor.dart';
 import '../inbox_screen.dart';
 import '../main_shell.dart';
 import '../meal_plan_screen.dart';
@@ -18,6 +20,8 @@ import '../profile_wizard_screen.dart';
 import '../recipe_detail_screen.dart';
 import '../scan_ticket_screen.dart';
 import '../shopping_list_screen.dart';
+import '../models/home_person.dart';
+import '../models/peques_guide.dart';
 import '../stats_screen.dart';
 import '../models/dashboard_prefs.dart';
 import '../models/inventory_item.dart';
@@ -111,6 +115,10 @@ class HomeTabState extends State<HomeTab> {
   // Sin plan para hoy: una receta que se puede hacer ya con lo de casa.
   Recipe? _suggestion;
   int _householdSize = 1;
+
+  /// Bebés y niños de casa (sin cuenta): con alguno sale la fila «Peques».
+  List<HomePerson> _kids = const [];
+  String? _kidsHomeId;
 
   // Resumen de tareas pendientes del hogar (is_done == false).
   List<HomeTask> _pendingTasks = [];
@@ -498,6 +506,8 @@ class HomeTabState extends State<HomeTab> {
       setState(() {
         _suggestion = ready.isEmpty ? null : ready.first;
         _householdSize = size.ceil().clamp(1, 12);
+        _kids = PequesGuide.kidsOf(kids, today);
+        _kidsHomeId = homeId;
       });
     } catch (e) {
       debugPrint('HomeTab._loadSuggestion error: $e');
@@ -1287,6 +1297,22 @@ class HomeTabState extends State<HomeTab> {
             tone: overdue > 0 ? WarmTileTone.terracotta : WarmTileTone.sage,
             onTap: widget.onNavigateToTasks,
           ),
+        if (_kids.isNotEmpty)
+          WarmTileData(
+            label: context.l.pqTitle,
+            value: _kids.length == 1
+                ? '${_kids.first.name} · '
+                      '${personAgeLabel(context, _kids.first, DateTime.now())}'
+                : context.l.listAnd(
+                    _kids.take(_kids.length - 1).map((k) => k.name).join(', '),
+                    _kids.last.name,
+                  ),
+            number: false,
+            icon: Icons.child_care_rounded,
+            image: 'assets/images/onb_personas.png',
+            tone: WarmTileTone.peach,
+            onTap: _openPeques,
+          ),
         WarmTileData(
           label: context.l.homeTomorrow,
           value: tomorrow?.title ?? context.l.warmNothingPlanned,
@@ -1624,6 +1650,16 @@ class HomeTabState extends State<HomeTab> {
     if (!mounted) return;
     if (pick == 'home') await _openHousehold();
     if (pick == 'settings') await _openSettings();
+  }
+
+  void _openPeques() {
+    final homeId = _kidsHomeId;
+    if (homeId == null || _kids.isEmpty) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PequesScreen(homeId: homeId, kids: _kids),
+      ),
+    );
   }
 
   void _openFirstStep(FirstStep step) => switch (step) {
