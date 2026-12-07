@@ -1,20 +1,41 @@
 import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
 
-/// Widgets de la pantalla de inicio del móvil (por ahora, Android): Hoy,
+/// Widgets de la pantalla de inicio del móvil (Android e iPhone): Hoy,
 /// Compra, Semana de la casa y Apuntar. Guarda los textos ya traducidos y
 /// pide al sistema que los repinte. El dibujo está en
-/// android/.../TodayWidgetProvider.kt y HomeWidgets.kt.
+/// android/.../TodayWidgetProvider.kt y HomeWidgets.kt, y en iOS en
+/// ios/PrezHomeWidget/PrezHomeWidget.swift (lee el App Group [appGroup]).
 class HomeScreenWidget {
   HomeScreenWidget._();
 
   static const _pkg = 'com.example.prezhome';
-  static const _android = '$_pkg.TodayWidgetProvider';
+  static const _today = 'TodayWidgetProvider';
   static String? _last;
   static final _lastOther = <String, String>{};
 
+  /// App Group que comparten la app de iPhone y su extensión de widgets.
+  static const appGroup = 'group.com.prezhome.app';
+
   static bool get _supported =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+
+  /// En iPhone los datos van al App Group; hay que decirlo antes de guardar.
+  static Future<void> init() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) return;
+    try {
+      await HomeWidget.setAppGroupId(appGroup);
+    } catch (_) {}
+  }
+
+  /// En iOS cada widget es un `kind` de WidgetKit: el nombre del proveedor
+  /// de Android sin "Provider" (TodayWidget, ShoppingWidget...).
+  static Future<void> _repaint(String provider) => HomeWidget.updateWidget(
+    qualifiedAndroidName: '$_pkg.$provider',
+    iOSName: provider.replaceAll('Provider', ''),
+  );
 
   /// Guarda [data] y repinta [provider] solo si algo cambió.
   static Future<void> _save(String provider, Map<String, Object?> data) async {
@@ -30,7 +51,7 @@ class HomeScreenWidget {
           else
             HomeWidget.saveWidgetData<String>(e.key, e.value as String?),
       ]);
-      await HomeWidget.updateWidget(qualifiedAndroidName: '$_pkg.$provider');
+      await _repaint(provider);
     } catch (_) {
       _lastOther.remove(provider);
     }
@@ -90,7 +111,7 @@ class HomeScreenWidget {
         HomeWidget.saveWidgetData<String>('w_line1', line1),
         HomeWidget.saveWidgetData<String>('w_line2', line2),
       ]);
-      await HomeWidget.updateWidget(qualifiedAndroidName: _android);
+      await _repaint(_today);
     } catch (_) {
       // Sin widget puesto o sin el plugin (tests): no pasa nada.
       _last = null;

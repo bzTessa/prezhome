@@ -1,0 +1,6 @@
+/* Textos de los avisos push: iOS los traduce al idioma del móvil aunque
+   la app esté cerrada (title-loc-key / loc-key de notify-home). */
+"push_shopping_title" = "Va a fare la spesa";
+"push_shopping_body" = "%1$@ va al supermercato. Manca qualcosa? Aggiungilo alla lista.";
+"push_task_title" = "Hai una nuova faccenda";
+"push_task_body" = "%1$@ ti ha assegnato: %2$@";
