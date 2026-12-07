@@ -1938,5 +1938,11 @@
   "stDrawings": "Dibuixos al dia a dia",
   "stDrawingsSub": "Avui, Compra i la barra de baix amb dibuixos. Sense ells, més sòbria.",
   "homeDayRing": "Avui portes {done} de {total} tasques",
-  "homeDayRingToday": "avui"
+  "homeDayRingToday": "avui",
+  "onbStyleTitle": "Com la vols veure?",
+  "onbStyleDrawings": "Amb dibuixos",
+  "onbStyleDrawingsSub": "Avui i la compra, il·lustrats",
+  "onbStyleSober": "Sòbria",
+  "onbStyleSoberSub": "Neta, només el just",
+  "onbStyleHint": "Ho pots canviar quan vulguis a Ajustos."
 }

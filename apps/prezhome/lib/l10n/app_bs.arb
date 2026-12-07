@@ -1885,5 +1885,11 @@
   "stDrawings": "Crteži na svakodnevnim ekranima",
   "stDrawingsSub": "Danas, Kupovina i donja traka s crtežima. Bez njih, jednostavnije.",
   "homeDayRing": "Danas urađeno {done} od {total} zadataka",
-  "homeDayRingToday": "danas"
+  "homeDayRingToday": "danas",
+  "onbStyleTitle": "Kako želiš da izgleda?",
+  "onbStyleDrawings": "S crtežima",
+  "onbStyleDrawingsSub": "Danas i kupovina, ilustrovano",
+  "onbStyleSober": "Jednostavno",
+  "onbStyleSoberSub": "Čisto, samo ono bitno",
+  "onbStyleHint": "Možeš to promijeniti bilo kad u Postavkama."
 }

@@ -4887,5 +4887,11 @@
       }
     }
   },
-  "homeDayRingToday": "hoy"
+  "homeDayRingToday": "hoy",
+  "onbStyleTitle": "¿Cómo la quieres ver?",
+  "onbStyleDrawings": "Con dibujos",
+  "onbStyleDrawingsSub": "Hoy y la compra, ilustrados",
+  "onbStyleSober": "Sobria",
+  "onbStyleSoberSub": "Limpia, solo lo justo",
+  "onbStyleHint": "Lo puedes cambiar cuando quieras en Ajustes."
 }

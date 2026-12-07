@@ -1885,5 +1885,11 @@
   "stDrawings": "Disegni nelle schermate di ogni giorno",
   "stDrawingsSub": "Oggi, Spesa e la barra in basso con disegni. Senza, più sobria.",
   "homeDayRing": "Oggi hai fatto {done} attività su {total}",
-  "homeDayRingToday": "oggi"
+  "homeDayRingToday": "oggi",
+  "onbStyleTitle": "Come la vuoi vedere?",
+  "onbStyleDrawings": "Con disegni",
+  "onbStyleDrawingsSub": "Oggi e spesa, illustrati",
+  "onbStyleSober": "Sobria",
+  "onbStyleSoberSub": "Pulita, solo l'essenziale",
+  "onbStyleHint": "Puoi cambiarlo quando vuoi in Impostazioni."
 }

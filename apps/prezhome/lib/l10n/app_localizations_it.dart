@@ -7762,4 +7762,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get homeDayRingToday => 'oggi';
+
+  @override
+  String get onbStyleTitle => 'Come la vuoi vedere?';
+
+  @override
+  String get onbStyleDrawings => 'Con disegni';
+
+  @override
+  String get onbStyleDrawingsSub => 'Oggi e spesa, illustrati';
+
+  @override
+  String get onbStyleSober => 'Sobria';
+
+  @override
+  String get onbStyleSoberSub => 'Pulita, solo l\'essenziale';
+
+  @override
+  String get onbStyleHint => 'Puoi cambiarlo quando vuoi in Impostazioni.';
 }

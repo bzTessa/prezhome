@@ -84,8 +84,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -93,9 +92,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -11753,6 +11750,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'hoy'**
   String get homeDayRingToday;
+
+  /// No description provided for @onbStyleTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo la quieres ver?'**
+  String get onbStyleTitle;
+
+  /// No description provided for @onbStyleDrawings.
+  ///
+  /// In es, this message translates to:
+  /// **'Con dibujos'**
+  String get onbStyleDrawings;
+
+  /// No description provided for @onbStyleDrawingsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy y la compra, ilustrados'**
+  String get onbStyleDrawingsSub;
+
+  /// No description provided for @onbStyleSober.
+  ///
+  /// In es, this message translates to:
+  /// **'Sobria'**
+  String get onbStyleSober;
+
+  /// No description provided for @onbStyleSoberSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpia, solo lo justo'**
+  String get onbStyleSoberSub;
+
+  /// No description provided for @onbStyleHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo puedes cambiar cuando quieras en Ajustes.'**
+  String get onbStyleHint;
 }
 
 class _AppLocalizationsDelegate

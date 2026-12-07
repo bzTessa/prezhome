@@ -1938,5 +1938,11 @@
   "stDrawings": "Drawings in everyday screens",
   "stDrawingsSub": "Today, Shopping and the bottom bar with drawings. Without them, a plainer look.",
   "homeDayRing": "{done} of {total} tasks done today",
-  "homeDayRingToday": "today"
+  "homeDayRingToday": "today",
+  "onbStyleTitle": "How do you want it to look?",
+  "onbStyleDrawings": "With drawings",
+  "onbStyleDrawingsSub": "Today and shopping, illustrated",
+  "onbStyleSober": "Simple",
+  "onbStyleSoberSub": "Clean, just the essentials",
+  "onbStyleHint": "You can change it any time in Settings."
 }
