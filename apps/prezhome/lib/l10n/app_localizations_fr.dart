@@ -8346,4 +8346,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get remRenewalBody =>
       'Buen momento para mirar si te conviene seguir o cambiar.';
+
+  @override
+  String get onbPetsTitle => 'Il y a des animaux à la maison';
+
+  @override
+  String get onbPetsHint =>
+      'On te rappelle sa nourriture, le véto et ses soins.';
 }

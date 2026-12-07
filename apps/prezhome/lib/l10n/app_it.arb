@@ -1896,5 +1896,7 @@
   "onbStyleDrawingsSub": "Oggi e spesa, illustrati",
   "onbStyleSober": "Sobria",
   "onbStyleSoberSub": "Pulita, solo l'essenziale",
-  "onbStyleHint": "Puoi cambiarlo quando vuoi in Impostazioni."
+  "onbStyleHint": "Puoi cambiarlo quando vuoi in Impostazioni.",
+  "onbPetsTitle": "Ci sono animali in casa",
+  "onbPetsHint": "Ti ricordiamo cibo, veterinario e cure."
 }
