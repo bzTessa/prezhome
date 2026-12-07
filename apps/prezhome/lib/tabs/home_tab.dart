@@ -479,6 +479,8 @@ class HomeTabState extends State<HomeTab> {
           _nextWeekPlanned = nextWeek;
         });
       }
+      // Los peques salen siempre, haya plan o no.
+      unawaited(_loadKids(homeId));
       if (items.isEmpty) unawaited(_loadSuggestion(homeId));
     } catch (e) {
       // No rompemos la UI (el resumen se ve sin plan), pero dejamos traza del
@@ -490,6 +492,16 @@ class HomeTabState extends State<HomeTab> {
   /// Una receta para hoy que se puede hacer ya con lo que hay en casa, del
   /// tipo de comida que toca y sin nada que alguien no pueda comer. Las
   /// favoritas primero; si no, la que menos ingredientes pide.
+  /// Bebés y niños de casa, para la fila «Peques».
+  Future<void> _loadKids(String homeId) async {
+    final people = await HomePeople(_client).loadPeople(homeId);
+    if (!mounted) return;
+    setState(() {
+      _kids = PequesGuide.kidsOf(people, DateTime.now());
+      _kidsHomeId = homeId;
+    });
+  }
+
   Future<void> _loadSuggestion(String homeId) async {
     try {
       final recRes = await _client
@@ -532,8 +544,6 @@ class HomeTabState extends State<HomeTab> {
       setState(() {
         _suggestion = ready.isEmpty ? null : ready.first;
         _householdSize = size.ceil().clamp(1, 12);
-        _kids = PequesGuide.kidsOf(kids, today);
-        _kidsHomeId = homeId;
       });
     } catch (e) {
       debugPrint('HomeTab._loadSuggestion error: $e');
@@ -1274,7 +1284,9 @@ class HomeTabState extends State<HomeTab> {
           context.l.kindNoCook
         else if (mins > 0)
           context.l.warmMinutes(mins),
-        if (r != null && cooks) context.l.warmServings(r.servings),
+        // Las del plan (las de casa), no las de la receta.
+        if (r != null && cooks)
+          context.l.warmServings(m.entry?.servings ?? r.servings),
       ].join(' · '),
       recipe: r,
       mealType: m.mealType,
