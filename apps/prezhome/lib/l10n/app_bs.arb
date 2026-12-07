@@ -1,4 +1,9 @@
 {
+  "avTitle": "Izaberi sliku za {name}",
+  "avPick": "Slika",
+  "avSub": "Vidi se u zadacima, podjeli i bodovima",
+  "avUseInitial": "Inicijal",
+  "avChange": "Promijeni sliku za {name}",
   "@@locale": "bs",
   "tabLabel": "{tab, select, inicio{Danas} comidas{Obroci} compra{Kupovina} despensa{Ostava} tareas{Zadaci} other{}}",
   "country": "Država",
@@ -1885,5 +1890,11 @@
   "stDrawings": "Crteži na svakodnevnim ekranima",
   "stDrawingsSub": "Danas, Kupovina i donja traka s crtežima. Bez njih, jednostavnije.",
   "homeDayRing": "Danas urađeno {done} od {total} zadataka",
-  "homeDayRingToday": "danas"
+  "homeDayRingToday": "danas",
+  "onbStyleTitle": "Kako želiš da izgleda?",
+  "onbStyleDrawings": "S crtežima",
+  "onbStyleDrawingsSub": "Danas i kupovina, ilustrovano",
+  "onbStyleSober": "Jednostavno",
+  "onbStyleSoberSub": "Čisto, samo ono bitno",
+  "onbStyleHint": "Možeš to promijeniti bilo kad u Postavkama."
 }

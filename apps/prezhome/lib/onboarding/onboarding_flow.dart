@@ -17,6 +17,7 @@ import '../widgets/miau_character.dart';
 import '../widgets/supermarket_badge.dart';
 import 'kitchen_extras.dart';
 import 'members_editor.dart';
+import 'style_choice.dart';
 import 'summary_list.dart';
 import 'onboarding_widgets.dart';
 
@@ -187,6 +188,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                     _a = _a.copyWith(goals: next);
                   }),
                 ),
+              const StyleChoice(),
             ],
           ),
         );

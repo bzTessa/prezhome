@@ -1,4 +1,9 @@
 {
+  "avTitle": "Escolhe o desenho de {name}",
+  "avPick": "Desenho de perfil",
+  "avSub": "Aparece nas tarefas, na divisão e no marcador",
+  "avUseInitial": "Inicial",
+  "avChange": "Mudar o desenho de {name}",
   "@@locale": "pt",
   "tabLabel": "{tab, select, inicio{Hoje} comidas{Refeições} compra{Compras} despensa{Despensa} tareas{Tarefas} other{}}",
   "country": "País",
@@ -1885,5 +1890,11 @@
   "stDrawings": "Desenhos no dia a dia",
   "stDrawingsSub": "Hoje, Compras e a barra de baixo com desenhos. Sem eles, mais sóbria.",
   "homeDayRing": "Hoje fizeste {done} de {total} tarefas",
-  "homeDayRingToday": "hoje"
+  "homeDayRingToday": "hoje",
+  "onbStyleTitle": "Como a queres ver?",
+  "onbStyleDrawings": "Com desenhos",
+  "onbStyleDrawingsSub": "Hoje e compras, ilustrados",
+  "onbStyleSober": "Sóbria",
+  "onbStyleSoberSub": "Limpa, só o essencial",
+  "onbStyleHint": "Podes mudar quando quiseres em Definições."
 }

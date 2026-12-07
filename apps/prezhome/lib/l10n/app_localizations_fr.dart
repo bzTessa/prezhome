@@ -9,6 +9,26 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String avTitle(String name) {
+    return 'Choisis le dessin de $name';
+  }
+
+  @override
+  String get avPick => 'Dessin de profil';
+
+  @override
+  String get avSub =>
+      'Visible dans les tâches, la répartition et le tableau des scores';
+
+  @override
+  String get avUseInitial => 'Initiale';
+
+  @override
+  String avChange(String name) {
+    return 'Changer le dessin de $name';
+  }
+
+  @override
   String tabLabel(String tab) {
     String _temp0 = intl.Intl.selectLogic(tab, {
       'inicio': 'Aujourd\'hui',
@@ -7793,4 +7813,181 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeDayRingToday => 'auj.';
+
+  @override
+  String get onbStyleTitle => 'Comment voulez-vous la voir ?';
+
+  @override
+  String get onbStyleDrawings => 'Avec dessins';
+
+  @override
+  String get onbStyleDrawingsSub => 'Aujourd\'hui et courses, illustrés';
+
+  @override
+  String get onbStyleSober => 'Sobre';
+
+  @override
+  String get onbStyleSoberSub => 'Épurée, l\'essentiel';
+
+  @override
+  String get onbStyleHint =>
+      'Vous pouvez le changer à tout moment dans Réglages.';
+
+  @override
+  String get dlyTitle => 'Lo de cada día';
+
+  @override
+  String get dlyTileSub => 'Lo que haces o tomáis a diario: kéfir, pan, café…';
+
+  @override
+  String get dlyEmpty =>
+      'Apunta lo que haces o tomáis cada día. La app lo lleva sola: lo descuenta de En casa, lo apunta en el diario y te avisa en la compra antes de que se acabe.';
+
+  @override
+  String get dlyAdd => 'Añadir';
+
+  @override
+  String get dlyNew => 'Nuevo';
+
+  @override
+  String get dlyName => 'Qué es';
+
+  @override
+  String get dlyNameHint => 'Kéfir, pan, café…';
+
+  @override
+  String get dlyMade => 'Lo hago yo';
+
+  @override
+  String get dlyBought => 'Lo compro';
+
+  @override
+  String get dlyRecipe => 'Receta';
+
+  @override
+  String get dlyRecipeNone => 'Sin receta';
+
+  @override
+  String get dlyRecipeHint =>
+      'Al marcarlo hecho, gasta sus ingredientes de En casa';
+
+  @override
+  String get dlySearchRecipe => 'Buscar receta';
+
+  @override
+  String get dlyEvery => 'Cada cuánto lo haces';
+
+  @override
+  String dlyEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada $count días',
+      one: 'Todos los días',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dlyLess => 'Menos';
+
+  @override
+  String get dlyMore => 'Más';
+
+  @override
+  String get dlyBatch => 'Cuánto sale cada vez';
+
+  @override
+  String get dlyUnit => 'Cómo lo cuentas';
+
+  @override
+  String get dlyPortion => 'Cuánto toma cada persona al día';
+
+  @override
+  String get dlyWho => 'Quién lo toma';
+
+  @override
+  String get dlyMeal => 'Cuándo';
+
+  @override
+  String get dlyMe => 'Yo';
+
+  @override
+  String get dlyDiary => 'Apuntarlo en mi diario';
+
+  @override
+  String get dlyDiarySub => 'Cada día, a su hora';
+
+  @override
+  String get dlyKcal => 'Por toma';
+
+  @override
+  String get dlyActive => 'Activo';
+
+  @override
+  String get dlyActiveSub => 'Apágalo si lo dejas una temporada';
+
+  @override
+  String get dlyPaused => 'En pausa';
+
+  @override
+  String dlyEach(String qty) {
+    return '$qty cada uno';
+  }
+
+  @override
+  String dlyPeople(int count) {
+    return '$count personas';
+  }
+
+  @override
+  String dlyDeleteQ(String name) {
+    return '¿Eliminar $name?';
+  }
+
+  @override
+  String get dlyDone => 'Hecho';
+
+  @override
+  String get dlyDue => 'Toca hacerlo hoy';
+
+  @override
+  String get dlyMadeToday => 'Hecho hoy';
+
+  @override
+  String dlyNext(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Toca en $count días',
+      one: 'Toca mañana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dlyMadeSnack(String name) {
+    return '$name: hecho';
+  }
+
+  @override
+  String dlyUsed(String list) {
+    return 'Gastado: $list';
+  }
+
+  @override
+  String dlyToFridge(String qty) {
+    return '$qty a la nevera';
+  }
+
+  @override
+  String dlyShopFor(String name) {
+    return 'Para hacer $name';
+  }
+
+  @override
+  String get dlyShopDaily => 'Lo tomáis cada día';
+
+  @override
+  String get dlyFromRecipe => 'Lo hago cada día';
 }

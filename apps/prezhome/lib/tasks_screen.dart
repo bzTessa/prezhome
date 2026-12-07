@@ -16,6 +16,7 @@ import 'services/plan_prefs.dart';
 import 'services/shopping_checkout.dart';
 import 'services/task_scheduler.dart';
 import 'services/home_people.dart';
+import 'services/person_avatars.dart';
 import 'services/rows_cache.dart';
 import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
@@ -25,6 +26,7 @@ import 'widgets/animations/press_scale.dart';
 import 'widgets/animations/staggered_entrance.dart';
 import 'widgets/animations/swipe_action.dart';
 import 'widgets/empty_state.dart';
+import 'widgets/person_avatar.dart';
 import 'widgets/segmented_pill.dart';
 import 'widgets/skeleton.dart';
 import 'widgets/warm_tab_header.dart';
@@ -360,6 +362,7 @@ class _TasksScreenState extends State<TasksScreen> {
     try {
       members.addAll(await HomePeople(_client).load(homeId));
     } catch (_) {}
+    await PersonAvatars.load(_client, homeId);
 
     // Tareas
     final tasksRes = await RowsCache.fetch(
@@ -531,7 +534,7 @@ class _TasksScreenState extends State<TasksScreen> {
                 for (final e in ordered)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: _Avatar(name: e.value, size: 36),
+                    leading: _Avatar(name: e.value, id: e.key, size: 36),
                     title: Text(
                       e.key == currentUserId
                           ? context.l.tskYou(e.value)
@@ -939,6 +942,7 @@ class _TasksScreenState extends State<TasksScreen> {
           avatar: flat && showWho && t.assignedTo != null
               ? data.members[t.assignedTo]
               : null,
+          avatarId: t.assignedTo,
           // Agrupadas por persona (o con su inicial), su nombre ya se ve.
           who: t.assignedTo != null && !t.rotates ? null : who(t),
           overdue: _isOverdue(t),
@@ -1016,6 +1020,7 @@ class _TasksScreenState extends State<TasksScreen> {
                     avatar: showWho
                         ? data.members[t.completedBy ?? t.assignedTo]
                         : null,
+                    avatarId: t.completedBy ?? t.assignedTo,
                     onTap: () => _showActions(t, data),
                   ),
             ] else ...[
@@ -1042,6 +1047,7 @@ class _TasksScreenState extends State<TasksScreen> {
                         : data.members[g.key]!,
                     count: g.value.length,
                     avatar: g.key == null ? null : data.members[g.key],
+                    avatarId: g.key,
                   ),
                   grid(g.value),
                 ]
@@ -1373,7 +1379,7 @@ class _Scoreboard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Row(
                   children: [
-                    _Avatar(name: e.value, size: 36, leader: i == 0),
+                    _Avatar(name: e.value, id: e.key, size: 36, leader: i == 0),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Column(
@@ -1499,38 +1505,25 @@ Color personColor(String name) {
 /// Inicial de la persona en un círculo de color estable (el mismo nombre,
 /// siempre el mismo color). Quien va primero lleva una estrella dorada.
 class _Avatar extends StatelessWidget {
-  const _Avatar({required this.name, this.size = 36, this.leader = false});
+  const _Avatar({
+    required this.name,
+    this.id,
+    this.size = 36,
+    this.leader = false,
+  });
   final String name;
+  final String? id;
   final double size;
   final bool leader;
 
   @override
   Widget build(BuildContext context) {
-    final (bg, fg) = _personColors(name);
-    final initial = name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase();
     return SizedBox.square(
       dimension: size + 6,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Container(
-            width: size,
-            height: size,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: bg,
-              shape: BoxShape.circle,
-              border: AppElevation.border,
-            ),
-            child: Text(
-              initial,
-              style: TextStyle(
-                fontSize: size * 0.42,
-                fontWeight: FontWeight.w800,
-                color: fg,
-              ),
-            ),
-          ),
+          PersonAvatar(name: name, id: id, size: size),
           if (leader)
             Positioned(
               right: 0,
@@ -1607,12 +1600,13 @@ class _KindBadge extends StatelessWidget {
 }
 
 class _SectionTitle extends StatelessWidget {
-  const _SectionTitle(this.text, {this.count, this.avatar});
+  const _SectionTitle(this.text, {this.count, this.avatar, this.avatarId});
   final String text;
   final int? count;
 
-  /// Nombre de la persona: pone su inicial en un círculo delante.
+  /// Nombre de la persona: pone su dibujo o su inicial delante.
   final String? avatar;
+  final String? avatarId;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -1620,7 +1614,7 @@ class _SectionTitle extends StatelessWidget {
     child: Row(
       children: [
         if (avatar case final a?) ...[
-          _Avatar(name: a, size: 26),
+          _Avatar(name: a, id: avatarId, size: 26),
           const SizedBox(width: 2),
         ],
         Text(text, style: AppTextStyles.headline.copyWith(fontSize: 20)),
@@ -1780,6 +1774,7 @@ class _TaskTile extends StatelessWidget {
     this.onClaim,
     this.flat = false,
     this.avatar,
+    this.avatarId,
   });
   final HomeTask task;
   final String? who;
@@ -1788,8 +1783,9 @@ class _TaskTile extends StatelessWidget {
   /// Fila plana con línea debajo en vez de tarjeta (estilo cálido).
   final bool flat;
 
-  /// Nombre de quien la hace: su inicial va a la derecha.
+  /// Nombre de quien la hace: su dibujo o su inicial va a la derecha.
   final String? avatar;
+  final String? avatarId;
 
   /// Se está marcando como hecha: el botón se rellena y la tarjeta se apaga.
   final bool completing;
@@ -1916,7 +1912,7 @@ class _TaskTile extends StatelessWidget {
                 ],
                 if (avatar case final a?) ...[
                   const SizedBox(width: AppSpacing.sm),
-                  _Avatar(name: a, size: 30),
+                  _Avatar(name: a, id: avatarId, size: 30),
                 ],
               ],
             ),
@@ -1960,9 +1956,16 @@ class _TodayHeader extends StatelessWidget {
 
 /// Tarea ya hecha hoy dentro de la lista: tachada, con el círculo verde.
 class _DoneRow extends StatelessWidget {
-  const _DoneRow({super.key, required this.task, this.avatar, this.onTap});
+  const _DoneRow({
+    super.key,
+    required this.task,
+    this.avatar,
+    this.avatarId,
+    this.onTap,
+  });
   final HomeTask task;
   final String? avatar;
+  final String? avatarId;
   final VoidCallback? onTap;
 
   @override
@@ -2003,24 +2006,15 @@ class _DoneRow extends StatelessWidget {
           ),
           if (avatar case final a?) ...[
             const SizedBox(width: AppSpacing.sm),
-            Opacity(opacity: 0.6, child: _Avatar(name: a, size: 30)),
+            Opacity(
+              opacity: 0.6,
+              child: _Avatar(name: a, id: avatarId, size: 30),
+            ),
           ],
         ],
       ),
     ),
   );
-}
-
-/// Color de cada persona en el reparto: el mismo que su inicial.
-(Color, Color) _personColors(String name) {
-  final palette = [
-    (AppColors.terracottaBg, AppColors.terracottaText),
-    (AppColors.sageBg, AppColors.sage),
-    (AppColors.goldBg, AppColors.ink),
-    (AppColors.lilacBg, AppColors.lilac),
-    (AppColors.frostBg, AppColors.frost),
-  ];
-  return palette[name.hashCode.abs() % palette.length];
 }
 
 /// Color de su trozo de barra en el reparto: el tono fuerte de su inicial.

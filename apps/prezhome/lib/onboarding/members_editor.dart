@@ -4,8 +4,10 @@ import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
 import '../models/home_person.dart';
+import '../services/person_avatars.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animations/press_scale.dart';
+import '../widgets/person_avatar.dart';
 import 'onboarding_widgets.dart';
 
 /// Texto corto de la edad: «Bebé · 9 meses», «Niño o niña · 6 años»,
@@ -133,24 +135,28 @@ class _PersonRow extends StatelessWidget {
         ? (name.isEmpty ? context.l.onbMe : context.l.onbMeNamed(name))
         : name;
     final initial = name.isEmpty ? context.l.onbMe : name;
+    final avatar = person.avatar ?? PersonAvatars.keyFor(person.id);
     return PressScale(
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
           children: [
-            CircleAvatar(
-              radius: 20,
-              backgroundColor: color,
-              child: Text(
-                initial.characters.first.toUpperCase(),
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
+            if (avatar != null)
+              PersonAvatar(name: initial, avatarKey: avatar, size: 40)
+            else
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: color,
+                child: Text(
+                  initial.characters.first.toUpperCase(),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                  ),
                 ),
               ),
-            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -220,6 +226,8 @@ class _PersonSheetState extends State<PersonSheet> {
   late final _name = TextEditingController(text: widget.initial?.name ?? '');
   late AgeGroup _group = widget.initial?.group ?? AgeGroup.adult;
   late DateTime? _birth = widget.initial?.birthDate;
+  late String? _avatar =
+      widget.initial?.avatar ?? PersonAvatars.keyFor(widget.initial?.id);
 
   @override
   void dispose() {
@@ -256,6 +264,7 @@ class _PersonSheetState extends State<PersonSheet> {
     name: _name.text.trim(),
     group: _group,
     birthDate: _group.asksBirth ? _birthFor(_group) : null,
+    avatar: _avatar,
   );
 
   static IconData _icon(AgeGroup g) => switch (g) {
@@ -368,6 +377,50 @@ class _PersonSheetState extends State<PersonSheet> {
                       ? context.l.onbYourName
                       : context.l.onbPersonName,
                   counterText: '',
+                ),
+              ),
+              const SizedBox(height: 18),
+              Text(context.l.avPick, style: AppTextStyles.bodyStrong),
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 64,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    for (final k in PersonAvatars.catalog)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: Semantics(
+                          button: true,
+                          selected: _avatar == k,
+                          label: k,
+                          child: GestureDetector(
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              setState(() => _avatar = _avatar == k ? null : k);
+                            },
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 160),
+                              padding: const EdgeInsets.all(2),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: _avatar == k
+                                      ? AppColors.terracotta
+                                      : Colors.transparent,
+                                  width: 3,
+                                ),
+                              ),
+                              child: PersonAvatar(
+                                name: k,
+                                avatarKey: k,
+                                size: 54,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
               const SizedBox(height: 18),
