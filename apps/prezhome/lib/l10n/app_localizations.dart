@@ -11528,6 +11528,102 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Sin súper elegido'**
   String get onbSumNoStores;
+
+  /// No description provided for @fsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Primeros pasos'**
+  String get fsTitle;
+
+  /// No description provided for @fsSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo justo para que la app te sirva desde hoy.'**
+  String get fsSubtitle;
+
+  /// No description provided for @fsProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'{done} de {total}'**
+  String fsProgress(int done, int total);
+
+  /// No description provided for @fsHide.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar'**
+  String get fsHide;
+
+  /// No description provided for @fsPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Mira tu semana de comidas'**
+  String get fsPlan;
+
+  /// No description provided for @fsPlanSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambia lo que no te apetezca.'**
+  String get fsPlanSub;
+
+  /// No description provided for @fsList.
+  ///
+  /// In es, this message translates to:
+  /// **'Repasa la lista de la compra'**
+  String get fsList;
+
+  /// No description provided for @fsListSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Sale sola del plan. Quita lo que ya tengas.'**
+  String get fsListSub;
+
+  /// No description provided for @fsPantry.
+  ///
+  /// In es, this message translates to:
+  /// **'Mira qué tienes en casa'**
+  String get fsPantry;
+
+  /// No description provided for @fsPantrySub.
+  ///
+  /// In es, this message translates to:
+  /// **'Apunta lo que hay y no lo comprarás dos veces.'**
+  String get fsPantrySub;
+
+  /// No description provided for @fsInvite.
+  ///
+  /// In es, this message translates to:
+  /// **'Invita a quien vive contigo'**
+  String get fsInvite;
+
+  /// No description provided for @fsInviteSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartiréis plan, lista y tareas.'**
+  String get fsInviteSub;
+
+  /// No description provided for @hintComidas.
+  ///
+  /// In es, this message translates to:
+  /// **'Aquí está tu semana. Toca una comida para cambiarla o ver la receta.'**
+  String get hintComidas;
+
+  /// No description provided for @hintCompra.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que tachas va al carrito. Al volver, «Guardar en casa» y pasa a En casa.'**
+  String get hintCompra;
+
+  /// No description provided for @hintTareas.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca una tarea para marcarla hecha. Las que se repiten vuelven solas.'**
+  String get hintTareas;
+
+  /// No description provided for @hintOk.
+  ///
+  /// In es, this message translates to:
+  /// **'Entendido'**
+  String get hintOk;
 }
 
 class _AppLocalizationsDelegate

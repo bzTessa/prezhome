@@ -7575,4 +7575,57 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get onbSumNoStores => 'Nenhum supermercado escolhido';
+
+  @override
+  String get fsTitle => 'Primeiros passos';
+
+  @override
+  String get fsSubtitle => 'O essencial para a app te ajudar desde hoje.';
+
+  @override
+  String fsProgress(int done, int total) {
+    return '$done de $total';
+  }
+
+  @override
+  String get fsHide => 'Ocultar';
+
+  @override
+  String get fsPlan => 'Vê a tua semana de refeições';
+
+  @override
+  String get fsPlanSub => 'Troca o que não te apetecer.';
+
+  @override
+  String get fsList => 'Revê a lista de compras';
+
+  @override
+  String get fsListSub => 'Sai sozinha do plano. Tira o que já tens.';
+
+  @override
+  String get fsPantry => 'Vê o que tens em casa';
+
+  @override
+  String get fsPantrySub => 'Aponta o que há e não compras a dobrar.';
+
+  @override
+  String get fsInvite => 'Convida quem vive contigo';
+
+  @override
+  String get fsInviteSub => 'Vão partilhar plano, lista e tarefas.';
+
+  @override
+  String get hintComidas =>
+      'Aqui está a tua semana. Toca numa refeição para a trocar ou ver a receita.';
+
+  @override
+  String get hintCompra =>
+      'O que riscas vai para o carrinho. Ao voltar, «Guardar em casa» e passa para Em casa.';
+
+  @override
+  String get hintTareas =>
+      'Toca numa tarefa para a marcar feita. As que se repetem voltam sozinhas.';
+
+  @override
+  String get hintOk => 'Entendido';
 }

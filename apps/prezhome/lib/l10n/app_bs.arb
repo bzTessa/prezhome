@@ -1848,5 +1848,21 @@
   "onbSumGoalsSub": "Ono što želiš izbaciti iz glave",
   "onbSumBasicKitchen": "Ringla i lonac",
   "onbSumFoodSub": "Ono što se ne jede kod kuće",
-  "onbSumNoStores": "Nije odabran supermarket"
+  "onbSumNoStores": "Nije odabran supermarket",
+  "fsTitle": "Prvi koraci",
+  "fsSubtitle": "Taman toliko da ti aplikacija pomaže od danas.",
+  "fsProgress": "{done} od {total}",
+  "fsHide": "Sakrij",
+  "fsPlan": "Pogledaj sedmicu obroka",
+  "fsPlanSub": "Promijeni ono što ti se ne jede.",
+  "fsList": "Pregledaj listu za kupovinu",
+  "fsListSub": "Pravi se iz plana. Ukloni ono što već imaš.",
+  "fsPantry": "Pogledaj šta imaš kod kuće",
+  "fsPantrySub": "Zapiši šta imaš da ne kupuješ dvaput.",
+  "fsInvite": "Pozovi ukućane",
+  "fsInviteSub": "Dijelit ćete plan, listu i zadatke.",
+  "hintComidas": "Ovo je tvoja sedmica. Dodirni obrok da ga promijeniš ili vidiš recept.",
+  "hintCompra": "Ono što označiš ide u korpu. Kod kuće dodirni „Spremi kod kuće“ i prelazi u Kod kuće.",
+  "hintTareas": "Dodirni zadatak da ga označiš urađenim. Oni koji se ponavljaju vraćaju se sami.",
+  "hintOk": "Razumijem"
 }

@@ -3,7 +3,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/country.dart';
 import '../models/dashboard_prefs.dart';
+import '../models/home_person.dart';
 import '../models/onboarding_answers.dart';
+import 'first_steps.dart';
 import 'home_country.dart';
 import 'home_people.dart';
 import 'offline_provider.dart';
@@ -108,6 +110,14 @@ class OnboardingApplier {
       } catch (e) {
         debugPrint('StarterWeek error: $e');
       }
+
+      // Guía corta de bienvenida en Hoy. Invitar solo si en casa hay otro
+      // adulto o adolescente que pueda tener cuenta.
+      await FirstSteps.start(
+        withInvite: answers.members
+            .skip(1)
+            .any((p) => p.group == AgeGroup.adult || p.group == AgeGroup.teen),
+      );
 
       await store.remove(OnboardingAnswers.storageKey);
       return true;

@@ -7571,4 +7571,59 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onbSumNoStores => 'Kein Supermarkt gewählt';
+
+  @override
+  String get fsTitle => 'Erste Schritte';
+
+  @override
+  String get fsSubtitle => 'Gerade genug, damit dir die App ab heute hilft.';
+
+  @override
+  String fsProgress(int done, int total) {
+    return '$done von $total';
+  }
+
+  @override
+  String get fsHide => 'Ausblenden';
+
+  @override
+  String get fsPlan => 'Sieh dir deine Essenswoche an';
+
+  @override
+  String get fsPlanSub => 'Tausche, worauf du keine Lust hast.';
+
+  @override
+  String get fsList => 'Prüfe die Einkaufsliste';
+
+  @override
+  String get fsListSub =>
+      'Sie entsteht aus dem Plan. Streiche, was du schon hast.';
+
+  @override
+  String get fsPantry => 'Schau, was du zu Hause hast';
+
+  @override
+  String get fsPantrySub =>
+      'Trag ein, was da ist, dann kaufst du nichts doppelt.';
+
+  @override
+  String get fsInvite => 'Lade deine Mitbewohner ein';
+
+  @override
+  String get fsInviteSub => 'Ihr teilt Plan, Liste und Aufgaben.';
+
+  @override
+  String get hintComidas =>
+      'Hier ist deine Woche. Tippe auf ein Essen, um es zu tauschen oder das Rezept zu sehen.';
+
+  @override
+  String get hintCompra =>
+      'Abgehaktes kommt in den Wagen. Zu Hause „Zuhause speichern“ tippen, dann steht es unter Zuhause.';
+
+  @override
+  String get hintTareas =>
+      'Tippe auf eine Aufgabe, um sie abzuhaken. Wiederkehrende kommen von selbst zurück.';
+
+  @override
+  String get hintOk => 'Verstanden';
 }

@@ -17,6 +17,7 @@ import 'models/country.dart';
 import 'models/dashboard_prefs.dart';
 import 'widgets/usage_mode_picker.dart';
 import 'models/supermarket.dart';
+import 'services/first_steps.dart';
 import 'services/home_country.dart';
 import 'services/home_invites.dart';
 import 'services/home_people.dart';
@@ -1243,6 +1244,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
   /// Mensaje listo para WhatsApp con el código. Quien lo recibe solo tiene
   /// que copiarlo: la app encuentra el código al ir a unirse.
   Future<void> _sendInvite(String code) async {
+    FirstSteps.mark(FirstStep.invite);
     final box = context.findRenderObject() as RenderBox?;
     final text = context.l.hhInviteMessage(formatInviteCode(code));
     try {
