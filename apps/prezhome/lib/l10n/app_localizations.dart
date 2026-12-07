@@ -12078,7 +12078,7 @@ abstract class AppLocalizations {
   /// No description provided for @xtTileSub.
   ///
   /// In es, this message translates to:
-  /// **'Mascotas, facturas y contratos'**
+  /// **'Mascotas, facturas y viajes'**
   String get xtTileSub;
 
   /// No description provided for @xtTileAll.
@@ -12578,6 +12578,180 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Te recordamos su pienso, el veterinario y sus cuidados.'**
   String get onbPetsHint;
+
+  /// No description provided for @xtTrips.
+  ///
+  /// In es, this message translates to:
+  /// **'Nos vamos de viaje'**
+  String get xtTrips;
+
+  /// No description provided for @xtTripsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausa el plan y prepara la casa'**
+  String get xtTripsSub;
+
+  /// No description provided for @awWhen.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuándo os vais?'**
+  String get awWhen;
+
+  /// No description provided for @awEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Os vais unos días?'**
+  String get awEmptyTitle;
+
+  /// No description provided for @awEmptyMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Pon las fechas: el plan no pondrá comidas esos días, te diremos qué caduca antes de volver y tendrás la lista para cerrar la casa.'**
+  String get awEmptyMsg;
+
+  /// No description provided for @awLeaveIn.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Os vais mañana} other{Os vais en {count} días}}'**
+  String awLeaveIn(int count);
+
+  /// No description provided for @awLeaveTomorrow.
+  ///
+  /// In es, this message translates to:
+  /// **'Os vais mañana'**
+  String get awLeaveTomorrow;
+
+  /// No description provided for @awLeaveToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Os vais hoy'**
+  String get awLeaveToday;
+
+  /// No description provided for @awAwayUntil.
+  ///
+  /// In es, this message translates to:
+  /// **'De viaje hasta el {date}'**
+  String awAwayUntil(String date);
+
+  /// No description provided for @awRange.
+  ///
+  /// In es, this message translates to:
+  /// **'Del {from} al {until} · {nights} días'**
+  String awRange(String from, String until, int nights);
+
+  /// No description provided for @awWhatChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'Esos días el plan no pone comidas y no hay avisos de cocina ni de caducidades.'**
+  String get awWhatChanges;
+
+  /// No description provided for @awChangeDates.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar fechas'**
+  String get awChangeDates;
+
+  /// No description provided for @awCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya no nos vamos'**
+  String get awCancel;
+
+  /// No description provided for @awCancelQ.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quitar el viaje?'**
+  String get awCancelQ;
+
+  /// No description provided for @awCancelBody.
+  ///
+  /// In es, this message translates to:
+  /// **'El plan vuelve a contar con esos días.'**
+  String get awCancelBody;
+
+  /// No description provided for @awBeforeLeaving.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastar o congelar antes de iros'**
+  String get awBeforeLeaving;
+
+  /// No description provided for @awNothingExpires.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada caduca antes de volver.'**
+  String get awNothingExpires;
+
+  /// No description provided for @awExpiresOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Caduca el {date}'**
+  String awExpiresOn(String date);
+
+  /// No description provided for @awToFreezer.
+  ///
+  /// In es, this message translates to:
+  /// **'Al congelador'**
+  String get awToFreezer;
+
+  /// No description provided for @awFrozen.
+  ///
+  /// In es, this message translates to:
+  /// **'{name}, al congelador'**
+  String awFrozen(String name);
+
+  /// No description provided for @awCloseHouse.
+  ///
+  /// In es, this message translates to:
+  /// **'Para cerrar la casa'**
+  String get awCloseHouse;
+
+  /// No description provided for @awChecklistCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Llevas {done} de {total}'**
+  String awChecklistCount(int done, int total);
+
+  /// No description provided for @awAddItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir a la lista'**
+  String get awAddItem;
+
+  /// No description provided for @awPaused.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan y avisos en pausa'**
+  String get awPaused;
+
+  /// No description provided for @awChk.
+  ///
+  /// In es, this message translates to:
+  /// **'{key, select, fridge{Gastar o congelar lo que caduca} trash{Sacar la basura} plants{Regar las plantas o pedir que las rieguen} pets{Quién cuida de las mascotas} windows{Cerrar ventanas y bajar persianas} plugs{Desenchufar lo que no haga falta} heating{Apagar la calefacción o el aire} water{Cerrar la llave del agua y del gas} keys{Dejar llaves a alguien de confianza} other{Otra cosa}}'**
+  String awChk(String key);
+
+  /// No description provided for @remTripTomorrow.
+  ///
+  /// In es, this message translates to:
+  /// **'Mañana os vais'**
+  String get remTripTomorrow;
+
+  /// No description provided for @remTripTomorrowBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Repasa la lista para cerrar la casa.'**
+  String get remTripTomorrowBody;
+
+  /// No description provided for @remTripBack.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy volvéis a casa'**
+  String get remTripBack;
+
+  /// No description provided for @remTripBackBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Mira qué hay en casa y haz la compra de vuelta.'**
+  String get remTripBackBody;
 }
 
 class _AppLocalizationsDelegate

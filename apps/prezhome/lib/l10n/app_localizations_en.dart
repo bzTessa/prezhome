@@ -7938,7 +7938,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get xtTile => 'More for your home';
 
   @override
-  String get xtTileSub => 'Pets, bills and contracts';
+  String get xtTileSub => 'Pets, bills and trips';
 
   @override
   String get xtTileAll => 'Choose which sections show';
@@ -8295,4 +8295,126 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onbPetsHint =>
       'We\'ll remind you of their food, the vet and their care.';
+
+  @override
+  String get xtTrips => 'Going away';
+
+  @override
+  String get xtTripsSub => 'Pause the plan and get the home ready';
+
+  @override
+  String get awWhen => 'When are you leaving?';
+
+  @override
+  String get awEmptyTitle => 'Going away for a few days?';
+
+  @override
+  String get awEmptyMsg =>
+      'Set the dates: the plan won\'t add meals on those days, we\'ll tell you what expires before you\'re back and you\'ll get a checklist to close up the home.';
+
+  @override
+  String awLeaveIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You leave in $count days',
+      one: 'You leave tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get awLeaveTomorrow => 'You leave tomorrow';
+
+  @override
+  String get awLeaveToday => 'You leave today';
+
+  @override
+  String awAwayUntil(String date) {
+    return 'Away until $date';
+  }
+
+  @override
+  String awRange(String from, String until, int nights) {
+    return '$from to $until · $nights days';
+  }
+
+  @override
+  String get awWhatChanges =>
+      'On those days the plan adds no meals and there are no cooking or expiry reminders.';
+
+  @override
+  String get awChangeDates => 'Change dates';
+
+  @override
+  String get awCancel => 'We\'re not going';
+
+  @override
+  String get awCancelQ => 'Remove the trip?';
+
+  @override
+  String get awCancelBody => 'The plan will count on those days again.';
+
+  @override
+  String get awBeforeLeaving => 'Use up or freeze before you go';
+
+  @override
+  String get awNothingExpires => 'Nothing expires before you\'re back.';
+
+  @override
+  String awExpiresOn(String date) {
+    return 'Expires on $date';
+  }
+
+  @override
+  String get awToFreezer => 'To freezer';
+
+  @override
+  String awFrozen(String name) {
+    return '$name moved to the freezer';
+  }
+
+  @override
+  String get awCloseHouse => 'To close up the home';
+
+  @override
+  String awChecklistCount(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get awAddItem => 'Add to the list';
+
+  @override
+  String get awPaused => 'Plan and reminders paused';
+
+  @override
+  String awChk(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'fridge': 'Use up or freeze what expires',
+      'trash': 'Take out the bins',
+      'plants': 'Water the plants or ask someone to',
+      'pets': 'Who looks after the pets',
+      'windows': 'Close windows and blinds',
+      'plugs': 'Unplug what you don\'t need',
+      'heating': 'Turn off heating or AC',
+      'water': 'Turn off water and gas',
+      'keys': 'Leave keys with someone you trust',
+      'other': 'Something else',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get remTripTomorrow => 'You leave tomorrow';
+
+  @override
+  String get remTripTomorrowBody =>
+      'Go over the checklist to close up the home.';
+
+  @override
+  String get remTripBack => 'You\'re back home today';
+
+  @override
+  String get remTripBackBody => 'Check what\'s at home and do the shopping.';
 }

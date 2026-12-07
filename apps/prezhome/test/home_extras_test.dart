@@ -84,4 +84,49 @@ void main() {
     expect(due.map((d) => d.title), ['Pipeta', 'Pienso', 'Rabia', 'A']);
     expect(due.first.overdue(today), isTrue);
   });
+
+  test('el viaje cubre de ida a vuelta y se lee de la fila del hogar', () {
+    final t = AwayTrip.fromHome({
+      'away_from': '2026-12-12',
+      'away_until': '2026-12-18',
+      'away_checklist': {
+        'done': ['trash'],
+        'custom': ['Llevar el cargador'],
+      },
+    })!;
+    expect(t.covers(DateTime(2026, 12, 12, 9)), isTrue);
+    expect(t.covers(DateTime(2026, 12, 18, 23)), isTrue);
+    expect(t.covers(DateTime(2026, 12, 19)), isFalse);
+    expect(t.nights, 7);
+    expect(t.daysToGo(today), 5);
+    expect(t.done, {'trash'});
+    expect(t.toHome()['away_checklist'], {
+      'done': ['trash'],
+      'custom': ['Llevar el cargador'],
+    });
+    expect(AwayTrip.fromHome({'away_from': null}), isNull);
+  });
+
+  test('lo que caduca antes de volver, sin lo congelado', () {
+    final t = AwayTrip(
+      from: DateTime(2026, 12, 12),
+      until: DateTime(2026, 12, 18),
+    );
+    expect(
+      expiresDuringTrip(DateTime(2026, 12, 15), 'Nevera', t, today),
+      isTrue,
+    );
+    expect(
+      expiresDuringTrip(DateTime(2026, 12, 20), 'Nevera', t, today),
+      isFalse,
+    );
+    expect(
+      expiresDuringTrip(DateTime(2026, 12, 15), 'Congelador', t, today),
+      isFalse,
+    );
+    expect(
+      expiresDuringTrip(DateTime(2026, 12, 1), 'Nevera', t, today),
+      isFalse,
+    );
+  });
 }

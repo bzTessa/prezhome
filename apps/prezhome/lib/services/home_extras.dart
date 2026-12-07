@@ -106,4 +106,23 @@ class HomeExtras {
       .from('pets')
       .update({'food_bought_on': on?.toIso8601String().split('T').first})
       .eq('id', p.id!);
+
+  /// El viaje del hogar, si hay uno sin acabar.
+  Future<AwayTrip?> trip(String homeId) async {
+    final row = await _client
+        .from('homes')
+        .select('away_from, away_until, away_checklist')
+        .eq('id', homeId)
+        .maybeSingle();
+    final t = AwayTrip.fromHome(row);
+    return t == null || t.isOver(DateTime.now()) ? null : t;
+  }
+
+  Future<void> saveTrip(String homeId, AwayTrip? t) => _client
+      .from('homes')
+      .update(
+        t?.toHome() ??
+            {'away_from': null, 'away_until': null, 'away_checklist': {}},
+      )
+      .eq('id', homeId);
 }
