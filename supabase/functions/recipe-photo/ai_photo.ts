@@ -17,14 +17,16 @@ export const DEFAULT_IMAGE_MODEL = "gemini-2.5-flash-image";
 
 export function dishPhotoPrompt(title: string, ingredients: string[]): string {
   const ings = ingredients.slice(0, 12).join(", ");
-  return `A realistic, appetizing photograph of the homemade dish "${title}"` +
+  return `A realistic, appetizing close-up photograph of the homemade dish "${title}"` +
     (ings ? `, made with ${ings}` : "") +
-    `. Cooked at home in Spain and served the way this dish is really served ` +
-    `(plate, bowl or clay pot), on a warm wooden kitchen table, soft natural ` +
-    `window light, gentle shadows, slightly overhead angle, shallow depth of ` +
-    `field. The food looks fresh, generous and inviting, true to how this ` +
-    `dish really looks. No text, no labels, no logos, no brands or packaging, ` +
-    `no people or hands. Landscape 4:3 composition.`;
+    `. Cooked at home in Spain and served the way it is usually served at a ` +
+    `Spanish home table (for example a tortilla on a flat plate, a stew in a ` +
+    `deep bowl). The food fills most of the frame and is clearly the subject. ` +
+    `Warm wooden kitchen table, soft natural window light, gentle shadows, ` +
+    `slightly overhead angle, shallow depth of field. The food looks fresh, ` +
+    `generous and inviting, true to how this dish really looks. No text, no ` +
+    `labels, no logos, no brands or packaging, no people or hands. ` +
+    `Landscape 4:3 composition.`;
 }
 
 // 800×600 en JPEG 76: unos 50–80 KB, se ve bien en la cabecera de la receta.
