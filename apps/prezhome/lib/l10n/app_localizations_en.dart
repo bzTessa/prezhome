@@ -4524,6 +4524,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'notes': 'Notes with a reminder',
       'kitchen': 'Freezer and cooking',
       'expiry': 'Expiring products',
+      'house': 'Pets and bills',
       'other': 'House week',
     });
     return '$_temp0';
@@ -7932,4 +7933,359 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dlyFromRecipe => 'I make it every day';
+
+  @override
+  String get xtTile => 'More for your home';
+
+  @override
+  String get xtTileSub => 'Pets, bills and contracts';
+
+  @override
+  String get xtTileAll => 'Choose which sections show';
+
+  @override
+  String get xtSheetTitle => 'What else is in your home?';
+
+  @override
+  String get xtSheetSub =>
+      'Turn on only what you use. Turning it off deletes nothing.';
+
+  @override
+  String get xtPets => 'Pets';
+
+  @override
+  String get xtPetsSub => 'Food, vet and vaccines';
+
+  @override
+  String get xtBills => 'Bills and contracts';
+
+  @override
+  String get xtBillsSub => 'Power, water, insurance and renewals';
+
+  @override
+  String get xtTodayLabel => 'For the home';
+
+  @override
+  String xtTodayMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more',
+      one: '1 more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xtDueToday => 'Today';
+
+  @override
+  String get xtDueTomorrow => 'Tomorrow';
+
+  @override
+  String xtDueIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count days',
+      one: 'Tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xtFoodLow(String pet) {
+    return '$pet\'s food';
+  }
+
+  @override
+  String petKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'dog': 'Dog',
+      'cat': 'Cat',
+      'bird': 'Bird',
+      'fish': 'Fish',
+      'rodent': 'Rodent',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get petAdd => 'Add pet';
+
+  @override
+  String petDeleteQ(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get petDeleteBody => 'Their care items are deleted too.';
+
+  @override
+  String get petEmptyTitle => 'Who else lives at home?';
+
+  @override
+  String get petEmptyMsg =>
+      'Note their food, vet and vaccines. We\'ll remind you when it\'s time.';
+
+  @override
+  String get petName => 'Name';
+
+  @override
+  String get petBirth => 'Date of birth (optional)';
+
+  @override
+  String get petFood => 'Their food';
+
+  @override
+  String get petFoodHint => 'Dry food, cans, litter…';
+
+  @override
+  String get petFoodDays => 'How many days does a pack last?';
+
+  @override
+  String petFoodRunsOut(String date) {
+    return 'Runs out around $date';
+  }
+
+  @override
+  String get petFoodOut => 'Running out now';
+
+  @override
+  String get petToShopping => 'Add to list';
+
+  @override
+  String petAddedToShopping(String food) {
+    return '$food added to the shopping list';
+  }
+
+  @override
+  String get petAddFood => 'Their food';
+
+  @override
+  String get petAddVet => 'Vet';
+
+  @override
+  String get petVet => 'Vet';
+
+  @override
+  String get petVetName => 'Clinic or vet';
+
+  @override
+  String get petCall => 'Call';
+
+  @override
+  String get petCareAdd => 'Care';
+
+  @override
+  String careAddFor(String name) {
+    return 'What does $name need?';
+  }
+
+  @override
+  String get careHint => 'Use the dates your vet gives you.';
+
+  @override
+  String get careWhat => 'What';
+
+  @override
+  String get careRhythm => 'Repeats';
+
+  @override
+  String get careOnce => 'Once';
+
+  @override
+  String get careYear => 'Every year';
+
+  @override
+  String careEvery(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get careNextPick => 'When is it due?';
+
+  @override
+  String careNextOn(String date) {
+    return 'Due on $date';
+  }
+
+  @override
+  String careDueOn(String date) {
+    return 'Due on $date';
+  }
+
+  @override
+  String careOverdue(String date) {
+    return 'Was due on $date';
+  }
+
+  @override
+  String get careDone => 'Done';
+
+  @override
+  String careDoneSnack(String title, String date) {
+    return '$title done. Next one on $date';
+  }
+
+  @override
+  String careDoneOnce(String title) {
+    return '$title done';
+  }
+
+  @override
+  String get careRabies => 'Rabies vaccine';
+
+  @override
+  String get careVaccineDog => 'Combination vaccine';
+
+  @override
+  String get careVaccineCat => 'Cat combination vaccine';
+
+  @override
+  String get careDewormIn => 'Deworming';
+
+  @override
+  String get careDewormOut => 'Flea and tick treatment';
+
+  @override
+  String get careCheckup => 'Vet check-up';
+
+  @override
+  String get careGrooming => 'Grooming';
+
+  @override
+  String billKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'power': 'Electricity',
+      'water': 'Water',
+      'gas': 'Gas',
+      'internet': 'Internet',
+      'mobile': 'Mobile',
+      'home_insurance': 'Home insurance',
+      'car_insurance': 'Car insurance',
+      'health_insurance': 'Health insurance',
+      'life_insurance': 'Life insurance',
+      'rent': 'Rent',
+      'mortgage': 'Mortgage',
+      'subscription': 'Subscription',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get billOther => 'Other';
+
+  @override
+  String get billChangeKind => 'Change type';
+
+  @override
+  String get billCompany => 'Company';
+
+  @override
+  String get billAmount => 'Amount';
+
+  @override
+  String billEvery(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count months',
+      one: 'Monthly',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get billYear => 'Yearly';
+
+  @override
+  String get billRenewPick => 'Renewal date (optional)';
+
+  @override
+  String billRenews(String date) {
+    return 'Renews on $date';
+  }
+
+  @override
+  String billRenewsSoon(String date) {
+    return 'Renews on $date: check it\'s still worth it';
+  }
+
+  @override
+  String get billNotice => 'Remind me before';
+
+  @override
+  String billNoticeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get billPhone => 'Customer service phone';
+
+  @override
+  String get billRef => 'Contract or customer no.';
+
+  @override
+  String get billCopyRef => 'Copy contract no.';
+
+  @override
+  String get billMonthly => 'Fixed per month';
+
+  @override
+  String billYearly(String amount) {
+    return 'About $amount a year';
+  }
+
+  @override
+  String get billEmptyTitle => 'What you pay, at hand';
+
+  @override
+  String get billEmptyMsg =>
+      'Note each bill and when it renews. We\'ll remind you beforehand so you can check it\'s still worth it.';
+
+  @override
+  String billDeleteQ(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String remCare(String title, String pet) {
+    return '$title for $pet: due today';
+  }
+
+  @override
+  String get remCareBody => 'Mark it done and we\'ll remind you next time.';
+
+  @override
+  String remFood(String pet) {
+    return '$pet is running low on food';
+  }
+
+  @override
+  String remFoodBody(String food) {
+    return 'Add it to the shopping list: $food.';
+  }
+
+  @override
+  String remRenewal(String what, String date) {
+    return '$what renews on $date';
+  }
+
+  @override
+  String get remRenewalBody => 'Good time to check whether to stay or switch.';
 }

@@ -12,7 +12,9 @@ import '../models/nutrition_profile.dart';
 import '../models/recipe.dart';
 import '../models/task.dart';
 import 'calendar_sync.dart';
+import '../models/home_extras.dart';
 import 'file_local_store.dart';
+import 'home_extras.dart';
 import 'plan_prefs.dart';
 import 'plan_prep.dart';
 import 'streak.dart';
@@ -33,7 +35,14 @@ typedef Reminder = ({DateTime at, String title, String body, String kind});
 /// hace falta, pasar a push remoto (FCM/APNs) desde Supabase.
 class Reminders {
   /// Nombre de cada uno: l10n.remKind.
-  static const kinds = ['tasks', 'notes', 'kitchen', 'expiry', 'streak'];
+  static const kinds = [
+    'tasks',
+    'notes',
+    'kitchen',
+    'expiry',
+    'house',
+    'streak',
+  ];
 
   /// Tipo del aviso que la persona acaba de tocar; el shell lo consume para
   /// abrir la pestaña que toca y lo vuelve a poner a null.
@@ -282,8 +291,15 @@ class Reminders {
             (at: at.toLocal(), text: r['text'].toString()),
       ];
     }
+    var house = <Reminder>[];
+    if (!skip.contains('house')) {
+      try {
+        house = await _house(client, homeId, today);
+      } catch (_) {}
+    }
     final streak = skip.contains('streak') ? null : await Streak.load(client);
     return plan(
+      house: house,
       notes: notes,
       tasks: tasks,
       items: items,
@@ -292,6 +308,65 @@ class Reminders {
       defrost: defrost,
       cookDays: cookDays,
     );
+  }
+
+  /// Mascotas y facturas, si el hogar las tiene encendidas: a las 10:00 del
+  /// día que toca un cuidado, 3 días antes de que se acabe la comida y el
+  /// día de aviso antes de renovar un contrato.
+  static Future<List<Reminder>> _house(
+    SupabaseClient client,
+    String homeId,
+    DateTime today,
+  ) async {
+    final svc = HomeExtras(client);
+    final on = await svc.load(homeId);
+    final out = <Reminder>[];
+    DateTime at(DateTime d) => DateTime(d.year, d.month, d.day, 10);
+    if (on.contains(HomeExtra.pets)) {
+      final pets = await svc.pets(homeId);
+      final byId = {for (final p in pets) p.id: p};
+      for (final c in await svc.care(homeId)) {
+        final pet = byId[c.petId], d = c.nextDue;
+        if (pet == null || d == null) continue;
+        out.add((
+          at: at(d),
+          title: appL10n.remCare(c.title, pet.name),
+          body: appL10n.remCareBody,
+          kind: 'house',
+        ));
+      }
+      for (final p in pets) {
+        final d = p.foodRunsOut;
+        if (d == null) continue;
+        out.add((
+          at: at(d.subtract(const Duration(days: 3))),
+          title: appL10n.remFood(p.name),
+          body: appL10n.remFoodBody(p.foodName!),
+          kind: 'house',
+        ));
+      }
+    }
+    if (on.contains(HomeExtra.bills)) {
+      for (final b in await svc.bills(homeId)) {
+        final r = b.nextRenewal(today);
+        if (r == null) continue;
+        final what = [
+          appL10n.billKind(b.kind),
+          if ((b.company ?? '').isNotEmpty) b.company!,
+        ].join(' · ');
+        out.add((
+          at: at(r.subtract(Duration(days: b.noticeDays))),
+          title: appL10n.remRenewal(what, '${r.day}/${r.month}'),
+          body: appL10n.remRenewalBody,
+          kind: 'house',
+        ));
+      }
+    }
+    final until = today.add(const Duration(days: _days));
+    return [
+      for (final r in out)
+        if (r.at.isBefore(until)) r,
+    ];
   }
 
   /// Platos del plan que salen del congelador cada día de la semana que
@@ -360,10 +435,11 @@ class Reminders {
     Map<DateTime, List<String>> defrost = const {},
     Map<DateTime, int> cookDays = const {},
     List<({DateTime at, String text})> notes = const [],
+    List<Reminder> house = const [],
   }) {
     final today = DateTime(now.year, now.month, now.day);
     final until = today.add(const Duration(days: _days));
-    final out = <Reminder>[];
+    final out = <Reminder>[...house];
 
     // Tareas a la misma hora, en un solo aviso.
     final byTime = <DateTime, List<String>>{};

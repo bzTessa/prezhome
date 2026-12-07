@@ -7957,4 +7957,360 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dlyFromRecipe => 'Lo hago cada día';
+
+  @override
+  String get xtTile => 'Más cosas de casa';
+
+  @override
+  String get xtTileSub => 'Mascotas, facturas y contratos';
+
+  @override
+  String get xtTileAll => 'Elige qué apartados se ven';
+
+  @override
+  String get xtSheetTitle => '¿Qué más hay en tu casa?';
+
+  @override
+  String get xtSheetSub => 'Enciende solo lo que uses. Apagarlo no borra nada.';
+
+  @override
+  String get xtPets => 'Mascotas';
+
+  @override
+  String get xtPetsSub => 'Comida, veterinario y vacunas';
+
+  @override
+  String get xtBills => 'Facturas y contratos';
+
+  @override
+  String get xtBillsSub => 'Luz, agua, seguros y renovaciones';
+
+  @override
+  String get xtTodayLabel => 'Para la casa';
+
+  @override
+  String xtTodayMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count más',
+      one: '1 más',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xtDueToday => 'Hoy';
+
+  @override
+  String get xtDueTomorrow => 'Mañana';
+
+  @override
+  String xtDueIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'En $count días',
+      one: 'Mañana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xtFoodLow(String pet) {
+    return 'Comida de $pet';
+  }
+
+  @override
+  String petKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'dog': 'Perro',
+      'cat': 'Gato',
+      'bird': 'Pájaro',
+      'fish': 'Peces',
+      'rodent': 'Roedor',
+      'other': 'Otra',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get petAdd => 'Añadir mascota';
+
+  @override
+  String petDeleteQ(String name) {
+    return '¿Eliminar a $name?';
+  }
+
+  @override
+  String get petDeleteBody => 'Se borran también sus cuidados.';
+
+  @override
+  String get petEmptyTitle => '¿Quién más vive en casa?';
+
+  @override
+  String get petEmptyMsg =>
+      'Apunta su comida, su veterinario y sus vacunas. Te avisamos cuando toque.';
+
+  @override
+  String get petName => 'Nombre';
+
+  @override
+  String get petBirth => 'Fecha de nacimiento (opcional)';
+
+  @override
+  String get petFood => 'Su comida';
+
+  @override
+  String get petFoodHint => 'Pienso, latas, arena…';
+
+  @override
+  String get petFoodDays => '¿Cuántos días le dura un paquete?';
+
+  @override
+  String petFoodRunsOut(String date) {
+    return 'Se acaba hacia el $date';
+  }
+
+  @override
+  String get petFoodOut => 'Se acaba ya';
+
+  @override
+  String get petToShopping => 'A la compra';
+
+  @override
+  String petAddedToShopping(String food) {
+    return '$food, en la lista de la compra';
+  }
+
+  @override
+  String get petAddFood => 'Su comida';
+
+  @override
+  String get petAddVet => 'Veterinario';
+
+  @override
+  String get petVet => 'Veterinario';
+
+  @override
+  String get petVetName => 'Clínica o veterinario';
+
+  @override
+  String get petCall => 'Llamar';
+
+  @override
+  String get petCareAdd => 'Cuidado';
+
+  @override
+  String careAddFor(String name) {
+    return '¿Qué le toca a $name?';
+  }
+
+  @override
+  String get careHint => 'Pon las fechas que te diga tu veterinario.';
+
+  @override
+  String get careWhat => 'Qué toca';
+
+  @override
+  String get careRhythm => 'Se repite';
+
+  @override
+  String get careOnce => 'Una vez';
+
+  @override
+  String get careYear => 'Cada año';
+
+  @override
+  String careEvery(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada $count meses',
+      one: 'Cada mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get careNextPick => '¿Cuándo toca?';
+
+  @override
+  String careNextOn(String date) {
+    return 'Toca el $date';
+  }
+
+  @override
+  String careDueOn(String date) {
+    return 'Toca el $date';
+  }
+
+  @override
+  String careOverdue(String date) {
+    return 'Tocaba el $date';
+  }
+
+  @override
+  String get careDone => 'Hecho';
+
+  @override
+  String careDoneSnack(String title, String date) {
+    return '$title, hecho. La próxima, el $date';
+  }
+
+  @override
+  String careDoneOnce(String title) {
+    return '$title, hecho';
+  }
+
+  @override
+  String get careRabies => 'Vacuna de la rabia';
+
+  @override
+  String get careVaccineDog => 'Vacuna polivalente';
+
+  @override
+  String get careVaccineCat => 'Vacuna trivalente';
+
+  @override
+  String get careDewormIn => 'Desparasitación interna';
+
+  @override
+  String get careDewormOut => 'Pipeta o collar';
+
+  @override
+  String get careCheckup => 'Revisión en el veterinario';
+
+  @override
+  String get careGrooming => 'Peluquería';
+
+  @override
+  String billKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'power': 'Luz',
+      'water': 'Agua',
+      'gas': 'Gas',
+      'internet': 'Internet',
+      'mobile': 'Móvil',
+      'home_insurance': 'Seguro de hogar',
+      'car_insurance': 'Seguro del coche',
+      'health_insurance': 'Seguro de salud',
+      'life_insurance': 'Seguro de vida',
+      'rent': 'Alquiler',
+      'mortgage': 'Hipoteca',
+      'subscription': 'Suscripción',
+      'other': 'Otro',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get billOther => 'Otro';
+
+  @override
+  String get billChangeKind => 'Cambiar tipo';
+
+  @override
+  String get billCompany => 'Compañía';
+
+  @override
+  String get billAmount => 'Importe (€)';
+
+  @override
+  String billEvery(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada $count meses',
+      one: 'Al mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get billYear => 'Al año';
+
+  @override
+  String get billRenewPick => 'Fecha de renovación (opcional)';
+
+  @override
+  String billRenews(String date) {
+    return 'Renueva el $date';
+  }
+
+  @override
+  String billRenewsSoon(String date) {
+    return 'Renueva el $date: mira si te conviene';
+  }
+
+  @override
+  String get billNotice => 'Avisarme antes';
+
+  @override
+  String billNoticeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get billPhone => 'Teléfono de atención';
+
+  @override
+  String get billRef => 'Nº de contrato o de cliente';
+
+  @override
+  String get billCopyRef => 'Copiar nº de contrato';
+
+  @override
+  String get billMonthly => 'Fijos al mes';
+
+  @override
+  String billYearly(String amount) {
+    return 'Unos $amount al año';
+  }
+
+  @override
+  String get billEmptyTitle => 'Lo que pagas, a mano';
+
+  @override
+  String get billEmptyMsg =>
+      'Apunta cada factura y cuándo renueva. Te avisamos antes para que mires si te conviene seguir.';
+
+  @override
+  String billDeleteQ(String name) {
+    return '¿Eliminar $name?';
+  }
+
+  @override
+  String remCare(String title, String pet) {
+    return '$title de $pet: toca hoy';
+  }
+
+  @override
+  String get remCareBody =>
+      'Cuando esté hecho, márcalo y te avisamos la próxima vez.';
+
+  @override
+  String remFood(String pet) {
+    return 'A $pet le queda poca comida';
+  }
+
+  @override
+  String remFoodBody(String food) {
+    return 'Añádela a la compra: $food.';
+  }
+
+  @override
+  String remRenewal(String what, String date) {
+    return '$what renueva el $date';
+  }
+
+  @override
+  String get remRenewalBody =>
+      'Buen momento para mirar si te conviene seguir o cambiar.';
 }

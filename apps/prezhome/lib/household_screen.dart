@@ -10,6 +10,11 @@ import 'economy_screen.dart';
 import 'shared_expenses_screen.dart';
 import 'daily_items_screen.dart';
 import 'home_info_screen.dart';
+import 'bills_screen.dart';
+import 'pets_screen.dart';
+import 'models/home_extras.dart';
+import 'services/home_extras.dart';
+import 'widgets/home_extras_sheet.dart';
 import 'services/data_export.dart';
 import 'peques_screen.dart';
 import 'plan_usage_screen.dart';
@@ -47,7 +52,9 @@ import 'utils/friendly_error.dart';
 import 'widgets/list_skeleton.dart';
 import 'widgets/segmented_pill.dart';
 import 'widgets/supermarket_badge.dart';
+
 import 'package:url_launcher/url_launcher.dart';
+
 import 'widgets/settings_parts.dart';
 import 'widgets/cat_glow.dart';
 import 'theme/soft_input_border.dart';
@@ -114,6 +121,11 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     if (homeId == null || homeId.isEmpty) {
       return _HouseholdData(homeId: null, pointsEnabled: pointsEnabled);
     }
+
+    // Apartados opcionales (mascotas, facturas…): si falla, no se ven.
+    try {
+      await HomeExtras(_client).load(homeId);
+    } catch (_) {}
 
     final home = await _client
         .from('homes')
@@ -806,6 +818,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
   /// súpers, país, gastos, lo aprendido, vuestros números y los precios.
   List<Widget> _houseGroups(_HouseholdData data) {
     final homeId = data.homeId!;
+    final extras = HomeExtras.current.value;
     void push(Widget screen) => Navigator.of(
       context,
     ).push(MaterialPageRoute<void>(builder: (_) => screen));
@@ -831,6 +844,26 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             iconFg: AppColors.peach,
             onTap: () => push(DailyItemsScreen(homeId: homeId)),
           ),
+          if (extras.contains(HomeExtra.pets))
+            SettingsRow(
+              icon: Icons.pets_rounded,
+              title: context.l.xtPets,
+              image: 'assets/images/est_mascotas.png',
+              subtitle: context.l.xtPetsSub,
+              iconBg: AppColors.peachBg,
+              iconFg: AppColors.peach,
+              onTap: () => push(PetsScreen(homeId: homeId)),
+            ),
+          if (extras.contains(HomeExtra.bills))
+            SettingsRow(
+              icon: Icons.receipt_long_outlined,
+              title: context.l.xtBills,
+              image: 'assets/images/est_pagos.png',
+              subtitle: context.l.xtBillsSub,
+              iconBg: AppColors.sageBg,
+              iconFg: AppColors.sage,
+              onTap: () => push(BillsScreen(homeId: homeId)),
+            ),
           _supermarketsRow(data),
           ValueListenableBuilder(
             valueListenable: HomeCountry.current,
@@ -852,6 +885,17 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               iconFg: AppColors.sage,
               onTap: () => push(SharedExpensesScreen(homeId: homeId)),
             ),
+          SettingsRow(
+            icon: Icons.add_home_outlined,
+            title: context.l.xtTile,
+            subtitle: extras.length == HomeExtra.values.length
+                ? context.l.xtTileAll
+                : context.l.xtTileSub,
+            onTap: () async {
+              await showHomeExtrasSheet(context, homeId);
+              if (mounted) setState(() {});
+            },
+          ),
           SettingsRow(
             icon: Icons.auto_awesome_outlined,
             title: context.l.hhLearned,

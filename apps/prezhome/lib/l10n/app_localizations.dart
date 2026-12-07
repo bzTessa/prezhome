@@ -7106,7 +7106,7 @@ abstract class AppLocalizations {
   /// No description provided for @remKind.
   ///
   /// In es, this message translates to:
-  /// **'{kind, select, tasks{Tareas con hora} notes{Apuntes con aviso} kitchen{Congelador y cocina} expiry{Productos que caducan} other{Semana de la casa}}'**
+  /// **'{kind, select, tasks{Tareas con hora} notes{Apuntes con aviso} kitchen{Congelador y cocina} expiry{Productos que caducan} house{Mascotas y facturas} other{Semana de la casa}}'**
   String remKind(String kind);
 
   /// No description provided for @remTaskOne.
@@ -12068,6 +12068,504 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Lo hago cada día'**
   String get dlyFromRecipe;
+
+  /// No description provided for @xtTile.
+  ///
+  /// In es, this message translates to:
+  /// **'Más cosas de casa'**
+  String get xtTile;
+
+  /// No description provided for @xtTileSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Mascotas, facturas y contratos'**
+  String get xtTileSub;
+
+  /// No description provided for @xtTileAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige qué apartados se ven'**
+  String get xtTileAll;
+
+  /// No description provided for @xtSheetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué más hay en tu casa?'**
+  String get xtSheetTitle;
+
+  /// No description provided for @xtSheetSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Enciende solo lo que uses. Apagarlo no borra nada.'**
+  String get xtSheetSub;
+
+  /// No description provided for @xtPets.
+  ///
+  /// In es, this message translates to:
+  /// **'Mascotas'**
+  String get xtPets;
+
+  /// No description provided for @xtPetsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Comida, veterinario y vacunas'**
+  String get xtPetsSub;
+
+  /// No description provided for @xtBills.
+  ///
+  /// In es, this message translates to:
+  /// **'Facturas y contratos'**
+  String get xtBills;
+
+  /// No description provided for @xtBillsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Luz, agua, seguros y renovaciones'**
+  String get xtBillsSub;
+
+  /// No description provided for @xtTodayLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Para la casa'**
+  String get xtTodayLabel;
+
+  /// No description provided for @xtTodayMore.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 más} other{{count} más}}'**
+  String xtTodayMore(int count);
+
+  /// No description provided for @xtDueToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get xtDueToday;
+
+  /// No description provided for @xtDueTomorrow.
+  ///
+  /// In es, this message translates to:
+  /// **'Mañana'**
+  String get xtDueTomorrow;
+
+  /// No description provided for @xtDueIn.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Mañana} other{En {count} días}}'**
+  String xtDueIn(int count);
+
+  /// No description provided for @xtFoodLow.
+  ///
+  /// In es, this message translates to:
+  /// **'Comida de {pet}'**
+  String xtFoodLow(String pet);
+
+  /// No description provided for @petKind.
+  ///
+  /// In es, this message translates to:
+  /// **'{kind, select, dog{Perro} cat{Gato} bird{Pájaro} fish{Peces} rodent{Roedor} other{Otra}}'**
+  String petKind(String kind);
+
+  /// No description provided for @petAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir mascota'**
+  String get petAdd;
+
+  /// No description provided for @petDeleteQ.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar a {name}?'**
+  String petDeleteQ(String name);
+
+  /// No description provided for @petDeleteBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borran también sus cuidados.'**
+  String get petDeleteBody;
+
+  /// No description provided for @petEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quién más vive en casa?'**
+  String get petEmptyTitle;
+
+  /// No description provided for @petEmptyMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Apunta su comida, su veterinario y sus vacunas. Te avisamos cuando toque.'**
+  String get petEmptyMsg;
+
+  /// No description provided for @petName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get petName;
+
+  /// No description provided for @petBirth.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de nacimiento (opcional)'**
+  String get petBirth;
+
+  /// No description provided for @petFood.
+  ///
+  /// In es, this message translates to:
+  /// **'Su comida'**
+  String get petFood;
+
+  /// No description provided for @petFoodHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pienso, latas, arena…'**
+  String get petFoodHint;
+
+  /// No description provided for @petFoodDays.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuántos días le dura un paquete?'**
+  String get petFoodDays;
+
+  /// No description provided for @petFoodRunsOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Se acaba hacia el {date}'**
+  String petFoodRunsOut(String date);
+
+  /// No description provided for @petFoodOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Se acaba ya'**
+  String get petFoodOut;
+
+  /// No description provided for @petToShopping.
+  ///
+  /// In es, this message translates to:
+  /// **'A la compra'**
+  String get petToShopping;
+
+  /// No description provided for @petAddedToShopping.
+  ///
+  /// In es, this message translates to:
+  /// **'{food}, en la lista de la compra'**
+  String petAddedToShopping(String food);
+
+  /// No description provided for @petAddFood.
+  ///
+  /// In es, this message translates to:
+  /// **'Su comida'**
+  String get petAddFood;
+
+  /// No description provided for @petAddVet.
+  ///
+  /// In es, this message translates to:
+  /// **'Veterinario'**
+  String get petAddVet;
+
+  /// No description provided for @petVet.
+  ///
+  /// In es, this message translates to:
+  /// **'Veterinario'**
+  String get petVet;
+
+  /// No description provided for @petVetName.
+  ///
+  /// In es, this message translates to:
+  /// **'Clínica o veterinario'**
+  String get petVetName;
+
+  /// No description provided for @petCall.
+  ///
+  /// In es, this message translates to:
+  /// **'Llamar'**
+  String get petCall;
+
+  /// No description provided for @petCareAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuidado'**
+  String get petCareAdd;
+
+  /// No description provided for @careAddFor.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué le toca a {name}?'**
+  String careAddFor(String name);
+
+  /// No description provided for @careHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pon las fechas que te diga tu veterinario.'**
+  String get careHint;
+
+  /// No description provided for @careWhat.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué toca'**
+  String get careWhat;
+
+  /// No description provided for @careRhythm.
+  ///
+  /// In es, this message translates to:
+  /// **'Se repite'**
+  String get careRhythm;
+
+  /// No description provided for @careOnce.
+  ///
+  /// In es, this message translates to:
+  /// **'Una vez'**
+  String get careOnce;
+
+  /// No description provided for @careYear.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada año'**
+  String get careYear;
+
+  /// No description provided for @careEvery.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Cada mes} other{Cada {count} meses}}'**
+  String careEvery(int count);
+
+  /// No description provided for @careNextPick.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuándo toca?'**
+  String get careNextPick;
+
+  /// No description provided for @careNextOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca el {date}'**
+  String careNextOn(String date);
+
+  /// No description provided for @careDueOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca el {date}'**
+  String careDueOn(String date);
+
+  /// No description provided for @careOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'Tocaba el {date}'**
+  String careOverdue(String date);
+
+  /// No description provided for @careDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecho'**
+  String get careDone;
+
+  /// No description provided for @careDoneSnack.
+  ///
+  /// In es, this message translates to:
+  /// **'{title}, hecho. La próxima, el {date}'**
+  String careDoneSnack(String title, String date);
+
+  /// No description provided for @careDoneOnce.
+  ///
+  /// In es, this message translates to:
+  /// **'{title}, hecho'**
+  String careDoneOnce(String title);
+
+  /// No description provided for @careRabies.
+  ///
+  /// In es, this message translates to:
+  /// **'Vacuna de la rabia'**
+  String get careRabies;
+
+  /// No description provided for @careVaccineDog.
+  ///
+  /// In es, this message translates to:
+  /// **'Vacuna polivalente'**
+  String get careVaccineDog;
+
+  /// No description provided for @careVaccineCat.
+  ///
+  /// In es, this message translates to:
+  /// **'Vacuna trivalente'**
+  String get careVaccineCat;
+
+  /// No description provided for @careDewormIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Desparasitación interna'**
+  String get careDewormIn;
+
+  /// No description provided for @careDewormOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Pipeta o collar'**
+  String get careDewormOut;
+
+  /// No description provided for @careCheckup.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisión en el veterinario'**
+  String get careCheckup;
+
+  /// No description provided for @careGrooming.
+  ///
+  /// In es, this message translates to:
+  /// **'Peluquería'**
+  String get careGrooming;
+
+  /// No description provided for @billKind.
+  ///
+  /// In es, this message translates to:
+  /// **'{kind, select, power{Luz} water{Agua} gas{Gas} internet{Internet} mobile{Móvil} home_insurance{Seguro de hogar} car_insurance{Seguro del coche} health_insurance{Seguro de salud} life_insurance{Seguro de vida} rent{Alquiler} mortgage{Hipoteca} subscription{Suscripción} other{Otro}}'**
+  String billKind(String kind);
+
+  /// No description provided for @billOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro'**
+  String get billOther;
+
+  /// No description provided for @billChangeKind.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar tipo'**
+  String get billChangeKind;
+
+  /// No description provided for @billCompany.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañía'**
+  String get billCompany;
+
+  /// No description provided for @billAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Importe (€)'**
+  String get billAmount;
+
+  /// No description provided for @billEvery.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Al mes} other{Cada {count} meses}}'**
+  String billEvery(int count);
+
+  /// No description provided for @billYear.
+  ///
+  /// In es, this message translates to:
+  /// **'Al año'**
+  String get billYear;
+
+  /// No description provided for @billRenewPick.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de renovación (opcional)'**
+  String get billRenewPick;
+
+  /// No description provided for @billRenews.
+  ///
+  /// In es, this message translates to:
+  /// **'Renueva el {date}'**
+  String billRenews(String date);
+
+  /// No description provided for @billRenewsSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'Renueva el {date}: mira si te conviene'**
+  String billRenewsSoon(String date);
+
+  /// No description provided for @billNotice.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisarme antes'**
+  String get billNotice;
+
+  /// No description provided for @billNoticeDays.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 día} other{{count} días}}'**
+  String billNoticeDays(int count);
+
+  /// No description provided for @billPhone.
+  ///
+  /// In es, this message translates to:
+  /// **'Teléfono de atención'**
+  String get billPhone;
+
+  /// No description provided for @billRef.
+  ///
+  /// In es, this message translates to:
+  /// **'Nº de contrato o de cliente'**
+  String get billRef;
+
+  /// No description provided for @billCopyRef.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar nº de contrato'**
+  String get billCopyRef;
+
+  /// No description provided for @billMonthly.
+  ///
+  /// In es, this message translates to:
+  /// **'Fijos al mes'**
+  String get billMonthly;
+
+  /// No description provided for @billYearly.
+  ///
+  /// In es, this message translates to:
+  /// **'Unos {amount} al año'**
+  String billYearly(String amount);
+
+  /// No description provided for @billEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que pagas, a mano'**
+  String get billEmptyTitle;
+
+  /// No description provided for @billEmptyMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Apunta cada factura y cuándo renueva. Te avisamos antes para que mires si te conviene seguir.'**
+  String get billEmptyMsg;
+
+  /// No description provided for @billDeleteQ.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar {name}?'**
+  String billDeleteQ(String name);
+
+  /// No description provided for @remCare.
+  ///
+  /// In es, this message translates to:
+  /// **'{title} de {pet}: toca hoy'**
+  String remCare(String title, String pet);
+
+  /// No description provided for @remCareBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando esté hecho, márcalo y te avisamos la próxima vez.'**
+  String get remCareBody;
+
+  /// No description provided for @remFood.
+  ///
+  /// In es, this message translates to:
+  /// **'A {pet} le queda poca comida'**
+  String remFood(String pet);
+
+  /// No description provided for @remFoodBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Añádela a la compra: {food}.'**
+  String remFoodBody(String food);
+
+  /// No description provided for @remRenewal.
+  ///
+  /// In es, this message translates to:
+  /// **'{what} renueva el {date}'**
+  String remRenewal(String what, String date);
+
+  /// No description provided for @remRenewalBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Buen momento para mirar si te conviene seguir o cambiar.'**
+  String get remRenewalBody;
 }
 
 class _AppLocalizationsDelegate
