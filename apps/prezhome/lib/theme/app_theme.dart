@@ -8,6 +8,7 @@ import 'app_elevation.dart';
 import 'app_radius.dart';
 import 'app_spacing.dart';
 import 'app_text_styles.dart';
+import 'soft_input_border.dart';
 
 // Reexportamos los tokens del sistema de diseño para que un único import de
 // `app_theme.dart` dé acceso a toda la paleta y escalas (sin dependencias
@@ -221,6 +222,44 @@ class AppColors {
 }
 
 class AppTheme {
+  /// Selectores (chips) en tinta, como eligió Tessa el 2026-12-07.
+  static ChipThemeData _chipTheme() {
+    // Con la letra de la app: sin fuente, el chip caía en Roboto.
+    final label = AppFonts.sans(
+      fontSize: 15,
+      fontWeight: FontWeight.w600,
+      color: AppColors.ink,
+    );
+    // Tinta: sin elegir, contorno fino; elegida, rellena en tinta como la
+    // barra de abajo. Sin palomita: el relleno ya lo dice.
+    return ChipThemeData(
+      backgroundColor: Colors.transparent,
+      selectedColor: AppColors.ink,
+      disabledColor: AppColors.iconTile,
+      showCheckmark: false,
+      checkmarkColor: AppColors.cream,
+      side: WidgetStateBorderSide.resolveWith(
+        (s) => s.contains(WidgetState.selected)
+            ? BorderSide(color: AppColors.ink, width: 1.2)
+            : BorderSide(
+                color: AppColors.stroke.withValues(alpha: 0.45),
+                width: 1,
+              ),
+      ),
+      shape: const StadiumBorder(),
+      labelStyle: label.copyWith(
+        color: WidgetStateColor.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? AppColors.cream
+              : AppColors.ink,
+        ),
+      ),
+      secondaryLabelStyle: label.copyWith(color: AppColors.cream),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+      labelPadding: const EdgeInsets.symmetric(horizontal: 2),
+    );
+  }
+
   static ThemeData build(BuildContext context) {
     final base = ThemeData(
       useMaterial3: true,
@@ -294,42 +333,24 @@ class AppTheme {
           fontWeight: FontWeight.w700,
         ),
         hintStyle: TextStyle(color: AppColors.inkMuted),
-        border: OutlineInputBorder(
+        border: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: BorderSide.none,
         ),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: BorderSide.none,
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: AppColors.woodDark, width: 1.5),
         ),
-        errorBorder: OutlineInputBorder(
+        errorBorder: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: AppColors.expired, width: 1.5),
         ),
       ),
-      // Chips de elección: píldora de tarjeta; la elegida, en madera. El texto
-      // va siempre en tinta, que contrasta con ambos fondos en claro y oscuro.
-      chipTheme: ChipThemeData(
-        backgroundColor: AppColors.card,
-        selectedColor: AppColors.wood,
-        checkmarkColor: AppColors.ink,
-        side: BorderSide.none,
-        shape: const StadiumBorder(),
-        // Con la letra de la app: sin fuente, el chip caía en Roboto.
-        labelStyle: AppFonts.sans(
-          color: AppColors.ink,
-          fontWeight: FontWeight.w600,
-        ),
-        secondaryLabelStyle: AppFonts.sans(
-          color: AppColors.ink,
-          fontWeight: FontWeight.w700,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      ),
+      chipTheme: _chipTheme(),
       // Botón principal: píldora en tinta. Secundario: contorno suave.
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(

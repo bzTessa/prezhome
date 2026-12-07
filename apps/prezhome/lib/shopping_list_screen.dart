@@ -3223,7 +3223,6 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                     ChoiceChip(
                       label: Text('${tabs[i].label} (${tabs[i].items.length})'),
                       selected: i == tab,
-                      showCheckmark: false,
                       onSelected: (_) => setState(() {
                         _sugTab = i;
                         _sugAll = false;

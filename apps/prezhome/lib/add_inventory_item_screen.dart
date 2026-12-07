@@ -601,7 +601,6 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
                 return ChoiceChip(
                   label: Text(context.l.aiItemType(e.key)),
                   selected: selected,
-                  backgroundColor: AppColors.card,
                   onSelected: (_) {
                     setState(() {
                       _itemType = e.key;
@@ -630,7 +629,6 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
                   return ChoiceChip(
                     label: Text(context.l.aiKindShort(e.key)),
                     selected: selected,
-                    backgroundColor: AppColors.card,
                     onSelected: (_) => setState(() => _kind = e.key),
                   );
                 }).toList(),

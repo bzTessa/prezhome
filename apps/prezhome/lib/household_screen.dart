@@ -47,6 +47,7 @@ import 'widgets/supermarket_badge.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'widgets/settings_parts.dart';
 import 'widgets/cat_glow.dart';
+import 'theme/soft_input_border.dart';
 
 class HouseholdScreen extends StatefulWidget {
   const HouseholdScreen({
@@ -383,7 +384,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           decoration: InputDecoration(
             filled: true,
             fillColor: AppColors.card,
-            border: OutlineInputBorder(
+            border: SoftInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: BorderSide.none,
             ),
@@ -1100,7 +1101,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               decoration: InputDecoration(
                 filled: true,
                 fillColor: AppColors.card,
-                border: OutlineInputBorder(
+                border: SoftInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide.none,
                 ),
@@ -1586,7 +1587,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                                   horizontal: 12,
                                   vertical: 10,
                                 ),
-                                border: OutlineInputBorder(
+                                border: SoftInputBorder(
                                   borderRadius: BorderRadius.circular(
                                     AppRadius.sm,
                                   ),
@@ -1667,7 +1668,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                                             horizontal: 12,
                                             vertical: 10,
                                           ),
-                                      border: OutlineInputBorder(
+                                      border: SoftInputBorder(
                                         borderRadius: BorderRadius.circular(
                                           AppRadius.sm,
                                         ),

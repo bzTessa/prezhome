@@ -10,6 +10,7 @@ import 'widgets/animations/press_scale.dart';
 import 'widgets/miau_character.dart';
 import 'utils/friendly_error.dart';
 import 'l10n/l10n.dart';
+import 'theme/soft_input_border.dart';
 
 /// Cuestionario guiado paso a paso para crear el perfil nutricional la primera
 /// vez. Recoge sexo, fecha de nacimiento, altura, peso, nivel de actividad y
@@ -765,23 +766,6 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
             selected: selected.contains(key),
             onSelected: (on) =>
                 setState(() => on ? selected.add(key) : selected.remove(key)),
-            showCheckmark: false,
-            backgroundColor: AppColors.card,
-            selectedColor: AppColors.wood,
-            side: BorderSide(
-              color: selected.contains(key)
-                  ? AppColors.woodDark
-                  : Colors.transparent,
-              width: 1.5,
-            ),
-            labelStyle: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: AppColors.ink,
-            ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
           ),
       ],
     );
@@ -1020,7 +1004,7 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
     hintText: hint,
     hintStyle: TextStyle(fontSize: 15, color: AppColors.inkMuted),
     contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-    border: OutlineInputBorder(
+    border: SoftInputBorder(
       borderRadius: BorderRadius.circular(24),
       borderSide: BorderSide.none,
     ),
@@ -1036,7 +1020,7 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
       color: AppColors.woodDark,
     ),
     contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-    border: OutlineInputBorder(
+    border: SoftInputBorder(
       borderRadius: BorderRadius.circular(24),
       borderSide: BorderSide.none,
     ),

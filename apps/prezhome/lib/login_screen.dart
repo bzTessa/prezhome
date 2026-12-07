@@ -8,6 +8,7 @@ import 'widgets/tactile_button.dart';
 import 'services/native_google_sign_in.dart';
 import 'utils/friendly_error.dart';
 import 'l10n/l10n.dart';
+import 'theme/soft_input_border.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, this.startInSignUp = false});
@@ -151,15 +152,15 @@ class _LoginScreenState extends State<LoginScreen> {
     filled: true,
     fillColor: AppColors.card,
     suffixIcon: suffixIcon,
-    enabledBorder: OutlineInputBorder(
+    enabledBorder: SoftInputBorder(
       borderRadius: AppRadius.mdRadius,
       borderSide: BorderSide(color: AppColors.wood),
     ),
-    focusedBorder: OutlineInputBorder(
+    focusedBorder: SoftInputBorder(
       borderRadius: AppRadius.mdRadius,
       borderSide: BorderSide(color: AppColors.woodDark, width: 2),
     ),
-    border: OutlineInputBorder(
+    border: SoftInputBorder(
       borderRadius: AppRadius.mdRadius,
       borderSide: BorderSide(color: AppColors.wood),
     ),

@@ -3388,7 +3388,6 @@ class _CustomizeDashboardScreenState extends State<_CustomizeDashboardScreen> {
                   color: sel ? AppColors.ink : AppColors.woodDark,
                 ),
                 selected: sel,
-                backgroundColor: AppColors.card,
                 onSelected: (v) => setState(() {
                   if (v) {
                     _quick.add(q);

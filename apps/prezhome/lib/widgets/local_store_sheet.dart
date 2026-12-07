@@ -8,6 +8,7 @@ import '../utils/friendly_error.dart';
 import '../services/local_stores.dart';
 import '../services/nearby_stores_service.dart';
 import '../theme/app_theme.dart';
+import '../theme/soft_input_border.dart';
 
 /// Resultado de la ficha: guardada (con sus datos) o quitada del hogar.
 sealed class LocalStoreSheetResult {}
@@ -236,7 +237,7 @@ class _LocalStoreSheetState extends State<_LocalStoreSheet> {
             decoration: InputDecoration(
               labelText: l.lsAddress,
               isDense: true,
-              border: OutlineInputBorder(
+              border: SoftInputBorder(
                 borderRadius: BorderRadius.circular(AppRadius.sm),
               ),
               suffixIcon: IconButton(
