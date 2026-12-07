@@ -1848,5 +1848,21 @@
   "onbSumGoalsSub": "Ce que tu veux te sortir de la tête",
   "onbSumBasicKitchen": "Plaque et casserole",
   "onbSumFoodSub": "Ce qu'on ne mange pas à la maison",
-  "onbSumNoStores": "Aucun supermarché choisi"
+  "onbSumNoStores": "Aucun supermarché choisi",
+  "fsTitle": "Premiers pas",
+  "fsSubtitle": "Juste ce qu'il faut pour que l'app vous serve dès aujourd'hui.",
+  "fsProgress": "{done} sur {total}",
+  "fsHide": "Masquer",
+  "fsPlan": "Regardez votre semaine de repas",
+  "fsPlanSub": "Changez ce qui ne vous tente pas.",
+  "fsList": "Vérifiez la liste de courses",
+  "fsListSub": "Elle vient du menu. Retirez ce que vous avez déjà.",
+  "fsPantry": "Voyez ce que vous avez à la maison",
+  "fsPantrySub": "Notez ce qu'il y a pour ne pas l'acheter deux fois.",
+  "fsInvite": "Invitez ceux qui vivent avec vous",
+  "fsInviteSub": "Vous partagerez menu, liste et tâches.",
+  "hintComidas": "Voici votre semaine. Touchez un repas pour le changer ou voir la recette.",
+  "hintCompra": "Ce que vous cochez va au panier. De retour, « Ranger à la maison » et c'est dans À la maison.",
+  "hintTareas": "Touchez une tâche pour la cocher. Celles qui se répètent reviennent seules.",
+  "hintOk": "Compris"
 }

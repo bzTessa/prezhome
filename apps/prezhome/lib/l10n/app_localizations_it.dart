@@ -7571,4 +7571,57 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get onbSumNoStores => 'Nessun supermercato scelto';
+
+  @override
+  String get fsTitle => 'Primi passi';
+
+  @override
+  String get fsSubtitle => 'Quanto basta perché l\'app ti sia utile da oggi.';
+
+  @override
+  String fsProgress(int done, int total) {
+    return '$done di $total';
+  }
+
+  @override
+  String get fsHide => 'Nascondi';
+
+  @override
+  String get fsPlan => 'Guarda la tua settimana di pasti';
+
+  @override
+  String get fsPlanSub => 'Cambia quello che non ti va.';
+
+  @override
+  String get fsList => 'Controlla la lista della spesa';
+
+  @override
+  String get fsListSub => 'Nasce dal piano. Togli quello che hai già.';
+
+  @override
+  String get fsPantry => 'Guarda cosa hai in casa';
+
+  @override
+  String get fsPantrySub => 'Segna cosa c\'è e non lo comprerai due volte.';
+
+  @override
+  String get fsInvite => 'Invita chi vive con te';
+
+  @override
+  String get fsInviteSub => 'Condividerete piano, lista e faccende.';
+
+  @override
+  String get hintComidas =>
+      'Ecco la tua settimana. Tocca un pasto per cambiarlo o vedere la ricetta.';
+
+  @override
+  String get hintCompra =>
+      'Ciò che spunti va nel carrello. A casa, «Salva in casa» e passa a In casa.';
+
+  @override
+  String get hintTareas =>
+      'Tocca una faccenda per segnarla fatta. Quelle ricorrenti tornano da sole.';
+
+  @override
+  String get hintOk => 'Capito';
 }

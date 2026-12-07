@@ -1848,5 +1848,21 @@
   "onbSumGoalsSub": "Was du aus dem Kopf haben willst",
   "onbSumBasicKitchen": "Herd und Topf",
   "onbSumFoodSub": "Was zu Hause nicht gegessen wird",
-  "onbSumNoStores": "Kein Supermarkt gewählt"
+  "onbSumNoStores": "Kein Supermarkt gewählt",
+  "fsTitle": "Erste Schritte",
+  "fsSubtitle": "Gerade genug, damit dir die App ab heute hilft.",
+  "fsProgress": "{done} von {total}",
+  "fsHide": "Ausblenden",
+  "fsPlan": "Sieh dir deine Essenswoche an",
+  "fsPlanSub": "Tausche, worauf du keine Lust hast.",
+  "fsList": "Prüfe die Einkaufsliste",
+  "fsListSub": "Sie entsteht aus dem Plan. Streiche, was du schon hast.",
+  "fsPantry": "Schau, was du zu Hause hast",
+  "fsPantrySub": "Trag ein, was da ist, dann kaufst du nichts doppelt.",
+  "fsInvite": "Lade deine Mitbewohner ein",
+  "fsInviteSub": "Ihr teilt Plan, Liste und Aufgaben.",
+  "hintComidas": "Hier ist deine Woche. Tippe auf ein Essen, um es zu tauschen oder das Rezept zu sehen.",
+  "hintCompra": "Abgehaktes kommt in den Wagen. Zu Hause „Zuhause speichern“ tippen, dann steht es unter Zuhause.",
+  "hintTareas": "Tippe auf eine Aufgabe, um sie abzuhaken. Wiederkehrende kommen von selbst zurück.",
+  "hintOk": "Verstanden"
 }
