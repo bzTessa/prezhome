@@ -9,6 +9,22 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
+  String avTitle(String name) {
+    return 'Escolhe o desenho de $name';
+  }
+
+  @override
+  String get avSub => 'Aparece nas tarefas, na divisão e no marcador';
+
+  @override
+  String get avUseInitial => 'Inicial';
+
+  @override
+  String avChange(String name) {
+    return 'Mudar o desenho de $name';
+  }
+
+  @override
   String tabLabel(String tab) {
     String _temp0 = intl.Intl.selectLogic(tab, {
       'inicio': 'Hoje',

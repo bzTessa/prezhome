@@ -1,4 +1,8 @@
 {
+  "avTitle": "Bild für {name} wählen",
+  "avSub": "Erscheint bei Aufgaben, Aufteilung und Punktestand",
+  "avUseInitial": "Initiale",
+  "avChange": "Bild von {name} ändern",
   "@@locale": "de",
   "tabLabel": "{tab, select, inicio{Heute} comidas{Essen} compra{Einkauf} despensa{Vorrat} tareas{Aufgaben} other{}}",
   "country": "Land",

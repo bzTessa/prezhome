@@ -9,6 +9,22 @@ class AppLocalizationsBs extends AppLocalizations {
   AppLocalizationsBs([String locale = 'bs']) : super(locale);
 
   @override
+  String avTitle(String name) {
+    return 'Izaberi sliku za $name';
+  }
+
+  @override
+  String get avSub => 'Vidi se u zadacima, podjeli i bodovima';
+
+  @override
+  String get avUseInitial => 'Inicijal';
+
+  @override
+  String avChange(String name) {
+    return 'Promijeni sliku za $name';
+  }
+
+  @override
   String tabLabel(String tab) {
     String _temp0 = intl.Intl.selectLogic(tab, {
       'inicio': 'Danas',

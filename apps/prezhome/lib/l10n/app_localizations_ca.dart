@@ -9,6 +9,22 @@ class AppLocalizationsCa extends AppLocalizations {
   AppLocalizationsCa([String locale = 'ca']) : super(locale);
 
   @override
+  String avTitle(String name) {
+    return 'Tria el dibuix de $name';
+  }
+
+  @override
+  String get avSub => 'Es veurà a les tasques, el repartiment i el marcador';
+
+  @override
+  String get avUseInitial => 'Inicial';
+
+  @override
+  String avChange(String name) {
+    return 'Canvia el dibuix de $name';
+  }
+
+  @override
   String tabLabel(String tab) {
     String _temp0 = intl.Intl.selectLogic(tab, {
       'inicio': 'Avui',

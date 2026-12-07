@@ -107,6 +107,30 @@ abstract class AppLocalizations {
     Locale('pt'),
   ];
 
+  /// No description provided for @avTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige el dibujo de {name}'**
+  String avTitle(String name);
+
+  /// No description provided for @avSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Se verá en tareas, el reparto y el marcador'**
+  String get avSub;
+
+  /// No description provided for @avUseInitial.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicial'**
+  String get avUseInitial;
+
+  /// No description provided for @avChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar el dibujo de {name}'**
+  String avChange(String name);
+
   /// Pestaña de la barra inferior
   ///
   /// In es, this message translates to:

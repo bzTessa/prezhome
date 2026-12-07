@@ -1,4 +1,8 @@
 {
+  "avTitle": "Scegli il disegno di {name}",
+  "avSub": "Si vedrà nelle faccende, nella divisione e nel punteggio",
+  "avUseInitial": "Iniziale",
+  "avChange": "Cambia il disegno di {name}",
   "@@locale": "it",
   "tabLabel": "{tab, select, inicio{Oggi} comidas{Pasti} compra{Spesa} despensa{Dispensa} tareas{Faccende} other{}}",
   "country": "Paese",

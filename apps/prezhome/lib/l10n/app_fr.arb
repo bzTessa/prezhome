@@ -1,4 +1,8 @@
 {
+  "avTitle": "Choisis le dessin de {name}",
+  "avSub": "Visible dans les tâches, la répartition et le tableau des scores",
+  "avUseInitial": "Initiale",
+  "avChange": "Changer le dessin de {name}",
   "@@locale": "fr",
   "tabLabel": "{tab, select, inicio{Aujourd'hui} comidas{Repas} compra{Courses} despensa{Garde-manger} tareas{Tâches} other{}}",
   "country": "Pays",

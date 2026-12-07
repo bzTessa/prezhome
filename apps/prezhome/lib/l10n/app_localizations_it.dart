@@ -9,6 +9,23 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
+  String avTitle(String name) {
+    return 'Scegli il disegno di $name';
+  }
+
+  @override
+  String get avSub =>
+      'Si vedrà nelle faccende, nella divisione e nel punteggio';
+
+  @override
+  String get avUseInitial => 'Iniziale';
+
+  @override
+  String avChange(String name) {
+    return 'Cambia il disegno di $name';
+  }
+
+  @override
   String tabLabel(String tab) {
     String _temp0 = intl.Intl.selectLogic(tab, {
       'inicio': 'Oggi',
