@@ -4700,6 +4700,23 @@
       }
     }
   },
+  "bwMenu": "Semana equilibrada con IA",
+  "bwTitle": "Semana equilibrada",
+  "bwExplain": "Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso de IA del mes.",
+  "bwGo": "Prepárala",
+  "bwWorking": "Preparando una semana equilibrada… tarda hasta un minuto.",
+  "bwDoneTitle": "{count, plural, =1{1 comida en tu semana} other{{count} comidas en tu semana}}",
+  "bwDoneHint": "Son recetas nuevas: no salen en Recetas hasta que las guardes desde la propia receta. Cambia a mano la comida que quieras.",
+  "bwTrialHint": "Receta nueva de tu semana equilibrada. ¿Te la quedas?",
+  "bwKeep": "Guardar",
+  "bwKept": "Guardada en tus recetas",
+  "@bwDoneTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "onbMe": "Tú",
   "onbMeNamed": "{name} (tú)",
   "@onbMeNamed": {

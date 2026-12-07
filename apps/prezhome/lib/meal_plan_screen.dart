@@ -32,6 +32,7 @@ import 'services/taper_sync.dart';
 import 'services/plan_repeats.dart';
 import 'services/plan_prep.dart';
 import 'services/plan_shopping.dart';
+import 'services/balanced_week.dart';
 import 'services/saved_weeks.dart';
 import 'services/starter_week.dart';
 import 'shopping_list_screen.dart';
@@ -547,7 +548,12 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       // nadie de casa tenga prohibidas (alergias, dieta) ni, si hay donde
       // elegir, que no le gusten.
       final limits = await HomeFoodRestrictions.load(_client);
-      final allowed = limits.safeRecipes(data.recipes);
+      // Las recetas nuevas de una semana con IA que aún no se han quedado no
+      // entran en el plan automático.
+      final allowed = limits.safeRecipes([
+        for (final r in data.recipes)
+          if (!r.trial) r,
+      ]);
       final cookable = allowed
           .where((r) => data.prefs.canCook(r.appliance))
           .toList();
@@ -875,6 +881,104 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(friendlyError(e))));
+    }
+  }
+
+  /// "Semana equilibrada con IA": recetas nuevas para quien vive en casa,
+  /// sin depender de las guardadas. Sustituye la semana que se ve (salvo lo
+  /// que se repite) y rehace la compra.
+  Future<void> _balancedWeek(_PlanData data) async {
+    final homeId = data.homeId;
+    if (homeId == null) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.l.bwTitle),
+        content: Text(ctx.l.bwExplain),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ctx.l.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.l.bwGo),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final start = _weekStart;
+    final nav = Navigator.of(context, rootNavigator: true);
+    var open = true;
+    unawaited(
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => AlertDialog(
+          content: Row(
+            children: [
+              const CircularProgressIndicator(),
+              const SizedBox(width: 16),
+              Expanded(child: Text(ctx.l.bwWorking)),
+            ],
+          ),
+        ),
+      ).whenComplete(() => open = false),
+    );
+    try {
+      final service = BalancedWeekService(_client);
+      final hints = await PlanHints.load(_client, homeId);
+      final week = await service.request(
+        meals: PlanPrefs.current.value.planned(data.activeMeals),
+        avoid: [for (final r in data.recipes) r.title],
+        pantry: hints.expiring.take(25).toList(),
+        appliances: data.prefs.appliances?.toList() ?? const [],
+      );
+      final n = await service.apply(
+        week: week,
+        homeId: homeId,
+        monday: start,
+        servingsFor: (type, weekday) =>
+            servingsCountForMeal(data.members, type, weekday),
+      );
+      if (open) nav.pop();
+      _reload();
+      if (n > 0) {
+        await _fillShoppingFromPlan(
+          homeId,
+          start,
+          start.add(const Duration(days: 7)),
+        );
+      }
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(ctx.l.bwDoneTitle(n)),
+          content: Text(
+            [
+              if (week.summary.isNotEmpty) week.summary,
+              ctx.l.bwDoneHint,
+            ].join('\n\n'),
+          ),
+          actions: [
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(ctx.l.close),
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      if (open) nav.pop();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(friendlyError(e)),
+          backgroundColor: AppColors.expired,
+        ),
+      );
     }
   }
 
@@ -2456,6 +2560,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                 'month' => _openCalendar(),
                 'save' => _saveWeek(data),
                 'saved' => _openSavedWeeks(data),
+                'ai' => _balancedWeek(data),
                 _ => _openPlanSettings(data),
               },
               itemBuilder: (_) => [
@@ -2492,6 +2597,14 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                       title: Text(context.l.swSaveWeek),
                     ),
                   ),
+                PopupMenuItem(
+                  value: 'ai',
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.auto_awesome_rounded),
+                    title: Text(context.l.bwMenu),
+                  ),
+                ),
                 PopupMenuItem(
                   value: 'saved',
                   child: ListTile(
