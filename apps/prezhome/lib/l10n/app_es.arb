@@ -1,4 +1,11 @@
 {
+  "avTitle": "Elige el dibujo de {name}",
+  "@avTitle": {"placeholders": {"name": {"type": "String"}}},
+  "avPick": "Dibujo de perfil",
+  "avSub": "Se verá en tareas, el reparto y el marcador",
+  "avUseInitial": "Inicial",
+  "avChange": "Cambiar el dibujo de {name}",
+  "@avChange": {"placeholders": {"name": {"type": "String"}}},
   "@@locale": "es",
   "tabLabel": "{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Tareas} other{}}",
   "@tabLabel": {

@@ -22,6 +22,8 @@ import 'services/first_steps.dart';
 import 'services/home_country.dart';
 import 'services/home_invites.dart';
 import 'services/home_people.dart';
+import 'services/person_avatars.dart';
+import 'widgets/person_avatar.dart';
 import 'models/home_person.dart';
 import 'models/peques_guide.dart';
 import 'onboarding/members_editor.dart';
@@ -158,6 +160,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
         : <String>[];
 
     final people = await HomePeople(_client).loadPeople(homeId);
+    await PersonAvatars.load(_client, homeId);
     if (supermarkets.any(Supermarket.isOwnKey)) {
       await LocalStoresService(_client).list(homeId);
     }
@@ -253,6 +256,26 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     } catch (e) {
       if (!mounted) return;
       _snack(friendlyError(e, context.l.hhCodeCreateError), error: true);
+    }
+  }
+
+  Future<void> _pickAvatar(String name, String id, bool hasAccount) async {
+    final choice = await showAvatarPicker(
+      context,
+      name: name,
+      current: PersonAvatars.keyFor(id),
+    );
+    if (choice == null || !mounted) return;
+    try {
+      await PersonAvatars.save(
+        _client,
+        id: id,
+        hasAccount: hasAccount,
+        key: choice.key,
+      );
+      if (mounted) setState(() {});
+    } catch (e) {
+      if (mounted) _snack(friendlyError(e));
     }
   }
 
@@ -691,6 +714,9 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                 return _personRow(
                   displayName,
                   m.role == 'owner' ? context.l.hhAdmin : context.l.rdMember,
+                  id: m.userId,
+                  hasAccount: true,
+                  canEdit: m.isMe,
                   trailing: !m.isMe && data.iAmOwner
                       ? IconButton(
                           tooltip: context.l.hhRemoveFromHome,
@@ -729,6 +755,9 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                   p.name,
                   '${context.l.hhNoAccount} · '
                   '${personAgeLabel(context, p, DateTime.now())}',
+                  id: p.id!,
+                  hasAccount: false,
+                  canEdit: true,
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -866,12 +895,56 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
   }
 
   /// Persona del hogar: inicial en un círculo, nombre y su papel.
-  Widget _personRow(String name, String role, {Widget? trailing}) {
+  /// [id] y [hasAccount] dicen de quién es el dibujo. [canEdit]: tocar la
+  /// cara abre el selector (tu propio perfil o alguien sin cuenta).
+  Widget _personRow(
+    String name,
+    String role, {
+    required String id,
+    required bool hasAccount,
+    bool canEdit = false,
+    Widget? trailing,
+  }) {
+    final face = PersonAvatar(name: name, id: id, size: 40);
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
       child: Row(
         children: [
-          SizedBox(width: 38, height: 38, child: _memberAvatar(name)),
+          if (canEdit)
+            Semantics(
+              button: true,
+              label: context.l.avChange(name),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () => _pickAvatar(name, id, hasAccount),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    face,
+                    Positioned(
+                      right: -3,
+                      bottom: -3,
+                      child: Container(
+                        width: 18,
+                        height: 18,
+                        decoration: BoxDecoration(
+                          color: AppColors.ink,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.cream, width: 2),
+                        ),
+                        child: Icon(
+                          Icons.edit_rounded,
+                          size: 10,
+                          color: AppColors.cream,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else
+            face,
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -1804,26 +1877,6 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
 
   /// Avatar circular con la inicial del nombre y un color cálido estable
   /// derivado del propio nombre (misma persona = mismo color).
-  Widget _memberAvatar(String name) {
-    final initial = name.trim().isNotEmpty ? name.trim()[0].toUpperCase() : '?';
-    // Paleta cozy de fondos y sus colores de texto a juego.
-    final palette = <(Color, Color)>[
-      (AppColors.sageBg, AppColors.sage),
-      (AppColors.peachBg, AppColors.peach),
-      (AppColors.terracottaBg, AppColors.terracotta),
-      (AppColors.frostBg, AppColors.frost),
-    ];
-    final idx = name.hashCode.abs() % palette.length;
-    final (bg, fg) = palette[idx];
-    return CircleAvatar(
-      backgroundColor: bg,
-      child: Text(
-        initial,
-        style: TextStyle(fontWeight: FontWeight.bold, color: fg),
-      ),
-    );
-  }
-
   Widget _card({required Widget child}) {
     return Container(
       padding: const EdgeInsets.all(20),

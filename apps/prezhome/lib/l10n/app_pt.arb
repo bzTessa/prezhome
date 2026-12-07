@@ -1,4 +1,9 @@
 {
+  "avTitle": "Escolhe o desenho de {name}",
+  "avPick": "Desenho de perfil",
+  "avSub": "Aparece nas tarefas, na divisão e no marcador",
+  "avUseInitial": "Inicial",
+  "avChange": "Mudar o desenho de {name}",
   "@@locale": "pt",
   "tabLabel": "{tab, select, inicio{Hoje} comidas{Refeições} compra{Compras} despensa{Despensa} tareas{Tarefas} other{}}",
   "country": "País",

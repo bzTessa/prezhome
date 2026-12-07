@@ -9,6 +9,25 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String avTitle(String name) {
+    return 'Elige el dibujo de $name';
+  }
+
+  @override
+  String get avPick => 'Dibujo de perfil';
+
+  @override
+  String get avSub => 'Se verá en tareas, el reparto y el marcador';
+
+  @override
+  String get avUseInitial => 'Inicial';
+
+  @override
+  String avChange(String name) {
+    return 'Cambiar el dibujo de $name';
+  }
+
+  @override
   String tabLabel(String tab) {
     String _temp0 = intl.Intl.selectLogic(tab, {
       'inicio': 'Hoy',

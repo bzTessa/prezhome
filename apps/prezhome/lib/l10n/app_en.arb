@@ -1,4 +1,9 @@
 {
+  "avTitle": "Choose {name}'s picture",
+  "avPick": "Profile picture",
+  "avSub": "Shown in tasks, the split and the scoreboard",
+  "avUseInitial": "Initial",
+  "avChange": "Change {name}'s picture",
   "@@locale": "en",
   "tabLabel": "{tab, select, inicio{Today} comidas{Meals} compra{Shopping} despensa{Pantry} tareas{Chores} other{}}",
   "country": "Country",

@@ -1,4 +1,9 @@
 {
+  "avTitle": "Izaberi sliku za {name}",
+  "avPick": "Slika",
+  "avSub": "Vidi se u zadacima, podjeli i bodovima",
+  "avUseInitial": "Inicijal",
+  "avChange": "Promijeni sliku za {name}",
   "@@locale": "bs",
   "tabLabel": "{tab, select, inicio{Danas} comidas{Obroci} compra{Kupovina} despensa{Ostava} tareas{Zadaci} other{}}",
   "country": "Država",

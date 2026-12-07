@@ -84,8 +84,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -93,9 +92,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -109,6 +106,36 @@ abstract class AppLocalizations {
     Locale('it'),
     Locale('pt'),
   ];
+
+  /// No description provided for @avTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige el dibujo de {name}'**
+  String avTitle(String name);
+
+  /// No description provided for @avPick.
+  ///
+  /// In es, this message translates to:
+  /// **'Dibujo de perfil'**
+  String get avPick;
+
+  /// No description provided for @avSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Se verá en tareas, el reparto y el marcador'**
+  String get avSub;
+
+  /// No description provided for @avUseInitial.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicial'**
+  String get avUseInitial;
+
+  /// No description provided for @avChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar el dibujo de {name}'**
+  String avChange(String name);
 
   /// Pestaña de la barra inferior
   ///

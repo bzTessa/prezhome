@@ -28,6 +28,7 @@ class HomePerson {
     required this.name,
     this.group = AgeGroup.adult,
     this.birthDate,
+    this.avatar,
   });
 
   final String? id;
@@ -39,6 +40,9 @@ class HomePerson {
 
   /// Bebé: primer día del mes en que nació. Niño: 1 de julio del año.
   final DateTime? birthDate;
+
+  /// Clave de su dibujo de perfil (ver PersonAvatars); null = su inicial.
+  final String? avatar;
 
   /// Meses cumplidos en [today]; null sin fecha.
   int? monthsOn(DateTime today) {
@@ -81,27 +85,34 @@ class HomePerson {
     };
   }
 
-  HomePerson copyWith({String? name, AgeGroup? group, DateTime? birthDate}) =>
-      HomePerson(
-        id: id,
-        name: name ?? this.name,
-        group: group ?? this.group,
-        birthDate: (group ?? this.group).asksBirth
-            ? (birthDate ?? this.birthDate)
-            : null,
-      );
+  HomePerson copyWith({
+    String? name,
+    AgeGroup? group,
+    DateTime? birthDate,
+    String? avatar,
+  }) => HomePerson(
+    id: id,
+    avatar: avatar ?? this.avatar,
+    name: name ?? this.name,
+    group: group ?? this.group,
+    birthDate: (group ?? this.group).asksBirth
+        ? (birthDate ?? this.birthDate)
+        : null,
+  );
 
   factory HomePerson.fromMap(Map<String, dynamic> m) => HomePerson(
     id: m['id'] as String?,
     name: (m['name'] as String?) ?? '',
     group: AgeGroup.byId(m['kind']) ?? AgeGroup.adult,
     birthDate: DateTime.tryParse('${m['birth_date'] ?? ''}'),
+    avatar: m['avatar'] as String?,
   );
 
   Map<String, dynamic> toJson() => {
     if (id != null) 'id': id,
     'name': name,
     'kind': group.id,
+    if (avatar != null) 'avatar': avatar,
     if (birthDate != null)
       'birth_date':
           '${birthDate!.year.toString().padLeft(4, '0')}-'
