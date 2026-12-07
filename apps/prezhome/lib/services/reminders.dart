@@ -363,6 +363,40 @@ class Reminders {
         ));
       }
     }
+    if (on.contains(HomeExtra.car)) {
+      final cars = {for (final c in await svc.cars(homeId)) c.id: c};
+      for (final c in await svc.carCare(homeId)) {
+        final car = cars[c.carId], d = c.nextDue;
+        if (car == null || d == null) continue;
+        out.add((
+          at: at(d),
+          title: appL10n.remCare(c.title, car.name),
+          body: appL10n.remCarBody,
+          kind: 'house',
+        ));
+        // La ITV y el taller hay que pedirlos con tiempo: también una
+        // semana antes.
+        if (c.kind == 'itv' || c.kind == 'service') {
+          out.add((
+            at: at(d.subtract(const Duration(days: 7))),
+            title: appL10n.remCarSoon(c.title, car.name),
+            body: appL10n.remCarSoonBody,
+            kind: 'house',
+          ));
+        }
+      }
+    }
+    if (on.contains(HomeExtra.guests)) {
+      for (final e in await svc.events(homeId)) {
+        final eve = e.onDate.subtract(const Duration(days: 1));
+        out.add((
+          at: DateTime(eve.year, eve.month, eve.day, 19),
+          title: appL10n.remGuests(e.title),
+          body: appL10n.remGuestsBody(e.people),
+          kind: 'house',
+        ));
+      }
+    }
     if (on.contains(HomeExtra.trips)) {
       final t = await svc.trip(homeId);
       if (t != null) {

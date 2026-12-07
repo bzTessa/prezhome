@@ -3,7 +3,10 @@
 enum HomeExtra {
   pets('pets'),
   bills('bills'),
-  trips('trips');
+  trips('trips'),
+  guests('guests'),
+  plants('plants'),
+  car('car');
 
   const HomeExtra(this.id);
   final String id;
@@ -263,16 +266,23 @@ class HouseDue {
     this.pet,
     this.care,
     this.bill,
+    this.car,
+    this.carCare,
+    this.event,
   });
 
-  /// 'care' (cuidado de una mascota), 'food' (se acaba su comida) o
-  /// 'renewal' (renueva un contrato).
+  /// 'care' (cuidado de una mascota), 'food' (se acaba su comida),
+  /// 'renewal' (renueva un contrato), 'car' (revisión del coche) o
+  /// 'guests' (vienen invitados).
   final String kind;
   final DateTime on;
   final String title;
   final Pet? pet;
   final PetCare? care;
   final HomeBill? bill;
+  final Car? car;
+  final CarCare? carCare;
+  final GuestEvent? event;
 
   bool overdue(DateTime today) => on.isBefore(_day(today));
 }
@@ -285,6 +295,9 @@ List<HouseDue> houseDue({
   required List<PetCare> care,
   required List<HomeBill> bills,
   required DateTime today,
+  List<Car> cars = const [],
+  List<CarCare> carCare = const [],
+  List<GuestEvent> events = const [],
   int days = 7,
 }) {
   final t = _day(today);
@@ -309,6 +322,23 @@ List<HouseDue> houseDue({
     if (r == null) continue;
     if (r.subtract(Duration(days: b.noticeDays)).isAfter(t)) continue;
     out.add(HouseDue(kind: 'renewal', on: r, title: b.company ?? '', bill: b));
+  }
+  final carById = {for (final c in cars) c.id: c};
+  for (final c in carCare) {
+    final d = c.nextDue;
+    final car = carById[c.carId];
+    if (d == null || car == null || _day(d).isAfter(until)) continue;
+    out.add(
+      HouseDue(kind: 'car', on: _day(d), title: c.title, car: car, carCare: c),
+    );
+  }
+  // Los invitados salen 3 días antes y hasta el mismo día.
+  for (final e in events) {
+    final d = _day(e.onDate);
+    if (d.isBefore(t) || d.subtract(const Duration(days: 3)).isAfter(t)) {
+      continue;
+    }
+    out.add(HouseDue(kind: 'guests', on: d, title: e.title, event: e));
   }
   out.sort((a, b) => a.on.compareTo(b.on));
   return out;
@@ -385,4 +415,286 @@ bool expiresDuringTrip(
   if (expiry == null || category == 'Congelador') return false;
   final e = _day(expiry);
   return !e.isBefore(_day(today)) && !e.isAfter(trip.until);
+}
+
+/// Una comida con invitados: sus platos van al plan ese día para [people]
+/// personas y sus tareas de antes y después a Tareas.
+class GuestEvent {
+  const GuestEvent({
+    this.id,
+    required this.homeId,
+    required this.title,
+    required this.onDate,
+    this.mealType = 'dinner',
+    this.people = 4,
+    this.recipeIds = const [],
+    this.taskIds = const [],
+    this.notes,
+  });
+
+  final String? id;
+  final String homeId;
+  final String title;
+  final DateTime onDate;
+
+  /// breakfast, lunch, dinner o snack (como el plan).
+  final String mealType;
+
+  /// Cuántos comen en total, contando a los de casa.
+  final int people;
+  final List<String> recipeIds;
+
+  /// Tareas que creó en Tareas (para quitarlas si se anula).
+  final List<String> taskIds;
+  final String? notes;
+
+  static const mealTypes = ['lunch', 'dinner', 'breakfast', 'snack'];
+
+  factory GuestEvent.fromMap(Map<String, dynamic> m) => GuestEvent(
+    id: m['id'] as String?,
+    homeId: m['home_id'] as String,
+    title: m['title'] as String? ?? '',
+    onDate: _day(_parse(m['on_date']) ?? DateTime.now()),
+    mealType: m['meal_type'] as String? ?? 'dinner',
+    people: (m['people'] as num?)?.toInt() ?? 4,
+    recipeIds: [for (final r in (m['recipe_ids'] as List? ?? const [])) '$r'],
+    taskIds: [for (final r in (m['task_ids'] as List? ?? const [])) '$r'],
+    notes: m['notes'] as String?,
+  );
+
+  Map<String, dynamic> toMap() => {
+    'home_id': homeId,
+    'title': title.trim(),
+    'on_date': _date(onDate),
+    'meal_type': mealType,
+    'people': people,
+    'recipe_ids': recipeIds,
+    'task_ids': taskIds,
+    'notes': _blank(notes),
+  };
+
+  GuestEvent copyWith({
+    String? title,
+    DateTime? onDate,
+    String? mealType,
+    int? people,
+    List<String>? recipeIds,
+    List<String>? taskIds,
+  }) => GuestEvent(
+    id: id,
+    homeId: homeId,
+    title: title ?? this.title,
+    onDate: onDate ?? this.onDate,
+    mealType: mealType ?? this.mealType,
+    people: people ?? this.people,
+    recipeIds: recipeIds ?? this.recipeIds,
+    taskIds: taskIds ?? this.taskIds,
+    notes: notes,
+  );
+
+  bool isPast(DateTime today) => onDate.isBefore(_day(today));
+
+  /// Días que faltan (0 = hoy).
+  int daysToGo(DateTime today) => onDate.difference(_day(today)).inDays;
+}
+
+/// Tareas que se pueden crear para unos invitados, y cuántos días antes
+/// (negativo) o después del día van.
+const guestTaskOffsets = {
+  'clean': -1,
+  'drinks': -1,
+  'table': 0,
+  'cook': 0,
+  'dishes': 0,
+  'leftovers': 1,
+};
+
+/// Fecha de la tarea [key] para unos invitados el día [on].
+DateTime guestTaskDate(String key, DateTime on) =>
+    _day(on).add(Duration(days: guestTaskOffsets[key] ?? 0));
+
+class Plant {
+  const Plant({
+    this.id,
+    required this.homeId,
+    required this.name,
+    this.room,
+    this.waterEveryDays,
+    this.feedEveryDays,
+    this.waterTaskId,
+    this.feedTaskId,
+    this.notes,
+  });
+
+  final String? id;
+  final String homeId;
+  final String name;
+  final String? room;
+  final int? waterEveryDays;
+  final int? feedEveryDays;
+  final String? waterTaskId;
+  final String? feedTaskId;
+  final String? notes;
+
+  factory Plant.fromMap(Map<String, dynamic> m) => Plant(
+    id: m['id'] as String?,
+    homeId: m['home_id'] as String,
+    name: m['name'] as String? ?? '',
+    room: m['room'] as String?,
+    waterEveryDays: (m['water_every_days'] as num?)?.toInt(),
+    feedEveryDays: (m['feed_every_days'] as num?)?.toInt(),
+    waterTaskId: m['water_task_id'] as String?,
+    feedTaskId: m['feed_task_id'] as String?,
+    notes: m['notes'] as String?,
+  );
+
+  Map<String, dynamic> toMap() => {
+    'home_id': homeId,
+    'name': name.trim(),
+    'room': _blank(room),
+    'water_every_days': waterEveryDays,
+    'feed_every_days': feedEveryDays,
+    'water_task_id': waterTaskId,
+    'feed_task_id': feedTaskId,
+    'notes': _blank(notes),
+  };
+}
+
+/// Plantas habituales con cada cuántos días se riegan y se abonan, para
+/// rellenar la ficha con un toque.
+const plantPresets = <String, (int water, int? feed)>{
+  'pothos': (7, 30),
+  'monstera': (7, 30),
+  'ficus': (7, 30),
+  'calathea': (5, 30),
+  'orchid': (7, 21),
+  'snake': (21, 60),
+  'succulent': (14, 60),
+  'cactus': (21, null),
+  'herbs': (2, 30),
+  'other': (7, null),
+};
+
+/// Una tarea de plantas: regar o abonar, cada [every] días, a [plants].
+class PlantTaskGroup {
+  const PlantTaskGroup(this.action, this.every, this.plants);
+
+  /// 'water' o 'feed'.
+  final String action;
+  final int every;
+  final List<Plant> plants;
+
+  /// La tarea que ya tenía alguna de sus plantas, para reutilizarla.
+  String? get taskId {
+    for (final p in plants) {
+      final id = action == 'water' ? p.waterTaskId : p.feedTaskId;
+      if (id != null) return id;
+    }
+    return null;
+  }
+}
+
+/// Las tareas que hacen falta: una por cada ritmo, con todas las plantas
+/// que lo comparten (así diez plantas no son diez tareas).
+List<PlantTaskGroup> plantTaskGroups(List<Plant> plants) {
+  final out = <PlantTaskGroup>[];
+  for (final action in ['water', 'feed']) {
+    final by = <int, List<Plant>>{};
+    for (final p in plants) {
+      final e = action == 'water' ? p.waterEveryDays : p.feedEveryDays;
+      if (e != null) by.putIfAbsent(e, () => []).add(p);
+    }
+    final keys = by.keys.toList()..sort();
+    for (final k in keys) {
+      out.add(PlantTaskGroup(action, k, by[k]!));
+    }
+  }
+  return out;
+}
+
+class Car {
+  const Car({this.id, required this.homeId, required this.name, this.plate});
+
+  final String? id;
+  final String homeId;
+  final String name;
+  final String? plate;
+
+  factory Car.fromMap(Map<String, dynamic> m) => Car(
+    id: m['id'] as String?,
+    homeId: m['home_id'] as String,
+    name: m['name'] as String? ?? '',
+    plate: m['plate'] as String?,
+  );
+
+  Map<String, dynamic> toMap() => {
+    'home_id': homeId,
+    'name': name.trim(),
+    'plate': _blank(plate)?.toUpperCase(),
+  };
+}
+
+class CarCare {
+  const CarCare({
+    this.id,
+    required this.carId,
+    required this.homeId,
+    required this.title,
+    this.kind = 'other',
+    this.everyMonths,
+    this.nextDue,
+    this.lastDone,
+    this.amount,
+  });
+
+  final String? id;
+  final String carId;
+  final String homeId;
+  final String title;
+
+  /// itv, service, tyres, tax u other.
+  final String kind;
+  final int? everyMonths;
+  final DateTime? nextDue;
+  final DateTime? lastDone;
+  final double? amount;
+
+  static const kinds = ['itv', 'service', 'tyres', 'tax', 'other'];
+
+  factory CarCare.fromMap(Map<String, dynamic> m) => CarCare(
+    id: m['id'] as String?,
+    carId: m['car_id'] as String,
+    homeId: m['home_id'] as String,
+    title: m['title'] as String? ?? '',
+    kind: m['kind'] as String? ?? 'other',
+    everyMonths: (m['every_months'] as num?)?.toInt(),
+    nextDue: _parse(m['next_due']),
+    lastDone: _parse(m['last_done']),
+    amount: (m['amount'] as num?)?.toDouble(),
+  );
+
+  Map<String, dynamic> toMap() => {
+    'car_id': carId,
+    'home_id': homeId,
+    'title': title.trim(),
+    'kind': kind,
+    'every_months': everyMonths,
+    'next_due': _date(nextDue),
+    'last_done': _date(lastDone),
+    'amount': amount,
+  };
+
+  CarCare doneOn(DateTime on) => CarCare(
+    id: id,
+    carId: carId,
+    homeId: homeId,
+    title: title,
+    kind: kind,
+    everyMonths: everyMonths,
+    amount: amount,
+    lastDone: _day(on),
+    nextDue: everyMonths == null
+        ? null
+        : addMonthsClamped(_day(on), everyMonths!),
+  );
 }

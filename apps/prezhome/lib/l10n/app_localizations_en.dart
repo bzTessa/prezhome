@@ -4537,7 +4537,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'notes': 'Notes with a reminder',
       'kitchen': 'Freezer and cooking',
       'expiry': 'Expiring products',
-      'house': 'Pets and bills',
+      'house': 'Pets, bills and more',
       'other': 'House week',
     });
     return '$_temp0';
@@ -8430,4 +8430,412 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remTripBackBody => 'Check what\'s at home and do the shopping.';
+
+  @override
+  String get xtGuests => 'Guests';
+
+  @override
+  String get xtGuestsSub => 'Menu for everyone, shopping and chores';
+
+  @override
+  String get xtPlants => 'Plants';
+
+  @override
+  String get xtPlantsSub => 'Watering and feeding in Chores';
+
+  @override
+  String get xtCar => 'Car';
+
+  @override
+  String get xtCarSub => 'MOT, service, tyres and tax';
+
+  @override
+  String carEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count years',
+      one: 'Every year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String carDeleteQ(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get carDeleteBody =>
+      'Its checks are deleted too. The insurance stays in Bills.';
+
+  @override
+  String carInsuranceRenews(String date) {
+    return 'Insurance · renews on $date';
+  }
+
+  @override
+  String carCareKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'itv': 'MOT / inspection',
+      'service': 'Service',
+      'tyres': 'Change tyres',
+      'tax': 'Road tax',
+      'other': 'Something else',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get carCareOther => 'Something else';
+
+  @override
+  String get carAdd => 'Add car';
+
+  @override
+  String get carEmptyTitle => 'Never miss the inspection';
+
+  @override
+  String get carEmptyMsg =>
+      'Add your car and we\'ll remind you about the inspection, service, tyres and tax before they\'re due.';
+
+  @override
+  String get carName => 'What you call it';
+
+  @override
+  String get carNameHint => 'The car, the van, the bike…';
+
+  @override
+  String get carPlate => 'Plate (optional)';
+
+  @override
+  String carCareAddFor(String name) {
+    return 'Something for $name';
+  }
+
+  @override
+  String get carItvHint =>
+      'Use the date on the sticker. Rules depend on the country and the car\'s age.';
+
+  @override
+  String get carCareHint =>
+      'Set when it\'s due and how often. We\'ll remind you that day and on Today.';
+
+  @override
+  String get carAmount => 'What it usually costs (€, optional)';
+
+  @override
+  String plantMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more',
+      one: 'and 1 more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plantAnd => 'and';
+
+  @override
+  String plantWaterTask(String names) {
+    return 'Water: $names';
+  }
+
+  @override
+  String plantFeedTask(String names) {
+    return 'Feed: $names';
+  }
+
+  @override
+  String plantWaterEvery(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Water every $count days',
+      one: 'Water daily',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plantFeedEvery(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Feed every $count days',
+      one: 'Feed daily',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plantEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Daily',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plantAdd => 'Add plant';
+
+  @override
+  String get plantEmptyTitle => 'No plant left thirsty';
+
+  @override
+  String get plantEmptyMsg =>
+      'Add your plants and how often they need water. Watering and feeding chores show up in Chores by themselves.';
+
+  @override
+  String get plantTasksTitle => 'In Chores';
+
+  @override
+  String get plantTasksHint =>
+      'Plants watered on the same rhythm share one chore.';
+
+  @override
+  String get plantPresetHint =>
+      'Pick the plant and we\'ll fill in its usual watering. You can change it.';
+
+  @override
+  String plantKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'pothos': 'Pothos',
+      'monstera': 'Monstera',
+      'ficus': 'Ficus',
+      'calathea': 'Calathea',
+      'orchid': 'Orchid',
+      'snake': 'Snake plant',
+      'succulent': 'Succulent',
+      'cactus': 'Cactus',
+      'herbs': 'Herbs',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get plantName => 'Name';
+
+  @override
+  String get plantRoom => 'Where it is (optional)';
+
+  @override
+  String get plantRoomHint => 'Living room, balcony…';
+
+  @override
+  String get plantWater => 'Watering';
+
+  @override
+  String get plantFeed => 'Feeding';
+
+  @override
+  String get plantNoFeed => 'No feeding';
+
+  @override
+  String get plantTaskNote =>
+      'Plants usually need less water in winter: change it whenever you like.';
+
+  @override
+  String guSavedSnack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Menu in the plan for $count',
+      one: 'Menu in the plan for 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guToShopping => 'Add what\'s missing to shopping';
+
+  @override
+  String get guNothingMissing => 'You have everything at home or on the list';
+
+  @override
+  String guAddedN(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items added to shopping',
+      one: '1 item added to shopping',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String guDeleteQ(String title) {
+    return 'Cancel “$title”?';
+  }
+
+  @override
+  String get guDeleteBody =>
+      'Its dishes leave the plan, and chores not done yet are removed.';
+
+  @override
+  String guMeal(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'Breakfast',
+      'lunch': 'Lunch',
+      'dinner': 'Dinner',
+      'snack': 'Snack',
+      'other': 'Meal',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String guPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guCancel => 'Cancel it';
+
+  @override
+  String get guNoMenu => 'No menu yet';
+
+  @override
+  String guTasksDone(int done, int total) {
+    return '$done of $total chores done';
+  }
+
+  @override
+  String get guAddMenu => 'Set the menu';
+
+  @override
+  String get guAdd => 'Guests are coming';
+
+  @override
+  String get guEmptyTitle => 'Having people over?';
+
+  @override
+  String get guEmptyMsg =>
+      'Say when and how many, pick the menu and we\'ll put it in the plan, with what\'s missing for shopping and the chores before and after.';
+
+  @override
+  String get guAddDish => 'Add a dish';
+
+  @override
+  String guDefaultTitle(String meal) {
+    return '$meal with guests';
+  }
+
+  @override
+  String guTask(String key, String event) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'clean': 'Clean up for $event',
+      'drinks': 'Buy drinks and ice for $event',
+      'table': 'Set the table for $event',
+      'cook': 'Cook for $event',
+      'dishes': 'Clear up after $event',
+      'leftovers': 'Store the leftovers from $event',
+      'other': '$event',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String guTaskChip(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'clean': 'Clean the day before',
+      'drinks': 'Drinks and ice',
+      'table': 'Set the table',
+      'cook': 'Cook',
+      'dishes': 'Clear up',
+      'leftovers': 'Store leftovers',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get guTitle => 'What it is';
+
+  @override
+  String get guTitleHint => 'Dinner with the cousins, Leo\'s birthday…';
+
+  @override
+  String get guHowMany => 'How many of you';
+
+  @override
+  String get guHowManyHint => 'Counting the household';
+
+  @override
+  String get guLess => 'One less';
+
+  @override
+  String get guMore => 'One more';
+
+  @override
+  String get guMenu => 'Menu';
+
+  @override
+  String guMenuHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Goes into that day\'s plan for $count people.',
+      one: 'Goes into that day\'s plan for 1 person.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guTasks => 'Chores';
+
+  @override
+  String get guTasksHint =>
+      'They\'re added to Chores on the right day: the day before, the day itself or the day after.';
+
+  @override
+  String xtGuestsDue(String title, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$title · $_temp0';
+  }
+
+  @override
+  String get remCarBody =>
+      'Mark it done in Car and we\'ll remind you next time.';
+
+  @override
+  String remCarSoon(String title, String car) {
+    return 'In a week: $title ($car)';
+  }
+
+  @override
+  String get remCarSoonBody => 'A good time to book it.';
+
+  @override
+  String remGuests(String title) {
+    return 'Tomorrow: $title';
+  }
+
+  @override
+  String remGuestsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'For $count. Check the menu, shopping and chores.',
+      one: 'For 1. Check the menu, shopping and chores.',
+    );
+    return '$_temp0';
+  }
 }

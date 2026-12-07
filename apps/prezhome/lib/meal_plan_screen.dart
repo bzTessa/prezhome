@@ -630,6 +630,10 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
             .gte('plan_date', trip.from.toIso8601String().split('T').first)
             .lte('plan_date', trip.until.toIso8601String().split('T').first);
       }
+      // Las comidas con invitados se quedan con sus platos y raciones.
+      try {
+        await HomeExtras(_client).refillPlan(data.homeId!, start, end);
+      } catch (_) {}
       final keptRes = await _client
           .from('meal_plan_entries')
           .select('plan_date, meal_type')
@@ -3497,6 +3501,32 @@ class _PlanData {
 /// Bottom sheet para elegir una receta del hogar: buscador por nombre o
 /// ingrediente, categorías (arranca en la del hueco, p. ej. "Desayuno") y
 /// lista con foto. Devuelve la receta elegida (Navigator.pop) o null.
+/// El buscador de recetas del plan, para elegir un plato desde otra
+/// pantalla (Invitados). Null si se cancela o se elige un preparado.
+Future<Recipe?> pickRecipe(
+  BuildContext context, {
+  required String title,
+  required List<Recipe> recipes,
+  String? mealType,
+}) async {
+  final picked = await showModalBottomSheet<Object>(
+    context: context,
+    backgroundColor: AppColors.cream,
+    isScrollControlled: true,
+    useSafeArea: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    ),
+    builder: (ctx) => _RecipePickerSheet(
+      title: title,
+      recipes: recipes,
+      mealType: mealType,
+      allowReady: false,
+    ),
+  );
+  return picked is Recipe ? picked : null;
+}
+
 class _RecipePickerSheet extends StatefulWidget {
   /// Lo que devuelve la hoja al tocar "Comprado hecho".
   static const boughtReady = 'bought_ready';
@@ -3504,10 +3534,14 @@ class _RecipePickerSheet extends StatefulWidget {
   final String title;
   final List<Recipe> recipes;
   final String? mealType;
+
+  /// Ofrece "Comprado hecho" (preparados del súper).
+  final bool allowReady;
   const _RecipePickerSheet({
     required this.title,
     required this.recipes,
     this.mealType,
+    this.allowReady = true,
   });
 
   @override
@@ -3623,25 +3657,27 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                 ),
               ),
             ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-                child: ListTile(
-                  leading: Icon(
-                    Icons.shopping_bag_outlined,
-                    color: AppColors.woodDark,
+            if (widget.allowReady)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.shopping_bag_outlined,
+                      color: AppColors.woodDark,
+                    ),
+                    title: Text(
+                      context.l.planBoughtReady,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: Text(context.l.planBoughtReadyHint),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.of(
+                      context,
+                    ).pop(_RecipePickerSheet.boughtReady),
                   ),
-                  title: Text(
-                    context.l.planBoughtReady,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                  subtitle: Text(context.l.planBoughtReadyHint),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () =>
-                      Navigator.of(context).pop(_RecipePickerSheet.boughtReady),
                 ),
               ),
-            ),
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),

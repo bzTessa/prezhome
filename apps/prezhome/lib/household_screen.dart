@@ -11,6 +11,9 @@ import 'shared_expenses_screen.dart';
 import 'daily_items_screen.dart';
 import 'home_info_screen.dart';
 import 'bills_screen.dart';
+import 'car_screen.dart';
+import 'guests_screen.dart';
+import 'plants_screen.dart';
 import 'pets_screen.dart';
 import 'away_screen.dart';
 import 'models/home_extras.dart';
@@ -873,6 +876,35 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               iconBg: AppColors.sageBg,
               iconFg: AppColors.sage,
               onTap: () => push(BillsScreen(homeId: homeId)),
+            ),
+          if (extras.contains(HomeExtra.guests))
+            SettingsRow(
+              icon: Icons.groups_outlined,
+              title: context.l.xtGuests,
+              image: 'assets/images/cat_cena.png',
+              subtitle: context.l.xtGuestsSub,
+              iconBg: AppColors.terracottaBg,
+              iconFg: AppColors.terracotta,
+              onTap: () => push(GuestsScreen(homeId: homeId)),
+            ),
+          if (extras.contains(HomeExtra.plants))
+            SettingsRow(
+              icon: Icons.local_florist_outlined,
+              title: context.l.xtPlants,
+              image: 'assets/images/est_exterior.png',
+              subtitle: context.l.xtPlantsSub,
+              iconBg: AppColors.sageBg,
+              iconFg: AppColors.sage,
+              onTap: () => push(PlantsScreen(homeId: homeId)),
+            ),
+          if (extras.contains(HomeExtra.car))
+            SettingsRow(
+              icon: Icons.directions_car_outlined,
+              title: context.l.xtCar,
+              subtitle: context.l.xtCarSub,
+              iconBg: AppColors.frostBg,
+              iconFg: AppColors.ink,
+              onTap: () => push(CarScreen(homeId: homeId)),
             ),
           _supermarketsRow(data),
           ValueListenableBuilder(

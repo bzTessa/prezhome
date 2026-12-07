@@ -129,4 +129,107 @@ void main() {
       isFalse,
     );
   });
+
+  test('plantas con el mismo ritmo comparten tarea', () {
+    const a = Plant(id: 'a', homeId: 'h', name: 'Potos', waterEveryDays: 7);
+    const b = Plant(
+      id: 'b',
+      homeId: 'h',
+      name: 'Monstera',
+      waterEveryDays: 7,
+      feedEveryDays: 30,
+      waterTaskId: 't1',
+    );
+    const c = Plant(id: 'c', homeId: 'h', name: 'Cactus', waterEveryDays: 21);
+    final g = plantTaskGroups([a, b, c]);
+    expect(
+      [for (final x in g) '${x.action}${x.every}:${x.plants.length}'],
+      ['water7:2', 'water21:1', 'feed30:1'],
+    );
+    expect(g.first.taskId, 't1');
+    expect(g[1].taskId, isNull);
+  });
+
+  test('revisión del coche: la próxima tras hacerla', () {
+    final c = CarCare(
+      carId: 'c',
+      homeId: 'h',
+      title: 'ITV',
+      kind: 'itv',
+      everyMonths: 24,
+      nextDue: DateTime(2026, 12, 1),
+      amount: 40,
+    );
+    final d = c.doneOn(DateTime(2026, 12, 3));
+    expect(d.nextDue, DateTime(2028, 12, 3));
+    expect(d.amount, 40);
+    expect(
+      CarCare(carId: 'c', homeId: 'h', title: 'X').doneOn(today).nextDue,
+      isNull,
+    );
+  });
+
+  test('coche e invitados en lo que toca de la casa', () {
+    const car = Car(id: 'c', homeId: 'h', name: 'El coche');
+    final due = houseDue(
+      pets: const [],
+      care: const [],
+      bills: const [],
+      cars: const [car],
+      carCare: [
+        CarCare(
+          carId: 'c',
+          homeId: 'h',
+          title: 'ITV',
+          nextDue: today.add(const Duration(days: 5)),
+        ),
+        CarCare(
+          carId: 'c',
+          homeId: 'h',
+          title: 'Ruedas',
+          nextDue: today.add(const Duration(days: 40)),
+        ),
+      ],
+      events: [
+        GuestEvent(
+          homeId: 'h',
+          title: 'Cena',
+          onDate: today.add(const Duration(days: 2)),
+        ),
+        GuestEvent(
+          homeId: 'h',
+          title: 'Lejos',
+          onDate: today.add(const Duration(days: 6)),
+        ),
+        GuestEvent(
+          homeId: 'h',
+          title: 'Pasada',
+          onDate: today.subtract(const Duration(days: 1)),
+        ),
+      ],
+      today: today,
+    );
+    expect([for (final d in due) d.title], ['Cena', 'ITV']);
+  });
+
+  test('invitados: fechas de sus tareas y del mapa', () {
+    final on = DateTime(2026, 12, 12);
+    expect(guestTaskDate('clean', on), DateTime(2026, 12, 11));
+    expect(guestTaskDate('table', on), on);
+    expect(guestTaskDate('leftovers', on), DateTime(2026, 12, 13));
+    final e = GuestEvent.fromMap({
+      'id': 'e',
+      'home_id': 'h',
+      'title': 'Cumple',
+      'on_date': '2026-12-12',
+      'meal_type': 'lunch',
+      'people': 9,
+      'recipe_ids': ['r1', 'r2'],
+      'task_ids': ['t1'],
+    });
+    expect(e.people, 9);
+    expect(e.recipeIds, ['r1', 'r2']);
+    expect(e.toMap()['on_date'], '2026-12-12');
+    expect(e.daysToGo(DateTime(2026, 12, 10, 18)), 2);
+  });
 }
