@@ -109,10 +109,21 @@ List<Ingredient> dailyNeeds(
 /// Lógica PURA: de [needs], lo que no llega con [pantry] (no está o se
 /// acabaría). No avisa de básicos (sal, agua…) ni de lo marcado "siempre en
 /// casa". Nombres tal cual los pide la receta.
-List<String> dailyShort(List<Ingredient> needs, List<InventoryItem> pantry) {
+List<String> dailyShort(
+  List<Ingredient> needs,
+  List<InventoryItem> pantry, {
+  String? making,
+}) {
   final out = <String>[];
   for (final n in needs) {
     if (_ignored(n.name)) continue;
+    // Lo que se reutiliza de una tanda a otra (los nódulos del kéfir, la
+    // masa madre) o se mide a cucharadas no se compra cada pocos días.
+    if (making != null && pantryNameMatches(n.name, making)) continue;
+    final unit = (n.unit ?? '').trim();
+    if (unit.isNotEmpty && measureBase(unit) == null && !isPackUnit(unit)) {
+      continue;
+    }
     if (pantry.any((p) => p.isStaple && pantryNameMatches(n.name, p.name))) {
       continue;
     }
@@ -261,7 +272,12 @@ class DailyItems {
           recipe: recipe,
           usesToDeduct: [
             for (final r in preview.rows)
-              if (r.on && r.use.used > 0) r.use,
+              // Nunca se gasta lo mismo que se está haciendo (los nódulos
+              // "de kéfir" no salen del kéfir de la nevera).
+              if (r.on &&
+                  r.use.used > 0 &&
+                  !pantryNameMatches(item.name, r.use.item.name))
+                r.use,
           ],
           client: _client,
           homeId: item.homeId,
@@ -450,7 +466,8 @@ class DailyItems {
       final seen = <String>{};
       for (final i in items) {
         final needs = dailyNeeds(i, await ingredients(i.recipeId), days: days);
-        for (final n in dailyShort(needs, pantry)) {
+        final making = i.homemade ? i.name : null;
+        for (final n in dailyShort(needs, pantry, making: making)) {
           if (seen.add(n.toLowerCase())) out.add((name: n, forItem: i.name));
         }
       }
