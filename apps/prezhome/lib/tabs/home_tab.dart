@@ -74,6 +74,7 @@ import '../utils/recipe_browse.dart' show readyToCook;
 import '../utils/ticket_date.dart';
 import '../l10n/l10n.dart';
 import '../bills_screen.dart';
+import '../away_screen.dart';
 import '../models/home_extras.dart';
 import '../pets_screen.dart';
 import '../services/home_extras.dart';
@@ -134,6 +135,9 @@ class HomeTabState extends State<HomeTab> {
   /// facturas…), solo si el hogar los tiene encendidos.
   List<HouseDue> _house = const [];
   String? _houseHomeId;
+
+  /// Viaje del modo «nos vamos» (si la casa lo usa y hay uno cerca).
+  AwayTrip? _trip;
 
   /// Lo casero de "Lo de cada día" (kéfir…), con su "Hecho".
   List<DailyToday> _daily = const [];
@@ -1056,10 +1060,15 @@ class HomeTabState extends State<HomeTab> {
                   StaggeredEntrance(index: 1, child: _warmTiles()),
                   const SizedBox(height: AppSpacing.md),
                 ],
-                if (_house.isNotEmpty && !warm) ...[
+                if ((_house.isNotEmpty || _trip != null) && !warm) ...[
                   StaggeredEntrance(
                     index: 1,
-                    child: WarmTiles(tiles: [_houseTile()]),
+                    child: WarmTiles(
+                      tiles: [
+                        if (_trip != null) _tripTile(),
+                        if (_house.isNotEmpty) _houseTile(),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.md),
                 ],
@@ -1356,6 +1365,7 @@ class HomeTabState extends State<HomeTab> {
             tone: WarmTileTone.peach,
             onTap: _openPeques,
           ),
+        if (_trip != null) _tripTile(),
         if (_house.isNotEmpty) _houseTile(),
         WarmTileData(
           label: context.l.homeTomorrow,
@@ -1861,9 +1871,16 @@ class HomeTabState extends State<HomeTab> {
     try {
       final homeId = (await _profile())?['home_id'] as String?;
       if (homeId == null) return;
-      final due = await HomeExtras(_client).due(homeId);
+      final svc = HomeExtras(_client);
+      final due = await svc.due(homeId);
+      final trip = HomeExtras.current.value.contains(HomeExtra.trips)
+          ? await svc.trip(homeId)
+          : null;
       if (!mounted) return;
       setState(() {
+        _trip = trip != null && trip.daysToGo(DateTime.now()) <= 7
+            ? trip
+            : null;
         _house = due;
         _houseHomeId = homeId;
       });
@@ -1906,6 +1923,41 @@ class HomeTabState extends State<HomeTab> {
           : 'assets/images/est_mascotas.png',
       tone: late ? WarmTileTone.terracotta : WarmTileTone.peach,
       onTap: _openHouse,
+    );
+  }
+
+  /// «Nos vamos»: cuántos días faltan (o hasta cuándo se está fuera) y
+  /// cómo va la lista para cerrar la casa.
+  WarmTileData _tripTile() {
+    final t = _trip!;
+    final l = context.l;
+    final go = t.daysToGo(DateTime.now());
+    final pets = HomeExtras.current.value.contains(HomeExtra.pets);
+    final total =
+        awayChecklistKeys.where((k) => k != 'pets' || pets).length +
+        t.custom.length;
+    return WarmTileData(
+      label: go > 1
+          ? l.awLeaveIn(go)
+          : go == 1
+          ? l.awLeaveTomorrow
+          : go == 0
+          ? l.awLeaveToday
+          : l.awAwayUntil(shortDate(context, t.until)),
+      value: go < 0
+          ? l.awPaused
+          : l.awChecklistCount(t.done.length.clamp(0, total), total),
+      number: false,
+      icon: Icons.luggage_outlined,
+      tone: WarmTileTone.frost,
+      onTap: () async {
+        final homeId = _houseHomeId;
+        if (homeId == null) return;
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => AwayScreen(homeId: homeId)),
+        );
+        if (mounted) await _loadHouse();
+      },
     );
   }
 

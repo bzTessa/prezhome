@@ -292,6 +292,7 @@ class Reminders {
       ];
     }
     var house = <Reminder>[];
+    away = null;
     if (!skip.contains('house')) {
       try {
         house = await _house(client, homeId, today);
@@ -362,12 +363,35 @@ class Reminders {
         ));
       }
     }
+    if (on.contains(HomeExtra.trips)) {
+      final t = await svc.trip(homeId);
+      if (t != null) {
+        final eve = t.from.subtract(const Duration(days: 1));
+        out.add((
+          at: DateTime(eve.year, eve.month, eve.day, 20),
+          title: appL10n.remTripTomorrow,
+          body: appL10n.remTripTomorrowBody,
+          kind: 'house',
+        ));
+        out.add((
+          at: DateTime(t.until.year, t.until.month, t.until.day, 10),
+          title: appL10n.remTripBack,
+          body: appL10n.remTripBackBody,
+          kind: 'house',
+        ));
+        away = t;
+      }
+    }
     final until = today.add(const Duration(days: _days));
     return [
       for (final r in out)
         if (r.at.isBefore(until)) r,
     ];
   }
+
+  /// Viaje en curso o próximo (lo rellena [_house]): esos días no se avisa
+  /// de cocinar, descongelar, caducidades ni racha.
+  static AwayTrip? away;
 
   /// Platos del plan que salen del congelador cada día de la semana que
   /// viene y, cocinando en lote, los días de cocina con sus raciones.
@@ -533,6 +557,17 @@ class Reminders {
       }
     }
 
+    // De viaje, solo los avisos de la casa y los apuntes.
+    final trip = away;
+    if (trip != null) {
+      out.removeWhere(
+        (r) =>
+            r.kind != 'house' &&
+            r.kind != 'notes' &&
+            r.kind != 'tasks' &&
+            trip.covers(r.at),
+      );
+    }
     return (out.where((r) => r.at.isAfter(now)).toList()
           ..sort((a, b) => a.at.compareTo(b.at)))
         .take(_max)

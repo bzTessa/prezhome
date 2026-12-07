@@ -1,4 +1,6 @@
 import 'widgets/error_view.dart';
+import 'models/home_extras.dart';
+import 'services/home_extras.dart';
 import 'dart:async';
 
 import 'package:device_calendar_plus/device_calendar_plus.dart' show Calendar;
@@ -595,6 +597,12 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       if (data.isAlternate) {
         applyLeftovers(plan, start, PlanPrefs.current.value.leftoverMeals);
       }
+      // De viaje no se come en casa: esos días se quedan sin plan.
+      AwayTrip? trip;
+      try {
+        trip = await HomeExtras(_client).trip(data.homeId!);
+      } catch (_) {}
+      if (trip != null) plan.removeWhere((d, _) => trip!.covers(d));
 
       // Borrar el plan anterior de esas fechas y guardar el nuevo.
       final end = start.add(Duration(days: days));
@@ -613,6 +621,15 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
         servingsFor: (type, d) =>
             servingsCountForMeal(data.members, type, d.weekday),
       );
+      if (trip != null) {
+        // Tampoco las comidas que se repiten.
+        await _client
+            .from('meal_plan_entries')
+            .delete()
+            .eq('home_id', data.homeId!)
+            .gte('plan_date', trip.from.toIso8601String().split('T').first)
+            .lte('plan_date', trip.until.toIso8601String().split('T').first);
+      }
       final keptRes = await _client
           .from('meal_plan_entries')
           .select('plan_date, meal_type')
@@ -696,6 +713,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       };
       for (var i = 0; i < days; i++) {
         final d = start.add(Duration(days: i));
+        if (trip?.covers(d) ?? false) continue;
         final day = d.toIso8601String().split('T').first;
         for (final t in PlanPrefs.current.value.planned(data.activeMeals)) {
           if (!filled.contains('$day|$t')) missing[t] = (missing[t] ?? 0) + 1;

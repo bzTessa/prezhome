@@ -2,7 +2,8 @@
 /// los que tiene; apagados no se ven en ningún sitio.
 enum HomeExtra {
   pets('pets'),
-  bills('bills');
+  bills('bills'),
+  trips('trips');
 
   const HomeExtra(this.id);
   final String id;
@@ -311,4 +312,77 @@ List<HouseDue> houseDue({
   }
   out.sort((a, b) => a.on.compareTo(b.on));
   return out;
+}
+
+/// Un viaje del hogar (modo «nos vamos»): del día que se va al día que se
+/// vuelve, ambos incluidos, y la lista para cerrar la casa.
+class AwayTrip {
+  const AwayTrip({
+    required this.from,
+    required this.until,
+    this.done = const {},
+    this.custom = const [],
+  });
+
+  final DateTime from;
+  final DateTime until;
+
+  /// Claves de la lista ya hechas (las fijas por nombre y las propias con
+  /// "c:" delante).
+  final Set<String> done;
+
+  /// Cosas que la casa añade a su lista.
+  final List<String> custom;
+
+  static AwayTrip? fromHome(Map<String, dynamic>? row) {
+    final f = _parse(row?['away_from']), u = _parse(row?['away_until']);
+    if (f == null || u == null) return null;
+    final c = row?['away_checklist'];
+    final m = c is Map ? c : const {};
+    return AwayTrip(
+      from: _day(f),
+      until: _day(u),
+      done: {for (final d in (m['done'] as List? ?? const [])) '$d'},
+      custom: [for (final d in (m['custom'] as List? ?? const [])) '$d'],
+    );
+  }
+
+  Map<String, dynamic> toHome() => {
+    'away_from': _date(from),
+    'away_until': _date(until),
+    'away_checklist': {'done': done.toList(), 'custom': custom},
+  };
+
+  AwayTrip copyWith({Set<String>? done, List<String>? custom}) => AwayTrip(
+    from: from,
+    until: until,
+    done: done ?? this.done,
+    custom: custom ?? this.custom,
+  );
+
+  /// Ese día la casa está fuera.
+  bool covers(DateTime d) {
+    final x = _day(d);
+    return !x.isBefore(from) && !x.isAfter(until);
+  }
+
+  bool isOver(DateTime today) => _day(today).isAfter(until);
+
+  /// Días que faltan para irse (0 = hoy; negativo si ya se fue).
+  int daysToGo(DateTime today) => from.difference(_day(today)).inDays;
+
+  int get nights => until.difference(from).inDays + 1;
+}
+
+/// Lo que caduca mientras la casa está fuera (o antes de irse): hasta el
+/// día de vuelta, sin lo que ya está en el congelador.
+bool expiresDuringTrip(
+  DateTime? expiry,
+  String? category,
+  AwayTrip trip,
+  DateTime today,
+) {
+  if (expiry == null || category == 'Congelador') return false;
+  final e = _day(expiry);
+  return !e.isBefore(_day(today)) && !e.isAfter(trip.until);
 }

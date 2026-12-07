@@ -7965,7 +7965,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get xtTile => 'Más cosas de casa';
 
   @override
-  String get xtTileSub => 'Mascotas, facturas y contratos';
+  String get xtTileSub => 'Mascotas, facturas y viajes';
 
   @override
   String get xtTileAll => 'Elige qué apartados se ven';
@@ -8316,4 +8316,126 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get remRenewalBody =>
       'Buen momento para mirar si te conviene seguir o cambiar.';
+
+  @override
+  String get xtTrips => 'Nos vamos de viaje';
+
+  @override
+  String get xtTripsSub => 'Pausa el plan y prepara la casa';
+
+  @override
+  String get awWhen => '¿Cuándo os vais?';
+
+  @override
+  String get awEmptyTitle => '¿Os vais unos días?';
+
+  @override
+  String get awEmptyMsg =>
+      'Pon las fechas: el plan no pondrá comidas esos días, te diremos qué caduca antes de volver y tendrás la lista para cerrar la casa.';
+
+  @override
+  String awLeaveIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Os vais en $count días',
+      one: 'Os vais mañana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get awLeaveTomorrow => 'Os vais mañana';
+
+  @override
+  String get awLeaveToday => 'Os vais hoy';
+
+  @override
+  String awAwayUntil(String date) {
+    return 'De viaje hasta el $date';
+  }
+
+  @override
+  String awRange(String from, String until, int nights) {
+    return 'Del $from al $until · $nights días';
+  }
+
+  @override
+  String get awWhatChanges =>
+      'Esos días el plan no pone comidas y no hay avisos de cocina ni de caducidades.';
+
+  @override
+  String get awChangeDates => 'Cambiar fechas';
+
+  @override
+  String get awCancel => 'Ya no nos vamos';
+
+  @override
+  String get awCancelQ => '¿Quitar el viaje?';
+
+  @override
+  String get awCancelBody => 'El plan vuelve a contar con esos días.';
+
+  @override
+  String get awBeforeLeaving => 'Gastar o congelar antes de iros';
+
+  @override
+  String get awNothingExpires => 'Nada caduca antes de volver.';
+
+  @override
+  String awExpiresOn(String date) {
+    return 'Caduca el $date';
+  }
+
+  @override
+  String get awToFreezer => 'Al congelador';
+
+  @override
+  String awFrozen(String name) {
+    return '$name, al congelador';
+  }
+
+  @override
+  String get awCloseHouse => 'Para cerrar la casa';
+
+  @override
+  String awChecklistCount(int done, int total) {
+    return 'Llevas $done de $total';
+  }
+
+  @override
+  String get awAddItem => 'Añadir a la lista';
+
+  @override
+  String get awPaused => 'Plan y avisos en pausa';
+
+  @override
+  String awChk(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'fridge': 'Gastar o congelar lo que caduca',
+      'trash': 'Sacar la basura',
+      'plants': 'Regar las plantas o pedir que las rieguen',
+      'pets': 'Quién cuida de las mascotas',
+      'windows': 'Cerrar ventanas y bajar persianas',
+      'plugs': 'Desenchufar lo que no haga falta',
+      'heating': 'Apagar la calefacción o el aire',
+      'water': 'Cerrar la llave del agua y del gas',
+      'keys': 'Dejar llaves a alguien de confianza',
+      'other': 'Otra cosa',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get remTripTomorrow => 'Mañana os vais';
+
+  @override
+  String get remTripTomorrowBody => 'Repasa la lista para cerrar la casa.';
+
+  @override
+  String get remTripBack => 'Hoy volvéis a casa';
+
+  @override
+  String get remTripBackBody =>
+      'Mira qué hay en casa y haz la compra de vuelta.';
 }

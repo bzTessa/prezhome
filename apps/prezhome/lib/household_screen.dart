@@ -12,6 +12,7 @@ import 'daily_items_screen.dart';
 import 'home_info_screen.dart';
 import 'bills_screen.dart';
 import 'pets_screen.dart';
+import 'away_screen.dart';
 import 'models/home_extras.dart';
 import 'services/home_extras.dart';
 import 'widgets/home_extras_sheet.dart';
@@ -853,6 +854,15 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               iconBg: AppColors.peachBg,
               iconFg: AppColors.peach,
               onTap: () => push(PetsScreen(homeId: homeId)),
+            ),
+          if (extras.contains(HomeExtra.trips))
+            SettingsRow(
+              icon: Icons.luggage_outlined,
+              title: context.l.xtTrips,
+              subtitle: context.l.xtTripsSub,
+              iconBg: AppColors.frostBg,
+              iconFg: AppColors.ink,
+              onTap: () => push(AwayScreen(homeId: homeId)),
             ),
           if (extras.contains(HomeExtra.bills))
             SettingsRow(
