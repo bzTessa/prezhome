@@ -1,5 +1,5 @@
 // Fotos de platos hechas con Gemini Image y su caché compartida
-// (bucket recipe-photos + tabla recipe_photo_cache, migración 0120).
+// (bucket recipe-photos + tabla recipe_photo_cache, migración 0121).
 // Lo usan la función recipe-photo (botón «Generar foto con IA» y búsqueda
 // normal) y scripts/pregenerate-recipe-photos.ts.
 
