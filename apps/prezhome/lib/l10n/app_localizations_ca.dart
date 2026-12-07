@@ -149,11 +149,11 @@ class AppLocalizationsCa extends AppLocalizations {
   String get onbSectionHome => 'La teva llar';
 
   @override
-  String get onbPeopleTitle => 'Quantes persones viviu?';
+  String get onbPeopleTitle => 'Qui viu a casa?';
 
   @override
   String get onbPeopleHint =>
-      'Per calcular racions, la compra i el repartiment de tasques.';
+      'També qui no farà servir l\'app. Així surten les racions, les tasques i l\'espai dels petits.';
 
   @override
   String get onbSectionGoals => 'El que t’ocupa';
@@ -7461,4 +7461,94 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get phMore => '10 g més';
+
+  @override
+  String get onbMe => 'Tu';
+
+  @override
+  String onbMeNamed(String name) {
+    return '$name (tu)';
+  }
+
+  @override
+  String get onbMeHint => 'Toca per posar el teu nom';
+
+  @override
+  String get onbAddPerson => 'Afegir algú';
+
+  @override
+  String get onbPersonName => 'Nom';
+
+  @override
+  String get onbYourName => 'El teu nom';
+
+  @override
+  String get onbRemovePerson => 'Treure';
+
+  @override
+  String get onbBornIn => 'Quan va néixer?';
+
+  @override
+  String ageGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Nadó (menys de 3 anys)',
+      'child': 'Nen o nena (3 a 12)',
+      'teen': 'Adolescent',
+      'other': 'Adult',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ageGroupShort(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Nadó',
+      'child': 'Nen o nena',
+      'teen': 'Adolescent',
+      'other': 'Adult',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ageMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mesos',
+      one: '1 mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ageYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anys',
+      one: '1 any',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onbYou => 'Tu';
+
+  @override
+  String get onbNewPerson => 'Algú més a casa';
+
+  @override
+  String get onbAgeTitle => 'Edat';
+
+  @override
+  String ageGroupRange(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Fins a 3 anys',
+      'child': 'De 3 a 12',
+      'teen': 'De 12 a 17',
+      'other': '18 o més',
+    });
+    return '$_temp0';
+  }
 }

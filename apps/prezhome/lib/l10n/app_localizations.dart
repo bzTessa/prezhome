@@ -350,13 +350,13 @@ abstract class AppLocalizations {
   /// No description provided for @onbPeopleTitle.
   ///
   /// In es, this message translates to:
-  /// **'¿Cuántas personas vivís?'**
+  /// **'¿Quién vive en casa?'**
   String get onbPeopleTitle;
 
   /// No description provided for @onbPeopleHint.
   ///
   /// In es, this message translates to:
-  /// **'Para calcular raciones, la compra y el reparto de tareas.'**
+  /// **'También quien no vaya a usar la app. Así salen las raciones, el reparto de tareas y lo de los peques.'**
   String get onbPeopleHint;
 
   /// No description provided for @onbSectionGoals.
@@ -11384,6 +11384,102 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'10 g más'**
   String get phMore;
+
+  /// No description provided for @onbMe.
+  ///
+  /// In es, this message translates to:
+  /// **'Tú'**
+  String get onbMe;
+
+  /// No description provided for @onbMeNamed.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} (tú)'**
+  String onbMeNamed(String name);
+
+  /// No description provided for @onbMeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para poner tu nombre'**
+  String get onbMeHint;
+
+  /// No description provided for @onbAddPerson.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir a alguien'**
+  String get onbAddPerson;
+
+  /// No description provided for @onbPersonName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get onbPersonName;
+
+  /// No description provided for @onbYourName.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu nombre'**
+  String get onbYourName;
+
+  /// No description provided for @onbRemovePerson.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get onbRemovePerson;
+
+  /// No description provided for @onbBornIn.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuándo nació?'**
+  String get onbBornIn;
+
+  /// No description provided for @ageGroup.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, baby{Bebé (menos de 3 años)} child{Niño o niña (3 a 12)} teen{Adolescente} other{Adulto}}'**
+  String ageGroup(String group);
+
+  /// No description provided for @ageGroupShort.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, baby{Bebé} child{Niño o niña} teen{Adolescente} other{Adulto}}'**
+  String ageGroupShort(String group);
+
+  /// No description provided for @ageMonths.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 mes} other{{count} meses}}'**
+  String ageMonths(int count);
+
+  /// No description provided for @ageYears.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 año} other{{count} años}}'**
+  String ageYears(int count);
+
+  /// No description provided for @onbYou.
+  ///
+  /// In es, this message translates to:
+  /// **'Tú'**
+  String get onbYou;
+
+  /// No description provided for @onbNewPerson.
+  ///
+  /// In es, this message translates to:
+  /// **'Alguien más en casa'**
+  String get onbNewPerson;
+
+  /// No description provided for @onbAgeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Edad'**
+  String get onbAgeTitle;
+
+  /// No description provided for @ageGroupRange.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, baby{Hasta 3 años} child{De 3 a 12} teen{De 12 a 17} other{18 o más}}'**
+  String ageGroupRange(String group);
 }
 
 class _AppLocalizationsDelegate

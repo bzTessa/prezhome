@@ -25,6 +25,7 @@ import '../models/meal_plan_entry.dart';
 import '../models/recipe.dart';
 import '../models/nutrition_profile.dart';
 import '../models/task.dart';
+import '../services/home_people.dart';
 import '../services/home_food_restrictions.dart';
 import '../services/home_screen_widget.dart';
 import '../services/week_summary.dart';
@@ -486,10 +487,15 @@ class HomeTabState extends State<HomeTab> {
           .from('profiles')
           .select('id')
           .eq('home_id', homeId);
+      final today = DateTime.now();
+      final kids = await HomePeople(_client).loadPeople(homeId);
+      final size =
+          (people as List).length +
+          kids.fold<double>(0, (t, p) => t + p.portionOn(today));
       if (!mounted) return;
       setState(() {
         _suggestion = ready.isEmpty ? null : ready.first;
-        _householdSize = (people as List).length.clamp(1, 12);
+        _householdSize = size.ceil().clamp(1, 12);
       });
     } catch (e) {
       debugPrint('HomeTab._loadSuggestion error: $e');
