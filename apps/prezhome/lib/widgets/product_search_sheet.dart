@@ -185,23 +185,7 @@ class _ProductSearchSheetState extends State<ProductSearchSheet> {
                           return ChoiceChip(
                             label: Text(label),
                             selected: selected,
-                            showCheckmark: false,
                             visualDensity: VisualDensity.compact,
-                            selectedColor: AppColors.terracottaBg,
-                            backgroundColor: AppColors.card,
-                            side: BorderSide(
-                              color: selected
-                                  ? AppColors.terracotta.withValues(alpha: 0.4)
-                                  : AppColors.cardEdge,
-                            ),
-                            labelStyle: AppTextStyles.label.copyWith(
-                              color: selected
-                                  ? AppColors.terracottaText
-                                  : AppColors.inkMuted,
-                              fontWeight: selected
-                                  ? FontWeight.w800
-                                  : FontWeight.w600,
-                            ),
                             onSelected: (_) {
                               if (_selectedStore == key) return;
                               setState(() => _selectedStore = key);

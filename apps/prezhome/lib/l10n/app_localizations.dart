@@ -113,6 +113,12 @@ abstract class AppLocalizations {
   /// **'Elige el dibujo de {name}'**
   String avTitle(String name);
 
+  /// No description provided for @avPick.
+  ///
+  /// In es, this message translates to:
+  /// **'Dibujo de perfil'**
+  String get avPick;
+
   /// No description provided for @avSub.
   ///
   /// In es, this message translates to:
@@ -374,13 +380,13 @@ abstract class AppLocalizations {
   /// No description provided for @onbPeopleTitle.
   ///
   /// In es, this message translates to:
-  /// **'¿Cuántas personas vivís?'**
+  /// **'¿Quién vive en casa?'**
   String get onbPeopleTitle;
 
   /// No description provided for @onbPeopleHint.
   ///
   /// In es, this message translates to:
-  /// **'Para calcular raciones, la compra y el reparto de tareas.'**
+  /// **'También quien no vaya a usar la app. Así salen las raciones, el reparto de tareas y lo de los peques.'**
   String get onbPeopleHint;
 
   /// No description provided for @onbSectionGoals.
@@ -7196,8 +7202,8 @@ abstract class AppLocalizations {
   /// No description provided for @listAnd.
   ///
   /// In es, this message translates to:
-  /// **'{items} y {last}'**
-  String listAnd(String items, String last);
+  /// **'{head} y {last}'**
+  String listAnd(String head, String last);
 
   /// No description provided for @listMore.
   ///
@@ -8257,7 +8263,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbSummaryTitle.
   ///
   /// In es, this message translates to:
-  /// **'Así queda tu hogar'**
+  /// **'Así queda tu casa'**
   String get onbSummaryTitle;
 
   /// No description provided for @recFilterReady.
@@ -11330,6 +11336,426 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{1 producto guardado en casa} other{{count} productos guardados en casa}}'**
   String ppAdded(int count);
+
+  /// No description provided for @bwMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana equilibrada con IA'**
+  String get bwMenu;
+
+  /// No description provided for @bwTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana equilibrada'**
+  String get bwTitle;
+
+  /// No description provided for @bwExplain.
+  ///
+  /// In es, this message translates to:
+  /// **'Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso de IA del mes.'**
+  String get bwExplain;
+
+  /// No description provided for @bwGo.
+  ///
+  /// In es, this message translates to:
+  /// **'Prepárala'**
+  String get bwGo;
+
+  /// No description provided for @bwWorking.
+  ///
+  /// In es, this message translates to:
+  /// **'Preparando una semana equilibrada… tarda hasta un minuto.'**
+  String get bwWorking;
+
+  /// No description provided for @bwDoneTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 comida en tu semana} other{{count} comidas en tu semana}}'**
+  String bwDoneTitle(int count);
+
+  /// No description provided for @bwDoneHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Son recetas nuevas: no salen en Recetas hasta que las guardes desde la propia receta. Cambia a mano la comida que quieras.'**
+  String get bwDoneHint;
+
+  /// No description provided for @bwTrialHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Receta nueva de tu semana equilibrada. ¿Te la quedas?'**
+  String get bwTrialHint;
+
+  /// No description provided for @bwKeep.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get bwKeep;
+
+  /// No description provided for @bwKept.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardada en tus recetas'**
+  String get bwKept;
+
+  /// No description provided for @phEditFood.
+  ///
+  /// In es, this message translates to:
+  /// **'Corregir alimento'**
+  String get phEditFood;
+
+  /// No description provided for @phLess.
+  ///
+  /// In es, this message translates to:
+  /// **'10 g menos'**
+  String get phLess;
+
+  /// No description provided for @phMore.
+  ///
+  /// In es, this message translates to:
+  /// **'10 g más'**
+  String get phMore;
+
+  /// No description provided for @onbMe.
+  ///
+  /// In es, this message translates to:
+  /// **'Tú'**
+  String get onbMe;
+
+  /// No description provided for @onbMeNamed.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} (tú)'**
+  String onbMeNamed(String name);
+
+  /// No description provided for @onbMeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para poner tu nombre'**
+  String get onbMeHint;
+
+  /// No description provided for @onbAddPerson.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir a alguien'**
+  String get onbAddPerson;
+
+  /// No description provided for @onbPersonName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get onbPersonName;
+
+  /// No description provided for @onbYourName.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu nombre'**
+  String get onbYourName;
+
+  /// No description provided for @onbRemovePerson.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get onbRemovePerson;
+
+  /// No description provided for @onbBornIn.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuándo nació?'**
+  String get onbBornIn;
+
+  /// No description provided for @ageGroup.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, baby{Bebé (menos de 3 años)} child{Niño o niña (3 a 12)} teen{Adolescente} other{Adulto}}'**
+  String ageGroup(String group);
+
+  /// No description provided for @ageGroupShort.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, baby{Bebé} child{Niño o niña} teen{Adolescente} other{Adulto}}'**
+  String ageGroupShort(String group);
+
+  /// No description provided for @ageMonths.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 mes} other{{count} meses}}'**
+  String ageMonths(int count);
+
+  /// No description provided for @ageYears.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 año} other{{count} años}}'**
+  String ageYears(int count);
+
+  /// No description provided for @onbYou.
+  ///
+  /// In es, this message translates to:
+  /// **'Tú'**
+  String get onbYou;
+
+  /// No description provided for @onbNewPerson.
+  ///
+  /// In es, this message translates to:
+  /// **'Alguien más en casa'**
+  String get onbNewPerson;
+
+  /// No description provided for @onbAgeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Edad'**
+  String get onbAgeTitle;
+
+  /// No description provided for @ageGroupRange.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, baby{Hasta 3 años} child{De 3 a 12} teen{De 12 a 17} other{18 o más}}'**
+  String ageGroupRange(String group);
+
+  /// No description provided for @onbCookTimeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre semana, para cocinar tenéis'**
+  String get onbCookTimeTitle;
+
+  /// No description provided for @onbAppliancesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'En la cocina hay'**
+  String get onbAppliancesTitle;
+
+  /// No description provided for @onbSummaryEditHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca cualquier línea para cambiarla.'**
+  String get onbSummaryEditHint;
+
+  /// No description provided for @onbSumGoalsNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Un poco de todo'**
+  String get onbSumGoalsNone;
+
+  /// No description provided for @onbSumGoalsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que quieres quitarte de la cabeza'**
+  String get onbSumGoalsSub;
+
+  /// No description provided for @onbSumBasicKitchen.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuego y olla'**
+  String get onbSumBasicKitchen;
+
+  /// No description provided for @onbSumFoodSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que no se come en casa'**
+  String get onbSumFoodSub;
+
+  /// No description provided for @onbSumNoStores.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin súper elegido'**
+  String get onbSumNoStores;
+
+  /// No description provided for @fsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Primeros pasos'**
+  String get fsTitle;
+
+  /// No description provided for @fsSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo justo para que la app te sirva desde hoy.'**
+  String get fsSubtitle;
+
+  /// No description provided for @fsProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'{done} de {total}'**
+  String fsProgress(int done, int total);
+
+  /// No description provided for @fsHide.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar'**
+  String get fsHide;
+
+  /// No description provided for @fsPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Mira tu semana de comidas'**
+  String get fsPlan;
+
+  /// No description provided for @fsPlanSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambia lo que no te apetezca.'**
+  String get fsPlanSub;
+
+  /// No description provided for @fsList.
+  ///
+  /// In es, this message translates to:
+  /// **'Repasa la lista de la compra'**
+  String get fsList;
+
+  /// No description provided for @fsListSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Sale sola del plan. Quita lo que ya tengas.'**
+  String get fsListSub;
+
+  /// No description provided for @fsPantry.
+  ///
+  /// In es, this message translates to:
+  /// **'Mira qué tienes en casa'**
+  String get fsPantry;
+
+  /// No description provided for @fsPantrySub.
+  ///
+  /// In es, this message translates to:
+  /// **'Apunta lo que hay y no lo comprarás dos veces.'**
+  String get fsPantrySub;
+
+  /// No description provided for @fsInvite.
+  ///
+  /// In es, this message translates to:
+  /// **'Invita a quien vive contigo'**
+  String get fsInvite;
+
+  /// No description provided for @fsInviteSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartiréis plan, lista y tareas.'**
+  String get fsInviteSub;
+
+  /// No description provided for @hintComidas.
+  ///
+  /// In es, this message translates to:
+  /// **'Aquí está tu semana. Toca una comida para cambiarla o ver la receta.'**
+  String get hintComidas;
+
+  /// No description provided for @hintCompra.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que tachas va al carrito. Al volver, «Guardar en casa» y pasa a En casa.'**
+  String get hintCompra;
+
+  /// No description provided for @hintTareas.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca una tarea para marcarla hecha. Las que se repiten vuelven solas.'**
+  String get hintTareas;
+
+  /// No description provided for @hintOk.
+  ///
+  /// In es, this message translates to:
+  /// **'Entendido'**
+  String get hintOk;
+
+  /// No description provided for @pqTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Peques'**
+  String get pqTitle;
+
+  /// No description provided for @pqAgeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ojo a su edad'**
+  String get pqAgeTitle;
+
+  /// No description provided for @pqDoctor.
+  ///
+  /// In es, this message translates to:
+  /// **'Guía general basada en la AEP y la AESAN. Ante cualquier duda, pregunta a su pediatra.'**
+  String get pqDoctor;
+
+  /// No description provided for @pqRule.
+  ///
+  /// In es, this message translates to:
+  /// **'{rule, select, milkOnly{Hasta los 6 meses, solo leche (materna o de fórmula). Su pediatra te dirá cuándo empezar con lo demás.} honey{Nada de miel antes del año.} saltSugar{Sin sal ni azúcar añadidos hasta el año.} cowMilk{La leche de vaca, todavía no como bebida (hasta el año).} leafy{Ni espinacas ni acelgas antes del año.} bigFish{Nada de pez espada, tiburón, atún rojo ni lucio hasta los 3 años.} bigFishLimit{Pez espada, tiburón, atún rojo o lucio: como mucho 50 g a la semana hasta los 12 años.} nuts{Frutos secos solo molidos o en crema, nunca enteros, hasta los 5 años.} other{Uvas, tomates cherry y aceitunas, siempre cortados en cuartos a lo largo.}}'**
+  String pqRule(String rule);
+
+  /// No description provided for @pqFoodsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Alimentos nuevos'**
+  String get pqFoodsTitle;
+
+  /// No description provided for @pqTriedCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} de {total} probados'**
+  String pqTriedCount(int n, int total);
+
+  /// No description provided for @pqFoodsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca lo que ya ha probado y verás de un vistazo lo que falta.'**
+  String get pqFoodsHint;
+
+  /// No description provided for @pqFoodGroup.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, allergen{Alérgenos} veg{Verduras} fruit{Frutas} other{Y además}}'**
+  String pqFoodGroup(String group);
+
+  /// No description provided for @pqAllergenHint.
+  ///
+  /// In es, this message translates to:
+  /// **'De uno en uno, con unos días entre uno nuevo y el siguiente.'**
+  String get pqAllergenHint;
+
+  /// No description provided for @pqFood.
+  ///
+  /// In es, this message translates to:
+  /// **'{food, select, egg{Huevo} fish{Pescado blanco} gluten{Gluten (pan, pasta)} dairy{Yogur natural} peanut{Crema de cacahuete} nuts{Frutos secos molidos} soy{Soja} sesame{Sésamo (tahini)} zucchini{Calabacín} carrot{Zanahoria} pumpkin{Calabaza} broccoli{Brócoli} potato{Patata} greenBeans{Judías verdes} banana{Plátano} pear{Pera} apple{Manzana} avocado{Aguacate} orange{Naranja} strawberry{Fresas} chicken{Pollo} beef{Ternera} lentils{Lentejas} chickpeas{Garbanzos} rice{Arroz} other{Avena}}'**
+  String pqFood(String food);
+
+  /// No description provided for @pqBabyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo del bebé'**
+  String get pqBabyTitle;
+
+  /// No description provided for @pqBabyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que se acaba sin avisar. Un toque y va a la lista.'**
+  String get pqBabyHint;
+
+  /// No description provided for @pqBabyItem.
+  ///
+  /// In es, this message translates to:
+  /// **'{item, select, diapers{Pañales} wipes{Toallitas} formula{Leche de fórmula} other{Crema del pañal}}'**
+  String pqBabyItem(String item);
+
+  /// No description provided for @pqAddToList.
+  ///
+  /// In es, this message translates to:
+  /// **'A la lista'**
+  String get pqAddToList;
+
+  /// No description provided for @pqInList.
+  ///
+  /// In es, this message translates to:
+  /// **'En la lista'**
+  String get pqInList;
+
+  /// No description provided for @pqAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'{name}, a la lista'**
+  String pqAdded(String name);
+
+  /// No description provided for @pqOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir Peques'**
+  String get pqOpen;
 }
 
 class _AppLocalizationsDelegate

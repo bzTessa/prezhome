@@ -8,6 +8,7 @@ import 'widgets/tactile_button.dart';
 import 'services/native_google_sign_in.dart';
 import 'utils/friendly_error.dart';
 import 'l10n/l10n.dart';
+import 'theme/soft_input_border.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, this.startInSignUp = false});
@@ -151,15 +152,15 @@ class _LoginScreenState extends State<LoginScreen> {
     filled: true,
     fillColor: AppColors.card,
     suffixIcon: suffixIcon,
-    enabledBorder: OutlineInputBorder(
+    enabledBorder: SoftInputBorder(
       borderRadius: AppRadius.mdRadius,
       borderSide: BorderSide(color: AppColors.wood),
     ),
-    focusedBorder: OutlineInputBorder(
+    focusedBorder: SoftInputBorder(
       borderRadius: AppRadius.mdRadius,
       borderSide: BorderSide(color: AppColors.woodDark, width: 2),
     ),
-    border: OutlineInputBorder(
+    border: SoftInputBorder(
       borderRadius: AppRadius.mdRadius,
       borderSide: BorderSide(color: AppColors.wood),
     ),
@@ -292,16 +293,18 @@ class _LoginScreenState extends State<LoginScreen> {
                             return null;
                           },
                         ),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton(
-                            onPressed: _resetPassword,
-                            child: Text(
-                              context.l.loginForgot,
-                              style: AppTextStyles.labelMuted,
+                        // Al crear la cuenta no hay contraseña que olvidar.
+                        if (_isLoginMode)
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton(
+                              onPressed: _resetPassword,
+                              child: Text(
+                                context.l.loginForgot,
+                                style: AppTextStyles.labelMuted,
+                              ),
                             ),
                           ),
-                        ),
                         const SizedBox(height: 8),
                         SizedBox(
                           width: double.infinity,

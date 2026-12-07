@@ -14,6 +14,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get avPick => 'Bild';
+
+  @override
   String get avSub => 'Erscheint bei Aufgaben, Aufteilung und Punktestand';
 
   @override
@@ -164,11 +167,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onbSectionHome => 'Dein Zuhause';
 
   @override
-  String get onbPeopleTitle => 'Wie viele Personen wohnen bei euch?';
+  String get onbPeopleTitle => 'Wer wohnt bei euch?';
 
   @override
   String get onbPeopleHint =>
-      'Für Portionen, Einkauf und die Aufteilung der Aufgaben.';
+      'Auch wer die App nicht nutzt. Daraus ergeben sich Portionen, Aufgaben und der Kinderbereich.';
 
   @override
   String get onbSectionGoals => 'Was dich beschäftigt';
@@ -4604,8 +4607,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Trag ein, was du gegessen hast, oder hake vor dem Schlafen eine Aufgabe ab.';
 
   @override
-  String listAnd(String items, String last) {
-    return '$items und $last';
+  String listAnd(String head, String last) {
+    return '$head und $last';
   }
 
   @override
@@ -5391,7 +5394,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onbPickCountry => 'Wähle dein Land';
 
   @override
-  String get onbSummaryTitle => 'So richten wir dein Zuhause ein';
+  String get onbSummaryTitle => 'So sieht euer Zuhause aus';
 
   @override
   String get recFilterReady => 'Mit dem, was ich habe';
@@ -7422,4 +7425,344 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bwMenu => 'Ausgewogene Woche mit KI';
+
+  @override
+  String get bwTitle => 'Ausgewogene Woche';
+
+  @override
+  String get bwExplain =>
+      'Ich plane diese Woche mit neuen Rezepten für die Menschen im Haushalt: Alter, Ziel, Kalorien, Allergien und Abneigungen. Hülsenfrüchte, Fisch und Eier verteilt, jeden Tag Gemüse.\n\nErsetzt die Mahlzeiten dieser Woche (wiederkehrende bleiben) und erstellt die Einkaufsliste neu. Verbraucht 1 KI-Nutzung dieses Monats.';
+
+  @override
+  String get bwGo => 'Planen';
+
+  @override
+  String get bwWorking =>
+      'Plane eine ausgewogene Woche… dauert bis zu einer Minute.';
+
+  @override
+  String bwDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mahlzeiten in deiner Woche',
+      one: '1 Mahlzeit in deiner Woche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bwDoneHint =>
+      'Das sind neue Rezepte: Sie erscheinen erst in Rezepte, wenn du sie im Rezept behältst. Ändere jede Mahlzeit von Hand.';
+
+  @override
+  String get bwTrialHint =>
+      'Neues Rezept aus deiner ausgewogenen Woche. Behalten?';
+
+  @override
+  String get bwKeep => 'Behalten';
+
+  @override
+  String get bwKept => 'In deinen Rezepten gespeichert';
+
+  @override
+  String get phEditFood => 'Lebensmittel korrigieren';
+
+  @override
+  String get phLess => '10 g weniger';
+
+  @override
+  String get phMore => '10 g mehr';
+
+  @override
+  String get onbMe => 'Du';
+
+  @override
+  String onbMeNamed(String name) {
+    return '$name (du)';
+  }
+
+  @override
+  String get onbMeHint => 'Tippe, um deinen Namen einzugeben';
+
+  @override
+  String get onbAddPerson => 'Jemanden hinzufügen';
+
+  @override
+  String get onbPersonName => 'Name';
+
+  @override
+  String get onbYourName => 'Dein Name';
+
+  @override
+  String get onbRemovePerson => 'Entfernen';
+
+  @override
+  String get onbBornIn => 'Wann geboren?';
+
+  @override
+  String ageGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Baby (unter 3)',
+      'child': 'Kind (3 bis 12)',
+      'teen': 'Jugendliche(r)',
+      'other': 'Erwachsen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ageGroupShort(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Baby',
+      'child': 'Kind',
+      'teen': 'Jugendliche(r)',
+      'other': 'Erwachsen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ageMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Monate',
+      one: '1 Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ageYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Jahre',
+      one: '1 Jahr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onbYou => 'Du';
+
+  @override
+  String get onbNewPerson => 'Noch jemand im Haushalt';
+
+  @override
+  String get onbAgeTitle => 'Alter';
+
+  @override
+  String ageGroupRange(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Unter 3',
+      'child': '3 bis 12',
+      'teen': '12 bis 17',
+      'other': 'Ab 18',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get onbCookTimeTitle => 'Unter der Woche habt ihr zum Kochen';
+
+  @override
+  String get onbAppliancesTitle => 'In der Küche gibt es';
+
+  @override
+  String get onbSummaryEditHint => 'Tippe auf eine Zeile, um sie zu ändern.';
+
+  @override
+  String get onbSumGoalsNone => 'Von allem etwas';
+
+  @override
+  String get onbSumGoalsSub => 'Was du aus dem Kopf haben willst';
+
+  @override
+  String get onbSumBasicKitchen => 'Herd und Topf';
+
+  @override
+  String get onbSumFoodSub => 'Was zu Hause nicht gegessen wird';
+
+  @override
+  String get onbSumNoStores => 'Kein Supermarkt gewählt';
+
+  @override
+  String get fsTitle => 'Erste Schritte';
+
+  @override
+  String get fsSubtitle => 'Gerade genug, damit dir die App ab heute hilft.';
+
+  @override
+  String fsProgress(int done, int total) {
+    return '$done von $total';
+  }
+
+  @override
+  String get fsHide => 'Ausblenden';
+
+  @override
+  String get fsPlan => 'Sieh dir deine Essenswoche an';
+
+  @override
+  String get fsPlanSub => 'Tausche, worauf du keine Lust hast.';
+
+  @override
+  String get fsList => 'Prüfe die Einkaufsliste';
+
+  @override
+  String get fsListSub =>
+      'Sie entsteht aus dem Plan. Streiche, was du schon hast.';
+
+  @override
+  String get fsPantry => 'Schau, was du zu Hause hast';
+
+  @override
+  String get fsPantrySub =>
+      'Trag ein, was da ist, dann kaufst du nichts doppelt.';
+
+  @override
+  String get fsInvite => 'Lade deine Mitbewohner ein';
+
+  @override
+  String get fsInviteSub => 'Ihr teilt Plan, Liste und Aufgaben.';
+
+  @override
+  String get hintComidas =>
+      'Hier ist deine Woche. Tippe auf ein Essen, um es zu tauschen oder das Rezept zu sehen.';
+
+  @override
+  String get hintCompra =>
+      'Abgehaktes kommt in den Wagen. Zu Hause „Zuhause speichern“ tippen, dann steht es unter Zuhause.';
+
+  @override
+  String get hintTareas =>
+      'Tippe auf eine Aufgabe, um sie abzuhaken. Wiederkehrende kommen von selbst zurück.';
+
+  @override
+  String get hintOk => 'Verstanden';
+
+  @override
+  String get pqTitle => 'Kleine';
+
+  @override
+  String get pqAgeTitle => 'Achtung in diesem Alter';
+
+  @override
+  String get pqDoctor =>
+      'Allgemeiner Leitfaden nach AEP und AESAN. Frag im Zweifel die Kinderärztin oder den Kinderarzt.';
+
+  @override
+  String pqRule(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'milkOnly':
+          'Bis 6 Monate nur Milch (Mutter- oder Pre-Milch). Wann es mit Beikost losgeht, sagt dir die Kinderarztpraxis.',
+      'honey': 'Kein Honig vor dem 1. Geburtstag.',
+      'saltSugar': 'Kein zugesetztes Salz oder Zucker vor dem 1. Geburtstag.',
+      'cowMilk': 'Kuhmilch noch nicht als Getränk (bis zum 1. Geburtstag).',
+      'leafy': 'Kein Spinat und kein Mangold vor dem 1. Geburtstag.',
+      'bigFish': 'Kein Schwertfisch, Hai, Roter Thun oder Hecht bis 3 Jahre.',
+      'bigFishLimit':
+          'Schwertfisch, Hai, Roter Thun oder Hecht: höchstens 50 g pro Woche bis 12 Jahre.',
+      'nuts': 'Nüsse nur gemahlen oder als Mus, nie ganz, bis 5 Jahre.',
+      'other': 'Trauben, Kirschtomaten und Oliven immer längs geviertelt.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqFoodsTitle => 'Neue Lebensmittel';
+
+  @override
+  String pqTriedCount(int n, int total) {
+    return '$n von $total probiert';
+  }
+
+  @override
+  String get pqFoodsHint =>
+      'Tippe an, was schon probiert wurde, dann siehst du sofort, was fehlt.';
+
+  @override
+  String pqFoodGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'allergen': 'Allergene',
+      'veg': 'Gemüse',
+      'fruit': 'Obst',
+      'other': 'Und außerdem',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqAllergenHint =>
+      'Einzeln, mit ein paar Tagen Abstand zwischen neuen.';
+
+  @override
+  String pqFood(String food) {
+    String _temp0 = intl.Intl.selectLogic(food, {
+      'egg': 'Ei',
+      'fish': 'Weißfisch',
+      'gluten': 'Gluten (Brot, Nudeln)',
+      'dairy': 'Naturjoghurt',
+      'peanut': 'Erdnussmus',
+      'nuts': 'Gemahlene Nüsse',
+      'soy': 'Soja',
+      'sesame': 'Sesam (Tahini)',
+      'zucchini': 'Zucchini',
+      'carrot': 'Karotte',
+      'pumpkin': 'Kürbis',
+      'broccoli': 'Brokkoli',
+      'potato': 'Kartoffel',
+      'greenBeans': 'Grüne Bohnen',
+      'banana': 'Banane',
+      'pear': 'Birne',
+      'apple': 'Apfel',
+      'avocado': 'Avocado',
+      'orange': 'Orange',
+      'strawberry': 'Erdbeeren',
+      'chicken': 'Hähnchen',
+      'beef': 'Rind',
+      'lentils': 'Linsen',
+      'chickpeas': 'Kichererbsen',
+      'rice': 'Reis',
+      'other': 'Hafer',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqBabyTitle => 'Babysachen';
+
+  @override
+  String get pqBabyHint =>
+      'Was plötzlich ausgeht. Ein Tipp und es steht auf der Liste.';
+
+  @override
+  String pqBabyItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'diapers': 'Windeln',
+      'wipes': 'Feuchttücher',
+      'formula': 'Säuglingsmilch',
+      'other': 'Wundschutzcreme',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqAddToList => 'Auf die Liste';
+
+  @override
+  String get pqInList => 'Auf der Liste';
+
+  @override
+  String pqAdded(String name) {
+    return '$name steht auf der Liste';
+  }
+
+  @override
+  String get pqOpen => 'Kleine öffnen';
 }

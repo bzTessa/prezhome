@@ -27,8 +27,16 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     await _tapText(tester, 'Comenzar');
-    expect(find.text('¿Cuántas personas vivís?'), findsOneWidget);
-    expect(find.text('2 personas'), findsOneWidget);
+    expect(find.text('¿Quién vive en casa?'), findsOneWidget);
+    expect(find.text('Tú'), findsOneWidget);
+    // Añade a una niña con su año de nacimiento.
+    await _tapText(tester, 'Añadir a alguien');
+    await tester.enterText(find.byType(TextField), 'Ana');
+    await tester.pump();
+    await _tapText(tester, 'Niño o niña');
+    await _tapText(tester, 'Guardar');
+    expect(find.text('Ana'), findsOneWidget);
+    expect(find.text('Niño o niña · 6 años'), findsOneWidget);
     await _tapText(tester, 'Continuar');
 
     expect(find.text('¿Qué quieres quitarte de la cabeza?'), findsOneWidget);
@@ -58,8 +66,8 @@ void main() {
     await _tapText(tester, 'Ver mi hogar');
 
     expect(find.text('Tu perfil de hogar'), findsOneWidget);
-    expect(find.text('El dúo'), findsOneWidget);
-    expect(find.text('Así queda tu hogar'), findsOneWidget);
+    expect(find.text('La familia'), findsOneWidget);
+    expect(find.text('Así queda tu casa'), findsOneWidget);
     expect(find.text('2 personas'), findsOneWidget);
     expect(find.text('Mercadona'), findsOneWidget);
     expect(
@@ -86,8 +94,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     await _tapText(tester, 'Get started');
-    expect(find.text('How many people live with you?'), findsOneWidget);
-    expect(find.text('2 people'), findsOneWidget);
+    expect(find.text('Who lives at home?'), findsOneWidget);
+    expect(find.text('You'), findsOneWidget);
   });
 
   testWidgets(
@@ -110,8 +118,8 @@ void main() {
       await _tapText(tester, 'REWE');
       await _tapText(tester, 'Ver mi hogar');
 
-      expect(find.text('Así queda tu hogar'), findsOneWidget);
-      expect(find.text('2 personas'), findsOneWidget);
+      expect(find.text('Así queda tu casa'), findsOneWidget);
+      expect(find.text('Solo yo'), findsOneWidget);
       expect(find.text('REWE'), findsOneWidget);
 
       await tester.tap(find.byIcon(Icons.arrow_back_rounded));
@@ -147,4 +155,43 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('en el resumen, tocar una línea vuelve a su pregunta', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: OnboardingFlow(initialPage: 6)),
+    );
+    await tester.pump(const Duration(milliseconds: 400));
+
+    // Lo más común ya viene marcado.
+    expect(find.text('Horno y microondas'), findsOneWidget);
+    await _tapText(tester, 'Comemos de todo');
+    expect(
+      find.text('¿Hay algo que no se pueda comer en casa?'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('tras crear la casa empieza en las preguntas y acaba sin login', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    var done = false;
+
+    await tester.pumpWidget(
+      MaterialApp(home: OnboardingFlow.afterSignIn(onDone: () => done = true)),
+    );
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('¿Quién vive en casa?'), findsOneWidget);
+    expect(find.text('Comenzar'), findsNothing);
+    expect(done, isFalse);
+  });
 }

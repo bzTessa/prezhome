@@ -9,8 +9,9 @@
 ///   (1=Lun .. 7=Dom) hace cada comida EN CASA. Si una comida no aparece o su
 ///   lista está vacía, se asume que ese miembro come SIEMPRE en casa (por
 ///   defecto todos cuentan).
-/// - Las raciones de una comida son el número de miembros que comen en casa
-///   ese día/comida. Nunca es negativo; si por lo que sea nadie come en casa,
+/// - Las raciones de una comida suman lo que come cada miembro en casa ese
+///   día/comida ([HouseholdMember.portion]: un niño cuenta menos), redondeado
+///   hacia arriba. Nunca es negativo; si por lo que sea nadie come en casa,
 ///   devolvemos 0 (quien genera el plan decide qué hacer con ello).
 library;
 
@@ -28,7 +29,12 @@ class HouseholdMember {
     required this.name,
     this.isMe = false,
     this.mealsAtHome = const {},
+    this.portion = 1,
   });
+
+  /// Parte de una ración de adulto que come (un niño, menos). Ver
+  /// `HomePerson.portionOn`.
+  final double portion;
 
   /// ¿Este miembro come la comida [type] en casa el día [weekday] (1=Lun..7=Dom)?
   /// Si no hay configuración para esa comida, se asume que sí.
@@ -80,7 +86,7 @@ ServingsResult servingsForMeal(
     ...eating.where((m) => !m.isMe),
   ];
   return ServingsResult(
-    count: ordered.length,
+    count: _portions(ordered),
     names: [for (final m in ordered) m.label],
   );
 }
@@ -91,5 +97,9 @@ int servingsCountForMeal(
   String type,
   int weekday,
 ) {
-  return members.where((m) => m.eatsAtHome(type, weekday)).length;
+  return _portions(members.where((m) => m.eatsAtHome(type, weekday)));
 }
+
+/// Suma de raciones redondeada hacia arriba: dos adultos y un niño, 3.
+int _portions(Iterable<HouseholdMember> eating) =>
+    eating.fold<double>(0, (t, m) => t + m.portion).ceil();

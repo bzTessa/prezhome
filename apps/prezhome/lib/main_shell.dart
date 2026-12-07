@@ -32,6 +32,7 @@ import 'widgets/tactile_button.dart';
 import 'widgets/hand_drawn_tab_icon.dart';
 import 'widgets/animations/app_transitions.dart';
 import 'services/onboarding_applier.dart';
+import 'services/first_steps.dart';
 
 /// Identidad semántica de cada pestaña del shell. Se usa para calcular los
 /// índices por identidad (no por número) de forma que la navegación siga
@@ -135,6 +136,7 @@ class MainShellState extends State<MainShell> {
     MainShell.current = this;
     // Arrancar en Inicio con el índice calculado por identidad semántica.
     _index = _indexOf(TabId.inicio);
+    FirstSteps.load();
     _loadPrefs();
     _loadSuggestions();
     ConnectionStatus.instance.start();
@@ -378,6 +380,7 @@ class MainShellState extends State<MainShell> {
 
   void _onDestinationSelected(int i) {
     setState(() => _index = i);
+    _arrived(i);
     // Al volver a Inicio, refrescar la vista activa para reflejar cambios
     // (p. ej. un plan recién generado) sin recargar toda la app. El índice de
     // Inicio se calcula por identidad, nunca se hardcodea.
@@ -393,6 +396,39 @@ class MainShellState extends State<MainShell> {
   void goToTab(int index) {
     if (index < 0 || index >= _tabs.length) return;
     setState(() => _index = index);
+    _arrived(index);
+  }
+
+  /// Primeros pasos: entrar en Comida o Compra tacha su paso, y la primera
+  /// vez en cada pestaña sale una pista de una frase que se puede cerrar.
+  Future<void> _arrived(int index) async {
+    final id = _tabs[index].id;
+    if (id == TabId.comidas) FirstSteps.mark(FirstStep.plan);
+    if (id == TabId.compra) {
+      // Por el atajo de "En casa" no cuenta como haber visto la lista.
+      final sub = _compraInitialSubTab == 1
+          ? 1
+          : _compraKey.currentState?.currentSubTab ?? 0;
+      FirstSteps.mark(sub == 0 ? FirstStep.list : FirstStep.pantry);
+    }
+    final l = context.l;
+    final hint = switch (id) {
+      TabId.comidas => l.hintComidas,
+      TabId.compra => l.hintCompra,
+      TabId.tareas => l.hintTareas,
+      _ => null,
+    };
+    if (hint == null || !await FirstSteps.takeHint(id.name)) return;
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(hint),
+          duration: const Duration(seconds: 8),
+          action: SnackBarAction(label: l.hintOk, onPressed: () {}),
+        ),
+      );
   }
 
   /// Atajos públicos para el buscador general.

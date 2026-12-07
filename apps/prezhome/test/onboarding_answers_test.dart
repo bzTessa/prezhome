@@ -1,11 +1,27 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prezhome/models/dashboard_prefs.dart';
+import 'package:prezhome/models/home_person.dart';
 import 'package:prezhome/models/onboarding_answers.dart';
 
 void main() {
   group('perfil de hogar', () {
     test('dos personas = El dúo', () {
       expect(const OnboardingAnswers(people: 2).profile.kind, 'duo');
+    });
+    test('dos con un bebé ya son La familia, no El dúo', () {
+      final a = OnboardingAnswers(
+        people: 2,
+        members: [
+          const HomePerson(name: 'Marta'),
+          HomePerson(
+            name: 'Lucía',
+            group: AgeGroup.baby,
+            birthDate: DateTime.now().subtract(const Duration(days: 200)),
+          ),
+        ],
+      );
+      expect(a.people, 2);
+      expect(a.profile.kind, 'familia');
     });
     test('una persona = En solitario', () {
       expect(const OnboardingAnswers(people: 1).profile.kind, 'solo');

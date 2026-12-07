@@ -20,6 +20,7 @@ import 'widgets/animations/celebrate.dart';
 import 'widgets/list_skeleton.dart';
 import 'l10n/l10n.dart';
 import 'services/share_inbox.dart';
+import 'theme/soft_input_border.dart';
 
 class AddRecipeScreen extends StatefulWidget {
   /// Si se pasa una receta, la pantalla funciona en modo EDICIÓN.
@@ -256,7 +257,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
               hintText: context.l.arWriteNameHint,
               filled: true,
               fillColor: AppColors.card,
-              border: OutlineInputBorder(
+              border: SoftInputBorder(
                 borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide.none,
               ),
@@ -405,7 +406,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                           ),
                           filled: true,
                           fillColor: AppColors.card,
-                          border: OutlineInputBorder(
+                          border: SoftInputBorder(
                             borderRadius: BorderRadius.circular(16),
                             borderSide: BorderSide.none,
                           ),
@@ -1134,8 +1135,6 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                       return FilterChip(
                         label: Text(context.l.mealType(e.key)),
                         selected: selected,
-                        checkmarkColor: AppColors.ink,
-                        backgroundColor: AppColors.card,
                         onSelected: (v) => setState(() {
                           if (v) {
                             _mealTypes.add(e.key);

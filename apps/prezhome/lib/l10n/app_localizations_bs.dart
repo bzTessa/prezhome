@@ -14,6 +14,9 @@ class AppLocalizationsBs extends AppLocalizations {
   }
 
   @override
+  String get avPick => 'Slika';
+
+  @override
   String get avSub => 'Vidi se u zadacima, podjeli i bodovima';
 
   @override
@@ -163,10 +166,11 @@ class AppLocalizationsBs extends AppLocalizations {
   String get onbSectionHome => 'Tvoj dom';
 
   @override
-  String get onbPeopleTitle => 'Koliko vas živi u domu?';
+  String get onbPeopleTitle => 'Ko živi u kući?';
 
   @override
-  String get onbPeopleHint => 'Za porcije, kupovinu i podjelu zadataka.';
+  String get onbPeopleHint =>
+      'I one koji neće koristiti aplikaciju. Tako se računaju porcije, zadaci i prostor za djecu.';
 
   @override
   String get onbSectionGoals => 'Šta te zaokuplja';
@@ -4539,8 +4543,8 @@ class AppLocalizationsBs extends AppLocalizations {
       'Upiši šta si jeo ili označi zadatak prije spavanja.';
 
   @override
-  String listAnd(String items, String last) {
-    return '$items i $last';
+  String listAnd(String head, String last) {
+    return '$head i $last';
   }
 
   @override
@@ -7331,4 +7335,343 @@ class AppLocalizationsBs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bwMenu => 'Uravnotežena sedmica s AI';
+
+  @override
+  String get bwTitle => 'Uravnotežena sedmica';
+
+  @override
+  String get bwExplain =>
+      'Pripremit ću ovu sedmicu s novim receptima za ukućane: dob, cilj, kalorije, alergije i ono što ne volite. Mahunarke, riba i jaja raspoređeni, i povrće svaki dan.\n\nZamjenjuje obroke ove sedmice (ponavljajući ostaju) i ponovo pravi listu za kupovinu. Troši 1 AI korištenje ovog mjeseca.';
+
+  @override
+  String get bwGo => 'Pripremi';
+
+  @override
+  String get bwWorking => 'Pripremam uravnoteženu sedmicu… traje do minute.';
+
+  @override
+  String bwDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count obroka u tvojoj sedmici',
+      one: '1 obrok u tvojoj sedmici',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bwDoneHint =>
+      'Ovo su novi recepti: ne pojavljuju se u Receptima dok ih ne zadržiš iz samog recepta. Ručno promijeni obrok koji želiš.';
+
+  @override
+  String get bwTrialHint =>
+      'Novi recept iz tvoje uravnotežene sedmice. Zadržati?';
+
+  @override
+  String get bwKeep => 'Zadrži';
+
+  @override
+  String get bwKept => 'Sačuvano u tvojim receptima';
+
+  @override
+  String get phEditFood => 'Ispravi namirnicu';
+
+  @override
+  String get phLess => '10 g manje';
+
+  @override
+  String get phMore => '10 g više';
+
+  @override
+  String get onbMe => 'Ti';
+
+  @override
+  String onbMeNamed(String name) {
+    return '$name (ti)';
+  }
+
+  @override
+  String get onbMeHint => 'Dodirni da upišeš svoje ime';
+
+  @override
+  String get onbAddPerson => 'Dodaj nekoga';
+
+  @override
+  String get onbPersonName => 'Ime';
+
+  @override
+  String get onbYourName => 'Tvoje ime';
+
+  @override
+  String get onbRemovePerson => 'Ukloni';
+
+  @override
+  String get onbBornIn => 'Kada je rođen/a?';
+
+  @override
+  String ageGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Beba (do 3 godine)',
+      'child': 'Dijete (3 do 12)',
+      'teen': 'Tinejdžer',
+      'other': 'Odrasla osoba',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ageGroupShort(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Beba',
+      'child': 'Dijete',
+      'teen': 'Tinejdžer',
+      'other': 'Odrasla osoba',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ageMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mjeseci',
+      one: '1 mjesec',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ageYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count godina',
+      one: '1 godina',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onbYou => 'Ti';
+
+  @override
+  String get onbNewPerson => 'Još neko u kući';
+
+  @override
+  String get onbAgeTitle => 'Dob';
+
+  @override
+  String ageGroupRange(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Do 3 godine',
+      'child': 'Od 3 do 12',
+      'teen': 'Od 12 do 17',
+      'other': '18 i više',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get onbCookTimeTitle => 'Radnim danima za kuhanje imate';
+
+  @override
+  String get onbAppliancesTitle => 'U kuhinji imate';
+
+  @override
+  String get onbSummaryEditHint => 'Dodirni red da ga promijeniš.';
+
+  @override
+  String get onbSumGoalsNone => 'Pomalo od svega';
+
+  @override
+  String get onbSumGoalsSub => 'Ono što želiš izbaciti iz glave';
+
+  @override
+  String get onbSumBasicKitchen => 'Ringla i lonac';
+
+  @override
+  String get onbSumFoodSub => 'Ono što se ne jede kod kuće';
+
+  @override
+  String get onbSumNoStores => 'Nije odabran supermarket';
+
+  @override
+  String get fsTitle => 'Prvi koraci';
+
+  @override
+  String get fsSubtitle => 'Taman toliko da ti aplikacija pomaže od danas.';
+
+  @override
+  String fsProgress(int done, int total) {
+    return '$done od $total';
+  }
+
+  @override
+  String get fsHide => 'Sakrij';
+
+  @override
+  String get fsPlan => 'Pogledaj sedmicu obroka';
+
+  @override
+  String get fsPlanSub => 'Promijeni ono što ti se ne jede.';
+
+  @override
+  String get fsList => 'Pregledaj listu za kupovinu';
+
+  @override
+  String get fsListSub => 'Pravi se iz plana. Ukloni ono što već imaš.';
+
+  @override
+  String get fsPantry => 'Pogledaj šta imaš kod kuće';
+
+  @override
+  String get fsPantrySub => 'Zapiši šta imaš da ne kupuješ dvaput.';
+
+  @override
+  String get fsInvite => 'Pozovi ukućane';
+
+  @override
+  String get fsInviteSub => 'Dijelit ćete plan, listu i zadatke.';
+
+  @override
+  String get hintComidas =>
+      'Ovo je tvoja sedmica. Dodirni obrok da ga promijeniš ili vidiš recept.';
+
+  @override
+  String get hintCompra =>
+      'Ono što označiš ide u korpu. Kod kuće dodirni „Spremi kod kuće“ i prelazi u Kod kuće.';
+
+  @override
+  String get hintTareas =>
+      'Dodirni zadatak da ga označiš urađenim. Oni koji se ponavljaju vraćaju se sami.';
+
+  @override
+  String get hintOk => 'Razumijem';
+
+  @override
+  String get pqTitle => 'Mališani';
+
+  @override
+  String get pqAgeTitle => 'Pazi u ovom uzrastu';
+
+  @override
+  String get pqDoctor =>
+      'Opći vodič prema AEP i AESAN. Ako nisi siguran, pitaj pedijatra.';
+
+  @override
+  String pqRule(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'milkOnly':
+          'Do 6 mjeseci samo mlijeko (majčino ili formula). Pedijatar će reći kada početi s ostalim.',
+      'honey': 'Bez meda prije prve godine.',
+      'saltSugar': 'Bez dodane soli i šećera do prve godine.',
+      'cowMilk': 'Kravlje mlijeko još ne kao piće (do prve godine).',
+      'leafy': 'Bez špinata i blitve prije prve godine.',
+      'bigFish':
+          'Bez sabljarke, morskog psa, plavoperajne tune i štuke do 3. godine.',
+      'bigFishLimit':
+          'Sabljarka, morski pas, plavoperajna tuna ili štuka: najviše 50 g sedmično do 12. godine.',
+      'nuts':
+          'Orašasti plodovi samo mljeveni ili kao krema, nikad cijeli, do 5. godine.',
+      'other':
+          'Grožđe, čeri paradajz i masline uvijek sjeći uzdužno na četvrtine.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqFoodsTitle => 'Nove namirnice';
+
+  @override
+  String pqTriedCount(int n, int total) {
+    return '$n od $total probano';
+  }
+
+  @override
+  String get pqFoodsHint =>
+      'Dodirni ono što je već probao i odmah vidiš šta fali.';
+
+  @override
+  String pqFoodGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'allergen': 'Alergeni',
+      'veg': 'Povrće',
+      'fruit': 'Voće',
+      'other': 'I još',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqAllergenHint => 'Jedan po jedan, s nekoliko dana između novih.';
+
+  @override
+  String pqFood(String food) {
+    String _temp0 = intl.Intl.selectLogic(food, {
+      'egg': 'Jaje',
+      'fish': 'Bijela riba',
+      'gluten': 'Gluten (hljeb, tjestenina)',
+      'dairy': 'Obični jogurt',
+      'peanut': 'Krema od kikirikija',
+      'nuts': 'Mljeveni orašasti plodovi',
+      'soy': 'Soja',
+      'sesame': 'Susam (tahini)',
+      'zucchini': 'Tikvica',
+      'carrot': 'Mrkva',
+      'pumpkin': 'Bundeva',
+      'broccoli': 'Brokula',
+      'potato': 'Krompir',
+      'greenBeans': 'Mahune',
+      'banana': 'Banana',
+      'pear': 'Kruška',
+      'apple': 'Jabuka',
+      'avocado': 'Avokado',
+      'orange': 'Narandža',
+      'strawberry': 'Jagode',
+      'chicken': 'Piletina',
+      'beef': 'Junetina',
+      'lentils': 'Sočivo',
+      'chickpeas': 'Slanutak',
+      'rice': 'Riža',
+      'other': 'Zob',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqBabyTitle => 'Stvari za bebu';
+
+  @override
+  String get pqBabyHint =>
+      'Ono što nestane bez upozorenja. Jedan dodir i ide na listu.';
+
+  @override
+  String pqBabyItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'diapers': 'Pelene',
+      'wipes': 'Vlažne maramice',
+      'formula': 'Mliječna formula',
+      'other': 'Krema za pelene',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqAddToList => 'Na listu';
+
+  @override
+  String get pqInList => 'Na listi';
+
+  @override
+  String pqAdded(String name) {
+    return '$name dodano na listu';
+  }
+
+  @override
+  String get pqOpen => 'Otvori Mališani';
 }

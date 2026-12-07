@@ -3,9 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'main_shell.dart';
+import 'models/onboarding_answers.dart';
+import 'onboarding/onboarding_flow.dart';
 import 'onboarding/onboarding_widgets.dart';
 import 'services/home_country.dart';
 import 'services/home_invites.dart';
+import 'services/offline_provider.dart';
 import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
@@ -27,10 +30,23 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
   SupabaseClient get _client => Supabase.instance.client;
 
   Future<void> _createHome() async {
+    // Quien entró con Google o con «Ya tengo cuenta» no pasó por las
+    // preguntas: se le hacen ahora, sin bienvenida, para que la casa no
+    // empiece vacía.
+    var answered = false;
+    try {
+      answered =
+          OnboardingAnswers.decode(
+            await OfflineProvider.instance.store.read(
+              OnboardingAnswers.storageKey,
+            ),
+          ) !=
+          null;
+    } catch (_) {}
     await _runHomeAction(() async {
       await _client.rpc('create_home_and_join');
       await HomeCountry.load(_client);
-    });
+    }, questionsFirst: !answered);
   }
 
   /// Abre el campo del código y, si el mensaje de invitación está copiado,
@@ -60,10 +76,26 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
     });
   }
 
-  Future<void> _runHomeAction(Future<void> Function() action) async {
+  Future<void> _runHomeAction(
+    Future<void> Function() action, {
+    bool questionsFirst = false,
+  }) async {
     setState(() => _isLoading = true);
     try {
       await action();
+      if (mounted && questionsFirst) {
+        final nav = Navigator.of(context);
+        await nav.push(
+          MaterialPageRoute(
+            builder: (_) => OnboardingFlow.afterSignIn(
+              onDone: () => nav.pushAndRemoveUntil(
+                MaterialPageRoute(builder: (_) => const MainShell()),
+                (_) => false,
+              ),
+            ),
+          ),
+        );
+      }
       if (mounted) {
         Navigator.of(context).pushAndRemoveUntil(
           // Clave compartida del shell para que, tras crear/unirse a un hogar,

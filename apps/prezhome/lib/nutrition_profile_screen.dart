@@ -192,7 +192,6 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                   ).format(DateTime(2024, 1, day)),
                 ),
                 selected: selected,
-                backgroundColor: AppColors.card,
                 visualDensity: VisualDensity.compact,
                 onSelected: (v) => setState(() {
                   // Si estaba en "todos", materializamos la lista completa antes de quitar.

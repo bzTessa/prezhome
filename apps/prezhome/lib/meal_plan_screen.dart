@@ -18,6 +18,7 @@ import 'models/ready_meal.dart';
 import 'models/recipe.dart';
 import 'month_calendar_screen.dart';
 import 'services/calendar_sync.dart';
+import 'services/home_people.dart';
 import 'services/household_servings.dart';
 import 'services/leftovers.dart';
 import 'services/home_food_restrictions.dart';
@@ -31,6 +32,7 @@ import 'services/taper_sync.dart';
 import 'services/plan_repeats.dart';
 import 'services/plan_prep.dart';
 import 'services/plan_shopping.dart';
+import 'services/balanced_week.dart';
 import 'services/saved_weeks.dart';
 import 'services/starter_week.dart';
 import 'shopping_list_screen.dart';
@@ -54,6 +56,7 @@ import 'widgets/animations/app_transitions.dart';
 import 'l10n/l10n.dart';
 import 'widgets/hide_fab_on_scroll.dart';
 import 'widgets/cat_glow.dart';
+import 'theme/soft_input_border.dart';
 
 /// Planificador semanal de comidas (v1).
 class MealPlanScreen extends StatefulWidget {
@@ -267,6 +270,12 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
           mealsAtHome: p.mealsAtHome,
         ),
       );
+    }
+    // Personas sin cuenta (niños, quien no usa la app): comen siempre en
+    // casa y un niño cuenta menos.
+    final today = DateTime.now();
+    for (final p in await HomePeople(_client).loadPeople(homeId)) {
+      members.add(HouseholdMember(name: p.name, portion: p.portionOn(today)));
     }
     // Garantizamos al menos al usuario actual (si profiles no lo devolviera).
     if (!members.any((m) => m.isMe)) {
@@ -540,7 +549,12 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       // nadie de casa tenga prohibidas (alergias, dieta) ni, si hay donde
       // elegir, que no le gusten.
       final limits = await HomeFoodRestrictions.load(_client);
-      final allowed = limits.safeRecipes(data.recipes);
+      // Las recetas nuevas de una semana con IA que aún no se han quedado no
+      // entran en el plan automático.
+      final allowed = limits.safeRecipes([
+        for (final r in data.recipes)
+          if (!r.trial) r,
+      ]);
       final cookable = allowed
           .where((r) => data.prefs.canCook(r.appliance))
           .toList();
@@ -868,6 +882,104 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(friendlyError(e))));
+    }
+  }
+
+  /// "Semana equilibrada con IA": recetas nuevas para quien vive en casa,
+  /// sin depender de las guardadas. Sustituye la semana que se ve (salvo lo
+  /// que se repite) y rehace la compra.
+  Future<void> _balancedWeek(_PlanData data) async {
+    final homeId = data.homeId;
+    if (homeId == null) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.l.bwTitle),
+        content: Text(ctx.l.bwExplain),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ctx.l.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.l.bwGo),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final start = _weekStart;
+    final nav = Navigator.of(context, rootNavigator: true);
+    var open = true;
+    unawaited(
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => AlertDialog(
+          content: Row(
+            children: [
+              const CircularProgressIndicator(),
+              const SizedBox(width: 16),
+              Expanded(child: Text(ctx.l.bwWorking)),
+            ],
+          ),
+        ),
+      ).whenComplete(() => open = false),
+    );
+    try {
+      final service = BalancedWeekService(_client);
+      final hints = await PlanHints.load(_client, homeId);
+      final week = await service.request(
+        meals: PlanPrefs.current.value.planned(data.activeMeals),
+        avoid: [for (final r in data.recipes) r.title],
+        pantry: hints.expiring.take(25).toList(),
+        appliances: data.prefs.appliances?.toList() ?? const [],
+      );
+      final n = await service.apply(
+        week: week,
+        homeId: homeId,
+        monday: start,
+        servingsFor: (type, weekday) =>
+            servingsCountForMeal(data.members, type, weekday),
+      );
+      if (open) nav.pop();
+      _reload();
+      if (n > 0) {
+        await _fillShoppingFromPlan(
+          homeId,
+          start,
+          start.add(const Duration(days: 7)),
+        );
+      }
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(ctx.l.bwDoneTitle(n)),
+          content: Text(
+            [
+              if (week.summary.isNotEmpty) week.summary,
+              ctx.l.bwDoneHint,
+            ].join('\n\n'),
+          ),
+          actions: [
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(ctx.l.close),
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      if (open) nav.pop();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(friendlyError(e)),
+          backgroundColor: AppColors.expired,
+        ),
+      );
     }
   }
 
@@ -1269,9 +1381,6 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               ChoiceChip(
                 label: Text(label),
                 selected: selected,
-                showCheckmark: false,
-                selectedColor: AppColors.wood,
-                backgroundColor: AppColors.card,
                 onSelected: (_) => setSheet(onTap),
               );
           Widget label(String text) => Padding(
@@ -1577,8 +1686,6 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                                 FilterChip(
                                   label: Text(context.l.mealType(t)),
                                   selected: leftover.contains(t),
-                                  selectedColor: AppColors.wood,
-                                  backgroundColor: AppColors.card,
                                   onSelected: (v) => setSheet(
                                     () => v
                                         ? leftover.add(t)
@@ -2449,6 +2556,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                 'month' => _openCalendar(),
                 'save' => _saveWeek(data),
                 'saved' => _openSavedWeeks(data),
+                'ai' => _balancedWeek(data),
                 _ => _openPlanSettings(data),
               },
               itemBuilder: (_) => [
@@ -2485,6 +2593,14 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                       title: Text(context.l.swSaveWeek),
                     ),
                   ),
+                PopupMenuItem(
+                  value: 'ai',
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.auto_awesome_rounded),
+                    title: Text(context.l.bwMenu),
+                  ),
+                ),
                 PopupMenuItem(
                   value: 'saved',
                   child: ListTile(
@@ -3222,7 +3338,6 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                       child: Text(labels[i], textAlign: TextAlign.center),
                     ),
                     selected: selected,
-                    backgroundColor: AppColors.cream,
                     onSelected: (_) async {
                       await PlanPrefs.save(
                         PlanPrefs.current.value.copyWith(energy: i),
@@ -3475,11 +3590,11 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                     filled: true,
                     fillColor: AppColors.card,
                     contentPadding: const EdgeInsets.symmetric(vertical: 2),
-                    enabledBorder: OutlineInputBorder(
+                    enabledBorder: SoftInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: BorderSide(color: AppColors.wood, width: 1.4),
                     ),
-                    focusedBorder: OutlineInputBorder(
+                    focusedBorder: SoftInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: BorderSide(
                         color: AppColors.woodDark,

@@ -36,6 +36,7 @@ import 'utils/friendly_error.dart';
 import 'utils/shopping_display.dart';
 import 'l10n/l10n.dart';
 import 'widgets/hide_fab_on_scroll.dart';
+import 'theme/soft_input_border.dart';
 
 class RecipesScreen extends StatefulWidget {
   /// Cuando va dentro de una pestaña con su propio AppBar, lo ocultamos.
@@ -181,8 +182,10 @@ class _RecipesScreenState extends State<RecipesScreen> {
           .select('*, recipe_ingredients(name)')
           .order('created_at', ascending: false),
     );
+    // Las nuevas de una semana con IA salen aquí cuando se guardan.
     final recipes = (recipesRes as List)
         .map((item) => Recipe.fromMap(item))
+        .where((r) => !r.trial)
         .toList();
 
     // Perfil propio para calcular "raciones que te tocan"
@@ -1897,11 +1900,11 @@ class _SearchBar extends StatelessWidget {
           filled: true,
           fillColor: AppColors.card,
           contentPadding: const EdgeInsets.symmetric(vertical: 2),
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: SoftInputBorder(
             borderRadius: BorderRadius.circular(16),
             borderSide: BorderSide(color: AppColors.cardEdge, width: 1),
           ),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: SoftInputBorder(
             borderRadius: BorderRadius.circular(16),
             borderSide: BorderSide(color: AppColors.terracotta, width: 1.6),
           ),

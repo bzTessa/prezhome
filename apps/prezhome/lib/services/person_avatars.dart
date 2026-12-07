@@ -9,15 +9,21 @@ class PersonAvatars {
   /// Dibujos que se pueden elegir, en el orden del selector.
   static const catalog = <String>[
     'zorro',
-    'perro',
-    'conejo',
     'oso',
+    'conejo',
+    'perro',
     'buho',
     'rana',
     'panda',
     'pollito',
     'erizo',
     'mapache',
+    'oveja',
+    'cerdito',
+    'koala',
+    'ardilla',
+    'tortuga',
+    'pinguino',
   ];
 
   static String asset(String key) => 'assets/images/av_$key.png';

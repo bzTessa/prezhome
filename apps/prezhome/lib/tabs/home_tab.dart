@@ -11,6 +11,8 @@ import '../discover_recipes_screen.dart';
 import '../food_diary_screen.dart';
 import '../global_search_screen.dart';
 import '../household_screen.dart';
+import '../peques_screen.dart';
+import '../onboarding/members_editor.dart';
 import '../inbox_screen.dart';
 import '../main_shell.dart';
 import '../meal_plan_screen.dart';
@@ -18,6 +20,8 @@ import '../profile_wizard_screen.dart';
 import '../recipe_detail_screen.dart';
 import '../scan_ticket_screen.dart';
 import '../shopping_list_screen.dart';
+import '../models/home_person.dart';
+import '../models/peques_guide.dart';
 import '../stats_screen.dart';
 import '../models/dashboard_prefs.dart';
 import '../models/inventory_item.dart';
@@ -25,6 +29,8 @@ import '../models/meal_plan_entry.dart';
 import '../models/recipe.dart';
 import '../models/nutrition_profile.dart';
 import '../models/task.dart';
+import '../services/first_steps.dart';
+import '../services/home_people.dart';
 import '../services/home_food_restrictions.dart';
 import '../services/home_screen_widget.dart';
 import '../services/week_summary.dart';
@@ -49,6 +55,7 @@ import '../widgets/miau_character.dart';
 import '../widgets/plan/plan_parts.dart';
 import '../widgets/recipe_image.dart';
 import '../widgets/cat_glow.dart';
+import '../widgets/home/first_steps_card.dart';
 import '../widgets/home/warm_today.dart';
 import '../widgets/home/not_cooking_sheet.dart';
 import '../services/not_cooking.dart';
@@ -108,6 +115,10 @@ class HomeTabState extends State<HomeTab> {
   // Sin plan para hoy: una receta que se puede hacer ya con lo de casa.
   Recipe? _suggestion;
   int _householdSize = 1;
+
+  /// Bebés y niños de casa (sin cuenta): con alguno sale la fila «Peques».
+  List<HomePerson> _kids = const [];
+  String? _kidsHomeId;
 
   // Resumen de tareas pendientes del hogar (is_done == false).
   List<HomeTask> _pendingTasks = [];
@@ -486,10 +497,17 @@ class HomeTabState extends State<HomeTab> {
           .from('profiles')
           .select('id')
           .eq('home_id', homeId);
+      final today = DateTime.now();
+      final kids = await HomePeople(_client).loadPeople(homeId);
+      final size =
+          (people as List).length +
+          kids.fold<double>(0, (t, p) => t + p.portionOn(today));
       if (!mounted) return;
       setState(() {
         _suggestion = ready.isEmpty ? null : ready.first;
-        _householdSize = (people as List).length.clamp(1, 12);
+        _householdSize = size.ceil().clamp(1, 12);
+        _kids = PequesGuide.kidsOf(kids, today);
+        _kidsHomeId = homeId;
       });
     } catch (e) {
       debugPrint('HomeTab._loadSuggestion error: $e');
@@ -1006,6 +1024,7 @@ class HomeTabState extends State<HomeTab> {
               if (!_loaded)
                 const HomeSkeleton()
               else ...[
+                FirstStepsCard(onOpen: _openFirstStep),
                 if (warmMeal != null) ...[
                   StaggeredEntrance(index: 1, child: _warmMealHero(warmMeal)),
                   const SizedBox(height: AppSpacing.md),
@@ -1277,6 +1296,22 @@ class HomeTabState extends State<HomeTab> {
             // Atrasadas en el tono de aviso, como lo caducado.
             tone: overdue > 0 ? WarmTileTone.terracotta : WarmTileTone.sage,
             onTap: widget.onNavigateToTasks,
+          ),
+        if (_kids.isNotEmpty)
+          WarmTileData(
+            label: context.l.pqTitle,
+            value: _kids.length == 1
+                ? '${_kids.first.name} · '
+                      '${personAgeLabel(context, _kids.first, DateTime.now())}'
+                : context.l.listAnd(
+                    _kids.take(_kids.length - 1).map((k) => k.name).join(', '),
+                    _kids.last.name,
+                  ),
+            number: false,
+            icon: Icons.child_care_rounded,
+            image: 'assets/images/onb_personas.png',
+            tone: WarmTileTone.peach,
+            onTap: _openPeques,
           ),
         WarmTileData(
           label: context.l.homeTomorrow,
@@ -1616,6 +1651,23 @@ class HomeTabState extends State<HomeTab> {
     if (pick == 'home') await _openHousehold();
     if (pick == 'settings') await _openSettings();
   }
+
+  void _openPeques() {
+    final homeId = _kidsHomeId;
+    if (homeId == null || _kids.isEmpty) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PequesScreen(homeId: homeId, kids: _kids),
+      ),
+    );
+  }
+
+  void _openFirstStep(FirstStep step) => switch (step) {
+    FirstStep.plan => widget.onNavigateToPlan?.call(),
+    FirstStep.list => widget.onNavigateToShopping?.call(),
+    FirstStep.pantry => widget.onNavigateToDespensa?.call(),
+    FirstStep.invite => _openHousehold(),
+  };
 
   Future<void> _openHousehold() async {
     await Navigator.of(
@@ -3336,7 +3388,6 @@ class _CustomizeDashboardScreenState extends State<_CustomizeDashboardScreen> {
                   color: sel ? AppColors.ink : AppColors.woodDark,
                 ),
                 selected: sel,
-                backgroundColor: AppColors.card,
                 onSelected: (v) => setState(() {
                   if (v) {
                     _quick.add(q);

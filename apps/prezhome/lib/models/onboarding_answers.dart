@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'dashboard_prefs.dart';
+import 'home_person.dart';
 
 /// Respuestas del cuestionario inicial (antes de crear la cuenta). Se guardan
 /// en el dispositivo y, cuando el usuario ya tiene hogar, se aplican a sus
@@ -57,9 +58,35 @@ class OnboardingAnswers {
     this.supermarkets = const [],
     this.foodLimits = const {},
     this.countryCode,
+    this.members = const [],
+    this.cookTime,
+    this.appliances,
   });
 
+  /// Cuántos sois. Si se apuntó a cada uno ([members]), es su número.
   final int people;
+
+  /// Quién vive en casa, tú primero (nombre y edad). Vacío en respuestas
+  /// guardadas por versiones anteriores, que solo tenían [people].
+  final List<HomePerson> members;
+
+  /// Tiempo para cocinar entre semana (claves de
+  /// `NutritionProfile.cookTimeLabels`); null = sin contestar.
+  final String? cookTime;
+
+  /// Aparatos que hay (claves de `Recipe.applianceLabels`); null = sin
+  /// contestar (el plan no filtra).
+  final Set<String>? appliances;
+
+  /// Raciones de adulto que suma la casa (un niño cuenta menos).
+  int servingsOn(DateTime today) {
+    if (members.isEmpty) return people;
+    final sum = members.fold<double>(0, (t, m) => t + m.portionOn(today));
+    return sum.ceil().clamp(1, 12);
+  }
+
+  /// ¿Hay bebés o niños en casa?
+  bool hasKidsOn(DateTime today) => members.any((m) => m.isKidOn(today));
   final Set<HomeGoal> goals;
   final CookingHabit? cooking;
 
@@ -109,8 +136,14 @@ class OnboardingAnswers {
     List<String>? supermarkets,
     Set<String>? foodLimits,
     String? countryCode,
+    List<HomePerson>? members,
+    String? cookTime,
+    Set<String>? appliances,
   }) => OnboardingAnswers(
-    people: people ?? this.people,
+    people: members?.length ?? people ?? this.people,
+    members: members ?? this.members,
+    cookTime: cookTime ?? this.cookTime,
+    appliances: appliances ?? this.appliances,
     goals: goals ?? this.goals,
     cooking: cooking ?? this.cooking,
     supermarkets: supermarkets ?? this.supermarkets,
@@ -121,12 +154,17 @@ class OnboardingAnswers {
   // ---- Perfil de hogar ------------------------------------------------------
 
   HouseholdProfile get profile {
+    // Con peques ya es una familia, aunque sean dos: «El dúo» habla de dos
+    // adultos que se reparten la casa.
+    final kids = hasKidsOn(DateTime.now());
     final kind = people <= 1
         ? 'solo'
-        : people == 2
-        ? 'duo'
         : people >= 5
         ? 'tribu'
+        : kids
+        ? 'familia'
+        : people == 2
+        ? 'duo'
         : 'familia';
     final today = (3 + goals.length + (people - 1).clamp(0, 3)).clamp(3, 10);
     final withApp = (today - goals.length - 1).clamp(2, today);
@@ -135,9 +173,12 @@ class OnboardingAnswers {
 
   // ---- Aplicar a la app -------------------------------------------------------
 
-  /// Preferencias de la app según las respuestas, partiendo de [base]. Sin
-  /// objetivos elegidos se deja [base] tal cual (todo visible).
-  DashboardPrefs applyTo(DashboardPrefs base) {
+  /// Preferencias de la app según las respuestas, partiendo de [start]. Sin
+  /// objetivos elegidos se deja [start] tal cual (todo visible).
+  DashboardPrefs applyTo(DashboardPrefs start) {
+    final base = appliances == null
+        ? start
+        : start.copyWith(appliances: appliances);
     final cookingStyle = switch (cooking) {
       CookingHabit.lote => CookingStyle.batch,
       CookingHabit.mixto => CookingStyle.mixed,
@@ -186,6 +227,9 @@ class OnboardingAnswers {
     'supermarkets': supermarkets,
     'food_limits': foodLimits.toList(),
     if (countryCode != null) 'country_code': countryCode,
+    if (members.isNotEmpty) 'members': [for (final m in members) m.toJson()],
+    'cook_time': ?cookTime,
+    'appliances': ?appliances?.toList(),
   });
 
   /// Tolerante: null si no hay datos o están corruptos.
@@ -220,6 +264,14 @@ class OnboardingAnswers {
               f as String,
         },
         countryCode: m['country_code'] as String?,
+        members: [
+          for (final x in (m['members'] is List ? m['members'] as List : []))
+            if (x is Map) HomePerson.fromMap(Map<String, dynamic>.from(x)),
+        ],
+        cookTime: m['cook_time'] as String?,
+        appliances: m['appliances'] is List
+            ? {for (final a in m['appliances'] as List) a.toString()}
+            : null,
       );
     } catch (_) {
       return null;
