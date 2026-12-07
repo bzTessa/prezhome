@@ -10,6 +10,10 @@
 //
 //   deno run -A scripts/recipe_photos/pregenerate.ts [--run] [--max 250]
 //     [--popular] [--model gemini-2.5-flash-image]
+//     [--replace "Tortilla de patatas,Otro plato"]
+//
+// --replace quita de la caché (y del bucket) la foto de esos platos y la
+// vuelve a hacer, primero de todo. Para rehacer una foto que salió mal.
 //
 // Variables: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GEMINI_API_KEY.
 // En GitHub: Actions > «Pre-generar fotos de platos» (manual).
@@ -20,6 +24,7 @@ import {
   createDishPhoto,
   DEFAULT_IMAGE_MODEL,
   findCachedPhoto,
+  PHOTO_BUCKET,
 } from "../../supabase/functions/recipe-photo/ai_photo.ts";
 import { normalizeDishTitle } from "../../supabase/functions/recipe-photo/cache_match.ts";
 
@@ -87,7 +92,7 @@ async function popularTitles(
 async function main() {
   const args = parseArgs(Deno.args, {
     boolean: ["run", "popular"],
-    string: ["max", "model"],
+    string: ["max", "model", "replace"],
     default: { max: "250", model: DEFAULT_IMAGE_MODEL },
   });
   const max = Math.max(1, Number(args.max) || 250);
@@ -109,15 +114,29 @@ async function main() {
     await Deno.readTextFile(new URL("platos.json", here)),
   ) as string[]).map((title) => ({ title, ingredients: [], from: "típico" }));
   const popular = args.popular ? await popularTitles(admin) : [];
+  const replace: Dish[] = String(args.replace ?? "")
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .map((title) => ({ title, ingredients: [], from: "rehacer" }));
 
   // Sin repetir platos y sin los que ya tienen foto en la caché.
   const seen = new Set<string>();
   const todo: Dish[] = [];
   let cached = 0;
-  for (const d of [...starter, ...typical, ...popular]) {
+  // Las de --replace van primero; sus datos (ingredientes) los da la lista.
+  const known = new Map(
+    [...starter, ...typical].map((d) => [normalizeDishTitle(d.title), d]),
+  );
+  const redo = new Set(replace.map((d) => normalizeDishTitle(d.title)));
+  for (const d of [...replace, ...starter, ...typical, ...popular]) {
     const norm = normalizeDishTitle(d.title);
     if (!norm || seen.has(norm)) continue;
     seen.add(norm);
+    if (redo.has(norm)) {
+      todo.push({ ...(known.get(norm) ?? d), from: "rehacer" });
+      continue;
+    }
     if (await findCachedPhoto(admin, d.title)) {
       cached++;
       continue;
@@ -139,6 +158,21 @@ async function main() {
     return;
   }
   if (!gemini) throw new Error("Falta GEMINI_API_KEY");
+
+  // Quita las fotos que se rehacen (fila de la caché y fichero).
+  for (const norm of redo) {
+    const { data, error } = await admin
+      .from("recipe_photo_cache")
+      .delete()
+      .eq("normalized_title", norm)
+      .select("image_url");
+    if (error) throw new Error(`borrar ${norm}: ${error.message}`);
+    const paths = (data ?? []).map((r: { image_url: string }) =>
+      r.image_url.split(`/${PHOTO_BUCKET}/`)[1]
+    ).filter(Boolean);
+    if (paths.length) await admin.storage.from(PHOTO_BUCKET).remove(paths);
+    console.log(`Quitada la foto anterior de «${norm}» (${paths.length})`);
+  }
 
   let ok = 0;
   let failedInARow = 0;
