@@ -1848,5 +1848,22 @@
   "onbSumGoalsSub": "Ono što želiš izbaciti iz glave",
   "onbSumBasicKitchen": "Ringla i lonac",
   "onbSumFoodSub": "Ono što se ne jede kod kuće",
-  "onbSumNoStores": "Nije odabran supermarket"
+  "onbSumNoStores": "Nije odabran supermarket",
+  "pqTitle": "Mališani",
+  "pqAgeTitle": "Pazi u ovom uzrastu",
+  "pqDoctor": "Opći vodič prema AEP i AESAN. Ako nisi siguran, pitaj pedijatra.",
+  "pqRule": "{rule, select, milkOnly{Do 6 mjeseci samo mlijeko (majčino ili formula). Pedijatar će reći kada početi s ostalim.} honey{Bez meda prije prve godine.} saltSugar{Bez dodane soli i šećera do prve godine.} cowMilk{Kravlje mlijeko još ne kao piće (do prve godine).} leafy{Bez špinata i blitve prije prve godine.} bigFish{Bez sabljarke, morskog psa, plavoperajne tune i štuke do 3. godine.} bigFishLimit{Sabljarka, morski pas, plavoperajna tuna ili štuka: najviše 50 g sedmično do 12. godine.} nuts{Orašasti plodovi samo mljeveni ili kao krema, nikad cijeli, do 5. godine.} other{Grožđe, čeri paradajz i masline uvijek sjeći uzdužno na četvrtine.}}",
+  "pqFoodsTitle": "Nove namirnice",
+  "pqTriedCount": "{n} od {total} probano",
+  "pqFoodsHint": "Dodirni ono što je već probao i odmah vidiš šta fali.",
+  "pqFoodGroup": "{group, select, allergen{Alergeni} veg{Povrće} fruit{Voće} other{I još}}",
+  "pqAllergenHint": "Jedan po jedan, s nekoliko dana između novih.",
+  "pqFood": "{food, select, egg{Jaje} fish{Bijela riba} gluten{Gluten (hljeb, tjestenina)} dairy{Obični jogurt} peanut{Krema od kikirikija} nuts{Mljeveni orašasti plodovi} soy{Soja} sesame{Susam (tahini)} zucchini{Tikvica} carrot{Mrkva} pumpkin{Bundeva} broccoli{Brokula} potato{Krompir} greenBeans{Mahune} banana{Banana} pear{Kruška} apple{Jabuka} avocado{Avokado} orange{Narandža} strawberry{Jagode} chicken{Piletina} beef{Junetina} lentils{Sočivo} chickpeas{Slanutak} rice{Riža} other{Zob}}",
+  "pqBabyTitle": "Stvari za bebu",
+  "pqBabyHint": "Ono što nestane bez upozorenja. Jedan dodir i ide na listu.",
+  "pqBabyItem": "{item, select, diapers{Pelene} wipes{Vlažne maramice} formula{Mliječna formula} other{Krema za pelene}}",
+  "pqAddToList": "Na listu",
+  "pqInList": "Na listi",
+  "pqAdded": "{name} dodano na listu",
+  "pqOpen": "Otvori Mališani"
 }

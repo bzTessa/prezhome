@@ -7480,4 +7480,126 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get onbSumNoStores => 'Nije odabran supermarket';
+
+  @override
+  String get pqTitle => 'Mališani';
+
+  @override
+  String get pqAgeTitle => 'Pazi u ovom uzrastu';
+
+  @override
+  String get pqDoctor =>
+      'Opći vodič prema AEP i AESAN. Ako nisi siguran, pitaj pedijatra.';
+
+  @override
+  String pqRule(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'milkOnly':
+          'Do 6 mjeseci samo mlijeko (majčino ili formula). Pedijatar će reći kada početi s ostalim.',
+      'honey': 'Bez meda prije prve godine.',
+      'saltSugar': 'Bez dodane soli i šećera do prve godine.',
+      'cowMilk': 'Kravlje mlijeko još ne kao piće (do prve godine).',
+      'leafy': 'Bez špinata i blitve prije prve godine.',
+      'bigFish':
+          'Bez sabljarke, morskog psa, plavoperajne tune i štuke do 3. godine.',
+      'bigFishLimit':
+          'Sabljarka, morski pas, plavoperajna tuna ili štuka: najviše 50 g sedmično do 12. godine.',
+      'nuts':
+          'Orašasti plodovi samo mljeveni ili kao krema, nikad cijeli, do 5. godine.',
+      'other':
+          'Grožđe, čeri paradajz i masline uvijek sjeći uzdužno na četvrtine.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqFoodsTitle => 'Nove namirnice';
+
+  @override
+  String pqTriedCount(int n, int total) {
+    return '$n od $total probano';
+  }
+
+  @override
+  String get pqFoodsHint =>
+      'Dodirni ono što je već probao i odmah vidiš šta fali.';
+
+  @override
+  String pqFoodGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'allergen': 'Alergeni',
+      'veg': 'Povrće',
+      'fruit': 'Voće',
+      'other': 'I još',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqAllergenHint => 'Jedan po jedan, s nekoliko dana između novih.';
+
+  @override
+  String pqFood(String food) {
+    String _temp0 = intl.Intl.selectLogic(food, {
+      'egg': 'Jaje',
+      'fish': 'Bijela riba',
+      'gluten': 'Gluten (hljeb, tjestenina)',
+      'dairy': 'Obični jogurt',
+      'peanut': 'Krema od kikirikija',
+      'nuts': 'Mljeveni orašasti plodovi',
+      'soy': 'Soja',
+      'sesame': 'Susam (tahini)',
+      'zucchini': 'Tikvica',
+      'carrot': 'Mrkva',
+      'pumpkin': 'Bundeva',
+      'broccoli': 'Brokula',
+      'potato': 'Krompir',
+      'greenBeans': 'Mahune',
+      'banana': 'Banana',
+      'pear': 'Kruška',
+      'apple': 'Jabuka',
+      'avocado': 'Avokado',
+      'orange': 'Narandža',
+      'strawberry': 'Jagode',
+      'chicken': 'Piletina',
+      'beef': 'Junetina',
+      'lentils': 'Sočivo',
+      'chickpeas': 'Slanutak',
+      'rice': 'Riža',
+      'other': 'Zob',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqBabyTitle => 'Stvari za bebu';
+
+  @override
+  String get pqBabyHint =>
+      'Ono što nestane bez upozorenja. Jedan dodir i ide na listu.';
+
+  @override
+  String pqBabyItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'diapers': 'Pelene',
+      'wipes': 'Vlažne maramice',
+      'formula': 'Mliječna formula',
+      'other': 'Krema za pelene',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqAddToList => 'Na listu';
+
+  @override
+  String get pqInList => 'Na listi';
+
+  @override
+  String pqAdded(String name) {
+    return '$name dodano na listu';
+  }
+
+  @override
+  String get pqOpen => 'Otvori Mališani';
 }

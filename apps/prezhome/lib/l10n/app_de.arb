@@ -1848,5 +1848,22 @@
   "onbSumGoalsSub": "Was du aus dem Kopf haben willst",
   "onbSumBasicKitchen": "Herd und Topf",
   "onbSumFoodSub": "Was zu Hause nicht gegessen wird",
-  "onbSumNoStores": "Kein Supermarkt gewählt"
+  "onbSumNoStores": "Kein Supermarkt gewählt",
+  "pqTitle": "Kleine",
+  "pqAgeTitle": "Achtung in diesem Alter",
+  "pqDoctor": "Allgemeiner Leitfaden nach AEP und AESAN. Frag im Zweifel die Kinderärztin oder den Kinderarzt.",
+  "pqRule": "{rule, select, milkOnly{Bis 6 Monate nur Milch (Mutter- oder Pre-Milch). Wann es mit Beikost losgeht, sagt dir die Kinderarztpraxis.} honey{Kein Honig vor dem 1. Geburtstag.} saltSugar{Kein zugesetztes Salz oder Zucker vor dem 1. Geburtstag.} cowMilk{Kuhmilch noch nicht als Getränk (bis zum 1. Geburtstag).} leafy{Kein Spinat und kein Mangold vor dem 1. Geburtstag.} bigFish{Kein Schwertfisch, Hai, Roter Thun oder Hecht bis 3 Jahre.} bigFishLimit{Schwertfisch, Hai, Roter Thun oder Hecht: höchstens 50 g pro Woche bis 12 Jahre.} nuts{Nüsse nur gemahlen oder als Mus, nie ganz, bis 5 Jahre.} other{Trauben, Kirschtomaten und Oliven immer längs geviertelt.}}",
+  "pqFoodsTitle": "Neue Lebensmittel",
+  "pqTriedCount": "{n} von {total} probiert",
+  "pqFoodsHint": "Tippe an, was schon probiert wurde, dann siehst du sofort, was fehlt.",
+  "pqFoodGroup": "{group, select, allergen{Allergene} veg{Gemüse} fruit{Obst} other{Und außerdem}}",
+  "pqAllergenHint": "Einzeln, mit ein paar Tagen Abstand zwischen neuen.",
+  "pqFood": "{food, select, egg{Ei} fish{Weißfisch} gluten{Gluten (Brot, Nudeln)} dairy{Naturjoghurt} peanut{Erdnussmus} nuts{Gemahlene Nüsse} soy{Soja} sesame{Sesam (Tahini)} zucchini{Zucchini} carrot{Karotte} pumpkin{Kürbis} broccoli{Brokkoli} potato{Kartoffel} greenBeans{Grüne Bohnen} banana{Banane} pear{Birne} apple{Apfel} avocado{Avocado} orange{Orange} strawberry{Erdbeeren} chicken{Hähnchen} beef{Rind} lentils{Linsen} chickpeas{Kichererbsen} rice{Reis} other{Hafer}}",
+  "pqBabyTitle": "Babysachen",
+  "pqBabyHint": "Was plötzlich ausgeht. Ein Tipp und es steht auf der Liste.",
+  "pqBabyItem": "{item, select, diapers{Windeln} wipes{Feuchttücher} formula{Säuglingsmilch} other{Wundschutzcreme}}",
+  "pqAddToList": "Auf die Liste",
+  "pqInList": "Auf der Liste",
+  "pqAdded": "{name} steht auf der Liste",
+  "pqOpen": "Kleine öffnen"
 }

@@ -7575,4 +7575,127 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onbSumNoStores => 'Sin súper elegido';
+
+  @override
+  String get pqTitle => 'Peques';
+
+  @override
+  String get pqAgeTitle => 'Ojo a su edad';
+
+  @override
+  String get pqDoctor =>
+      'Guía general basada en la AEP y la AESAN. Ante cualquier duda, pregunta a su pediatra.';
+
+  @override
+  String pqRule(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'milkOnly':
+          'Hasta los 6 meses, solo leche (materna o de fórmula). Su pediatra te dirá cuándo empezar con lo demás.',
+      'honey': 'Nada de miel antes del año.',
+      'saltSugar': 'Sin sal ni azúcar añadidos hasta el año.',
+      'cowMilk': 'La leche de vaca, todavía no como bebida (hasta el año).',
+      'leafy': 'Ni espinacas ni acelgas antes del año.',
+      'bigFish':
+          'Nada de pez espada, tiburón, atún rojo ni lucio hasta los 3 años.',
+      'bigFishLimit':
+          'Pez espada, tiburón, atún rojo o lucio: como mucho 50 g a la semana hasta los 12 años.',
+      'nuts':
+          'Frutos secos solo molidos o en crema, nunca enteros, hasta los 5 años.',
+      'other':
+          'Uvas, tomates cherry y aceitunas, siempre cortados en cuartos a lo largo.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqFoodsTitle => 'Alimentos nuevos';
+
+  @override
+  String pqTriedCount(int n, int total) {
+    return '$n de $total probados';
+  }
+
+  @override
+  String get pqFoodsHint =>
+      'Toca lo que ya ha probado y verás de un vistazo lo que falta.';
+
+  @override
+  String pqFoodGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'allergen': 'Alérgenos',
+      'veg': 'Verduras',
+      'fruit': 'Frutas',
+      'other': 'Y además',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqAllergenHint =>
+      'De uno en uno, con unos días entre uno nuevo y el siguiente.';
+
+  @override
+  String pqFood(String food) {
+    String _temp0 = intl.Intl.selectLogic(food, {
+      'egg': 'Huevo',
+      'fish': 'Pescado blanco',
+      'gluten': 'Gluten (pan, pasta)',
+      'dairy': 'Yogur natural',
+      'peanut': 'Crema de cacahuete',
+      'nuts': 'Frutos secos molidos',
+      'soy': 'Soja',
+      'sesame': 'Sésamo (tahini)',
+      'zucchini': 'Calabacín',
+      'carrot': 'Zanahoria',
+      'pumpkin': 'Calabaza',
+      'broccoli': 'Brócoli',
+      'potato': 'Patata',
+      'greenBeans': 'Judías verdes',
+      'banana': 'Plátano',
+      'pear': 'Pera',
+      'apple': 'Manzana',
+      'avocado': 'Aguacate',
+      'orange': 'Naranja',
+      'strawberry': 'Fresas',
+      'chicken': 'Pollo',
+      'beef': 'Ternera',
+      'lentils': 'Lentejas',
+      'chickpeas': 'Garbanzos',
+      'rice': 'Arroz',
+      'other': 'Avena',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqBabyTitle => 'Lo del bebé';
+
+  @override
+  String get pqBabyHint =>
+      'Lo que se acaba sin avisar. Un toque y va a la lista.';
+
+  @override
+  String pqBabyItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'diapers': 'Pañales',
+      'wipes': 'Toallitas',
+      'formula': 'Leche de fórmula',
+      'other': 'Crema del pañal',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqAddToList => 'A la lista';
+
+  @override
+  String get pqInList => 'En la lista';
+
+  @override
+  String pqAdded(String name) {
+    return '$name, a la lista';
+  }
+
+  @override
+  String get pqOpen => 'Abrir Peques';
 }

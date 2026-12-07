@@ -10,6 +10,7 @@ import 'economy_screen.dart';
 import 'shared_expenses_screen.dart';
 import 'home_info_screen.dart';
 import 'services/data_export.dart';
+import 'peques_screen.dart';
 import 'plan_usage_screen.dart';
 import 'stats_screen.dart';
 import 'l10n/l10n.dart';
@@ -21,6 +22,7 @@ import 'services/home_country.dart';
 import 'services/home_invites.dart';
 import 'services/home_people.dart';
 import 'models/home_person.dart';
+import 'models/peques_guide.dart';
 import 'onboarding/members_editor.dart';
 import 'services/local_stores.dart';
 import 'services/nearby_stores_service.dart';
@@ -725,13 +727,27 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                   p.name,
                   '${context.l.hhNoAccount} · '
                   '${personAgeLabel(context, p, DateTime.now())}',
-                  trailing: IconButton(
-                    tooltip: context.l.remove,
-                    icon: Icon(
-                      Icons.person_remove_outlined,
-                      color: AppColors.inkMuted,
-                    ),
-                    onPressed: () => _removePerson(p.id!, p.name),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (p.isKidOn(DateTime.now()))
+                        IconButton(
+                          tooltip: context.l.pqOpen,
+                          icon: Icon(
+                            Icons.child_care_rounded,
+                            color: AppColors.peach,
+                          ),
+                          onPressed: () => _openPeques(data, p),
+                        ),
+                      IconButton(
+                        tooltip: context.l.remove,
+                        icon: Icon(
+                          Icons.person_remove_outlined,
+                          color: AppColors.inkMuted,
+                        ),
+                        onPressed: () => _removePerson(p.id!, p.name),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -1238,6 +1254,19 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     } catch (_) {
       return '';
     }
+  }
+
+  void _openPeques(_HouseholdData data, HomePerson p) {
+    final kids = PequesGuide.kidsOf(data.people, DateTime.now());
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PequesScreen(
+          homeId: data.homeId!,
+          kids: kids,
+          initial: kids.indexWhere((k) => k.id == p.id),
+        ),
+      ),
+    );
   }
 
   /// Mensaje listo para WhatsApp con el código. Quien lo recibe solo tiene

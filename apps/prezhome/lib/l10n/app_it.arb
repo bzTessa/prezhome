@@ -1848,5 +1848,22 @@
   "onbSumGoalsSub": "Quello che vuoi toglierti dalla testa",
   "onbSumBasicKitchen": "Fornello e pentola",
   "onbSumFoodSub": "Quello che non si mangia in casa",
-  "onbSumNoStores": "Nessun supermercato scelto"
+  "onbSumNoStores": "Nessun supermercato scelto",
+  "pqTitle": "Piccoli",
+  "pqAgeTitle": "Attenzione alla sua età",
+  "pqDoctor": "Guida generale basata su AEP e AESAN. Per qualsiasi dubbio, chiedi al pediatra.",
+  "pqRule": "{rule, select, milkOnly{Fino ai 6 mesi, solo latte (materno o formulato). Il pediatra ti dirà quando iniziare il resto.} honey{Niente miele prima dell'anno.} saltSugar{Niente sale né zucchero aggiunti prima dell'anno.} cowMilk{Il latte vaccino non ancora come bevanda (fino all'anno).} leafy{Niente spinaci né bietole prima dell'anno.} bigFish{Niente pesce spada, squalo, tonno rosso né luccio fino ai 3 anni.} bigFishLimit{Pesce spada, squalo, tonno rosso o luccio: al massimo 50 g a settimana fino ai 12 anni.} nuts{Frutta secca solo macinata o in crema, mai intera, fino ai 5 anni.} other{Uva, pomodorini e olive sempre tagliati in quattro per il lungo.}}",
+  "pqFoodsTitle": "Alimenti nuovi",
+  "pqTriedCount": "{n} di {total} provati",
+  "pqFoodsHint": "Tocca ciò che ha già provato e vedrai subito cosa manca.",
+  "pqFoodGroup": "{group, select, allergen{Allergeni} veg{Verdure} fruit{Frutta} other{E inoltre}}",
+  "pqAllergenHint": "Uno alla volta, con qualche giorno tra uno nuovo e il successivo.",
+  "pqFood": "{food, select, egg{Uovo} fish{Pesce bianco} gluten{Glutine (pane, pasta)} dairy{Yogurt bianco} peanut{Crema di arachidi} nuts{Frutta secca macinata} soy{Soia} sesame{Sesamo (tahini)} zucchini{Zucchina} carrot{Carota} pumpkin{Zucca} broccoli{Broccoli} potato{Patata} greenBeans{Fagiolini} banana{Banana} pear{Pera} apple{Mela} avocado{Avocado} orange{Arancia} strawberry{Fragole} chicken{Pollo} beef{Manzo} lentils{Lenticchie} chickpeas{Ceci} rice{Riso} other{Avena}}",
+  "pqBabyTitle": "Cose del bebè",
+  "pqBabyHint": "Quello che finisce senza avvisare. Un tocco e va in lista.",
+  "pqBabyItem": "{item, select, diapers{Pannolini} wipes{Salviette} formula{Latte artificiale} other{Crema per il cambio}}",
+  "pqAddToList": "In lista",
+  "pqInList": "In lista",
+  "pqAdded": "{name} aggiunto alla lista",
+  "pqOpen": "Apri Piccoli"
 }

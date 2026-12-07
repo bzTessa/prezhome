@@ -1901,5 +1901,22 @@
   "onbSumGoalsSub": "El que et vols treure del cap",
   "onbSumBasicKitchen": "Foc i olla",
   "onbSumFoodSub": "El que no es menja a casa",
-  "onbSumNoStores": "Cap súper triat"
+  "onbSumNoStores": "Cap súper triat",
+  "pqTitle": "Petits",
+  "pqAgeTitle": "Compte a la seva edat",
+  "pqDoctor": "Guia general basada en l'AEP i l'AESAN. Davant qualsevol dubte, pregunta al seu pediatre.",
+  "pqRule": "{rule, select, milkOnly{Fins als 6 mesos, només llet (materna o de fórmula). El pediatre et dirà quan començar amb la resta.} honey{Res de mel abans de l'any.} saltSugar{Sense sal ni sucre afegits fins a l'any.} cowMilk{La llet de vaca, encara no com a beguda (fins a l'any).} leafy{Ni espinacs ni bledes abans de l'any.} bigFish{Res de peix espasa, tauró, tonyina vermella ni lluç de riu fins als 3 anys.} bigFishLimit{Peix espasa, tauró, tonyina vermella o lluç de riu: com a màxim 50 g a la setmana fins als 12 anys.} nuts{Fruits secs només mòlts o en crema, mai sencers, fins als 5 anys.} other{Raïm, tomàquets cherry i olives, sempre tallats a quarts de llarg.}}",
+  "pqFoodsTitle": "Aliments nous",
+  "pqTriedCount": "{n} de {total} provats",
+  "pqFoodsHint": "Toca el que ja ha provat i veuràs d'un cop d'ull el que falta.",
+  "pqFoodGroup": "{group, select, allergen{Al·lèrgens} veg{Verdures} fruit{Fruites} other{I a més}}",
+  "pqAllergenHint": "D'un en un, amb uns dies entre un de nou i el següent.",
+  "pqFood": "{food, select, egg{Ou} fish{Peix blanc} gluten{Gluten (pa, pasta)} dairy{Iogurt natural} peanut{Crema de cacauet} nuts{Fruits secs mòlts} soy{Soja} sesame{Sèsam (tahina)} zucchini{Carbassó} carrot{Pastanaga} pumpkin{Carbassa} broccoli{Bròquil} potato{Patata} greenBeans{Mongetes tendres} banana{Plàtan} pear{Pera} apple{Poma} avocado{Alvocat} orange{Taronja} strawberry{Maduixes} chicken{Pollastre} beef{Vedella} lentils{Llenties} chickpeas{Cigrons} rice{Arròs} other{Civada}}",
+  "pqBabyTitle": "Coses del nadó",
+  "pqBabyHint": "El que s'acaba sense avisar. Un toc i va a la llista.",
+  "pqBabyItem": "{item, select, diapers{Bolquers} wipes{Tovalloletes} formula{Llet de fórmula} other{Crema del bolquer}}",
+  "pqAddToList": "A la llista",
+  "pqInList": "A la llista",
+  "pqAdded": "{name}, a la llista",
+  "pqOpen": "Obrir Petits"
 }

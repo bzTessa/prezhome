@@ -11528,6 +11528,108 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Sin súper elegido'**
   String get onbSumNoStores;
+
+  /// No description provided for @pqTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Peques'**
+  String get pqTitle;
+
+  /// No description provided for @pqAgeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ojo a su edad'**
+  String get pqAgeTitle;
+
+  /// No description provided for @pqDoctor.
+  ///
+  /// In es, this message translates to:
+  /// **'Guía general basada en la AEP y la AESAN. Ante cualquier duda, pregunta a su pediatra.'**
+  String get pqDoctor;
+
+  /// No description provided for @pqRule.
+  ///
+  /// In es, this message translates to:
+  /// **'{rule, select, milkOnly{Hasta los 6 meses, solo leche (materna o de fórmula). Su pediatra te dirá cuándo empezar con lo demás.} honey{Nada de miel antes del año.} saltSugar{Sin sal ni azúcar añadidos hasta el año.} cowMilk{La leche de vaca, todavía no como bebida (hasta el año).} leafy{Ni espinacas ni acelgas antes del año.} bigFish{Nada de pez espada, tiburón, atún rojo ni lucio hasta los 3 años.} bigFishLimit{Pez espada, tiburón, atún rojo o lucio: como mucho 50 g a la semana hasta los 12 años.} nuts{Frutos secos solo molidos o en crema, nunca enteros, hasta los 5 años.} other{Uvas, tomates cherry y aceitunas, siempre cortados en cuartos a lo largo.}}'**
+  String pqRule(String rule);
+
+  /// No description provided for @pqFoodsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Alimentos nuevos'**
+  String get pqFoodsTitle;
+
+  /// No description provided for @pqTriedCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} de {total} probados'**
+  String pqTriedCount(int n, int total);
+
+  /// No description provided for @pqFoodsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca lo que ya ha probado y verás de un vistazo lo que falta.'**
+  String get pqFoodsHint;
+
+  /// No description provided for @pqFoodGroup.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, allergen{Alérgenos} veg{Verduras} fruit{Frutas} other{Y además}}'**
+  String pqFoodGroup(String group);
+
+  /// No description provided for @pqAllergenHint.
+  ///
+  /// In es, this message translates to:
+  /// **'De uno en uno, con unos días entre uno nuevo y el siguiente.'**
+  String get pqAllergenHint;
+
+  /// No description provided for @pqFood.
+  ///
+  /// In es, this message translates to:
+  /// **'{food, select, egg{Huevo} fish{Pescado blanco} gluten{Gluten (pan, pasta)} dairy{Yogur natural} peanut{Crema de cacahuete} nuts{Frutos secos molidos} soy{Soja} sesame{Sésamo (tahini)} zucchini{Calabacín} carrot{Zanahoria} pumpkin{Calabaza} broccoli{Brócoli} potato{Patata} greenBeans{Judías verdes} banana{Plátano} pear{Pera} apple{Manzana} avocado{Aguacate} orange{Naranja} strawberry{Fresas} chicken{Pollo} beef{Ternera} lentils{Lentejas} chickpeas{Garbanzos} rice{Arroz} other{Avena}}'**
+  String pqFood(String food);
+
+  /// No description provided for @pqBabyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo del bebé'**
+  String get pqBabyTitle;
+
+  /// No description provided for @pqBabyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que se acaba sin avisar. Un toque y va a la lista.'**
+  String get pqBabyHint;
+
+  /// No description provided for @pqBabyItem.
+  ///
+  /// In es, this message translates to:
+  /// **'{item, select, diapers{Pañales} wipes{Toallitas} formula{Leche de fórmula} other{Crema del pañal}}'**
+  String pqBabyItem(String item);
+
+  /// No description provided for @pqAddToList.
+  ///
+  /// In es, this message translates to:
+  /// **'A la lista'**
+  String get pqAddToList;
+
+  /// No description provided for @pqInList.
+  ///
+  /// In es, this message translates to:
+  /// **'En la lista'**
+  String get pqInList;
+
+  /// No description provided for @pqAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'{name}, a la lista'**
+  String pqAdded(String name);
+
+  /// No description provided for @pqOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir Peques'**
+  String get pqOpen;
 }
 
 class _AppLocalizationsDelegate

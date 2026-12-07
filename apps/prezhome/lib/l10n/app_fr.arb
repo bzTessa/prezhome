@@ -1848,5 +1848,22 @@
   "onbSumGoalsSub": "Ce que tu veux te sortir de la tête",
   "onbSumBasicKitchen": "Plaque et casserole",
   "onbSumFoodSub": "Ce qu'on ne mange pas à la maison",
-  "onbSumNoStores": "Aucun supermarché choisi"
+  "onbSumNoStores": "Aucun supermarché choisi",
+  "pqTitle": "Petits",
+  "pqAgeTitle": "Attention à son âge",
+  "pqDoctor": "Guide général basé sur l'AEP et l'AESAN. En cas de doute, demandez à son pédiatre.",
+  "pqRule": "{rule, select, milkOnly{Jusqu'à 6 mois, seulement du lait (maternel ou infantile). Son pédiatre vous dira quand commencer le reste.} honey{Pas de miel avant 1 an.} saltSugar{Ni sel ni sucre ajoutés avant 1 an.} cowMilk{Pas encore de lait de vache comme boisson (avant 1 an).} leafy{Ni épinards ni blettes avant 1 an.} bigFish{Ni espadon, ni requin, ni thon rouge, ni brochet avant 3 ans.} bigFishLimit{Espadon, requin, thon rouge ou brochet : 50 g par semaine au maximum jusqu'à 12 ans.} nuts{Fruits à coque seulement moulus ou en purée, jamais entiers, jusqu'à 5 ans.} other{Raisins, tomates cerises et olives toujours coupés en quatre dans la longueur.}}",
+  "pqFoodsTitle": "Nouveaux aliments",
+  "pqTriedCount": "{n} sur {total} goûtés",
+  "pqFoodsHint": "Touchez ce qu'il a déjà goûté pour voir d'un coup d'œil ce qui manque.",
+  "pqFoodGroup": "{group, select, allergen{Allergènes} veg{Légumes} fruit{Fruits} other{Et aussi}}",
+  "pqAllergenHint": "Un par un, avec quelques jours entre chaque nouveau.",
+  "pqFood": "{food, select, egg{Œuf} fish{Poisson blanc} gluten{Gluten (pain, pâtes)} dairy{Yaourt nature} peanut{Beurre de cacahuète} nuts{Fruits à coque moulus} soy{Soja} sesame{Sésame (tahini)} zucchini{Courgette} carrot{Carotte} pumpkin{Potiron} broccoli{Brocoli} potato{Pomme de terre} greenBeans{Haricots verts} banana{Banane} pear{Poire} apple{Pomme} avocado{Avocat} orange{Orange} strawberry{Fraises} chicken{Poulet} beef{Bœuf} lentils{Lentilles} chickpeas{Pois chiches} rice{Riz} other{Avoine}}",
+  "pqBabyTitle": "Pour bébé",
+  "pqBabyHint": "Ce qui s'épuise sans prévenir. Un toucher et c'est sur la liste.",
+  "pqBabyItem": "{item, select, diapers{Couches} wipes{Lingettes} formula{Lait infantile} other{Crème pour le change}}",
+  "pqAddToList": "À la liste",
+  "pqInList": "Sur la liste",
+  "pqAdded": "{name} ajouté à la liste",
+  "pqOpen": "Ouvrir Petits"
 }

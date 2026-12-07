@@ -7575,4 +7575,127 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get onbSumNoStores => 'Cap súper triat';
+
+  @override
+  String get pqTitle => 'Petits';
+
+  @override
+  String get pqAgeTitle => 'Compte a la seva edat';
+
+  @override
+  String get pqDoctor =>
+      'Guia general basada en l\'AEP i l\'AESAN. Davant qualsevol dubte, pregunta al seu pediatre.';
+
+  @override
+  String pqRule(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'milkOnly':
+          'Fins als 6 mesos, només llet (materna o de fórmula). El pediatre et dirà quan començar amb la resta.',
+      'honey': 'Res de mel abans de l\'any.',
+      'saltSugar': 'Sense sal ni sucre afegits fins a l\'any.',
+      'cowMilk': 'La llet de vaca, encara no com a beguda (fins a l\'any).',
+      'leafy': 'Ni espinacs ni bledes abans de l\'any.',
+      'bigFish':
+          'Res de peix espasa, tauró, tonyina vermella ni lluç de riu fins als 3 anys.',
+      'bigFishLimit':
+          'Peix espasa, tauró, tonyina vermella o lluç de riu: com a màxim 50 g a la setmana fins als 12 anys.',
+      'nuts':
+          'Fruits secs només mòlts o en crema, mai sencers, fins als 5 anys.',
+      'other':
+          'Raïm, tomàquets cherry i olives, sempre tallats a quarts de llarg.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqFoodsTitle => 'Aliments nous';
+
+  @override
+  String pqTriedCount(int n, int total) {
+    return '$n de $total provats';
+  }
+
+  @override
+  String get pqFoodsHint =>
+      'Toca el que ja ha provat i veuràs d\'un cop d\'ull el que falta.';
+
+  @override
+  String pqFoodGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'allergen': 'Al·lèrgens',
+      'veg': 'Verdures',
+      'fruit': 'Fruites',
+      'other': 'I a més',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqAllergenHint =>
+      'D\'un en un, amb uns dies entre un de nou i el següent.';
+
+  @override
+  String pqFood(String food) {
+    String _temp0 = intl.Intl.selectLogic(food, {
+      'egg': 'Ou',
+      'fish': 'Peix blanc',
+      'gluten': 'Gluten (pa, pasta)',
+      'dairy': 'Iogurt natural',
+      'peanut': 'Crema de cacauet',
+      'nuts': 'Fruits secs mòlts',
+      'soy': 'Soja',
+      'sesame': 'Sèsam (tahina)',
+      'zucchini': 'Carbassó',
+      'carrot': 'Pastanaga',
+      'pumpkin': 'Carbassa',
+      'broccoli': 'Bròquil',
+      'potato': 'Patata',
+      'greenBeans': 'Mongetes tendres',
+      'banana': 'Plàtan',
+      'pear': 'Pera',
+      'apple': 'Poma',
+      'avocado': 'Alvocat',
+      'orange': 'Taronja',
+      'strawberry': 'Maduixes',
+      'chicken': 'Pollastre',
+      'beef': 'Vedella',
+      'lentils': 'Llenties',
+      'chickpeas': 'Cigrons',
+      'rice': 'Arròs',
+      'other': 'Civada',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqBabyTitle => 'Coses del nadó';
+
+  @override
+  String get pqBabyHint =>
+      'El que s\'acaba sense avisar. Un toc i va a la llista.';
+
+  @override
+  String pqBabyItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'diapers': 'Bolquers',
+      'wipes': 'Tovalloletes',
+      'formula': 'Llet de fórmula',
+      'other': 'Crema del bolquer',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqAddToList => 'A la llista';
+
+  @override
+  String get pqInList => 'A la llista';
+
+  @override
+  String pqAdded(String name) {
+    return '$name, a la llista';
+  }
+
+  @override
+  String get pqOpen => 'Obrir Petits';
 }
