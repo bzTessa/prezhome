@@ -12,6 +12,7 @@ import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'l10n/l10n.dart';
 import 'widgets/cat_glow.dart';
+import 'theme/soft_input_border.dart';
 
 /// Registra comida a partir de una foto del plato: la IA estima los alimentos
 /// y sus calorías/macros, y luego la persona REVISA y CORRIGE lo detectado
@@ -715,7 +716,7 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
     isDense: true,
     filled: true,
     fillColor: AppColors.cream,
-    border: OutlineInputBorder(
+    border: SoftInputBorder(
       borderRadius: BorderRadius.circular(12),
       borderSide: BorderSide.none,
     ),

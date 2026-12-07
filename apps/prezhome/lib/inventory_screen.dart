@@ -45,6 +45,7 @@ import 'widgets/animations/app_transitions.dart';
 import 'discover_recipes_screen.dart';
 import 'l10n/l10n.dart';
 import 'widgets/hide_fab_on_scroll.dart';
+import 'theme/soft_input_border.dart';
 
 class InventoryScreen extends StatefulWidget {
   final bool embedded;
@@ -968,11 +969,11 @@ class _InventoryScreenState extends State<InventoryScreen> {
             filled: true,
             fillColor: AppColors.card,
             contentPadding: const EdgeInsets.symmetric(vertical: 12),
-            enabledBorder: OutlineInputBorder(
+            enabledBorder: SoftInputBorder(
               borderRadius: BorderRadius.circular(AppRadius.md),
               borderSide: BorderSide(color: AppColors.cardEdge),
             ),
-            focusedBorder: OutlineInputBorder(
+            focusedBorder: SoftInputBorder(
               borderRadius: BorderRadius.circular(AppRadius.md),
               borderSide: BorderSide(color: AppColors.woodDark, width: 1.5),
             ),
@@ -2288,9 +2289,6 @@ class _InventoryScreenState extends State<InventoryScreen> {
               ChoiceChip(
                 label: Text(label),
                 selected: selected,
-                showCheckmark: false,
-                selectedColor: AppColors.wood,
-                backgroundColor: AppColors.card,
                 onSelected: (_) => onTap(),
               );
           return SafeArea(

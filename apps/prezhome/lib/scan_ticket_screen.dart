@@ -28,6 +28,7 @@ import 'widgets/food_category_icon.dart';
 import 'widgets/miau_character.dart';
 import 'l10n/l10n.dart';
 import 'widgets/cat_glow.dart';
+import 'theme/soft_input_border.dart';
 
 /// Escanea un ticket con la cámara/galería, lo procesa con IA y muestra una
 /// pantalla de revisión editable antes de guardar. Aprende las correcciones.
@@ -1147,7 +1148,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
     isDense: true,
     filled: true,
     fillColor: AppColors.cream,
-    border: OutlineInputBorder(
+    border: SoftInputBorder(
       borderRadius: BorderRadius.circular(12),
       borderSide: BorderSide.none,
     ),

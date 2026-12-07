@@ -24,6 +24,7 @@ import '../utils/shopping_display.dart';
 import 'miau_character.dart';
 import 'segmented_pill.dart';
 import '../services/inbox.dart';
+import '../theme/soft_input_border.dart';
 
 enum _QuickCaptureResult { saved, ticket, barcode, recipe }
 
@@ -297,11 +298,11 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
                 hintText: hint,
                 filled: true,
                 fillColor: AppColors.card,
-                enabledBorder: OutlineInputBorder(
+                enabledBorder: SoftInputBorder(
                   borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide: BorderSide(color: AppColors.cardEdge),
                 ),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: SoftInputBorder(
                   borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide: BorderSide(
                     color: AppColors.terracotta,

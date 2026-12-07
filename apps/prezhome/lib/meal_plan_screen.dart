@@ -54,6 +54,7 @@ import 'widgets/animations/app_transitions.dart';
 import 'l10n/l10n.dart';
 import 'widgets/hide_fab_on_scroll.dart';
 import 'widgets/cat_glow.dart';
+import 'theme/soft_input_border.dart';
 
 /// Planificador semanal de comidas (v1).
 class MealPlanScreen extends StatefulWidget {
@@ -1269,9 +1270,6 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               ChoiceChip(
                 label: Text(label),
                 selected: selected,
-                showCheckmark: false,
-                selectedColor: AppColors.wood,
-                backgroundColor: AppColors.card,
                 onSelected: (_) => setSheet(onTap),
               );
           Widget label(String text) => Padding(
@@ -1577,8 +1575,6 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                                 FilterChip(
                                   label: Text(context.l.mealType(t)),
                                   selected: leftover.contains(t),
-                                  selectedColor: AppColors.wood,
-                                  backgroundColor: AppColors.card,
                                   onSelected: (v) => setSheet(
                                     () => v
                                         ? leftover.add(t)
@@ -3222,7 +3218,6 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                       child: Text(labels[i], textAlign: TextAlign.center),
                     ),
                     selected: selected,
-                    backgroundColor: AppColors.cream,
                     onSelected: (_) async {
                       await PlanPrefs.save(
                         PlanPrefs.current.value.copyWith(energy: i),
@@ -3475,11 +3470,11 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                     filled: true,
                     fillColor: AppColors.card,
                     contentPadding: const EdgeInsets.symmetric(vertical: 2),
-                    enabledBorder: OutlineInputBorder(
+                    enabledBorder: SoftInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: BorderSide(color: AppColors.wood, width: 1.4),
                     ),
-                    focusedBorder: OutlineInputBorder(
+                    focusedBorder: SoftInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: BorderSide(
                         color: AppColors.woodDark,

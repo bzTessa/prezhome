@@ -12,6 +12,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/money.dart';
 import '../segmented_pill.dart';
 import '../supermarket_badge.dart';
+import '../../theme/soft_input_border.dart';
 
 /// Carga la comparación para un subconjunto concreto de catálogos/tiendas.
 typedef ScopedBasketLoader =
@@ -821,7 +822,7 @@ class _NearbyBanner extends StatelessWidget {
                             horizontal: 12,
                             vertical: 10,
                           ),
-                          border: OutlineInputBorder(
+                          border: SoftInputBorder(
                             borderRadius: BorderRadius.circular(AppRadius.sm),
                           ),
                         ),

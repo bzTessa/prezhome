@@ -21,6 +21,7 @@ import 'utils/ticket_date.dart';
 import 'widgets/list_skeleton.dart';
 import 'l10n/l10n.dart';
 import 'widgets/cat_glow.dart';
+import 'theme/soft_input_border.dart';
 
 class EconomyScreen extends StatefulWidget {
   const EconomyScreen({super.key, this.showPoints = true});
@@ -241,7 +242,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
             labelText: context.l.ecoAmount(currencySymbol()),
             filled: true,
             fillColor: AppColors.card,
-            border: OutlineInputBorder(
+            border: SoftInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: BorderSide.none,
             ),
@@ -436,7 +437,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
       labelText: label,
       filled: true,
       fillColor: AppColors.card,
-      border: OutlineInputBorder(
+      border: SoftInputBorder(
         borderRadius: BorderRadius.circular(AppRadius.md),
         borderSide: BorderSide.none,
       ),

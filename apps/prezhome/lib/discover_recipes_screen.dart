@@ -21,6 +21,7 @@ import 'utils/pantry_ideas.dart';
 import 'utils/shopping_categories.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/supermarket_badge.dart';
+import 'theme/soft_input_border.dart';
 
 /// "Ideas personalizadas" (estilo mise): eliges parámetros y la IA propone
 /// recetas. Puedes guardar las que te gusten en tus recetas.
@@ -595,16 +596,8 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
         for (final e in options.entries)
           ChoiceChip(
             label: Text(e.value),
-            avatar: icons[e.key] == null
-                ? null
-                : Icon(icons[e.key], size: 18, color: AppColors.woodDark),
-            showCheckmark: false,
+            avatar: icons[e.key] == null ? null : Icon(icons[e.key], size: 18),
             selected: isSelected(e.key),
-            backgroundColor: AppColors.card,
-            selectedColor: AppColors.peachBg,
-            side: BorderSide(
-              color: isSelected(e.key) ? AppColors.wood : AppColors.line,
-            ),
             onSelected: enabled ? (_) => setState(() => onTap(e.key)) : null,
           ),
       ],
@@ -653,11 +646,11 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
             isDense: true,
             filled: true,
             fillColor: AppColors.paper,
-            border: OutlineInputBorder(
+            border: SoftInputBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide: BorderSide(color: AppColors.line),
             ),
-            enabledBorder: OutlineInputBorder(
+            enabledBorder: SoftInputBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide: BorderSide(color: AppColors.line),
             ),
