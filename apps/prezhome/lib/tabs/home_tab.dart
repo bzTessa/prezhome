@@ -1310,7 +1310,7 @@ class HomeTabState extends State<HomeTab> {
                   ),
             number: false,
             icon: Icons.child_care_rounded,
-            image: 'assets/images/onb_personas.png',
+            image: 'assets/images/peq_fila.png',
             tone: WarmTileTone.peach,
             onTap: _openPeques,
           ),

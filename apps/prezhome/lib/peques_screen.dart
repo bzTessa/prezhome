@@ -168,12 +168,16 @@ class _PequesScreenState extends State<PequesScreen> {
     final name = kid.name.trim();
     return Row(
       children: [
-        CircleAvatar(
-          radius: 28,
-          backgroundColor: AppColors.peachBg,
-          child: Text(
-            name.isEmpty ? '?' : name.characters.first.toUpperCase(),
-            style: AppFonts.serif(fontSize: 26, color: AppColors.peach),
+        SizedBox.square(
+          dimension: 76,
+          child: ExcludeSemantics(
+            child: Image.asset(
+              kid.groupOn(today) == AgeGroup.baby
+                  ? 'assets/images/peq_bebe.png'
+                  : 'assets/images/peq_nino.png',
+              fit: BoxFit.contain,
+              cacheWidth: 228,
+            ),
           ),
         ),
         const SizedBox(width: 14),
@@ -203,15 +207,22 @@ class _PequesScreenState extends State<PequesScreen> {
         children: [
           Row(
             children: [
+              const _Drawing('assets/images/peq_alimentos.png'),
+              const SizedBox(width: 10),
               Expanded(
-                child: Text(l.pqFoodsTitle, style: AppTextStyles.sheetTitle),
-              ),
-              Text(
-                l.pqTriedCount(count, pequesFoods.length),
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.sage,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.pqFoodsTitle, style: AppTextStyles.sheetTitle),
+                    Text(
+                      l.pqTriedCount(count, pequesFoods.length),
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.sage,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -258,7 +269,15 @@ class _PequesScreenState extends State<PequesScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l.pqBabyTitle, style: AppTextStyles.sheetTitle),
+          Row(
+            children: [
+              const _Drawing('assets/images/peq_bebe_cosas.png'),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(l.pqBabyTitle, style: AppTextStyles.sheetTitle),
+              ),
+            ],
+          ),
           const SizedBox(height: 4),
           Padding(
             padding: const EdgeInsets.only(right: 10),
@@ -356,6 +375,21 @@ class _FoodChip extends StatelessWidget {
   );
 }
 
+/// Dibujo pequeño junto al título de cada tarjeta.
+class _Drawing extends StatelessWidget {
+  const _Drawing(this.asset);
+
+  final String asset;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: 48,
+    child: ExcludeSemantics(
+      child: Image.asset(asset, fit: BoxFit.contain, cacheWidth: 144),
+    ),
+  );
+}
+
 class _Paper extends StatelessWidget {
   const _Paper({
     required this.child,
@@ -390,7 +424,15 @@ class _AgeCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l.pqAgeTitle, style: AppTextStyles.sheetTitle),
+          Row(
+            children: [
+              const _Drawing('assets/images/peq_ojo.png'),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(l.pqAgeTitle, style: AppTextStyles.sheetTitle),
+              ),
+            ],
+          ),
           const SizedBox(height: 8),
           for (final r in rules)
             Padding(
