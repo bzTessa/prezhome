@@ -220,7 +220,11 @@ class WarmTileData {
     this.icon,
     this.image,
     this.extra,
+    this.trailing,
   });
+
+  /// En vez de la cifra y la flecha (el botón de "Hecho").
+  final Widget? trailing;
 
   /// Algo dibujado bajo la línea de apoyo (los días de la semana de la casa).
   final Widget? extra;
@@ -364,7 +368,10 @@ class _TileList extends StatelessWidget {
                 ],
               ),
             ),
-            if (d.number) ...[
+            if (d.trailing != null) ...[
+              const SizedBox(width: 10),
+              d.trailing!,
+            ] else if (d.number) ...[
               const SizedBox(width: 10),
               Container(
                 constraints: const BoxConstraints(minWidth: 34),
@@ -391,12 +398,14 @@ class _TileList extends StatelessWidget {
                 ),
               ),
             ],
-            const SizedBox(width: 4),
-            Icon(
-              Icons.chevron_right_rounded,
-              size: 20,
-              color: AppColors.inkMuted,
-            ),
+            if (d.trailing == null) ...[
+              const SizedBox(width: 4),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 20,
+                color: AppColors.inkMuted,
+              ),
+            ],
           ],
         ),
       ),
