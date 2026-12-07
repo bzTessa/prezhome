@@ -7383,4 +7383,45 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bwMenu => 'Balanced week with AI';
+
+  @override
+  String get bwTitle => 'Balanced week';
+
+  @override
+  String get bwExplain =>
+      'I\'ll plan this week with new recipes made for the people at home: age, goal, calories, allergies and dislikes. Legumes, fish and eggs spread out, and vegetables every day.\n\nIt replaces this week\'s meals (repeating ones stay) and redoes the shopping list. Uses 1 AI credit this month.';
+
+  @override
+  String get bwGo => 'Plan it';
+
+  @override
+  String get bwWorking =>
+      'Planning a balanced week… this takes up to a minute.';
+
+  @override
+  String bwDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals in your week',
+      one: '1 meal in your week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bwDoneHint =>
+      'These are new recipes: they don\'t show in Recipes until you keep them from the recipe itself. Change any meal by hand.';
+
+  @override
+  String get bwTrialHint => 'New recipe from your balanced week. Keep it?';
+
+  @override
+  String get bwKeep => 'Keep';
+
+  @override
+  String get bwKept => 'Saved to your recipes';
 }

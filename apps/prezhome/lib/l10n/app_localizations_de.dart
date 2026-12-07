@@ -7406,4 +7406,46 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bwMenu => 'Ausgewogene Woche mit KI';
+
+  @override
+  String get bwTitle => 'Ausgewogene Woche';
+
+  @override
+  String get bwExplain =>
+      'Ich plane diese Woche mit neuen Rezepten für die Menschen im Haushalt: Alter, Ziel, Kalorien, Allergien und Abneigungen. Hülsenfrüchte, Fisch und Eier verteilt, jeden Tag Gemüse.\n\nErsetzt die Mahlzeiten dieser Woche (wiederkehrende bleiben) und erstellt die Einkaufsliste neu. Verbraucht 1 KI-Nutzung dieses Monats.';
+
+  @override
+  String get bwGo => 'Planen';
+
+  @override
+  String get bwWorking =>
+      'Plane eine ausgewogene Woche… dauert bis zu einer Minute.';
+
+  @override
+  String bwDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mahlzeiten in deiner Woche',
+      one: '1 Mahlzeit in deiner Woche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bwDoneHint =>
+      'Das sind neue Rezepte: Sie erscheinen erst in Rezepte, wenn du sie im Rezept behältst. Ändere jede Mahlzeit von Hand.';
+
+  @override
+  String get bwTrialHint =>
+      'Neues Rezept aus deiner ausgewogenen Woche. Behalten?';
+
+  @override
+  String get bwKeep => 'Behalten';
+
+  @override
+  String get bwKept => 'In deinen Rezepten gespeichert';
 }

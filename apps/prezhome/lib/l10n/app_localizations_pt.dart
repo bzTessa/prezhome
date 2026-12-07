@@ -7410,4 +7410,46 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bwMenu => 'Semana equilibrada com IA';
+
+  @override
+  String get bwTitle => 'Semana equilibrada';
+
+  @override
+  String get bwExplain =>
+      'Preparo esta semana com receitas novas pensadas para quem vive em casa: idade, objetivo, calorias, alergias e o que não gostam. Leguminosas, peixe e ovo distribuídos e legumes todos os dias.\n\nSubstitui as refeições desta semana (as que se repetem ficam) e refaz a lista de compras. Gasta 1 uso de IA do mês.';
+
+  @override
+  String get bwGo => 'Preparar';
+
+  @override
+  String get bwWorking =>
+      'A preparar uma semana equilibrada… demora até um minuto.';
+
+  @override
+  String bwDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count refeições na tua semana',
+      one: '1 refeição na tua semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bwDoneHint =>
+      'São receitas novas: só aparecem em Receitas quando as guardares na própria receita. Muda à mão a refeição que quiseres.';
+
+  @override
+  String get bwTrialHint =>
+      'Receita nova da tua semana equilibrada. Ficas com ela?';
+
+  @override
+  String get bwKeep => 'Guardar';
+
+  @override
+  String get bwKept => 'Guardada nas tuas receitas';
 }

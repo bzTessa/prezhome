@@ -7410,4 +7410,46 @@ class AppLocalizationsCa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get bwMenu => 'Setmana equilibrada amb IA';
+
+  @override
+  String get bwTitle => 'Setmana equilibrada';
+
+  @override
+  String get bwExplain =>
+      'Et preparo aquesta setmana amb receptes noves, pensades per a qui viu a casa: edat, objectiu, calories, al·lèrgies i el que no us agrada. Llegums, peix i ou repartits i verdura cada dia.\n\nSubstitueix els àpats d\'aquesta setmana (els que es repeteixen es queden) i refà la compra. Gasta 1 ús d\'IA del mes.';
+
+  @override
+  String get bwGo => 'Prepara-la';
+
+  @override
+  String get bwWorking =>
+      'Preparant una setmana equilibrada… triga fins a un minut.';
+
+  @override
+  String bwDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count àpats a la teva setmana',
+      one: '1 àpat a la teva setmana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bwDoneHint =>
+      'Són receptes noves: no surten a Receptes fins que les desis des de la mateixa recepta. Canvia a mà l\'àpat que vulguis.';
+
+  @override
+  String get bwTrialHint =>
+      'Recepta nova de la teva setmana equilibrada. Te la quedes?';
+
+  @override
+  String get bwKeep => 'Desa';
+
+  @override
+  String get bwKept => 'Desada a les teves receptes';
 }
