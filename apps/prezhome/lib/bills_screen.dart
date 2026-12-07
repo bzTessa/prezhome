@@ -214,7 +214,7 @@ class _BillsScreenState extends State<BillsScreen> {
       decoration: AppTheme.surfaceDecoration(radius: 18),
       child: Row(
         children: [
-          Image.asset('assets/images/est_pagos.png', width: 56, height: 56),
+          Image.asset('assets/images/casa_facturas.png', width: 56, height: 56),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -343,7 +343,7 @@ class _BillsScreenState extends State<BillsScreen> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
               children: [
                 EmptyState(
-                  image: 'assets/images/est_pagos.png',
+                  image: 'assets/images/casa_facturas.png',
                   title: l.billEmptyTitle,
                   message: l.billEmptyMsg,
                 ),

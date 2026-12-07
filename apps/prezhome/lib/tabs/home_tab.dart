@@ -76,6 +76,7 @@ import '../l10n/l10n.dart';
 import '../bills_screen.dart';
 import '../car_screen.dart' show CarScreen, carCareIcon;
 import '../guests_screen.dart';
+import '../widgets/home_extras_sheet.dart' show houseDueImage;
 import '../away_screen.dart';
 import '../models/home_extras.dart';
 import '../pets_screen.dart';
@@ -1940,12 +1941,7 @@ class HomeTabState extends State<HomeTab> {
       value: '${_house.length}',
       sub: '${_houseText(first)}: ${_houseWhen(first).toLowerCase()}',
       icon: _houseIcon(first),
-      image: switch (first.kind) {
-        'renewal' => 'assets/images/est_pagos.png',
-        'care' || 'food' => 'assets/images/est_mascotas.png',
-        'guests' => 'assets/images/cat_cena.png',
-        _ => null,
-      },
+      image: houseDueImage(first),
       tone: late ? WarmTileTone.terracotta : WarmTileTone.peach,
       onTap: _openHouse,
     );
@@ -1974,6 +1970,7 @@ class HomeTabState extends State<HomeTab> {
           : l.awChecklistCount(t.done.length.clamp(0, total), total),
       number: false,
       icon: Icons.luggage_outlined,
+      image: 'assets/images/casa_viaje.png',
       tone: WarmTileTone.frost,
       onTap: () async {
         final homeId = _houseHomeId;
@@ -2032,12 +2029,19 @@ class HomeTabState extends State<HomeTab> {
                   ),
                   for (final d in _house)
                     ListTile(
-                      leading: Icon(
-                        _houseIcon(d),
-                        color: d.overdue(DateTime.now())
-                            ? AppColors.expired
-                            : AppColors.inkMuted,
-                      ),
+                      leading: AppColors.sober
+                          ? Icon(
+                              _houseIcon(d),
+                              color: d.overdue(DateTime.now())
+                                  ? AppColors.expired
+                                  : AppColors.inkMuted,
+                            )
+                          : Image.asset(
+                              houseDueImage(d),
+                              width: 40,
+                              height: 40,
+                              cacheWidth: 120,
+                            ),
                       title: Text(
                         _houseText(d),
                         style: AppTextStyles.titleSmall,

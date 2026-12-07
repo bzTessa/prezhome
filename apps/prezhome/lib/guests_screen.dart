@@ -322,7 +322,7 @@ class _GuestsScreenState extends State<GuestsScreen> {
           ? ErrorView(error: _error)
           : _events.isEmpty
           ? EmptyState(
-              image: 'assets/images/cat_cena.png',
+              image: 'assets/images/casa_invitados.png',
               title: l.guEmptyTitle,
               message: l.guEmptyMsg,
               actionLabel: l.guAdd,

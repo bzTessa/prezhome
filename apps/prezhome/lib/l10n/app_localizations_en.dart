@@ -8825,4 +8825,7 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get awAllDone => 'Home all set. Have a good trip!';
 }

@@ -146,7 +146,7 @@ class _PlantsScreenState extends State<PlantsScreen> {
           ? ErrorView(error: _error)
           : _plants.isEmpty
           ? EmptyState(
-              image: 'assets/images/est_exterior.png',
+              image: 'assets/images/casa_plantas.png',
               title: l.plantEmptyTitle,
               message: l.plantEmptyMsg,
               actionLabel: l.plantAdd,
@@ -201,13 +201,23 @@ class _PlantsScreenState extends State<PlantsScreen> {
                         padding: const EdgeInsets.only(bottom: 8),
                         child: Row(
                           children: [
-                            Icon(
-                              g.action == 'water'
-                                  ? Icons.water_drop_outlined
-                                  : Icons.eco_outlined,
-                              size: 20,
-                              color: AppColors.sage,
-                            ),
+                            if (AppColors.sober)
+                              Icon(
+                                g.action == 'water'
+                                    ? Icons.water_drop_outlined
+                                    : Icons.eco_outlined,
+                                size: 20,
+                                color: AppColors.sage,
+                              )
+                            else
+                              Image.asset(
+                                g.action == 'water'
+                                    ? 'assets/images/dia_regar.png'
+                                    : 'assets/images/dia_abonar.png',
+                                width: 32,
+                                height: 32,
+                                cacheWidth: 96,
+                              ),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Text(

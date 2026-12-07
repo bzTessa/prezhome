@@ -13,6 +13,7 @@ import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'utils/offline_actions.dart';
 import 'widgets/error_view.dart';
+import 'widgets/home_extras_sheet.dart' show awayChecklistImage;
 
 /// Lo de siempre para cerrar la casa, por clave (el texto sale de l10n).
 const awayChecklistKeys = [
@@ -260,7 +261,15 @@ class _AwayScreenState extends State<AwayScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.luggage_outlined, color: AppColors.terracotta),
+              if (AppColors.sober)
+                Icon(Icons.luggage_outlined, color: AppColors.terracotta)
+              else
+                Image.asset(
+                  'assets/images/casa_viaje.png',
+                  width: 44,
+                  height: 44,
+                  cacheWidth: 132,
+                ),
               const SizedBox(width: 10),
               Expanded(child: Text(status, style: AppTextStyles.title)),
             ],
@@ -349,9 +358,34 @@ class _AwayScreenState extends State<AwayScreen> {
       for (final c in t.custom) ('c:$c', c),
     ];
     final done = items.where((i) => t.done.contains(i.$1)).length;
+    final all = items.isNotEmpty && done == items.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // Todo hecho: la casa se queda lista.
+        AnimatedSize(
+          duration: const Duration(milliseconds: 250),
+          child: all
+              ? Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'assets/images/casa_viaje_listo.png',
+                        height: 140,
+                        cacheWidth: 420,
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        l.awAllDone,
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.title,
+                      ),
+                    ],
+                  ),
+                )
+              : const SizedBox(width: double.infinity),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
           child: Text(
@@ -383,7 +417,17 @@ class _AwayScreenState extends State<AwayScreen> {
                           icon: const Icon(Icons.close_rounded, size: 20),
                           onPressed: () => _removeCustom(key.substring(2)),
                         )
-                      : null,
+                      : AppColors.sober
+                      ? null
+                      : Opacity(
+                          opacity: t.done.contains(key) ? 0.45 : 1,
+                          child: Image.asset(
+                            awayChecklistImage(key),
+                            width: 36,
+                            height: 36,
+                            cacheWidth: 108,
+                          ),
+                        ),
                 ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 8, 8),
@@ -425,10 +469,10 @@ class _AwayScreenState extends State<AwayScreen> {
               children: t == null
                   ? [
                       const SizedBox(height: 24),
-                      Icon(
-                        Icons.luggage_outlined,
-                        size: 72,
-                        color: AppColors.terracotta,
+                      Image.asset(
+                        'assets/images/casa_viaje.png',
+                        height: 160,
+                        cacheWidth: 480,
                       ),
                       const SizedBox(height: 16),
                       Text(

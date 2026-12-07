@@ -87,7 +87,7 @@ class _DailyItemsScreenState extends State<DailyItemsScreen> {
                   for (final i in items)
                     SettingsRow(
                       icon: Icons.local_drink_outlined,
-                      image: 'assets/images/cat_bebida.png',
+                      image: 'assets/images/hab_cada_dia.png',
                       title: i.active ? i.name : '${i.name} · ${l.dlyPaused}',
                       subtitle: dailySummary(context, i),
                       onTap: () => _edit(i),
@@ -108,7 +108,7 @@ class _DailyItemsScreenState extends State<DailyItemsScreen> {
       SizedBox(
         height: 140,
         child: CatGlow(
-          child: Image.asset('assets/images/cat_bebida.png', cacheWidth: 420),
+          child: Image.asset('assets/images/hab_vacio.png', cacheWidth: 420),
         ),
       ),
       const SizedBox(height: AppSpacing.lg),

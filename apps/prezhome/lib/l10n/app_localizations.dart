@@ -13220,6 +13220,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{Para 1. Mira el menú, la compra y las tareas.} other{Para {count}. Mira el menú, la compra y las tareas.}}'**
   String remGuestsBody(int count);
+
+  /// No description provided for @awAllDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Casa lista. ¡Buen viaje!'**
+  String get awAllDone;
 }
 
 class _AppLocalizationsDelegate

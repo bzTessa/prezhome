@@ -6,7 +6,10 @@ import '../../theme/app_theme.dart';
 import '../cat_glow.dart';
 import 'warm_today.dart';
 
-const _image = 'assets/images/cat_bebida.png';
+const _image = 'assets/images/hab_cada_dia.png';
+
+/// Ya hecho hoy: el vaso servido.
+const _doneImage = 'assets/images/hab_hecho.png';
 
 /// Línea de estado de algo casero hoy: toca, hecho o cuándo toca.
 String dailyStatus(BuildContext context, DailyToday d, DateTime now) {
@@ -88,7 +91,7 @@ WarmTileData dailyTile(
     label: d.item.name,
     value: dailyStatus(context, d, DateTime.now()),
     number: false,
-    image: _image,
+    image: d.madeToday ? _doneImage : _image,
     tone: d.due ? WarmTileTone.terracotta : WarmTileTone.sage,
     onTap: onOpen,
     trailing: DailyDoneButton(

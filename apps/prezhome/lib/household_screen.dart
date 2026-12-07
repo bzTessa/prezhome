@@ -842,7 +842,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           SettingsRow(
             icon: Icons.local_drink_outlined,
             title: context.l.dlyTitle,
-            image: 'assets/images/cat_bebida.png',
+            image: 'assets/images/hab_cada_dia.png',
             subtitle: context.l.dlyTileSub,
             iconBg: AppColors.peachBg,
             iconFg: AppColors.peach,
@@ -852,7 +852,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.pets_rounded,
               title: context.l.xtPets,
-              image: 'assets/images/est_mascotas.png',
+              image: 'assets/images/casa_mascotas.png',
               subtitle: context.l.xtPetsSub,
               iconBg: AppColors.peachBg,
               iconFg: AppColors.peach,
@@ -862,6 +862,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.luggage_outlined,
               title: context.l.xtTrips,
+              image: 'assets/images/casa_viaje.png',
               subtitle: context.l.xtTripsSub,
               iconBg: AppColors.frostBg,
               iconFg: AppColors.ink,
@@ -871,7 +872,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.receipt_long_outlined,
               title: context.l.xtBills,
-              image: 'assets/images/est_pagos.png',
+              image: 'assets/images/casa_facturas.png',
               subtitle: context.l.xtBillsSub,
               iconBg: AppColors.sageBg,
               iconFg: AppColors.sage,
@@ -881,7 +882,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.groups_outlined,
               title: context.l.xtGuests,
-              image: 'assets/images/cat_cena.png',
+              image: 'assets/images/casa_invitados.png',
               subtitle: context.l.xtGuestsSub,
               iconBg: AppColors.terracottaBg,
               iconFg: AppColors.terracotta,
@@ -891,7 +892,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.local_florist_outlined,
               title: context.l.xtPlants,
-              image: 'assets/images/est_exterior.png',
+              image: 'assets/images/casa_plantas.png',
               subtitle: context.l.xtPlantsSub,
               iconBg: AppColors.sageBg,
               iconFg: AppColors.sage,
@@ -901,6 +902,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             SettingsRow(
               icon: Icons.directions_car_outlined,
               title: context.l.xtCar,
+              image: 'assets/images/casa_coche.png',
               subtitle: context.l.xtCarSub,
               iconBg: AppColors.frostBg,
               iconFg: AppColors.ink,
