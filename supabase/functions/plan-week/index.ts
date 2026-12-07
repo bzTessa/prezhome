@@ -39,14 +39,16 @@ async function pickModels(apiKey: string): Promise<string[]> {
         m.supportedGenerationMethods.includes("generateContent")
       )
       .map((m: any) => m.name as string)
-      .filter((n: string) => !n.includes("embedding") && !n.includes("aqa"));
+      .filter((n: string) =>
+        !/embedding|aqa|tts|image|live|audio|robotics|computer-use/.test(n)
+      );
     models.sort((a, b) => {
       const fa = a.includes("flash") ? 0 : 1;
       const fb = b.includes("flash") ? 0 : 1;
       if (fa !== fb) return fa - fb;
       return b.localeCompare(a);
     });
-    return models.slice(0, 3);
+    return models;
   } catch (_e) {
     return [];
   }
@@ -246,9 +248,14 @@ serveAi("recipes", async (req, useCredit) => {
 
     let geminiData: any;
     let lastError = "";
+    // Prueba modelos hasta que uno conteste: un 429 (cupo de ese modelo)
+    // vuelve enseguida, así que hay tiempo para el siguiente.
+    const started = Date.now();
     for (const model of models) {
+      const left = 130_000 - (Date.now() - started);
+      if (left < 30_000) break;
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 100_000);
+      const timer = setTimeout(() => ctrl.abort(), Math.min(100_000, left));
       try {
         const res = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${geminiKey}`,
@@ -264,6 +271,7 @@ serveAi("recipes", async (req, useCredit) => {
           break;
         }
         lastError = `${model}: HTTP ${res.status}`;
+        console.error("plan-week", lastError);
         if (res.status === 401 || res.status === 403) break;
       } catch (e) {
         lastError = `${model}: ${e}`;
