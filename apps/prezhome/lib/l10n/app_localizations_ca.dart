@@ -4076,7 +4076,7 @@ class AppLocalizationsCa extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(id, {
       'scan_ticket': 'Escanejar tiquets',
       'recipes': 'Idees i receptes',
-      'meal_photo': 'Foto del que menges',
+      'meal_photo': 'Fotos del plat i la nevera',
       'other': 'Receptes des d’un enllaç',
     });
     return '$_temp0';
@@ -7316,6 +7316,100 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get recSecMenu => 'Opcions de la secció';
+
+  @override
+  String get ppTitle => 'Foto de la nevera';
+
+  @override
+  String get ppMenu => 'Foto de la nevera o el rebost';
+
+  @override
+  String get ppMenuHint => 'Ho revises abans de desar-ho';
+
+  @override
+  String get ppStartTitle => 'Fes una foto a la nevera o al rebost';
+
+  @override
+  String get ppStartSub =>
+      'Sortirà una llista amb el que es veu. Tries què desar, quants i on.';
+
+  @override
+  String get ppLooking => 'Mirant què hi ha…';
+
+  @override
+  String get ppCantRead => 'No s’ha pogut llegir la foto';
+
+  @override
+  String get ppSaveError => 'No s’ha pogut desar';
+
+  @override
+  String get ppReview => 'Revisa el que es veu';
+
+  @override
+  String get ppReviewSub =>
+      'Pot faltar alguna cosa o haver-hi un nom malament, i les dates són aproximades.';
+
+  @override
+  String get ppPlace => 'La foto és de';
+
+  @override
+  String get ppNothing => 'No s’ha reconegut cap producte. Afegeix-los a mà.';
+
+  @override
+  String get ppAddRow => 'Afegir producte';
+
+  @override
+  String get ppChangeZone => 'Canviar on es desa';
+
+  @override
+  String get ppChangeDate => 'Canviar la data';
+
+  @override
+  String get ppNoDate => 'Sense data';
+
+  @override
+  String get ppHave => 'Ja ho tens';
+
+  @override
+  String get ppName => 'Producte';
+
+  @override
+  String get ppLess => 'Un menys';
+
+  @override
+  String get ppMore => 'Un més';
+
+  @override
+  String ppExpires(String date) {
+    return 'fins al $date';
+  }
+
+  @override
+  String ppBestBefore(String date) {
+    return 'congelat, fins al $date';
+  }
+
+  @override
+  String ppSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Desar $count productes a casa',
+      one: 'Desar 1 producte a casa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ppAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count productes desats a casa',
+      one: '1 producte desat a casa',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get onbMe => 'Tu';

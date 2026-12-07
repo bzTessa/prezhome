@@ -11,6 +11,7 @@ import 'add_inventory_item_screen.dart';
 import 'models/inventory_item.dart';
 import 'models/recipe.dart';
 import 'models/shopping_list_item.dart';
+import 'pantry_photo_screen.dart';
 import 'scan_barcode_screen.dart';
 import 'services/count_prefs.dart';
 import 'services/home_supermarkets.dart';
@@ -629,6 +630,12 @@ class _InventoryScreenState extends State<InventoryScreen> {
               onTap: () => Navigator.of(ctx).pop('scan'),
             ),
             ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(context.l.ppMenu),
+              subtitle: Text(context.l.ppMenuHint),
+              onTap: () => Navigator.of(ctx).pop('photo'),
+            ),
+            ListTile(
               leading: const Icon(Icons.ac_unit),
               title: Text(context.l.panFreezeDish),
               subtitle: Text(context.l.panFreezeDishHint),
@@ -641,6 +648,18 @@ class _InventoryScreenState extends State<InventoryScreen> {
     if (choice == 'manual') await _openAddItem();
     if (choice == 'scan') await _openScanBarcode();
     if (choice == 'dish') await _addFrozenDish();
+    if (choice == 'photo') await _openPantryPhoto();
+  }
+
+  /// Foto de la nevera o la despensa: lo guardado llega por la caché offline.
+  Future<void> _openPantryPhoto() async {
+    final saved = await Navigator.of(
+      context,
+    ).push<int>(MaterialPageRoute(builder: (_) => const PantryPhotoScreen()));
+    if (!mounted || saved == null || saved == 0) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.l.ppAdded(saved))));
   }
 
   /// Plato ya cocinado al congelador, enlazado a su receta para que el plan

@@ -4077,7 +4077,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(id, {
       'scan_ticket': 'Scansiona scontrini',
       'recipes': 'Idee e ricette',
-      'meal_photo': 'Foto di ciò che mangi',
+      'meal_photo': 'Foto del piatto e del frigo',
       'other': 'Ricette da un link',
     });
     return '$_temp0';
@@ -7312,6 +7312,100 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get recSecMenu => 'Opzioni sezione';
+
+  @override
+  String get ppTitle => 'Foto del frigo';
+
+  @override
+  String get ppMenu => 'Foto del frigo o della dispensa';
+
+  @override
+  String get ppMenuHint => 'Controlli prima di salvare';
+
+  @override
+  String get ppStartTitle => 'Fai una foto al frigo o alla dispensa';
+
+  @override
+  String get ppStartSub =>
+      'Esce un elenco di ciò che si vede. Scegli cosa salvare, quanti e dove.';
+
+  @override
+  String get ppLooking => 'Guardo cosa c’è…';
+
+  @override
+  String get ppCantRead => 'Impossibile leggere la foto';
+
+  @override
+  String get ppSaveError => 'Impossibile salvare';
+
+  @override
+  String get ppReview => 'Controlla cosa si vede';
+
+  @override
+  String get ppReviewSub =>
+      'Può mancare qualcosa o esserci un nome sbagliato, e le date sono indicative.';
+
+  @override
+  String get ppPlace => 'La foto è di';
+
+  @override
+  String get ppNothing => 'Nessun prodotto riconosciuto. Aggiungili a mano.';
+
+  @override
+  String get ppAddRow => 'Aggiungi prodotto';
+
+  @override
+  String get ppChangeZone => 'Cambia dove si conserva';
+
+  @override
+  String get ppChangeDate => 'Cambia la data';
+
+  @override
+  String get ppNoDate => 'Senza data';
+
+  @override
+  String get ppHave => 'Già in casa';
+
+  @override
+  String get ppName => 'Prodotto';
+
+  @override
+  String get ppLess => 'Uno in meno';
+
+  @override
+  String get ppMore => 'Uno in più';
+
+  @override
+  String ppExpires(String date) {
+    return 'fino al $date';
+  }
+
+  @override
+  String ppBestBefore(String date) {
+    return 'congelato, fino al $date';
+  }
+
+  @override
+  String ppSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Salva $count prodotti in casa',
+      one: 'Salva 1 prodotto in casa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ppAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prodotti salvati',
+      one: '1 prodotto salvato',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get onbMe => 'Tu';

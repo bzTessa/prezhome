@@ -6386,7 +6386,7 @@ abstract class AppLocalizations {
   /// No description provided for @planFeature.
   ///
   /// In es, this message translates to:
-  /// **'{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Foto de lo que comes} other{Recetas desde un enlace}}'**
+  /// **'{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Fotos del plato y la nevera} other{Recetas desde un enlace}}'**
   String planFeature(String id);
 
   /// No description provided for @puPlanName.
@@ -11162,6 +11162,150 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Opciones de la sección'**
   String get recSecMenu;
+
+  /// No description provided for @ppTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto de la nevera'**
+  String get ppTitle;
+
+  /// No description provided for @ppMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto de la nevera o la despensa'**
+  String get ppMenu;
+
+  /// No description provided for @ppMenuHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisas lo que sale antes de guardarlo'**
+  String get ppMenuHint;
+
+  /// No description provided for @ppStartTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Haz una foto a la nevera o la despensa'**
+  String get ppStartTitle;
+
+  /// No description provided for @ppStartSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldrá una lista con lo que se ve. Eliges qué guardar, cuántos y dónde.'**
+  String get ppStartSub;
+
+  /// No description provided for @ppLooking.
+  ///
+  /// In es, this message translates to:
+  /// **'Mirando lo que hay…'**
+  String get ppLooking;
+
+  /// No description provided for @ppCantRead.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo leer la foto'**
+  String get ppCantRead;
+
+  /// No description provided for @ppSaveError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar'**
+  String get ppSaveError;
+
+  /// No description provided for @ppReview.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa lo que se ve'**
+  String get ppReview;
+
+  /// No description provided for @ppReviewSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Puede faltar algo o haber un nombre mal, y las fechas son aproximadas.'**
+  String get ppReviewSub;
+
+  /// No description provided for @ppPlace.
+  ///
+  /// In es, this message translates to:
+  /// **'La foto es de'**
+  String get ppPlace;
+
+  /// No description provided for @ppNothing.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ha reconocido ningún producto. Añádelos a mano.'**
+  String get ppNothing;
+
+  /// No description provided for @ppAddRow.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir producto'**
+  String get ppAddRow;
+
+  /// No description provided for @ppChangeZone.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar dónde se guarda'**
+  String get ppChangeZone;
+
+  /// No description provided for @ppChangeDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar la fecha'**
+  String get ppChangeDate;
+
+  /// No description provided for @ppNoDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha'**
+  String get ppNoDate;
+
+  /// No description provided for @ppHave.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo tienes'**
+  String get ppHave;
+
+  /// No description provided for @ppName.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto'**
+  String get ppName;
+
+  /// No description provided for @ppLess.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno menos'**
+  String get ppLess;
+
+  /// No description provided for @ppMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno más'**
+  String get ppMore;
+
+  /// No description provided for @ppExpires.
+  ///
+  /// In es, this message translates to:
+  /// **'hasta el {date}'**
+  String ppExpires(String date);
+
+  /// No description provided for @ppBestBefore.
+  ///
+  /// In es, this message translates to:
+  /// **'congelado, hasta el {date}'**
+  String ppBestBefore(String date);
+
+  /// No description provided for @ppSave.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Guardar 1 producto en casa} other{Guardar {count} productos en casa}}'**
+  String ppSave(int count);
+
+  /// No description provided for @ppAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 producto guardado en casa} other{{count} productos guardados en casa}}'**
+  String ppAdded(int count);
 
   /// No description provided for @onbMe.
   ///
