@@ -7819,13 +7819,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get xtPets => 'Mascotas';
 
   @override
-  String get xtPetsSub => 'Su comida, el veterinario y las vacunas, con aviso';
+  String get xtPetsSub => 'Comida, veterinario y vacunas';
 
   @override
   String get xtBills => 'Facturas y contratos';
 
   @override
-  String get xtBillsSub => 'Luz, agua, internet, seguros y cuándo renuevan';
+  String get xtBillsSub => 'Luz, agua, seguros y renovaciones';
 
   @override
   String get xtTodayLabel => 'Para la casa';
@@ -7956,6 +7956,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get careRhythm => 'Se repite';
+
+  @override
+  String get careYear => 'Cada año';
 
   @override
   String get careOnce => 'Una vez';

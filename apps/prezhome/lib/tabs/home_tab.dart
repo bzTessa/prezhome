@@ -1870,14 +1870,11 @@ class HomeTabState extends State<HomeTab> {
   WarmTileData _houseTile() {
     final first = _house.first;
     final late = _house.any((d) => d.overdue(DateTime.now()));
+    // La cifra es cuántas cosas tocan; la línea, la más cercana y cuándo.
     return WarmTileData(
       label: context.l.xtTodayLabel,
-      value: _houseText(first),
-      sub: [
-        _houseWhen(first),
-        if (_house.length > 1) context.l.xtTodayMore(_house.length - 1),
-      ].join(' · '),
-      number: false,
+      value: '${_house.length}',
+      sub: '${_houseText(first)}: ${_houseWhen(first).toLowerCase()}',
       icon: first.kind == 'renewal'
           ? Icons.receipt_long_outlined
           : Icons.pets_rounded,

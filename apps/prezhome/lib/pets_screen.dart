@@ -14,6 +14,10 @@ import 'widgets/error_view.dart';
 import 'utils/quick_capture.dart' show CaptureTarget;
 import 'widgets/quick_capture_sheet.dart' show saveCapture;
 
+/// "Cada mes", "Cada 3 meses", "Cada año".
+String careRhythm(AppLocalizations l, int months) =>
+    months == 12 ? l.careYear : l.careEvery(months);
+
 IconData petIcon(String kind) => switch (kind) {
   'bird' => Icons.flutter_dash_rounded,
   'fish' => Icons.set_meal_rounded,
@@ -349,7 +353,7 @@ class _PetsScreenState extends State<PetsScreen> {
               title: c.title,
               sub: [
                 if (c.nextDue != null) dueLabel(context, c.nextDue!),
-                if (c.everyMonths != null) l.careEvery(c.everyMonths!),
+                if (c.everyMonths != null) careRhythm(l, c.everyMonths!),
               ].join(' · '),
               alert: c.nextDue != null && c.nextDue!.isBefore(today),
               // "Hecho" solo cuando ya se acerca.
@@ -762,7 +766,7 @@ class _CareSheetState extends State<_CareSheet> {
             children: [
               for (final m in _rhythms)
                 ChoiceChip(
-                  label: Text(m == null ? l.careOnce : l.careEvery(m)),
+                  label: Text(m == null ? l.careOnce : careRhythm(l, m)),
                   selected: _every == m,
                   onSelected: (_) => setState(() => _every = m),
                 ),

@@ -7796,13 +7796,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get xtPets => 'Pets';
 
   @override
-  String get xtPetsSub => 'Food, vet and vaccines, with reminders';
+  String get xtPetsSub => 'Food, vet and vaccines';
 
   @override
   String get xtBills => 'Bills and contracts';
 
   @override
-  String get xtBillsSub => 'Power, water, internet, insurance and renewals';
+  String get xtBillsSub => 'Power, water, insurance and renewals';
 
   @override
   String get xtTodayLabel => 'For the home';
@@ -7933,6 +7933,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get careRhythm => 'Repeats';
+
+  @override
+  String get careYear => 'Every year';
 
   @override
   String get careOnce => 'Once';

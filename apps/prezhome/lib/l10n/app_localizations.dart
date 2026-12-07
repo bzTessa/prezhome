@@ -11856,7 +11856,7 @@ abstract class AppLocalizations {
   /// No description provided for @xtPetsSub.
   ///
   /// In es, this message translates to:
-  /// **'Su comida, el veterinario y las vacunas, con aviso'**
+  /// **'Comida, veterinario y vacunas'**
   String get xtPetsSub;
 
   /// No description provided for @xtBills.
@@ -11868,7 +11868,7 @@ abstract class AppLocalizations {
   /// No description provided for @xtBillsSub.
   ///
   /// In es, this message translates to:
-  /// **'Luz, agua, internet, seguros y cuándo renuevan'**
+  /// **'Luz, agua, seguros y renovaciones'**
   String get xtBillsSub;
 
   /// No description provided for @xtTodayLabel.
@@ -12056,6 +12056,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Se repite'**
   String get careRhythm;
+
+  /// No description provided for @careYear.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada año'**
+  String get careYear;
 
   /// No description provided for @careOnce.
   ///
