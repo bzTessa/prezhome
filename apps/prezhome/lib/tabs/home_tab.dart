@@ -1328,6 +1328,7 @@ class HomeTabState extends State<HomeTab> {
             label: context.l.homeNextWeekEmpty,
             value: context.l.homeNextWeekGo,
             number: false,
+            icon: Icons.event_note_rounded,
             image: 'assets/images/ilust_tanda.png',
             tone: WarmTileTone.frost,
             onTap: _prepareNextWeek,
@@ -1353,6 +1354,7 @@ class HomeTabState extends State<HomeTab> {
               (v) => context.l.homeKcal(v.round()),
             ),
             number: false,
+            icon: Icons.local_fire_department_outlined,
             image: 'assets/images/vacio_diario.png',
             tone: WarmTileTone.terracotta,
             onTap: () async {
@@ -1367,6 +1369,7 @@ class HomeTabState extends State<HomeTab> {
             label: context.l.homeMonthSpend,
             value: line(formatEuros(_monthSpent), _monthBudget, formatEuros),
             number: false,
+            icon: Icons.euro_rounded,
             image: 'assets/images/ilust_ahorro.png',
             tone: WarmTileTone.sage,
             onTap: _openStats,
@@ -1478,78 +1481,161 @@ class HomeTabState extends State<HomeTab> {
             border: Border.all(color: AppColors.cardEdge),
           ),
           clipBehavior: Clip.antiAlias,
-          padding: const EdgeInsets.fromLTRB(20, 12, 12, 12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          padding: AppColors.sober
+              ? const EdgeInsets.fromLTRB(20, 18, 16, 16)
+              : const EdgeInsets.fromLTRB(20, 12, 12, 12),
+          child: AppColors.sober
+              ? _soberGreeting()
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        _greeting(),
-                        maxLines: 1,
-                        style: AppTextStyles.display.copyWith(height: 1.1),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              _greeting(),
+                              maxLines: 1,
+                              style: AppTextStyles.display.copyWith(
+                                height: 1.1,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          // Lo primero que toca hoy, para que el saludo diga algo.
+                          // La etiqueta en una línea y la tarea debajo: así no se
+                          // parte a media frase.
+                          if (_pendingTasks.isEmpty)
+                            Text(
+                              context.l.homeAllDoneSub,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                height: 1.3,
+                                color: AppColors.inkMuted,
+                              ),
+                            )
+                          else ...[
+                            Text(
+                              context.l.homeNextUp.toUpperCase(),
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.8,
+                                color: AppColors.inkMuted,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              _pendingTasks.first.title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 15,
+                                height: 1.3,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.ink,
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    // Lo primero que toca hoy, para que el saludo diga algo.
-                    // La etiqueta en una línea y la tarea debajo: así no se
-                    // parte a media frase.
-                    if (_pendingTasks.isEmpty)
-                      Text(
-                        context.l.homeAllDoneSub,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          height: 1.3,
-                          color: AppColors.inkMuted,
-                        ),
-                      )
-                    else ...[
-                      Text(
-                        context.l.homeNextUp.toUpperCase(),
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.8,
-                          color: AppColors.inkMuted,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        _pendingTasks.first.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          height: 1.3,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.ink,
+                    if (!AppColors.sober) ...[
+                      const SizedBox(width: AppSpacing.sm),
+                      ExcludeSemantics(
+                        child: CatGlow(
+                          child: Image.asset(
+                            daySceneAsset(DateTime.now()),
+                            height: 104,
+                            width: 140,
+                            fit: BoxFit.contain,
+                            alignment: Alignment.bottomRight,
+                          ),
                         ),
                       ),
                     ],
                   ],
                 ),
+        ),
+      ],
+    );
+  }
+
+  /// Saludo sin dibujo: el título arriba y lo siguiente como una fila más,
+  /// con su icono, para que la tarjeta se llene igual que las de debajo.
+  Widget _soberGreeting() {
+    final allDone = _pendingTasks.isEmpty;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          _greeting(),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTextStyles.display.copyWith(height: 1.1),
+        ),
+        const SizedBox(height: 14),
+        Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: allDone ? AppColors.sageBg : AppColors.goldBg,
+                borderRadius: BorderRadius.circular(12),
               ),
-              const SizedBox(width: AppSpacing.sm),
-              ExcludeSemantics(
-                child: CatGlow(
-                  child: Image.asset(
-                    daySceneAsset(DateTime.now()),
-                    height: 104,
-                    width: 140,
-                    fit: BoxFit.contain,
-                    alignment: Alignment.bottomRight,
-                  ),
-                ),
+              child: Icon(
+                allDone ? Icons.done_all_rounded : Icons.flag_outlined,
+                size: 22,
+                color: allDone ? AppColors.sage : AppColors.woodDark,
               ),
-            ],
-          ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: allDone
+                  ? Text(
+                      context.l.homeAllDoneSub,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.3,
+                        color: AppColors.inkMuted,
+                      ),
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          context.l.homeNextUp.toUpperCase(),
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.8,
+                            color: AppColors.inkMuted,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          _pendingTasks.first.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 15,
+                            height: 1.3,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.ink,
+                          ),
+                        ),
+                      ],
+                    ),
+            ),
+          ],
         ),
       ],
     );
@@ -1957,16 +2043,18 @@ class HomeTabState extends State<HomeTab> {
                   ],
                 ),
               ),
-              const SizedBox(width: AppSpacing.sm),
-              ExcludeSemantics(
-                child: CatGlow(
-                  child: Image.asset(
-                    'assets/images/miau_cocinando.png',
-                    height: 72,
-                    cacheWidth: 216,
+              if (!AppColors.sober) ...[
+                const SizedBox(width: AppSpacing.sm),
+                ExcludeSemantics(
+                  child: CatGlow(
+                    child: Image.asset(
+                      'assets/images/miau_cocinando.png',
+                      height: 72,
+                      cacheWidth: 216,
+                    ),
                   ),
                 ),
-              ),
+              ],
             ],
           ),
           if (_suggestion case final r?) ...[

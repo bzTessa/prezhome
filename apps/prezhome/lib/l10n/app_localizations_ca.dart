@@ -7752,4 +7752,11 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get pqOpen => 'Obrir Petits';
+
+  @override
+  String get stDrawings => 'Dibuixos al dia a dia';
+
+  @override
+  String get stDrawingsSub =>
+      'Avui, Compra i la barra de baix amb dibuixos. Sense ells, més sòbria.';
 }

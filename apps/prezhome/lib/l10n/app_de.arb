@@ -1881,5 +1881,7 @@
   "pqAddToList": "Auf die Liste",
   "pqInList": "Auf der Liste",
   "pqAdded": "{name} steht auf der Liste",
-  "pqOpen": "Kleine öffnen"
+  "pqOpen": "Kleine öffnen",
+  "stDrawings": "Zeichnungen im Alltag",
+  "stDrawingsSub": "Heute, Einkauf und die untere Leiste mit Zeichnungen. Ohne sie schlichter."
 }

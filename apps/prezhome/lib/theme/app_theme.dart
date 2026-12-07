@@ -26,6 +26,11 @@ class AppColors {
   /// Estilo "Cocina cálida" (ver [AppLook]). Solo cambia la paleta clara y
   /// las letras; el modo oscuro es el mismo en los dos estilos.
   static bool warm = true;
+
+  /// Estilo cálido sobrio: sin dibujos ni gato en las pantallas del día a
+  /// día (Hoy, Compra, barra de abajo). Los dibujos quedan para
+  /// celebraciones, pantallas vacías y avisos.
+  static bool sober = false;
   static bool get _w => warm && !dark;
 
   /// Estilo «Cocina cálida» en modo claro (cabeceras serif, píldoras oscuras).

@@ -321,7 +321,7 @@ class _TileList extends StatelessWidget {
           children: [
             SizedBox.square(
               dimension: 52,
-              child: d.image != null
+              child: d.image != null && !AppColors.sober
                   ? ExcludeSemantics(
                       child: CatGlow(
                         child: Image.asset(
@@ -331,7 +331,21 @@ class _TileList extends StatelessWidget {
                         ),
                       ),
                     )
-                  : Icon(d.icon, color: accent),
+                  : Center(
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: bg,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(
+                          d.icon ?? Icons.circle_outlined,
+                          size: 22,
+                          color: accent,
+                        ),
+                      ),
+                    ),
             ),
             const SizedBox(width: 14),
             Expanded(

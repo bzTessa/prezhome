@@ -7750,4 +7750,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get pqOpen => 'Abrir Pequenos';
+
+  @override
+  String get stDrawings => 'Desenhos no dia a dia';
+
+  @override
+  String get stDrawingsSub =>
+      'Hoje, Compras e a barra de baixo com desenhos. Sem eles, mais sóbria.';
 }

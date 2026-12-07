@@ -119,6 +119,7 @@ class StreakCardState extends State<StreakCard> {
                 : w.doneToday
                 ? context.l.hwTodayDone
                 : context.l.hwTodayPending,
+            icon: Icons.calendar_view_week_rounded,
             image: 'assets/images/bienvenida_casa.png',
             tone: WarmTileTone.sage,
             extra: WeekDots(days: w.days, todayIndex: w.todayIndex),

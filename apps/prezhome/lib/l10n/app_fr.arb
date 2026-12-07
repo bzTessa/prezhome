@@ -1881,5 +1881,7 @@
   "pqAddToList": "À la liste",
   "pqInList": "Sur la liste",
   "pqAdded": "{name} ajouté à la liste",
-  "pqOpen": "Ouvrir Petits"
+  "pqOpen": "Ouvrir Petits",
+  "stDrawings": "Dessins au quotidien",
+  "stDrawingsSub": "Aujourd'hui, Courses et la barre du bas avec des dessins. Sans eux, plus sobre."
 }

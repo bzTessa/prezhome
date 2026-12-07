@@ -11729,6 +11729,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Abrir Peques'**
   String get pqOpen;
+
+  /// No description provided for @stDrawings.
+  ///
+  /// In es, this message translates to:
+  /// **'Dibujos en el día a día'**
+  String get stDrawings;
+
+  /// No description provided for @stDrawingsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy, Compra y la barra de abajo con dibujos. Sin ellos, más sobria.'**
+  String get stDrawingsSub;
 }
 
 class _AppLocalizationsDelegate

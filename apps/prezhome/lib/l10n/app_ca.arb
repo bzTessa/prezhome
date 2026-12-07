@@ -1934,5 +1934,7 @@
   "pqAddToList": "A la llista",
   "pqInList": "A la llista",
   "pqAdded": "{name}, a la llista",
-  "pqOpen": "Obrir Petits"
+  "pqOpen": "Obrir Petits",
+  "stDrawings": "Dibuixos al dia a dia",
+  "stDrawingsSub": "Avui, Compra i la barra de baix amb dibuixos. Sense ells, més sòbria."
 }

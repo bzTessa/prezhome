@@ -986,6 +986,30 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                           ThemePreference.setLook(AppLook.values[i]),
                     ),
                   ),
+                  ValueListenableBuilder(
+                    valueListenable: ThemePreference.look,
+                    builder: (context, look, _) => look != AppLook.calida
+                        ? const SizedBox.shrink()
+                        : ValueListenableBuilder(
+                            valueListenable: ThemePreference.drawings,
+                            builder: (context, on, _) => Padding(
+                              padding: const EdgeInsets.only(top: 12),
+                              child: SwitchListTile.adaptive(
+                                contentPadding: EdgeInsets.zero,
+                                value: on,
+                                onChanged: ThemePreference.setDrawings,
+                                title: Text(
+                                  context.l.stDrawings,
+                                  style: AppTextStyles.bodyStrong,
+                                ),
+                                subtitle: Text(
+                                  context.l.stDrawingsSub,
+                                  style: AppTextStyles.bodyMuted,
+                                ),
+                              ),
+                            ),
+                          ),
+                  ),
                 ],
               ),
             ),

@@ -7655,4 +7655,11 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get pqOpen => 'Otvori Mališani';
+
+  @override
+  String get stDrawings => 'Crteži na svakodnevnim ekranima';
+
+  @override
+  String get stDrawingsSub =>
+      'Danas, Kupovina i donja traka s crtežima. Bez njih, jednostavnije.';
 }

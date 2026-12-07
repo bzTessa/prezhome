@@ -24,6 +24,11 @@ class ThemePreference {
   static final look = ValueNotifier<AppLook>(AppLook.calida);
   static const _lookKey = 'app_look';
 
+  /// Dibujos en las pantallas del día a día (Hoy, Compra, barra de abajo).
+  /// Sin ellos, el estilo cálido es más sobrio. Por defecto, sin dibujos.
+  static final drawings = ValueNotifier<bool>(false);
+  static const _drawingsKey = 'daily_drawings';
+
   /// Idioma elegido en Ajustes ('es', 'en'...); null = el del móvil.
   static final language = ValueNotifier<String?>(null);
   static const _languageKey = 'language';
@@ -44,6 +49,9 @@ class ThemePreference {
       );
     } catch (_) {}
     try {
+      drawings.value = await _store.read(_drawingsKey) == 'on';
+    } catch (_) {}
+    try {
       final v = await _store.read(_languageKey);
       language.value = v != null && v.isNotEmpty ? v : null;
     } catch (_) {}
@@ -53,6 +61,13 @@ class ThemePreference {
     language.value = code;
     try {
       await _store.write(_languageKey, code ?? '');
+    } catch (_) {}
+  }
+
+  static Future<void> setDrawings(bool on) async {
+    drawings.value = on;
+    try {
+      await _store.write(_drawingsKey, on ? 'on' : 'off');
     } catch (_) {}
   }
 
