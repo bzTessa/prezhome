@@ -4,7 +4,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/country.dart';
 import '../models/dashboard_prefs.dart';
 import '../models/home_person.dart';
+import '../models/home_extras.dart';
 import '../models/onboarding_answers.dart';
+import 'home_extras.dart';
 import 'first_steps.dart';
 import 'home_country.dart';
 import 'home_people.dart';
@@ -97,6 +99,14 @@ class OnboardingApplier {
               .from('homes')
               .update({'supermarkets': answers.supermarkets})
               .eq('id', homeId);
+        }
+      }
+
+      if (answers.pets) {
+        try {
+          await HomeExtras(client).set(homeId, HomeExtra.pets, true);
+        } catch (e) {
+          debugPrint('HomeExtras pets error: $e');
         }
       }
 

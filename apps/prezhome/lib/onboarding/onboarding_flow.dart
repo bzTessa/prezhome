@@ -154,9 +154,22 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           subtitle: context.l.onbPeopleHint,
           onBack: _back,
           onContinue: _next,
-          child: MembersEditor(
-            members: _a.members,
-            onChanged: (v) => setState(() => _a = _a.copyWith(members: v)),
+          child: Column(
+            children: [
+              MembersEditor(
+                members: _a.members,
+                onChanged: (v) => setState(() => _a = _a.copyWith(members: v)),
+              ),
+              const SizedBox(height: 12),
+              OptionCard(
+                icon: Icons.pets_rounded,
+                color: AppColors.peach,
+                title: context.l.onbPetsTitle,
+                subtitle: context.l.onbPetsHint,
+                selected: _a.pets,
+                onTap: () => setState(() => _a = _a.copyWith(pets: !_a.pets)),
+              ),
+            ],
           ),
         );
       case 2:

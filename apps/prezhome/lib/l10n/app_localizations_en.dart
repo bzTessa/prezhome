@@ -8288,4 +8288,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remRenewalBody => 'Good time to check whether to stay or switch.';
+
+  @override
+  String get onbPetsTitle => 'There are pets at home';
+
+  @override
+  String get onbPetsHint =>
+      'We\'ll remind you of their food, the vet and their care.';
 }

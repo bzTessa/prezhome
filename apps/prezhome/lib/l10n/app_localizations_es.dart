@@ -8318,4 +8318,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get remRenewalBody =>
       'Buen momento para mirar si te conviene seguir o cambiar.';
+
+  @override
+  String get onbPetsTitle => 'Hay mascotas en casa';
+
+  @override
+  String get onbPetsHint =>
+      'Te recordamos su pienso, el veterinario y sus cuidados.';
 }

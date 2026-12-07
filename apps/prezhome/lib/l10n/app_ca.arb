@@ -1949,5 +1949,7 @@
   "onbStyleDrawingsSub": "Avui i la compra, il·lustrats",
   "onbStyleSober": "Sòbria",
   "onbStyleSoberSub": "Neta, només el just",
-  "onbStyleHint": "Ho pots canviar quan vulguis a Ajustos."
+  "onbStyleHint": "Ho pots canviar quan vulguis a Ajustos.",
+  "onbPetsTitle": "Hi ha mascotes a casa",
+  "onbPetsHint": "Et recordem el menjar, el veterinari i les cures."
 }

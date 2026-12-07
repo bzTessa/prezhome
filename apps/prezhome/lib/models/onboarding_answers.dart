@@ -61,6 +61,7 @@ class OnboardingAnswers {
     this.members = const [],
     this.cookTime,
     this.appliances,
+    this.pets = false,
   });
 
   /// Cuántos sois. Si se apuntó a cada uno ([members]), es su número.
@@ -127,6 +128,9 @@ class OnboardingAnswers {
       ? 'vegetariana'
       : null;
 
+  /// Hay mascotas en casa: enciende el apartado Mascotas del hogar.
+  final bool pets;
+
   static const String storageKey = 'onboarding_answers';
 
   OnboardingAnswers copyWith({
@@ -139,6 +143,7 @@ class OnboardingAnswers {
     List<HomePerson>? members,
     String? cookTime,
     Set<String>? appliances,
+    bool? pets,
   }) => OnboardingAnswers(
     people: members?.length ?? people ?? this.people,
     members: members ?? this.members,
@@ -149,6 +154,7 @@ class OnboardingAnswers {
     supermarkets: supermarkets ?? this.supermarkets,
     foodLimits: foodLimits ?? this.foodLimits,
     countryCode: countryCode ?? this.countryCode,
+    pets: pets ?? this.pets,
   );
 
   // ---- Perfil de hogar ------------------------------------------------------
@@ -230,6 +236,7 @@ class OnboardingAnswers {
     if (members.isNotEmpty) 'members': [for (final m in members) m.toJson()],
     'cook_time': ?cookTime,
     'appliances': ?appliances?.toList(),
+    if (pets) 'pets': true,
   });
 
   /// Tolerante: null si no hay datos o están corruptos.
@@ -272,6 +279,7 @@ class OnboardingAnswers {
         appliances: m['appliances'] is List
             ? {for (final a in m['appliances'] as List) a.toString()}
             : null,
+        pets: m['pets'] == true,
       );
     } catch (_) {
       return null;

@@ -8221,4 +8221,10 @@ class AppLocalizationsBs extends AppLocalizations {
   @override
   String get remRenewalBody =>
       'Buen momento para mirar si te conviene seguir o cambiar.';
+
+  @override
+  String get onbPetsTitle => 'Imamo kućne ljubimce';
+
+  @override
+  String get onbPetsHint => 'Podsjećamo te na hranu, veterinara i njegu.';
 }

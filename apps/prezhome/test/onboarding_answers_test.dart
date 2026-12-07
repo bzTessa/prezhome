@@ -97,8 +97,11 @@ void main() {
         cooking: CookingHabit.mixto,
         supermarkets: ['mercadona', 'lidl'],
         countryCode: 'DE',
+        pets: true,
       );
       final b = OnboardingAnswers.decode(a.encode())!;
+      expect(b.pets, isTrue);
+      expect(OnboardingAnswers.decode('{"people":1}')!.pets, isFalse);
       expect(b.people, 3);
       expect(b.goals, {HomeGoal.comidas, HomeGoal.gastos});
       expect(b.cooking, CookingHabit.mixto);
