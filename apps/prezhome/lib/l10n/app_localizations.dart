@@ -2807,6 +2807,30 @@ abstract class AppLocalizations {
   /// **'Elegir de la galería'**
   String get rdGallery;
 
+  /// No description provided for @rdAiPhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Generar foto con IA'**
+  String get rdAiPhoto;
+
+  /// No description provided for @rdAiPhotoHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Crea una foto del plato. Gasta 1 foto de IA del mes'**
+  String get rdAiPhotoHint;
+
+  /// No description provided for @rdAiPhotoWorking.
+  ///
+  /// In es, this message translates to:
+  /// **'Creando la foto del plato…'**
+  String get rdAiPhotoWorking;
+
+  /// No description provided for @rdAiPhotoError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo crear la foto'**
+  String get rdAiPhotoError;
+
   /// No description provided for @rdNoBetterPhoto.
   ///
   /// In es, this message translates to:

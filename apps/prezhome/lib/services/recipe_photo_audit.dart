@@ -13,7 +13,8 @@ import 'recipe_photo_service.dart';
 /// pollo con arroz). En segundo plano, unas pocas recetas cada vez, pregunta
 /// si la foto es del plato; si no lo es, busca otra (ya revisada) o la quita
 /// para que se vea el dibujo. Solo toca fotos de bancos (Unsplash/Pexels): las
-/// subidas a mano o las de la receta importada no se tocan.
+/// subidas a mano, las de la receta importada y las hechas con IA (bucket
+/// recipe-photos, ya son del plato) no se tocan.
 ///
 /// También busca foto para las recetas que se quedaron sin ninguna porque la
 /// IA no estaba disponible al guardarlas.

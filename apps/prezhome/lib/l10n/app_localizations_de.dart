@@ -1788,6 +1788,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get rdGallery => 'Aus der Galerie wählen';
 
   @override
+  String get rdAiPhoto => 'Foto mit KI erstellen';
+
+  @override
+  String get rdAiPhotoHint =>
+      'Erstellt ein Foto des Gerichts. Verbraucht 1 KI-Foto dieses Monats';
+
+  @override
+  String get rdAiPhotoWorking => 'Foto des Gerichts wird erstellt…';
+
+  @override
+  String get rdAiPhotoError => 'Das Foto konnte nicht erstellt werden';
+
+  @override
   String get rdNoBetterPhoto => 'Ich habe vorerst kein besseres Foto gefunden';
 
   @override

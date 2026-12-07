@@ -1,0 +1,54 @@
+# Pre-genera con Gemini Image las fotos de los platos más comunes y las guarda
+# en la caché compartida (scripts/recipe_photos/pregenerate.ts). Solo a mano.
+# Por defecto solo enseña la lista y el coste: para gastar hay que marcar
+# «Generar de verdad».
+#
+# Secrets (Settings -> Secrets and variables -> Actions):
+#   SUPABASE_PROJECT_REF, SUPABASE_SERVICE_ROLE_KEY (ya existen)
+#   GEMINI_API_KEY (la misma clave que tienen las Edge Functions)
+name: Pre-generar fotos de platos
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "Generar de verdad (gasta créditos de Gemini)"
+        type: boolean
+        default: false
+      max:
+        description: "Fotos como mucho"
+        default: "250"
+      popular:
+        description: "Añadir los títulos que repiten 3 o más hogares"
+        type: boolean
+        default: false
+      model:
+        description: "Modelo de imagen"
+        default: "gemini-2.5-flash-image"
+
+permissions:
+  contents: read
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Pre-generar fotos
+        env:
+          SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MAX: ${{ inputs.max }}
+          MODEL: ${{ inputs.model }}
+          RUN: ${{ inputs.run }}
+          POPULAR: ${{ inputs.popular }}
+        run: |
+          ARGS=(--max "$MAX" --model "$MODEL")
+          if [ "$RUN" = "true" ]; then ARGS+=(--run); fi
+          if [ "$POPULAR" = "true" ]; then ARGS+=(--popular); fi
+          deno run -A scripts/recipe_photos/pregenerate.ts "${ARGS[@]}"

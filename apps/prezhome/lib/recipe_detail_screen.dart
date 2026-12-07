@@ -372,6 +372,12 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               onTap: () => Navigator.of(ctx).pop('regenerate'),
             ),
             ListTile(
+              leading: Icon(Icons.auto_awesome, color: AppColors.woodDark),
+              title: Text(context.l.rdAiPhoto),
+              subtitle: Text(context.l.rdAiPhotoHint),
+              onTap: () => Navigator.of(ctx).pop('ai'),
+            ),
+            ListTile(
               leading: Icon(
                 Icons.photo_library_outlined,
                 color: AppColors.woodDark,
@@ -397,6 +403,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     if (!mounted || action == null) return;
     if (action == 'regenerate') {
       await _regeneratePhoto();
+    } else if (action == 'ai') {
+      await _generateAiPhoto();
     } else if (action == 'gallery') {
       await _pickPhotoFromGallery();
     } else if (action == 'remove') {
@@ -441,6 +449,49 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(friendlyError(e, context.l.couldNotChangePhoto)),
+            backgroundColor: AppColors.expired,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _changingPhoto = false);
+    }
+  }
+
+  /// Crea la foto con IA (1 foto del cupo del mes) y la fija como foto externa.
+  /// Queda en la caché compartida: otras recetas del mismo plato la reciben
+  /// sin gastar nada.
+  Future<void> _generateAiPhoto() async {
+    setState(() => _changingPhoto = true);
+    // Tarda unos segundos: se dice qué está pasando además del indicador.
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(context.l.rdAiPhotoWorking),
+        duration: const Duration(seconds: 30),
+      ),
+    );
+    try {
+      final ings = await _ingredientsFuture.catchError((_) => <Ingredient>[]);
+      final url = await RecipePhotoService(_client).generate(
+        title: _recipe.title,
+        description: _recipe.description,
+        ingredients: [for (final i in ings) i.name],
+      );
+      _seenPhotoUrls.add(url);
+      await _client
+          .from('recipes')
+          .update({'image_url': url, 'image_path': null})
+          .eq('id', _recipe.id);
+      messenger.hideCurrentSnackBar();
+      await _refreshRecipe();
+      _changed = true;
+    } catch (e) {
+      messenger.hideCurrentSnackBar();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(friendlyError(e, context.l.rdAiPhotoError)),
             backgroundColor: AppColors.expired,
           ),
         );
