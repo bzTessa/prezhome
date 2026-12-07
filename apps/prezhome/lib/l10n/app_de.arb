@@ -1890,5 +1890,11 @@
   "stDrawings": "Zeichnungen im Alltag",
   "stDrawingsSub": "Heute, Einkauf und die untere Leiste mit Zeichnungen. Ohne sie schlichter.",
   "homeDayRing": "Heute {done} von {total} Aufgaben erledigt",
-  "homeDayRingToday": "heute"
+  "homeDayRingToday": "heute",
+  "onbStyleTitle": "Wie soll sie aussehen?",
+  "onbStyleDrawings": "Mit Zeichnungen",
+  "onbStyleDrawingsSub": "Heute und Einkauf, illustriert",
+  "onbStyleSober": "Schlicht",
+  "onbStyleSoberSub": "Klar, nur das Nötige",
+  "onbStyleHint": "Du kannst es jederzeit in den Einstellungen ändern."
 }

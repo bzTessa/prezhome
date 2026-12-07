@@ -11780,6 +11780,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'hoy'**
   String get homeDayRingToday;
+
+  /// No description provided for @onbStyleTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo la quieres ver?'**
+  String get onbStyleTitle;
+
+  /// No description provided for @onbStyleDrawings.
+  ///
+  /// In es, this message translates to:
+  /// **'Con dibujos'**
+  String get onbStyleDrawings;
+
+  /// No description provided for @onbStyleDrawingsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy y la compra, ilustrados'**
+  String get onbStyleDrawingsSub;
+
+  /// No description provided for @onbStyleSober.
+  ///
+  /// In es, this message translates to:
+  /// **'Sobria'**
+  String get onbStyleSober;
+
+  /// No description provided for @onbStyleSoberSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpia, solo lo justo'**
+  String get onbStyleSoberSub;
+
+  /// No description provided for @onbStyleHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo puedes cambiar cuando quieras en Ajustes.'**
+  String get onbStyleHint;
 }
 
 class _AppLocalizationsDelegate

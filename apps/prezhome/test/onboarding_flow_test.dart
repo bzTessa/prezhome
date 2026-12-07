@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prezhome/l10n/l10n.dart';
 import 'package:prezhome/onboarding/onboarding_flow.dart';
+import 'package:prezhome/theme/theme_preference.dart';
 import 'package:prezhome/widgets/miau_character.dart';
 import 'package:prezhome/widgets/tactile_button.dart';
 
@@ -48,6 +49,12 @@ void main() {
     expect(tester.widget<TactileButton>(continueBtn).onPressed, isNull);
     await _tapText(tester, 'La compra');
     await _tapText(tester, 'Tareas del hogar');
+    // El estilo se elige aquí mismo y se aplica al momento.
+    expect(ThemePreference.drawings.value, isFalse);
+    await _tapText(tester, 'Con dibujos');
+    expect(ThemePreference.drawings.value, isTrue);
+    await _tapText(tester, 'Sobria');
+    expect(ThemePreference.drawings.value, isFalse);
     await _tapText(tester, 'Continuar (2)');
 
     await _tapText(tester, 'Cada día');

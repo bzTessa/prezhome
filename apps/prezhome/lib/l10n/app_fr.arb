@@ -1890,5 +1890,11 @@
   "stDrawings": "Dessins au quotidien",
   "stDrawingsSub": "Aujourd'hui, Courses et la barre du bas avec des dessins. Sans eux, plus sobre.",
   "homeDayRing": "{done} tâches sur {total} faites aujourd'hui",
-  "homeDayRingToday": "auj."
+  "homeDayRingToday": "auj.",
+  "onbStyleTitle": "Comment voulez-vous la voir ?",
+  "onbStyleDrawings": "Avec dessins",
+  "onbStyleDrawingsSub": "Aujourd'hui et courses, illustrés",
+  "onbStyleSober": "Sobre",
+  "onbStyleSoberSub": "Épurée, l'essentiel",
+  "onbStyleHint": "Vous pouvez le changer à tout moment dans Réglages."
 }

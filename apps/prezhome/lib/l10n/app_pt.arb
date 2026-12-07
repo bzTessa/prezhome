@@ -1890,5 +1890,11 @@
   "stDrawings": "Desenhos no dia a dia",
   "stDrawingsSub": "Hoje, Compras e a barra de baixo com desenhos. Sem eles, mais sóbria.",
   "homeDayRing": "Hoje fizeste {done} de {total} tarefas",
-  "homeDayRingToday": "hoje"
+  "homeDayRingToday": "hoje",
+  "onbStyleTitle": "Como a queres ver?",
+  "onbStyleDrawings": "Com desenhos",
+  "onbStyleDrawingsSub": "Hoje e compras, ilustrados",
+  "onbStyleSober": "Sóbria",
+  "onbStyleSoberSub": "Limpa, só o essencial",
+  "onbStyleHint": "Podes mudar quando quiseres em Definições."
 }

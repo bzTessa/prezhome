@@ -7813,4 +7813,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeDayRingToday => 'auj.';
+
+  @override
+  String get onbStyleTitle => 'Comment voulez-vous la voir ?';
+
+  @override
+  String get onbStyleDrawings => 'Avec dessins';
+
+  @override
+  String get onbStyleDrawingsSub => 'Aujourd\'hui et courses, illustrés';
+
+  @override
+  String get onbStyleSober => 'Sobre';
+
+  @override
+  String get onbStyleSoberSub => 'Épurée, l\'essentiel';
+
+  @override
+  String get onbStyleHint =>
+      'Vous pouvez le changer à tout moment dans Réglages.';
 }

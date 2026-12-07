@@ -7786,4 +7786,22 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get homeDayRingToday => 'avui';
+
+  @override
+  String get onbStyleTitle => 'Com la vols veure?';
+
+  @override
+  String get onbStyleDrawings => 'Amb dibuixos';
+
+  @override
+  String get onbStyleDrawingsSub => 'Avui i la compra, il·lustrats';
+
+  @override
+  String get onbStyleSober => 'Sòbria';
+
+  @override
+  String get onbStyleSoberSub => 'Neta, només el just';
+
+  @override
+  String get onbStyleHint => 'Ho pots canviar quan vulguis a Ajustos.';
 }

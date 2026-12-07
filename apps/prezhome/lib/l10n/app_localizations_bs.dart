@@ -7689,4 +7689,22 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get homeDayRingToday => 'danas';
+
+  @override
+  String get onbStyleTitle => 'Kako želiš da izgleda?';
+
+  @override
+  String get onbStyleDrawings => 'S crtežima';
+
+  @override
+  String get onbStyleDrawingsSub => 'Danas i kupovina, ilustrovano';
+
+  @override
+  String get onbStyleSober => 'Jednostavno';
+
+  @override
+  String get onbStyleSoberSub => 'Čisto, samo ono bitno';
+
+  @override
+  String get onbStyleHint => 'Možeš to promijeniti bilo kad u Postavkama.';
 }
