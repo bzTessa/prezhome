@@ -1786,6 +1786,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rdGallery => 'Choose from gallery';
 
   @override
+  String get rdAiPhoto => 'Generate photo with AI';
+
+  @override
+  String get rdAiPhotoHint =>
+      'Creates a photo of the dish. Uses 1 AI photo this month';
+
+  @override
+  String get rdAiPhotoWorking => 'Creating the photo of the dish…';
+
+  @override
+  String get rdAiPhotoError => 'Couldn\'t create the photo';
+
+  @override
   String get rdNoBetterPhoto => 'I haven\'t found a better photo for now';
 
   @override

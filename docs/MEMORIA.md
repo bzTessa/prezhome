@@ -152,6 +152,13 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   `recipe-images/icons/`; cupo oculto `product_icon` 30/150 al mes);
   "Usar un dibujo" / "Otro dibujo" en la compra. Con marca u
   otras palabras se busca envase en OFF. Una foto de la persona gana siempre.
+- Fotos de recetas: función `recipe-photo` mira primero la caché compartida de
+  fotos hechas con IA (`recipe_photo_cache` + bucket `recipe-photos`, mismo
+  plato según `recipe-photo/cache_match.ts`), luego Unsplash/Pexels con Gemini
+  que mira las fotos. «Generar foto con IA» en el detalle (`generate_ai`, cupo
+  `meal_photo`) crea una y la deja en la caché. `RecipePhotoAudit` solo revisa
+  fotos de Unsplash/Pexels. Pre-generar platos típicos: Action «Pre-generar
+  fotos de platos» (`scripts/recipe_photos/`).
 - Fotos: `services/product_photo_resolver.dart` (caché `food_photo_cache` →
   búsqueda OFF), `services/product_search_service.dart` (8/min, caché; las
   búsquedas en segundo plano solo pueden gastar 4 para no bloquear a la persona).

@@ -21,7 +21,12 @@
 //     app pedir "otra foto" distinta de las ya mostradas.
 //   - Open Food Facts (foto del envase) solo se usa en modo "ingredient": para
 //     un plato cocinado daría una foto equivocada.
-//   - Esto NO es Gemini: NO consume crédito de IA (no llama a consume_ai_credit).
+//   - La búsqueda normal NO consume crédito de IA. Antes de ir a Unsplash
+//     mira la caché compartida de fotos hechas con IA (recipe_photo_cache):
+//     si otra receta del mismo plato ya tiene una, se devuelve al instante.
+//   - "generate_ai": true crea la foto con Gemini Image (1 uso del cupo
+//     meal_photo, devuelto si falla), la guarda en el bucket recipe-photos y
+//     en la caché, y la devuelve con provider "ai".
 //
 // Unsplash · requisito de "download trigger":
 //   Las normas de la API de Unsplash exigen avisar al endpoint
@@ -38,6 +43,8 @@
 // ============================================================================
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { aiLimitMessage, serveAi } from "../_shared/ai_limit.ts";
+import { createDishPhoto, findCachedPhoto } from "./ai_photo.ts";
 import {
   conflictingDishTypes,
   keywordsFor,
@@ -413,7 +420,7 @@ function thumbOf(url: string): string {
   return url;
 }
 
-Deno.serve(async (req: Request) => {
+serveAi("meal_photo", async (req, useCredit) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
@@ -421,6 +428,9 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Método no permitido" }, 405);
   }
 
+  // En modo generar, un error inesperado devuelve 500 para que se devuelva
+  // el uso del cupo (serveAi solo lo devuelve si la respuesta no es ok).
+  let generating = false;
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -510,6 +520,39 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    // Foto nueva hecha con IA (botón «Generar foto con IA»).
+    if (body?.generate_ai === true && mode !== "ingredient") {
+      generating = true;
+      if (!geminiKey) {
+        return json({ error: "Ahora no se pueden crear fotos con IA" }, 503);
+      }
+      const credit = await useCredit(admin, profile.home_id);
+      if (credit === "error") {
+        return json({ error: "No se pudo verificar el límite de uso" }, 500);
+      }
+      if (credit === "limit") return json({ error: aiLimitMessage() }, 429);
+      const url = await createDishPhoto(
+        admin,
+        geminiKey,
+        query,
+        dish.ingredients ?? [],
+        Deno.env.get("GEMINI_IMAGE_MODEL") || undefined,
+      );
+      if (!url) {
+        return json(
+          { error: "No he podido crear la foto ahora. Prueba más tarde." },
+          502,
+        );
+      }
+      return json({ url, provider: "ai", verified: true });
+    }
+
+    // Caché compartida: el mismo plato ya tiene foto hecha con IA.
+    if (mode !== "ingredient") {
+      const cached = await findCachedPhoto(admin, query, exclude);
+      if (cached) return json({ url: cached, provider: "cache", verified: true });
+    }
+
     // Palabras que la descripción de la foto debe mencionar; si ninguna foto
     // las menciona, mejor sin foto (ilustración) que una al azar.
     // Un alimento suelto (despensa) vale con que la foto nombre cualquiera de
@@ -591,6 +634,9 @@ Deno.serve(async (req: Request) => {
     return json(retryLater ? { url: null, retry: true } : { url: null });
   } catch (e) {
     console.error(e);
+    if (generating) {
+      return json({ error: "No he podido crear la foto ahora. Prueba más tarde." }, 500);
+    }
     // Último recurso: aun ante un error inesperado, degradar sin romper el alta.
     return json({ url: null });
   }

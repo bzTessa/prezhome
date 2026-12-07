@@ -1,6 +1,6 @@
 # Política de privacidad de PrezHome
 
-Última actualización: 5 de diciembre de 2026
+Última actualización: 7 de diciembre de 2026
 
 PrezHome es una app para organizar el hogar: compra, despensa, comidas,
 recetas, tareas y gastos. Aquí explicamos qué datos usa, para qué y cómo
@@ -55,7 +55,9 @@ Solo con proveedores que procesan los datos por nosotros:
 
 - **Supabase** (alojamiento de la base de datos, fotos y cuentas).
 - **Google Gemini API** (leer tickets y fotos de comida, crear recetas e
-  imágenes). Recibe solo la foto o el texto necesario en cada petición.
+  imágenes). Recibe solo la foto o el texto necesario en cada petición. Usamos
+  el servicio de pago de Google, en el que Google no usa lo que le enviamos
+  para entrenar ni mejorar sus modelos.
 - **Open Food Facts** (buscar productos por nombre o código de barras). Recibe
   el texto o código buscado, no tus datos personales.
 - **Firebase Cloud Messaging** (Google): entrega los avisos al móvil. Recibe
@@ -76,6 +78,10 @@ decir de qué casa vienen:
 - **Fotos de productos** que haces con la cámara o eliges de la galería:
   antes de compartirse, la IA comprueba que sale solo el producto (sin
   personas, caras, documentos ni nada personal). Si no, no se comparte.
+- **Fotos de platos hechas con IA:** si creas la foto de una receta con IA,
+  la foto y el nombre del plato (no la receta ni quién la creó) quedan
+  guardados para que otras casas con el mismo plato la vean sin crearla de
+  nuevo.
 - **Tiendas de barrio** que dejas como compartidas: otras casas cercanas ven su
   nombre y dirección, no quién las añadió.
 

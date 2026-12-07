@@ -1784,6 +1784,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rdGallery => 'Elegir de la galería';
 
   @override
+  String get rdAiPhoto => 'Generar foto con IA';
+
+  @override
+  String get rdAiPhotoHint =>
+      'Crea una foto del plato. Gasta 1 foto de IA del mes';
+
+  @override
+  String get rdAiPhotoWorking => 'Creando la foto del plato…';
+
+  @override
+  String get rdAiPhotoError => 'No se pudo crear la foto';
+
+  @override
   String get rdNoBetterPhoto => 'No he encontrado otra foto mejor por ahora';
 
   @override

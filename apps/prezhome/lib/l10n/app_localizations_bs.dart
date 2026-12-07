@@ -1783,6 +1783,19 @@ class AppLocalizationsBs extends AppLocalizations {
   String get rdGallery => 'Izaberi iz galerije';
 
   @override
+  String get rdAiPhoto => 'Napravi fotografiju pomoću AI';
+
+  @override
+  String get rdAiPhotoHint =>
+      'Pravi fotografiju jela. Troši 1 AI fotografiju ovog mjeseca';
+
+  @override
+  String get rdAiPhotoWorking => 'Pravim fotografiju jela…';
+
+  @override
+  String get rdAiPhotoError => 'Nije moguće napraviti fotografiju';
+
+  @override
   String get rdNoBetterPhoto => 'Za sada nisam našao bolju fotografiju';
 
   @override

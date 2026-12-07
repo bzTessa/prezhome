@@ -21,22 +21,38 @@ async function imageModels(apiKey: string): Promise<string[]> {
     );
 }
 
+// aspectRatio ("4:3"...) lo entienden los modelos de imagen actuales; si uno
+// lo rechaza, se le vuelve a pedir sin él. preferModel ("gemini-2.5-flash-image")
+// se prueba primero, p. ej. para controlar el precio por imagen; si ya no
+// existe, se sigue con los demás.
 export async function geminiImage(
   apiKey: string,
   prompt: string,
+  aspectRatio?: string,
+  preferModel?: string,
 ): Promise<Uint8Array | null> {
-  for (const model of await imageModels(apiKey)) {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseModalities: ["TEXT", "IMAGE"] },
-        }),
-      },
-    );
+  const first = preferModel
+    ? (preferModel.startsWith("models/") ? preferModel : `models/${preferModel}`)
+    : null;
+  const others = (await imageModels(apiKey)).filter((m) => m !== first);
+  for (const model of first ? [first, ...others] : others) {
+    const call = (withRatio: boolean) =>
+      fetch(
+        `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseModalities: ["TEXT", "IMAGE"],
+              ...(withRatio ? { imageConfig: { aspectRatio } } : {}),
+            },
+          }),
+        },
+      );
+    let res = await call(!!aspectRatio);
+    if (res.status === 400 && aspectRatio) res = await call(false);
     if (!res.ok) {
       console.error(`${model}: HTTP ${res.status} ${await res.text()}`);
       continue;
