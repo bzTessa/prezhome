@@ -12567,6 +12567,18 @@ abstract class AppLocalizations {
   /// **'Buen momento para mirar si te conviene seguir o cambiar.'**
   String get remRenewalBody;
 
+  /// No description provided for @onbPetsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay mascotas en casa'**
+  String get onbPetsTitle;
+
+  /// No description provided for @onbPetsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Te recordamos su pienso, el veterinario y sus cuidados.'**
+  String get onbPetsHint;
+
   /// No description provided for @xtTrips.
   ///
   /// In es, this message translates to:

@@ -8320,6 +8320,12 @@ class AppLocalizationsCa extends AppLocalizations {
       'Buen momento para mirar si te conviene seguir o cambiar.';
 
   @override
+  String get onbPetsTitle => 'Hi ha mascotes a casa';
+
+  @override
+  String get onbPetsHint => 'Et recordem el menjar, el veterinari i les cures.';
+
+  @override
   String get xtTrips => 'Nos vamos de viaje';
 
   @override

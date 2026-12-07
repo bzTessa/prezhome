@@ -2075,6 +2075,8 @@
   "remFoodBody": "Add it to the shopping list: {food}.",
   "remRenewal": "{what} renews on {date}",
   "remRenewalBody": "Good time to check whether to stay or switch.",
+  "onbPetsTitle": "There are pets at home",
+  "onbPetsHint": "We'll remind you of their food, the vet and their care.",
   "xtTrips": "Going away",
   "xtTripsSub": "Pause the plan and get the home ready",
   "awWhen": "When are you leaving?",

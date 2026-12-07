@@ -8316,6 +8316,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Buen momento para mirar si te conviene seguir o cambiar.';
 
   @override
+  String get onbPetsTitle => 'Ci sono animali in casa';
+
+  @override
+  String get onbPetsHint => 'Ti ricordiamo cibo, veterinario e cure.';
+
+  @override
   String get xtTrips => 'Nos vamos de viaje';
 
   @override

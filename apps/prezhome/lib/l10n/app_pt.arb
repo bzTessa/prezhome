@@ -1896,5 +1896,7 @@
   "onbStyleDrawingsSub": "Hoje e compras, ilustrados",
   "onbStyleSober": "Sóbria",
   "onbStyleSoberSub": "Limpa, só o essencial",
-  "onbStyleHint": "Podes mudar quando quiseres em Definições."
+  "onbStyleHint": "Podes mudar quando quiseres em Definições.",
+  "onbPetsTitle": "Há animais em casa",
+  "onbPetsHint": "Lembramos a comida, o veterinário e os cuidados."
 }

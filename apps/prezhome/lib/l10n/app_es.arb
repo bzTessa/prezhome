@@ -5029,18 +5029,48 @@
   "xtBillsSub": "Luz, agua, seguros y renovaciones",
   "xtTodayLabel": "Para la casa",
   "xtTodayMore": "{count, plural, =1{1 más} other{{count} más}}",
-  "@xtTodayMore": {"placeholders": {"count": {"type": "int"}}},
+  "@xtTodayMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "xtDueToday": "Hoy",
   "xtDueTomorrow": "Mañana",
   "xtDueIn": "{count, plural, =1{Mañana} other{En {count} días}}",
-  "@xtDueIn": {"placeholders": {"count": {"type": "int"}}},
+  "@xtDueIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "xtFoodLow": "Comida de {pet}",
-  "@xtFoodLow": {"placeholders": {"pet": {"type": "String"}}},
+  "@xtFoodLow": {
+    "placeholders": {
+      "pet": {
+        "type": "String"
+      }
+    }
+  },
   "petKind": "{kind, select, dog{Perro} cat{Gato} bird{Pájaro} fish{Peces} rodent{Roedor} other{Otra}}",
-  "@petKind": {"placeholders": {"kind": {"type": "String"}}},
+  "@petKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "petAdd": "Añadir mascota",
   "petDeleteQ": "¿Eliminar a {name}?",
-  "@petDeleteQ": {"placeholders": {"name": {"type": "String"}}},
+  "@petDeleteQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "petDeleteBody": "Se borran también sus cuidados.",
   "petEmptyTitle": "¿Quién más vive en casa?",
   "petEmptyMsg": "Apunta su comida, su veterinario y sus vacunas. Te avisamos cuando toque.",
@@ -5050,11 +5080,23 @@
   "petFoodHint": "Pienso, latas, arena…",
   "petFoodDays": "¿Cuántos días le dura un paquete?",
   "petFoodRunsOut": "Se acaba hacia el {date}",
-  "@petFoodRunsOut": {"placeholders": {"date": {"type": "String"}}},
+  "@petFoodRunsOut": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "petFoodOut": "Se acaba ya",
   "petToShopping": "A la compra",
   "petAddedToShopping": "{food}, en la lista de la compra",
-  "@petAddedToShopping": {"placeholders": {"food": {"type": "String"}}},
+  "@petAddedToShopping": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
   "petAddFood": "Su comida",
   "petAddVet": "Veterinario",
   "petVet": "Veterinario",
@@ -5062,26 +5104,71 @@
   "petCall": "Llamar",
   "petCareAdd": "Cuidado",
   "careAddFor": "¿Qué le toca a {name}?",
-  "@careAddFor": {"placeholders": {"name": {"type": "String"}}},
+  "@careAddFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "careHint": "Pon las fechas que te diga tu veterinario.",
   "careWhat": "Qué toca",
   "careRhythm": "Se repite",
   "careOnce": "Una vez",
   "careYear": "Cada año",
   "careEvery": "{count, plural, =1{Cada mes} other{Cada {count} meses}}",
-  "@careEvery": {"placeholders": {"count": {"type": "int"}}},
+  "@careEvery": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "careNextPick": "¿Cuándo toca?",
   "careNextOn": "Toca el {date}",
-  "@careNextOn": {"placeholders": {"date": {"type": "String"}}},
+  "@careNextOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "careDueOn": "Toca el {date}",
-  "@careDueOn": {"placeholders": {"date": {"type": "String"}}},
+  "@careDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "careOverdue": "Tocaba el {date}",
-  "@careOverdue": {"placeholders": {"date": {"type": "String"}}},
+  "@careOverdue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "careDone": "Hecho",
   "careDoneSnack": "{title}, hecho. La próxima, el {date}",
-  "@careDoneSnack": {"placeholders": {"title": {"type": "String"}, "date": {"type": "String"}}},
+  "@careDoneSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "careDoneOnce": "{title}, hecho",
-  "@careDoneOnce": {"placeholders": {"title": {"type": "String"}}},
+  "@careDoneOnce": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "careRabies": "Vacuna de la rabia",
   "careVaccineDog": "Vacuna polivalente",
   "careVaccineCat": "Vacuna trivalente",
@@ -5090,42 +5177,116 @@
   "careCheckup": "Revisión en el veterinario",
   "careGrooming": "Peluquería",
   "billKind": "{kind, select, power{Luz} water{Agua} gas{Gas} internet{Internet} mobile{Móvil} home_insurance{Seguro de hogar} car_insurance{Seguro del coche} health_insurance{Seguro de salud} life_insurance{Seguro de vida} rent{Alquiler} mortgage{Hipoteca} subscription{Suscripción} other{Otro}}",
-  "@billKind": {"placeholders": {"kind": {"type": "String"}}},
+  "@billKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "billOther": "Otro",
   "billChangeKind": "Cambiar tipo",
   "billCompany": "Compañía",
   "billAmount": "Importe (€)",
   "billEvery": "{count, plural, =1{Al mes} other{Cada {count} meses}}",
-  "@billEvery": {"placeholders": {"count": {"type": "int"}}},
+  "@billEvery": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "billYear": "Al año",
   "billRenewPick": "Fecha de renovación (opcional)",
   "billRenews": "Renueva el {date}",
-  "@billRenews": {"placeholders": {"date": {"type": "String"}}},
+  "@billRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "billRenewsSoon": "Renueva el {date}: mira si te conviene",
-  "@billRenewsSoon": {"placeholders": {"date": {"type": "String"}}},
+  "@billRenewsSoon": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "billNotice": "Avisarme antes",
   "billNoticeDays": "{count, plural, =1{1 día} other{{count} días}}",
-  "@billNoticeDays": {"placeholders": {"count": {"type": "int"}}},
+  "@billNoticeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "billPhone": "Teléfono de atención",
   "billRef": "Nº de contrato o de cliente",
   "billCopyRef": "Copiar nº de contrato",
   "billMonthly": "Fijos al mes",
   "billYearly": "Unos {amount} al año",
-  "@billYearly": {"placeholders": {"amount": {"type": "String"}}},
+  "@billYearly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "billEmptyTitle": "Lo que pagas, a mano",
   "billEmptyMsg": "Apunta cada factura y cuándo renueva. Te avisamos antes para que mires si te conviene seguir.",
   "billDeleteQ": "¿Eliminar {name}?",
-  "@billDeleteQ": {"placeholders": {"name": {"type": "String"}}},
+  "@billDeleteQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "remCare": "{title} de {pet}: toca hoy",
-  "@remCare": {"placeholders": {"title": {"type": "String"}, "pet": {"type": "String"}}},
+  "@remCare": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "pet": {
+        "type": "String"
+      }
+    }
+  },
   "remCareBody": "Cuando esté hecho, márcalo y te avisamos la próxima vez.",
   "remFood": "A {pet} le queda poca comida",
-  "@remFood": {"placeholders": {"pet": {"type": "String"}}},
+  "@remFood": {
+    "placeholders": {
+      "pet": {
+        "type": "String"
+      }
+    }
+  },
   "remFoodBody": "Añádela a la compra: {food}.",
-  "@remFoodBody": {"placeholders": {"food": {"type": "String"}}},
+  "@remFoodBody": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
   "remRenewal": "{what} renueva el {date}",
-  "@remRenewal": {"placeholders": {"what": {"type": "String"}, "date": {"type": "String"}}},
+  "@remRenewal": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "remRenewalBody": "Buen momento para mirar si te conviene seguir o cambiar.",
+  "onbPetsTitle": "Hay mascotas en casa",
+  "onbPetsHint": "Te recordamos su pienso, el veterinario y sus cuidados.",
   "xtTrips": "Nos vamos de viaje",
   "xtTripsSub": "Pausa el plan y prepara la casa",
   "awWhen": "¿Cuándo os vais?",

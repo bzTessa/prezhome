@@ -8223,6 +8223,12 @@ class AppLocalizationsBs extends AppLocalizations {
       'Buen momento para mirar si te conviene seguir o cambiar.';
 
   @override
+  String get onbPetsTitle => 'Imamo kućne ljubimce';
+
+  @override
+  String get onbPetsHint => 'Podsjećamo te na hranu, veterinara i njegu.';
+
+  @override
   String get xtTrips => 'Nos vamos de viaje';
 
   @override
