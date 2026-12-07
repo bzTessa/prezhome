@@ -1,4 +1,9 @@
 {
+  "avTitle": "Bild für {name} wählen",
+  "avPick": "Bild",
+  "avSub": "Erscheint bei Aufgaben, Aufteilung und Punktestand",
+  "avUseInitial": "Initiale",
+  "avChange": "Bild von {name} ändern",
   "@@locale": "de",
   "tabLabel": "{tab, select, inicio{Heute} comidas{Essen} compra{Einkauf} despensa{Vorrat} tareas{Aufgaben} other{}}",
   "country": "Land",
@@ -1881,5 +1886,15 @@
   "pqAddToList": "Auf die Liste",
   "pqInList": "Auf der Liste",
   "pqAdded": "{name} steht auf der Liste",
-  "pqOpen": "Kleine öffnen"
+  "pqOpen": "Kleine öffnen",
+  "stDrawings": "Zeichnungen im Alltag",
+  "stDrawingsSub": "Heute, Einkauf und die untere Leiste mit Zeichnungen. Ohne sie schlichter.",
+  "homeDayRing": "Heute {done} von {total} Aufgaben erledigt",
+  "homeDayRingToday": "heute",
+  "onbStyleTitle": "Wie soll sie aussehen?",
+  "onbStyleDrawings": "Mit Zeichnungen",
+  "onbStyleDrawingsSub": "Heute und Einkauf, illustriert",
+  "onbStyleSober": "Schlicht",
+  "onbStyleSoberSub": "Klar, nur das Nötige",
+  "onbStyleHint": "Du kannst es jederzeit in den Einstellungen ändern."
 }

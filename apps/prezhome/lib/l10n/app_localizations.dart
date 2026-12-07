@@ -107,6 +107,36 @@ abstract class AppLocalizations {
     Locale('pt'),
   ];
 
+  /// No description provided for @avTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige el dibujo de {name}'**
+  String avTitle(String name);
+
+  /// No description provided for @avPick.
+  ///
+  /// In es, this message translates to:
+  /// **'Dibujo de perfil'**
+  String get avPick;
+
+  /// No description provided for @avSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Se verá en tareas, el reparto y el marcador'**
+  String get avSub;
+
+  /// No description provided for @avUseInitial.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicial'**
+  String get avUseInitial;
+
+  /// No description provided for @avChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar el dibujo de {name}'**
+  String avChange(String name);
+
   /// Pestaña de la barra inferior
   ///
   /// In es, this message translates to:
@@ -11726,6 +11756,66 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Abrir Peques'**
   String get pqOpen;
+
+  /// No description provided for @stDrawings.
+  ///
+  /// In es, this message translates to:
+  /// **'Dibujos en el día a día'**
+  String get stDrawings;
+
+  /// No description provided for @stDrawingsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy, Compra y la barra de abajo con dibujos. Sin ellos, más sobria.'**
+  String get stDrawingsSub;
+
+  /// No description provided for @homeDayRing.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy llevas {done} de {total} tareas'**
+  String homeDayRing(int done, int total);
+
+  /// No description provided for @homeDayRingToday.
+  ///
+  /// In es, this message translates to:
+  /// **'hoy'**
+  String get homeDayRingToday;
+
+  /// No description provided for @onbStyleTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo la quieres ver?'**
+  String get onbStyleTitle;
+
+  /// No description provided for @onbStyleDrawings.
+  ///
+  /// In es, this message translates to:
+  /// **'Con dibujos'**
+  String get onbStyleDrawings;
+
+  /// No description provided for @onbStyleDrawingsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy y la compra, ilustrados'**
+  String get onbStyleDrawingsSub;
+
+  /// No description provided for @onbStyleSober.
+  ///
+  /// In es, this message translates to:
+  /// **'Sobria'**
+  String get onbStyleSober;
+
+  /// No description provided for @onbStyleSoberSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpia, solo lo justo'**
+  String get onbStyleSoberSub;
+
+  /// No description provided for @onbStyleHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo puedes cambiar cuando quieras en Ajustes.'**
+  String get onbStyleHint;
 
   /// No description provided for @dlyTitle.
   ///

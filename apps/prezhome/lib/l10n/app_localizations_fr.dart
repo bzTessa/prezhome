@@ -9,6 +9,26 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String avTitle(String name) {
+    return 'Choisis le dessin de $name';
+  }
+
+  @override
+  String get avPick => 'Dessin de profil';
+
+  @override
+  String get avSub =>
+      'Visible dans les tâches, la répartition et le tableau des scores';
+
+  @override
+  String get avUseInitial => 'Initiale';
+
+  @override
+  String avChange(String name) {
+    return 'Changer le dessin de $name';
+  }
+
+  @override
   String tabLabel(String tab) {
     String _temp0 = intl.Intl.selectLogic(tab, {
       'inicio': 'Aujourd\'hui',
@@ -7778,6 +7798,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pqOpen => 'Ouvrir Petits';
+
+  @override
+  String get stDrawings => 'Dessins au quotidien';
+
+  @override
+  String get stDrawingsSub =>
+      'Aujourd\'hui, Courses et la barre du bas avec des dessins. Sans eux, plus sobre.';
+
+  @override
+  String homeDayRing(int done, int total) {
+    return '$done tâches sur $total faites aujourd\'hui';
+  }
+
+  @override
+  String get homeDayRingToday => 'auj.';
+
+  @override
+  String get onbStyleTitle => 'Comment voulez-vous la voir ?';
+
+  @override
+  String get onbStyleDrawings => 'Avec dessins';
+
+  @override
+  String get onbStyleDrawingsSub => 'Aujourd\'hui et courses, illustrés';
+
+  @override
+  String get onbStyleSober => 'Sobre';
+
+  @override
+  String get onbStyleSoberSub => 'Épurée, l\'essentiel';
+
+  @override
+  String get onbStyleHint =>
+      'Vous pouvez le changer à tout moment dans Réglages.';
 
   @override
   String get dlyTitle => 'Lo de cada día';

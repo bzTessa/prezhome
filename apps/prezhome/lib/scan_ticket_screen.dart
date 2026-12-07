@@ -849,14 +849,41 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      context.l.stkReview,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      context.l.stkRemember,
-                      style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.l.stkReview,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                context.l.stkRemember,
+                                style: TextStyle(
+                                  color: AppColors.inkMuted,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (AppColors.warm) ...[
+                          const SizedBox(width: 12),
+                          CatGlow(
+                            child: Image.asset(
+                              'assets/images/tic_listo.png',
+                              width: 64,
+                              height: 64,
+                              excludeFromSemantics: true,
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                     const SizedBox(height: 12),
                     TextField(

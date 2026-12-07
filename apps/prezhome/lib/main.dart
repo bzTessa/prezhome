@@ -84,6 +84,7 @@ class _PrezHomeAppState extends State<PrezHomeApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     ThemePreference.mode.addListener(_applyTheme);
     ThemePreference.look.addListener(_applyLook);
+    ThemePreference.drawings.addListener(_applyLook);
     ThemePreference.language.addListener(_rebuildAll);
     HomeCountry.current.addListener(_rebuildAll);
     _authSub = Supabase.instance.client.auth.onAuthStateChange.listen((s) {
@@ -109,6 +110,7 @@ class _PrezHomeAppState extends State<PrezHomeApp> with WidgetsBindingObserver {
       }
     });
     AppColors.warm = ThemePreference.look.value == AppLook.calida;
+    AppColors.sober = !ThemePreference.drawings.value;
     _syncBrightness();
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => listenSharedText(_importShared),
@@ -128,6 +130,7 @@ class _PrezHomeAppState extends State<PrezHomeApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     ThemePreference.mode.removeListener(_applyTheme);
     ThemePreference.look.removeListener(_applyLook);
+    ThemePreference.drawings.removeListener(_applyLook);
     ThemePreference.language.removeListener(_rebuildAll);
     HomeCountry.current.removeListener(_rebuildAll);
     _authSub.cancel();
@@ -152,8 +155,10 @@ class _PrezHomeAppState extends State<PrezHomeApp> with WidgetsBindingObserver {
 
   void _applyLook() {
     final warm = ThemePreference.look.value == AppLook.calida;
-    if (warm == AppColors.warm) return;
+    final sober = !ThemePreference.drawings.value;
+    if (warm == AppColors.warm && sober == AppColors.sober) return;
     AppColors.warm = warm;
+    AppColors.sober = sober;
     _rebuildAll();
   }
 

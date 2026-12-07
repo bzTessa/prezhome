@@ -1,4 +1,9 @@
 {
+  "avTitle": "Tria el dibuix de {name}",
+  "avPick": "Dibuix de perfil",
+  "avSub": "Es veurà a les tasques, el repartiment i el marcador",
+  "avUseInitial": "Inicial",
+  "avChange": "Canvia el dibuix de {name}",
   "@@locale": "ca",
   "tabLabel": "{tab, select, inicio{Avui} comidas{Menjar} compra{Compra} despensa{Rebost} tareas{Tasques} other{}}",
   "country": "País",
@@ -1934,5 +1939,15 @@
   "pqAddToList": "A la llista",
   "pqInList": "A la llista",
   "pqAdded": "{name}, a la llista",
-  "pqOpen": "Obrir Petits"
+  "pqOpen": "Obrir Petits",
+  "stDrawings": "Dibuixos al dia a dia",
+  "stDrawingsSub": "Avui, Compra i la barra de baix amb dibuixos. Sense ells, més sòbria.",
+  "homeDayRing": "Avui portes {done} de {total} tasques",
+  "homeDayRingToday": "avui",
+  "onbStyleTitle": "Com la vols veure?",
+  "onbStyleDrawings": "Amb dibuixos",
+  "onbStyleDrawingsSub": "Avui i la compra, il·lustrats",
+  "onbStyleSober": "Sòbria",
+  "onbStyleSoberSub": "Neta, només el just",
+  "onbStyleHint": "Ho pots canviar quan vulguis a Ajustos."
 }

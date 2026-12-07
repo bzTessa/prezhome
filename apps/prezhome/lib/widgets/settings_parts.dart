@@ -103,7 +103,7 @@ class SettingsRow extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
         child: Row(
           children: [
-            if (AppColors.warm && !danger && image != null)
+            if (AppColors.warm && !AppColors.sober && !danger && image != null)
               SizedBox.square(
                 dimension: 44,
                 child: ExcludeSemantics(

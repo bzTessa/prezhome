@@ -72,6 +72,7 @@ class OnboardingApplier {
               'diet': answers.diet,
             if (answers.cookTime != null && row?['cook_time_pref'] == null)
               'cook_time_pref': answers.cookTime,
+            'avatar': ?answers.members.firstOrNull?.avatar,
             if (myName.isNotEmpty &&
                 ((row?['full_name'] as String?)?.trim().isEmpty ?? true))
               'full_name': myName,

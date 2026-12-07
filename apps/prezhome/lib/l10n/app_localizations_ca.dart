@@ -9,6 +9,25 @@ class AppLocalizationsCa extends AppLocalizations {
   AppLocalizationsCa([String locale = 'ca']) : super(locale);
 
   @override
+  String avTitle(String name) {
+    return 'Tria el dibuix de $name';
+  }
+
+  @override
+  String get avPick => 'Dibuix de perfil';
+
+  @override
+  String get avSub => 'Es veurà a les tasques, el repartiment i el marcador';
+
+  @override
+  String get avUseInitial => 'Inicial';
+
+  @override
+  String avChange(String name) {
+    return 'Canvia el dibuix de $name';
+  }
+
+  @override
   String tabLabel(String tab) {
     String _temp0 = intl.Intl.selectLogic(tab, {
       'inicio': 'Avui',
@@ -7752,6 +7771,39 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get pqOpen => 'Obrir Petits';
+
+  @override
+  String get stDrawings => 'Dibuixos al dia a dia';
+
+  @override
+  String get stDrawingsSub =>
+      'Avui, Compra i la barra de baix amb dibuixos. Sense ells, més sòbria.';
+
+  @override
+  String homeDayRing(int done, int total) {
+    return 'Avui portes $done de $total tasques';
+  }
+
+  @override
+  String get homeDayRingToday => 'avui';
+
+  @override
+  String get onbStyleTitle => 'Com la vols veure?';
+
+  @override
+  String get onbStyleDrawings => 'Amb dibuixos';
+
+  @override
+  String get onbStyleDrawingsSub => 'Avui i la compra, il·lustrats';
+
+  @override
+  String get onbStyleSober => 'Sòbria';
+
+  @override
+  String get onbStyleSoberSub => 'Neta, només el just';
+
+  @override
+  String get onbStyleHint => 'Ho pots canviar quan vulguis a Ajustos.';
 
   @override
   String get dlyTitle => 'Lo de cada día';

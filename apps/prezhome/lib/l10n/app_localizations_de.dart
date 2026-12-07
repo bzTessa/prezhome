@@ -9,6 +9,25 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String avTitle(String name) {
+    return 'Bild für $name wählen';
+  }
+
+  @override
+  String get avPick => 'Bild';
+
+  @override
+  String get avSub => 'Erscheint bei Aufgaben, Aufteilung und Punktestand';
+
+  @override
+  String get avUseInitial => 'Initiale';
+
+  @override
+  String avChange(String name) {
+    return 'Bild von $name ändern';
+  }
+
+  @override
   String tabLabel(String tab) {
     String _temp0 = intl.Intl.selectLogic(tab, {
       'inicio': 'Heute',
@@ -7746,6 +7765,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pqOpen => 'Kleine öffnen';
+
+  @override
+  String get stDrawings => 'Zeichnungen im Alltag';
+
+  @override
+  String get stDrawingsSub =>
+      'Heute, Einkauf und die untere Leiste mit Zeichnungen. Ohne sie schlichter.';
+
+  @override
+  String homeDayRing(int done, int total) {
+    return 'Heute $done von $total Aufgaben erledigt';
+  }
+
+  @override
+  String get homeDayRingToday => 'heute';
+
+  @override
+  String get onbStyleTitle => 'Wie soll sie aussehen?';
+
+  @override
+  String get onbStyleDrawings => 'Mit Zeichnungen';
+
+  @override
+  String get onbStyleDrawingsSub => 'Heute und Einkauf, illustriert';
+
+  @override
+  String get onbStyleSober => 'Schlicht';
+
+  @override
+  String get onbStyleSoberSub => 'Klar, nur das Nötige';
+
+  @override
+  String get onbStyleHint =>
+      'Du kannst es jederzeit in den Einstellungen ändern.';
 
   @override
   String get dlyTitle => 'Lo de cada día';

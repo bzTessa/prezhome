@@ -9,6 +9,25 @@ class AppLocalizationsBs extends AppLocalizations {
   AppLocalizationsBs([String locale = 'bs']) : super(locale);
 
   @override
+  String avTitle(String name) {
+    return 'Izaberi sliku za $name';
+  }
+
+  @override
+  String get avPick => 'Slika';
+
+  @override
+  String get avSub => 'Vidi se u zadacima, podjeli i bodovima';
+
+  @override
+  String get avUseInitial => 'Inicijal';
+
+  @override
+  String avChange(String name) {
+    return 'Promijeni sliku za $name';
+  }
+
+  @override
   String tabLabel(String tab) {
     String _temp0 = intl.Intl.selectLogic(tab, {
       'inicio': 'Danas',
@@ -7655,6 +7674,39 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get pqOpen => 'Otvori Mališani';
+
+  @override
+  String get stDrawings => 'Crteži na svakodnevnim ekranima';
+
+  @override
+  String get stDrawingsSub =>
+      'Danas, Kupovina i donja traka s crtežima. Bez njih, jednostavnije.';
+
+  @override
+  String homeDayRing(int done, int total) {
+    return 'Danas urađeno $done od $total zadataka';
+  }
+
+  @override
+  String get homeDayRingToday => 'danas';
+
+  @override
+  String get onbStyleTitle => 'Kako želiš da izgleda?';
+
+  @override
+  String get onbStyleDrawings => 'S crtežima';
+
+  @override
+  String get onbStyleDrawingsSub => 'Danas i kupovina, ilustrovano';
+
+  @override
+  String get onbStyleSober => 'Jednostavno';
+
+  @override
+  String get onbStyleSoberSub => 'Čisto, samo ono bitno';
+
+  @override
+  String get onbStyleHint => 'Možeš to promijeniti bilo kad u Postavkama.';
 
   @override
   String get dlyTitle => 'Lo de cada día';

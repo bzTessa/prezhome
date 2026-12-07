@@ -1,4 +1,23 @@
 {
+  "avTitle": "Elige el dibujo de {name}",
+  "@avTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "avPick": "Dibujo de perfil",
+  "avSub": "Se verá en tareas, el reparto y el marcador",
+  "avUseInitial": "Inicial",
+  "avChange": "Cambiar el dibujo de {name}",
+  "@avChange": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "@@locale": "es",
   "tabLabel": "{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Tareas} other{}}",
   "@tabLabel": {
@@ -4874,6 +4893,26 @@
     }
   },
   "pqOpen": "Abrir Peques",
+  "stDrawings": "Dibujos en el día a día",
+  "stDrawingsSub": "Hoy, Compra y la barra de abajo con dibujos. Sin ellos, más sobria.",
+  "homeDayRing": "Hoy llevas {done} de {total} tareas",
+  "@homeDayRing": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDayRingToday": "hoy",
+  "onbStyleTitle": "¿Cómo la quieres ver?",
+  "onbStyleDrawings": "Con dibujos",
+  "onbStyleDrawingsSub": "Hoy y la compra, ilustrados",
+  "onbStyleSober": "Sobria",
+  "onbStyleSoberSub": "Limpia, solo lo justo",
+  "onbStyleHint": "Lo puedes cambiar cuando quieras en Ajustes.",
   "dlyTitle": "Lo de cada día",
   "dlyTileSub": "Lo que haces o tomáis a diario: kéfir, pan, café…",
   "dlyEmpty": "Apunta lo que haces o tomáis cada día. La app lo lleva sola: lo descuenta de En casa, lo apunta en el diario y te avisa en la compra antes de que se acabe.",

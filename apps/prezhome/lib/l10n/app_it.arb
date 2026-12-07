@@ -1,4 +1,9 @@
 {
+  "avTitle": "Scegli il disegno di {name}",
+  "avPick": "Disegno del profilo",
+  "avSub": "Si vedrà nelle faccende, nella divisione e nel punteggio",
+  "avUseInitial": "Iniziale",
+  "avChange": "Cambia il disegno di {name}",
   "@@locale": "it",
   "tabLabel": "{tab, select, inicio{Oggi} comidas{Pasti} compra{Spesa} despensa{Dispensa} tareas{Faccende} other{}}",
   "country": "Paese",
@@ -1881,5 +1886,15 @@
   "pqAddToList": "In lista",
   "pqInList": "In lista",
   "pqAdded": "{name} aggiunto alla lista",
-  "pqOpen": "Apri Piccoli"
+  "pqOpen": "Apri Piccoli",
+  "stDrawings": "Disegni nelle schermate di ogni giorno",
+  "stDrawingsSub": "Oggi, Spesa e la barra in basso con disegni. Senza, più sobria.",
+  "homeDayRing": "Oggi hai fatto {done} attività su {total}",
+  "homeDayRingToday": "oggi",
+  "onbStyleTitle": "Come la vuoi vedere?",
+  "onbStyleDrawings": "Con disegni",
+  "onbStyleDrawingsSub": "Oggi e spesa, illustrati",
+  "onbStyleSober": "Sobria",
+  "onbStyleSoberSub": "Pulita, solo l'essenziale",
+  "onbStyleHint": "Puoi cambiarlo quando vuoi in Impostazioni."
 }

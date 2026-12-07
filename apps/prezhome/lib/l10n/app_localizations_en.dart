@@ -9,6 +9,25 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String avTitle(String name) {
+    return 'Choose $name\'s picture';
+  }
+
+  @override
+  String get avPick => 'Profile picture';
+
+  @override
+  String get avSub => 'Shown in tasks, the split and the scoreboard';
+
+  @override
+  String get avUseInitial => 'Initial';
+
+  @override
+  String avChange(String name) {
+    return 'Change $name\'s picture';
+  }
+
+  @override
   String tabLabel(String tab) {
     String _temp0 = intl.Intl.selectLogic(tab, {
       'inicio': 'Today',
@@ -7722,6 +7741,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pqOpen => 'Open Little ones';
+
+  @override
+  String get stDrawings => 'Drawings in everyday screens';
+
+  @override
+  String get stDrawingsSub =>
+      'Today, Shopping and the bottom bar with drawings. Without them, a plainer look.';
+
+  @override
+  String homeDayRing(int done, int total) {
+    return '$done of $total tasks done today';
+  }
+
+  @override
+  String get homeDayRingToday => 'today';
+
+  @override
+  String get onbStyleTitle => 'How do you want it to look?';
+
+  @override
+  String get onbStyleDrawings => 'With drawings';
+
+  @override
+  String get onbStyleDrawingsSub => 'Today and shopping, illustrated';
+
+  @override
+  String get onbStyleSober => 'Simple';
+
+  @override
+  String get onbStyleSoberSub => 'Clean, just the essentials';
+
+  @override
+  String get onbStyleHint => 'You can change it any time in Settings.';
 
   @override
   String get dlyTitle => 'Every day';
