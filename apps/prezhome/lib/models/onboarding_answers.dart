@@ -154,12 +154,17 @@ class OnboardingAnswers {
   // ---- Perfil de hogar ------------------------------------------------------
 
   HouseholdProfile get profile {
+    // Con peques ya es una familia, aunque sean dos: «El dúo» habla de dos
+    // adultos que se reparten la casa.
+    final kids = hasKidsOn(DateTime.now());
     final kind = people <= 1
         ? 'solo'
-        : people == 2
-        ? 'duo'
         : people >= 5
         ? 'tribu'
+        : kids
+        ? 'familia'
+        : people == 2
+        ? 'duo'
         : 'familia';
     final today = (3 + goals.length + (people - 1).clamp(0, 3)).clamp(3, 10);
     final withApp = (today - goals.length - 1).clamp(2, today);

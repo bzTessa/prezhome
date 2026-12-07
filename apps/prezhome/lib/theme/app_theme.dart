@@ -319,11 +319,12 @@ class AppTheme {
         checkmarkColor: AppColors.ink,
         side: BorderSide.none,
         shape: const StadiumBorder(),
-        labelStyle: TextStyle(
+        // Con la letra de la app: sin fuente, el chip caía en Roboto.
+        labelStyle: AppFonts.sans(
           color: AppColors.ink,
           fontWeight: FontWeight.w600,
         ),
-        secondaryLabelStyle: TextStyle(
+        secondaryLabelStyle: AppFonts.sans(
           color: AppColors.ink,
           fontWeight: FontWeight.w700,
         ),
