@@ -7690,6 +7690,79 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hintOk => 'Compris';
 
   @override
+  String get tourSkip => 'Passer';
+
+  @override
+  String get tourNext => 'Suivant';
+
+  @override
+  String get tourBack => 'Retour';
+
+  @override
+  String get tourDone => 'Commencer';
+
+  @override
+  String get tourHoyTitle => 'Aujourd\'hui';
+
+  @override
+  String get tourHoyBody =>
+      'Ta journée d\'un coup d\'œil : ce qu\'on mange, ce qu\'il faut faire et ce qui périme bientôt.';
+
+  @override
+  String get tourComidaTitle => 'Repas';
+
+  @override
+  String get tourComidaBody =>
+      'Ta semaine de repas. Touche un repas pour le changer, voir la recette ou le cuisiner pas à pas.';
+
+  @override
+  String get tourListaTitle => 'Liste de courses';
+
+  @override
+  String get tourListaBody =>
+      'Elle se remplit avec le plan. Ce que tu coches va au panier puis, en enregistrant, dans À la maison.';
+
+  @override
+  String get tourEnCasaTitle => 'À la maison';
+
+  @override
+  String get tourEnCasaBody =>
+      'Ce que tu as, par zone, et quand ça périme, pour ne pas acheter deux fois.';
+
+  @override
+  String get tourTareasTitle => 'Tâches';
+
+  @override
+  String get tourTareasBody =>
+      'La répartition de la maison. Les tâches répétées reviennent seules.';
+
+  @override
+  String get tourMasTitle => 'Le bouton +';
+
+  @override
+  String get tourMasBody =>
+      'Pour noter n\'importe quoi depuis n\'importe quel écran : un manque, une tâche, un ticket ou la photo d\'un plat.';
+
+  @override
+  String get tourCasaTitle => 'Et plus, quand tu veux';
+
+  @override
+  String tourCasaBody(
+    String home,
+    String extras,
+    String settings,
+    String help,
+  ) {
+    return 'Animaux, factures, plantes ou voiture s\'activent dans $home > $extras. Ce tour est dans $settings > $help.';
+  }
+
+  @override
+  String get stTour => 'Voir le tour de l\'app';
+
+  @override
+  String get stTourSub => 'Un aperçu rapide de chaque onglet';
+
+  @override
   String get pqTitle => 'Petits';
 
   @override

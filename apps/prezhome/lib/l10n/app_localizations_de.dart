@@ -7660,6 +7660,79 @@ class AppLocalizationsDe extends AppLocalizations {
   String get hintOk => 'Verstanden';
 
   @override
+  String get tourSkip => 'Überspringen';
+
+  @override
+  String get tourNext => 'Weiter';
+
+  @override
+  String get tourBack => 'Zurück';
+
+  @override
+  String get tourDone => 'Los geht\'s';
+
+  @override
+  String get tourHoyTitle => 'Heute';
+
+  @override
+  String get tourHoyBody =>
+      'Dein Tag auf einen Blick: was es zu essen gibt, was zu tun ist und was bald abläuft.';
+
+  @override
+  String get tourComidaTitle => 'Essen';
+
+  @override
+  String get tourComidaBody =>
+      'Deine Essenswoche. Tippe auf eine Mahlzeit, um sie zu ändern, das Rezept zu sehen oder Schritt für Schritt zu kochen.';
+
+  @override
+  String get tourListaTitle => 'Einkaufsliste';
+
+  @override
+  String get tourListaBody =>
+      'Sie füllt sich aus dem Plan. Abgehaktes kommt in den Wagen und beim Speichern nach Zu Hause.';
+
+  @override
+  String get tourEnCasaTitle => 'Zu Hause';
+
+  @override
+  String get tourEnCasaBody =>
+      'Was du hast, nach Bereichen, und wann es abläuft, damit du nichts doppelt kaufst.';
+
+  @override
+  String get tourTareasTitle => 'Aufgaben';
+
+  @override
+  String get tourTareasBody =>
+      'Wer was im Haushalt macht. Wiederkehrende Aufgaben kommen von selbst zurück.';
+
+  @override
+  String get tourMasTitle => 'Der +-Knopf';
+
+  @override
+  String get tourMasBody =>
+      'Notiere alles von jedem Bildschirm aus: etwas, das fehlt, eine Aufgabe, einen Kassenbon oder ein Foto vom Teller.';
+
+  @override
+  String get tourCasaTitle => 'Und mehr, wann du willst';
+
+  @override
+  String tourCasaBody(
+    String home,
+    String extras,
+    String settings,
+    String help,
+  ) {
+    return 'Haustiere, Rechnungen, Pflanzen oder das Auto schaltest du in $home > $extras ein. Diese Tour findest du unter $settings > $help.';
+  }
+
+  @override
+  String get stTour => 'App-Tour ansehen';
+
+  @override
+  String get stTourSub => 'Ein kurzer Blick auf jeden Tab';
+
+  @override
   String get pqTitle => 'Kleine';
 
   @override
