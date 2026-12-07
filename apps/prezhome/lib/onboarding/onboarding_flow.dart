@@ -15,7 +15,9 @@ import '../utils/miau_mood_resolver.dart';
 import '../widgets/animations/press_scale.dart';
 import '../widgets/miau_character.dart';
 import '../widgets/supermarket_badge.dart';
+import 'kitchen_extras.dart';
 import 'members_editor.dart';
+import 'summary_list.dart';
 import 'onboarding_widgets.dart';
 
 /// Primer arranque: bienvenida + cuestionario + perfil de hogar. Las
@@ -26,7 +28,20 @@ class OnboardingFlow extends StatefulWidget {
     super.key,
     @visibleForTesting this.initialPage = 0,
     @visibleForTesting this.initialAnswers = const OnboardingAnswers(),
+    this.onDone,
   });
+
+  /// Para abrirlo justo después de crear la casa (entró con Google o con
+  /// «Ya tengo cuenta»): sin bienvenida ni login.
+  const OnboardingFlow.afterSignIn({
+    super.key,
+    required VoidCallback this.onDone,
+  }) : initialPage = 1,
+       initialAnswers = const OnboardingAnswers();
+
+  /// Si está, al acabar se guardan las respuestas y se llama a esto en vez
+  /// de ir a crear la cuenta.
+  final VoidCallback? onDone;
 
   /// Solo para tests y vistas previas: abrir en un paso concreto.
   final int initialPage;
@@ -39,9 +54,17 @@ class OnboardingFlow extends StatefulWidget {
 class _OnboardingFlowState extends State<OnboardingFlow> {
   /// 0 = bienvenida; 1..[_questions] = preguntas; [_questions]+1 = resultado.
   late int _page = widget.initialPage;
-  late OnboardingAnswers _a = widget.initialAnswers.members.isEmpty
-      ? widget.initialAnswers.copyWith(members: const [HomePerson(name: '')])
-      : widget.initialAnswers;
+  late OnboardingAnswers _a = _withDefaults(widget.initialAnswers);
+
+  /// Lo más común ya marcado: tú en casa, tiempo normal, horno y microondas.
+  static OnboardingAnswers _withDefaults(OnboardingAnswers a) => a.copyWith(
+    members: a.members.isEmpty ? const [HomePerson(name: '')] : null,
+    cookTime: a.cookTime ?? 'normal',
+    appliances: a.appliances ?? const {'oven', 'microwave'},
+  );
+
+  /// Con [OnboardingFlow.onDone] no se vuelve a la bienvenida.
+  int get _firstPage => widget.onDone == null ? 0 : 1;
   bool _goingForward = true;
 
   static const int _questions = 5;
@@ -51,13 +74,25 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     _page++;
   });
 
-  void _back() => setState(() {
+  void _back() {
+    // Tras crear la casa, atrás en la primera pregunta = saltárselas.
+    if (_page == _firstPage && widget.onDone != null) {
+      Navigator.of(context).maybePop();
+      return;
+    }
+    setState(() {
+      _goingForward = false;
+      _page = (_page - 1).clamp(_firstPage, _page);
+    });
+  }
+
+  void _jump(int page) => setState(() {
     _goingForward = false;
-    _page = (_page - 1).clamp(0, _page);
+    _page = page;
   });
 
   Future<void> _finish({required bool signUp}) async {
-    if (signUp) {
+    if (signUp || widget.onDone != null) {
       try {
         await OfflineProvider.instance.store.write(
           OnboardingAnswers.storageKey,
@@ -68,6 +103,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       }
     }
     if (!mounted) return;
+    if (widget.onDone != null) return widget.onDone!();
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (_) => LoginScreen(startInSignUp: signUp)),
     );
@@ -177,6 +213,13 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             CookingHabit.poco => AppColors.peach,
           },
           onSelect: (v) => _a = _a.copyWith(cooking: v),
+          footer: KitchenExtras(
+            cookTime: _a.cookTime,
+            appliances: _a.appliances ?? const {},
+            onCookTime: (v) => setState(() => _a = _a.copyWith(cookTime: v)),
+            onAppliances: (v) =>
+                setState(() => _a = _a.copyWith(appliances: v)),
+          ),
         );
       case 4:
         return QuestionScaffold(
@@ -225,6 +268,10 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         return _ResultPage(
           answers: _a,
           onBack: _back,
+          onEdit: _jump,
+          continueLabel: widget.onDone == null
+              ? context.l.onbCreateAccount
+              : context.l.onbStart,
           onContinue: () => _finish(signUp: true),
         );
     }
@@ -244,6 +291,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     required void Function(T) onSelect,
     String? illustration,
     MiauMood? catMood,
+    Widget? footer,
   }) {
     return QuestionScaffold(
       illustration: illustration,
@@ -266,6 +314,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
               selected: v == selected,
               onTap: () => setState(() => onSelect(v)),
             ),
+          ?footer,
         ],
       ),
     );
@@ -774,33 +823,23 @@ class _ResultPage extends StatelessWidget {
   const _ResultPage({
     required this.answers,
     required this.onBack,
+    required this.onEdit,
+    required this.continueLabel,
     required this.onContinue,
   });
 
   final OnboardingAnswers answers;
   final VoidCallback onBack;
-  final VoidCallback onContinue;
 
-  static String _loadLevel(int v) => v >= 7
-      ? 'high'
-      : v >= 4
-      ? 'medium'
-      : 'low';
+  /// Vuelve a la pregunta [page] para corregirla.
+  final ValueChanged<int> onEdit;
+  final String continueLabel;
+  final VoidCallback onContinue;
 
   @override
   Widget build(BuildContext context) {
     final profile = answers.profile;
-    final primaryStore = answers.supermarkets.isEmpty
-        ? null
-        : Supermarket.byKey(answers.supermarkets.first);
-    final summaryPills = <String>[
-      context.l.onbPeopleCount(answers.people),
-      for (final g in answers.goals) context.l.goalLabel(g.id),
-      if (answers.cooking != null) context.l.cookingLabel(answers.cooking!.id),
-      if (primaryStore != null) primaryStore.label,
-      if (answers.supermarkets.length > 1)
-        '+${answers.supermarkets.length - 1}',
-    ];
+    final rows = summaryRows(context, answers);
 
     // Con letra grande del sistema no cabe en pantalla: se desplaza en vez de
     // desbordarse, y los Spacer siguen centrando cuando sí cabe.
@@ -874,74 +913,29 @@ class _ResultPage extends StatelessWidget {
                             color: AppColors.ink,
                           ),
                         ),
-                        if (summaryPills.isNotEmpty) ...[
-                          const SizedBox(height: 14),
-                          Divider(height: 1, color: AppColors.line),
-                          const SizedBox(height: 12),
-                          Text(
-                            context.l.onbSummaryTitle,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.inkMuted,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Wrap(
-                            alignment: WrapAlignment.center,
-                            spacing: 6,
-                            runSpacing: 6,
-                            children: [
-                              for (final label in summaryPills)
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 5,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.iconTile,
-                                    borderRadius: AppRadius.pillRadius,
-                                  ),
-                                  child: Text(
-                                    label,
-                                    style: TextStyle(
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.ink,
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ],
                       ],
                     ),
                   ),
-                  const SizedBox(height: 24),
-                  LoadMeter(
-                    label: context.l.onbLoadToday,
-                    value: profile.loadToday,
-                    valueLabel: context.l.onbLoad(
-                      _loadLevel(profile.loadToday),
+                  const SizedBox(height: 20),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      context.l.onbSummaryTitle,
+                      style: AppTextStyles.headline,
                     ),
-                    color: AppColors.terracotta,
                   ),
-                  const SizedBox(height: 16),
-                  LoadMeter(
-                    label: context.l.onbLoadWithApp,
-                    value: profile.loadWithApp,
-                    valueLabel: context.l.onbLoad(
-                      _loadLevel(profile.loadWithApp),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      context.l.onbSummaryEditHint,
+                      style: AppTextStyles.bodyMuted,
                     ),
-                    color: AppColors.sage,
                   ),
+                  const SizedBox(height: 10),
+                  SummaryList(rows: rows, onTap: onEdit),
                   const Spacer(flex: 2),
                   const SizedBox(height: 16),
-                  OnboardingButton(
-                    label: context.l.onbCreateAccount,
-                    onPressed: onContinue,
-                  ),
+                  OnboardingButton(label: continueLabel, onPressed: onContinue),
                 ],
               ),
             ),

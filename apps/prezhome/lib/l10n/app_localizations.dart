@@ -7172,8 +7172,8 @@ abstract class AppLocalizations {
   /// No description provided for @listAnd.
   ///
   /// In es, this message translates to:
-  /// **'{items} y {last}'**
-  String listAnd(String items, String last);
+  /// **'{head} y {last}'**
+  String listAnd(String head, String last);
 
   /// No description provided for @listMore.
   ///
@@ -8233,7 +8233,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbSummaryTitle.
   ///
   /// In es, this message translates to:
-  /// **'Así queda tu hogar'**
+  /// **'Así queda tu casa'**
   String get onbSummaryTitle;
 
   /// No description provided for @recFilterReady.
@@ -11480,6 +11480,54 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{group, select, baby{Hasta 3 años} child{De 3 a 12} teen{De 12 a 17} other{18 o más}}'**
   String ageGroupRange(String group);
+
+  /// No description provided for @onbCookTimeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre semana, para cocinar tenéis'**
+  String get onbCookTimeTitle;
+
+  /// No description provided for @onbAppliancesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'En la cocina hay'**
+  String get onbAppliancesTitle;
+
+  /// No description provided for @onbSummaryEditHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca cualquier línea para cambiarla.'**
+  String get onbSummaryEditHint;
+
+  /// No description provided for @onbSumGoalsNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Un poco de todo'**
+  String get onbSumGoalsNone;
+
+  /// No description provided for @onbSumGoalsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que quieres quitarte de la cabeza'**
+  String get onbSumGoalsSub;
+
+  /// No description provided for @onbSumBasicKitchen.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuego y olla'**
+  String get onbSumBasicKitchen;
+
+  /// No description provided for @onbSumFoodSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que no se come en casa'**
+  String get onbSumFoodSub;
+
+  /// No description provided for @onbSumNoStores.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin súper elegido'**
+  String get onbSumNoStores;
 }
 
 class _AppLocalizationsDelegate

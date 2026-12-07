@@ -1177,7 +1177,7 @@
   "remHowIsHomeBody": "Basta un gesto per aggiungere un giorno alla serie.",
   "remStreakAlive": "La tua serie è ancora viva",
   "remStreakAliveBody": "Annota cosa hai mangiato o spunta un compito prima di dormire.",
-  "listAnd": "{items} e {last}",
+  "listAnd": "{head} e {last}",
   "listMore": "{items} e altri {count}",
   "planMovedLater": "Lo lascio per un altro momento",
   "planTheDish": "il piatto",
@@ -1353,7 +1353,7 @@
   "captureRecipe": "Ricetta",
   "onbCountryLabel": "Paese",
   "onbPickCountry": "Scegli il tuo paese",
-  "onbSummaryTitle": "Ecco la tua configurazione",
+  "onbSummaryTitle": "Ecco la tua casa",
   "recFilterReady": "Con quello che ho",
   "recPantryReadySubtitle": "{count, plural, =1{Puoi preparare 1 tua ricetta proprio ora} other{Puoi preparare {count} tue ricette proprio ora}}",
   "rdCookedIt": "L'ho cucinato",
@@ -1840,5 +1840,13 @@
   "onbYou": "Tu",
   "onbNewPerson": "Qualcun altro in casa",
   "onbAgeTitle": "Età",
-  "ageGroupRange": "{group, select, baby{Fino a 3 anni} child{Da 3 a 12} teen{Da 12 a 17} other{18 o più}}"
+  "ageGroupRange": "{group, select, baby{Fino a 3 anni} child{Da 3 a 12} teen{Da 12 a 17} other{18 o più}}",
+  "onbCookTimeTitle": "In settimana, per cucinare avete",
+  "onbAppliancesTitle": "In cucina c'è",
+  "onbSummaryEditHint": "Tocca una riga per cambiarla.",
+  "onbSumGoalsNone": "Un po' di tutto",
+  "onbSumGoalsSub": "Quello che vuoi toglierti dalla testa",
+  "onbSumBasicKitchen": "Fornello e pentola",
+  "onbSumFoodSub": "Quello che non si mangia in casa",
+  "onbSumNoStores": "Nessun supermercato scelto"
 }

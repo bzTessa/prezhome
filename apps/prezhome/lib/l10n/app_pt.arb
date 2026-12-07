@@ -1177,7 +1177,7 @@
   "remHowIsHomeBody": "Um gesto basta para somar mais um dia à sequência.",
   "remStreakAlive": "A tua sequência continua viva",
   "remStreakAliveBody": "Aponta o que comeste ou risca uma tarefa antes de dormir.",
-  "listAnd": "{items} e {last}",
+  "listAnd": "{head} e {last}",
   "listMore": "{items} e mais {count}",
   "planMovedLater": "Fica para outra altura",
   "planTheDish": "o prato",
@@ -1840,5 +1840,13 @@
   "onbYou": "Tu",
   "onbNewPerson": "Mais alguém em casa",
   "onbAgeTitle": "Idade",
-  "ageGroupRange": "{group, select, baby{Até 3 anos} child{Dos 3 aos 12} teen{Dos 12 aos 17} other{18 ou mais}}"
+  "ageGroupRange": "{group, select, baby{Até 3 anos} child{Dos 3 aos 12} teen{Dos 12 aos 17} other{18 ou mais}}",
+  "onbCookTimeTitle": "Durante a semana, para cozinhar têm",
+  "onbAppliancesTitle": "Na cozinha há",
+  "onbSummaryEditHint": "Toca numa linha para a mudar.",
+  "onbSumGoalsNone": "Um pouco de tudo",
+  "onbSumGoalsSub": "O que queres tirar da cabeça",
+  "onbSumBasicKitchen": "Fogão e panela",
+  "onbSumFoodSub": "O que não se come em casa",
+  "onbSumNoStores": "Nenhum supermercado escolhido"
 }
