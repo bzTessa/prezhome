@@ -1883,5 +1883,7 @@
   "pqAdded": "{name} dodano na listu",
   "pqOpen": "Otvori Mališani",
   "stDrawings": "Crteži na svakodnevnim ekranima",
-  "stDrawingsSub": "Danas, Kupovina i donja traka s crtežima. Bez njih, jednostavnije."
+  "stDrawingsSub": "Danas, Kupovina i donja traka s crtežima. Bez njih, jednostavnije.",
+  "homeDayRing": "Danas urađeno {done} od {total} zadataka",
+  "homeDayRingToday": "danas"
 }

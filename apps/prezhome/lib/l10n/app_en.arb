@@ -1936,5 +1936,7 @@
   "pqAdded": "{name} added to the list",
   "pqOpen": "Open Little ones",
   "stDrawings": "Drawings in everyday screens",
-  "stDrawingsSub": "Today, Shopping and the bottom bar with drawings. Without them, a plainer look."
+  "stDrawingsSub": "Today, Shopping and the bottom bar with drawings. Without them, a plainer look.",
+  "homeDayRing": "{done} of {total} tasks done today",
+  "homeDayRingToday": "today"
 }

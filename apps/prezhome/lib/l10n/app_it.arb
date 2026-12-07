@@ -1883,5 +1883,7 @@
   "pqAdded": "{name} aggiunto alla lista",
   "pqOpen": "Apri Piccoli",
   "stDrawings": "Disegni nelle schermate di ogni giorno",
-  "stDrawingsSub": "Oggi, Spesa e la barra in basso con disegni. Senza, più sobria."
+  "stDrawingsSub": "Oggi, Spesa e la barra in basso con disegni. Senza, più sobria.",
+  "homeDayRing": "Oggi hai fatto {done} attività su {total}",
+  "homeDayRingToday": "oggi"
 }

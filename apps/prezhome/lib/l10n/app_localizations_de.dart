@@ -7753,4 +7753,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stDrawingsSub =>
       'Heute, Einkauf und die untere Leiste mit Zeichnungen. Ohne sie schlichter.';
+
+  @override
+  String homeDayRing(int done, int total) {
+    return 'Heute $done von $total Aufgaben erledigt';
+  }
+
+  @override
+  String get homeDayRingToday => 'heute';
 }

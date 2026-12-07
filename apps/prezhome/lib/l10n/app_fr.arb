@@ -1883,5 +1883,7 @@
   "pqAdded": "{name} ajouté à la liste",
   "pqOpen": "Ouvrir Petits",
   "stDrawings": "Dessins au quotidien",
-  "stDrawingsSub": "Aujourd'hui, Courses et la barre du bas avec des dessins. Sans eux, plus sobre."
+  "stDrawingsSub": "Aujourd'hui, Courses et la barre du bas avec des dessins. Sans eux, plus sobre.",
+  "homeDayRing": "{done} tâches sur {total} faites aujourd'hui",
+  "homeDayRingToday": "auj."
 }

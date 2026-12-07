@@ -7662,4 +7662,12 @@ class AppLocalizationsBs extends AppLocalizations {
   @override
   String get stDrawingsSub =>
       'Danas, Kupovina i donja traka s crtežima. Bez njih, jednostavnije.';
+
+  @override
+  String homeDayRing(int done, int total) {
+    return 'Danas urađeno $done od $total zadataka';
+  }
+
+  @override
+  String get homeDayRingToday => 'danas';
 }

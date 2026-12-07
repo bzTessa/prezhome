@@ -1883,5 +1883,7 @@
   "pqAdded": "{name} na lista",
   "pqOpen": "Abrir Pequenos",
   "stDrawings": "Desenhos no dia a dia",
-  "stDrawingsSub": "Hoje, Compras e a barra de baixo com desenhos. Sem eles, mais sóbria."
+  "stDrawingsSub": "Hoje, Compras e a barra de baixo com desenhos. Sem eles, mais sóbria.",
+  "homeDayRing": "Hoje fizeste {done} de {total} tarefas",
+  "homeDayRingToday": "hoje"
 }

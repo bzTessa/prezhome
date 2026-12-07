@@ -7759,4 +7759,12 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get stDrawingsSub =>
       'Avui, Compra i la barra de baix amb dibuixos. Sense ells, més sòbria.';
+
+  @override
+  String homeDayRing(int done, int total) {
+    return 'Avui portes $done de $total tasques';
+  }
+
+  @override
+  String get homeDayRingToday => 'avui';
 }

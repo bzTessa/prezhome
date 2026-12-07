@@ -1936,5 +1936,7 @@
   "pqAdded": "{name}, a la llista",
   "pqOpen": "Obrir Petits",
   "stDrawings": "Dibuixos al dia a dia",
-  "stDrawingsSub": "Avui, Compra i la barra de baix amb dibuixos. Sense ells, més sòbria."
+  "stDrawingsSub": "Avui, Compra i la barra de baix amb dibuixos. Sense ells, més sòbria.",
+  "homeDayRing": "Avui portes {done} de {total} tasques",
+  "homeDayRingToday": "avui"
 }

@@ -46,6 +46,7 @@ import '../services/plan_prefs.dart';
 import '../utils/meal_states.dart';
 import '../services/shopping_checkout.dart';
 import '../services/task_scheduler.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
 import '../widgets/tactile_button.dart';
 import '../widgets/streak_card.dart';
@@ -1573,13 +1574,25 @@ class HomeTabState extends State<HomeTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          _greeting(),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTextStyles.display.copyWith(height: 1.1),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  _greeting(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.display.copyWith(height: 1.1),
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            _dayRing(),
+          ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 10),
         Row(
           children: [
             Container(
@@ -1638,6 +1651,69 @@ class HomeTabState extends State<HomeTab> {
           ],
         ),
       ],
+    );
+  }
+
+  /// Cómo va el día: tareas de hoy hechas sobre el total, en un anillo.
+  Widget _dayRing() {
+    final done = _doneTodayTasks.length;
+    final total = done + _pendingTasks.length;
+    final p = total == 0 ? 1.0 : done / total;
+    final full = total > 0 && done == total;
+    final color = full || total == 0 ? AppColors.sage : AppColors.terracotta;
+    return Semantics(
+      label: context.l.homeDayRing(done, total),
+      excludeSemantics: true,
+      child: SizedBox.square(
+        dimension: 64,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: p),
+              duration: AppMotion.reduceMotionOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 700),
+              curve: Curves.easeOutCubic,
+              builder: (context, v, _) => CircularProgressIndicator(
+                value: v,
+                strokeWidth: 6,
+                strokeCap: StrokeCap.round,
+                color: color,
+                backgroundColor: AppColors.iconTile,
+                constraints: const BoxConstraints.tightFor(
+                  width: 64,
+                  height: 64,
+                ),
+              ),
+            ),
+            total == 0
+                ? Icon(Icons.done_all_rounded, color: color, size: 24)
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '$done/$total',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                          height: 1.1,
+                          color: AppColors.ink,
+                        ),
+                      ),
+                      Text(
+                        context.l.homeDayRingToday,
+                        style: TextStyle(
+                          fontSize: 10,
+                          height: 1.1,
+                          color: AppColors.inkMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+          ],
+        ),
+      ),
     );
   }
 
