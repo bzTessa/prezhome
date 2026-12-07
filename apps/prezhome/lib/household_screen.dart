@@ -10,6 +10,7 @@ import 'economy_screen.dart';
 import 'shared_expenses_screen.dart';
 import 'home_info_screen.dart';
 import 'services/data_export.dart';
+import 'peques_screen.dart';
 import 'plan_usage_screen.dart';
 import 'stats_screen.dart';
 import 'l10n/l10n.dart';
@@ -17,9 +18,13 @@ import 'models/country.dart';
 import 'models/dashboard_prefs.dart';
 import 'widgets/usage_mode_picker.dart';
 import 'models/supermarket.dart';
+import 'services/first_steps.dart';
 import 'services/home_country.dart';
 import 'services/home_invites.dart';
 import 'services/home_people.dart';
+import 'models/home_person.dart';
+import 'models/peques_guide.dart';
+import 'onboarding/members_editor.dart';
 import 'services/local_stores.dart';
 import 'services/nearby_stores_service.dart';
 import 'widgets/local_store_sheet.dart';
@@ -152,7 +157,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
         ? rawSupers.map((e) => e.toString()).toList()
         : <String>[];
 
-    final people = await HomePeople(_client).load(homeId);
+    final people = await HomePeople(_client).loadPeople(homeId);
     if (supermarkets.any(Supermarket.isOwnKey)) {
       await LocalStoresService(_client).list(homeId);
     }
@@ -283,48 +288,18 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     }
   }
 
-  Future<void> _addPerson(String homeId) async {
-    final ctrl = TextEditingController();
-    final name = await showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        scrollable: true,
-        title: Text(context.l.hhAddGuestTitle),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.l.hhAddGuestBody,
-              style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: ctrl,
-              autofocus: true,
-              maxLength: 40,
-              textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(labelText: context.l.name),
-              onSubmitted: (v) => Navigator.of(ctx).pop(v),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(context.l.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(ctrl.text),
-            child: Text(context.l.add),
-          ),
-        ],
-      ),
-    );
-    // Sin dispose(): el diálogo aún usa el controlador mientras se cierra.
-    if (name == null || name.trim().isEmpty) return;
+  /// Apunta o cambia a alguien sin cuenta, con su edad (los peques abren
+  /// su espacio y cuentan menos en las raciones).
+  Future<void> _editPerson(String homeId, [HomePerson? person]) async {
+    final result = await showPersonSheet(context, initial: person);
+    if (result == null) return;
     try {
-      await HomePeople(_client).add(homeId, name);
+      final people = HomePeople(_client);
+      if (person?.id == null) {
+        await people.add(homeId, result.name, person: result);
+      } else {
+        await people.update(result);
+      }
       _reload();
     } catch (e) {
       if (!mounted) return;
@@ -747,24 +722,42 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                       : null,
                 );
               }(),
-            for (final p in data.people.entries)
-              _personRow(
-                p.value,
-                context.l.hhNoAccount,
-                trailing: IconButton(
-                  tooltip: context.l.remove,
-                  icon: Icon(
-                    Icons.person_remove_outlined,
-                    color: AppColors.inkMuted,
+            for (final p in data.people)
+              InkWell(
+                onTap: () => _editPerson(data.homeId!, p),
+                child: _personRow(
+                  p.name,
+                  '${context.l.hhNoAccount} · '
+                  '${personAgeLabel(context, p, DateTime.now())}',
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (p.isKidOn(DateTime.now()))
+                        IconButton(
+                          tooltip: context.l.pqOpen,
+                          icon: Icon(
+                            Icons.child_care_rounded,
+                            color: AppColors.peach,
+                          ),
+                          onPressed: () => _openPeques(data, p),
+                        ),
+                      IconButton(
+                        tooltip: context.l.remove,
+                        icon: Icon(
+                          Icons.person_remove_outlined,
+                          color: AppColors.inkMuted,
+                        ),
+                        onPressed: () => _removePerson(p.id!, p.name),
+                      ),
+                    ],
                   ),
-                  onPressed: () => _removePerson(p.key, p.value),
                 ),
               ),
             SettingsRow(
               icon: Icons.person_add_alt_1_outlined,
               title: context.l.hhAddGuestTitle,
               image: 'assets/images/onb_personas.png',
-              onTap: () => _addPerson(data.homeId!),
+              onTap: () => _editPerson(data.homeId!),
             ),
             SettingsRow(
               icon: Icons.logout_rounded,
@@ -1265,9 +1258,23 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     }
   }
 
+  void _openPeques(_HouseholdData data, HomePerson p) {
+    final kids = PequesGuide.kidsOf(data.people, DateTime.now());
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PequesScreen(
+          homeId: data.homeId!,
+          kids: kids,
+          initial: kids.indexWhere((k) => k.id == p.id),
+        ),
+      ),
+    );
+  }
+
   /// Mensaje listo para WhatsApp con el código. Quien lo recibe solo tiene
   /// que copiarlo: la app encuentra el código al ir a unirse.
   Future<void> _sendInvite(String code) async {
+    FirstSteps.mark(FirstStep.invite);
     final box = context.findRenderObject() as RenderBox?;
     final text = context.l.hhInviteMessage(formatInviteCode(code));
     try {
@@ -1825,7 +1832,7 @@ class _HouseholdData {
   final List<_Member> members;
 
   /// Personas de casa sin cuenta (id -> nombre).
-  final Map<String, String> people;
+  final List<HomePerson> people;
   int get peopleCount => members.length + people.length;
   final List<String> supermarkets; // claves canónicas de súper del hogar
 
@@ -1843,7 +1850,7 @@ class _HouseholdData {
     required this.homeId,
     this.homeName,
     this.members = const [],
-    this.people = const {},
+    this.people = const [],
     this.supermarkets = const [],
     this.sharePrices = true,
     this.pointsEnabled = true,

@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../inventory_screen.dart';
 import '../l10n/l10n.dart';
+import '../services/first_steps.dart';
 import '../services/push.dart';
 import '../shopping_list_screen.dart';
 import '../theme/app_theme.dart';
@@ -73,6 +74,7 @@ class CompraTabState extends State<CompraTab> {
   /// Cambia entre "Lista" (0) y "En casa" (1).
   void showSubTab(int index) {
     final next = index.clamp(0, 1);
+    FirstSteps.mark(next == 0 ? FirstStep.list : FirstStep.pantry);
     if (next == _subTab && _opened.contains(next)) return;
     setState(() {
       _subTab = next;

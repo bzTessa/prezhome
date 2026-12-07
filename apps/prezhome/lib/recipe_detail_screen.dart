@@ -120,6 +120,50 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     _loadRestrictions();
   }
 
+  /// Receta nueva de una semana con IA: se queda en tus recetas solo si
+  /// quieres.
+  Widget _trialCard() => Container(
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: AppColors.card,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: AppColors.line),
+    ),
+    child: Row(
+      children: [
+        Icon(Icons.auto_awesome_rounded, color: AppColors.terracottaText),
+        const SizedBox(width: 10),
+        Expanded(child: Text(context.l.bwTrialHint)),
+        const SizedBox(width: 8),
+        FilledButton(onPressed: _keepTrial, child: Text(context.l.bwKeep)),
+      ],
+    ),
+  );
+
+  Future<void> _keepTrial() async {
+    try {
+      final r = await _client
+          .from('recipes')
+          .update({'trial': false})
+          .eq('id', _recipe.id)
+          .select('*, recipe_ingredients(name)')
+          .maybeSingle();
+      if (r != null && mounted) {
+        setState(() => _recipe = Recipe.fromMap(r));
+        _changed = true;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l.bwKept)));
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(friendlyError(e))));
+      }
+    }
+  }
+
   bool _batchHome = false;
 
   /// Guarda dónde va cada parte del plato en la cocina en lote.
@@ -947,6 +991,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (r.trial) ...[_trialCard(), const SizedBox(height: 12)],
                     // Estilo cálido: título en la banda y tres datos en
                     // tarjetas que montan sobre su borde.
                     // Como en el concepto: una línea pequeña con el tipo,

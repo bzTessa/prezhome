@@ -149,11 +149,11 @@ class AppLocalizationsCa extends AppLocalizations {
   String get onbSectionHome => 'La teva llar';
 
   @override
-  String get onbPeopleTitle => 'Quantes persones viviu?';
+  String get onbPeopleTitle => 'Qui viu a casa?';
 
   @override
   String get onbPeopleHint =>
-      'Per calcular racions, la compra i el repartiment de tasques.';
+      'També qui no farà servir l\'app. Així surten les racions, les tasques i l\'espai dels petits.';
 
   @override
   String get onbSectionGoals => 'El que t’ocupa';
@@ -4076,7 +4076,7 @@ class AppLocalizationsCa extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(id, {
       'scan_ticket': 'Escanejar tiquets',
       'recipes': 'Idees i receptes',
-      'meal_photo': 'Foto del que menges',
+      'meal_photo': 'Fotos del plat i la nevera',
       'other': 'Receptes des d’un enllaç',
     });
     return '$_temp0';
@@ -4587,8 +4587,8 @@ class AppLocalizationsCa extends AppLocalizations {
       'Apunta el que has menjat o marca una tasca abans d’anar a dormir.';
 
   @override
-  String listAnd(String items, String last) {
-    return '$items i $last';
+  String listAnd(String head, String last) {
+    return '$head i $last';
   }
 
   @override
@@ -5375,7 +5375,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get onbPickCountry => 'Tria el teu país';
 
   @override
-  String get onbSummaryTitle => 'Així queda la teva llar';
+  String get onbSummaryTitle => 'Així queda casa teva';
 
   @override
   String get recFilterReady => 'Amb el que tinc';
@@ -7316,4 +7316,440 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get recSecMenu => 'Opcions de la secció';
+
+  @override
+  String get ppTitle => 'Foto de la nevera';
+
+  @override
+  String get ppMenu => 'Foto de la nevera o el rebost';
+
+  @override
+  String get ppMenuHint => 'Ho revises abans de desar-ho';
+
+  @override
+  String get ppStartTitle => 'Fes una foto a la nevera o al rebost';
+
+  @override
+  String get ppStartSub =>
+      'Sortirà una llista amb el que es veu. Tries què desar, quants i on.';
+
+  @override
+  String get ppLooking => 'Mirant què hi ha…';
+
+  @override
+  String get ppCantRead => 'No s’ha pogut llegir la foto';
+
+  @override
+  String get ppSaveError => 'No s’ha pogut desar';
+
+  @override
+  String get ppReview => 'Revisa el que es veu';
+
+  @override
+  String get ppReviewSub =>
+      'Pot faltar alguna cosa o haver-hi un nom malament, i les dates són aproximades.';
+
+  @override
+  String get ppPlace => 'La foto és de';
+
+  @override
+  String get ppNothing => 'No s’ha reconegut cap producte. Afegeix-los a mà.';
+
+  @override
+  String get ppAddRow => 'Afegir producte';
+
+  @override
+  String get ppChangeZone => 'Canviar on es desa';
+
+  @override
+  String get ppChangeDate => 'Canviar la data';
+
+  @override
+  String get ppNoDate => 'Sense data';
+
+  @override
+  String get ppHave => 'Ja ho tens';
+
+  @override
+  String get ppName => 'Producte';
+
+  @override
+  String get ppLess => 'Un menys';
+
+  @override
+  String get ppMore => 'Un més';
+
+  @override
+  String ppExpires(String date) {
+    return 'fins al $date';
+  }
+
+  @override
+  String ppBestBefore(String date) {
+    return 'congelat, fins al $date';
+  }
+
+  @override
+  String ppSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Desar $count productes a casa',
+      one: 'Desar 1 producte a casa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ppAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count productes desats a casa',
+      one: '1 producte desat a casa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bwMenu => 'Setmana equilibrada amb IA';
+
+  @override
+  String get bwTitle => 'Setmana equilibrada';
+
+  @override
+  String get bwExplain =>
+      'Et preparo aquesta setmana amb receptes noves, pensades per a qui viu a casa: edat, objectiu, calories, al·lèrgies i el que no us agrada. Llegums, peix i ou repartits i verdura cada dia.\n\nSubstitueix els àpats d\'aquesta setmana (els que es repeteixen es queden) i refà la compra. Gasta 1 ús d\'IA del mes.';
+
+  @override
+  String get bwGo => 'Prepara-la';
+
+  @override
+  String get bwWorking =>
+      'Preparant una setmana equilibrada… triga fins a un minut.';
+
+  @override
+  String bwDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count àpats a la teva setmana',
+      one: '1 àpat a la teva setmana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bwDoneHint =>
+      'Són receptes noves: no surten a Receptes fins que les desis des de la mateixa recepta. Canvia a mà l\'àpat que vulguis.';
+
+  @override
+  String get bwTrialHint =>
+      'Recepta nova de la teva setmana equilibrada. Te la quedes?';
+
+  @override
+  String get bwKeep => 'Desa';
+
+  @override
+  String get bwKept => 'Desada a les teves receptes';
+
+  @override
+  String get phEditFood => 'Corregir aliment';
+
+  @override
+  String get phLess => '10 g menys';
+
+  @override
+  String get phMore => '10 g més';
+
+  @override
+  String get onbMe => 'Tu';
+
+  @override
+  String onbMeNamed(String name) {
+    return '$name (tu)';
+  }
+
+  @override
+  String get onbMeHint => 'Toca per posar el teu nom';
+
+  @override
+  String get onbAddPerson => 'Afegir algú';
+
+  @override
+  String get onbPersonName => 'Nom';
+
+  @override
+  String get onbYourName => 'El teu nom';
+
+  @override
+  String get onbRemovePerson => 'Treure';
+
+  @override
+  String get onbBornIn => 'Quan va néixer?';
+
+  @override
+  String ageGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Nadó (menys de 3 anys)',
+      'child': 'Nen o nena (3 a 12)',
+      'teen': 'Adolescent',
+      'other': 'Adult',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ageGroupShort(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Nadó',
+      'child': 'Nen o nena',
+      'teen': 'Adolescent',
+      'other': 'Adult',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ageMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mesos',
+      one: '1 mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ageYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anys',
+      one: '1 any',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onbYou => 'Tu';
+
+  @override
+  String get onbNewPerson => 'Algú més a casa';
+
+  @override
+  String get onbAgeTitle => 'Edat';
+
+  @override
+  String ageGroupRange(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'baby': 'Fins a 3 anys',
+      'child': 'De 3 a 12',
+      'teen': 'De 12 a 17',
+      'other': '18 o més',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get onbCookTimeTitle => 'Entre setmana, per cuinar teniu';
+
+  @override
+  String get onbAppliancesTitle => 'A la cuina hi ha';
+
+  @override
+  String get onbSummaryEditHint => 'Toca qualsevol línia per canviar-la.';
+
+  @override
+  String get onbSumGoalsNone => 'Una mica de tot';
+
+  @override
+  String get onbSumGoalsSub => 'El que et vols treure del cap';
+
+  @override
+  String get onbSumBasicKitchen => 'Foc i olla';
+
+  @override
+  String get onbSumFoodSub => 'El que no es menja a casa';
+
+  @override
+  String get onbSumNoStores => 'Cap súper triat';
+
+  @override
+  String get fsTitle => 'Primers passos';
+
+  @override
+  String get fsSubtitle => 'El just perquè l\'app et serveixi des d\'avui.';
+
+  @override
+  String fsProgress(int done, int total) {
+    return '$done de $total';
+  }
+
+  @override
+  String get fsHide => 'Amagar';
+
+  @override
+  String get fsPlan => 'Mira la teva setmana d\'àpats';
+
+  @override
+  String get fsPlanSub => 'Canvia el que no et vingui de gust.';
+
+  @override
+  String get fsList => 'Repassa la llista de la compra';
+
+  @override
+  String get fsListSub => 'Surt sola del pla. Treu el que ja tinguis.';
+
+  @override
+  String get fsPantry => 'Mira què tens a casa';
+
+  @override
+  String get fsPantrySub =>
+      'Apunta el que hi ha i no ho compraràs dues vegades.';
+
+  @override
+  String get fsInvite => 'Convida qui viu amb tu';
+
+  @override
+  String get fsInviteSub => 'Compartireu pla, llista i tasques.';
+
+  @override
+  String get hintComidas =>
+      'Aquí tens la setmana. Toca un àpat per canviar-lo o veure la recepta.';
+
+  @override
+  String get hintCompra =>
+      'El que ratlles va al carro. En tornar, «Desa a casa» i passa a A casa.';
+
+  @override
+  String get hintTareas =>
+      'Toca una tasca per marcar-la feta. Les que es repeteixen tornen soles.';
+
+  @override
+  String get hintOk => 'Entesos';
+
+  @override
+  String get pqTitle => 'Petits';
+
+  @override
+  String get pqAgeTitle => 'Compte a la seva edat';
+
+  @override
+  String get pqDoctor =>
+      'Guia general basada en l\'AEP i l\'AESAN. Davant qualsevol dubte, pregunta al seu pediatre.';
+
+  @override
+  String pqRule(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'milkOnly':
+          'Fins als 6 mesos, només llet (materna o de fórmula). El pediatre et dirà quan començar amb la resta.',
+      'honey': 'Res de mel abans de l\'any.',
+      'saltSugar': 'Sense sal ni sucre afegits fins a l\'any.',
+      'cowMilk': 'La llet de vaca, encara no com a beguda (fins a l\'any).',
+      'leafy': 'Ni espinacs ni bledes abans de l\'any.',
+      'bigFish':
+          'Res de peix espasa, tauró, tonyina vermella ni lluç de riu fins als 3 anys.',
+      'bigFishLimit':
+          'Peix espasa, tauró, tonyina vermella o lluç de riu: com a màxim 50 g a la setmana fins als 12 anys.',
+      'nuts':
+          'Fruits secs només mòlts o en crema, mai sencers, fins als 5 anys.',
+      'other':
+          'Raïm, tomàquets cherry i olives, sempre tallats a quarts de llarg.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqFoodsTitle => 'Aliments nous';
+
+  @override
+  String pqTriedCount(int n, int total) {
+    return '$n de $total provats';
+  }
+
+  @override
+  String get pqFoodsHint =>
+      'Toca el que ja ha provat i veuràs d\'un cop d\'ull el que falta.';
+
+  @override
+  String pqFoodGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'allergen': 'Al·lèrgens',
+      'veg': 'Verdures',
+      'fruit': 'Fruites',
+      'other': 'I a més',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqAllergenHint =>
+      'D\'un en un, amb uns dies entre un de nou i el següent.';
+
+  @override
+  String pqFood(String food) {
+    String _temp0 = intl.Intl.selectLogic(food, {
+      'egg': 'Ou',
+      'fish': 'Peix blanc',
+      'gluten': 'Gluten (pa, pasta)',
+      'dairy': 'Iogurt natural',
+      'peanut': 'Crema de cacauet',
+      'nuts': 'Fruits secs mòlts',
+      'soy': 'Soja',
+      'sesame': 'Sèsam (tahina)',
+      'zucchini': 'Carbassó',
+      'carrot': 'Pastanaga',
+      'pumpkin': 'Carbassa',
+      'broccoli': 'Bròquil',
+      'potato': 'Patata',
+      'greenBeans': 'Mongetes tendres',
+      'banana': 'Plàtan',
+      'pear': 'Pera',
+      'apple': 'Poma',
+      'avocado': 'Alvocat',
+      'orange': 'Taronja',
+      'strawberry': 'Maduixes',
+      'chicken': 'Pollastre',
+      'beef': 'Vedella',
+      'lentils': 'Llenties',
+      'chickpeas': 'Cigrons',
+      'rice': 'Arròs',
+      'other': 'Civada',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqBabyTitle => 'Coses del nadó';
+
+  @override
+  String get pqBabyHint =>
+      'El que s\'acaba sense avisar. Un toc i va a la llista.';
+
+  @override
+  String pqBabyItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'diapers': 'Bolquers',
+      'wipes': 'Tovalloletes',
+      'formula': 'Llet de fórmula',
+      'other': 'Crema del bolquer',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pqAddToList => 'A la llista';
+
+  @override
+  String get pqInList => 'A la llista';
+
+  @override
+  String pqAdded(String name) {
+    return '$name, a la llista';
+  }
+
+  @override
+  String get pqOpen => 'Obrir Petits';
 }

@@ -42,6 +42,10 @@ class Recipe {
   /// [needsCooking] por el nombre, el tipo y el tiempo.
   final bool? noCook;
 
+  /// Receta nueva de una "semana equilibrada" de la IA que aún no se ha
+  /// quedado: no sale en Recetas ni en el plan automático hasta guardarla.
+  final bool trial;
+
   Recipe({
     required this.id,
     required this.homeId,
@@ -67,6 +71,7 @@ class Recipe {
     this.freezerDays,
     this.ingredientNames = const [],
     this.noCook,
+    this.trial = false,
   });
 
   factory Recipe.fromMap(Map<String, dynamic> map) {
@@ -96,6 +101,7 @@ class Recipe {
       appliance: map['appliance'] ?? 'none',
       mealTypes: types,
       isFavorite: map['is_favorite'] ?? false,
+      trial: map['trial'] == true,
       freezable: map['freezable'] ?? false,
       gramsPerServing: (map['grams_per_serving'] as num?)?.toDouble(),
       externalImageUrl: _nonEmptyString(map['image_url']),
@@ -262,6 +268,9 @@ class Recipe {
           ? null
           : components.map((c) => c.toMap()).toList(),
       'freezer_days': freezerDays,
+      // Solo se escribe si es de prueba: así los guardados normales no
+      // dependen de la columna.
+      if (trial) 'trial': true,
     };
   }
 
@@ -298,6 +307,7 @@ class Recipe {
       freezerDays: freezerDays,
       ingredientNames: ingredientNames,
       noCook: noCook,
+      trial: trial,
     );
   }
 

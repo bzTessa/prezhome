@@ -182,8 +182,10 @@ class _RecipesScreenState extends State<RecipesScreen> {
           .select('*, recipe_ingredients(name)')
           .order('created_at', ascending: false),
     );
+    // Las nuevas de una semana con IA salen aquí cuando se guardan.
     final recipes = (recipesRes as List)
         .map((item) => Recipe.fromMap(item))
+        .where((r) => !r.trial)
         .toList();
 
     // Perfil propio para calcular "raciones que te tocan"

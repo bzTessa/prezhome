@@ -62,8 +62,8 @@
   "homeJoin": "Unirme a un hogar",
   "sessionLoadError": "No se pudo cargar tu perfil.",
   "onbSectionHome": "Tu hogar",
-  "onbPeopleTitle": "¿Cuántas personas vivís?",
-  "onbPeopleHint": "Para calcular raciones, la compra y el reparto de tareas.",
+  "onbPeopleTitle": "¿Quién vive en casa?",
+  "onbPeopleHint": "También quien no vaya a usar la app. Así salen las raciones, el reparto de tareas y lo de los peques.",
   "onbSectionGoals": "Lo que te ocupa",
   "onbGoalsTitle": "¿Qué quieres quitarte de la cabeza?",
   "onbGoalsHint": "Elige todo lo que quieras. Lo demás quedará escondido.",
@@ -2437,7 +2437,7 @@
   "bcSearching": "Buscando el producto…",
   "bcNoPermission": "Necesito permiso para usar la cámara y poder escanear el código. Puedes concederlo en los ajustes del teléfono.",
   "bcCameraError": "No pude abrir la cámara para escanear. Puedes añadir el producto a mano desde el inventario.",
-  "planFeature": "{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Foto de lo que comes} other{Recetas desde un enlace}}",
+  "planFeature": "{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Fotos del plato y la nevera} other{Recetas desde un enlace}}",
   "@planFeature": {
     "placeholders": {
       "id": {
@@ -2780,10 +2780,10 @@
   "remHowIsHomeBody": "Un gesto basta para sumar un día más a tu racha.",
   "remStreakAlive": "Tu racha sigue viva",
   "remStreakAliveBody": "Apunta lo que has comido o tacha una tarea antes de dormir.",
-  "listAnd": "{items} y {last}",
+  "listAnd": "{head} y {last}",
   "@listAnd": {
     "placeholders": {
-      "items": {
+      "head": {
         "type": "String"
       },
       "last": {
@@ -3377,7 +3377,7 @@
   "captureRecipe": "Receta",
   "onbCountryLabel": "País",
   "onbPickCountry": "Elige tu país",
-  "onbSummaryTitle": "Así queda tu hogar",
+  "onbSummaryTitle": "Así queda tu casa",
   "recFilterReady": "Con lo que tengo",
   "recPantryReadySubtitle": "{count, plural, =1{1 receta lista para hacer} other{{count} recetas listas para hacer}}",
   "@recPantryReadySubtitle": {
@@ -4647,5 +4647,231 @@
   },
   "recShowSection": "Mostrar",
   "recHideSection": "Ocultar",
-  "recSecMenu": "Opciones de la sección"
+  "recSecMenu": "Opciones de la sección",
+  "ppTitle": "Foto de la nevera",
+  "ppMenu": "Foto de la nevera o la despensa",
+  "ppMenuHint": "Revisas lo que sale antes de guardarlo",
+  "ppStartTitle": "Haz una foto a la nevera o la despensa",
+  "ppStartSub": "Saldrá una lista con lo que se ve. Eliges qué guardar, cuántos y dónde.",
+  "ppLooking": "Mirando lo que hay…",
+  "ppCantRead": "No se pudo leer la foto",
+  "ppSaveError": "No se pudo guardar",
+  "ppReview": "Revisa lo que se ve",
+  "ppReviewSub": "Puede faltar algo o haber un nombre mal, y las fechas son aproximadas.",
+  "ppPlace": "La foto es de",
+  "ppNothing": "No se ha reconocido ningún producto. Añádelos a mano.",
+  "ppAddRow": "Añadir producto",
+  "ppChangeZone": "Cambiar dónde se guarda",
+  "ppChangeDate": "Cambiar la fecha",
+  "ppNoDate": "Sin fecha",
+  "ppHave": "Ya lo tienes",
+  "ppName": "Producto",
+  "ppLess": "Uno menos",
+  "ppMore": "Uno más",
+  "ppExpires": "hasta el {date}",
+  "@ppExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ppBestBefore": "congelado, hasta el {date}",
+  "@ppBestBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ppSave": "{count, plural, =1{Guardar 1 producto en casa} other{Guardar {count} productos en casa}}",
+  "@ppSave": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ppAdded": "{count, plural, =1{1 producto guardado en casa} other{{count} productos guardados en casa}}",
+  "@ppAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bwMenu": "Semana equilibrada con IA",
+  "bwTitle": "Semana equilibrada",
+  "bwExplain": "Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso de IA del mes.",
+  "bwGo": "Prepárala",
+  "bwWorking": "Preparando una semana equilibrada… tarda hasta un minuto.",
+  "bwDoneTitle": "{count, plural, =1{1 comida en tu semana} other{{count} comidas en tu semana}}",
+  "bwDoneHint": "Son recetas nuevas: no salen en Recetas hasta que las guardes desde la propia receta. Cambia a mano la comida que quieras.",
+  "bwTrialHint": "Receta nueva de tu semana equilibrada. ¿Te la quedas?",
+  "bwKeep": "Guardar",
+  "bwKept": "Guardada en tus recetas",
+  "@bwDoneTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phEditFood": "Corregir alimento",
+  "phLess": "10 g menos",
+  "phMore": "10 g más",
+  "onbMe": "Tú",
+  "onbMeNamed": "{name} (tú)",
+  "@onbMeNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onbMeHint": "Toca para poner tu nombre",
+  "onbAddPerson": "Añadir a alguien",
+  "onbPersonName": "Nombre",
+  "onbYourName": "Tu nombre",
+  "onbRemovePerson": "Quitar",
+  "onbBornIn": "¿Cuándo nació?",
+  "ageGroup": "{group, select, baby{Bebé (menos de 3 años)} child{Niño o niña (3 a 12)} teen{Adolescente} other{Adulto}}",
+  "@ageGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "ageGroupShort": "{group, select, baby{Bebé} child{Niño o niña} teen{Adolescente} other{Adulto}}",
+  "@ageGroupShort": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "ageMonths": "{count, plural, =1{1 mes} other{{count} meses}}",
+  "@ageMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageYears": "{count, plural, =1{1 año} other{{count} años}}",
+  "@ageYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onbYou": "Tú",
+  "onbNewPerson": "Alguien más en casa",
+  "onbAgeTitle": "Edad",
+  "ageGroupRange": "{group, select, baby{Hasta 3 años} child{De 3 a 12} teen{De 12 a 17} other{18 o más}}",
+  "@ageGroupRange": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "onbCookTimeTitle": "Entre semana, para cocinar tenéis",
+  "onbAppliancesTitle": "En la cocina hay",
+  "onbSummaryEditHint": "Toca cualquier línea para cambiarla.",
+  "onbSumGoalsNone": "Un poco de todo",
+  "onbSumGoalsSub": "Lo que quieres quitarte de la cabeza",
+  "onbSumBasicKitchen": "Fuego y olla",
+  "onbSumFoodSub": "Lo que no se come en casa",
+  "onbSumNoStores": "Sin súper elegido",
+  "fsTitle": "Primeros pasos",
+  "fsSubtitle": "Lo justo para que la app te sirva desde hoy.",
+  "fsProgress": "{done} de {total}",
+  "@fsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "fsHide": "Ocultar",
+  "fsPlan": "Mira tu semana de comidas",
+  "fsPlanSub": "Cambia lo que no te apetezca.",
+  "fsList": "Repasa la lista de la compra",
+  "fsListSub": "Sale sola del plan. Quita lo que ya tengas.",
+  "fsPantry": "Mira qué tienes en casa",
+  "fsPantrySub": "Apunta lo que hay y no lo comprarás dos veces.",
+  "fsInvite": "Invita a quien vive contigo",
+  "fsInviteSub": "Compartiréis plan, lista y tareas.",
+  "hintComidas": "Aquí está tu semana. Toca una comida para cambiarla o ver la receta.",
+  "hintCompra": "Lo que tachas va al carrito. Al volver, «Guardar en casa» y pasa a En casa.",
+  "hintTareas": "Toca una tarea para marcarla hecha. Las que se repiten vuelven solas.",
+  "hintOk": "Entendido",
+  "pqTitle": "Peques",
+  "pqAgeTitle": "Ojo a su edad",
+  "pqDoctor": "Guía general basada en la AEP y la AESAN. Ante cualquier duda, pregunta a su pediatra.",
+  "pqRule": "{rule, select, milkOnly{Hasta los 6 meses, solo leche (materna o de fórmula). Su pediatra te dirá cuándo empezar con lo demás.} honey{Nada de miel antes del año.} saltSugar{Sin sal ni azúcar añadidos hasta el año.} cowMilk{La leche de vaca, todavía no como bebida (hasta el año).} leafy{Ni espinacas ni acelgas antes del año.} bigFish{Nada de pez espada, tiburón, atún rojo ni lucio hasta los 3 años.} bigFishLimit{Pez espada, tiburón, atún rojo o lucio: como mucho 50 g a la semana hasta los 12 años.} nuts{Frutos secos solo molidos o en crema, nunca enteros, hasta los 5 años.} other{Uvas, tomates cherry y aceitunas, siempre cortados en cuartos a lo largo.}}",
+  "@pqRule": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "pqFoodsTitle": "Alimentos nuevos",
+  "pqTriedCount": "{n} de {total} probados",
+  "@pqTriedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pqFoodsHint": "Toca lo que ya ha probado y verás de un vistazo lo que falta.",
+  "pqFoodGroup": "{group, select, allergen{Alérgenos} veg{Verduras} fruit{Frutas} other{Y además}}",
+  "@pqFoodGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "pqAllergenHint": "De uno en uno, con unos días entre uno nuevo y el siguiente.",
+  "pqFood": "{food, select, egg{Huevo} fish{Pescado blanco} gluten{Gluten (pan, pasta)} dairy{Yogur natural} peanut{Crema de cacahuete} nuts{Frutos secos molidos} soy{Soja} sesame{Sésamo (tahini)} zucchini{Calabacín} carrot{Zanahoria} pumpkin{Calabaza} broccoli{Brócoli} potato{Patata} greenBeans{Judías verdes} banana{Plátano} pear{Pera} apple{Manzana} avocado{Aguacate} orange{Naranja} strawberry{Fresas} chicken{Pollo} beef{Ternera} lentils{Lentejas} chickpeas{Garbanzos} rice{Arroz} other{Avena}}",
+  "@pqFood": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "pqBabyTitle": "Lo del bebé",
+  "pqBabyHint": "Lo que se acaba sin avisar. Un toque y va a la lista.",
+  "pqBabyItem": "{item, select, diapers{Pañales} wipes{Toallitas} formula{Leche de fórmula} other{Crema del pañal}}",
+  "@pqBabyItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "pqAddToList": "A la lista",
+  "pqInList": "En la lista",
+  "pqAdded": "{name}, a la lista",
+  "@pqAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pqOpen": "Abrir Peques"
 }

@@ -6,6 +6,11 @@
 // grasa). La estimación por foto es APROXIMADA: la usuaria debe revisarla y
 // corregirla antes de registrarla en su diario personal.
 //
+// Con mode: "pantry" mira en cambio una foto de la nevera, el congelador o la
+// despensa y lista los productos que se ven (nombre genérico y cuántos), para
+// que la app los proponga en una lista revisable antes de guardarlos.
+// Mismo cupo (meal_photo): en "Tu plan" sale como fotos de platos y nevera.
+//
 // Seguridad: valida JWT, obtiene home_id con service_role, controla el límite
 // mensual de IA (consume_ai_credit). El crédito de IA es por hogar aunque el
 // diario sea personal. La API key vive como secreto del servidor.
@@ -94,6 +99,30 @@ Reglas:
 - No inventes alimentos que no se vean en el plato.`;
 }
 
+function buildPantryPrompt(language: string): string {
+  return `Miras una foto de una nevera, un congelador o una despensa de casa.
+Lista los PRODUCTOS que se ven con claridad para apuntarlos en el inventario.
+
+Devuelve SOLO un objeto JSON válido (sin markdown, sin texto alrededor) con esta
+forma exacta:
+{
+  "place": string,      // "nevera", "congelador", "despensa" u "otro": dónde está hecha la foto
+  "items": [
+    {
+      "name": string,     // nombre genérico del producto en ${language}, SIN marca ("Leche semidesnatada", "Yogur natural", "Huevos")
+      "quantity": number  // cuántas unidades o envases se ven (huevos: huevos; fruta suelta: piezas). 1 si no se puede contar
+    }
+  ],
+  "note": string        // nota breve en ${language}: qué no se distingue bien (envases tapados, tápers opacos…)
+}
+
+Reglas:
+- Solo lo que se ve. No inventes productos que suelen estar en una nevera.
+- Nada de marcas ni de tamaños en el nombre; un producto por línea (dos yogures iguales: quantity 2).
+- Si un envase o táper no deja ver qué contiene, no lo pongas: menciónalo en "note".
+- Como mucho 40 productos. Si no ves ningún producto, "items" vacío.`;
+}
+
 serveAi("meal_photo", async (req, useCredit) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -135,7 +164,7 @@ serveAi("meal_photo", async (req, useCredit) => {
     const imageBase64 = (body?.image_base64 ?? "").toString();
     const mimeType = (body?.mime_type ?? "image/jpeg").toString();
     if (!imageBase64) {
-      return json({ error: "Falta la imagen del plato" }, 400);
+      return json({ error: "Falta la foto" }, 400);
     }
 
     // Límite mensual de IA (por hogar, aunque el diario sea personal)
@@ -157,7 +186,11 @@ serveAi("meal_photo", async (req, useCredit) => {
       contents: [
         {
           parts: [
-            { text: buildPrompt(recipeLocale(body).language) },
+            {
+              text: body?.mode === "pantry"
+                ? buildPantryPrompt(recipeLocale(body).language)
+                : buildPrompt(recipeLocale(body).language),
+            },
             { inline_data: { mime_type: mimeType, data: imageBase64 } },
           ],
         },
@@ -196,7 +229,7 @@ serveAi("meal_photo", async (req, useCredit) => {
 
     const text: string | undefined =
       geminiData?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) return json({ error: "No llegaron datos del plato" }, 502);
+    if (!text) return json({ error: "No llegaron datos de la foto" }, 502);
 
     let parsed: unknown;
     try {

@@ -222,92 +222,41 @@ class AppColors {
 }
 
 class AppTheme {
-  /// Estilo de los selectores (chips): 0 = el de antes, 1 = tinta, 2 = terracota.
-  static int selectorStyle = 1;
-
+  /// Selectores (chips) en tinta, como eligió Tessa el 2026-12-07.
   static ChipThemeData _chipTheme() {
     final label = TextStyle(
       fontSize: 15,
       fontWeight: FontWeight.w600,
       color: AppColors.ink,
     );
-    switch (selectorStyle) {
-      case 1:
-        // Tinta: sin elegir, contorno fino; elegida, rellena en tinta como la
-        // barra de abajo. Sin palomita: el relleno ya lo dice.
-        return ChipThemeData(
-          backgroundColor: Colors.transparent,
-          selectedColor: AppColors.ink,
-          disabledColor: AppColors.iconTile,
-          showCheckmark: false,
-          checkmarkColor: AppColors.cream,
-          side: WidgetStateBorderSide.resolveWith(
-            (s) => s.contains(WidgetState.selected)
-                ? BorderSide(color: AppColors.ink, width: 1.2)
-                : BorderSide(
-                    color: AppColors.stroke.withValues(alpha: 0.45),
-                    width: 1,
-                  ),
-          ),
-          shape: const StadiumBorder(),
-          labelStyle: label.copyWith(
-            color: WidgetStateColor.resolveWith(
-              (s) => s.contains(WidgetState.selected)
-                  ? AppColors.cream
-                  : AppColors.ink,
-            ),
-          ),
-          secondaryLabelStyle: label.copyWith(color: AppColors.cream),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-          labelPadding: const EdgeInsets.symmetric(horizontal: 2),
-        );
-      case 2:
-        // Terracota: sin elegir, relleno suave; elegida, terracota clara con
-        // borde y texto terracota y palomita.
-        return ChipThemeData(
-          backgroundColor: AppColors.iconTile,
-          selectedColor: AppColors.terracottaBg,
-          showCheckmark: true,
-          checkmarkColor: AppColors.terracottaText,
-          side: WidgetStateBorderSide.resolveWith(
-            (s) => s.contains(WidgetState.selected)
-                ? BorderSide(color: AppColors.terracotta, width: 1.5)
-                : const BorderSide(color: Colors.transparent, width: 1.5),
-          ),
-          shape: const StadiumBorder(),
-          labelStyle: label.copyWith(
-            color: WidgetStateColor.resolveWith(
-              (s) => s.contains(WidgetState.selected)
-                  ? AppColors.terracottaText
-                  : AppColors.ink,
-            ),
-            fontWeight: FontWeight.w700,
-          ),
-          secondaryLabelStyle: label.copyWith(
-            color: AppColors.terracottaText,
-            fontWeight: FontWeight.w700,
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-          labelPadding: const EdgeInsets.symmetric(horizontal: 2),
-        );
-      default:
-        return ChipThemeData(
-          backgroundColor: AppColors.card,
-          selectedColor: AppColors.wood,
-          checkmarkColor: AppColors.ink,
-          side: BorderSide.none,
-          shape: const StadiumBorder(),
-          labelStyle: TextStyle(
-            color: AppColors.ink,
-            fontWeight: FontWeight.w600,
-          ),
-          secondaryLabelStyle: TextStyle(
-            color: AppColors.ink,
-            fontWeight: FontWeight.w700,
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        );
-    }
+    // Tinta: sin elegir, contorno fino; elegida, rellena en tinta como la
+    // barra de abajo. Sin palomita: el relleno ya lo dice.
+    return ChipThemeData(
+      backgroundColor: Colors.transparent,
+      selectedColor: AppColors.ink,
+      disabledColor: AppColors.iconTile,
+      showCheckmark: false,
+      checkmarkColor: AppColors.cream,
+      side: WidgetStateBorderSide.resolveWith(
+        (s) => s.contains(WidgetState.selected)
+            ? BorderSide(color: AppColors.ink, width: 1.2)
+            : BorderSide(
+                color: AppColors.stroke.withValues(alpha: 0.45),
+                width: 1,
+              ),
+      ),
+      shape: const StadiumBorder(),
+      labelStyle: label.copyWith(
+        color: WidgetStateColor.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? AppColors.cream
+              : AppColors.ink,
+        ),
+      ),
+      secondaryLabelStyle: label.copyWith(color: AppColors.cream),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+      labelPadding: const EdgeInsets.symmetric(horizontal: 2),
+    );
   }
 
   static ThemeData build(BuildContext context) {
