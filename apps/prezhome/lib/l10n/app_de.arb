@@ -1811,5 +1811,8 @@
   "ppExpires": "bis {date}",
   "ppBestBefore": "gefroren, bis {date}",
   "ppSave": "{count, plural, =1{1 Produkt speichern} other{{count} Produkte speichern}}",
-  "ppAdded": "{count, plural, =1{1 Produkt gespeichert} other{{count} Produkte gespeichert}}"
+  "ppAdded": "{count, plural, =1{1 Produkt gespeichert} other{{count} Produkte gespeichert}}",
+  "phEditFood": "Lebensmittel korrigieren",
+  "phLess": "10 g weniger",
+  "phMore": "10 g mehr"
 }

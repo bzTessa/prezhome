@@ -1864,5 +1864,8 @@
   "ppExpires": "fins al {date}",
   "ppBestBefore": "congelat, fins al {date}",
   "ppSave": "{count, plural, =1{Desar 1 producte a casa} other{Desar {count} productes a casa}}",
-  "ppAdded": "{count, plural, =1{1 producte desat a casa} other{{count} productes desats a casa}}"
+  "ppAdded": "{count, plural, =1{1 producte desat a casa} other{{count} productes desats a casa}}",
+  "phEditFood": "Corregir aliment",
+  "phLess": "10 g menys",
+  "phMore": "10 g més"
 }

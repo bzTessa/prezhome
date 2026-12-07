@@ -7315,4 +7315,13 @@ class AppLocalizationsBs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get phEditFood => 'Ispravi namirnicu';
+
+  @override
+  String get phLess => '10 g manje';
+
+  @override
+  String get phMore => '10 g više';
 }

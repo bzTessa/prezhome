@@ -1811,5 +1811,8 @@
   "ppExpires": "do {date}",
   "ppBestBefore": "zamrznuto, do {date}",
   "ppSave": "{count, plural, =1{Spremi 1 proizvod} other{Spremi proizvode: {count}}}",
-  "ppAdded": "{count, plural, =1{1 proizvod spremljen} other{Spremljeno proizvoda: {count}}}"
+  "ppAdded": "{count, plural, =1{1 proizvod spremljen} other{Spremljeno proizvoda: {count}}}",
+  "phEditFood": "Ispravi namirnicu",
+  "phLess": "10 g manje",
+  "phMore": "10 g više"
 }

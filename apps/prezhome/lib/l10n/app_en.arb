@@ -1864,5 +1864,8 @@
   "ppExpires": "until {date}",
   "ppBestBefore": "frozen, until {date}",
   "ppSave": "{count, plural, =1{Save 1 product at home} other{Save {count} products at home}}",
-  "ppAdded": "{count, plural, =1{1 product saved at home} other{{count} products saved at home}}"
+  "ppAdded": "{count, plural, =1{1 product saved at home} other{{count} products saved at home}}",
+  "phEditFood": "Edit food",
+  "phLess": "10 g less",
+  "phMore": "10 g more"
 }

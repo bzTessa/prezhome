@@ -1811,5 +1811,8 @@
   "ppExpires": "fino al {date}",
   "ppBestBefore": "congelato, fino al {date}",
   "ppSave": "{count, plural, =1{Salva 1 prodotto in casa} other{Salva {count} prodotti in casa}}",
-  "ppAdded": "{count, plural, =1{1 prodotto salvato} other{{count} prodotti salvati}}"
+  "ppAdded": "{count, plural, =1{1 prodotto salvato} other{{count} prodotti salvati}}",
+  "phEditFood": "Correggi alimento",
+  "phLess": "10 g in meno",
+  "phMore": "10 g in più"
 }

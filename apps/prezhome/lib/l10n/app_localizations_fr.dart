@@ -7435,4 +7435,13 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get phEditFood => 'Corriger l’aliment';
+
+  @override
+  String get phLess => '10 g de moins';
+
+  @override
+  String get phMore => '10 g de plus';
 }
