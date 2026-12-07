@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 
 import 'economy_screen.dart';
 import 'shared_expenses_screen.dart';
+import 'daily_items_screen.dart';
 import 'home_info_screen.dart';
 import 'services/data_export.dart';
 import 'peques_screen.dart';
@@ -820,6 +821,15 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             iconBg: AppColors.terracottaBg,
             iconFg: AppColors.terracotta,
             onTap: () => push(HomeInfoScreen(homeId: homeId)),
+          ),
+          SettingsRow(
+            icon: Icons.local_drink_outlined,
+            title: context.l.dlyTitle,
+            image: 'assets/images/cat_bebida.png',
+            subtitle: context.l.dlyTileSub,
+            iconBg: AppColors.peachBg,
+            iconFg: AppColors.peach,
+            onTap: () => push(DailyItemsScreen(homeId: homeId)),
           ),
           _supermarketsRow(data),
           ValueListenableBuilder(

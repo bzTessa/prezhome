@@ -25,6 +25,7 @@ import 'services/product_photo_resolver.dart';
 import 'services/shopping_checkout.dart';
 import 'shopping_lists_overview_screen.dart';
 import 'services/count_prefs.dart';
+import 'services/daily_items.dart';
 import 'services/product_search_service.dart';
 import 'services/store_comparison.dart';
 import 'utils/offline_actions.dart';
@@ -117,6 +118,14 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   /// Lo que "Te toca" comprar, guardado mientras no cambien los nombres.
   int? _dueKey;
   List<({String name, int everyDays})> _due = const [];
+
+  /// Lo que se acaba pronto por "Lo de cada día" (la leche del kéfir).
+  List<({String name, String forItem})> _dailyLow = const [];
+
+  Future<void> _loadDailyLow() async {
+    final low = await DailyItems(Supabase.instance.client).runningLow();
+    if (mounted) setState(() => _dailyLow = low);
+  }
 
   // Los avisos en vivo llegan a ráfagas (p. ej. al poner fotos): se agrupan
   // en un solo refresco, y nunca se solapan dos refrescos.
@@ -252,6 +261,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     _loadViewPrefs();
     _loadSupermarkets();
     _loadInStore();
+    _loadDailyLow();
   }
 
   /// Siguiente número de secuencia para encolar/identificar ops de forma
@@ -3127,9 +3137,26 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       _dueKey = dueKey;
       _due = dueProducts(_purchases, inList, now: now).toList();
     }
+    final pendingNow = inList.map(normalizeCategoryText).toSet();
+    // Lo de cada día que se acaba en dos días va primero: no puede faltar.
+    final daily = [
+      for (final d in _dailyLow)
+        if (!pendingNow.contains(normalizeCategoryText(d.name)))
+          (
+            name: d.name,
+            reason:
+                normalizeCategoryText(d.name) ==
+                    normalizeCategoryText(d.forItem)
+                ? l.dlyShopDaily
+                : l.dlyShopFor(d.forItem),
+          ),
+    ];
+    final dailyKeys = {for (final d in daily) normalizeCategoryText(d.name)};
     List<({String name, String? reason})> due = [
+      ...daily,
       for (final d in _due)
-        (name: d.name, reason: l.shopEveryDays(d.everyDays)),
+        if (!dailyKeys.contains(normalizeCategoryText(d.name)))
+          (name: d.name, reason: l.shopEveryDays(d.everyDays)),
     ];
     final dueLabel = due.isEmpty ? l.shopUsual : l.shopSugDue;
     if (due.isEmpty) {

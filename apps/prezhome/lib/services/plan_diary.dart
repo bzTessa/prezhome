@@ -7,6 +7,7 @@ import '../models/dashboard_prefs.dart';
 import '../models/food_log_entry.dart';
 import '../models/meal_plan_entry.dart';
 import '../models/nutrition_profile.dart';
+import 'daily_items.dart';
 import 'file_local_store.dart';
 import 'plan_prefs.dart';
 
@@ -130,9 +131,21 @@ class PlanDiary {
           now,
           prefs: PlanPrefs.current.value,
         );
-        final rows = due.isEmpty
+        final planRows = due.isEmpty
             ? const <FoodLogEntry>[]
             : await _missing(client, user.id, due, since);
+        // Lo de cada día que toma (kéfir, café…): una toma al día.
+        final daily = DailyItems.diaryDue(
+          await DailyItems(client).load(homeId, onlyActive: true),
+          user.id,
+          since,
+          now,
+          prefs: PlanPrefs.current.value,
+        );
+        final rows = [
+          ...planRows,
+          if (daily.isNotEmpty) ...await _notLogged(client, user.id, daily),
+        ];
         if (prefs.askMeals) {
           final no = await _answeredNo(user.id);
           pending = [
@@ -179,6 +192,30 @@ class PlanDiary {
   static Future<Set<String>> _answeredNo(String userId) async {
     final raw = await _store.read('plan_diary_no:$userId');
     return raw == null ? <String>{} : {...(jsonDecode(raw) as List).cast()};
+  }
+
+  /// De [entries], las que aún no están en el diario.
+  static Future<List<FoodLogEntry>> _notLogged(
+    SupabaseClient client,
+    String userId,
+    List<FoodLogEntry> entries,
+  ) async {
+    final first = entries
+        .map((e) => e.logDate)
+        .reduce((a, b) => a.isBefore(b) ? a : b);
+    final logged = await client
+        .from('food_log_entries')
+        .select('log_date, meal_type, recipe_id, name')
+        .eq('user_id', userId)
+        .gte('log_date', _day(first));
+    final seen = {
+      for (final l in logged as List)
+        '${l['log_date']}|${l['meal_type']}|${l['recipe_id'] ?? l['name']}',
+    };
+    return [
+      for (final e in entries)
+        if (!seen.contains(_keyOf(e))) e,
+    ];
   }
 
   /// Entradas del diario para [due] que aún no están apuntadas.

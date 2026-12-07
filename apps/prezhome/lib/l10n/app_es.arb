@@ -1,11 +1,23 @@
 {
   "avTitle": "Elige el dibujo de {name}",
-  "@avTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@avTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "avPick": "Dibujo de perfil",
   "avSub": "Se verá en tareas, el reparto y el marcador",
   "avUseInitial": "Inicial",
   "avChange": "Cambiar el dibujo de {name}",
-  "@avChange": {"placeholders": {"name": {"type": "String"}}},
+  "@avChange": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "@@locale": "es",
   "tabLabel": "{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Tareas} other{}}",
   "@tabLabel": {
@@ -4900,5 +4912,110 @@
   "onbStyleDrawingsSub": "Hoy y la compra, ilustrados",
   "onbStyleSober": "Sobria",
   "onbStyleSoberSub": "Limpia, solo lo justo",
-  "onbStyleHint": "Lo puedes cambiar cuando quieras en Ajustes."
+  "onbStyleHint": "Lo puedes cambiar cuando quieras en Ajustes.",
+  "dlyTitle": "Lo de cada día",
+  "dlyTileSub": "Lo que haces o tomáis a diario: kéfir, pan, café…",
+  "dlyEmpty": "Apunta lo que haces o tomáis cada día. La app lo lleva sola: lo descuenta de En casa, lo apunta en el diario y te avisa en la compra antes de que se acabe.",
+  "dlyAdd": "Añadir",
+  "dlyNew": "Nuevo",
+  "dlyName": "Qué es",
+  "dlyNameHint": "Kéfir, pan, café…",
+  "dlyMade": "Lo hago yo",
+  "dlyBought": "Lo compro",
+  "dlyRecipe": "Receta",
+  "dlyRecipeNone": "Sin receta",
+  "dlyRecipeHint": "Al marcarlo hecho, gasta sus ingredientes de En casa",
+  "dlySearchRecipe": "Buscar receta",
+  "dlyEvery": "Cada cuánto lo haces",
+  "dlyEveryDays": "{count, plural, =1{Todos los días} other{Cada {count} días}}",
+  "@dlyEveryDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dlyLess": "Menos",
+  "dlyMore": "Más",
+  "dlyBatch": "Cuánto sale cada vez",
+  "dlyUnit": "Cómo lo cuentas",
+  "dlyPortion": "Cuánto toma cada persona al día",
+  "dlyWho": "Quién lo toma",
+  "dlyMeal": "Cuándo",
+  "dlyMe": "Yo",
+  "dlyDiary": "Apuntarlo en mi diario",
+  "dlyDiarySub": "Cada día, a su hora",
+  "dlyKcal": "Por toma",
+  "dlyActive": "Activo",
+  "dlyActiveSub": "Apágalo si lo dejas una temporada",
+  "dlyPaused": "En pausa",
+  "dlyEach": "{qty} cada uno",
+  "@dlyEach": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyPeople": "{count} personas",
+  "@dlyPeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dlyDeleteQ": "¿Eliminar {name}?",
+  "@dlyDeleteQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyDone": "Hecho",
+  "dlyDue": "Toca hacerlo hoy",
+  "dlyMadeToday": "Hecho hoy",
+  "dlyNext": "{count, plural, =1{Toca mañana} other{Toca en {count} días}}",
+  "@dlyNext": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dlyMadeSnack": "{name}: hecho",
+  "@dlyMadeSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyUsed": "Gastado: {list}",
+  "@dlyUsed": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyToFridge": "{qty} a la nevera",
+  "@dlyToFridge": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyShopFor": "Para hacer {name}",
+  "@dlyShopFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyShopDaily": "Lo tomáis cada día",
+  "dlyFromRecipe": "Lo hago cada día"
 }
