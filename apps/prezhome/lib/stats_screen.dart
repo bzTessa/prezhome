@@ -368,7 +368,10 @@ class _StatsScreenState extends State<StatsScreen> {
         icon: Icons.donut_small_outlined,
         accent: (AppColors.peachBg, AppColors.woodDark),
         child: d.byCategory.isEmpty
-            ? _noData(context.l.stNoTicketsMonth)
+            ? _noData(
+                context.l.stNoTicketsMonth,
+                image: 'assets/images/vacio_gastos.png',
+              )
             : BarList(items: d.byCategory, color: AppColors.wood, euros: true),
       ),
       ?f.byStore(),
@@ -605,9 +608,24 @@ class _StatsScreenState extends State<StatsScreen> {
     );
   }
 
-  Widget _noData(String text) => Padding(
+  Widget _noData(String text, {String? image}) => Padding(
     padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-    child: Text(text, style: AppTextStyles.bodyMuted),
+    child: image != null && AppColors.warm
+        ? Row(
+            children: [
+              CatGlow(
+                child: Image.asset(
+                  image,
+                  width: 56,
+                  height: 56,
+                  excludeFromSemantics: true,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(child: Text(text, style: AppTextStyles.bodyMuted)),
+            ],
+          )
+        : Text(text, style: AppTextStyles.bodyMuted),
   );
 
   Widget _card({
