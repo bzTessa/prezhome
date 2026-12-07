@@ -18,6 +18,7 @@ import 'widgets/animations/app_transitions.dart';
 import 'l10n/l10n.dart';
 import 'widgets/hide_fab_on_scroll.dart';
 import 'widgets/cat_glow.dart';
+import 'theme/soft_input_border.dart';
 
 /// Diario de consumo personal del día: muestra lo que la persona ha comido
 /// un día concreto, el total de kcal frente a su objetivo del perfil, y
@@ -585,7 +586,7 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
     labelText: label,
     filled: true,
     fillColor: AppColors.card,
-    border: OutlineInputBorder(
+    border: SoftInputBorder(
       borderRadius: BorderRadius.circular(16),
       borderSide: BorderSide.none,
     ),

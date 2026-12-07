@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'models/food_log_entry.dart';
 import 'services/home_country.dart';
 import 'theme/app_theme.dart';
+import 'theme/soft_input_border.dart';
 import 'utils/friendly_error.dart';
 import 'l10n/l10n.dart';
 import 'widgets/cat_glow.dart';
@@ -831,11 +832,11 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
             horizontal: 12,
             vertical: 12,
           ),
-          border: OutlineInputBorder(
+          border: SoftInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: AppColors.cardEdge),
           ),
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: SoftInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: AppColors.cardEdge),
           ),
