@@ -72,6 +72,18 @@ void main() {
     expect(dailyShort(needs, const []), ['Leche entera']);
   });
 
+  test('no pide comprar lo que se reutiliza ni lo que va a cucharadas', () {
+    final needs = [
+      Ingredient(name: 'Leche entera', quantity: 2, unit: 'l'),
+      Ingredient(name: 'Nódulos de kéfir', quantity: 4, unit: 'cucharadas'),
+      Ingredient(name: 'Granos de kéfir', quantity: 20, unit: 'g'),
+    ];
+    expect(
+      dailyShort(needs, [_pantry('Leche entera', 1, 'ud')], making: 'Kéfir'),
+      ['Leche entera'],
+    );
+  });
+
   test('diario: una toma al día de quien lo toma, pasada su hora', () {
     final since = DateTime(2026, 12, 6, 12);
     final rows = DailyItems.diaryDue([_kefir()], 'me', since, today);
