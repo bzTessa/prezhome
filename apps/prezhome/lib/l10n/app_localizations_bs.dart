@@ -7356,4 +7356,13 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get bwKept => 'Sačuvano u tvojim receptima';
+
+  @override
+  String get phEditFood => 'Ispravi namirnicu';
+
+  @override
+  String get phLess => '10 g manje';
+
+  @override
+  String get phMore => '10 g više';
 }

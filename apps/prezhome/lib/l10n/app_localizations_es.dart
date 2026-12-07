@@ -7452,4 +7452,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bwKept => 'Guardada en tus recetas';
+
+  @override
+  String get phEditFood => 'Corregir alimento';
+
+  @override
+  String get phLess => '10 g menos';
+
+  @override
+  String get phMore => '10 g más';
 }

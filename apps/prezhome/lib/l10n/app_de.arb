@@ -1821,5 +1821,8 @@
   "bwDoneHint": "Das sind neue Rezepte: Sie erscheinen erst in Rezepte, wenn du sie im Rezept behältst. Ändere jede Mahlzeit von Hand.",
   "bwTrialHint": "Neues Rezept aus deiner ausgewogenen Woche. Behalten?",
   "bwKeep": "Behalten",
-  "bwKept": "In deinen Rezepten gespeichert"
+  "bwKept": "In deinen Rezepten gespeichert",
+  "phEditFood": "Lebensmittel korrigieren",
+  "phLess": "10 g weniger",
+  "phMore": "10 g mehr"
 }

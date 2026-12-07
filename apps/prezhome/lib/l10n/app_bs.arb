@@ -1821,5 +1821,8 @@
   "bwDoneHint": "Ovo su novi recepti: ne pojavljuju se u Receptima dok ih ne zadržiš iz samog recepta. Ručno promijeni obrok koji želiš.",
   "bwTrialHint": "Novi recept iz tvoje uravnotežene sedmice. Zadržati?",
   "bwKeep": "Zadrži",
-  "bwKept": "Sačuvano u tvojim receptima"
+  "bwKept": "Sačuvano u tvojim receptima",
+  "phEditFood": "Ispravi namirnicu",
+  "phLess": "10 g manje",
+  "phMore": "10 g više"
 }

@@ -11366,6 +11366,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Guardada en tus recetas'**
   String get bwKept;
+
+  /// No description provided for @phEditFood.
+  ///
+  /// In es, this message translates to:
+  /// **'Corregir alimento'**
+  String get phEditFood;
+
+  /// No description provided for @phLess.
+  ///
+  /// In es, this message translates to:
+  /// **'10 g menos'**
+  String get phLess;
+
+  /// No description provided for @phMore.
+  ///
+  /// In es, this message translates to:
+  /// **'10 g más'**
+  String get phMore;
 }
 
 class _AppLocalizationsDelegate

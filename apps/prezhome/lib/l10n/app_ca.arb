@@ -1874,5 +1874,8 @@
   "bwDoneHint": "Són receptes noves: no surten a Receptes fins que les desis des de la mateixa recepta. Canvia a mà l'àpat que vulguis.",
   "bwTrialHint": "Recepta nova de la teva setmana equilibrada. Te la quedes?",
   "bwKeep": "Desa",
-  "bwKept": "Desada a les teves receptes"
+  "bwKept": "Desada a les teves receptes",
+  "phEditFood": "Corregir aliment",
+  "phLess": "10 g menys",
+  "phMore": "10 g més"
 }

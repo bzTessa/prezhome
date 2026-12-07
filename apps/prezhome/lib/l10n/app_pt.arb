@@ -1821,5 +1821,8 @@
   "bwDoneHint": "São receitas novas: só aparecem em Receitas quando as guardares na própria receita. Muda à mão a refeição que quiseres.",
   "bwTrialHint": "Receita nova da tua semana equilibrada. Ficas com ela?",
   "bwKeep": "Guardar",
-  "bwKept": "Guardada nas tuas receitas"
+  "bwKept": "Guardada nas tuas receitas",
+  "phEditFood": "Corrigir alimento",
+  "phLess": "Menos 10 g",
+  "phMore": "Mais 10 g"
 }

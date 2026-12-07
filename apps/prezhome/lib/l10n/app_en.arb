@@ -1874,5 +1874,8 @@
   "bwDoneHint": "These are new recipes: they don't show in Recipes until you keep them from the recipe itself. Change any meal by hand.",
   "bwTrialHint": "New recipe from your balanced week. Keep it?",
   "bwKeep": "Keep",
-  "bwKept": "Saved to your recipes"
+  "bwKept": "Saved to your recipes",
+  "phEditFood": "Edit food",
+  "phLess": "10 g less",
+  "phMore": "10 g more"
 }

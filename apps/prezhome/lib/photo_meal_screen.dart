@@ -12,6 +12,8 @@ import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'l10n/l10n.dart';
 import 'widgets/cat_glow.dart';
+import 'widgets/food_image.dart';
+import 'widgets/segmented_pill.dart';
 
 /// Registra comida a partir de una foto del plato: la IA estima los alimentos
 /// y sus calorías/macros, y luego la persona REVISA y CORRIGE lo detectado
@@ -400,170 +402,63 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
     );
   }
 
+  double _sum(TextEditingController Function(_MealItemRow) f) =>
+      _items.fold(0.0, (a, it) => a + _num(f(it).text));
+
   Widget _buildReview() {
     return Column(
       children: [
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: AppTheme.cardDecoration(),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (_photo != null) ...[
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.memory(
-                          _photo!,
-                          height: 160,
-                          width: double.infinity,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                    ],
-                    Text(
-                      context.l.phReview,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      context.l.phApprox,
-                      style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
-                    ),
-                    if (_note.isNotEmpty) ...[
-                      const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: AppColors.cream,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Icon(
-                              Icons.lightbulb_outline,
-                              size: 18,
-                              color: AppColors.wood,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                _note,
-                                style: TextStyle(
-                                  color: AppColors.inkMuted,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: 12),
-                    Text(
-                      context.l.phPortion,
-                      style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
-                    ),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        for (final p in _portions)
-                          ChoiceChip(
-                            label: Text('×${_portionLabel(p)}'),
-                            selected: _portion == p,
-                            onSelected: (_) => _setPortion(p),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    DropdownButtonFormField<String>(
-                      initialValue: _mealType,
-                      isExpanded: true,
-                      decoration: _dec(context.l.phMealType),
-                      items: [
-                        DropdownMenuItem<String>(
-                          value: null,
-                          child: Text(context.l.phNoType),
-                        ),
-                        ...FoodLogEntry.mealTypeLabels.entries.map(
-                          (e) => DropdownMenuItem<String>(
-                            value: e.key,
-                            child: Text(context.l.mealType(e.key)),
-                          ),
-                        ),
-                      ],
-                      onChanged: (v) => setState(() {
-                        _mealType = v;
-                      }),
-                    ),
-                    const SizedBox(height: 12),
-                    InkWell(
-                      onTap: () async {
-                        final now = DateTime.now();
-                        final picked = await showDatePicker(
-                          context: context,
-                          initialDate: _logDate,
-                          firstDate: DateTime(now.year - 3),
-                          lastDate: DateTime(now.year, now.month, now.day),
-                        );
-                        if (!mounted) return;
-                        if (picked != null) {
-                          setState(() {
-                            _logDate = DateTime(
-                              picked.year,
-                              picked.month,
-                              picked.day,
-                            );
-                          });
-                        }
-                      },
-                      borderRadius: BorderRadius.circular(16),
-                      child: InputDecorator(
-                        decoration: _dec(context.l.day),
-                        child: Text(DateFormat.yMd().format(_logDate)),
-                      ),
-                    ),
-                  ],
-                ),
+              _summaryCard(),
+              const SizedBox(height: 20),
+              _sectionLabel(context.l.phPortion),
+              const SizedBox(height: 8),
+              SegmentedPill(
+                labels: [for (final p in _portions) '×${_portionLabel(p)}'],
+                selected: _portions.indexOf(_portion),
+                onChanged: (i) => _setPortion(_portions[i]),
               ),
-              const SizedBox(height: 16),
-              if (_items.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(
-                    context.l.phNothing,
-                    style: TextStyle(color: AppColors.inkMuted),
+              const SizedBox(height: 20),
+              _sectionLabel(context.l.phMealType),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final t in FoodLogEntry.mealTypeLabels.keys)
+                    _ChoicePill(
+                      label: context.l.mealType(t),
+                      selected: _mealType == t,
+                      onTap: () =>
+                          setState(() => _mealType = _mealType == t ? null : t),
+                    ),
+                  _ChoicePill(
+                    label: _dayLabel(),
+                    icon: Icons.event_outlined,
+                    selected: false,
+                    onTap: _pickDay,
                   ),
-                ),
+                ],
+              ),
+              const SizedBox(height: 24),
               Row(
                 children: [
-                  Text(
-                    context.l.phFoods(_items.length),
-                    style: TextStyle(
-                      fontSize: 12,
-                      letterSpacing: 1,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.inkMuted,
-                    ),
+                  Expanded(
+                    child: _sectionLabel(context.l.phFoods(_items.length)),
                   ),
-                  const Spacer(),
                   TextButton.icon(
-                    onPressed: () => setState(() {
-                      _items.add(_MealItemRow());
-                    }),
+                    onPressed: _addFood,
                     icon: const Icon(Icons.add, size: 18),
                     label: Text(context.l.phAddFood),
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
-              ..._items.asMap().entries.map((e) => _itemCard(e.key, e.value)),
+              if (_items.isEmpty)
+                Text(context.l.phNothing, style: AppTextStyles.bodyMuted),
+              for (final it in _items) _foodCard(it),
             ],
           ),
         ),
@@ -572,94 +467,211 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
     );
   }
 
-  Widget _itemCard(int index, _MealItemRow it) {
+  Widget _sectionLabel(String text) =>
+      Text(text, style: AppTextStyles.labelMuted);
+
+  String _dayLabel() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    if (_logDate == today) return context.l.today;
+    return DateFormat.MMMd().format(_logDate);
+  }
+
+  Future<void> _pickDay() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _logDate,
+      firstDate: DateTime(now.year - 3),
+      lastDate: DateTime(now.year, now.month, now.day),
+    );
+    if (picked == null || !mounted) return;
+    setState(() => _logDate = DateTime(picked.year, picked.month, picked.day));
+  }
+
+  /// Foto, total de kcal y reparto de macros en una barra de colores.
+  Widget _summaryCard() {
+    final p = _sum((i) => i.protein), c = _sum((i) => i.carbs);
+    final f = _sum((i) => i.fat);
+    final parts = [
+      (p * 4, AppColors.sage),
+      (c * 4, AppColors.gold),
+      (f * 9, AppColors.terracotta),
+    ];
+    final energy = parts.fold(0.0, (a, e) => a + e.$1);
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(12),
-      decoration: AppTheme.cardDecoration(radius: 16),
+      padding: const EdgeInsets.all(14),
+      decoration: AppTheme.cardDecoration(),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Expanded(
-                child: TextField(
-                  controller: it.name,
-                  decoration: _dec(context.l.phFood),
-                ),
-              ),
-              IconButton(
-                tooltip: context.l.remove,
-                icon: Icon(Icons.close, color: AppColors.expired),
-                onPressed: () => setState(() {
-                  _items.removeAt(index);
-                  it.dispose();
-                }),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          // Porción aproximada (gramos estimados por la IA) junto a las kcal:
-          // ver los gramos ayuda a la usuaria a corregir las calorías con
-          // criterio ("esto no eran 300 g, eran 150"). No se persiste en la BD.
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: it.grams,
-                  onChanged: (_) => setState(it.scaleToGrams),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
+              if (_photo != null) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: Image.memory(
+                    _photo!,
+                    width: 92,
+                    height: 92,
+                    fit: BoxFit.cover,
                   ),
-                  decoration: _dec(context.l.phGrams),
                 ),
-              ),
-              const SizedBox(width: 8),
+                const SizedBox(width: 14),
+              ],
               Expanded(
-                child: TextField(
-                  controller: it.calories,
-                  onChanged: (_) => setState(it.captureRef),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: _dec('Kcal'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.l.kcalAmount(_totalCalories.round()),
+                      style: AppTextStyles.display,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(context.l.phApprox, style: AppTextStyles.bodyMuted),
+                  ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 14),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: SizedBox(
+              height: 8,
+              child: energy <= 0
+                  ? ColoredBox(color: AppColors.line)
+                  : Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final e in parts)
+                          if (e.$1 > 0)
+                            Expanded(
+                              flex: (e.$1 * 10).round().clamp(1, 1 << 30),
+                              child: ColoredBox(color: e.$2),
+                            ),
+                      ],
+                    ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 14,
+            runSpacing: 4,
+            children: [
+              _macroLegend(AppColors.sage, context.l.diaProtein, p),
+              _macroLegend(AppColors.gold, context.l.diaCarbs, c),
+              _macroLegend(AppColors.terracotta, context.l.diaFat, f),
+            ],
+          ),
+          if (_note.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(_note, style: AppTextStyles.bodyMuted),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _macroLegend(Color color, String label, double grams) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 8,
+        height: 8,
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+      ),
+      const SizedBox(width: 6),
+      Text('$label ${_fmtG(grams)} g', style: AppTextStyles.label),
+    ],
+  );
+
+  static String _fmtG(double v) => v >= 10 || v == v.roundToDouble()
+      ? v.round().toString()
+      : v.toStringAsFixed(1).replaceAll('.', ',');
+
+  /// Tarjeta por alimento con los gramos a mano (± 10 g) y los macros en
+  /// pastillas de color; tocar el nombre abre la edición completa.
+  Widget _foodCard(_MealItemRow it) {
+    void step(double d) {
+      final g = _num(it.grams.text);
+      final next = (g + d).clamp(0, 5000).toDouble();
+      if (g <= 0 || next <= 0) return;
+      setState(() {
+        it.grams.text = _fmtG(next);
+        it.scaleToGrams();
+      });
+    }
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      decoration: AppTheme.cardDecoration(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          InkWell(
+            onTap: () => _editFood(it),
+            borderRadius: BorderRadius.circular(12),
+            child: Row(
+              children: [
+                FoodImage(name: it.name.text, size: 42, radius: 12),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    it.name.text.isEmpty ? context.l.phFood : it.name.text,
+                    style: AppTextStyles.bodyStrong,
+                  ),
+                ),
+                Text(
+                  '${_num(it.calories.text).round()} kcal',
+                  style: AppTextStyles.title,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
           Row(
             children: [
-              Expanded(
-                child: TextField(
-                  controller: it.protein,
-                  onChanged: (_) => setState(it.captureRef),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: _dec(context.l.phP),
+              Container(
+                decoration: BoxDecoration(
+                  color: AppColors.iconTile,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: context.l.phLess,
+                      onPressed: () => step(-10),
+                      icon: const Icon(Icons.remove_rounded, size: 18),
+                    ),
+                    Text(
+                      _num(it.grams.text) > 0
+                          ? '${_fmtG(_num(it.grams.text))} g'
+                          : '— g',
+                      style: AppTextStyles.bodyStrong,
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: context.l.phMore,
+                      onPressed: () => step(10),
+                      icon: const Icon(Icons.add_rounded, size: 18),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: TextField(
-                  controller: it.carbs,
-                  onChanged: (_) => setState(it.captureRef),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: _dec(context.l.phC),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: TextField(
-                  controller: it.fat,
-                  onChanged: (_) => setState(it.captureRef),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: _dec(context.l.phF),
-                ),
+              const Spacer(),
+              _macroChip(AppColors.sageBg, AppColors.sage, 'P', it.protein),
+              const SizedBox(width: 6),
+              _macroChip(AppColors.goldBg, AppColors.gold, 'C', it.carbs),
+              const SizedBox(width: 6),
+              _macroChip(
+                AppColors.terracottaBg,
+                AppColors.terracotta,
+                'G',
+                it.fat,
               ),
             ],
           ),
@@ -668,58 +680,247 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
     );
   }
 
+  Widget _macroChip(
+    Color bg,
+    Color fg,
+    String letter,
+    TextEditingController c,
+  ) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+    decoration: BoxDecoration(
+      color: bg,
+      borderRadius: BorderRadius.circular(999),
+    ),
+    child: Text(
+      '$letter ${_fmtG(_num(c.text))}',
+      style: AppTextStyles.label.copyWith(
+        color: fg,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
+
+  void _addFood() {
+    final it = _MealItemRow();
+    setState(() => _items.add(it));
+    _editFood(it);
+  }
+
+  /// Hoja para corregir un alimento: etiquetas encima de cada campo.
+  Future<void> _editFood(_MealItemRow it) async {
+    final remove = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.cream,
+      showDragHandle: true,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.fromLTRB(
+          20,
+          0,
+          20,
+          20 + MediaQuery.of(ctx).viewInsets.bottom,
+        ),
+        child: StatefulBuilder(
+          builder: (ctx, setSheet) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(ctx.l.phEditFood, style: AppTextStyles.sheetTitle),
+              const SizedBox(height: 16),
+              _field(ctx.l.phFood, it.name, text: true),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: _field(
+                      ctx.l.phGrams,
+                      it.grams,
+                      onChanged: () => setSheet(it.scaleToGrams),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _field(
+                      'Kcal',
+                      it.calories,
+                      onChanged: () => setSheet(it.captureRef),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: _field(
+                      ctx.l.diaProteinG,
+                      it.protein,
+                      onChanged: () => setSheet(it.captureRef),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _field(
+                      ctx.l.diaCarbsG,
+                      it.carbs,
+                      onChanged: () => setSheet(it.captureRef),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _field(
+                      ctx.l.diaFatG,
+                      it.fat,
+                      onChanged: () => setSheet(it.captureRef),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.ink,
+                  foregroundColor: AppColors.cream,
+                  minimumSize: const Size.fromHeight(48),
+                ),
+                child: Text(ctx.l.ok),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                style: TextButton.styleFrom(foregroundColor: AppColors.expired),
+                child: Text(ctx.l.remove),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(() {
+      if (remove == true) {
+        _items.remove(it);
+        // Se libera después del cierre de la hoja (sus campos ya no existen).
+        WidgetsBinding.instance.addPostFrameCallback((_) => it.dispose());
+      }
+    });
+  }
+
+  Widget _field(
+    String label,
+    TextEditingController c, {
+    bool text = false,
+    VoidCallback? onChanged,
+  }) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(label, style: AppTextStyles.labelMuted),
+      const SizedBox(height: 6),
+      TextField(
+        controller: c,
+        onChanged: onChanged == null ? null : (_) => onChanged(),
+        keyboardType: text
+            ? TextInputType.text
+            : const TextInputType.numberWithOptions(decimal: true),
+        style: AppTextStyles.body,
+        decoration: InputDecoration(
+          isDense: true,
+          filled: true,
+          fillColor: AppColors.card,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 12,
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: AppColors.cardEdge),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: AppColors.cardEdge),
+          ),
+        ),
+      ),
+    ],
+  );
+
   Widget _bottomBar() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       decoration: BoxDecoration(
         color: AppColors.card,
         border: Border(top: BorderSide(color: AppColors.line)),
       ),
       child: SafeArea(
         top: false,
-        child: Row(
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  context.l.total,
-                  style: TextStyle(color: AppColors.inkMuted),
+        child: FilledButton(
+          onPressed: _saving ? null : _save,
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.terracotta,
+            foregroundColor: AppColors.onTerracotta,
+            minimumSize: const Size.fromHeight(50),
+          ),
+          child: _saving
+              ? const SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(
+                  '${context.l.phSave} · ${context.l.kcalAmount(_totalCalories.round())}',
                 ),
-                Text(
-                  context.l.kcalAmount(_totalCalories.round()),
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: ElevatedButton(
-                onPressed: _saving ? null : _save,
-                child: _saving
-                    ? const CircularProgressIndicator()
-                    : Text(context.l.phSave),
-              ),
-            ),
-          ],
         ),
       ),
     );
   }
+}
 
-  InputDecoration _dec(String label) => InputDecoration(
-    labelText: label,
-    isDense: true,
-    filled: true,
-    fillColor: AppColors.cream,
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: BorderSide.none,
-    ),
-  );
+class _ChoicePill extends StatelessWidget {
+  const _ChoicePill({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.icon,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = selected ? AppColors.cream : AppColors.ink;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? AppColors.ink : AppColors.card,
+        shape: StadiumBorder(
+          side: BorderSide(
+            color: selected ? AppColors.ink : AppColors.cardEdge,
+          ),
+        ),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon(icon, size: 16, color: fg),
+                  const SizedBox(width: 6),
+                ],
+                Text(label, style: AppTextStyles.label.copyWith(color: fg)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Una fila editable de alimento detectado (o añadido a mano). Cada campo

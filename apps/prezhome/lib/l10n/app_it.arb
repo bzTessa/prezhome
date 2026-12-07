@@ -1821,5 +1821,8 @@
   "bwDoneHint": "Sono ricette nuove: non compaiono in Ricette finché non le tieni dalla ricetta stessa. Cambia a mano il pasto che vuoi.",
   "bwTrialHint": "Ricetta nuova della tua settimana equilibrata. La tieni?",
   "bwKeep": "Tieni",
-  "bwKept": "Salvata nelle tue ricette"
+  "bwKept": "Salvata nelle tue ricette",
+  "phEditFood": "Correggi alimento",
+  "phLess": "10 g in meno",
+  "phMore": "10 g in più"
 }

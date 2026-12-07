@@ -1821,5 +1821,8 @@
   "bwDoneHint": "Ce sont de nouvelles recettes : elles n'apparaissent dans Recettes que si tu les gardes depuis la recette. Change à la main le repas que tu veux.",
   "bwTrialHint": "Nouvelle recette de ta semaine équilibrée. Tu la gardes ?",
   "bwKeep": "Garder",
-  "bwKept": "Enregistrée dans tes recettes"
+  "bwKept": "Enregistrée dans tes recettes",
+  "phEditFood": "Corriger l’aliment",
+  "phLess": "10 g de moins",
+  "phMore": "10 g de plus"
 }
