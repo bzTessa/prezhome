@@ -7106,7 +7106,7 @@ abstract class AppLocalizations {
   /// No description provided for @remKind.
   ///
   /// In es, this message translates to:
-  /// **'{kind, select, tasks{Tareas con hora} notes{Apuntes con aviso} kitchen{Congelador y cocina} expiry{Productos que caducan} house{Mascotas y facturas} other{Semana de la casa}}'**
+  /// **'{kind, select, tasks{Tareas con hora} notes{Apuntes con aviso} kitchen{Congelador y cocina} expiry{Productos que caducan} house{Mascotas, facturas y más} other{Semana de la casa}}'**
   String remKind(String kind);
 
   /// No description provided for @remTaskOne.
@@ -12752,6 +12752,474 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Mira qué hay en casa y haz la compra de vuelta.'**
   String get remTripBackBody;
+
+  /// No description provided for @xtGuests.
+  ///
+  /// In es, this message translates to:
+  /// **'Invitados'**
+  String get xtGuests;
+
+  /// No description provided for @xtGuestsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Menú para todos, compra y tareas'**
+  String get xtGuestsSub;
+
+  /// No description provided for @xtPlants.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantas'**
+  String get xtPlants;
+
+  /// No description provided for @xtPlantsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Riego y abono en Tareas'**
+  String get xtPlantsSub;
+
+  /// No description provided for @xtCar.
+  ///
+  /// In es, this message translates to:
+  /// **'Coche'**
+  String get xtCar;
+
+  /// No description provided for @xtCarSub.
+  ///
+  /// In es, this message translates to:
+  /// **'ITV, taller, ruedas e impuesto'**
+  String get xtCarSub;
+
+  /// No description provided for @carEveryYears.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Cada año} other{Cada {count} años}}'**
+  String carEveryYears(int count);
+
+  /// No description provided for @carDeleteQ.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quitar {name}?'**
+  String carDeleteQ(String name);
+
+  /// No description provided for @carDeleteBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borran también sus revisiones. El seguro sigue en Facturas.'**
+  String get carDeleteBody;
+
+  /// No description provided for @carInsuranceRenews.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguro · renueva el {date}'**
+  String carInsuranceRenews(String date);
+
+  /// No description provided for @carCareKind.
+  ///
+  /// In es, this message translates to:
+  /// **'{kind, select, itv{ITV} service{Revisión del taller} tyres{Cambiar ruedas} tax{Impuesto de circulación} other{Otra cosa}}'**
+  String carCareKind(String kind);
+
+  /// No description provided for @carCareOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otra cosa'**
+  String get carCareOther;
+
+  /// No description provided for @carAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir coche'**
+  String get carAdd;
+
+  /// No description provided for @carEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Que no se pase la ITV'**
+  String get carEmptyTitle;
+
+  /// No description provided for @carEmptyMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Apunta el coche y te avisamos de la ITV, el taller, las ruedas y el impuesto antes de que toquen.'**
+  String get carEmptyMsg;
+
+  /// No description provided for @carName.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo lo llamáis'**
+  String get carName;
+
+  /// No description provided for @carNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'El coche, la furgo, la moto…'**
+  String get carNameHint;
+
+  /// No description provided for @carPlate.
+  ///
+  /// In es, this message translates to:
+  /// **'Matrícula (opcional)'**
+  String get carPlate;
+
+  /// No description provided for @carCareAddFor.
+  ///
+  /// In es, this message translates to:
+  /// **'Algo de {name}'**
+  String carCareAddFor(String name);
+
+  /// No description provided for @carItvHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pon la fecha de la pegatina. Los primeros 4 años no pasa; luego cada 2 años y desde los 10, cada año.'**
+  String get carItvHint;
+
+  /// No description provided for @carCareHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pon cuándo toca y cada cuánto. Te avisamos ese día y en Hoy.'**
+  String get carCareHint;
+
+  /// No description provided for @carAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que suele costar (€, opcional)'**
+  String get carAmount;
+
+  /// No description provided for @plantMore.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{y 1 más} other{y {count} más}}'**
+  String plantMore(int count);
+
+  /// No description provided for @plantAnd.
+  ///
+  /// In es, this message translates to:
+  /// **'y'**
+  String get plantAnd;
+
+  /// No description provided for @plantWaterTask.
+  ///
+  /// In es, this message translates to:
+  /// **'Regar: {names}'**
+  String plantWaterTask(String names);
+
+  /// No description provided for @plantFeedTask.
+  ///
+  /// In es, this message translates to:
+  /// **'Abonar: {names}'**
+  String plantFeedTask(String names);
+
+  /// No description provided for @plantWaterEvery.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Riego a diario} other{Riego cada {count} días}}'**
+  String plantWaterEvery(int count);
+
+  /// No description provided for @plantFeedEvery.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Abono a diario} other{Abono cada {count} días}}'**
+  String plantFeedEvery(int count);
+
+  /// No description provided for @plantEveryDays.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{A diario} other{Cada {count} días}}'**
+  String plantEveryDays(int count);
+
+  /// No description provided for @plantAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir planta'**
+  String get plantAdd;
+
+  /// No description provided for @plantEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Que no se quede ninguna sin regar'**
+  String get plantEmptyTitle;
+
+  /// No description provided for @plantEmptyMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Apunta tus plantas y cada cuánto se riegan. Las tareas de riego y abono aparecen solas en Tareas.'**
+  String get plantEmptyMsg;
+
+  /// No description provided for @plantTasksTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'En Tareas'**
+  String get plantTasksTitle;
+
+  /// No description provided for @plantTasksHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Las plantas que se riegan igual van en una sola tarea.'**
+  String get plantTasksHint;
+
+  /// No description provided for @plantPresetHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige qué planta es y ponemos su riego habitual. Lo puedes cambiar.'**
+  String get plantPresetHint;
+
+  /// No description provided for @plantKind.
+  ///
+  /// In es, this message translates to:
+  /// **'{kind, select, pothos{Potos} monstera{Monstera} ficus{Ficus} calathea{Calathea} orchid{Orquídea} snake{Sansevieria} succulent{Suculenta} cactus{Cactus} herbs{Aromáticas} other{Otra}}'**
+  String plantKind(String kind);
+
+  /// No description provided for @plantName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get plantName;
+
+  /// No description provided for @plantRoom.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde está (opcional)'**
+  String get plantRoom;
+
+  /// No description provided for @plantRoomHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Salón, terraza…'**
+  String get plantRoomHint;
+
+  /// No description provided for @plantWater.
+  ///
+  /// In es, this message translates to:
+  /// **'Riego'**
+  String get plantWater;
+
+  /// No description provided for @plantFeed.
+  ///
+  /// In es, this message translates to:
+  /// **'Abono'**
+  String get plantFeed;
+
+  /// No description provided for @plantNoFeed.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin abono'**
+  String get plantNoFeed;
+
+  /// No description provided for @plantTaskNote.
+  ///
+  /// In es, this message translates to:
+  /// **'En invierno suelen pedir menos agua: cámbialo cuando quieras.'**
+  String get plantTaskNote;
+
+  /// No description provided for @guSavedSnack.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Menú en el plan para 1} other{Menú en el plan para {count}}}'**
+  String guSavedSnack(int count);
+
+  /// No description provided for @guToShopping.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que falta, a la compra'**
+  String get guToShopping;
+
+  /// No description provided for @guNothingMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes todo en casa o ya en la lista'**
+  String get guNothingMissing;
+
+  /// No description provided for @guAddedN.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 producto a la compra} other{{count} productos a la compra}}'**
+  String guAddedN(int count);
+
+  /// No description provided for @guDeleteQ.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Anular «{title}»?'**
+  String guDeleteQ(String title);
+
+  /// No description provided for @guDeleteBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se quitan sus platos del plan y las tareas que no estén hechas.'**
+  String get guDeleteBody;
+
+  /// No description provided for @guMeal.
+  ///
+  /// In es, this message translates to:
+  /// **'{meal, select, breakfast{Desayuno} lunch{Comida} dinner{Cena} snack{Merienda} other{Comida}}'**
+  String guMeal(String meal);
+
+  /// No description provided for @guPeople.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 persona} other{{count} personas}}'**
+  String guPeople(int count);
+
+  /// No description provided for @guCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Anular'**
+  String get guCancel;
+
+  /// No description provided for @guNoMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún sin menú'**
+  String get guNoMenu;
+
+  /// No description provided for @guTasksDone.
+  ///
+  /// In es, this message translates to:
+  /// **'{done} de {total} tareas hechas'**
+  String guTasksDone(int done, int total);
+
+  /// No description provided for @guAddMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Poner el menú'**
+  String get guAddMenu;
+
+  /// No description provided for @guAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Vienen invitados'**
+  String get guAdd;
+
+  /// No description provided for @guEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Viene gente a comer?'**
+  String get guEmptyTitle;
+
+  /// No description provided for @guEmptyMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Di cuándo y cuántos sois, elige el menú y te lo dejamos en el plan, con lo que falta para la compra y las tareas de antes y después.'**
+  String get guEmptyMsg;
+
+  /// No description provided for @guAddDish.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir un plato'**
+  String get guAddDish;
+
+  /// No description provided for @guDefaultTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{meal} con invitados'**
+  String guDefaultTitle(String meal);
+
+  /// No description provided for @guTask.
+  ///
+  /// In es, this message translates to:
+  /// **'{key, select, clean{Limpiar la casa para {event}} drinks{Comprar bebida y hielo para {event}} table{Poner la mesa para {event}} cook{Cocinar para {event}} dishes{Recoger y fregar después de {event}} leftovers{Guardar las sobras de {event}} other{{event}}}'**
+  String guTask(String key, String event);
+
+  /// No description provided for @guTaskChip.
+  ///
+  /// In es, this message translates to:
+  /// **'{key, select, clean{Limpiar la víspera} drinks{Bebida y hielo} table{Poner la mesa} cook{Cocinar} dishes{Recoger y fregar} leftovers{Guardar sobras} other{Otra}}'**
+  String guTaskChip(String key);
+
+  /// No description provided for @guTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué es'**
+  String get guTitle;
+
+  /// No description provided for @guTitleHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cena con los primos, cumple de Leo…'**
+  String get guTitleHint;
+
+  /// No description provided for @guHowMany.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuántos sois'**
+  String get guHowMany;
+
+  /// No description provided for @guHowManyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Contando a los de casa'**
+  String get guHowManyHint;
+
+  /// No description provided for @guLess.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno menos'**
+  String get guLess;
+
+  /// No description provided for @guMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno más'**
+  String get guMore;
+
+  /// No description provided for @guMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Menú'**
+  String get guMenu;
+
+  /// No description provided for @guMenuHint.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Va al plan de ese día para 1 persona.} other{Va al plan de ese día para {count} personas.}}'**
+  String guMenuHint(int count);
+
+  /// No description provided for @guTasks.
+  ///
+  /// In es, this message translates to:
+  /// **'Tareas'**
+  String get guTasks;
+
+  /// No description provided for @guTasksHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Se apuntan en Tareas el día que toca: la víspera, ese día o el siguiente.'**
+  String get guTasksHint;
+
+  /// No description provided for @xtGuestsDue.
+  ///
+  /// In es, this message translates to:
+  /// **'{title} · {count, plural, =1{1 persona} other{{count} personas}}'**
+  String xtGuestsDue(String title, int count);
+
+  /// No description provided for @remCarBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Márcalo hecho en Coche y te avisamos la próxima vez.'**
+  String get remCarBody;
+
+  /// No description provided for @remCarSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'En una semana: {title} ({car})'**
+  String remCarSoon(String title, String car);
+
+  /// No description provided for @remCarSoonBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Buen momento para pedir cita.'**
+  String get remCarSoonBody;
+
+  /// No description provided for @remGuests.
+  ///
+  /// In es, this message translates to:
+  /// **'Mañana: {title}'**
+  String remGuests(String title);
+
+  /// No description provided for @remGuestsBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Para 1. Mira el menú, la compra y las tareas.} other{Para {count}. Mira el menú, la compra y las tareas.}}'**
+  String remGuestsBody(int count);
 }
 
 class _AppLocalizationsDelegate
