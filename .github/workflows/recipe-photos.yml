@@ -25,6 +25,9 @@ on:
       model:
         description: "Modelo de imagen"
         default: "gemini-2.5-flash-image"
+      replace:
+        description: "Platos a rehacer, separados por comas (se borra su foto)"
+        default: ""
 
 permissions:
   contents: read
@@ -47,8 +50,10 @@ jobs:
           MODEL: ${{ inputs.model }}
           RUN: ${{ inputs.run }}
           POPULAR: ${{ inputs.popular }}
+          REPLACE: ${{ inputs.replace }}
         run: |
           ARGS=(--max "$MAX" --model "$MODEL")
           if [ "$RUN" = "true" ]; then ARGS+=(--run); fi
           if [ "$POPULAR" = "true" ]; then ARGS+=(--popular); fi
+          if [ -n "$REPLACE" ]; then ARGS+=(--replace "$REPLACE"); fi
           deno run -A scripts/recipe_photos/pregenerate.ts "${ARGS[@]}"
