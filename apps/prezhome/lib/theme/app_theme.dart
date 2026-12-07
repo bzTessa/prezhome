@@ -224,7 +224,8 @@ class AppColors {
 class AppTheme {
   /// Selectores (chips) en tinta, como eligió Tessa el 2026-12-07.
   static ChipThemeData _chipTheme() {
-    final label = TextStyle(
+    // Con la letra de la app: sin fuente, el chip caía en Roboto.
+    final label = AppFonts.sans(
       fontSize: 15,
       fontWeight: FontWeight.w600,
       color: AppColors.ink,

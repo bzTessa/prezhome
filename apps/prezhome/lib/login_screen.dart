@@ -293,16 +293,18 @@ class _LoginScreenState extends State<LoginScreen> {
                             return null;
                           },
                         ),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton(
-                            onPressed: _resetPassword,
-                            child: Text(
-                              context.l.loginForgot,
-                              style: AppTextStyles.labelMuted,
+                        // Al crear la cuenta no hay contraseña que olvidar.
+                        if (_isLoginMode)
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton(
+                              onPressed: _resetPassword,
+                              child: Text(
+                                context.l.loginForgot,
+                                style: AppTextStyles.labelMuted,
+                              ),
                             ),
                           ),
-                        ),
                         const SizedBox(height: 8),
                         SizedBox(
                           width: double.infinity,
