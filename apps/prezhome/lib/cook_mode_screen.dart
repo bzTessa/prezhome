@@ -748,6 +748,18 @@ class _CookModeScreenState extends State<CookModeScreen> {
         AppSpacing.xl,
       ),
       children: [
+        if (AppColors.warm) ...[
+          Center(
+            child: CatGlow(
+              child: Image.asset(
+                'assets/images/coc_empezar.png',
+                height: 120,
+                excludeFromSemantics: true,
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
         Text(
           context.l.cmPrepTitle,
           style: AppTextStyles.headline.copyWith(fontSize: 30, height: 1.15),
@@ -1014,7 +1026,11 @@ class _CookModeScreenState extends State<CookModeScreen> {
                     ExcludeSemantics(
                       child: CatGlow(
                         child: Image.asset(
-                          stepActionImage(stepAction(step.text)),
+                          // El último paso sin acción clara: el plato listo.
+                          i == _total - 1 &&
+                                  stepAction(step.text) == StepAction.other
+                              ? 'assets/images/coc_acabado.png'
+                              : stepActionImage(stepAction(step.text)),
                           width: 92,
                           height: 92,
                           fit: BoxFit.contain,
@@ -1359,7 +1375,17 @@ class _CookModeScreenState extends State<CookModeScreen> {
                   color: AppColors.terracotta,
                   backgroundColor: AppColors.line,
                 ),
-                Icon(Icons.timer_outlined, color: AppColors.ink),
+                if (AppColors.warm)
+                  CatGlow(
+                    child: Image.asset(
+                      'assets/images/coc_temporizador.png',
+                      width: 30,
+                      height: 30,
+                      excludeFromSemantics: true,
+                    ),
+                  )
+                else
+                  Icon(Icons.timer_outlined, color: AppColors.ink),
               ],
             ),
           ),

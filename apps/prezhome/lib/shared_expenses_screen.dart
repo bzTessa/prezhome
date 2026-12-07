@@ -236,7 +236,9 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
               const SizedBox(width: 12),
               CatGlow(
                 child: Image.asset(
-                  'assets/images/ilust_cuentas.png',
+                  even
+                      ? 'assets/images/gas_saldado.png'
+                      : 'assets/images/gas_reparto.png',
                   width: 72,
                   height: 72,
                   fit: BoxFit.contain,
