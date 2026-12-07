@@ -2,6 +2,13 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/home_extras.dart';
+import '../models/ingredient.dart';
+import '../models/shopping_list_item.dart';
+import '../models/task.dart';
+import '../utils/pantry_ideas.dart';
+import '../utils/shopping_categories.dart';
+import 'count_prefs.dart';
+import 'plan_shopping.dart';
 
 /// Lee y guarda los apartados opcionales del hogar (mascotas, facturas…)
 /// y lo que toca de ellos.
@@ -81,15 +88,23 @@ class HomeExtras {
     if (on.isEmpty) return const [];
     final withPets = on.contains(HomeExtra.pets);
     final withBills = on.contains(HomeExtra.bills);
+    final withCar = on.contains(HomeExtra.car);
+    final withGuests = on.contains(HomeExtra.guests);
     final r = await Future.wait<List<Object>>([
       withPets ? pets(homeId) : Future.value(<Pet>[]),
       withPets ? care(homeId) : Future.value(<PetCare>[]),
       withBills ? bills(homeId) : Future.value(<HomeBill>[]),
+      withCar ? cars(homeId) : Future.value(<Car>[]),
+      withCar ? carCare(homeId) : Future.value(<CarCare>[]),
+      withGuests ? events(homeId) : Future.value(<GuestEvent>[]),
     ]);
     return houseDue(
       pets: r[0].cast<Pet>(),
       care: r[1].cast<PetCare>(),
       bills: r[2].cast<HomeBill>(),
+      cars: r[3].cast<Car>(),
+      carCare: r[4].cast<CarCare>(),
+      events: r[5].cast<GuestEvent>(),
       today: today ?? DateTime.now(),
       days: days,
     );
@@ -125,4 +140,329 @@ class HomeExtras {
             {'away_from': null, 'away_until': null, 'away_checklist': {}},
       )
       .eq('id', homeId);
+
+  // ── Invitados ──────────────────────────────────────────────────────────
+
+  static String _d(DateTime d) => d.toIso8601String().split('T').first;
+
+  /// Las comidas con invitados de hoy en adelante (y la última semana).
+  Future<List<GuestEvent>> events(String homeId) async {
+    final since = DateTime.now().subtract(const Duration(days: 7));
+    final rows = await _client
+        .from('home_events')
+        .select()
+        .eq('home_id', homeId)
+        .gte('on_date', _d(since))
+        .order('on_date');
+    return [for (final r in rows as List) GuestEvent.fromMap(r)];
+  }
+
+  /// Guarda la comida, pone sus platos en el plan y, si es nueva, crea las
+  /// tareas [tasks] (clave → título) en Tareas. Si cambia de día, sus
+  /// tareas se mueven con ella.
+  Future<GuestEvent> saveEvent(
+    GuestEvent e, {
+    GuestEvent? before,
+    Map<String, String> tasks = const {},
+  }) async {
+    final uid = _client.auth.currentUser?.id;
+    var ev = e;
+    if (before == null && tasks.isNotEmpty && uid != null) {
+      final rows = await _client
+          .from('tasks')
+          .insert([
+            for (final t in tasks.entries)
+              HomeTask(
+                id: '',
+                homeId: e.homeId,
+                title: t.value,
+                points: 5,
+                effortPoints: 5,
+                dueDate: guestTaskDate(t.key, e.onDate),
+              ).toInsertMap(createdBy: uid),
+          ])
+          .select('id');
+      ev = ev.copyWith(taskIds: [for (final r in rows as List) '${r['id']}']);
+    }
+    if (before != null && before.onDate != e.onDate && e.taskIds.isNotEmpty) {
+      final shift = e.onDate.difference(before.onDate).inDays;
+      final rows = await _client
+          .from('tasks')
+          .select('id, due_date')
+          .inFilter('id', e.taskIds)
+          .eq('is_done', false);
+      for (final r in rows as List) {
+        final d = DateTime.tryParse('${r['due_date']}');
+        if (d == null) continue;
+        final n = _d(d.add(Duration(days: shift)));
+        await _client
+            .from('tasks')
+            .update({'due_date': n, 'next_due': n})
+            .eq('id', r['id']);
+      }
+    }
+    final Map<String, dynamic> row;
+    if (ev.id == null) {
+      row = await _client
+          .from('home_events')
+          .insert(ev.toMap())
+          .select()
+          .single();
+    } else {
+      row = await _client
+          .from('home_events')
+          .update(ev.toMap())
+          .eq('id', ev.id!)
+          .select()
+          .single();
+    }
+    final saved = GuestEvent.fromMap(row);
+    if (before != null) await _clearPlan(before);
+    await putInPlan(saved);
+    return saved;
+  }
+
+  /// Sus platos, en el plan de ese día y comida, para todos.
+  Future<void> putInPlan(GuestEvent e) async {
+    if (e.recipeIds.isEmpty) return;
+    await _clearSlot(e);
+    await _client.from('meal_plan_entries').insert([
+      for (var i = 0; i < e.recipeIds.length; i++)
+        {
+          'home_id': e.homeId,
+          'plan_date': _d(e.onDate),
+          'meal_type': e.mealType,
+          'recipe_id': e.recipeIds[i],
+          'servings': e.people,
+          'position': i,
+        },
+    ]);
+  }
+
+  Future<void> _clearSlot(GuestEvent e) => _client
+      .from('meal_plan_entries')
+      .delete()
+      .eq('home_id', e.homeId)
+      .eq('plan_date', _d(e.onDate))
+      .eq('meal_type', e.mealType);
+
+  Future<void> _clearPlan(GuestEvent e) async {
+    if (e.recipeIds.isEmpty) return;
+    await _client
+        .from('meal_plan_entries')
+        .delete()
+        .eq('home_id', e.homeId)
+        .eq('plan_date', _d(e.onDate))
+        .eq('meal_type', e.mealType)
+        .inFilter('recipe_id', e.recipeIds);
+  }
+
+  /// Tras rehacer el plan entre [from] y [to] (sin incluir), vuelve a poner
+  /// las comidas con invitados de esos días.
+  Future<void> refillPlan(String homeId, DateTime from, DateTime to) async {
+    if (!current.value.contains(HomeExtra.guests)) return;
+    final rows = await _client
+        .from('home_events')
+        .select()
+        .eq('home_id', homeId)
+        .gte('on_date', _d(from))
+        .lt('on_date', _d(to));
+    for (final r in rows as List) {
+      await putInPlan(GuestEvent.fromMap(r));
+    }
+  }
+
+  /// Anula la comida: quita sus platos del plan y sus tareas sin hacer.
+  Future<void> deleteEvent(GuestEvent e) async {
+    await _clearPlan(e);
+    if (e.taskIds.isNotEmpty) {
+      await _client
+          .from('tasks')
+          .delete()
+          .inFilter('id', e.taskIds)
+          .eq('is_done', false);
+    }
+    await _client.from('home_events').delete().eq('id', e.id!);
+  }
+
+  /// Manda a la lista lo que falta para sus platos, para [GuestEvent.people]
+  /// personas, quitando lo que hay en casa y lo que ya está en la lista.
+  /// Devuelve cuántos productos añadió.
+  Future<int> eventShopping(GuestEvent e) async {
+    if (e.recipeIds.isEmpty) return 0;
+    final ids = e.recipeIds.toSet().toList();
+    final r = await Future.wait<List<dynamic>>([
+      _client.from('recipe_ingredients').select().inFilter('recipe_id', ids),
+      _client.from('recipes').select('id, servings').inFilter('id', ids),
+      _client
+          .from('inventory_items')
+          .select('name, quantity, unit, is_staple')
+          .eq('home_id', e.homeId),
+      _client
+          .from('shopping_list_items')
+          .select('name')
+          .eq('home_id', e.homeId)
+          .eq('checked', false),
+    ]);
+    final byRecipe = <String, List<Ingredient>>{};
+    for (final m in r[0]) {
+      final map = Map<String, dynamic>.from(m as Map);
+      byRecipe
+          .putIfAbsent(map['recipe_id'] as String, () => [])
+          .add(Ingredient.fromMap(map));
+    }
+    final base = {
+      for (final m in r[1])
+        m['id'] as String: (m['servings'] as num?)?.toDouble(),
+    };
+    final ingredients = [
+      for (final id in e.recipeIds)
+        ...scaleIngredients(
+          byRecipe[id] ?? const [],
+          e.people.toDouble(),
+          base[id],
+        ),
+    ];
+    final pantry = [
+      for (final m in r[2])
+        PantryStock(
+          name: (m['name'] ?? '').toString(),
+          quantity: (m['quantity'] as num?)?.toDouble(),
+          unit: m['unit'] as String?,
+          isStaple: m['is_staple'] == true,
+        ),
+    ];
+    final inList = [for (final m in r[3]) '${m['name'] ?? ''}'];
+    final lines = shoppingLines(
+      planShoppingNeeds(ingredients, pantry),
+      modes: await CountPrefs(_client).load(e.homeId),
+    );
+    final add = [
+      for (final l in lines)
+        if (!inList.any((n) => pantryNameMatches(l.name, n)))
+          ShoppingListItem(
+            homeId: e.homeId,
+            name: l.name,
+            quantity: l.qty,
+            unit: l.unit,
+            category: defaultCategoryFor(l.name),
+          ),
+    ];
+    if (add.isEmpty) return 0;
+    await _client.from('shopping_list_items').insert([
+      for (final i in add) i.toInsertMap(),
+    ]);
+    return add.length;
+  }
+
+  // ── Plantas ────────────────────────────────────────────────────────────
+
+  Future<List<Plant>> plants(String homeId) async {
+    final rows = await _client
+        .from('plants')
+        .select()
+        .eq('home_id', homeId)
+        .order('created_at');
+    return [for (final r in rows as List) Plant.fromMap(r)];
+  }
+
+  /// Pone las tareas de riego y abono al día con las plantas: una por
+  /// ritmo, con el título que da [title]. Quita las que ya no hacen falta,
+  /// también las de [stale] (las de una planta recién borrada).
+  Future<void> syncPlantTasks(
+    String homeId,
+    String Function(PlantTaskGroup g) title, {
+    Set<String> stale = const {},
+  }) async {
+    final uid = _client.auth.currentUser?.id;
+    if (uid == null) return;
+    final list = await plants(homeId);
+    final before = {
+      ...stale,
+      for (final p in list) ...[?p.waterTaskId, ?p.feedTaskId],
+    };
+    final alive = <String>{};
+    if (before.isNotEmpty) {
+      final rows = await _client
+          .from('tasks')
+          .select('id')
+          .inFilter('id', before.toList());
+      alive.addAll([for (final r in rows as List) '${r['id']}']);
+    }
+    final used = <String>{};
+    final water = <String, String?>{}, feed = <String, String?>{};
+    for (final g in plantTaskGroups(list)) {
+      var id = g.taskId;
+      if (id != null && (!alive.contains(id) || used.contains(id))) id = null;
+      final fields = {
+        'title': title(g),
+        'recurrence': 'custom_interval',
+        'interval_count': g.every,
+        'interval_unit': 'day',
+      };
+      if (id == null) {
+        final row = await _client
+            .from('tasks')
+            .insert(
+              HomeTask(
+                id: '',
+                homeId: homeId,
+                title: title(g),
+                points: 5,
+                effortPoints: 5,
+                recurrence: 'custom_interval',
+                intervalCount: g.every,
+                intervalUnit: 'day',
+                dueDate: DateTime.now(),
+              ).toInsertMap(createdBy: uid),
+            )
+            .select('id')
+            .single();
+        id = '${row['id']}';
+      } else {
+        await _client.from('tasks').update(fields).eq('id', id);
+      }
+      used.add(id);
+      for (final p in g.plants) {
+        (g.action == 'water' ? water : feed)[p.id!] = id;
+      }
+    }
+    for (final p in list) {
+      if (p.waterTaskId == water[p.id] && p.feedTaskId == feed[p.id]) continue;
+      await _client
+          .from('plants')
+          .update({'water_task_id': water[p.id], 'feed_task_id': feed[p.id]})
+          .eq('id', p.id!);
+    }
+    final gone = alive.difference(used);
+    if (gone.isNotEmpty) {
+      await _client.from('tasks').delete().inFilter('id', gone.toList());
+    }
+  }
+
+  // ── Coche ──────────────────────────────────────────────────────────────
+
+  Future<List<Car>> cars(String homeId) async {
+    final rows = await _client
+        .from('cars')
+        .select()
+        .eq('home_id', homeId)
+        .order('created_at');
+    return [for (final r in rows as List) Car.fromMap(r)];
+  }
+
+  Future<List<CarCare>> carCare(String homeId) async {
+    final rows = await _client
+        .from('car_care')
+        .select()
+        .eq('home_id', homeId)
+        .order('created_at');
+    return [for (final r in rows as List) CarCare.fromMap(r)];
+  }
+
+  Future<void> markCarCareDone(CarCare c, DateTime on) =>
+      _client.from('car_care').update(c.doneOn(on).toMap()).eq('id', c.id!);
+
+  Future<void> undoCarCare(CarCare before) =>
+      _client.from('car_care').update(before.toMap()).eq('id', before.id!);
 }

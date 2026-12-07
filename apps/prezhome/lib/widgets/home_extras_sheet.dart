@@ -11,20 +11,38 @@ import '../utils/friendly_error.dart';
 String? homeExtraImage(HomeExtra e) => switch (e) {
   HomeExtra.pets => 'assets/images/est_mascotas.png',
   HomeExtra.bills => 'assets/images/est_pagos.png',
-  // Aún sin dibujo propio: icono de maleta.
-  HomeExtra.trips => null,
+  HomeExtra.guests => 'assets/images/cat_cena.png',
+  HomeExtra.plants => 'assets/images/est_exterior.png',
+  // Aún sin dibujo propio: su icono.
+  HomeExtra.trips || HomeExtra.car => null,
+};
+
+/// Icono cuando el apartado no tiene dibujo.
+IconData homeExtraIcon(HomeExtra e) => switch (e) {
+  HomeExtra.pets => Icons.pets_outlined,
+  HomeExtra.bills => Icons.receipt_long_outlined,
+  HomeExtra.trips => Icons.luggage_outlined,
+  HomeExtra.guests => Icons.groups_outlined,
+  HomeExtra.plants => Icons.local_florist_outlined,
+  HomeExtra.car => Icons.directions_car_outlined,
 };
 
 String homeExtraTitle(BuildContext context, HomeExtra e) => switch (e) {
   HomeExtra.pets => context.l.xtPets,
   HomeExtra.bills => context.l.xtBills,
   HomeExtra.trips => context.l.xtTrips,
+  HomeExtra.guests => context.l.xtGuests,
+  HomeExtra.plants => context.l.xtPlants,
+  HomeExtra.car => context.l.xtCar,
 };
 
 String homeExtraSub(BuildContext context, HomeExtra e) => switch (e) {
   HomeExtra.pets => context.l.xtPetsSub,
   HomeExtra.bills => context.l.xtBillsSub,
   HomeExtra.trips => context.l.xtTripsSub,
+  HomeExtra.guests => context.l.xtGuestsSub,
+  HomeExtra.plants => context.l.xtPlantsSub,
+  HomeExtra.car => context.l.xtCarSub,
 };
 
 /// «¿Qué más hay en tu casa?»: enciende o apaga los apartados opcionales.
@@ -82,7 +100,7 @@ class _ExtrasSheet extends StatelessWidget {
                     child: switch (homeExtraImage(e)) {
                       final img? => Image.asset(img, width: 48, height: 48),
                       null => Icon(
-                        Icons.luggage_outlined,
+                        homeExtraIcon(e),
                         size: 30,
                         color: AppColors.terracotta,
                       ),
