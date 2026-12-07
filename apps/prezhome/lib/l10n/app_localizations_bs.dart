@@ -7482,6 +7482,59 @@ class AppLocalizationsBs extends AppLocalizations {
   String get onbSumNoStores => 'Nije odabran supermarket';
 
   @override
+  String get fsTitle => 'Prvi koraci';
+
+  @override
+  String get fsSubtitle => 'Taman toliko da ti aplikacija pomaže od danas.';
+
+  @override
+  String fsProgress(int done, int total) {
+    return '$done od $total';
+  }
+
+  @override
+  String get fsHide => 'Sakrij';
+
+  @override
+  String get fsPlan => 'Pogledaj sedmicu obroka';
+
+  @override
+  String get fsPlanSub => 'Promijeni ono što ti se ne jede.';
+
+  @override
+  String get fsList => 'Pregledaj listu za kupovinu';
+
+  @override
+  String get fsListSub => 'Pravi se iz plana. Ukloni ono što već imaš.';
+
+  @override
+  String get fsPantry => 'Pogledaj šta imaš kod kuće';
+
+  @override
+  String get fsPantrySub => 'Zapiši šta imaš da ne kupuješ dvaput.';
+
+  @override
+  String get fsInvite => 'Pozovi ukućane';
+
+  @override
+  String get fsInviteSub => 'Dijelit ćete plan, listu i zadatke.';
+
+  @override
+  String get hintComidas =>
+      'Ovo je tvoja sedmica. Dodirni obrok da ga promijeniš ili vidiš recept.';
+
+  @override
+  String get hintCompra =>
+      'Ono što označiš ide u korpu. Kod kuće dodirni „Spremi kod kuće“ i prelazi u Kod kuće.';
+
+  @override
+  String get hintTareas =>
+      'Dodirni zadatak da ga označiš urađenim. Oni koji se ponavljaju vraćaju se sami.';
+
+  @override
+  String get hintOk => 'Razumijem';
+
+  @override
   String get pqTitle => 'Mališani';
 
   @override

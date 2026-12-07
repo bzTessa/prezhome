@@ -4786,6 +4786,32 @@
   "onbSumBasicKitchen": "Fuego y olla",
   "onbSumFoodSub": "Lo que no se come en casa",
   "onbSumNoStores": "Sin súper elegido",
+  "fsTitle": "Primeros pasos",
+  "fsSubtitle": "Lo justo para que la app te sirva desde hoy.",
+  "fsProgress": "{done} de {total}",
+  "@fsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "fsHide": "Ocultar",
+  "fsPlan": "Mira tu semana de comidas",
+  "fsPlanSub": "Cambia lo que no te apetezca.",
+  "fsList": "Repasa la lista de la compra",
+  "fsListSub": "Sale sola del plan. Quita lo que ya tengas.",
+  "fsPantry": "Mira qué tienes en casa",
+  "fsPantrySub": "Apunta lo que hay y no lo comprarás dos veces.",
+  "fsInvite": "Invita a quien vive contigo",
+  "fsInviteSub": "Compartiréis plan, lista y tareas.",
+  "hintComidas": "Aquí está tu semana. Toca una comida para cambiarla o ver la receta.",
+  "hintCompra": "Lo que tachas va al carrito. Al volver, «Guardar en casa» y pasa a En casa.",
+  "hintTareas": "Toca una tarea para marcarla hecha. Las que se repiten vuelven solas.",
+  "hintOk": "Entendido",
   "pqTitle": "Peques",
   "pqAgeTitle": "Ojo a su edad",
   "pqDoctor": "Guía general basada en la AEP y la AESAN. Ante cualquier duda, pregunta a su pediatra.",

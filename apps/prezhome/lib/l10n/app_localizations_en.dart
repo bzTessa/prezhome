@@ -7549,6 +7549,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbSumNoStores => 'No supermarket chosen';
 
   @override
+  String get fsTitle => 'First steps';
+
+  @override
+  String get fsSubtitle => 'Just enough to make the app useful from today.';
+
+  @override
+  String fsProgress(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get fsHide => 'Hide';
+
+  @override
+  String get fsPlan => 'Look at your week of meals';
+
+  @override
+  String get fsPlanSub => 'Swap anything you don\'t fancy.';
+
+  @override
+  String get fsList => 'Check the shopping list';
+
+  @override
+  String get fsListSub =>
+      'It comes from the plan. Remove what you already have.';
+
+  @override
+  String get fsPantry => 'See what you have at home';
+
+  @override
+  String get fsPantrySub => 'Note what\'s there so you don\'t buy it twice.';
+
+  @override
+  String get fsInvite => 'Invite the people you live with';
+
+  @override
+  String get fsInviteSub => 'You\'ll share the plan, list and chores.';
+
+  @override
+  String get hintComidas =>
+      'Here\'s your week. Tap a meal to swap it or see the recipe.';
+
+  @override
+  String get hintCompra =>
+      'What you tick goes to the cart. Back home, tap \"Save at home\" to move it to At home.';
+
+  @override
+  String get hintTareas =>
+      'Tap a chore to mark it done. Repeating ones come back on their own.';
+
+  @override
+  String get hintOk => 'Got it';
+
+  @override
   String get pqTitle => 'Little ones';
 
   @override

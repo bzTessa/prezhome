@@ -29,6 +29,7 @@ import '../models/meal_plan_entry.dart';
 import '../models/recipe.dart';
 import '../models/nutrition_profile.dart';
 import '../models/task.dart';
+import '../services/first_steps.dart';
 import '../services/home_people.dart';
 import '../services/home_food_restrictions.dart';
 import '../services/home_screen_widget.dart';
@@ -54,6 +55,7 @@ import '../widgets/miau_character.dart';
 import '../widgets/plan/plan_parts.dart';
 import '../widgets/recipe_image.dart';
 import '../widgets/cat_glow.dart';
+import '../widgets/home/first_steps_card.dart';
 import '../widgets/home/warm_today.dart';
 import '../widgets/home/not_cooking_sheet.dart';
 import '../services/not_cooking.dart';
@@ -1022,6 +1024,7 @@ class HomeTabState extends State<HomeTab> {
               if (!_loaded)
                 const HomeSkeleton()
               else ...[
+                FirstStepsCard(onOpen: _openFirstStep),
                 if (warmMeal != null) ...[
                   StaggeredEntrance(index: 1, child: _warmMealHero(warmMeal)),
                   const SizedBox(height: AppSpacing.md),
@@ -1658,6 +1661,13 @@ class HomeTabState extends State<HomeTab> {
       ),
     );
   }
+
+  void _openFirstStep(FirstStep step) => switch (step) {
+    FirstStep.plan => widget.onNavigateToPlan?.call(),
+    FirstStep.list => widget.onNavigateToShopping?.call(),
+    FirstStep.pantry => widget.onNavigateToDespensa?.call(),
+    FirstStep.invite => _openHousehold(),
+  };
 
   Future<void> _openHousehold() async {
     await Navigator.of(

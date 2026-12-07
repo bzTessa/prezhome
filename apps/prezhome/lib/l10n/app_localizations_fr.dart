@@ -7602,6 +7602,61 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onbSumNoStores => 'Aucun supermarché choisi';
 
   @override
+  String get fsTitle => 'Premiers pas';
+
+  @override
+  String get fsSubtitle =>
+      'Juste ce qu\'il faut pour que l\'app vous serve dès aujourd\'hui.';
+
+  @override
+  String fsProgress(int done, int total) {
+    return '$done sur $total';
+  }
+
+  @override
+  String get fsHide => 'Masquer';
+
+  @override
+  String get fsPlan => 'Regardez votre semaine de repas';
+
+  @override
+  String get fsPlanSub => 'Changez ce qui ne vous tente pas.';
+
+  @override
+  String get fsList => 'Vérifiez la liste de courses';
+
+  @override
+  String get fsListSub => 'Elle vient du menu. Retirez ce que vous avez déjà.';
+
+  @override
+  String get fsPantry => 'Voyez ce que vous avez à la maison';
+
+  @override
+  String get fsPantrySub =>
+      'Notez ce qu\'il y a pour ne pas l\'acheter deux fois.';
+
+  @override
+  String get fsInvite => 'Invitez ceux qui vivent avec vous';
+
+  @override
+  String get fsInviteSub => 'Vous partagerez menu, liste et tâches.';
+
+  @override
+  String get hintComidas =>
+      'Voici votre semaine. Touchez un repas pour le changer ou voir la recette.';
+
+  @override
+  String get hintCompra =>
+      'Ce que vous cochez va au panier. De retour, « Ranger à la maison » et c\'est dans À la maison.';
+
+  @override
+  String get hintTareas =>
+      'Touchez une tâche pour la cocher. Celles qui se répètent reviennent seules.';
+
+  @override
+  String get hintOk => 'Compris';
+
+  @override
   String get pqTitle => 'Petits';
 
   @override

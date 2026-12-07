@@ -7577,6 +7577,60 @@ class AppLocalizationsCa extends AppLocalizations {
   String get onbSumNoStores => 'Cap súper triat';
 
   @override
+  String get fsTitle => 'Primers passos';
+
+  @override
+  String get fsSubtitle => 'El just perquè l\'app et serveixi des d\'avui.';
+
+  @override
+  String fsProgress(int done, int total) {
+    return '$done de $total';
+  }
+
+  @override
+  String get fsHide => 'Amagar';
+
+  @override
+  String get fsPlan => 'Mira la teva setmana d\'àpats';
+
+  @override
+  String get fsPlanSub => 'Canvia el que no et vingui de gust.';
+
+  @override
+  String get fsList => 'Repassa la llista de la compra';
+
+  @override
+  String get fsListSub => 'Surt sola del pla. Treu el que ja tinguis.';
+
+  @override
+  String get fsPantry => 'Mira què tens a casa';
+
+  @override
+  String get fsPantrySub =>
+      'Apunta el que hi ha i no ho compraràs dues vegades.';
+
+  @override
+  String get fsInvite => 'Convida qui viu amb tu';
+
+  @override
+  String get fsInviteSub => 'Compartireu pla, llista i tasques.';
+
+  @override
+  String get hintComidas =>
+      'Aquí tens la setmana. Toca un àpat per canviar-lo o veure la recepta.';
+
+  @override
+  String get hintCompra =>
+      'El que ratlles va al carro. En tornar, «Desa a casa» i passa a A casa.';
+
+  @override
+  String get hintTareas =>
+      'Toca una tasca per marcar-la feta. Les que es repeteixen tornen soles.';
+
+  @override
+  String get hintOk => 'Entesos';
+
+  @override
   String get pqTitle => 'Petits';
 
   @override
