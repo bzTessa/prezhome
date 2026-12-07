@@ -368,16 +368,6 @@ class _PersonSheetState extends State<PersonSheet> {
                       ? context.l.onbYourName
                       : context.l.onbPersonName,
                   counterText: '',
-                  filled: true,
-                  fillColor: AppColors.card,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(color: AppColors.cardEdge),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(color: AppColors.cardEdge),
-                  ),
                 ),
               ),
               const SizedBox(height: 18),
