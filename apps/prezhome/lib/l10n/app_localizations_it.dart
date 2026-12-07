@@ -7747,4 +7747,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pqOpen => 'Apri Piccoli';
+
+  @override
+  String get stDrawings => 'Disegni nelle schermate di ogni giorno';
+
+  @override
+  String get stDrawingsSub =>
+      'Oggi, Spesa e la barra in basso con disegni. Senza, più sobria.';
+
+  @override
+  String homeDayRing(int done, int total) {
+    return 'Oggi hai fatto $done attività su $total';
+  }
+
+  @override
+  String get homeDayRingToday => 'oggi';
 }

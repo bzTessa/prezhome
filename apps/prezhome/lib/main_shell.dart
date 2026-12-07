@@ -574,7 +574,7 @@ class MainShellState extends State<MainShell> {
           selectedIcon: t.selectedIcon,
           label: context.l.tabLabel(t.id.name),
           // Cocina cálida: iconos con el trazo a mano de las ilustraciones.
-          iconBuilder: AppColors.warm
+          iconBuilder: AppColors.warm && !AppColors.sober
               ? (color, size, selected) => HandDrawnTabIcon(
                   tab: _drawnTab(t.id),
                   color: color,

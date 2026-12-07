@@ -592,7 +592,10 @@ class ShoppingAisleHeader extends StatelessWidget {
           ),
           child: Row(
             children: [
-              if (AppColors.warm && !complete && aisleImage(title) != null) ...[
+              if (AppColors.warm &&
+                  !AppColors.sober &&
+                  !complete &&
+                  aisleImage(title) != null) ...[
                 ExcludeSemantics(
                   child: SizedBox.square(
                     dimension: 36,

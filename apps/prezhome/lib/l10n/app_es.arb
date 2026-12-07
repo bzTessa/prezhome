@@ -4873,5 +4873,19 @@
       }
     }
   },
-  "pqOpen": "Abrir Peques"
+  "pqOpen": "Abrir Peques",
+  "stDrawings": "Dibujos en el día a día",
+  "stDrawingsSub": "Hoy, Compra y la barra de abajo con dibujos. Sin ellos, más sobria.",
+  "homeDayRing": "Hoy llevas {done} de {total} tareas",
+  "@homeDayRing": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDayRingToday": "hoy"
 }

@@ -7750,4 +7750,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get pqOpen => 'Abrir Pequenos';
+
+  @override
+  String get stDrawings => 'Desenhos no dia a dia';
+
+  @override
+  String get stDrawingsSub =>
+      'Hoje, Compras e a barra de baixo com desenhos. Sem eles, mais sóbria.';
+
+  @override
+  String homeDayRing(int done, int total) {
+    return 'Hoje fizeste $done de $total tarefas';
+  }
+
+  @override
+  String get homeDayRingToday => 'hoje';
 }
