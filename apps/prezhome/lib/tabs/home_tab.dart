@@ -73,6 +73,12 @@ import '../utils/pantry_ideas.dart' show formatEuros, pantryNamesForIdeas;
 import '../utils/recipe_browse.dart' show readyToCook;
 import '../utils/ticket_date.dart';
 import '../l10n/l10n.dart';
+import '../bills_screen.dart';
+import '../models/home_extras.dart';
+import '../pets_screen.dart';
+import '../services/home_extras.dart';
+import '../utils/quick_capture.dart' show CaptureTarget;
+import '../widgets/quick_capture_sheet.dart' show saveCapture;
 
 /// Pestaña de Inicio: dashboard con el resumen del día del hogar (comidas de
 /// hoy, calorías, tareas y gasto). El plan semanal/mensual vive ahora en la
@@ -120,6 +126,11 @@ class HomeTabState extends State<HomeTab> {
   /// Bebés y niños de casa (sin cuenta): con alguno sale la fila «Peques».
   List<HomePerson> _kids = const [];
   String? _kidsHomeId;
+
+  /// Lo que toca esta semana de los apartados de la casa (mascotas,
+  /// facturas…), solo si el hogar los tiene encendidos.
+  List<HouseDue> _house = const [];
+  String? _houseHomeId;
 
   // Resumen de tareas pendientes del hogar (is_done == false).
   List<HomeTask> _pendingTasks = [];
@@ -261,6 +272,7 @@ class HomeTabState extends State<HomeTab> {
       _loadPendingShopping(),
       _loadWeekSummary(),
       _loadThawPending(),
+      _loadHouse(),
     ]);
     if (mounted && !_loaded) setState(() => _loaded = true);
   }
@@ -1034,6 +1046,13 @@ class HomeTabState extends State<HomeTab> {
                   StaggeredEntrance(index: 1, child: _warmTiles()),
                   const SizedBox(height: AppSpacing.md),
                 ],
+                if (_house.isNotEmpty && !warm) ...[
+                  StaggeredEntrance(
+                    index: 1,
+                    child: WarmTiles(tiles: [_houseTile()]),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                ],
                 if (_week != null) ...[
                   StaggeredEntrance(
                     index: 1,
@@ -1314,6 +1333,7 @@ class HomeTabState extends State<HomeTab> {
             tone: WarmTileTone.peach,
             onTap: _openPeques,
           ),
+        if (_house.isNotEmpty) _houseTile(),
         WarmTileData(
           label: context.l.homeTomorrow,
           value: tomorrow?.title ?? context.l.warmNothingPlanned,
@@ -1812,6 +1832,174 @@ class HomeTabState extends State<HomeTab> {
     if (!mounted) return;
     if (pick == 'home') await _openHousehold();
     if (pick == 'settings') await _openSettings();
+  }
+
+  Future<void> _loadHouse() async {
+    try {
+      final homeId = (await _profile())?['home_id'] as String?;
+      if (homeId == null) return;
+      final due = await HomeExtras(_client).due(homeId);
+      if (!mounted) return;
+      setState(() {
+        _house = due;
+        _houseHomeId = homeId;
+      });
+    } catch (e) {
+      debugPrint('HomeTab._loadHouse error: $e');
+    }
+  }
+
+  String _houseText(HouseDue d) {
+    final l = context.l;
+    return switch (d.kind) {
+      'care' => '${d.title} · ${d.pet!.name}',
+      'food' => l.xtFoodLow(d.pet!.name),
+      _ => [
+        l.billKind(d.bill!.kind),
+        if ((d.bill!.company ?? '').isNotEmpty) d.bill!.company!,
+      ].join(' · '),
+    };
+  }
+
+  String _houseWhen(HouseDue d) => d.kind == 'renewal'
+      ? context.l.billRenews(shortDate(context, d.on))
+      : d.kind == 'food'
+      ? context.l.petFoodRunsOut(shortDate(context, d.on))
+      : dueLabel(context, d.on);
+
+  WarmTileData _houseTile() {
+    final first = _house.first;
+    final late = _house.any((d) => d.overdue(DateTime.now()));
+    return WarmTileData(
+      label: context.l.xtTodayLabel,
+      value: _houseText(first),
+      sub: [
+        _houseWhen(first),
+        if (_house.length > 1) context.l.xtTodayMore(_house.length - 1),
+      ].join(' · '),
+      number: false,
+      icon: first.kind == 'renewal'
+          ? Icons.receipt_long_outlined
+          : Icons.pets_rounded,
+      image: first.kind == 'renewal'
+          ? 'assets/images/est_pagos.png'
+          : 'assets/images/est_mascotas.png',
+      tone: late ? WarmTileTone.terracotta : WarmTileTone.peach,
+      onTap: _openHouse,
+    );
+  }
+
+  Future<void> _openHouseScreen(HouseDue d) async {
+    final homeId = _houseHomeId;
+    if (homeId == null) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => d.kind == 'renewal'
+            ? BillsScreen(homeId: homeId)
+            : PetsScreen(homeId: homeId),
+      ),
+    );
+    if (mounted) await _loadHouse();
+  }
+
+  /// Con una sola cosa, abre su pantalla; con varias, la lista con su
+  /// acción de un toque ("Hecho", "A la compra").
+  Future<void> _openHouse() async {
+    if (_house.length == 1) return _openHouseScreen(_house.first);
+    final homeId = _houseHomeId;
+    if (homeId == null) return;
+    final svc = HomeExtras(_client);
+    await showModalBottomSheet<void>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) {
+          final l = ctx.l;
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(8, 4, 8, 16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                    child: Text(
+                      l.xtTodayLabel,
+                      style: AppTextStyles.sheetTitle,
+                    ),
+                  ),
+                  for (final d in _house)
+                    ListTile(
+                      leading: Icon(
+                        d.kind == 'renewal'
+                            ? billIcon(d.bill!.kind)
+                            : d.kind == 'food'
+                            ? Icons.rice_bowl_outlined
+                            : petIcon(d.pet!.kind),
+                        color: d.overdue(DateTime.now())
+                            ? AppColors.expired
+                            : AppColors.inkMuted,
+                      ),
+                      title: Text(
+                        _houseText(d),
+                        style: AppTextStyles.titleSmall,
+                      ),
+                      subtitle: Text(
+                        _houseWhen(d),
+                        style: AppTextStyles.labelMuted,
+                      ),
+                      trailing: switch (d.kind) {
+                        'care' => TextButton(
+                          onPressed: () async {
+                            HapticFeedback.mediumImpact();
+                            await svc.markCareDone(d.care!, DateTime.now());
+                            await _loadHouse();
+                            setSheet(() {});
+                            if (ctx.mounted && _house.isEmpty) {
+                              Navigator.pop(ctx);
+                            }
+                          },
+                          child: Text(l.careDone),
+                        ),
+                        'food' => TextButton(
+                          onPressed: () async {
+                            final user = _client.auth.currentUser;
+                            if (user == null) return;
+                            HapticFeedback.lightImpact();
+                            await saveCapture(
+                              _client,
+                              target: CaptureTarget.shopping,
+                              items: [d.title],
+                              homeId: homeId,
+                              userId: user.id,
+                            );
+                            await svc.foodBought(d.pet!, DateTime.now());
+                            await _loadHouse();
+                            unawaited(_loadPendingShopping());
+                            setSheet(() {});
+                            if (ctx.mounted && _house.isEmpty) {
+                              Navigator.pop(ctx);
+                            }
+                          },
+                          child: Text(l.petToShopping),
+                        ),
+                        _ => const Icon(Icons.chevron_right_rounded),
+                      },
+                      onTap: () {
+                        Navigator.pop(ctx);
+                        _openHouseScreen(d);
+                      },
+                    ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+    if (mounted) await _loadHouse();
   }
 
   void _openPeques() {
