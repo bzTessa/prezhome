@@ -34,7 +34,7 @@ class AppLocalizationsBs extends AppLocalizations {
       'comidas': 'Obroci',
       'compra': 'Kupovina',
       'despensa': 'Ostava',
-      'tareas': 'Zadaci',
+      'tareas': 'Dom',
       'other': '',
     });
     return '$_temp0';
@@ -6979,7 +6979,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get hhSecHouse => 'Kuća';
 
   @override
-  String get hhSecNumbers => 'Vaši brojevi';
+  String get hhSecNumbers => 'Novac i brojevi';
 
   @override
   String get hhSecPrices => 'Cijene';
@@ -7607,11 +7607,11 @@ class AppLocalizationsBs extends AppLocalizations {
       'Šta imaš, po zonama, i kad ističe, da ne kupuješ dvaput.';
 
   @override
-  String get tourTareasTitle => 'Zadaci';
+  String get tourTareasTitle => 'Dom';
 
   @override
   String get tourTareasBody =>
-      'Podjela kućnih poslova. Oni koji se ponavljaju vraćaju se sami.';
+      'Zadaci i sve o domu: ljubimci, računi, biljke ili auto. Ono što se ponavlja vraća se samo.';
 
   @override
   String get tourMasTitle => 'Dugme +';
@@ -9077,4 +9077,86 @@ class AppLocalizationsBs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get medPhotoCamera => 'Foto de la caja';
+
+  @override
+  String get medPhotoCameraSub => 'Lee el nombre, lo que trae y la caducidad';
+
+  @override
+  String get medPhotoGallery => 'Elegir una foto';
+
+  @override
+  String get medWriteIt => 'Escribirlo';
+
+  @override
+  String get medPhotoNone => 'No se lee ningún medicamento en la foto';
+
+  @override
+  String get medPhotoReading => 'Leyendo la caja…';
+
+  @override
+  String medPhotoSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guardados en el botiquín',
+      one: '1 guardado en el botiquín',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoReview => 'Revisa lo que se lee';
+
+  @override
+  String get medPhotoReviewSub =>
+      'Toca uno para corregirlo antes de guardarlo.';
+
+  @override
+  String medPhotoSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Guardar $count',
+      one: 'Guardar 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoAdds => 'Ya lo tienes: se suma';
+
+  @override
+  String medPhotoBox(String n) {
+    return 'Trae $n';
+  }
+
+  @override
+  String get medPhotoNoDate => 'Sin fecha: mírala en la caja';
+
+  @override
+  String get homeNumbersTitle => 'Tvoji brojevi';
+
+  @override
+  String get homeNumbersSub => 'Sedmica doma, kalorije i potrošnja';
+
+  @override
+  String get shopSyncPlan => 'Ažuriraj prema planu';
+
+  @override
+  String get casaAddMore => 'Dodaj još';
+
+  @override
+  String get casaYourHome => 'Tvoj dom';
+
+  @override
+  String get planChipAi => 'Uz AI';
+
+  @override
+  String get planChipMonth => 'Mjesec';
+
+  @override
+  String get planChipSaved => 'Moje sedmice';
 }

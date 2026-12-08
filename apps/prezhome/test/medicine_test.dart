@@ -176,4 +176,74 @@ void main() {
       expect(guessForm('Colirio'), 'drops');
     });
   });
+
+  group('foto de la caja', () {
+    test('caducidad de la caja: fin de mes, varios formatos', () {
+      expect(parseBoxExpiry('2027-03'), DateTime(2027, 3, 31));
+      expect(parseBoxExpiry('03/2027'), DateTime(2027, 3, 31));
+      expect(parseBoxExpiry('02/28'), DateTime(2028, 2, 29));
+      expect(parseBoxExpiry('2027-11-15'), DateTime(2027, 11, 30));
+      expect(parseBoxExpiry(''), isNull);
+      expect(parseBoxExpiry('13/2027'), isNull);
+      expect(parseBoxExpiry('LOT 4521'), isNull);
+    });
+
+    test('lo leído pasa a medicamentos para revisar', () {
+      final meds = medicinesFromPhoto(
+        {
+          'items': [
+            {
+              'name': 'Ibuprofeno 600 mg',
+              'form': 'pills',
+              'units_per_box': 40,
+              'expires': '2028-05',
+            },
+            {'name': 'Dalsy', 'form': 'jarabe', 'units_per_box': 0},
+            {'name': '  '},
+            'basura',
+          ],
+        },
+        homeId: 'h',
+        guess: guessForm,
+      );
+      expect(meds.length, 2);
+      expect(meds[0].unitsLeft, 40);
+      expect(meds[0].packUnits, 40);
+      expect(meds[0].expiresOn, DateTime(2028, 5, 31));
+      expect(meds[1].form, 'pills');
+      expect(meds[1].unitsLeft, isNull);
+      expect(
+        medicinesFromPhoto({'items': null}, homeId: 'h', guess: guessForm),
+        isEmpty,
+      );
+    });
+
+    test(
+      'una caja más de lo que ya hay: suma y se queda con la fecha cercana',
+      () {
+        final have = med(
+          'Ibuprofeno',
+          left: 5,
+          low: 4,
+          expires: DateTime(2027, 1, 31),
+        );
+        final box = med(
+          'Ibuprofeno',
+          left: 40,
+          pack: 40,
+          expires: DateTime(2029, 1, 31),
+        );
+        final m = mergeBox(have, box);
+        expect(m.id, have.id);
+        expect(m.unitsLeft, 45);
+        expect(m.packUnits, 40);
+        expect(m.lowAt, 4);
+        expect(m.expiresOn, DateTime(2027, 1, 31));
+        expect(
+          mergeBox(med('a'), med('a', expires: DateTime(2028))).expiresOn,
+          DateTime(2028),
+        );
+      },
+    );
+  });
 }

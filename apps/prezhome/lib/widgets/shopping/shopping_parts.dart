@@ -212,8 +212,12 @@ class ShoppingSummaryHeader extends StatelessWidget {
         Row(
           children: [
             _HeaderActionChip(
-              icon: Icons.event_note_rounded,
-              label: context.l.shopFromPlanAction,
+              // La lista ya se rellena sola al hacer el plan: con productos,
+              // el botón solo la pone al día si el plan ha cambiado.
+              icon: total > 0 ? Icons.sync_rounded : Icons.event_note_rounded,
+              label: total > 0
+                  ? context.l.shopSyncPlan
+                  : context.l.shopFromPlanAction,
               loading: generating,
               onTap: generating ? null : onGenerate,
             ),

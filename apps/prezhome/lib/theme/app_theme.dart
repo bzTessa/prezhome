@@ -173,7 +173,9 @@ class AppColors {
       ? const Color(0xFF363029)
       : _w
       ? const Color(0xFFE3D6C3)
-      : const Color(0xFFE2D9CA); // borde visible: la tarjeta se recorta del fondo
+      : const Color(
+          0xFFE2D9CA,
+        ); // borde visible: la tarjeta se recorta del fondo
 
   /// Sombra cálida y difusa de las tarjetas.
   static Color get cardShadow =>

@@ -20,11 +20,11 @@ void main() {
       expect(compra, lessThan(ids.length));
     });
 
-    test('en modo Esencial (sin tareas) no sale la pestaña Tareas', () {
+    test('en modo Esencial (sin tareas) Casa sigue con lo de la casa', () {
       final ids = computeVisibleTabIds(
         UsageMode.essential.applyTo(DashboardPrefs.defaults()),
       );
-      expect(ids, [TabId.inicio, TabId.comidas, TabId.compra]);
+      expect(ids, [TabId.inicio, TabId.comidas, TabId.compra, TabId.tareas]);
     });
 
     test('Hoy no enseña calorías ni tareas si el modo las apaga', () {

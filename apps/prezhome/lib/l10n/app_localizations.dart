@@ -140,7 +140,7 @@ abstract class AppLocalizations {
   /// Pestaña de la barra inferior
   ///
   /// In es, this message translates to:
-  /// **'{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Tareas} other{}}'**
+  /// **'{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Casa} other{}}'**
   String tabLabel(String tab);
 
   /// No description provided for @country.
@@ -6440,7 +6440,7 @@ abstract class AppLocalizations {
   /// No description provided for @planFeature.
   ///
   /// In es, this message translates to:
-  /// **'{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Fotos del plato y la nevera} other{Recetas desde un enlace}}'**
+  /// **'{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Fotos del plato, la nevera y el botiquín} other{Recetas desde un enlace}}'**
   String planFeature(String id);
 
   /// No description provided for @puPlanName.
@@ -10842,7 +10842,7 @@ abstract class AppLocalizations {
   /// No description provided for @hhSecNumbers.
   ///
   /// In es, this message translates to:
-  /// **'Vuestros números'**
+  /// **'Dinero y números'**
   String get hhSecNumbers;
 
   /// No description provided for @hhSecPrices.
@@ -11754,13 +11754,13 @@ abstract class AppLocalizations {
   /// No description provided for @tourTareasTitle.
   ///
   /// In es, this message translates to:
-  /// **'Tareas'**
+  /// **'Casa'**
   String get tourTareasTitle;
 
   /// No description provided for @tourTareasBody.
   ///
   /// In es, this message translates to:
-  /// **'El reparto de la casa. Las que se repiten vuelven solas.'**
+  /// **'Las tareas y todo lo de casa: mascotas, facturas, plantas o el coche. Lo que se repite vuelve solo.'**
   String get tourTareasBody;
 
   /// No description provided for @tourMasTitle.
@@ -13682,6 +13682,132 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{1 cosa de farmacia, al botiquín} other{{count} cosas de farmacia, al botiquín}}'**
   String medToCabinet(int count);
+
+  /// No description provided for @medPhotoCamera.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto de la caja'**
+  String get medPhotoCamera;
+
+  /// No description provided for @medPhotoCameraSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lee el nombre, lo que trae y la caducidad'**
+  String get medPhotoCameraSub;
+
+  /// No description provided for @medPhotoGallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir una foto'**
+  String get medPhotoGallery;
+
+  /// No description provided for @medWriteIt.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribirlo'**
+  String get medWriteIt;
+
+  /// No description provided for @medPhotoNone.
+  ///
+  /// In es, this message translates to:
+  /// **'No se lee ningún medicamento en la foto'**
+  String get medPhotoNone;
+
+  /// No description provided for @medPhotoReading.
+  ///
+  /// In es, this message translates to:
+  /// **'Leyendo la caja…'**
+  String get medPhotoReading;
+
+  /// No description provided for @medPhotoSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 guardado en el botiquín} other{{count} guardados en el botiquín}}'**
+  String medPhotoSaved(int count);
+
+  /// No description provided for @medPhotoReview.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa lo que se lee'**
+  String get medPhotoReview;
+
+  /// No description provided for @medPhotoReviewSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca uno para corregirlo antes de guardarlo.'**
+  String get medPhotoReviewSub;
+
+  /// No description provided for @medPhotoSave.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Guardar 1} other{Guardar {count}}}'**
+  String medPhotoSave(int count);
+
+  /// No description provided for @medPhotoAdds.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo tienes: se suma'**
+  String get medPhotoAdds;
+
+  /// No description provided for @medPhotoBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Trae {n}'**
+  String medPhotoBox(String n);
+
+  /// No description provided for @medPhotoNoDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha: mírala en la caja'**
+  String get medPhotoNoDate;
+
+  /// Hoy: fila plegada con racha, calorías y gasto
+  ///
+  /// In es, this message translates to:
+  /// **'Tus números'**
+  String get homeNumbersTitle;
+
+  /// No description provided for @homeNumbersSub.
+  ///
+  /// In es, this message translates to:
+  /// **'La semana de la casa, calorías y gasto'**
+  String get homeNumbersSub;
+
+  /// No description provided for @shopSyncPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar con el plan'**
+  String get shopSyncPlan;
+
+  /// No description provided for @casaAddMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir más'**
+  String get casaAddMore;
+
+  /// No description provided for @casaYourHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu casa'**
+  String get casaYourHome;
+
+  /// No description provided for @planChipAi.
+  ///
+  /// In es, this message translates to:
+  /// **'Con IA'**
+  String get planChipAi;
+
+  /// No description provided for @planChipMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes'**
+  String get planChipMonth;
+
+  /// No description provided for @planChipSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis semanas'**
+  String get planChipSaved;
 }
 
 class _AppLocalizationsDelegate

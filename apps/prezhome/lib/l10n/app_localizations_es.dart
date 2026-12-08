@@ -34,7 +34,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'comidas': 'Comida',
       'compra': 'Compra',
       'despensa': 'Despensa',
-      'tareas': 'Tareas',
+      'tareas': 'Casa',
       'other': '',
     });
     return '$_temp0';
@@ -4107,7 +4107,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(id, {
       'scan_ticket': 'Escanear tickets',
       'recipes': 'Ideas y recetas',
-      'meal_photo': 'Fotos del plato y la nevera',
+      'meal_photo': 'Fotos del plato, la nevera y el botiquín',
       'other': 'Recetas desde un enlace',
     });
     return '$_temp0';
@@ -7074,7 +7074,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hhSecHouse => 'La casa';
 
   @override
-  String get hhSecNumbers => 'Vuestros números';
+  String get hhSecNumbers => 'Dinero y números';
 
   @override
   String get hhSecPrices => 'Precios';
@@ -7704,11 +7704,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Lo que tienes por zonas y cuándo caduca, para no comprar dos veces.';
 
   @override
-  String get tourTareasTitle => 'Tareas';
+  String get tourTareasTitle => 'Casa';
 
   @override
   String get tourTareasBody =>
-      'El reparto de la casa. Las que se repiten vuelven solas.';
+      'Las tareas y todo lo de casa: mascotas, facturas, plantas o el coche. Lo que se repite vuelve solo.';
 
   @override
   String get tourMasTitle => 'El botón +';
@@ -9176,4 +9176,86 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get medPhotoCamera => 'Foto de la caja';
+
+  @override
+  String get medPhotoCameraSub => 'Lee el nombre, lo que trae y la caducidad';
+
+  @override
+  String get medPhotoGallery => 'Elegir una foto';
+
+  @override
+  String get medWriteIt => 'Escribirlo';
+
+  @override
+  String get medPhotoNone => 'No se lee ningún medicamento en la foto';
+
+  @override
+  String get medPhotoReading => 'Leyendo la caja…';
+
+  @override
+  String medPhotoSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guardados en el botiquín',
+      one: '1 guardado en el botiquín',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoReview => 'Revisa lo que se lee';
+
+  @override
+  String get medPhotoReviewSub =>
+      'Toca uno para corregirlo antes de guardarlo.';
+
+  @override
+  String medPhotoSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Guardar $count',
+      one: 'Guardar 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoAdds => 'Ya lo tienes: se suma';
+
+  @override
+  String medPhotoBox(String n) {
+    return 'Trae $n';
+  }
+
+  @override
+  String get medPhotoNoDate => 'Sin fecha: mírala en la caja';
+
+  @override
+  String get homeNumbersTitle => 'Tus números';
+
+  @override
+  String get homeNumbersSub => 'La semana de la casa, calorías y gasto';
+
+  @override
+  String get shopSyncPlan => 'Actualizar con el plan';
+
+  @override
+  String get casaAddMore => 'Añadir más';
+
+  @override
+  String get casaYourHome => 'Tu casa';
+
+  @override
+  String get planChipAi => 'Con IA';
+
+  @override
+  String get planChipMonth => 'Mes';
+
+  @override
+  String get planChipSaved => 'Mis semanas';
 }

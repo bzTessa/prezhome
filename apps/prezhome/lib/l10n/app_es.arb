@@ -19,7 +19,7 @@
     }
   },
   "@@locale": "es",
-  "tabLabel": "{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Tareas} other{}}",
+  "tabLabel": "{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Casa} other{}}",
   "@tabLabel": {
     "description": "Pestaña de la barra inferior",
     "placeholders": {
@@ -2460,7 +2460,7 @@
   "bcSearching": "Buscando el producto…",
   "bcNoPermission": "Necesito permiso para usar la cámara y poder escanear el código. Puedes concederlo en los ajustes del teléfono.",
   "bcCameraError": "No pude abrir la cámara para escanear. Puedes añadir el producto a mano desde el inventario.",
-  "planFeature": "{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Fotos del plato y la nevera} other{Recetas desde un enlace}}",
+  "planFeature": "{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Fotos del plato, la nevera y el botiquín} other{Recetas desde un enlace}}",
   "@planFeature": {
     "placeholders": {
       "id": {
@@ -4483,7 +4483,7 @@
   "stkPackSizeHint": "Ej.: 500 g o 1,5 L. Lo recordaré la próxima vez",
   "rdAddIngredients": "Añadir ingredientes",
   "hhSecHouse": "La casa",
-  "hhSecNumbers": "Vuestros números",
+  "hhSecNumbers": "Dinero y números",
   "hhSecPrices": "Precios",
   "stSecForYou": "Para ti",
   "stSecLook": "Cómo se ve",
@@ -4847,8 +4847,8 @@
   "tourListaBody": "Sale sola del plan. Lo que tachas va al carrito y, al guardar, pasa a En casa.",
   "tourEnCasaTitle": "En casa",
   "tourEnCasaBody": "Lo que tienes por zonas y cuándo caduca, para no comprar dos veces.",
-  "tourTareasTitle": "Tareas",
-  "tourTareasBody": "El reparto de la casa. Las que se repiten vuelven solas.",
+  "tourTareasTitle": "Casa",
+  "tourTareasBody": "Las tareas y todo lo de casa: mascotas, facturas, plantas o el coche. Lo que se repite vuelve solo.",
   "tourMasTitle": "El botón +",
   "tourMasBody": "Para apuntar lo que sea desde cualquier pantalla: algo que falta, una tarea, el ticket del súper o la foto de un plato.",
   "tourCasaTitle": "Y cuando quieras, más",
@@ -5519,5 +5519,30 @@
   "@medNotifTitle": {"placeholders": {"name": {"type": "String"}}},
   "medNotifBody": "Tu aviso de toma",
   "medToCabinet": "{count, plural, =1{1 cosa de farmacia, al botiquín} other{{count} cosas de farmacia, al botiquín}}",
-  "@medToCabinet": {"placeholders": {"count": {"type": "int"}}}
+  "@medToCabinet": {"placeholders": {"count": {"type": "int"}}},
+  "medPhotoCamera": "Foto de la caja",
+  "medPhotoCameraSub": "Lee el nombre, lo que trae y la caducidad",
+  "medPhotoGallery": "Elegir una foto",
+  "medWriteIt": "Escribirlo",
+  "medPhotoNone": "No se lee ningún medicamento en la foto",
+  "medPhotoReading": "Leyendo la caja…",
+  "medPhotoSaved": "{count, plural, =1{1 guardado en el botiquín} other{{count} guardados en el botiquín}}",
+  "@medPhotoSaved": {"placeholders": {"count": {"type": "int"}}},
+  "medPhotoReview": "Revisa lo que se lee",
+  "medPhotoReviewSub": "Toca uno para corregirlo antes de guardarlo.",
+  "medPhotoSave": "{count, plural, =1{Guardar 1} other{Guardar {count}}}",
+  "@medPhotoSave": {"placeholders": {"count": {"type": "int"}}},
+  "medPhotoAdds": "Ya lo tienes: se suma",
+  "medPhotoBox": "Trae {n}",
+  "@medPhotoBox": {"placeholders": {"n": {"type": "String"}}},
+  "medPhotoNoDate": "Sin fecha: mírala en la caja",
+  "homeNumbersTitle": "Tus números",
+  "@homeNumbersTitle": {"description": "Hoy: fila plegada con racha, calorías y gasto"},
+  "homeNumbersSub": "La semana de la casa, calorías y gasto",
+  "shopSyncPlan": "Actualizar con el plan",
+  "casaAddMore": "Añadir más",
+  "casaYourHome": "Tu casa",
+  "planChipAi": "Con IA",
+  "planChipMonth": "Mes",
+  "planChipSaved": "Mis semanas"
 }

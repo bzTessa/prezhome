@@ -34,7 +34,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'comidas': 'Meals',
       'compra': 'Shopping',
       'despensa': 'Pantry',
-      'tareas': 'Chores',
+      'tareas': 'Home',
       'other': '',
     });
     return '$_temp0';
@@ -4099,7 +4099,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(id, {
       'scan_ticket': 'Scan receipts',
       'recipes': 'Ideas and recipes',
-      'meal_photo': 'Photos of meals and the fridge',
+      'meal_photo': 'Photos of meals, the fridge and medicines',
       'other': 'Recipes from a link',
     });
     return '$_temp0';
@@ -7048,7 +7048,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hhSecHouse => 'The house';
 
   @override
-  String get hhSecNumbers => 'Your numbers';
+  String get hhSecNumbers => 'Money and numbers';
 
   @override
   String get hhSecPrices => 'Prices';
@@ -7677,11 +7677,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'What you have, by zone, and when it expires, so you never buy it twice.';
 
   @override
-  String get tourTareasTitle => 'Chores';
+  String get tourTareasTitle => 'Home';
 
   @override
   String get tourTareasBody =>
-      'Who does what at home. Repeating chores come back on their own.';
+      'Chores and everything about the home: pets, bills, plants or the car. What repeats comes back on its own.';
 
   @override
   String get tourMasTitle => 'The + button';
@@ -9146,4 +9146,86 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get medPhotoCamera => 'Photo of the box';
+
+  @override
+  String get medPhotoCameraSub =>
+      'Reads the name, the contents and the expiry date';
+
+  @override
+  String get medPhotoGallery => 'Choose a photo';
+
+  @override
+  String get medWriteIt => 'Type it in';
+
+  @override
+  String get medPhotoNone => 'No medicine can be read in the photo';
+
+  @override
+  String get medPhotoReading => 'Reading the box…';
+
+  @override
+  String medPhotoSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved to the cabinet',
+      one: '1 saved to the cabinet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoReview => 'Check what was read';
+
+  @override
+  String get medPhotoReviewSub => 'Tap one to fix it before saving.';
+
+  @override
+  String medPhotoSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Save $count',
+      one: 'Save 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoAdds => 'Already there: it adds up';
+
+  @override
+  String medPhotoBox(String n) {
+    return '$n per box';
+  }
+
+  @override
+  String get medPhotoNoDate => 'No date: check the box';
+
+  @override
+  String get homeNumbersTitle => 'Your numbers';
+
+  @override
+  String get homeNumbersSub => 'Home week, calories and spending';
+
+  @override
+  String get shopSyncPlan => 'Update from plan';
+
+  @override
+  String get casaAddMore => 'Add more';
+
+  @override
+  String get casaYourHome => 'Your home';
+
+  @override
+  String get planChipAi => 'With AI';
+
+  @override
+  String get planChipMonth => 'Month';
+
+  @override
+  String get planChipSaved => 'My weeks';
 }
