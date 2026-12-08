@@ -8911,4 +8911,10 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get homeNumbersTitle => 'Your numbers';
+
+  @override
+  String get homeNumbersSub => 'Home week, calories and spending';
 }

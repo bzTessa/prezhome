@@ -1922,5 +1922,7 @@
   "onbStyleSoberSub": "Pulita, solo l'essenziale",
   "onbStyleHint": "Puoi cambiarlo quando vuoi in Impostazioni.",
   "onbPetsTitle": "Ci sono animali in casa",
-  "onbPetsHint": "Ti ricordiamo cibo, veterinario e cure."
+  "onbPetsHint": "Ti ricordiamo cibo, veterinario e cure.",
+  "homeNumbersTitle": "I tuoi numeri",
+  "homeNumbersSub": "La settimana di casa, calorie e spesa"
 }

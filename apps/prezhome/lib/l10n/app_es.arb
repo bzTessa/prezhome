@@ -5451,5 +5451,8 @@
   "remGuests": "Mañana: {title}",
   "@remGuests": {"placeholders": {"title": {"type": "String"}}},
   "remGuestsBody": "{count, plural, =1{Para 1. Mira el menú, la compra y las tareas.} other{Para {count}. Mira el menú, la compra y las tareas.}}",
-  "@remGuestsBody": {"placeholders": {"count": {"type": "int"}}}
+  "@remGuestsBody": {"placeholders": {"count": {"type": "int"}}},
+  "homeNumbersTitle": "Tus números",
+  "@homeNumbersTitle": {"description": "Hoy: fila plegada con racha, calorías y gasto"},
+  "homeNumbersSub": "La semana de la casa, calorías y gasto"
 }

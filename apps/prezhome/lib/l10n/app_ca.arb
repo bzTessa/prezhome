@@ -1975,5 +1975,7 @@
   "onbStyleSoberSub": "Neta, només el just",
   "onbStyleHint": "Ho pots canviar quan vulguis a Ajustos.",
   "onbPetsTitle": "Hi ha mascotes a casa",
-  "onbPetsHint": "Et recordem el menjar, el veterinari i les cures."
+  "onbPetsHint": "Et recordem el menjar, el veterinari i les cures.",
+  "homeNumbersTitle": "Els teus números",
+  "homeNumbersSub": "La setmana de casa, calories i despesa"
 }

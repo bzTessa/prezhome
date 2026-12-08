@@ -8940,4 +8940,10 @@ class AppLocalizationsCa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get homeNumbersTitle => 'Els teus números';
+
+  @override
+  String get homeNumbersSub => 'La setmana de casa, calories i despesa';
 }

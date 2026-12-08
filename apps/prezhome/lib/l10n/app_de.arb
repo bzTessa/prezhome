@@ -1922,5 +1922,7 @@
   "onbStyleSoberSub": "Klar, nur das Nötige",
   "onbStyleHint": "Du kannst es jederzeit in den Einstellungen ändern.",
   "onbPetsTitle": "Es gibt Haustiere",
-  "onbPetsHint": "Wir erinnern dich an Futter, Tierarzt und Pflege."
+  "onbPetsHint": "Wir erinnern dich an Futter, Tierarzt und Pflege.",
+  "homeNumbersTitle": "Deine Zahlen",
+  "homeNumbersSub": "Haushaltswoche, Kalorien und Ausgaben"
 }

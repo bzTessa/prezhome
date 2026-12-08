@@ -1922,5 +1922,7 @@
   "onbStyleSoberSub": "Čisto, samo ono bitno",
   "onbStyleHint": "Možeš to promijeniti bilo kad u Postavkama.",
   "onbPetsTitle": "Imamo kućne ljubimce",
-  "onbPetsHint": "Podsjećamo te na hranu, veterinara i njegu."
+  "onbPetsHint": "Podsjećamo te na hranu, veterinara i njegu.",
+  "homeNumbersTitle": "Tvoji brojevi",
+  "homeNumbersSub": "Sedmica doma, kalorije i potrošnja"
 }

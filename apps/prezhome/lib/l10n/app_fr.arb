@@ -1922,5 +1922,7 @@
   "onbStyleSoberSub": "Épurée, l'essentiel",
   "onbStyleHint": "Vous pouvez le changer à tout moment dans Réglages.",
   "onbPetsTitle": "Il y a des animaux à la maison",
-  "onbPetsHint": "On te rappelle sa nourriture, le véto et ses soins."
+  "onbPetsHint": "On te rappelle sa nourriture, le véto et ses soins.",
+  "homeNumbersTitle": "Tes chiffres",
+  "homeNumbersSub": "La semaine de la maison, calories et dépenses"
 }

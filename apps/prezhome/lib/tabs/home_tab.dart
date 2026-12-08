@@ -57,6 +57,8 @@ import '../widgets/plan/plan_parts.dart';
 import '../widgets/recipe_image.dart';
 import '../widgets/cat_glow.dart';
 import '../widgets/home/first_steps_card.dart';
+import '../widgets/home/folded_numbers.dart';
+import '../utils/plan_prompt.dart';
 import '../widgets/home/warm_today.dart';
 import '../widgets/home/not_cooking_sheet.dart';
 import '../services/not_cooking.dart';
@@ -1038,6 +1040,7 @@ class HomeTabState extends State<HomeTab> {
       WidgetsBinding.instance.addPostFrameCallback((_) => _syncHomeWidget());
     }
     final next = _nextLine(allLines);
+    final prompt = _planPrompt();
     final restLines = [
       for (final l in allLines)
         if (!identical(l, next)) l,
@@ -1140,33 +1143,37 @@ class HomeTabState extends State<HomeTab> {
                     StaggeredEntrance(index: 1, child: _todayMealHero()),
                     SizedBox(height: warm ? AppSpacing.md : AppSpacing.lg),
                   ],
-                  if (_nextWeekPlanned == false && !warm) ...[
+                  if (prompt == PlanPrompt.nextWeek && !warm) ...[
                     StaggeredEntrance(index: 2, child: _nextWeekCard()),
                     const SizedBox(height: AppSpacing.lg),
                   ],
                 ],
 
+                // Racha, calorías y gasto, plegados al final: Hoy enseña
+                // primero lo de hoy.
                 StaggeredEntrance(
                   index: 3,
-                  child: StreakCard(
-                    key: _streakKey,
-                    warmExtra: warm ? _warmNumberRows(numbers) : const [],
+                  child: FoldedNumbers(
+                    children: [
+                      StreakCard(
+                        key: _streakKey,
+                        warmExtra: warm ? _warmNumberRows(numbers) : const [],
+                      ),
+                      if (_prefs.activeCards.contains(DashboardCard.calories) &&
+                          (!_profileComplete ||
+                              _targetCalories == null ||
+                              _targetCalories! <= 0)) ...[
+                        const SizedBox(height: AppSpacing.md),
+                        _calorieGoalPrompt(),
+                      ],
+                      if (numbers.isNotEmpty && !warm) ...[
+                        const SizedBox(height: AppSpacing.md),
+                        _numbersCard(numbers),
+                      ],
+                    ],
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
-
-                if (_prefs.activeCards.contains(DashboardCard.calories) &&
-                    (!_profileComplete ||
-                        _targetCalories == null ||
-                        _targetCalories! <= 0)) ...[
-                  StaggeredEntrance(index: 3, child: _calorieGoalPrompt()),
-                  const SizedBox(height: AppSpacing.md),
-                ],
-
-                if (numbers.isNotEmpty && !warm) ...[
-                  StaggeredEntrance(index: 4, child: _numbersCard(numbers)),
-                  const SizedBox(height: AppSpacing.md),
-                ],
 
                 if (_shortcuts.isNotEmpty) ...[
                   const SizedBox(height: AppSpacing.sm),
@@ -1305,7 +1312,15 @@ class HomeTabState extends State<HomeTab> {
   }
 
   /// Cocina cálida: compra, lo que caduca, tareas y mañana, de un vistazo.
+  /// La invitación a planificar que toca (solo una a la vez).
+  PlanPrompt _planPrompt() => planPromptFor(
+    todayPlanned: _todayItems.isNotEmpty,
+    tomorrowPlanned: _tomorrowItems.any((i) => !i.skipped),
+    nextWeekPlanned: _nextWeekPlanned,
+  );
+
   Widget _warmTiles() {
+    final prompt = _planPrompt();
     final tomorrow = _tomorrowItems.where((i) => !i.skipped).firstOrNull;
     final overdue =
         _dayLines()
@@ -1381,16 +1396,19 @@ class HomeTabState extends State<HomeTab> {
           ),
         if (_trip != null) _tripTile(),
         if (_house.isNotEmpty) _houseTile(),
-        WarmTileData(
-          label: context.l.homeTomorrow,
-          value: tomorrow?.title ?? context.l.warmNothingPlanned,
-          icon: Icons.wb_twilight_rounded,
-          number: false,
-          image: 'assets/images/ilust_plan_semana.png',
-          tone: WarmTileTone.frost,
-          onTap: _openMealPlan,
-        ),
-        if (_nextWeekPlanned == false &&
+        // Una sola invitación a planificar: sin plan hoy ya está la tarjeta
+        // grande «¿Qué comemos hoy?», así que Mañana espera.
+        if (prompt != PlanPrompt.today)
+          WarmTileData(
+            label: context.l.homeTomorrow,
+            value: tomorrow?.title ?? context.l.warmNothingPlanned,
+            icon: Icons.wb_twilight_rounded,
+            number: false,
+            image: 'assets/images/ilust_plan_semana.png',
+            tone: WarmTileTone.frost,
+            onTap: _openMealPlan,
+          ),
+        if (prompt == PlanPrompt.nextWeek &&
             _prefs.activeCards.contains(DashboardCard.meals))
           WarmTileData(
             label: context.l.homeNextWeekEmpty,

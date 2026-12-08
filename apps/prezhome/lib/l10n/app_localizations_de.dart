@@ -8935,4 +8935,10 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get homeNumbersTitle => 'Deine Zahlen';
+
+  @override
+  String get homeNumbersSub => 'Haushaltswoche, Kalorien und Ausgaben';
 }

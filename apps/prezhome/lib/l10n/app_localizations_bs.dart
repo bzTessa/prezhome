@@ -8843,4 +8843,10 @@ class AppLocalizationsBs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get homeNumbersTitle => 'Tvoji brojevi';
+
+  @override
+  String get homeNumbersSub => 'Sedmica doma, kalorije i potrošnja';
 }

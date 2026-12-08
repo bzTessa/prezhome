@@ -13364,6 +13364,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{Para 1. Mira el menú, la compra y las tareas.} other{Para {count}. Mira el menú, la compra y las tareas.}}'**
   String remGuestsBody(int count);
+
+  /// Hoy: fila plegada con racha, calorías y gasto
+  ///
+  /// In es, this message translates to:
+  /// **'Tus números'**
+  String get homeNumbersTitle;
+
+  /// No description provided for @homeNumbersSub.
+  ///
+  /// In es, this message translates to:
+  /// **'La semana de la casa, calorías y gasto'**
+  String get homeNumbersSub;
 }
 
 class _AppLocalizationsDelegate

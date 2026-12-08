@@ -2207,5 +2207,7 @@
   "remCarSoon": "In a week: {title} ({car})",
   "remCarSoonBody": "A good time to book it.",
   "remGuests": "Tomorrow: {title}",
-  "remGuestsBody": "{count, plural, =1{For 1. Check the menu, shopping and chores.} other{For {count}. Check the menu, shopping and chores.}}"
+  "remGuestsBody": "{count, plural, =1{For 1. Check the menu, shopping and chores.} other{For {count}. Check the menu, shopping and chores.}}",
+  "homeNumbersTitle": "Your numbers",
+  "homeNumbersSub": "Home week, calories and spending"
 }
