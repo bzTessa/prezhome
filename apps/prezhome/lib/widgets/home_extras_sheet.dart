@@ -15,34 +15,38 @@ String? homeExtraImage(HomeExtra e) => switch (e) {
   HomeExtra.guests => 'assets/images/casa_invitados.png',
   HomeExtra.plants => 'assets/images/casa_plantas.png',
   HomeExtra.car => 'assets/images/casa_coche.png',
+  HomeExtra.meds => 'assets/images/zona_botiquin.png',
 };
 
-/// Dibujo pequeño de lo que toca (solo se ve con «Con dibujos»).
-String houseDueImage(HouseDue d) =>
-    'assets/images/${switch (d.kind) {
-      'care' => switch (d.care!.kind) {
-        'vaccine' => 'dia_vacuna',
-        'deworm_in' || 'deworm_out' => 'dia_pipeta',
-        'grooming' => 'dia_peluqueria',
-        _ => 'dia_veterinario',
-      },
-      'food' => 'dia_pienso',
-      'renewal' => switch (d.bill!.kind) {
-        'power' || 'gas' => 'dia_luz',
-        'water' => 'dia_agua',
-        'internet' || 'mobile' => 'dia_internet',
-        'home_insurance' || 'car_insurance' || 'health_insurance' || 'life_insurance' => 'dia_seguro',
-        'rent' || 'mortgage' => 'dia_alquiler',
+/// Dibujo pequeño de lo que toca (solo se ve con «Con dibujos»). Null si
+/// aún no tiene dibujo propio (papeles de la casa).
+String? houseDueImage(HouseDue d) => d.kind == 'document'
+    ? null
+    : 'assets/images/${switch (d.kind) {
+        'care' => switch (d.care!.kind) {
+          'vaccine' => 'dia_vacuna',
+          'deworm_in' || 'deworm_out' => 'dia_pipeta',
+          'grooming' => 'dia_peluqueria',
+          _ => 'dia_veterinario',
+        },
+        'food' => 'dia_pienso',
+        'renewal' => switch (d.bill!.kind) {
+          'power' || 'gas' => 'dia_luz',
+          'water' => 'dia_agua',
+          'internet' || 'mobile' => 'dia_internet',
+          'home_insurance' || 'car_insurance' || 'health_insurance' || 'life_insurance' => 'dia_seguro',
+          'rent' || 'mortgage' => 'dia_alquiler',
+          _ => 'casa_facturas',
+        },
+        'car' => switch (d.carCare!.kind) {
+          'itv' => 'dia_itv',
+          'tyres' => 'dia_ruedas',
+          'service' || 'other' => 'dia_taller',
+          _ => 'casa_coche',
+        },
+        'guests' => 'dia_invitados',
         _ => 'casa_facturas',
-      },
-      'car' => switch (d.carCare!.kind) {
-        'itv' => 'dia_itv',
-        'tyres' => 'dia_ruedas',
-        'service' || 'other' => 'dia_taller',
-        _ => 'casa_coche',
-      },
-      _ => 'dia_invitados',
-    }}.png';
+      }}.png';
 
 /// Dibujo de cada casilla de «Para cerrar la casa».
 String awayChecklistImage(String key) =>
@@ -67,6 +71,7 @@ IconData homeExtraIcon(HomeExtra e) => switch (e) {
   HomeExtra.guests => Icons.groups_outlined,
   HomeExtra.plants => Icons.local_florist_outlined,
   HomeExtra.car => Icons.directions_car_outlined,
+  HomeExtra.meds => Icons.medical_services_outlined,
 };
 
 String homeExtraTitle(BuildContext context, HomeExtra e) => switch (e) {
@@ -76,6 +81,7 @@ String homeExtraTitle(BuildContext context, HomeExtra e) => switch (e) {
   HomeExtra.guests => context.l.xtGuests,
   HomeExtra.plants => context.l.xtPlants,
   HomeExtra.car => context.l.xtCar,
+  HomeExtra.meds => context.l.medTitle,
 };
 
 String homeExtraSub(BuildContext context, HomeExtra e) => switch (e) {
@@ -85,6 +91,7 @@ String homeExtraSub(BuildContext context, HomeExtra e) => switch (e) {
   HomeExtra.guests => context.l.xtGuestsSub,
   HomeExtra.plants => context.l.xtPlantsSub,
   HomeExtra.car => context.l.xtCarSub,
+  HomeExtra.meds => context.l.medExtraSub,
 };
 
 /// «¿Qué más hay en tu casa?»: enciende o apaga los apartados opcionales.

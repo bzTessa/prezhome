@@ -26,6 +26,7 @@ import 'widgets/animations/press_scale.dart';
 import 'widgets/animations/staggered_entrance.dart';
 import 'widgets/animations/swipe_action.dart';
 import 'widgets/empty_state.dart';
+import 'widgets/home/casa_section.dart';
 import 'widgets/person_avatar.dart';
 import 'widgets/segmented_pill.dart';
 import 'widgets/skeleton.dart';
@@ -34,14 +35,21 @@ import 'utils/realtime_sync.dart';
 import 'widgets/miau_character.dart';
 import 'utils/friendly_error.dart';
 import 'utils/task_kinds.dart';
+import 'utils/task_zones.dart';
+import 'widgets/tasks/rooms.dart';
 import 'utils/task_rotation.dart';
 import 'widgets/cat_glow.dart';
 import 'utils/task_share.dart';
 import 'l10n/l10n.dart';
 import 'widgets/hide_fab_on_scroll.dart';
 
+/// La pestaña Casa: arriba lo de la casa (lo que toca de los apartados y
+/// sus fichas) y debajo las tareas del reparto. Sin el módulo de tareas,
+/// solo lo de la casa.
 class TasksScreen extends StatefulWidget {
-  const TasksScreen({super.key});
+  const TasksScreen({super.key, this.tasksEnabled = true});
+
+  final bool tasksEnabled;
 
   @override
   State<TasksScreen> createState() => _TasksScreenState();
@@ -71,6 +79,11 @@ class _TasksScreenState extends State<TasksScreen> {
   // cerrar en dispose, nunca dejar canales colgando.
   RealtimeChannel? _channel;
   Timer? _realtimeDebounce;
+
+  // Último estado cargado: la pantalla de una habitación lo escucha para
+  // estar al día y usa las mismas acciones que la lista.
+  _TasksData? _data;
+  final ValueNotifier<List<HomeTask>> _tasksVN = ValueNotifier(const []);
 
   // Guarda PURA que decide avisar de "sin conexión en vivo" una sola vez.
   final RealtimeNoticeGate _noticeGate = RealtimeNoticeGate();
@@ -300,6 +313,7 @@ class _TasksScreenState extends State<TasksScreen> {
 
   @override
   void dispose() {
+    _tasksVN.dispose();
     _realtimeDebounce?.cancel();
     final channel = _channel;
     if (channel != null) {
@@ -399,7 +413,7 @@ class _TasksScreenState extends State<TasksScreen> {
       }
     }
 
-    return _TasksData(
+    final data = _TasksData(
       homeId: homeId,
       members: members,
       tasks: tasks,
@@ -409,6 +423,69 @@ class _TasksScreenState extends State<TasksScreen> {
       currentUserId: user.id,
       pointsEnabled: pointsEnabled,
     );
+    _data = data;
+    _tasksVN.value = tasks;
+    return data;
+  }
+
+  /// Una habitación: su repaso y sus tareas, con las acciones de la lista.
+  Future<void> _openRoom(String zone) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => RoomScreen(
+          zone: zone,
+          tasks: _tasksVN,
+          onComplete: (t) async {
+            if (_data != null) await _complete(t, _data!);
+          },
+          onMore: (t) async {
+            if (_data != null) await _showActions(t, _data!);
+          },
+          onNew: (z) async {
+            if (_data != null) await _openNew(_data!, null, z);
+          },
+          onAddRepaso: _addRepaso,
+        ),
+      ),
+    );
+  }
+
+  /// Crea el repaso de ejemplo de [zone]: cada semana, para cualquiera.
+  Future<void> _addRepaso(String zone) async {
+    final user = _client.auth.currentUser;
+    final homeId = _data?.homeId;
+    if (user == null || homeId == null) return;
+    final task = HomeTask(
+      id: '',
+      homeId: homeId,
+      title: context.l.repasoTitle(zone),
+      recurrence: 'weekly',
+      zone: zone,
+      steps: repasoTemplate(context, zone),
+      points: 15,
+    );
+    try {
+      await _client.from('tasks').insert(task.toInsertMap(createdBy: user.id));
+      HapticFeedback.lightImpact();
+      _reload();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(friendlyError(e)),
+          backgroundColor: AppColors.expired,
+        ),
+      );
+    }
+  }
+
+  Future<void> _addRoom(List<RoomStatus> rooms) async {
+    final have = {for (final r in rooms) r.zone};
+    final zone = await pickRoom(context, [
+      for (final z in roomZones)
+        if (!have.contains(z)) z,
+    ]);
+    if (zone != null && mounted) await _openRoom(zone);
   }
 
   /// Completa una tarea preguntando primero QUIEN la hizo. Abre un selector de
@@ -417,6 +494,14 @@ class _TasksScreenState extends State<TasksScreen> {
   Future<void> _complete(HomeTask task, _TasksData data) async {
     final user = _client.auth.currentUser;
     if (user == null) return;
+
+    // Un repaso se hace paso a paso; al terminarlo cuenta como hecho.
+    if (task.isRepaso) {
+      final finished = await Navigator.of(
+        context,
+      ).push<bool>(MaterialPageRoute(builder: (_) => RepasoScreen(task: task)));
+      if (finished != true || !mounted) return;
+    }
 
     // Solo se pregunta quién la hizo si en casa sois más de uno.
     final doneBy = data.members.length <= 1
@@ -736,7 +821,7 @@ class _TasksScreenState extends State<TasksScreen> {
   }
 
   /// Crear o editar ([task]) en la misma hoja.
-  Future<void> _openNew(_TasksData data, [HomeTask? task]) async {
+  Future<void> _openNew(_TasksData data, [HomeTask? task, String? zone]) async {
     final created = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
@@ -751,6 +836,7 @@ class _TasksScreenState extends State<TasksScreen> {
         currentUserId: data.currentUserId,
         pointsEnabled: data.pointsEnabled,
         task: task,
+        zone: zone,
       ),
     );
     if (created == true) _reload();
@@ -782,7 +868,7 @@ class _TasksScreenState extends State<TasksScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 ListTile(
-                  leading: _KindBadge(kind: kind, size: 44),
+                  leading: _KindBadge(kind: kind, size: 44, zone: zoneOf(t)),
                   title: Text(t.title, style: AppTextStyles.title),
                 ),
                 const Divider(),
@@ -844,16 +930,16 @@ class _TasksScreenState extends State<TasksScreen> {
         // Compra; en el clásico, la barra de siempre.
         appBar: AppColors.warmLight
             ? null
-            : AppBar(title: Text(context.l.tskTitle)),
+            : AppBar(title: Text(context.l.tabLabel('tareas'))),
         body: AppColors.warmLight
-            ? SafeArea(
-                bottom: false,
-                child: Column(
-                  children: [
-                    WarmTabHeader(title: context.l.tskTitle),
-                    Expanded(child: _body()),
-                  ],
-                ),
+            ? Column(
+                children: [
+                  WarmTabHeader(
+                    title: context.l.tabLabel('tareas'),
+                    icon: Icons.check_circle_rounded,
+                  ),
+                  Expanded(child: _body()),
+                ],
               )
             : _body(),
       ),
@@ -875,13 +961,26 @@ class _TasksScreenState extends State<TasksScreen> {
         if (data.homeId == null) {
           return Center(child: Text(context.l.planNoHome));
         }
-        if (data.tasks.isEmpty) {
-          return EmptyState(
-            title: context.l.tskEmptyTitle,
-            message: context.l.tskEmptyHint,
-            image: 'assets/images/vacio_tareas.png',
-            actionLabel: context.l.tskNew,
-            onAction: () => _openNew(data),
+        final casa = CasaSection(homeId: data.homeId!);
+        if (!widget.tasksEnabled || data.tasks.isEmpty) {
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.sm,
+              AppSpacing.lg,
+              120,
+            ),
+            children: [
+              casa,
+              if (widget.tasksEnabled)
+                EmptyState(
+                  title: context.l.tskEmptyTitle,
+                  message: context.l.tskEmptyHint,
+                  image: 'assets/images/vacio_tareas.png',
+                  actionLabel: context.l.tskNew,
+                  onAction: () => _openNew(data),
+                ),
+            ],
           );
         }
 
@@ -925,6 +1024,7 @@ class _TasksScreenState extends State<TasksScreen> {
             : (data.members[t.assignedTo] ?? context.l.rdMember);
 
         final pool = pending.where((t) => t.isInPool).toList();
+        final rooms = roomStatuses(visible, DateTime.now());
         final views = [
           _TaskView.pending,
           if (showWho) _TaskView.pool,
@@ -1056,6 +1156,16 @@ class _TasksScreenState extends State<TasksScreen> {
                 grid(today),
               ],
             ],
+            if (rooms.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.xl),
+              RoomsSection(
+                rooms: rooms,
+                onOpen: _openRoom,
+                onAddRoom: rooms.length < roomZones.length
+                    ? () => _addRoom(rooms)
+                    : null,
+              ),
+            ],
             if (upcoming.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.xl),
               _SectionTitle(context.l.tskUpcoming, count: upcoming.length),
@@ -1138,6 +1248,7 @@ class _TasksScreenState extends State<TasksScreen> {
             120,
           ),
           children: [
+            CasaSection(homeId: data.homeId!, showTiles: false),
             // En el cálido, "Hoy · X de Y hechas" ya dice cómo va el día.
             if (!AppColors.warmLight) ...[
               _TodayHero(
@@ -1181,6 +1292,8 @@ class _TasksScreenState extends State<TasksScreen> {
                 children: section,
               ),
             ),
+            const SizedBox(height: AppSpacing.xl),
+            CasaSection(homeId: data.homeId!, showDue: false),
             // Marcador de puntos solo con el "Modo Puntos".
             // Y solo si sois dos o más: con una persona no compara nada.
             if (data.pointsEnabled && data.members.length > 1) ...[
@@ -1560,8 +1673,17 @@ String intervalLabel(BuildContext context, int n, String? unit) =>
 
 /// Icono de la tarea en su color: así se reconoce sin leer.
 class _KindBadge extends StatelessWidget {
-  const _KindBadge({required this.kind, this.size = 48, this.faded = false});
+  const _KindBadge({
+    required this.kind,
+    this.size = 48,
+    this.faded = false,
+    this.zone,
+  });
   final TaskKind kind;
+
+  /// Habitación de la tarea: si el nombre no dice de qué es ("Limpiar la
+  /// vitro"), se dibuja su habitación en vez del salón genérico.
+  final String? zone;
   final double size;
   final bool faded;
 
@@ -1574,7 +1696,11 @@ class _KindBadge extends StatelessWidget {
         dimension: size,
         child: CatGlow(
           child: Image.asset(
-            kind.image,
+            (kind == TaskKind.limpieza || kind == TaskKind.otra) &&
+                    zone != null &&
+                    zone != 'all'
+                ? zoneImage(zone!)
+                : kind.image,
             fit: BoxFit.contain,
             cacheWidth: (size * 3).round(),
           ),
@@ -1871,7 +1997,9 @@ class _TaskTile extends StatelessWidget {
                 // Cocina cálida: el dibujo de la estancia, para reconocer la
                 // tarea sin leer.
                 if (AppColors.warm) ...[
-                  ExcludeSemantics(child: _KindBadge(kind: kind, size: 38)),
+                  ExcludeSemantics(
+                    child: _KindBadge(kind: kind, size: 38, zone: zoneOf(task)),
+                  ),
                   const SizedBox(width: 10),
                 ],
                 Expanded(
@@ -2219,7 +2347,7 @@ class _UpcomingRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            _KindBadge(kind: kind, size: 40),
+            _KindBadge(kind: kind, size: 40, zone: zoneOf(task)),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(
@@ -2457,7 +2585,12 @@ class _DoneChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _KindBadge(kind: taskKindFor(task.title), size: 28, faded: true),
+          _KindBadge(
+            kind: taskKindFor(task.title),
+            size: 28,
+            faded: true,
+            zone: zoneOf(task),
+          ),
           const SizedBox(width: AppSpacing.sm),
           Text(
             task.title,
@@ -2482,8 +2615,12 @@ class _TaskSheet extends StatefulWidget {
     required this.currentUserId,
     required this.pointsEnabled,
     this.task,
+    this.zone,
   });
   final String homeId;
+
+  /// Habitación de partida (al crear desde una habitación).
+  final String? zone;
   final Map<String, String> members;
   final String? currentUserId;
   final bool pointsEnabled;
@@ -2517,14 +2654,19 @@ class _TaskSheetState extends State<_TaskSheet> {
   int _points = 10;
   bool _details = false;
   bool _saving = false;
+  // Habitación elegida; null = la que diga el nombre.
+  String? _zone;
+  final _steps = TextEditingController();
 
   bool get _editing => widget.task != null;
 
   @override
   void initState() {
     super.initState();
+    _zone = widget.task?.zone ?? widget.zone;
     final t = widget.task;
     if (t == null) return;
+    _steps.text = t.steps.join('\n');
     _title.text = t.title;
     _notes.text = t.notes ?? '';
     _repeat = t.recurrence;
@@ -2560,8 +2702,14 @@ class _TaskSheetState extends State<_TaskSheet> {
   void dispose() {
     _title.dispose();
     _notes.dispose();
+    _steps.dispose();
     super.dispose();
   }
+
+  List<String> get _stepList => [
+    for (final s in _steps.text.split('\n'))
+      if (s.trim().isNotEmpty) s.trim(),
+  ];
 
   DateTime? get _due {
     final n = DateTime.now();
@@ -2653,6 +2801,8 @@ class _TaskSheetState extends State<_TaskSheet> {
             ? null
             : '${_time!.hour.toString().padLeft(2, '0')}:'
                   '${_time!.minute.toString().padLeft(2, '0')}',
+        zone: _zone,
+        steps: _stepList,
       );
       final map = task.toInsertMap(createdBy: uid);
       final client = Supabase.instance.client;
@@ -2669,6 +2819,8 @@ class _TaskSheetState extends State<_TaskSheet> {
         }
         // Quitar los turnos también se guarda.
         if (original.rotates && !task.rotates) map['rotates'] = false;
+        // Sin pasos deja de ser un repaso.
+        if (original.isRepaso && !task.isRepaso) map['steps'] = null;
         await client.from('tasks').update(map).eq('id', original.id);
       }
       // Si se la pones a otra persona (o cambias a quién le toca), le avisa.
@@ -2798,6 +2950,33 @@ class _TaskSheetState extends State<_TaskSheet> {
                     : context.l.tskOrTypeAnother,
                 prefixIcon: Icon(taskKindFor(_title.text).icon),
               ),
+            ),
+            if (widget.task?.isRepaso ?? false) ...[
+              _label(context.l.tskSteps),
+              TextField(
+                controller: _steps,
+                textCapitalization: TextCapitalization.sentences,
+                minLines: 3,
+                maxLines: 10,
+                decoration: InputDecoration(
+                  helperText: context.l.tskStepsHint,
+                  helperMaxLines: 2,
+                ),
+              ),
+            ],
+            _label(context.l.tskWhere),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              children: [
+                for (final z in [...roomZones, 'all'])
+                  _chip(
+                    context.l.roomName(z),
+                    (_zone ?? guessZone(_title.text) ?? 'all') == z,
+                    () => setState(() => _zone = z),
+                    icon: zoneIcon(z),
+                  ),
+              ],
             ),
             _label(context.l.tskWhen),
             Wrap(
@@ -3162,7 +3341,7 @@ class _PresetTile extends StatelessWidget {
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   height: 1.15,
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,

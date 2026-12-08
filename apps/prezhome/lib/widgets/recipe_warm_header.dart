@@ -2,193 +2,127 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Ficha de receta en el estilo «Cocina cálida»: banda terracota con el
-/// título en serif a la izquierda y el plato (la foto) en un círculo de loza
-/// que asoma por la derecha.
-class WarmRecipeHeader extends StatelessWidget {
-  const WarmRecipeHeader({
-    super.key,
-    required this.title,
-    required this.plate,
-    this.overline,
-    this.busy = false,
-    this.footer,
-  });
-
-  /// Datos de un vistazo que montan sobre el borde inferior de la banda.
-  final Widget? footer;
-
-  /// Parte de crema bajo la banda donde se apoya [footer].
-  static const double footerOverlap = 40;
-
-  final String title;
-
-  /// «CENA · PARA HOY»; null si no hay nada que decir.
-  final String? overline;
-
-  /// La foto o ilustración del plato, cuadrada; se recorta en círculo.
-  final Widget plate;
-
-  /// Cambiando la foto: velo con un indicador encima del plato.
-  final bool busy;
-
-  /// Alto del plato. La cabecera lo deja asomar recortado por la derecha.
-  static const double plateSize = 220;
-
-  /// Parte del plato que queda fuera de la pantalla, por la derecha.
-  static const double _hidden = 0.14;
-
-  @override
-  Widget build(BuildContext context) {
-    final onBand = AppColors.onTerracotta;
-    final below = footer == null ? 0.0 : footerOverlap;
-    return Stack(
-      clipBehavior: Clip.hardEdge,
-      children: [
-        Positioned.fill(child: ColoredBox(color: AppColors.cream)),
-        Positioned.fill(
-          bottom: below,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  AppColors.terracotta,
-                  Color.lerp(AppColors.terracotta, AppColors.gold, 0.18)!,
-                ],
-              ),
-            ),
-          ),
-        ),
-        // El plato asoma por la derecha y baja un poco por debajo de la
-        // banda, detrás de las tarjetas.
-        Positioned(
-          right: -plateSize * _hidden,
-          bottom: below - 24,
-          width: plateSize,
-          height: plateSize,
-          child: Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.card,
-            ),
-            child: ClipOval(
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  plate,
-                  if (busy)
-                    const ColoredBox(
-                      color: Colors.black26,
-                      child: Center(child: CircularProgressIndicator()),
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        Positioned(
-          left: 20,
-          bottom: below + 58,
-          // El título no se mete debajo del plato.
-          right: plateSize * (1 - _hidden) + 4,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (overline != null) ...[
-                Text(
-                  overline!.toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.4,
-                    color: onBand.withValues(alpha: 0.78),
-                  ),
-                ),
-                const SizedBox(height: 8),
-              ],
-              Text(
-                title,
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
-                style: AppFonts.serif(
-                  fontSize: title.length > 28 ? 27 : 32,
-                  height: 1.08,
-                  color: onBand,
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (footer != null)
-          Positioned(left: 20, right: 20, bottom: 0, child: footer!),
-      ],
-    );
-  }
-}
-
-/// Tres datos de un vistazo («25 min / tiempo») en tarjetas de papel.
-class WarmRecipeStats extends StatelessWidget {
-  const WarmRecipeStats({super.key, required this.stats});
+/// Tiempo, kcal y coste por ración en una sola tarjeta de papel, en
+/// columnas iguales separadas por una línea fina.
+class RecipeStatsBar extends StatelessWidget {
+  const RecipeStatsBar({super.key, required this.stats});
 
   final List<({String value, String label})> stats;
 
   @override
   Widget build(BuildContext context) {
     if (stats.isEmpty) return const SizedBox.shrink();
-    // Siempre a un tercio del ancho: con uno o dos datos no tapan el plato.
-    return Row(
-      children: [
-        for (var i = 0; i < 3; i++) ...[
-          if (i > 0) const SizedBox(width: 10),
-          Expanded(
-            child: i >= stats.length
-                ? const SizedBox.shrink()
-                : Container(
-                    padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+    final edge = AppColors.cardEdge.withValues(alpha: 0.6);
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: edge),
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          children: [
+            for (var i = 0; i < stats.length; i++) ...[
+              if (i > 0) VerticalDivider(width: 1, thickness: 1, color: edge),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 12,
+                    horizontal: 8,
+                  ),
+                  child: Column(
+                    children: [
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          stats[i].value,
+                          maxLines: 1,
+                          style: AppFonts.serif(
+                            fontSize: 21,
+                            color: AppColors.ink,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        stats[i].label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: AppColors.inkMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Pestañas de la ficha (Ingredientes · Pasos · Nutrición): texto con una
+/// raya terracota debajo de la elegida, sobre una línea fina.
+class RecipeSectionTabs extends StatelessWidget {
+  const RecipeSectionTabs({
+    super.key,
+    required this.labels,
+    required this.selected,
+    required this.onChanged,
+  });
+
+  final List<String> labels;
+  final int selected;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: AppColors.line)),
+      ),
+      child: Row(
+        children: [
+          for (var i = 0; i < labels.length; i++)
+            Padding(
+              padding: EdgeInsets.only(right: i == labels.length - 1 ? 0 : 22),
+              child: Semantics(
+                selected: i == selected,
+                button: true,
+                child: InkWell(
+                  onTap: () => onChanged(i),
+                  child: Container(
+                    padding: const EdgeInsets.only(top: 6, bottom: 10),
                     decoration: BoxDecoration(
-                      color: AppColors.card,
-                      borderRadius: BorderRadius.circular(22),
-                      border: Border.all(
-                        color: AppColors.cardEdge.withValues(alpha: 0.6),
+                      border: Border(
+                        bottom: BorderSide(
+                          width: 3,
+                          color: i == selected
+                              ? AppColors.terracotta
+                              : Colors.transparent,
+                        ),
                       ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            stats[i].value,
-                            maxLines: 1,
-                            style: AppFonts.serif(
-                              fontSize: 23,
-                              color: AppColors.ink,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          stats[i].label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: AppColors.inkMuted,
-                          ),
-                        ),
-                      ],
+                    child: Text(
+                      labels[i],
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: i == selected
+                            ? AppColors.ink
+                            : AppColors.inkMuted,
+                      ),
                     ),
                   ),
-          ),
+                ),
+              ),
+            ),
         ],
-      ],
+      ),
     );
   }
 }

@@ -15,6 +15,8 @@ import 'calendar_sync.dart';
 import '../models/home_extras.dart';
 import 'file_local_store.dart';
 import 'home_extras.dart';
+import 'medicines.dart';
+import '../models/medicine.dart';
 import 'plan_prefs.dart';
 import 'plan_prep.dart';
 import 'streak.dart';
@@ -41,6 +43,7 @@ class Reminders {
     'kitchen',
     'expiry',
     'house',
+    'meds',
     'streak',
   ];
 
@@ -124,9 +127,11 @@ class Reminders {
       color: _brand,
       // El texto entero al desplegar, no cortado en una línea.
       styleInformation: BigTextStyleInformation(r.body),
-      category: r.kind == 'tasks'
+      category: r.kind == 'tasks' || r.kind == 'meds'
           ? AndroidNotificationCategory.reminder
           : AndroidNotificationCategory.recommendation,
+      // Las tomas no se leen con el móvil bloqueado.
+      visibility: r.kind == 'meds' ? NotificationVisibility.private : null,
     ),
     iOS: DarwinNotificationDetails(threadIdentifier: r.kind),
   );
@@ -298,9 +303,15 @@ class Reminders {
         house = await _house(client, homeId, today);
       } catch (_) {}
     }
+    var doses = <Reminder>[];
+    if (!skip.contains('meds')) {
+      try {
+        doses = await _doses(client, homeId, now);
+      } catch (_) {}
+    }
     final streak = skip.contains('streak') ? null : await Streak.load(client);
     return plan(
-      house: house,
+      house: [...house, ...doses],
       notes: notes,
       tasks: tasks,
       items: items,
@@ -309,6 +320,27 @@ class Reminders {
       defrost: defrost,
       cookDays: cookDays,
     );
+  }
+
+  /// Tomas de medicinas: solo los avisos de esta persona (RLS), a su hora.
+  static Future<List<Reminder>> _doses(
+    SupabaseClient client,
+    String homeId,
+    DateTime now,
+  ) async {
+    final svc = Medicines(client);
+    final reminders = await svc.reminders(homeId);
+    if (reminders.isEmpty) return const [];
+    final meds = await svc.list(homeId);
+    return [
+      for (final d in doseSchedule(reminders, meds, now: now, days: _days))
+        (
+          at: d.at,
+          title: appL10n.medNotifTitle(d.name),
+          body: d.dose ?? appL10n.medNotifBody,
+          kind: 'meds',
+        ),
+    ];
   }
 
   /// Mascotas y facturas, si el hogar las tiene encendidas: a las 10:00 del
@@ -415,6 +447,16 @@ class Reminders {
         ));
         away = t;
       }
+    }
+    // Papeles: 60 días antes de caducar, para pedir cita con tiempo.
+    for (final doc in await svc.documents(homeId)) {
+      final d = doc.until;
+      out.add((
+        at: at(d.subtract(const Duration(days: 60))),
+        title: appL10n.remDoc(doc.title, '${d.day}/${d.month}/${d.year}'),
+        body: appL10n.remDocBody,
+        kind: 'house',
+      ));
     }
     final until = today.add(const Duration(days: _days));
     return [
@@ -597,6 +639,7 @@ class Reminders {
       out.removeWhere(
         (r) =>
             r.kind != 'house' &&
+            r.kind != 'meds' &&
             r.kind != 'notes' &&
             r.kind != 'tasks' &&
             trip.covers(r.at),

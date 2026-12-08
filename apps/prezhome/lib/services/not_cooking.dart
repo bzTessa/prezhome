@@ -77,6 +77,7 @@ class NotCooking {
         [
           for (final r in recipes)
             if (r.id != currentRecipeId &&
+                !r.isFreezerPiece &&
                 mainMeal(r) &&
                 (!r.needsCooking || (r.totalTimeMinutes ?? 99) <= 15))
               r,

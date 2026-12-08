@@ -196,6 +196,9 @@ const maintenancePresets =
         icon: Icons.local_fire_department_rounded,
       ),
       (key: 'car', count: 1, unit: 'year', icon: Icons.directions_car_rounded),
+      (key: 'smoke', count: 1, unit: 'year', icon: Icons.sensors_rounded),
+      (key: 'radiators', count: 1, unit: 'year', icon: Icons.heat_pump_rounded),
+      (key: 'heater', count: 1, unit: 'year', icon: Icons.water_drop_rounded),
     ];
 
 /// Dibujo de cada mantenimiento sugerido, para el estilo cálido.
@@ -208,5 +211,6 @@ String maintenanceImage(String key) =>
       'curtains' => 'est_salon',
       'boiler' => 'casa_electrodomesticos',
       'car' => 'est_exterior',
+      'heater' || 'radiators' => 'casa_electrodomesticos',
       _ => 'est_mantenimiento',
     }}.png';

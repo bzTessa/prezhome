@@ -6,7 +6,8 @@ enum HomeExtra {
   trips('trips'),
   guests('guests'),
   plants('plants'),
-  car('car');
+  car('car'),
+  meds('meds');
 
   const HomeExtra(this.id);
   final String id;
@@ -273,7 +274,7 @@ class HouseDue {
 
   /// 'care' (cuidado de una mascota), 'food' (se acaba su comida),
   /// 'renewal' (renueva un contrato), 'car' (revisión del coche) o
-  /// 'guests' (vienen invitados).
+  /// 'guests' (vienen invitados) o 'document' (caduca un papel).
   final String kind;
   final DateTime on;
   final String title;
@@ -298,6 +299,7 @@ List<HouseDue> houseDue({
   List<Car> cars = const [],
   List<CarCare> carCare = const [],
   List<GuestEvent> events = const [],
+  List<({String title, DateTime until})> documents = const [],
   int days = 7,
 }) {
   final t = _day(today);
@@ -339,6 +341,15 @@ List<HouseDue> houseDue({
       continue;
     }
     out.add(HouseDue(kind: 'guests', on: d, title: e.title, event: e));
+  }
+  // Los papeles salen 60 días antes de caducar y hasta 30 días después.
+  for (final doc in documents) {
+    final d = _day(doc.until);
+    if (d.subtract(const Duration(days: 60)).isAfter(t) ||
+        d.add(const Duration(days: 30)).isBefore(t)) {
+      continue;
+    }
+    out.add(HouseDue(kind: 'document', on: d, title: doc.title));
   }
   out.sort((a, b) => a.on.compareTo(b.on));
   return out;

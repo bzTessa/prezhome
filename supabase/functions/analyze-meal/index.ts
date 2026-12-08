@@ -9,6 +9,9 @@
 // Con mode: "pantry" mira en cambio una foto de la nevera, el congelador o la
 // despensa y lista los productos que se ven (nombre genérico y cuántos), para
 // que la app los proponga en una lista revisable antes de guardarlos.
+// Con mode: "medicine" lee la caja (o varias) de un medicamento para el
+// Botiquín: nombre tal como viene, forma, unidades de la caja y caducidad.
+// Solo lee lo impreso: no da indicaciones médicas.
 // Mismo cupo (meal_photo): en "Tu plan" sale como fotos de platos y nevera.
 //
 // Seguridad: valida JWT, obtiene home_id con service_role, controla el límite
@@ -123,6 +126,34 @@ Reglas:
 - Como mucho 40 productos. Si no ves ningún producto, "items" vacío.`;
 }
 
+function buildMedicinePrompt(language: string): string {
+  return `Miras una foto de una o varias cajas o envases de medicamentos o de
+botiquín (tiritas, suero, termómetro…) de una casa. Lee lo que viene IMPRESO
+para apuntarlos en el botiquín de casa.
+
+Devuelve SOLO un objeto JSON válido (sin markdown, sin texto alrededor) con esta
+forma exacta:
+{
+  "items": [
+    {
+      "name": string,          // nombre corto como viene en la caja, con la dosis si la pone ("Ibuprofeno 600 mg", "Dalsy", "Tiritas")
+      "form": string,          // una de: pills, syrup, sachets, drops, cream, spray, inhaler, firstaid, other
+      "units_per_box": number, // cuántas trae (comprimidos, sobres, ml, tiritas…); 0 si no se lee
+      "expires": string        // caducidad "AAAA-MM" si se lee (CAD, EXP, "Caducidad"); "" si no se ve
+    }
+  ],
+  "note": string             // nota breve en ${language}: qué no se lee bien (p. ej. la fecha está en la solapa)
+}
+
+Reglas:
+- Solo lee lo impreso. No des indicaciones, dosis ni consejos médicos.
+- Una caja por elemento; dos cajas iguales, dos elementos.
+- No inventes fechas: si no se ve la caducidad, "expires" vacío.
+- No confundas el lote (LOT) ni la fecha de fabricación con la caducidad.
+- Como mucho 20 elementos. Si no ves ningún medicamento, "items" vacío.
+- "note" en ${language}.`;
+}
+
 serveAi("meal_photo", async (req, useCredit) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -189,6 +220,8 @@ serveAi("meal_photo", async (req, useCredit) => {
             {
               text: body?.mode === "pantry"
                 ? buildPantryPrompt(recipeLocale(body).language)
+                : body?.mode === "medicine"
+                ? buildMedicinePrompt(recipeLocale(body).language)
                 : buildPrompt(recipeLocale(body).language),
             },
             { inline_data: { mime_type: mimeType, data: imageBase64 } },

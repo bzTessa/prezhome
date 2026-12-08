@@ -27,6 +27,7 @@ class RecipePhotoService {
     Iterable<String> ingredients = const [],
     Iterable<String> exclude = const [],
     String? verifyUrl,
+    bool generateAi = false,
   }) {
     final en = titleEn?.trim() ?? '';
     final desc = description?.trim() ?? '';
@@ -45,6 +46,7 @@ class RecipePhotoService {
       if (ings.isNotEmpty) 'ingredients': ings,
       if (seen.isNotEmpty) 'exclude': seen,
       if (verify.isNotEmpty) 'verify_url': verify,
+      if (generateAi) 'generate_ai': true,
     };
   }
 
@@ -94,6 +96,31 @@ class RecipePhotoService {
       debugPrint('RecipePhotoService error: $e');
     }
     return (url: null, retry: true);
+  }
+
+  /// Crea una foto nueva del plato con IA (gasta 1 foto del cupo del mes) y
+  /// la guarda en la caché compartida para recetas parecidas de otros
+  /// hogares. Devuelve su URL. Lanza si falla (sin cupo, IA no disponible):
+  /// el mensaje del servidor sale con friendlyError.
+  Future<String> generate({
+    required String title,
+    String? description,
+    Iterable<String> ingredients = const [],
+  }) async {
+    final res = await _client.functions.invoke(
+      _function,
+      body: requestBody(
+        title: title,
+        description: description,
+        ingredients: ingredients,
+        generateAi: true,
+      ),
+    );
+    final url = res.data is Map ? (res.data as Map)['url']?.toString() : null;
+    if (url == null || url.isEmpty) {
+      throw StateError('recipe-photo generate_ai sin url');
+    }
+    return url;
   }
 
   /// ¿La foto [url] es de verdad este plato? true / false, o null si no se ha

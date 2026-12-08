@@ -58,5 +58,21 @@ void main() {
         'https://images.unsplash.com/x',
       );
     });
+
+    test('generate_ai solo al pedir la foto con IA', () {
+      expect(
+        RecipePhotoService.requestBody(
+          title: 'Lentejas',
+        ).containsKey('generate_ai'),
+        isFalse,
+      );
+      expect(
+        RecipePhotoService.requestBody(
+          title: 'Lentejas',
+          generateAi: true,
+        )['generate_ai'],
+        isTrue,
+      );
+    });
   });
 }

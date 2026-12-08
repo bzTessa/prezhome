@@ -23,6 +23,7 @@ import 'tasks_screen.dart';
 import 'inbox_screen.dart';
 import 'scan_ticket_screen.dart';
 import 'theme/app_motion.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
 import 'utils/quick_capture.dart';
 import 'widgets/offline_banner.dart';
@@ -33,22 +34,31 @@ import 'widgets/hand_drawn_tab_icon.dart';
 import 'widgets/animations/app_transitions.dart';
 import 'services/onboarding_applier.dart';
 import 'services/first_steps.dart';
+import 'services/app_tour.dart';
+import 'widgets/app_tour_card.dart';
 
 /// Identidad semántica de cada pestaña del shell. Se usa para calcular los
 /// índices por identidad (no por número) de forma que la navegación siga
 /// funcionando aunque alguna pestaña opcional desaparezca.
 enum TabId { comidas, compra, inicio, tareas }
 
+/// Sección (y color) de cada pestaña.
+AppSection sectionOfTab(TabId id) => switch (id) {
+  TabId.inicio => AppSection.hoy,
+  TabId.comidas => AppSection.comida,
+  TabId.compra => AppSection.compra,
+  TabId.tareas => AppSection.casa,
+};
+
 /// Orden FIJO de las pestañas principales: Hoy, Comida, Compra (Lista | En
-/// casa) y Tareas, acompañadas del botón global "+". Tareas solo sale si el
-/// modo elegido la usa (en "Esencial" no hay tareas); se vuelve a encender
-/// desde Ajustes > Cómo usas PrezHome.
+/// casa) y Casa (tareas y apartados del hogar), con el botón global "+".
 List<TabId> computeVisibleTabIds(DashboardPrefs prefs) {
   return [
     TabId.inicio,
     TabId.comidas,
     TabId.compra,
-    if (prefs.isModuleEnabled(HomeModule.tasks)) TabId.tareas,
+    // Casa sale siempre: sin tareas, enseña solo lo de la casa.
+    TabId.tareas,
   ];
 }
 
@@ -276,6 +286,148 @@ class MainShellState extends State<MainShell> {
     } catch (e) {
       debugPrint('MainShell._loadPrefs error: $e');
     }
+    _maybeStartTour();
+  }
+
+  // Minitour: paradas que se enseñan y por cuál va (null = sin tour).
+  List<({TabId tab, int sub, TourStop stop})>? _tour;
+  int _tourAt = 0;
+  bool _tourChecked = false;
+
+  /// La primera vez, solo en cuentas nuevas (con «Primeros pasos»).
+  Future<void> _maybeStartTour() async {
+    if (_tourChecked || FirstSteps.state.value == null) return;
+    _tourChecked = true;
+    if (await AppTour.seen()) return;
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    if (mounted && _tour == null) startTour();
+  }
+
+  /// Empieza el minitour en Hoy. Lo usa también Ajustes > Ayuda.
+  void startTour() {
+    final l = context.l;
+    final stops = [
+      (
+        tab: TabId.inicio,
+        sub: 0,
+        stop: TourStop(
+          image: 'assets/images/hoy_manana.png',
+          title: l.tourHoyTitle,
+          body: l.tourHoyBody,
+        ),
+      ),
+      (
+        tab: TabId.comidas,
+        sub: 0,
+        stop: TourStop(
+          image: 'assets/images/ilust_plan_semana.png',
+          title: l.tourComidaTitle,
+          body: l.tourComidaBody,
+        ),
+      ),
+      (
+        tab: TabId.compra,
+        sub: 0,
+        stop: TourStop(
+          image: 'assets/images/onb_compra.png',
+          title: l.tourListaTitle,
+          body: l.tourListaBody,
+        ),
+      ),
+      (
+        tab: TabId.compra,
+        sub: 1,
+        stop: TourStop(
+          image: 'assets/images/zona_nevera.png',
+          title: l.tourEnCasaTitle,
+          body: l.tourEnCasaBody,
+        ),
+      ),
+      (
+        tab: TabId.tareas,
+        sub: 0,
+        stop: TourStop(
+          image: 'assets/images/reparto_semana.png',
+          title: l.tourTareasTitle,
+          body: l.tourTareasBody,
+        ),
+      ),
+      (
+        tab: TabId.inicio,
+        sub: 0,
+        stop: TourStop(
+          image: 'assets/images/tic_escanear.png',
+          title: l.tourMasTitle,
+          body: l.tourMasBody,
+        ),
+      ),
+      (
+        tab: TabId.inicio,
+        sub: 0,
+        stop: TourStop(
+          image: 'assets/images/onb_hogar.png',
+          title: l.tourCasaTitle,
+          body: l.tourCasaBody(
+            l.tabLabel('tareas'),
+            l.casaAddMore,
+            l.settingsTitle,
+            l.stSecHelp,
+          ),
+        ),
+      ),
+    ];
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    setState(() {
+      _tour = stops;
+      _tourAt = 0;
+    });
+    _showTourStop();
+  }
+
+  /// Lleva a la pestaña de la parada sin tachar «Primeros pasos» ni sacar
+  /// las pistas de una frase (el tour ya lo explica).
+  void _showTourStop() {
+    final t = _tour![_tourAt];
+    final i = _indexOf(t.tab);
+    setState(() {
+      _index = i;
+      if (t.tab == TabId.compra) _compraInitialSubTab = t.sub;
+    });
+    if (t.tab == TabId.compra) {
+      _compraKey.currentState?.showSubTab(t.sub);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _compraKey.currentState?.showSubTab(t.sub);
+      });
+    }
+  }
+
+  void _tourStep(int delta) {
+    final tour = _tour;
+    if (tour == null) return;
+    final next = _tourAt + delta;
+    if (next < 0) return;
+    if (next >= tour.length) return _endTour();
+    HapticFeedback.selectionClick();
+    setState(() => _tourAt = next);
+    _showTourStop();
+  }
+
+  /// Al acabar o saltar: no vuelve a salir solo, las pistas de pestaña ya
+  /// no hacen falta y se vuelve a Hoy.
+  void _endTour() {
+    final tour = _tour;
+    if (tour == null) return;
+    setState(() {
+      _tour = null;
+      _index = _indexOf(TabId.inicio);
+    });
+    _compraInitialSubTab = 0;
+    _compraKey.currentState?.showSubTab(0);
+    AppTour.markSeen();
+    for (final tab in {for (final t in tour) t.tab}) {
+      FirstSteps.takeHint(tab.name);
+    }
+    _homeKey.currentState?.refreshActiveView();
   }
 
   /// Construye la lista ordenada de pestañas en un orden FIJO
@@ -334,7 +486,9 @@ class MainShellState extends State<MainShell> {
       case TabId.tareas:
         return _TabDescriptor(
           id: id,
-          page: const TasksScreen(),
+          page: TasksScreen(
+            tasksEnabled: _prefs.isModuleEnabled(HomeModule.tasks),
+          ),
           icon: Icons.check_circle_outline,
           selectedIcon: Icons.check_circle,
         );
@@ -399,9 +553,9 @@ class MainShellState extends State<MainShell> {
     _arrived(index);
   }
 
-  /// Primeros pasos: entrar en Comida o Compra tacha su paso, y la primera
-  /// vez en cada pestaña sale una pista de una frase que se puede cerrar.
-  Future<void> _arrived(int index) async {
+  /// Primeros pasos: entrar en Comida o Compra tacha su paso. Sin avisos
+  /// por pestaña: la ayuda del primer uso es el minitour y Primeros pasos.
+  void _arrived(int index) {
     final id = _tabs[index].id;
     if (id == TabId.comidas) FirstSteps.mark(FirstStep.plan);
     if (id == TabId.compra) {
@@ -411,24 +565,6 @@ class MainShellState extends State<MainShell> {
           : _compraKey.currentState?.currentSubTab ?? 0;
       FirstSteps.mark(sub == 0 ? FirstStep.list : FirstStep.pantry);
     }
-    final l = context.l;
-    final hint = switch (id) {
-      TabId.comidas => l.hintComidas,
-      TabId.compra => l.hintCompra,
-      TabId.tareas => l.hintTareas,
-      _ => null,
-    };
-    if (hint == null || !await FirstSteps.takeHint(id.name)) return;
-    if (!mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(hint),
-          duration: const Duration(seconds: 8),
-          action: SnackBarAction(label: l.hintOk, onPressed: () {}),
-        ),
-      );
   }
 
   /// Atajos públicos para el buscador general.
@@ -534,7 +670,7 @@ class MainShellState extends State<MainShell> {
       });
       return;
     }
-    if (kind == 'expiry') {
+    if (kind == 'expiry' || kind == 'meds') {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _goToDespensa();
       });
@@ -641,7 +777,11 @@ class MainShellState extends State<MainShell> {
                           child: _opened.contains(_tabs[i].id)
                               ? FadeInOnActivate(
                                   active: i == _index,
-                                  child: _tabs[i].page,
+                                  child: SectionScope.wrap(
+                                    context,
+                                    section: sectionOfTab(_tabs[i].id),
+                                    child: _tabs[i].page,
+                                  ),
                                 )
                               : const SizedBox.shrink(),
                         ),
@@ -654,6 +794,18 @@ class MainShellState extends State<MainShell> {
         );
       },
     );
+    final tour = _tour;
+    final tourLayer = tour == null
+        ? null
+        : Positioned.fill(
+            child: AppTourLayer(
+              stops: [for (final t in tour) t.stop],
+              index: _tourAt,
+              onNext: () => _tourStep(1),
+              onBack: () => _tourStep(-1),
+              onSkip: _endTour,
+            ),
+          );
     final overlayStyle = AppColors.dark
         ? SystemUiOverlayStyle.light
         : SystemUiOverlayStyle.dark;
@@ -666,16 +818,22 @@ class MainShellState extends State<MainShell> {
             children: [
               _SideNav(
                 items: navItems,
+                enabled: tour == null,
                 selectedIndex: _index,
                 onSelected: _onDestinationSelected,
                 onQuickAdd: _openGlobalCapture,
               ),
               Expanded(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 860),
-                    child: body,
-                  ),
+                child: Stack(
+                  children: [
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 860),
+                        child: body,
+                      ),
+                    ),
+                    ?tourLayer,
+                  ],
                 ),
               ),
             ],
@@ -684,44 +842,48 @@ class MainShellState extends State<MainShell> {
       );
     }
     final darkBar = AppColors.warm && !AppColors.dark;
+    // La pestaña elegida se pinta con el color de su sección.
+    final sec = SectionColors.of(sectionOfTab(_tabs[_index].id));
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: overlayStyle,
       child: Scaffold(
         backgroundColor: AppColors.cream,
-        body: body,
+        body: tourLayer == null ? body : Stack(children: [body, tourLayer]),
         // Barra flotante compartida (packages/prez_ui): 4 pestañas + botón "+"
         // global con el borde y sombra del estilo táctil.
         bottomNavigationBar: SafeArea(
           top: false,
           minimum: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-          child: FloatingNavBar(
-            items: navItems,
-            selectedIndex: _index,
-            onSelected: _onDestinationSelected,
-            action: FloatingNavAction(
-              icon: Icons.add_rounded,
-              tooltip: context.l.captureTitle,
-              onPressed: _openGlobalCapture,
+          // Durante el tour la barra solo enseña dónde está cada cosa.
+          child: IgnorePointer(
+            ignoring: tour != null,
+            child: FloatingNavBar(
+              items: navItems,
+              selectedIndex: _index,
+              onSelected: _onDestinationSelected,
+              action: FloatingNavAction(
+                icon: Icons.add_rounded,
+                tooltip: context.l.captureTitle,
+                onPressed: _openGlobalCapture,
+              ),
+              // Cocina cálida: barra oscura de tinta y "+" dorado.
+              backgroundColor: darkBar ? AppColors.ink : AppColors.card,
+              border: darkBar
+                  ? null
+                  : Border.all(color: AppColors.cardEdge, width: 1),
+              indicatorColor: sec.navFill,
+              selectedColor: sec.onNavFill,
+              unselectedColor: darkBar
+                  ? const Color(0xFFB9AC9C)
+                  : AppColors.inkMuted,
+              actionColor: darkBar ? AppColors.gold : AppColors.terracotta,
+              actionForegroundColor: darkBar
+                  ? AppColors.onBrand
+                  : AppColors.onTerracotta,
+              shadow: darkBar ? AppElevation.level1 : AppElevation.level2,
+              duration: AppMotion.slow,
+              curve: AppMotion.springCurve(AppMotion.fluidDefault),
             ),
-            // Cocina cálida: barra oscura de tinta y "+" dorado.
-            backgroundColor: darkBar ? AppColors.ink : AppColors.card,
-            border: darkBar
-                ? null
-                : Border.all(color: AppColors.cardEdge, width: 1),
-            indicatorColor: darkBar
-                ? AppColors.cream.withValues(alpha: 0.14)
-                : AppColors.terracottaBg,
-            selectedColor: darkBar ? AppColors.cream : AppColors.terracottaText,
-            unselectedColor: darkBar
-                ? const Color(0xFFB9AC9C)
-                : AppColors.inkMuted,
-            actionColor: darkBar ? AppColors.gold : AppColors.terracotta,
-            actionForegroundColor: darkBar
-                ? AppColors.onBrand
-                : AppColors.onTerracotta,
-            shadow: darkBar ? AppElevation.level1 : AppElevation.level2,
-            duration: AppMotion.slow,
-            curve: AppMotion.springCurve(AppMotion.fluidDefault),
           ),
         ),
       ),
@@ -737,8 +899,10 @@ class _SideNav extends StatelessWidget {
     required this.selectedIndex,
     required this.onSelected,
     required this.onQuickAdd,
+    this.enabled = true,
   });
 
+  final bool enabled;
   final List<FloatingNavItem> items;
   final int selectedIndex;
   final ValueChanged<int> onSelected;
@@ -746,57 +910,60 @@ class _SideNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 232,
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        border: Border(right: BorderSide(color: AppColors.line)),
-      ),
-      child: SafeArea(
-        right: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Image.asset(
-                      'assets/brand/app_icon.png',
-                      width: 40,
-                      height: 40,
-                      cacheWidth: 120,
+    return IgnorePointer(
+      ignoring: !enabled,
+      child: Container(
+        width: 232,
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          border: Border(right: BorderSide(color: AppColors.line)),
+        ),
+        child: SafeArea(
+          right: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: Image.asset(
+                        'assets/brand/app_icon.png',
+                        width: 40,
+                        height: 40,
+                        cacheWidth: 120,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Text(
-                    'PrezHome',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.ink,
+                    const SizedBox(width: 12),
+                    Text(
+                      'PrezHome',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.ink,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 32),
-              for (var i = 0; i < items.length; i++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: _SideNavTile(
-                    item: items[i],
-                    selected: i == selectedIndex,
-                    onTap: () => onSelected(i),
-                  ),
+                  ],
                 ),
-              const Spacer(),
-              TactileButton(
-                label: context.l.captureTitle,
-                icon: Icons.add_rounded,
-                onPressed: onQuickAdd,
-              ),
-            ],
+                const SizedBox(height: 32),
+                for (var i = 0; i < items.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: _SideNavTile(
+                      item: items[i],
+                      selected: i == selectedIndex,
+                      onTap: () => onSelected(i),
+                    ),
+                  ),
+                const Spacer(),
+                TactileButton(
+                  label: context.l.captureTitle,
+                  icon: Icons.add_rounded,
+                  onPressed: onQuickAdd,
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -44,6 +44,11 @@ class InventoryItem {
   /// sin sincronizar.
   final DateTime? addedAt;
 
+  /// Qué es en el congelador, para combinarlo o cocinarlo: kit (bolsa para
+  /// cocinar), base, protein, sauce, veg o chopped (verdura troceada). Null en
+  /// lo demás; ver `FreezerStock.roleOf`, que también lo adivina por nombre.
+  final String? freezerRole;
+
   InventoryItem({
     required this.id,
     required this.homeId,
@@ -61,6 +66,7 @@ class InventoryItem {
     this.bestBefore,
     this.imageUrl,
     this.addedAt,
+    this.freezerRole,
   });
 
   // Devuelve el valor como String si no es null ni vacío; si no, null. Trata
@@ -92,6 +98,7 @@ class InventoryItem {
       bestBefore: _date(map['best_before']),
       imageUrl: _nonEmptyString(map['image_url']),
       addedAt: _date(map['created_at']),
+      freezerRole: _nonEmptyString(map['freezer_role']),
     );
   }
 
@@ -111,6 +118,8 @@ class InventoryItem {
       'frozen_on': frozenOn?.toIso8601String().split('T').first,
       'best_before': bestBefore?.toIso8601String().split('T').first,
       'image_url': imageUrl,
+      // Solo si lo lleva: así las filas normales no dependen de la columna.
+      if (freezerRole != null) 'freezer_role': freezerRole,
     };
   }
 
@@ -137,6 +146,7 @@ class InventoryItem {
       'frozen_on': frozenOn?.toIso8601String().split('T').first,
       'best_before': bestBefore?.toIso8601String().split('T').first,
       'image_url': imageUrl,
+      if (freezerRole != null) 'freezer_role': freezerRole,
       if (addedAt != null) 'created_at': addedAt!.toUtc().toIso8601String(),
     };
   }

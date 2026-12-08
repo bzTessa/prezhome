@@ -6,19 +6,10 @@ import 'package:share_plus/share_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:intl/intl.dart';
 
+import 'main_shell.dart';
 import 'economy_screen.dart';
 import 'shared_expenses_screen.dart';
-import 'daily_items_screen.dart';
-import 'home_info_screen.dart';
-import 'bills_screen.dart';
-import 'car_screen.dart';
-import 'guests_screen.dart';
-import 'plants_screen.dart';
-import 'pets_screen.dart';
-import 'away_screen.dart';
-import 'models/home_extras.dart';
 import 'services/home_extras.dart';
-import 'widgets/home_extras_sheet.dart';
 import 'services/data_export.dart';
 import 'peques_screen.dart';
 import 'plan_usage_screen.dart';
@@ -818,11 +809,11 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     );
   }
 
-  /// Todo lo de la casa, que antes estaba repartido con Ajustes: ficha,
-  /// súpers, país, gastos, lo aprendido, vuestros números y los precios.
+  /// Los datos del hogar: súpers, país, gastos, lo aprendido, vuestros
+  /// números y los precios. Los apartados de la casa viven en la pestaña
+  /// Casa.
   List<Widget> _houseGroups(_HouseholdData data) {
     final homeId = data.homeId!;
-    final extras = HomeExtras.current.value;
     void push(Widget screen) => Navigator.of(
       context,
     ).push(MaterialPageRoute<void>(builder: (_) => screen));
@@ -830,84 +821,6 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
       SettingsGroup(
         title: context.l.hhSecHouse,
         children: [
-          SettingsRow(
-            icon: Icons.home_work_outlined,
-            title: context.l.hiTile,
-            image: 'assets/images/casa_wifi.png',
-            subtitle: context.l.hiTileSub,
-            iconBg: AppColors.terracottaBg,
-            iconFg: AppColors.terracotta,
-            onTap: () => push(HomeInfoScreen(homeId: homeId)),
-          ),
-          SettingsRow(
-            icon: Icons.local_drink_outlined,
-            title: context.l.dlyTitle,
-            image: 'assets/images/hab_cada_dia.png',
-            subtitle: context.l.dlyTileSub,
-            iconBg: AppColors.peachBg,
-            iconFg: AppColors.peach,
-            onTap: () => push(DailyItemsScreen(homeId: homeId)),
-          ),
-          if (extras.contains(HomeExtra.pets))
-            SettingsRow(
-              icon: Icons.pets_rounded,
-              title: context.l.xtPets,
-              image: 'assets/images/casa_mascotas.png',
-              subtitle: context.l.xtPetsSub,
-              iconBg: AppColors.peachBg,
-              iconFg: AppColors.peach,
-              onTap: () => push(PetsScreen(homeId: homeId)),
-            ),
-          if (extras.contains(HomeExtra.trips))
-            SettingsRow(
-              icon: Icons.luggage_outlined,
-              title: context.l.xtTrips,
-              image: 'assets/images/casa_viaje.png',
-              subtitle: context.l.xtTripsSub,
-              iconBg: AppColors.frostBg,
-              iconFg: AppColors.ink,
-              onTap: () => push(AwayScreen(homeId: homeId)),
-            ),
-          if (extras.contains(HomeExtra.bills))
-            SettingsRow(
-              icon: Icons.receipt_long_outlined,
-              title: context.l.xtBills,
-              image: 'assets/images/casa_facturas.png',
-              subtitle: context.l.xtBillsSub,
-              iconBg: AppColors.sageBg,
-              iconFg: AppColors.sage,
-              onTap: () => push(BillsScreen(homeId: homeId)),
-            ),
-          if (extras.contains(HomeExtra.guests))
-            SettingsRow(
-              icon: Icons.groups_outlined,
-              title: context.l.xtGuests,
-              image: 'assets/images/casa_invitados.png',
-              subtitle: context.l.xtGuestsSub,
-              iconBg: AppColors.terracottaBg,
-              iconFg: AppColors.terracotta,
-              onTap: () => push(GuestsScreen(homeId: homeId)),
-            ),
-          if (extras.contains(HomeExtra.plants))
-            SettingsRow(
-              icon: Icons.local_florist_outlined,
-              title: context.l.xtPlants,
-              image: 'assets/images/casa_plantas.png',
-              subtitle: context.l.xtPlantsSub,
-              iconBg: AppColors.sageBg,
-              iconFg: AppColors.sage,
-              onTap: () => push(PlantsScreen(homeId: homeId)),
-            ),
-          if (extras.contains(HomeExtra.car))
-            SettingsRow(
-              icon: Icons.directions_car_outlined,
-              title: context.l.xtCar,
-              image: 'assets/images/casa_coche.png',
-              subtitle: context.l.xtCarSub,
-              iconBg: AppColors.frostBg,
-              iconFg: AppColors.ink,
-              onTap: () => push(CarScreen(homeId: homeId)),
-            ),
           _supermarketsRow(data),
           ValueListenableBuilder(
             valueListenable: HomeCountry.current,
@@ -918,27 +831,6 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               subtitle: context.l.countryHint,
               onTap: () => _pickCountry(homeId),
             ),
-          ),
-          if (data.peopleCount > 1)
-            SettingsRow(
-              icon: Icons.handshake_outlined,
-              title: context.l.sxTile,
-              image: 'assets/images/ilust_cuentas.png',
-              subtitle: context.l.sxTileSub,
-              iconBg: AppColors.sageBg,
-              iconFg: AppColors.sage,
-              onTap: () => push(SharedExpensesScreen(homeId: homeId)),
-            ),
-          SettingsRow(
-            icon: Icons.add_home_outlined,
-            title: context.l.xtTile,
-            subtitle: extras.length == HomeExtra.values.length
-                ? context.l.xtTileAll
-                : context.l.xtTileSub,
-            onTap: () async {
-              await showHomeExtrasSheet(context, homeId);
-              if (mounted) setState(() {});
-            },
           ),
           SettingsRow(
             icon: Icons.auto_awesome_outlined,
@@ -972,6 +864,16 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             iconFg: AppColors.lilac,
             onTap: () => push(const StatsScreen()),
           ),
+          if (data.peopleCount > 1)
+            SettingsRow(
+              icon: Icons.handshake_outlined,
+              title: context.l.sxTile,
+              image: 'assets/images/ilust_cuentas.png',
+              subtitle: context.l.sxTileSub,
+              iconBg: AppColors.sageBg,
+              iconFg: AppColors.sage,
+              onTap: () => push(SharedExpensesScreen(homeId: homeId)),
+            ),
         ],
       ),
       SettingsGroup(
@@ -1257,6 +1159,13 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           title: context.l.stSecHelp,
           children: [
             SettingsRow(
+              icon: Icons.explore_outlined,
+              title: context.l.stTour,
+              subtitle: context.l.stTourSub,
+              image: 'assets/images/bienvenida_casa.png',
+              onTap: _replayTour,
+            ),
+            SettingsRow(
               icon: Icons.mail_outline_rounded,
               title: context.l.stSupport,
               subtitle: '${context.l.stSupportSub} · $supportEmail',
@@ -1271,6 +1180,14 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           ],
         ),
       ],
+    );
+  }
+
+  /// Vuelve a la pantalla principal y repite el minitour.
+  void _replayTour() {
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => MainShell.current?.startTour(),
     );
   }
 

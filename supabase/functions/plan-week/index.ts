@@ -11,6 +11,8 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { aiLimitMessage, serveAi } from "../_shared/ai_limit.ts";
 import { recipeLocale, recipeLocaleLine } from "../_shared/recipe_locale.ts";
+import { pantryLimit, themeLine } from "./themes.ts";
+import { homePersonLine } from "./people.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -120,7 +122,10 @@ function buildPrompt(p: Record<string, unknown>, people: string[]): string {
     ? (p.avoid as string[]).filter((s) => s && s.trim()).slice(0, 40)
     : [];
   const pantry = Array.isArray(p.pantry)
-    ? (p.pantry as string[]).filter((s) => s && s.trim()).slice(0, 25)
+    ? (p.pantry as string[]).filter((s) => s && s.trim()).slice(
+      0,
+      pantryLimit(p.theme),
+    )
     : [];
   const mealsText = meals.map((m) => `${MEALS[m]} ("${m}")`).join(", ");
   const slots = meals.length * 7;
@@ -142,7 +147,7 @@ Reglas de equilibrio (pauta mediterránea):
 - Las calorías por ración deben encajar con las necesidades de la gente de
   casa (reparte las del día entre las comidas). Las ALERGIAS son una
   restricción DURA para todos los platos; evita lo que no gusta.
-- Electrodomésticos: ${appliances || "cocina normal"}.${cookTime ? `\n- Tiempo de cocina preferido: ${cookTime}.` : ""}
+- Electrodomésticos: ${appliances || "cocina normal"}.${cookTime ? `\n- Tiempo de cocina preferido: ${cookTime}.` : ""}${themeLine(p.theme)}
 - Para cocinar menos, usa entre ${Math.ceil(slots * 0.55)} y ${slots} recetas
   distintas: una receta puede salir en dos huecos (sobras del día siguiente o
   doble ración), nunca más de dos veces.${avoid.length ? `\n- Son recetas NUEVAS: no repitas estas que el hogar ya tiene: ${avoid.join("; ")}.` : ""}${pantry.length ? `\n- Aprovecha si encaja lo que hay en casa (los primeros caducan antes): ${pantry.join("; ")}.` : ""}
@@ -169,7 +174,7 @@ Responde SOLO con JSON válido (sin markdown):
     }
   ],
   "plan": [ { "day": 1, "meal_type": "lunch", "recipe": "r1" } ],
-  "summary": string   // 1-2 frases: por qué la semana está equilibrada
+  "summary": string   // 1-2 frases: por qué la semana está equilibrada (y encaja con el tema, si lo hay)
 }
 
 "plan" debe cubrir los ${slots} huecos. Macros y calorías POR RACIÓN.
@@ -220,13 +225,14 @@ serveAi("recipes", async (req, useCredit) => {
         "sex, birth_date, height_cm, weight_kg, activity_level, goal, diet, allergies, disliked",
       )
       .eq("home_id", homeId);
-    const { count: extra } = await admin
+    const { data: extra } = await admin
       .from("home_people")
-      .select("id", { count: "exact", head: true })
-      .eq("home_id", homeId);
+      .select("kind, birth_date")
+      .eq("home_id", homeId)
+      .limit(8);
     const people = [
       ...(profiles ?? []).map((p) => personLine(p)),
-      ...Array(Math.min(extra ?? 0, 8)).fill("persona sin datos"),
+      ...(extra ?? []).map((p) => homePersonLine(p)),
     ];
     if (people.length === 0) people.push("adulto sin datos");
 

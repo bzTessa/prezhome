@@ -12,6 +12,7 @@ import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'batch_prep_timeline_screen.dart';
+import 'freezer_screen.dart';
 import 'models/dashboard_prefs.dart';
 import 'models/inventory_item.dart';
 import 'models/meal_plan_entry.dart';
@@ -35,8 +36,11 @@ import 'services/plan_repeats.dart';
 import 'services/plan_prep.dart';
 import 'services/plan_shopping.dart';
 import 'services/balanced_week.dart';
+import 'widgets/plan_theme_sheet.dart';
+import 'utils/pantry_ideas.dart';
 import 'services/saved_weeks.dart';
 import 'services/starter_week.dart';
+import 'main_shell.dart';
 import 'shopping_list_screen.dart';
 import 'widgets/food_image.dart';
 import 'widgets/product_search_sheet.dart';
@@ -525,17 +529,24 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
 
       // Platos ya congelados disponibles (kind='dish' en Congelador con receta).
       // Cada uno da para 'quantity' comidas de hogar. Los priorizamos.
+      // También las bolsas para cocinar (cada bolsa, una comida) y lo
+      // envuelto uno a uno (burritos). Se filtra
+      // aquí y no en la consulta para no depender de la columna nueva.
       final freezerRes = await _client
           .from('inventory_items')
-          .select('id, recipe_id, quantity, best_before')
+          .select()
           .eq('home_id', data.homeId!)
           .eq('category', 'Congelador')
-          .eq('kind', 'dish')
           .not('recipe_id', 'is', null)
           .order('best_before', ascending: true, nullsFirst: false);
       // Cola de "comidas congeladas" disponibles: {recipeId, itemId} por unidad.
       final freezerQueue = <_FrozenMeal>[];
       for (final f in (freezerRes as List)) {
+        if (f['kind'] != 'dish' &&
+            f['freezer_role'] != 'kit' &&
+            f['freezer_role'] != 'wrapped') {
+          continue;
+        }
         final recipeId = f['recipe_id'] as String?;
         final itemId = f['id'] as String;
         final qty = (f['quantity'] as num?)?.toDouble() ?? 0;
@@ -555,7 +566,9 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       // entran en el plan automático.
       final allowed = limits.safeRecipes([
         for (final r in data.recipes)
-          if (!r.trial) r,
+          // Las piezas de congelador (arroz en raciones, salsas) no son una
+          // comida por sí solas.
+          if (!r.trial && !r.isFreezerPiece) r,
       ]);
       final cookable = allowed
           .where((r) => data.prefs.canCook(r.appliance))
@@ -907,30 +920,16 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
     }
   }
 
-  /// "Semana equilibrada con IA": recetas nuevas para quien vive en casa,
-  /// sin depender de las guardadas. Sustituye la semana que se ve (salvo lo
-  /// que se repite) y rehace la compra.
+  /// "Semanas listas": recetas nuevas para quien vive en casa, sin depender
+  /// de las guardadas, con un tema (barata, rápida…) o equilibrada sin más.
+  /// Sustituye la semana que se ve (salvo lo que se repite) y rehace la
+  /// compra.
   Future<void> _balancedWeek(_PlanData data) async {
     final homeId = data.homeId;
     if (homeId == null) return;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(ctx.l.bwTitle),
-        content: Text(ctx.l.bwExplain),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(ctx.l.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(ctx.l.bwGo),
-          ),
-        ],
-      ),
-    );
-    if (ok != true || !mounted) return;
+    final theme = await showPlanThemeSheet(context);
+    if (theme == null || !mounted) return;
+    final themeName = context.l.ptName(camelKey(theme));
     final start = _weekStart;
     final nav = Navigator.of(context, rootNavigator: true);
     var open = true;
@@ -943,7 +942,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
             children: [
               const CircularProgressIndicator(),
               const SizedBox(width: 16),
-              Expanded(child: Text(ctx.l.bwWorking)),
+              Expanded(child: Text(ctx.l.ptWorking(themeName))),
             ],
           ),
         ),
@@ -955,8 +954,12 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       final week = await service.request(
         meals: PlanPrefs.current.value.planned(data.activeMeals),
         avoid: [for (final r in data.recipes) r.title],
-        pantry: hints.expiring.take(25).toList(),
+        // "Con lo de casa" mira toda la despensa; el resto, lo que caduca.
+        pantry: theme == 'pantry'
+            ? await _pantryNames(homeId)
+            : hints.expiring.take(25).toList(),
         appliances: data.prefs.appliances?.toList() ?? const [],
+        theme: theme,
       );
       final n = await service.apply(
         week: week,
@@ -1002,6 +1005,23 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
           backgroundColor: AppColors.expired,
         ),
       );
+    }
+  }
+
+  /// Lo que hay en casa (nombres), lo que caduca antes primero.
+  Future<List<String>> _pantryNames(String homeId) async {
+    try {
+      final rows = await _client
+          .from('inventory_items')
+          .select()
+          .eq('home_id', homeId);
+      final items = [
+        for (final r in rows as List)
+          InventoryItem.fromMap(Map<String, dynamic>.from(r)),
+      ];
+      return pantryNamesForIdeas(items, max: 80);
+    } catch (_) {
+      return const [];
     }
   }
 
@@ -1152,17 +1172,43 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               ? null
               : SnackBarAction(
                   label: context.l.view,
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => const ShoppingListScreen(),
-                    ),
-                  ),
+                  onPressed: _openShoppingTab,
                 ),
         ),
       );
     } catch (e) {
       debugPrint('MealPlanScreen._fillShoppingFromPlan error: $e');
     }
+  }
+
+  Widget _planChip(IconData icon, String label, VoidCallback onTap) =>
+      ActionChip(
+        visualDensity: VisualDensity.compact,
+        avatar: Icon(icon, size: 16, color: AppColors.ink),
+        label: Text(label),
+        labelStyle: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+          color: AppColors.ink,
+        ),
+        backgroundColor: AppColors.card,
+        side: BorderSide(color: AppColors.cardEdge),
+        shape: const StadiumBorder(),
+        onPressed: onTap,
+      );
+
+  /// La lista está en la pestaña Compra: se va allí en vez de abrir otra
+  /// copia encima (al volver atrás no se perdía nadie en dos listas).
+  void _openShoppingTab() {
+    final shell = MainShell.current;
+    if (shell == null) {
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const ShoppingListScreen()));
+      return;
+    }
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    shell.openShopping();
   }
 
   /// Marca una comida como "hoy como fuera" (skip) o la reactiva.
@@ -2430,6 +2476,12 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                   : const Icon(Icons.restaurant_menu_rounded),
               label: Text(context.l.planStarterRecipes),
             ),
+            // Sin recetas guardadas también se puede empezar por un tema.
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: _seeding ? null : () => _balancedWeek(data),
+              child: Text(context.l.ptTitle),
+            ),
           ],
         ),
       ),
@@ -2575,10 +2627,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               color: AppColors.card,
               onSelected: (v) => switch (v) {
                 'week' => setState(() => _weekView = !_weekView),
-                'month' => _openCalendar(),
                 'save' => _saveWeek(data),
-                'saved' => _openSavedWeeks(data),
-                'ai' => _balancedWeek(data),
                 _ => _openPlanSettings(data),
               },
               itemBuilder: (_) => [
@@ -2598,14 +2647,6 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                     ),
                   ),
                 ),
-                PopupMenuItem(
-                  value: 'month',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.calendar_month_outlined),
-                    title: Text(context.l.planMonthCalendar),
-                  ),
-                ),
                 if (data.entries.any((e) => !e.skipped))
                   PopupMenuItem(
                     value: 'save',
@@ -2615,22 +2656,6 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                       title: Text(context.l.swSaveWeek),
                     ),
                   ),
-                PopupMenuItem(
-                  value: 'ai',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.auto_awesome_rounded),
-                    title: Text(context.l.bwMenu),
-                  ),
-                ),
-                PopupMenuItem(
-                  value: 'saved',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.bookmarks_outlined),
-                    title: Text(context.l.swSavedWeeks),
-                  ),
-                ),
                 PopupMenuItem(
                   value: 'settings',
                   child: ListTile(
@@ -2642,6 +2667,32 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               ],
             ),
           ],
+        ),
+        // Lo bueno del plan, a la vista (antes escondido en el ⋯).
+        const SizedBox(height: 4),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              _planChip(
+                Icons.restaurant_menu_rounded,
+                context.l.planChipAi,
+                () => _balancedWeek(data),
+              ),
+              const SizedBox(width: 6),
+              _planChip(
+                Icons.bookmarks_outlined,
+                context.l.planChipSaved,
+                () => _openSavedWeeks(data),
+              ),
+              const SizedBox(width: 6),
+              _planChip(
+                Icons.calendar_month_outlined,
+                context.l.planChipMonth,
+                _openCalendar,
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 12),
         if (_weekView) ...[
@@ -2841,8 +2892,12 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
         // Cocinar todo de una vez es cosa de la cocina en lote.
         if (_plannedRecipes(data).isNotEmpty &&
             (data.isMealPrep ||
-                data.prefs.isModuleEnabled(HomeModule.batchCooking)))
+                data.prefs.isModuleEnabled(HomeModule.batchCooking))) ...[
           _cookModeCard(data),
+          const SizedBox(height: 12),
+        ],
+        // Mi congelador: bolsas, piezas para tápers y sesión de preparar.
+        const FreezerEntryPanel(),
       ],
     );
   }
@@ -2902,7 +2957,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                         child: Text(
                           context.l.today,
                           style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -3444,7 +3499,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(fontSize: 11, color: AppColors.inkMuted),
+              style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
             ),
           ),
         ],

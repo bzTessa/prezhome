@@ -19,6 +19,12 @@ void main() {
       RecipePhotoAudit.isStockPhoto('https://i.ytimg.com/vi/x/hq.jpg'),
       isFalse,
     );
+    expect(
+      RecipePhotoAudit.isStockPhoto(
+        'https://abc.supabase.co/storage/v1/object/public/recipe-photos/ai/lenteja-chorizo-x.jpg',
+      ),
+      isFalse,
+    );
     expect(RecipePhotoAudit.isStockPhoto(null), isFalse);
   });
 }

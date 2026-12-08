@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'models/ingredient.dart';
 import 'models/recipe.dart';
+import 'services/freezer_stock.dart';
 import 'services/home_country.dart';
 import 'services/recipe_photo_service.dart';
 import 'services/food_facts_service.dart';
@@ -72,6 +73,9 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
   final Set<String> _mealTypes = {}; // selección múltiple
   bool _isFavorite = false;
   bool _freezable = false;
+
+  /// Bolsa para cocinar o pieza para tápers (ver [Recipe.freezerPrep]).
+  String? _freezerPrep;
 
   /// "No hace falta cocinar" tocado a mano; null = lo que suponga la app.
   bool? _noCook;
@@ -150,6 +154,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
       ..addAll(r.mealTypes.isEmpty ? ['lunch'] : r.mealTypes);
     _isFavorite = r.isFavorite;
     _freezable = r.freezable;
+    _freezerPrep = r.freezerPrep;
     _noCook = r.noCook;
     _components = r.components;
     _freezerDays = r.freezerDays;
@@ -910,6 +915,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
         isFavorite: _isFavorite,
         freezable: _freezable,
         noCook: _noCook,
+        freezerPrep: _freezerPrep,
         // Al crear: la foto recién obtenida de Pexels (o null). Al editar:
         // conservamos la externa previa para que toMap no la pise con null.
         externalImageUrl: autoImageUrl ?? _existingExternalImageUrl,
@@ -922,6 +928,10 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
       );
 
       final recipeMap = recipe.toMap();
+      // Quitado a mano: toMap solo lo escribe si lo hay.
+      if (_freezerPrep == null && widget.recipe?.freezerPrep != null) {
+        recipeMap['freezer_prep'] = null;
+      }
       // Guardar la ruta de la imagen: la nueva si se subió, si no la que había.
       if (uploadedPath != null) {
         recipeMap['image_path'] = uploadedPath;
@@ -1258,8 +1268,33 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                     value: _freezable,
                     activeThumbColor: AppColors.wood,
                     contentPadding: EdgeInsets.zero,
-                    onChanged: (v) => setState(() => _freezable = v),
+                    onChanged: (v) => setState(() {
+                      _freezable = v;
+                      if (!v) _freezerPrep = null;
+                    }),
                   ),
+                  if (_freezable) ...[
+                    DropdownButtonFormField<String?>(
+                      initialValue: _freezerPrep,
+                      decoration: _dec(context.l.frzEditorLabel).copyWith(
+                        helperText: context.l.frzEditorHint,
+                        helperMaxLines: 3,
+                      ),
+                      items: [
+                        DropdownMenuItem<String?>(
+                          value: null,
+                          child: Text(context.l.frzEditorNone),
+                        ),
+                        for (final role in kFreezerRoles)
+                          DropdownMenuItem<String?>(
+                            value: role,
+                            child: Text(context.l.frzRole(role)),
+                          ),
+                      ],
+                      onChanged: (v) => setState(() => _freezerPrep = v),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
                   SwitchListTile(
                     title: Text(context.l.kindNoCookSwitch),
                     subtitle: Text(context.l.kindNoCookSwitchSub),

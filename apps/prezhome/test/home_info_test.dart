@@ -42,4 +42,27 @@ void main() {
       'valid_until': null,
     });
   });
+
+  test('un papel avisa 90 días antes y guarda dónde está', () {
+    expect(
+      warrantyState(DateTime(2027, 2, 20), today, soonDays: docSoonDays),
+      'soon',
+    );
+    expect(warrantyState(DateTime(2027, 2, 20), today), 'ok');
+    const doc = HomeInfoItem(
+      homeId: 'h',
+      kind: 'document',
+      title: 'DNI',
+      location: ' Cartera ',
+      backup: '',
+      docGroup: 'identity',
+    );
+    final m = doc.toMap();
+    expect(m['location'], 'Cartera');
+    expect(m['backup'], isNull);
+    expect(m['doc_group'], 'identity');
+    // Los demás no mandan columnas de papeles.
+    const note = HomeInfoItem(homeId: 'h', kind: 'note', title: 'Basura');
+    expect(note.toMap().containsKey('location'), isFalse);
+  });
 }

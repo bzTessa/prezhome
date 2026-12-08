@@ -140,7 +140,7 @@ abstract class AppLocalizations {
   /// Pestaña de la barra inferior
   ///
   /// In es, this message translates to:
-  /// **'{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Tareas} other{}}'**
+  /// **'{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Casa} other{}}'**
   String tabLabel(String tab);
 
   /// No description provided for @country.
@@ -2806,6 +2806,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Elegir de la galería'**
   String get rdGallery;
+
+  /// No description provided for @rdAiPhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Generar foto con IA'**
+  String get rdAiPhoto;
+
+  /// No description provided for @rdAiPhotoHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Crea una foto del plato. Gasta 1 foto de IA del mes'**
+  String get rdAiPhotoHint;
+
+  /// No description provided for @rdAiPhotoWorking.
+  ///
+  /// In es, this message translates to:
+  /// **'Creando la foto del plato…'**
+  String get rdAiPhotoWorking;
+
+  /// No description provided for @rdAiPhotoError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo crear la foto'**
+  String get rdAiPhotoError;
 
   /// No description provided for @rdNoBetterPhoto.
   ///
@@ -6416,7 +6440,7 @@ abstract class AppLocalizations {
   /// No description provided for @planFeature.
   ///
   /// In es, this message translates to:
-  /// **'{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Fotos del plato y la nevera} other{Recetas desde un enlace}}'**
+  /// **'{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Fotos del plato, la nevera y el botiquín} other{Recetas desde un enlace}}'**
   String planFeature(String id);
 
   /// No description provided for @puPlanName.
@@ -6779,6 +6803,18 @@ abstract class AppLocalizations {
   /// **'Mi cocina'**
   String get kzMyKitchen;
 
+  /// No description provided for @kzSoonCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 caduca pronto} other{{count} caducan pronto}}'**
+  String kzSoonCount(int count);
+
+  /// No description provided for @kzExpiredCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 caducado} other{{count} caducados}}'**
+  String kzExpiredCount(int count);
+
   /// No description provided for @kzEmpty.
   ///
   /// In es, this message translates to:
@@ -7106,7 +7142,7 @@ abstract class AppLocalizations {
   /// No description provided for @remKind.
   ///
   /// In es, this message translates to:
-  /// **'{kind, select, tasks{Tareas con hora} notes{Apuntes con aviso} kitchen{Congelador y cocina} expiry{Productos que caducan} house{Mascotas, facturas y más} other{Semana de la casa}}'**
+  /// **'{kind, select, tasks{Tareas con hora} notes{Apuntes con aviso} kitchen{Congelador y cocina} expiry{Productos que caducan} house{Mascotas, facturas y más} meds{Tomas de medicinas} other{Semana de la casa}}'**
   String remKind(String kind);
 
   /// No description provided for @remTaskOne.
@@ -8695,7 +8731,7 @@ abstract class AppLocalizations {
   /// No description provided for @maintPreset.
   ///
   /// In es, this message translates to:
-  /// **'{preset, select, fridge{Limpiar la nevera} washer{Limpiar la lavadora} filters{Limpiar los filtros} oven{Limpiar el horno} mattress{Girar el colchón} curtains{Lavar las cortinas} boiler{Revisar la caldera} other{Pasar la ITV}}'**
+  /// **'{preset, select, fridge{Limpiar la nevera} washer{Limpiar la lavadora} filters{Limpiar los filtros} oven{Limpiar el horno} mattress{Girar el colchón} curtains{Lavar las cortinas} boiler{Revisar la caldera} smoke{Probar el detector de humo} radiators{Purgar los radiadores} heater{Revisar el termo} other{Pasar la ITV}}'**
   String maintPreset(String preset);
 
   /// No description provided for @tskMaintTitle.
@@ -10818,7 +10854,7 @@ abstract class AppLocalizations {
   /// No description provided for @hhSecNumbers.
   ///
   /// In es, this message translates to:
-  /// **'Vuestros números'**
+  /// **'Dinero y números'**
   String get hhSecNumbers;
 
   /// No description provided for @hhSecPrices.
@@ -11654,6 +11690,126 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Entendido'**
   String get hintOk;
+
+  /// No description provided for @tourSkip.
+  ///
+  /// In es, this message translates to:
+  /// **'Saltar'**
+  String get tourSkip;
+
+  /// No description provided for @tourNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get tourNext;
+
+  /// No description provided for @tourBack.
+  ///
+  /// In es, this message translates to:
+  /// **'Atrás'**
+  String get tourBack;
+
+  /// No description provided for @tourDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar'**
+  String get tourDone;
+
+  /// No description provided for @tourHoyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get tourHoyTitle;
+
+  /// No description provided for @tourHoyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu día de un vistazo: qué se come, qué toca hacer y qué caduca pronto.'**
+  String get tourHoyBody;
+
+  /// No description provided for @tourComidaTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Comida'**
+  String get tourComidaTitle;
+
+  /// No description provided for @tourComidaBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu semana de comidas. Toca una para cambiarla, ver la receta o cocinarla paso a paso.'**
+  String get tourComidaBody;
+
+  /// No description provided for @tourListaTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lista de la compra'**
+  String get tourListaTitle;
+
+  /// No description provided for @tourListaBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Sale sola del plan. Lo que tachas va al carrito y, al guardar, pasa a En casa.'**
+  String get tourListaBody;
+
+  /// No description provided for @tourEnCasaTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'En casa'**
+  String get tourEnCasaTitle;
+
+  /// No description provided for @tourEnCasaBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que tienes por zonas y cuándo caduca, para no comprar dos veces.'**
+  String get tourEnCasaBody;
+
+  /// No description provided for @tourTareasTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Casa'**
+  String get tourTareasTitle;
+
+  /// No description provided for @tourTareasBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Las tareas y todo lo de casa: mascotas, facturas, plantas o el coche. Lo que se repite vuelve solo.'**
+  String get tourTareasBody;
+
+  /// No description provided for @tourMasTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'El botón +'**
+  String get tourMasTitle;
+
+  /// No description provided for @tourMasBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Para apuntar lo que sea desde cualquier pantalla: algo que falta, una tarea, el ticket del súper o la foto de un plato.'**
+  String get tourMasBody;
+
+  /// No description provided for @tourCasaTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Y cuando quieras, más'**
+  String get tourCasaTitle;
+
+  /// No description provided for @tourCasaBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Mascotas, facturas, plantas o el coche se encienden en {home} > {extras}. Este tour está en {settings} > {help}.'**
+  String tourCasaBody(String home, String extras, String settings, String help);
+
+  /// No description provided for @stTour.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver el tour de la app'**
+  String get stTour;
+
+  /// No description provided for @stTourSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Un repaso rápido de cada pestaña'**
+  String get stTourSub;
 
   /// No description provided for @pqTitle.
   ///
@@ -13220,6 +13376,1314 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{Para 1. Mira el menú, la compra y las tareas.} other{Para {count}. Mira el menú, la compra y las tareas.}}'**
   String remGuestsBody(int count);
+
+  /// No description provided for @medTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Botiquín'**
+  String get medTitle;
+
+  /// No description provided for @medExtraSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Medicinas, caducidad y avisos de toma'**
+  String get medExtraSub;
+
+  /// No description provided for @medZoneSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Medicinas y tiritas'**
+  String get medZoneSub;
+
+  /// No description provided for @medNoDateHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Apunta la fecha de la caja y te avisa antes de que caduque'**
+  String get medNoDateHint;
+
+  /// No description provided for @medRemoved.
+  ///
+  /// In es, this message translates to:
+  /// **'{name}, fuera del botiquín'**
+  String medRemoved(String name);
+
+  /// No description provided for @medLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedan {n}'**
+  String medLeft(String n);
+
+  /// No description provided for @medNoneLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'No queda'**
+  String get medNoneLeft;
+
+  /// No description provided for @medRunningLow.
+  ///
+  /// In es, this message translates to:
+  /// **'Se acaba: {name}'**
+  String medRunningLow(String name);
+
+  /// No description provided for @medAddedToShopping.
+  ///
+  /// In es, this message translates to:
+  /// **'{name}, en la lista (Farmacia)'**
+  String medAddedToShopping(String name);
+
+  /// No description provided for @medReminderOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Aviso guardado. Solo lo ves tú'**
+  String get medReminderOn;
+
+  /// No description provided for @medReminderOff.
+  ///
+  /// In es, this message translates to:
+  /// **'Aviso quitado'**
+  String get medReminderOff;
+
+  /// No description provided for @medExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'Caducó en {month}'**
+  String medExpired(String month);
+
+  /// No description provided for @medExpires.
+  ///
+  /// In es, this message translates to:
+  /// **'Caduca {month}'**
+  String medExpires(String month);
+
+  /// No description provided for @medNoDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha'**
+  String get medNoDate;
+
+  /// No description provided for @medReminderTip.
+  ///
+  /// In es, this message translates to:
+  /// **'Aviso a las {times}'**
+  String medReminderTip(String times);
+
+  /// No description provided for @medActions.
+  ///
+  /// In es, this message translates to:
+  /// **'Opciones'**
+  String get medActions;
+
+  /// No description provided for @medTakeOne.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastar una'**
+  String get medTakeOne;
+
+  /// No description provided for @medRemind.
+  ///
+  /// In es, this message translates to:
+  /// **'Aviso de toma'**
+  String get medRemind;
+
+  /// No description provided for @medRemindEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar el aviso'**
+  String get medRemindEdit;
+
+  /// No description provided for @medAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir medicamento'**
+  String get medAdd;
+
+  /// No description provided for @medEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'El botiquín, a mano'**
+  String get medEmptyTitle;
+
+  /// No description provided for @medEmptyMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Apunta lo que tienes en casa y te avisa antes de que caduque o se acabe.'**
+  String get medEmptyMsg;
+
+  /// No description provided for @medAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo'**
+  String get medAll;
+
+  /// No description provided for @medForAll.
+  ///
+  /// In es, this message translates to:
+  /// **'De todos'**
+  String get medForAll;
+
+  /// No description provided for @medExpiredNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo caducado se lleva a la farmacia: allí lo recogen.'**
+  String get medExpiredNote;
+
+  /// No description provided for @medNoAdvice.
+  ///
+  /// In es, this message translates to:
+  /// **'La app no da consejos médicos. Sigue lo que te digan tu médico o tu farmacéutico.'**
+  String get medNoAdvice;
+
+  /// No description provided for @medCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 medicamento} other{{count} medicamentos}}'**
+  String medCount(int count);
+
+  /// No description provided for @medCountExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 caducado} other{{count} caducados}}'**
+  String medCountExpired(int count);
+
+  /// No description provided for @medCountSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 caduca pronto} other{{count} caducan pronto}}'**
+  String medCountSoon(int count);
+
+  /// No description provided for @medCountLow.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 se acaba} other{{count} se acaban}}'**
+  String medCountLow(int count);
+
+  /// No description provided for @medAllGood.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo en fecha'**
+  String get medAllGood;
+
+  /// No description provided for @medName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get medName;
+
+  /// No description provided for @medForm.
+  ///
+  /// In es, this message translates to:
+  /// **'{form, select, pills{Pastillas} syrup{Jarabe} sachets{Sobres} drops{Gotas} cream{Crema} spray{Spray} inhaler{Inhalador} firstaid{Curas} other{Otro}}'**
+  String medForm(String form);
+
+  /// No description provided for @medPickExpiry.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de caducidad'**
+  String get medPickExpiry;
+
+  /// No description provided for @medFor.
+  ///
+  /// In es, this message translates to:
+  /// **'Para quién'**
+  String get medFor;
+
+  /// No description provided for @medHowMany.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuánto queda'**
+  String get medHowMany;
+
+  /// No description provided for @medUnitsLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedan'**
+  String get medUnitsLeft;
+
+  /// No description provided for @medPackUnits.
+  ///
+  /// In es, this message translates to:
+  /// **'Una caja trae'**
+  String get medPackUnits;
+
+  /// No description provided for @medLowAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisar cuando queden'**
+  String get medLowAt;
+
+  /// No description provided for @medNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get medNotes;
+
+  /// No description provided for @medExpiryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Caduca'**
+  String get medExpiryTitle;
+
+  /// No description provided for @medExpiryHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Viene en la caja como CAD o EXP'**
+  String get medExpiryHint;
+
+  /// No description provided for @medRemindTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Aviso de toma'**
+  String get medRemindTitle;
+
+  /// No description provided for @medRemindPrivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo lo ves tú'**
+  String get medRemindPrivate;
+
+  /// No description provided for @medRemindTimes.
+  ///
+  /// In es, this message translates to:
+  /// **'A qué horas'**
+  String get medRemindTimes;
+
+  /// No description provided for @medRemindAddTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir hora'**
+  String get medRemindAddTime;
+
+  /// No description provided for @medDose.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué tomas (opcional)'**
+  String get medDose;
+
+  /// No description provided for @medRemindNoEnd.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha de fin'**
+  String get medRemindNoEnd;
+
+  /// No description provided for @medRemindUntil.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta el {date}'**
+  String medRemindUntil(String date);
+
+  /// No description provided for @medRemindRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar el aviso'**
+  String get medRemindRemove;
+
+  /// No description provided for @medNotifTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca: {name}'**
+  String medNotifTitle(String name);
+
+  /// No description provided for @medNotifBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu aviso de toma'**
+  String get medNotifBody;
+
+  /// No description provided for @medToCabinet.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 cosa de farmacia, al botiquín} other{{count} cosas de farmacia, al botiquín}}'**
+  String medToCabinet(int count);
+
+  /// No description provided for @medPhotoCamera.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto de la caja'**
+  String get medPhotoCamera;
+
+  /// No description provided for @medPhotoCameraSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lee el nombre, lo que trae y la caducidad'**
+  String get medPhotoCameraSub;
+
+  /// No description provided for @medPhotoGallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir una foto'**
+  String get medPhotoGallery;
+
+  /// No description provided for @medWriteIt.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribirlo'**
+  String get medWriteIt;
+
+  /// No description provided for @medPhotoNone.
+  ///
+  /// In es, this message translates to:
+  /// **'No se lee ningún medicamento en la foto'**
+  String get medPhotoNone;
+
+  /// No description provided for @medPhotoReading.
+  ///
+  /// In es, this message translates to:
+  /// **'Leyendo la caja…'**
+  String get medPhotoReading;
+
+  /// No description provided for @medPhotoSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 guardado en el botiquín} other{{count} guardados en el botiquín}}'**
+  String medPhotoSaved(int count);
+
+  /// No description provided for @medPhotoReview.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa lo que se lee'**
+  String get medPhotoReview;
+
+  /// No description provided for @medPhotoReviewSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca uno para corregirlo antes de guardarlo.'**
+  String get medPhotoReviewSub;
+
+  /// No description provided for @medPhotoSave.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Guardar 1} other{Guardar {count}}}'**
+  String medPhotoSave(int count);
+
+  /// No description provided for @medPhotoAdds.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo tienes: se suma'**
+  String get medPhotoAdds;
+
+  /// No description provided for @medPhotoBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Trae {n}'**
+  String medPhotoBox(String n);
+
+  /// No description provided for @medPhotoNoDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha: mírala en la caja'**
+  String get medPhotoNoDate;
+
+  /// Hoy: fila plegada con racha, calorías y gasto
+  ///
+  /// In es, this message translates to:
+  /// **'Tus números'**
+  String get homeNumbersTitle;
+
+  /// No description provided for @homeNumbersSub.
+  ///
+  /// In es, this message translates to:
+  /// **'La semana de la casa, calorías y gasto'**
+  String get homeNumbersSub;
+
+  /// No description provided for @shopSyncPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar con el plan'**
+  String get shopSyncPlan;
+
+  /// No description provided for @casaAddMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir más'**
+  String get casaAddMore;
+
+  /// No description provided for @casaYourHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu casa'**
+  String get casaYourHome;
+
+  /// No description provided for @planChipAi.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanas listas'**
+  String get planChipAi;
+
+  /// No description provided for @planChipMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes'**
+  String get planChipMonth;
+
+  /// No description provided for @planChipSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis semanas'**
+  String get planChipSaved;
+
+  /// No description provided for @frzTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi congelador'**
+  String get frzTitle;
+
+  /// No description provided for @frzReady.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 ración lista} other{{count} raciones listas}}'**
+  String frzReady(int count);
+
+  /// No description provided for @frzLegendDishes.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} de platos'**
+  String frzLegendDishes(int count);
+
+  /// No description provided for @frzLegendKits.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} en bolsas'**
+  String frzLegendKits(int count);
+
+  /// No description provided for @frzLegendCombos.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} para montar'**
+  String frzLegendCombos(int count);
+
+  /// No description provided for @frzEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu congelador, a tu favor'**
+  String get frzEmptyTitle;
+
+  /// No description provided for @frzEmptyMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Prepara bolsas para la sartén y piezas para montar tápers en un rato. Aquí verás qué sacar cada día.'**
+  String get frzEmptyMsg;
+
+  /// No description provided for @frzSessionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesión de preparar'**
+  String get frzSessionTitle;
+
+  /// No description provided for @frzSessionHint.
+  ///
+  /// In es, this message translates to:
+  /// **'La app la arma con tu tiempo y lo que falta'**
+  String get frzSessionHint;
+
+  /// No description provided for @frzWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta semana sacas'**
+  String get frzWeek;
+
+  /// No description provided for @frzThawNight.
+  ///
+  /// In es, this message translates to:
+  /// **'A la nevera la noche antes'**
+  String get frzThawNight;
+
+  /// No description provided for @frzCombos.
+  ///
+  /// In es, this message translates to:
+  /// **'Monta un táper'**
+  String get frzCombos;
+
+  /// No description provided for @frzCombosHint.
+  ///
+  /// In es, this message translates to:
+  /// **'con lo que ya tienes'**
+  String get frzCombosHint;
+
+  /// No description provided for @frzComboCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Da para 1 táper} other{Da para {count} tápers}}'**
+  String frzComboCount(int count);
+
+  /// No description provided for @frzComboOwn.
+  ///
+  /// In es, this message translates to:
+  /// **'Montar otro'**
+  String get frzComboOwn;
+
+  /// No description provided for @frzUseSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'Gástalo antes'**
+  String get frzUseSoon;
+
+  /// No description provided for @frzSince.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde el {date}'**
+  String frzSince(String date);
+
+  /// No description provided for @frzToPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Al plan'**
+  String get frzToPlan;
+
+  /// No description provided for @frzDishes.
+  ///
+  /// In es, this message translates to:
+  /// **'Platos listos'**
+  String get frzDishes;
+
+  /// No description provided for @frzKits.
+  ///
+  /// In es, this message translates to:
+  /// **'Bolsas para cocinar'**
+  String get frzKits;
+
+  /// No description provided for @frzPieces.
+  ///
+  /// In es, this message translates to:
+  /// **'Para combinar'**
+  String get frzPieces;
+
+  /// No description provided for @frzRole.
+  ///
+  /// In es, this message translates to:
+  /// **'{role, select, kit{Bolsa para cocinar} wrapped{Envuelto, uno a uno} base{Base} protein{Proteína} sauce{Salsa} veg{Verdura} chopped{Verdura troceada} other{Plato listo}}'**
+  String frzRole(String role);
+
+  /// No description provided for @frzBags.
+  ///
+  /// In es, this message translates to:
+  /// **'{bags, plural, =1{1 bolsa} other{{bags} bolsas}} · {portions} raciones'**
+  String frzBags(int bags, int portions);
+
+  /// No description provided for @frzPortions.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 ración} other{{count} raciones}}'**
+  String frzPortions(int count);
+
+  /// No description provided for @frzOthers.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Y 1 producto comprado más, en En casa} other{Y {count} productos comprados más, en En casa}}'**
+  String frzOthers(int count);
+
+  /// No description provided for @frzEntrySub.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Prepara bolsas y piezas para la semana} =1{1 ración lista} other{{count} raciones listas}}'**
+  String frzEntrySub(int count);
+
+  /// No description provided for @frzComboSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige una de cada. Todo sale de tu congelador.'**
+  String get frzComboSub;
+
+  /// No description provided for @frzComboNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin'**
+  String get frzComboNone;
+
+  /// No description provided for @frzComboNeed.
+  ///
+  /// In es, this message translates to:
+  /// **'Para montar un táper hace falta una base (arroz, pasta) y una proteína en el congelador.'**
+  String get frzComboNeed;
+
+  /// No description provided for @frzComboNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Para ahora'**
+  String get frzComboNow;
+
+  /// No description provided for @frzComboFridge.
+  ///
+  /// In es, this message translates to:
+  /// **'A la nevera para mañana'**
+  String get frzComboFridge;
+
+  /// No description provided for @frzComboDoneNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecho: descontado del congelador'**
+  String get frzComboDoneNow;
+
+  /// No description provided for @frzComboDoneFridge.
+  ///
+  /// In es, this message translates to:
+  /// **'Táper en la nevera para mañana'**
+  String get frzComboDoneFridge;
+
+  /// No description provided for @frzComboFacts.
+  ///
+  /// In es, this message translates to:
+  /// **'{kcal} kcal · {protein} g de proteína'**
+  String frzComboFacts(int kcal, int protein);
+
+  /// No description provided for @frzComboMicro.
+  ///
+  /// In es, this message translates to:
+  /// **'Unos 5 min de micro'**
+  String get frzComboMicro;
+
+  /// No description provided for @frzAnd.
+  ///
+  /// In es, this message translates to:
+  /// **'y'**
+  String get frzAnd;
+
+  /// No description provided for @frzSessionSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Unos {minutes} min'**
+  String frzSessionSub(int minutes);
+
+  /// No description provided for @frzSessionSaves.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 comida resuelta para entre semana} other{{count} comidas resueltas para entre semana}}'**
+  String frzSessionSaves(int count);
+
+  /// No description provided for @frzBestDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Mejor el {day}: es tu día más libre'**
+  String frzBestDay(String day);
+
+  /// No description provided for @frzTime30.
+  ///
+  /// In es, this message translates to:
+  /// **'30 min'**
+  String get frzTime30;
+
+  /// No description provided for @frzTime60.
+  ///
+  /// In es, this message translates to:
+  /// **'1 hora'**
+  String get frzTime60;
+
+  /// No description provided for @frzTime120.
+  ///
+  /// In es, this message translates to:
+  /// **'2 horas'**
+  String get frzTime120;
+
+  /// No description provided for @frzProcessor.
+  ///
+  /// In es, this message translates to:
+  /// **'Tengo procesadora'**
+  String get frzProcessor;
+
+  /// No description provided for @frzOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Sale de aquí'**
+  String get frzOut;
+
+  /// No description provided for @frzOrder.
+  ///
+  /// In es, this message translates to:
+  /// **'En este orden'**
+  String get frzOrder;
+
+  /// No description provided for @frzStepCook.
+  ///
+  /// In es, this message translates to:
+  /// **'Pon a cocinar {title} ({minutes} min)'**
+  String frzStepCook(String title, int minutes);
+
+  /// No description provided for @frzStepChop.
+  ///
+  /// In es, this message translates to:
+  /// **'Pica de una vez: {list}'**
+  String frzStepChop(String list);
+
+  /// No description provided for @frzStepChopProc.
+  ///
+  /// In es, this message translates to:
+  /// **'Tritura de una vez en la procesadora: {list}'**
+  String frzStepChopProc(String list);
+
+  /// No description provided for @frzStepFill.
+  ///
+  /// In es, this message translates to:
+  /// **'{bags, plural, =1{Llena 1 bolsa} other{Llena {bags} bolsas}}: {title}'**
+  String frzStepFill(String title, int bags);
+
+  /// No description provided for @frzStepCool.
+  ///
+  /// In es, this message translates to:
+  /// **'Deja enfriar lo cocinado, como mucho 1 hora fuera, y repártelo en raciones'**
+  String get frzStepCool;
+
+  /// No description provided for @frzStepLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplana las bolsas y al congelador: la app apunta las fechas'**
+  String get frzStepLabel;
+
+  /// No description provided for @frzNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva'**
+  String get frzNew;
+
+  /// No description provided for @frzShopping.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Tienes de todo} =1{A la compra (1)} other{A la compra ({count})}}'**
+  String frzShopping(int count);
+
+  /// No description provided for @frzShoppingDone.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 cosa a la compra} other{{count} cosas a la compra}}'**
+  String frzShoppingDone(int count);
+
+  /// No description provided for @frzDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecho, al congelador'**
+  String get frzDone;
+
+  /// No description provided for @frzDoneMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 cosa nueva en tu congelador} other{{count} cosas nuevas en tu congelador}}'**
+  String frzDoneMsg(int count);
+
+  /// No description provided for @frzSessionEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'En ese tiempo no cabe nada. Prueba con más.'**
+  String get frzSessionEmpty;
+
+  /// No description provided for @frzOutKit.
+  ///
+  /// In es, this message translates to:
+  /// **'{bags, plural, =1{1 bolsa} other{{bags} bolsas}} de {per} raciones · crudo, se cocina otro día'**
+  String frzOutKit(int bags, int per);
+
+  /// No description provided for @frzRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get frzRemove;
+
+  /// No description provided for @frzFill.
+  ///
+  /// In es, this message translates to:
+  /// **'Llenar las bolsas'**
+  String get frzFill;
+
+  /// No description provided for @frzNoCookTime.
+  ///
+  /// In es, this message translates to:
+  /// **'{minutes} min · sin cocinar'**
+  String frzNoCookTime(int minutes);
+
+  /// No description provided for @frzLater.
+  ///
+  /// In es, this message translates to:
+  /// **'El día que toque'**
+  String get frzLater;
+
+  /// No description provided for @frzToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get frzToday;
+
+  /// No description provided for @frzCookMinutes.
+  ///
+  /// In es, this message translates to:
+  /// **'{minutes} min al fuego'**
+  String frzCookMinutes(int minutes);
+
+  /// No description provided for @frzPrepare.
+  ///
+  /// In es, this message translates to:
+  /// **'Preparar y al congelador'**
+  String get frzPrepare;
+
+  /// No description provided for @frzPrepareTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuántas raciones van al congelador?'**
+  String get frzPrepareTitle;
+
+  /// No description provided for @frzBagSize.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Bolsas de 1 ración} other{Bolsas de {count} raciones}}'**
+  String frzBagSize(int count);
+
+  /// No description provided for @frzPrepared.
+  ///
+  /// In es, this message translates to:
+  /// **'Al congelador. Lo tienes en Mi congelador.'**
+  String get frzPrepared;
+
+  /// No description provided for @frzEditorLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Para el congelador'**
+  String get frzEditorLabel;
+
+  /// No description provided for @frzEditorHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Una bolsa se llena en crudo y se cocina otro día; una pieza se combina en tápers.'**
+  String get frzEditorHint;
+
+  /// No description provided for @frzEditorNone.
+  ///
+  /// In es, this message translates to:
+  /// **'No'**
+  String get frzEditorNone;
+
+  /// No description provided for @frzRecipesSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Para el congelador'**
+  String get frzRecipesSection;
+
+  /// No description provided for @frzPieceHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Se reparte en raciones para montar tápers'**
+  String get frzPieceHint;
+
+  /// No description provided for @frzRestock.
+  ///
+  /// In es, this message translates to:
+  /// **'Te queda poco en el congelador'**
+  String get frzRestock;
+
+  /// No description provided for @frzActionPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponerlo en el plan'**
+  String get frzActionPlan;
+
+  /// No description provided for @frzActionRecipe.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver la receta'**
+  String get frzActionRecipe;
+
+  /// No description provided for @frzWrapped.
+  ///
+  /// In es, this message translates to:
+  /// **'Envueltos, uno a uno'**
+  String get frzWrapped;
+
+  /// No description provided for @frzNoThaw.
+  ///
+  /// In es, this message translates to:
+  /// **'Al horno o al micro, sin descongelar'**
+  String get frzNoThaw;
+
+  /// No description provided for @frzStepWrap.
+  ///
+  /// In es, this message translates to:
+  /// **'Envuelve uno a uno en film o papel de aluminio: {title} ({count})'**
+  String frzStepWrap(String title, int count);
+
+  /// No description provided for @frzWrappedHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno por persona; se calienta sin descongelar'**
+  String get frzWrappedHint;
+
+  /// No description provided for @frzUnits.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 unidad} other{{count} unidades}}'**
+  String frzUnits(int count);
+
+  /// No description provided for @adTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Adaptar receta'**
+  String get adTitle;
+
+  /// No description provided for @adEntryHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambia ingredientes, dieta o picante'**
+  String get adEntryHint;
+
+  /// No description provided for @adEntryMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Te falta 1: cámbialo por lo que tienes} other{Te faltan {count}: cámbialos por lo que tienes}}'**
+  String adEntryMissing(int count);
+
+  /// No description provided for @adMissingTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'No tengo'**
+  String get adMissingTitle;
+
+  /// No description provided for @adMissingHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo cambio por algo que tengas en casa.'**
+  String get adMissingHint;
+
+  /// No description provided for @adGoalsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Hazla'**
+  String get adGoalsTitle;
+
+  /// No description provided for @adGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'{goal, select, vegetarian{Vegetariana} vegan{Vegana} glutenFree{Sin gluten} lactoseFree{Sin lactosa} lighter{Más ligera} moreProtein{Más proteína} lessSpicy{Menos picante} quicker{Más rápida} kids{Para peques} cheaper{Más barata} other{Otra}}'**
+  String adGoal(String goal);
+
+  /// No description provided for @adNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Otra cosa (opcional)'**
+  String get adNote;
+
+  /// No description provided for @adGo.
+  ///
+  /// In es, this message translates to:
+  /// **'Adaptar'**
+  String get adGo;
+
+  /// No description provided for @adCost.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasta 1 uso del mes.'**
+  String get adCost;
+
+  /// No description provided for @adWorking.
+  ///
+  /// In es, this message translates to:
+  /// **'Adaptando la receta…'**
+  String get adWorking;
+
+  /// No description provided for @adResultTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Así queda'**
+  String get adResultTitle;
+
+  /// No description provided for @adIngredients.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver todos los ingredientes'**
+  String get adIngredients;
+
+  /// No description provided for @adSaveNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar como receta nueva'**
+  String get adSaveNew;
+
+  /// No description provided for @adReplace.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar esta receta'**
+  String get adReplace;
+
+  /// No description provided for @adReplaceTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cambiar la receta?'**
+  String get adReplaceTitle;
+
+  /// No description provided for @adReplaceBody.
+  ///
+  /// In es, this message translates to:
+  /// **'La versión de ahora se pierde. Para conservar las dos, guárdala como receta nueva.'**
+  String get adReplaceBody;
+
+  /// No description provided for @adSavedNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardada como receta nueva'**
+  String get adSavedNew;
+
+  /// No description provided for @adReplaced.
+  ///
+  /// In es, this message translates to:
+  /// **'Receta cambiada'**
+  String get adReplaced;
+
+  /// No description provided for @ptTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanas listas'**
+  String get ptTitle;
+
+  /// No description provided for @ptHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Recetas nuevas para quien vive en casa. Cambia las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso del mes.'**
+  String get ptHint;
+
+  /// No description provided for @ptName.
+  ///
+  /// In es, this message translates to:
+  /// **'{theme, select, balanced{Equilibrada} cheap{Barata} quick{Rápida} protein{Alta en proteína} veggie{Vegetariana} light{Ligera} noOven{Sin horno} lunchbox{Para el táper} kids{Para peques} pantry{Con lo de casa} other{Semana}}'**
+  String ptName(String theme);
+
+  /// No description provided for @ptBlurb.
+  ///
+  /// In es, this message translates to:
+  /// **'{theme, select, balanced{Legumbre, pescado y verdura bien repartidos} cheap{De temporada y sin que sobre nada} quick{Todo en 30 minutos o menos} protein{30 g o más por plato} veggie{Sin carne ni pescado} light{Menos calorías y cenas suaves} noOven{Sartén, olla o microondas} lunchbox{Comidas que aguantan para llevar} kids{Platos que gustan a los niños} pantry{Gasta lo que tienes y compra poco} other{}}'**
+  String ptBlurb(String theme);
+
+  /// No description provided for @ptWorking.
+  ///
+  /// In es, this message translates to:
+  /// **'Preparando la semana «{name}»… tarda hasta un minuto.'**
+  String ptWorking(String name);
+
+  /// No description provided for @roomName.
+  ///
+  /// In es, this message translates to:
+  /// **'{zone, select, kitchen{Cocina} bathroom{Baño} bedroom{Dormitorio} living{Salón} laundry{Lavadero} outside{Terraza y jardín} other{Toda la casa}}'**
+  String roomName(String zone);
+
+  /// No description provided for @roomSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Por habitación'**
+  String get roomSection;
+
+  /// No description provided for @roomOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otra habitación'**
+  String get roomOther;
+
+  /// No description provided for @roomPick.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué habitación?'**
+  String get roomPick;
+
+  /// No description provided for @roomDueToday.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 para hoy} other{{count} para hoy}}'**
+  String roomDueToday(int count);
+
+  /// No description provided for @roomDoneOf.
+  ///
+  /// In es, this message translates to:
+  /// **'{done} de {total} hoy'**
+  String roomDoneOf(int done, int total);
+
+  /// No description provided for @roomUpToDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Al día'**
+  String get roomUpToDate;
+
+  /// No description provided for @roomOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 atrasada} other{{count} atrasadas}}'**
+  String roomOverdue(int count);
+
+  /// No description provided for @roomTasks.
+  ///
+  /// In es, this message translates to:
+  /// **'Tareas'**
+  String get roomTasks;
+
+  /// No description provided for @roomNoTasks.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay tareas aquí.'**
+  String get roomNoTasks;
+
+  /// No description provided for @roomNewTask.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva tarea aquí'**
+  String get roomNewTask;
+
+  /// No description provided for @repasoTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{zone, select, kitchen{Repaso de la cocina} bathroom{Repaso del baño} bedroom{Repaso del dormitorio} living{Repaso del salón} laundry{Repaso del lavadero} outside{Repaso de la terraza} other{Repaso de la casa}}'**
+  String repasoTitle(String zone);
+
+  /// No description provided for @repasoSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'{zone, select, kitchen{Recoger la encimera: platos al lavavajillas, cada cosa a su sitio|Limpiar la vitro|Pasar un paño a la encimera y la mesa|Vaciar y secar el fregadero|Sacar la basura si está llena|Barrer el suelo} bathroom{Ventilar|Recoger: toallas a su sitio, ropa al cesto|Lavabo y grifo|Espejo|Váter|Ducha o bañera: pasar la rasqueta|Barrer y fregar el suelo} bedroom{Abrir cortinas y ventilar|Hacer la cama|Mesillas: vasos a la cocina, papeles a la basura, superficie limpia|Ropa a su sitio: la sucia al cesto|Cómoda: despejar y pasar un paño|Quitar el polvo} living{Ventilar|Recoger: cada cosa a su sitio|Cojines y mantas en su sitio|Mesa: despejar y pasar un paño|Quitar el polvo|Aspirar} laundry{Poner o tender la lavadora|Doblar y guardar la ropa seca|Limpiar el filtro de la secadora|Ordenar los productos} outside{Recoger|Regar las plantas|Limpiar la mesa y las sillas|Barrer} other{Ventilar|Recoger|Quitar el polvo|Aspirar}}'**
+  String repasoSteps(String zone);
+
+  /// No description provided for @repasoInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'{steps} pasos · unos {minutes} min'**
+  String repasoInfo(int steps, int minutes);
+
+  /// No description provided for @repasoStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar repaso'**
+  String get repasoStart;
+
+  /// No description provided for @repasoAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir repaso'**
+  String get repasoAdd;
+
+  /// No description provided for @repasoAddHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Una lista corta para dejarla lista en unos minutos. Puedes cambiar los pasos.'**
+  String get repasoAddHint;
+
+  /// No description provided for @repasoAgo.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =0{Repaso hecho hoy} =1{Repaso hecho ayer} other{Repaso hace {days} días}}'**
+  String repasoAgo(int days);
+
+  /// No description provided for @repasoNever.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin repasar todavía'**
+  String get repasoNever;
+
+  /// No description provided for @repasoLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Todo hecho} =1{Queda 1} other{Quedan {count}}}'**
+  String repasoLeft(int count);
+
+  /// No description provided for @repasoFinish.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminar repaso'**
+  String get repasoFinish;
+
+  /// No description provided for @repasoFinishEarly.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminar aunque falte algo'**
+  String get repasoFinishEarly;
+
+  /// No description provided for @tskWhere.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Dónde?'**
+  String get tskWhere;
+
+  /// No description provided for @tskSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Pasos del repaso'**
+  String get tskSteps;
+
+  /// No description provided for @tskStepsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno por línea. «Mesilla: vasos a la cocina» añade detalle.'**
+  String get tskStepsHint;
+
+  /// No description provided for @tskStepsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 paso} other{{count} pasos}}'**
+  String tskStepsCount(int count);
+
+  /// No description provided for @hiDocuments.
+  ///
+  /// In es, this message translates to:
+  /// **'Papeles'**
+  String get hiDocuments;
+
+  /// No description provided for @hiFieldDocument.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué papel es'**
+  String get hiFieldDocument;
+
+  /// No description provided for @hiFieldLocation.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde está el original'**
+  String get hiFieldLocation;
+
+  /// No description provided for @hiFieldBackup.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde está la copia'**
+  String get hiFieldBackup;
+
+  /// No description provided for @hiFieldExpiry.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de caducidad'**
+  String get hiFieldExpiry;
+
+  /// No description provided for @hiExpires.
+  ///
+  /// In es, this message translates to:
+  /// **'Caduca el {date}'**
+  String hiExpires(String date);
+
+  /// No description provided for @hiExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'Caducó el {date}'**
+  String hiExpired(String date);
+
+  /// No description provided for @hiCopyAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Copia: {where}'**
+  String hiCopyAt(String where);
+
+  /// No description provided for @hiDocGroup.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, identity{Identidad} health{Salud} money{Dinero y seguros} home{Casa y coche} other{Otros}}'**
+  String hiDocGroup(String group);
+
+  /// No description provided for @hiDocPreset.
+  ///
+  /// In es, this message translates to:
+  /// **'{doc, select, dni{DNI} passport{Pasaporte} license{Carnet de conducir} health{Tarjeta sanitaria} family{Libro de familia} deeds{Escrituras de la casa} car{Permiso de circulación} other{Papel}}'**
+  String hiDocPreset(String doc);
+
+  /// No description provided for @docDueText.
+  ///
+  /// In es, this message translates to:
+  /// **'{title} caduca'**
+  String docDueText(String title);
+
+  /// No description provided for @remDoc.
+  ///
+  /// In es, this message translates to:
+  /// **'{title} caduca el {date}'**
+  String remDoc(String title, String date);
+
+  /// No description provided for @remDocBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Pide cita para renovarlo con tiempo.'**
+  String get remDocBody;
 
   /// No description provided for @awAllDone.
   ///

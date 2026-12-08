@@ -22,7 +22,6 @@ import 'services/pantry_usage.dart';
 import 'services/product_photo_resolver.dart';
 import 'services/proactive_suggestions_service.dart';
 import 'services/taper_sync.dart';
-import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
 import 'widgets/empty_state.dart';
 import 'widgets/food_category_icon.dart';
@@ -43,6 +42,7 @@ import 'widgets/pending_sync_indicator.dart';
 import 'utils/friendly_error.dart';
 import 'utils/kitchen_zones.dart';
 import 'widgets/kitchen/kitchen_zones_grid.dart';
+import 'widgets/kitchen/cabinet_zone_row.dart';
 import 'widgets/animations/app_transitions.dart';
 import 'discover_recipes_screen.dart';
 import 'l10n/l10n.dart';
@@ -70,10 +70,6 @@ class _InventoryScreenState extends State<InventoryScreen> {
 
   // Contador monótono para encolar/identificar ops de forma estable.
   int _opSeq = 0;
-
-  // Zona que se ve: filterKey de [KitchenZone], o null hasta que se elige
-  // (primera zona con productos).
-  String? _sectionFilter;
 
   final TextEditingController _searchCtrl = TextEditingController();
   String _searchQuery = '';
@@ -121,6 +117,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
   void dispose() {
     _changesSub?.cancel();
     _converge.cancel();
+    _tick.dispose();
     _searchCtrl.dispose();
     super.dispose();
   }
@@ -854,12 +851,28 @@ class _InventoryScreenState extends State<InventoryScreen> {
 
             final items = snapshot.data ?? [];
             if (items.isEmpty) {
-              return EmptyState(
-                image: 'assets/images/vacio_despensa.png',
-                title: context.l.panEmptyTitle,
-                message: context.l.panEmptyHint,
-                actionLabel: context.l.panAddProduct,
-                onAction: _openAddOptions,
+              return Column(
+                children: [
+                  Expanded(
+                    child: EmptyState(
+                      image: 'assets/images/vacio_despensa.png',
+                      title: context.l.panEmptyTitle,
+                      message: context.l.panEmptyHint,
+                      actionLabel: context.l.panAddProduct,
+                      onAction: _openAddOptions,
+                    ),
+                  ),
+                  // El botiquín no depende de la cocina: se ve aunque esté vacía.
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.lg,
+                      0,
+                      AppSpacing.lg,
+                      96,
+                    ),
+                    child: CabinetZoneRow(homeId: _homeId),
+                  ),
+                ],
               );
             }
 
@@ -888,16 +901,27 @@ class _InventoryScreenState extends State<InventoryScreen> {
   static bool _tracksExpiry(InventoryItem i) =>
       i.itemType == 'comida' && i.category != 'Especias';
 
-  /// Mi cocina: cuadrícula de zonas con ilustraciones propias, buscador global
-  /// en casa, bloque prioritario "Para gastar ya" y debajo solo la zona
-  /// elegida.
-  Widget _buildKitchen(List<InventoryItem> items) {
-    final zones = summarizeZones(items);
-    final zone =
-        KitchenZone.byFilterKey(_sectionFilter ?? '') ??
-        zones.firstWhere((z) => z.count > 0, orElse: () => zones.first).zone;
-    final query = _searchQuery.trim();
-    final searching = query.isNotEmpty;
+  /// La lupa de la cabecera abre el buscador.
+  bool _searchOpen = false;
+
+  /// Lo último pintado, para la pantalla de una zona (diseño de fichas).
+  List<InventoryItem> _latestItems = const [];
+
+  /// Avisa a la pantalla de una zona de que hay que repintar.
+  final ValueNotifier<int> _tick = ValueNotifier(0);
+
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    _tick.value++;
+  }
+
+  /// Lo de una zona, ordenado (por caducidad o alfabético) y con los tápers
+  /// del mismo plato juntos.
+  ({List<InventoryItem> shown, bool alphabetical}) _zoneItems(
+    List<InventoryItem> items,
+    KitchenZone zone,
+  ) {
     final shown = items.where(zone.matches).toList();
     final alphabetical =
         zone == KitchenZone.especias ||
@@ -936,6 +960,16 @@ class _InventoryScreenState extends State<InventoryScreen> {
       for (final list in sameDish.values)
         if (list.length > 1) list.first.id: list,
     };
+    return (shown: shown, alphabetical: alphabetical);
+  }
+
+  /// En casa: "Para gastar ya" con las fotos de los productos y debajo las
+  /// zonas en fichas grandes con su dibujo; cada zona se abre en su pantalla.
+  Widget _buildKitchen(List<InventoryItem> items) {
+    _latestItems = items;
+    final zones = summarizeZones(items);
+    final query = _searchQuery.trim();
+    final searching = query.isNotEmpty;
 
     final normQuery = CategoryIcons.normalize(query);
     final matches = !searching
@@ -948,456 +982,271 @@ class _InventoryScreenState extends State<InventoryScreen> {
         ? const <InventoryItem>[]
         : urgentPantryItems(items, packSizeOf: _packOf);
 
+    final grid = KitchenZonesGrid(
+      zones: zones,
+      onSelect: (z) {
+        HapticFeedback.selectionClick();
+        _openZone(z);
+      },
+      onSearch: () => setState(() {
+        _searchOpen = !_searchOpen;
+        if (!_searchOpen) {
+          _searchCtrl.clear();
+          _searchQuery = '';
+        }
+      }),
+      onAdd: widget.embedded ? _openAddOptions : null,
+      trailing: _cleanupMenu(items, null),
+    );
+
     return ListView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,
-        AppSpacing.lg,
+        AppSpacing.md,
         AppSpacing.lg,
         112,
       ),
       children: [
-        KitchenZonesGrid(
-          zones: zones,
-          selected: searching ? null : zone,
-          onSelect: (z) {
-            HapticFeedback.selectionClick();
-            setState(() {
-              _searchCtrl.clear();
-              _searchQuery = '';
-              _sectionFilter = z.filterKey;
-            });
-          },
-          onAdd: widget.embedded ? _openAddOptions : null,
-          trailing: _cleanupMenu(items, zone),
-        ),
+        grid.headerOnly(context),
+        if (_searchOpen || searching) ...[
+          const SizedBox(height: AppSpacing.sm),
+          _searchField(),
+        ],
         const SizedBox(height: AppSpacing.md),
-        TextField(
-          controller: _searchCtrl,
-          onChanged: (v) => setState(() => _searchQuery = v),
-          textInputAction: TextInputAction.search,
-          decoration: InputDecoration(
-            hintText: context.l.panSearchHint,
-            prefixIcon: Icon(Icons.search_rounded, color: AppColors.woodDark),
-            suffixIcon: _searchQuery.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: context.l.clear,
-                    icon: Icon(Icons.close_rounded, color: AppColors.woodDark),
-                    onPressed: () {
-                      _searchCtrl.clear();
-                      setState(() => _searchQuery = '');
-                    },
-                  ),
-            filled: true,
-            fillColor: AppColors.card,
-            contentPadding: const EdgeInsets.symmetric(vertical: 12),
-            enabledBorder: SoftInputBorder(
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              borderSide: BorderSide(color: AppColors.cardEdge),
-            ),
-            focusedBorder: SoftInputBorder(
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              borderSide: BorderSide(color: AppColors.woodDark, width: 1.5),
-            ),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        if (searching) ...[
-          if (matches.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 32),
-              child: Column(
-                children: [
-                  const MiauCharacter(
-                    mood: MiauMood.curious,
-                    size: 76,
-                    interactive: true,
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    context.l.panSearchEmpty,
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.bodyMuted,
-                  ),
-                ],
-              ),
-            )
-          else
-            Container(
-              padding: const EdgeInsets.all(1.5),
-              decoration: AppTheme.surfaceDecoration(radius: AppRadius.md),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadius.md - 1.5),
-                child: Column(
-                  children: [
-                    for (var k = 0; k < matches.length; k++) ...[
-                      if (k > 0)
-                        Divider(height: 1, indent: 76, color: AppColors.line),
-                      _itemRow(matches[k], showZone: true),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-        ] else ...[
+        if (searching)
+          _searchResults(matches)
+        else ...[
           if (urgent.isNotEmpty) ...[
-            _urgentCard(urgent),
-            const SizedBox(height: AppSpacing.lg),
-          ] else ...[
-            // Al revés que el plan: ideas de recetas con lo que ya hay.
-            Material(
-              color: AppColors.card,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppRadius.md),
-                side: BorderSide(color: AppColors.cardEdge),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        const DiscoverRecipesScreen(pantryMode: true),
-                  ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 11,
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 34,
-                        height: 34,
-                        decoration: BoxDecoration(
-                          color: AppColors.terracottaBg,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Icon(
-                          Icons.soup_kitchen_outlined,
-                          size: 18,
-                          color: AppColors.terracottaText,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          context.l.panWhatToCook,
-                          style: AppTextStyles.titleSmall,
-                        ),
-                      ),
-                      Icon(
-                        Icons.chevron_right_rounded,
-                        color: AppColors.inkMuted,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
+            _urgentList(urgent),
+            const SizedBox(height: AppSpacing.xl),
           ],
-          AnimatedSwitcher(
-            duration: AppMotion.effectiveDuration(
-              AppMotion.normal,
-              reduceMotion: AppMotion.reduceMotionOf(context),
-            ),
-            switchInCurve: AppMotion.easeOut,
-            switchOutCurve: AppMotion.easeOut,
-            child: Column(
-              key: ValueKey(zone.filterKey),
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(
-                    left: 4,
-                    bottom: AppSpacing.sm,
-                  ),
-                  child: Text(
-                    '${context.l.kitchenZone(zone.name)} · ${shown.length}',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.inkMuted,
-                    ),
-                  ),
-                ),
-                if (shown.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 32),
-                    child: Column(
-                      children: [
-                        const MiauCharacter(
-                          mood: MiauMood.curious,
-                          size: 64,
-                          interactive: true,
-                        ),
-                        const SizedBox(height: AppSpacing.sm),
-                        Text(
-                          context.l.panNothingHere,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: AppColors.inkMuted),
-                        ),
-                      ],
-                    ),
-                  )
-                else
-                  for (final (gi, g) in _groups(
-                    shown,
-                    byShelf: !alphabetical,
-                  ).indexed) ...[
-                    if (g.label != null)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(4, 4, 0, 6),
-                        child: Text(
-                          g.label!,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            color: g.color ?? AppColors.inkMuted,
-                          ),
-                        ),
-                      ),
-                    // Al cambiar de zona, los productos entran con un fundido suave.
-                    StaggeredEntrance(
-                      key: ValueKey('${zone.filterKey}-$gi'),
-                      index: gi,
-                      slideFrom: 8,
-                      child: Container(
-                        // El relleno deja el borde por encima de las filas opacas.
-                        padding: const EdgeInsets.all(1.5),
-                        decoration: AppTheme.surfaceDecoration(
-                          radius: AppRadius.md,
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(
-                            AppRadius.md - 1.5,
-                          ),
-                          child: Column(
-                            children: [
-                              for (var k = 0; k < g.items.length; k++) ...[
-                                if (k > 0)
-                                  Divider(
-                                    height: 1,
-                                    indent: 76,
-                                    color: AppColors.line,
-                                  ),
-                                _itemRow(g.items[k], showZone: false),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                  ],
-              ],
-            ),
-          ),
+          grid.bodyOnly(context),
+          CabinetZoneRow(homeId: _homeId),
+          if (urgent.isEmpty) ...[
+            const SizedBox(height: AppSpacing.lg),
+            _whatToCookRow(),
+          ],
         ],
       ],
     );
   }
 
-  /// Bloque prioritario "Para gastar ya": caducados, próximos a caducar, tápers
-  /// en nevera y envases abiertos, más acceso directo a ideas de cocina.
-  Widget _urgentCard(List<InventoryItem> urgent) {
-    String badgeFor(InventoryItem item) {
-      final days = item.daysUntilExpiry;
-      if (days != null && days < 0) return context.l.stExpired;
-      if (days == 0) return context.l.panExpiresToday;
-      if (days == 1) return context.l.panExpiresTomorrow;
-      if (days != null && days <= 3) return context.l.panExpiresIn(days);
-      if (item.kind == 'dish') return item.kindLabel;
-      return context.l.panOpenedBadge;
-    }
-
-    Color badgeColor(InventoryItem item) {
-      return switch (item.expiryStatus) {
-        ExpiryStatus.caducado => AppColors.expired,
-        ExpiryStatus.pronto => AppColors.soon,
-        _ => item.kind == 'dish' ? AppColors.sage : AppColors.terracottaText,
-      };
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.goldBg, AppColors.card],
-        ),
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: AppColors.soon.withValues(alpha: 0.3)),
-        boxShadow: AppElevation.level1,
+  Widget _searchField() => TextField(
+    controller: _searchCtrl,
+    autofocus: _searchQuery.isEmpty,
+    onChanged: (v) => setState(() => _searchQuery = v),
+    textInputAction: TextInputAction.search,
+    decoration: InputDecoration(
+      hintText: context.l.panSearchHint,
+      prefixIcon: Icon(Icons.search_rounded, color: AppColors.woodDark),
+      suffixIcon: IconButton(
+        tooltip: context.l.clear,
+        icon: Icon(Icons.close_rounded, color: AppColors.woodDark),
+        onPressed: () {
+          _searchCtrl.clear();
+          setState(() {
+            _searchQuery = '';
+            _searchOpen = false;
+          });
+        },
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.local_fire_department_rounded,
-                size: 18,
-                color: AppColors.terracottaText,
+      filled: true,
+      fillColor: AppColors.card,
+      contentPadding: const EdgeInsets.symmetric(vertical: 12),
+      enabledBorder: SoftInputBorder(
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        borderSide: BorderSide(color: AppColors.cardEdge),
+      ),
+      focusedBorder: SoftInputBorder(
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        borderSide: BorderSide(color: AppColors.woodDark, width: 1.5),
+      ),
+    ),
+  );
+
+  Widget _searchResults(List<InventoryItem> matches) {
+    if (matches.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 32),
+        child: Column(
+          children: [
+            const MiauCharacter(
+              mood: MiauMood.curious,
+              size: 76,
+              interactive: true,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              context.l.panSearchEmpty,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.bodyMuted,
+            ),
+          ],
+        ),
+      );
+    }
+    return _paper([
+      for (var k = 0; k < matches.length; k++) ...[
+        if (k > 0) Divider(height: 1, indent: 76, color: AppColors.line),
+        _itemRow(matches[k], showZone: true),
+      ],
+    ]);
+  }
+
+  /// Hoja de papel: una sola tarjeta para un bloque de filas.
+  Widget _paper(List<Widget> children) => Material(
+    color: AppColors.card,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      side: BorderSide(color: AppColors.cardEdge),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: children,
+    ),
+  );
+
+  /// Lo de una zona, partido en estantes con su título.
+  Widget _zoneSection(List<InventoryItem> items, KitchenZone zone) {
+    final (:shown, :alphabetical) = _zoneItems(items, zone);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (shown.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 32),
+            child: Column(
+              children: [
+                const MiauCharacter(
+                  mood: MiauMood.curious,
+                  size: 64,
+                  interactive: true,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  context.l.panNothingHere,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: AppColors.inkMuted),
+                ),
+              ],
+            ),
+          )
+        else
+          // Al cambiar de zona, lo de dentro entra con un fundido suave.
+          StaggeredEntrance(
+            key: ValueKey('${zone.filterKey}-list'),
+            index: 0,
+            slideFrom: 8,
+            child: _shelfList(shown, alphabetical),
+          ),
+      ],
+    );
+  }
+
+  /// Zona en su propia pantalla (diseño de fichas). Se repinta con cada
+  /// cambio de esta pantalla.
+  void _openZone(KitchenZone zone) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (routeContext) => Scaffold(
+          backgroundColor: AppColors.cream,
+          appBar: AppBar(
+            backgroundColor: AppColors.cream,
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            title: Text(
+              context.l.kitchenZone(zone.name),
+              style: AppTextStyles.headline,
+            ),
+            actions: [
+              IconButton(
+                tooltip: context.l.panAddTooltip,
+                icon: const Icon(Icons.add_rounded),
+                onPressed: _openAddOptions,
               ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Text(
-                  context.l.panUseSoonTitle.toUpperCase(),
-                  style: AppTextStyles.label.copyWith(
-                    color: AppColors.terracottaText,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.7,
-                  ),
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: AppColors.card,
-                  borderRadius: AppRadius.pillRadius,
-                ),
-                child: Text(
-                  '${urgent.length}',
-                  style: AppTextStyles.numeric(AppTextStyles.label),
-                ),
+              ValueListenableBuilder<int>(
+                valueListenable: _tick,
+                builder: (_, _, _) => _cleanupMenu(_latestItems, zone),
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.sm),
-          for (final item in _urgentAll ? urgent : urgent.take(4))
-            InkWell(
-              onTap: () => _openItemActions(item),
-              borderRadius: AppRadius.smRadius,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: badgeColor(item),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        shoppingCleanName(item.name),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.titleSmall,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Text(
-                      pantryQtyLabel(
-                        item.quantity,
-                        item.unit,
-                        packSize: _packOf(item),
-                        byLevel: isLevelTracked(item),
-                      ),
-                      style: AppTextStyles.labelMuted,
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.card,
-                        borderRadius: AppRadius.pillRadius,
-                      ),
-                      child: Text(
-                        badgeFor(item),
-                        style: AppTextStyles.label.copyWith(
-                          fontSize: 11,
-                          color: badgeColor(item),
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
+          body: ValueListenableBuilder<int>(
+            valueListenable: _tick,
+            builder: (_, _, _) => FutureBuilder<List<InventoryItem>>(
+              future: _itemsFuture,
+              initialData: _latestItems,
+              builder: (_, snap) => ListView(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  AppSpacing.sm,
+                  AppSpacing.lg,
+                  48,
                 ),
+                children: [_zoneSection(snap.data ?? _latestItems, zone)],
               ),
-            ),
-          if (urgent.length > 4)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton(
-                onPressed: () => setState(() => _urgentAll = !_urgentAll),
-                style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                ),
-                child: Text(
-                  _urgentAll
-                      ? context.l.recLess
-                      : '${context.l.recMore} (${urgent.length - 4})',
-                ),
-              ),
-            ),
-          const SizedBox(height: AppSpacing.sm),
-          FilledButton.tonalIcon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const DiscoverRecipesScreen(pantryMode: true),
-              ),
-            ),
-            icon: const Icon(Icons.soup_kitchen_outlined, size: 18),
-            label: Text(context.l.panWhatToCook),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(42),
-              backgroundColor: AppColors.card,
-              foregroundColor: AppColors.ink,
-              textStyle: const TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
 
-  /// Parte la zona en estantes (preparados, verdura y fruta, carne y
-  /// pescado, bebidas…) para encontrar las cosas de un vistazo. Dentro de
-  /// cada estante sigue el orden por caducidad. Con un solo estante no se
-  /// pone título.
-  List<({String? label, Color? color, List<InventoryItem> items})> _groups(
-    List<InventoryItem> items, {
-    required bool byShelf,
-  }) {
-    if (!byShelf) return [(label: null, color: null, items: items)];
-    final buckets = <PantryShelf, List<InventoryItem>>{};
-    for (final i in items) {
-      buckets.putIfAbsent(shelfOf(i), () => []).add(i);
-    }
-    final groups = [
-      for (final k in PantryShelf.values)
-        if (buckets[k] case final list?)
-          (
-            label: context.l.pantryShelf(k.name),
-            color: null as Color?,
-            items: list,
-          ),
-    ];
-    return groups.length == 1
-        ? [(label: null, color: null, items: items)]
-        : groups;
-  }
+  /// Fila "¿Qué cocino con esto?" cuando no hay nada urgente.
+  Widget _whatToCookRow() => Material(
+    color: AppColors.card,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      side: BorderSide(color: AppColors.cardEdge),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: _openWhatToCook,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        child: Row(
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: AppColors.terracottaBg,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(
+                Icons.soup_kitchen_outlined,
+                size: 18,
+                color: AppColors.terracottaText,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                context.l.panWhatToCook,
+                style: AppTextStyles.titleSmall,
+              ),
+            ),
+            Icon(Icons.chevron_right_rounded, color: AppColors.inkMuted),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  void _openWhatToCook() => Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => const DiscoverRecipesScreen(pantryMode: true),
+    ),
+  );
 
   /// Tápers del mismo plato juntados en una fila (id de la fila -> todos).
   Map<String, List<InventoryItem>> _sameDish = const {};
 
-  /// Fila de producto: foto, nombre, cantidad y, si caduca, cuándo.
-  Widget _itemRow(InventoryItem item, {required bool showZone}) {
-    final same = showZone ? null : _sameDish[item.id];
-    final total = same?.fold<double>(0, (t, i) => t + i.quantity);
+  /// Cuándo caduca, corto y con su color; null si no hace falta decirlo.
+  (String, Color)? _expiryOf(InventoryItem item) {
     final days = _tracksExpiry(item) ? item.daysUntilExpiry : null;
-    final (String, Color)? expiry = switch (days) {
+    return switch (days) {
       null => null,
       // Corto, para que quepa en una línea junto al − / +.
       < -1 => (context.l.stExpired, AppColors.expired),
@@ -1409,6 +1258,133 @@ class _InventoryScreenState extends State<InventoryScreen> {
       > 60 => null,
       _ => (context.l.panExpiresIn(days), AppColors.fresh),
     };
+  }
+
+  /// Los productos de una zona en hojas blancas, una por estante, con el
+  /// nombre del estante encima.
+  Widget _shelfList(List<InventoryItem> items, bool alphabetical) {
+    final buckets = <PantryShelf, List<InventoryItem>>{};
+    if (!alphabetical) {
+      for (final i in items) {
+        buckets.putIfAbsent(shelfOf(i), () => []).add(i);
+      }
+    }
+    final groups = alphabetical || buckets.length < 2
+        ? [(label: null as String?, items: items)]
+        : [
+            for (final k in PantryShelf.values)
+              if (buckets[k] case final list?)
+                (label: context.l.pantryShelf(k.name) as String?, items: list),
+          ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (gi, g) in groups.indexed) ...[
+          if (g.label != null)
+            Padding(
+              padding: EdgeInsets.fromLTRB(4, gi == 0 ? 0 : 20, 0, 8),
+              child: Text(
+                g.label!.toUpperCase(),
+                style: AppTextStyles.label.copyWith(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.8,
+                  color: AppColors.inkMuted,
+                ),
+              ),
+            ),
+          _paper([
+            for (var k = 0; k < g.items.length; k++) ...[
+              if (k > 0) Divider(height: 1, indent: 80, color: AppColors.line),
+              _itemRow(g.items[k], showZone: false),
+            ],
+          ]),
+        ],
+      ],
+    );
+  }
+
+  /// Foto del producto en su marco blanco, sin fondos de color.
+  Widget _photo(InventoryItem item, double size) => Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: AppColors.line),
+    ),
+    clipBehavior: Clip.antiAlias,
+    padding: const EdgeInsets.all(4),
+    child: FoodImage(
+      name: item.name,
+      itemType: item.itemType,
+      imageUrl: item.imageUrl,
+      size: size - 10,
+      radius: 8,
+      photoOnly: true,
+      illustrationFallback: true,
+    ),
+  );
+
+  /// "Para gastar ya": caducados, lo que caduca pronto, tápers en nevera y
+  /// envases abiertos, con su foto. Enseña 3; "Más" el resto.
+  Widget _urgentList(List<InventoryItem> urgent) {
+    const visible = 3;
+    final shown = _urgentAll ? urgent : urgent.take(visible).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 6),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.l.panUseSoonTitle,
+                  style: AppTextStyles.sheetTitle,
+                ),
+              ),
+              TextButton(
+                onPressed: _openWhatToCook,
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.terracottaText,
+                  visualDensity: VisualDensity.compact,
+                  textStyle: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                child: Text(context.l.panWhatToCook),
+              ),
+            ],
+          ),
+        ),
+        _paper([
+          for (var k = 0; k < shown.length; k++) ...[
+            if (k > 0) Divider(height: 1, indent: 80, color: AppColors.line),
+            _itemRow(shown[k], showZone: false),
+          ],
+          if (urgent.length > visible) ...[
+            Divider(height: 1, color: AppColors.line),
+            TextButton(
+              onPressed: () => setState(() => _urgentAll = !_urgentAll),
+              child: Text(
+                _urgentAll
+                    ? context.l.recLess
+                    : '${context.l.recMore} (${urgent.length - visible})',
+              ),
+            ),
+          ],
+        ]),
+      ],
+    );
+  }
+
+  /// Fila de producto: foto, nombre, cantidad y, si caduca, cuándo.
+  Widget _itemRow(InventoryItem item, {required bool showZone}) {
+    final same = showZone ? null : _sameDish[item.id];
+    final total = same?.fold<double>(0, (t, i) => t + i.quantity);
+    final expiry = _expiryOf(item);
     final zoneLabel = showZone
         ? context.l.kitchenZone(
             KitchenZone.values.firstWhere((z) => z.matches(item)).name,
@@ -1443,18 +1419,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 label: context.l.changePhoto,
                 child: GestureDetector(
                   onTap: () => _changePhoto(item),
-                  child: FoodImage(
-                    name: item.name,
-                    itemType: item.itemType,
-                    imageUrl: item.imageUrl,
-                    size: 52,
-                    radius: 14,
-                    photoOnly: true,
-                    // Sin foto real: la ilustración cozy de categoría (último
-                    // recurso) en vez de un recuadro en blanco. La foto del
-                    // catálogo siempre tiene prioridad (FEAT-003/004).
-                    illustrationFallback: true,
-                  ),
+                  child: _photo(item, 52),
                 ),
               ),
               const SizedBox(width: 12),
@@ -1513,7 +1478,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                               child: Text(
                                 context.l.panOpenedBadge,
                                 style: TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.soon,
                                 ),

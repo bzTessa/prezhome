@@ -1030,7 +1030,10 @@ class _CookModeScreenState extends State<CookModeScreen> {
                           i == _total - 1 &&
                                   stepAction(step.text) == StepAction.other
                               ? 'assets/images/coc_acabado.png'
-                              : stepActionImage(stepAction(step.text)),
+                              : stepActionImage(
+                                  stepAction(step.text),
+                                  step.text,
+                                ),
                           width: 92,
                           height: 92,
                           fit: BoxFit.contain,
@@ -1456,7 +1459,10 @@ class _CookModeScreenState extends State<CookModeScreen> {
                 child: AppColors.warm
                     ? CatGlow(
                         child: Image.asset(
-                          stepActionImage(stepAction(widget.steps[next].text)),
+                          stepActionImage(
+                            stepAction(widget.steps[next].text),
+                            widget.steps[next].text,
+                          ),
                           width: 44,
                           height: 44,
                           cacheWidth: 132,

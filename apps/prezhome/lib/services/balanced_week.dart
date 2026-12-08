@@ -102,6 +102,7 @@ class BalancedWeekService {
     List<String> avoid = const [],
     List<String> pantry = const [],
     List<String> appliances = const [],
+    String? theme,
   }) async {
     final res = await _client.functions
         .invoke(
@@ -112,6 +113,7 @@ class BalancedWeekService {
             'avoid': avoid,
             'pantry': pantry,
             if (appliances.isNotEmpty) 'appliances': appliances,
+            if (theme != null && theme != 'balanced') 'theme': theme,
           },
         )
         .timeout(const Duration(seconds: 150));

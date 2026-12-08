@@ -34,7 +34,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'comidas': 'Refeições',
       'compra': 'Compras',
       'despensa': 'Despensa',
-      'tareas': 'Tarefas',
+      'tareas': 'Casa',
       'other': '',
     });
     return '$_temp0';
@@ -1785,6 +1785,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get rdGallery => 'Escolher da galeria';
+
+  @override
+  String get rdAiPhoto => 'Gerar foto com IA';
+
+  @override
+  String get rdAiPhotoHint =>
+      'Cria uma foto do prato. Gasta 1 foto de IA do mês';
+
+  @override
+  String get rdAiPhotoWorking => 'A criar a foto do prato…';
+
+  @override
+  String get rdAiPhotoError => 'Não foi possível criar a foto';
 
   @override
   String get rdNoBetterPhoto => 'Não encontrei outra foto melhor por agora';
@@ -4324,6 +4337,28 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kzMyKitchen => 'A minha cozinha';
+
+  @override
+  String kzSoonCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expiram em breve',
+      one: '1 expira em breve',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kzExpiredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expirados',
+      one: '1 expirado',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get kzEmpty => 'Vazia';
@@ -7060,7 +7095,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get hhSecHouse => 'A casa';
 
   @override
-  String get hhSecNumbers => 'Os vossos números';
+  String get hhSecNumbers => 'Dinheiro e números';
 
   @override
   String get hhSecPrices => 'Preços';
@@ -7647,6 +7682,79 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hintOk => 'Entendido';
+
+  @override
+  String get tourSkip => 'Saltar';
+
+  @override
+  String get tourNext => 'Seguinte';
+
+  @override
+  String get tourBack => 'Voltar';
+
+  @override
+  String get tourDone => 'Começar';
+
+  @override
+  String get tourHoyTitle => 'Hoje';
+
+  @override
+  String get tourHoyBody =>
+      'O teu dia num relance: o que se come, o que há para fazer e o que expira em breve.';
+
+  @override
+  String get tourComidaTitle => 'Refeições';
+
+  @override
+  String get tourComidaBody =>
+      'A tua semana de refeições. Toca numa para a mudar, ver a receita ou cozinhá-la passo a passo.';
+
+  @override
+  String get tourListaTitle => 'Lista de compras';
+
+  @override
+  String get tourListaBody =>
+      'Sai sozinha do plano. O que marcas vai para o carrinho e, ao guardar, passa para Em casa.';
+
+  @override
+  String get tourEnCasaTitle => 'Em casa';
+
+  @override
+  String get tourEnCasaBody =>
+      'O que tens, por zonas, e quando expira, para não comprares duas vezes.';
+
+  @override
+  String get tourTareasTitle => 'Casa';
+
+  @override
+  String get tourTareasBody =>
+      'As tarefas e tudo da casa: animais, faturas, plantas ou o carro. O que se repete volta sozinho.';
+
+  @override
+  String get tourMasTitle => 'O botão +';
+
+  @override
+  String get tourMasBody =>
+      'Para anotar o que for em qualquer ecrã: algo que falta, uma tarefa, o talão ou a foto de um prato.';
+
+  @override
+  String get tourCasaTitle => 'E quando quiseres, mais';
+
+  @override
+  String tourCasaBody(
+    String home,
+    String extras,
+    String settings,
+    String help,
+  ) {
+    return 'Animais, contas, plantas ou o carro ativam-se em $home > $extras. Este tour está em $settings > $help.';
+  }
+
+  @override
+  String get stTour => 'Ver o tour da app';
+
+  @override
+  String get stTourSub => 'Uma volta rápida por cada separador';
 
   @override
   String get pqTitle => 'Pequenos';
@@ -8852,6 +8960,1086 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get medTitle => 'Botiquín';
+
+  @override
+  String get medExtraSub => 'Medicinas, caducidad y avisos de toma';
+
+  @override
+  String get medZoneSub => 'Medicinas y tiritas';
+
+  @override
+  String get medNoDateHint =>
+      'Apunta la fecha de la caja y te avisa antes de que caduque';
+
+  @override
+  String medRemoved(String name) {
+    return '$name, fuera del botiquín';
+  }
+
+  @override
+  String medLeft(String n) {
+    return 'Quedan $n';
+  }
+
+  @override
+  String get medNoneLeft => 'No queda';
+
+  @override
+  String medRunningLow(String name) {
+    return 'Se acaba: $name';
+  }
+
+  @override
+  String medAddedToShopping(String name) {
+    return '$name, en la lista (Farmacia)';
+  }
+
+  @override
+  String get medReminderOn => 'Aviso guardado. Solo lo ves tú';
+
+  @override
+  String get medReminderOff => 'Aviso quitado';
+
+  @override
+  String medExpired(String month) {
+    return 'Caducó en $month';
+  }
+
+  @override
+  String medExpires(String month) {
+    return 'Caduca $month';
+  }
+
+  @override
+  String get medNoDate => 'Sin fecha';
+
+  @override
+  String medReminderTip(String times) {
+    return 'Aviso a las $times';
+  }
+
+  @override
+  String get medActions => 'Opciones';
+
+  @override
+  String get medTakeOne => 'Gastar una';
+
+  @override
+  String get medRemind => 'Aviso de toma';
+
+  @override
+  String get medRemindEdit => 'Cambiar el aviso';
+
+  @override
+  String get medAdd => 'Añadir medicamento';
+
+  @override
+  String get medEmptyTitle => 'El botiquín, a mano';
+
+  @override
+  String get medEmptyMsg =>
+      'Apunta lo que tienes en casa y te avisa antes de que caduque o se acabe.';
+
+  @override
+  String get medAll => 'Todo';
+
+  @override
+  String get medForAll => 'De todos';
+
+  @override
+  String get medExpiredNote =>
+      'Lo caducado se lleva a la farmacia: allí lo recogen.';
+
+  @override
+  String get medNoAdvice =>
+      'La app no da consejos médicos. Sigue lo que te digan tu médico o tu farmacéutico.';
+
+  @override
+  String medCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medicamentos',
+      one: '1 medicamento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medCountExpired(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count caducados',
+      one: '1 caducado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medCountSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count caducan pronto',
+      one: '1 caduca pronto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medCountLow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count se acaban',
+      one: '1 se acaba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medAllGood => 'Todo en fecha';
+
+  @override
+  String get medName => 'Nombre';
+
+  @override
+  String medForm(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'pills': 'Pastillas',
+      'syrup': 'Jarabe',
+      'sachets': 'Sobres',
+      'drops': 'Gotas',
+      'cream': 'Crema',
+      'spray': 'Spray',
+      'inhaler': 'Inhalador',
+      'firstaid': 'Curas',
+      'other': 'Otro',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get medPickExpiry => 'Fecha de caducidad';
+
+  @override
+  String get medFor => 'Para quién';
+
+  @override
+  String get medHowMany => 'Cuánto queda';
+
+  @override
+  String get medUnitsLeft => 'Quedan';
+
+  @override
+  String get medPackUnits => 'Una caja trae';
+
+  @override
+  String get medLowAt => 'Avisar cuando queden';
+
+  @override
+  String get medNotes => 'Notas';
+
+  @override
+  String get medExpiryTitle => 'Caduca';
+
+  @override
+  String get medExpiryHint => 'Viene en la caja como CAD o EXP';
+
+  @override
+  String get medRemindTitle => 'Aviso de toma';
+
+  @override
+  String get medRemindPrivate => 'Solo lo ves tú';
+
+  @override
+  String get medRemindTimes => 'A qué horas';
+
+  @override
+  String get medRemindAddTime => 'Añadir hora';
+
+  @override
+  String get medDose => 'Qué tomas (opcional)';
+
+  @override
+  String get medRemindNoEnd => 'Sin fecha de fin';
+
+  @override
+  String medRemindUntil(String date) {
+    return 'Hasta el $date';
+  }
+
+  @override
+  String get medRemindRemove => 'Quitar el aviso';
+
+  @override
+  String medNotifTitle(String name) {
+    return 'Toca: $name';
+  }
+
+  @override
+  String get medNotifBody => 'Tu aviso de toma';
+
+  @override
+  String medToCabinet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cosas de farmacia, al botiquín',
+      one: '1 cosa de farmacia, al botiquín',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoCamera => 'Foto de la caja';
+
+  @override
+  String get medPhotoCameraSub => 'Lee el nombre, lo que trae y la caducidad';
+
+  @override
+  String get medPhotoGallery => 'Elegir una foto';
+
+  @override
+  String get medWriteIt => 'Escribirlo';
+
+  @override
+  String get medPhotoNone => 'No se lee ningún medicamento en la foto';
+
+  @override
+  String get medPhotoReading => 'Leyendo la caja…';
+
+  @override
+  String medPhotoSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guardados en el botiquín',
+      one: '1 guardado en el botiquín',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoReview => 'Revisa lo que se lee';
+
+  @override
+  String get medPhotoReviewSub =>
+      'Toca uno para corregirlo antes de guardarlo.';
+
+  @override
+  String medPhotoSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Guardar $count',
+      one: 'Guardar 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoAdds => 'Ya lo tienes: se suma';
+
+  @override
+  String medPhotoBox(String n) {
+    return 'Trae $n';
+  }
+
+  @override
+  String get medPhotoNoDate => 'Sin fecha: mírala en la caja';
+
+  @override
+  String get homeNumbersTitle => 'Os teus números';
+
+  @override
+  String get homeNumbersSub => 'A semana da casa, calorias e gastos';
+
+  @override
+  String get shopSyncPlan => 'Atualizar com o plano';
+
+  @override
+  String get casaAddMore => 'Adicionar mais';
+
+  @override
+  String get casaYourHome => 'A tua casa';
+
+  @override
+  String get planChipAi => 'Com IA';
+
+  @override
+  String get planChipMonth => 'Mês';
+
+  @override
+  String get planChipSaved => 'As minhas semanas';
+
+  @override
+  String get frzTitle => 'O meu congelador';
+
+  @override
+  String frzReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count doses prontas',
+      one: '1 dose pronta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzLegendDishes(int count) {
+    return '$count em pratos';
+  }
+
+  @override
+  String frzLegendKits(int count) {
+    return '$count em sacos';
+  }
+
+  @override
+  String frzLegendCombos(int count) {
+    return '$count para montar';
+  }
+
+  @override
+  String get frzEmptyTitle => 'O congelador a teu favor';
+
+  @override
+  String get frzEmptyMsg =>
+      'Prepara sacos prontos para a frigideira e peças para montar marmitas de uma vez. Aqui vês o que tirar cada dia.';
+
+  @override
+  String get frzSessionTitle => 'Sessão de preparar';
+
+  @override
+  String get frzSessionHint => 'A app monta-a com o teu tempo e o que falta';
+
+  @override
+  String get frzWeek => 'Esta semana tiras';
+
+  @override
+  String get frzThawNight => 'Para o frigorífico na noite anterior';
+
+  @override
+  String get frzCombos => 'Monta uma marmita';
+
+  @override
+  String get frzCombosHint => 'com o que já tens';
+
+  @override
+  String frzComboCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dá para $count marmitas',
+      one: 'Dá para 1 marmita',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzComboOwn => 'Montar outra';
+
+  @override
+  String get frzUseSoon => 'Gasta isto antes';
+
+  @override
+  String frzSince(String date) {
+    return 'Desde $date';
+  }
+
+  @override
+  String get frzToPlan => 'Ao plano';
+
+  @override
+  String get frzDishes => 'Pratos prontos';
+
+  @override
+  String get frzKits => 'Sacos para cozinhar';
+
+  @override
+  String get frzPieces => 'Para combinar';
+
+  @override
+  String frzRole(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'kit': 'Saco para cozinhar',
+      'wrapped': 'Embrulhado, um a um',
+      'base': 'Base',
+      'protein': 'Proteína',
+      'sauce': 'Molho',
+      'veg': 'Legumes',
+      'chopped': 'Legumes picados',
+      'other': 'Prato pronto',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String frzBags(int bags, int portions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bags,
+      locale: localeName,
+      other: '$bags sacos',
+      one: '1 saco',
+    );
+    return '$_temp0 · $portions doses';
+  }
+
+  @override
+  String frzPortions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count doses',
+      one: '1 dose',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'E mais $count produtos comprados, em Em casa',
+      one: 'E mais 1 produto comprado, em Em casa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzEntrySub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count doses prontas',
+      one: '1 dose pronta',
+      zero: 'Prepara sacos e peças para a semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzComboSub => 'Escolhe uma de cada. Tudo sai do teu congelador.';
+
+  @override
+  String get frzComboNone => 'Sem';
+
+  @override
+  String get frzComboNeed =>
+      'Para montar uma marmita é preciso uma base (arroz, massa) e uma proteína no congelador.';
+
+  @override
+  String get frzComboNow => 'Para agora';
+
+  @override
+  String get frzComboFridge => 'Para o frigorífico para amanhã';
+
+  @override
+  String get frzComboDoneNow => 'Feito: descontado do congelador';
+
+  @override
+  String get frzComboDoneFridge => 'Marmita no frigorífico para amanhã';
+
+  @override
+  String frzComboFacts(int kcal, int protein) {
+    return '$kcal kcal · $protein g de proteína';
+  }
+
+  @override
+  String get frzComboMicro => 'Uns 5 min de micro-ondas';
+
+  @override
+  String get frzAnd => 'e';
+
+  @override
+  String frzSessionSub(int minutes) {
+    return 'Uns $minutes min';
+  }
+
+  @override
+  String frzSessionSaves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count refeições resolvidas para a semana',
+      one: '1 refeição resolvida para a semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzBestDay(String day) {
+    return 'Melhor $day: é o teu dia mais livre';
+  }
+
+  @override
+  String get frzTime30 => '30 min';
+
+  @override
+  String get frzTime60 => '1 hora';
+
+  @override
+  String get frzTime120 => '2 horas';
+
+  @override
+  String get frzProcessor => 'Tenho processador';
+
+  @override
+  String get frzOut => 'Sai daqui';
+
+  @override
+  String get frzOrder => 'Por esta ordem';
+
+  @override
+  String frzStepCook(String title, int minutes) {
+    return 'Põe a cozinhar $title ($minutes min)';
+  }
+
+  @override
+  String frzStepChop(String list) {
+    return 'Pica tudo de uma vez: $list';
+  }
+
+  @override
+  String frzStepChopProc(String list) {
+    return 'Tritura tudo de uma vez no processador: $list';
+  }
+
+  @override
+  String frzStepFill(String title, int bags) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bags,
+      locale: localeName,
+      other: 'Enche $bags sacos',
+      one: 'Enche 1 saco',
+    );
+    return '$_temp0: $title';
+  }
+
+  @override
+  String get frzStepCool =>
+      'Deixa arrefecer o cozinhado, no máximo 1 hora fora, e divide em doses';
+
+  @override
+  String get frzStepLabel =>
+      'Espalma os sacos e para o congelador: a app regista as datas';
+
+  @override
+  String get frzNew => 'Nova';
+
+  @override
+  String frzShopping(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Às compras ($count)',
+      one: 'Às compras (1)',
+      zero: 'Tens tudo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzShoppingDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count coisas às compras',
+      one: '1 coisa às compras',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzDone => 'Feito, para o congelador';
+
+  @override
+  String frzDoneMsg(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count coisas novas no congelador',
+      one: '1 coisa nova no congelador',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzSessionEmpty => 'Nesse tempo não cabe nada. Tenta com mais.';
+
+  @override
+  String frzOutKit(int bags, int per) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bags,
+      locale: localeName,
+      other: '$bags sacos',
+      one: '1 saco',
+    );
+    return '$_temp0 de $per doses · cru, cozinha-se outro dia';
+  }
+
+  @override
+  String get frzRemove => 'Tirar';
+
+  @override
+  String get frzFill => 'Encher os sacos';
+
+  @override
+  String frzNoCookTime(int minutes) {
+    return '$minutes min · sem cozinhar';
+  }
+
+  @override
+  String get frzLater => 'No dia';
+
+  @override
+  String get frzToday => 'Hoje';
+
+  @override
+  String frzCookMinutes(int minutes) {
+    return '$minutes min ao lume';
+  }
+
+  @override
+  String get frzPrepare => 'Preparar e congelar';
+
+  @override
+  String get frzPrepareTitle => 'Quantas doses vão para o congelador?';
+
+  @override
+  String frzBagSize(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sacos de $count doses',
+      one: 'Sacos de 1 dose',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzPrepared => 'Congelado. Está em O meu congelador.';
+
+  @override
+  String get frzEditorLabel => 'Para o congelador';
+
+  @override
+  String get frzEditorHint =>
+      'Um saco enche-se em cru e cozinha-se outro dia; uma peça combina-se em marmitas.';
+
+  @override
+  String get frzEditorNone => 'Não';
+
+  @override
+  String get frzRecipesSection => 'Para o congelador';
+
+  @override
+  String get frzPieceHint => 'Divide-se em doses para montar marmitas';
+
+  @override
+  String get frzRestock => 'Tens pouco no congelador';
+
+  @override
+  String get frzActionPlan => 'Pôr no plano';
+
+  @override
+  String get frzActionRecipe => 'Ver a receita';
+
+  @override
+  String get frzWrapped => 'Embrulhados, um a um';
+
+  @override
+  String get frzNoThaw => 'No forno ou no micro-ondas, sem descongelar';
+
+  @override
+  String frzStepWrap(String title, int count) {
+    return 'Embrulha um a um em película ou papel de alumínio: $title ($count)';
+  }
+
+  @override
+  String get frzWrappedHint => 'Um por pessoa; aquece-se sem descongelar';
+
+  @override
+  String frzUnits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unidades',
+      one: '1 unidade',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adTitle => 'Adaptar receta';
+
+  @override
+  String get adEntryHint => 'Cambia ingredientes, dieta o picante';
+
+  @override
+  String adEntryMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Te faltan $count: cámbialos por lo que tienes',
+      one: 'Te falta 1: cámbialo por lo que tienes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adMissingTitle => 'No tengo';
+
+  @override
+  String get adMissingHint => 'Lo cambio por algo que tengas en casa.';
+
+  @override
+  String get adGoalsTitle => 'Hazla';
+
+  @override
+  String adGoal(String goal) {
+    String _temp0 = intl.Intl.selectLogic(goal, {
+      'vegetarian': 'Vegetariana',
+      'vegan': 'Vegana',
+      'glutenFree': 'Sin gluten',
+      'lactoseFree': 'Sin lactosa',
+      'lighter': 'Más ligera',
+      'moreProtein': 'Más proteína',
+      'lessSpicy': 'Menos picante',
+      'quicker': 'Más rápida',
+      'kids': 'Para peques',
+      'cheaper': 'Más barata',
+      'other': 'Otra',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get adNote => 'Otra cosa (opcional)';
+
+  @override
+  String get adGo => 'Adaptar';
+
+  @override
+  String get adCost => 'Gasta 1 uso del mes.';
+
+  @override
+  String get adWorking => 'Adaptando la receta…';
+
+  @override
+  String get adResultTitle => 'Así queda';
+
+  @override
+  String get adIngredients => 'Ver todos los ingredientes';
+
+  @override
+  String get adSaveNew => 'Guardar como receta nueva';
+
+  @override
+  String get adReplace => 'Cambiar esta receta';
+
+  @override
+  String get adReplaceTitle => '¿Cambiar la receta?';
+
+  @override
+  String get adReplaceBody =>
+      'La versión de ahora se pierde. Para conservar las dos, guárdala como receta nueva.';
+
+  @override
+  String get adSavedNew => 'Guardada como receta nueva';
+
+  @override
+  String get adReplaced => 'Receta cambiada';
+
+  @override
+  String get ptTitle => 'Semanas listas';
+
+  @override
+  String get ptHint =>
+      'Recetas nuevas para quien vive en casa. Cambia las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso del mes.';
+
+  @override
+  String ptName(String theme) {
+    String _temp0 = intl.Intl.selectLogic(theme, {
+      'balanced': 'Equilibrada',
+      'cheap': 'Barata',
+      'quick': 'Rápida',
+      'protein': 'Alta en proteína',
+      'veggie': 'Vegetariana',
+      'light': 'Ligera',
+      'noOven': 'Sin horno',
+      'lunchbox': 'Para el táper',
+      'kids': 'Para peques',
+      'pantry': 'Con lo de casa',
+      'other': 'Semana',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ptBlurb(String theme) {
+    String _temp0 = intl.Intl.selectLogic(theme, {
+      'balanced': 'Legumbre, pescado y verdura bien repartidos',
+      'cheap': 'De temporada y sin que sobre nada',
+      'quick': 'Todo en 30 minutos o menos',
+      'protein': '30 g o más por plato',
+      'veggie': 'Sin carne ni pescado',
+      'light': 'Menos calorías y cenas suaves',
+      'noOven': 'Sartén, olla o microondas',
+      'lunchbox': 'Comidas que aguantan para llevar',
+      'kids': 'Platos que gustan a los niños',
+      'pantry': 'Gasta lo que tienes y compra poco',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ptWorking(String name) {
+    return 'Preparando la semana «$name»… tarda hasta un minuto.';
+  }
+
+  @override
+  String roomName(String zone) {
+    String _temp0 = intl.Intl.selectLogic(zone, {
+      'kitchen': 'Cocina',
+      'bathroom': 'Baño',
+      'bedroom': 'Dormitorio',
+      'living': 'Salón',
+      'laundry': 'Lavadero',
+      'outside': 'Terraza y jardín',
+      'other': 'Toda la casa',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get roomSection => 'Por habitación';
+
+  @override
+  String get roomOther => 'Otra habitación';
+
+  @override
+  String get roomPick => '¿Qué habitación?';
+
+  @override
+  String roomDueToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count para hoy',
+      one: '1 para hoy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roomDoneOf(int done, int total) {
+    return '$done de $total hoy';
+  }
+
+  @override
+  String get roomUpToDate => 'Al día';
+
+  @override
+  String roomOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count atrasadas',
+      one: '1 atrasada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roomTasks => 'Tareas';
+
+  @override
+  String get roomNoTasks => 'Aún no hay tareas aquí.';
+
+  @override
+  String get roomNewTask => 'Nueva tarea aquí';
+
+  @override
+  String repasoTitle(String zone) {
+    String _temp0 = intl.Intl.selectLogic(zone, {
+      'kitchen': 'Repaso de la cocina',
+      'bathroom': 'Repaso del baño',
+      'bedroom': 'Repaso del dormitorio',
+      'living': 'Repaso del salón',
+      'laundry': 'Repaso del lavadero',
+      'outside': 'Repaso de la terraza',
+      'other': 'Repaso de la casa',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String repasoSteps(String zone) {
+    String _temp0 = intl.Intl.selectLogic(zone, {
+      'kitchen':
+          'Recoger la encimera: platos al lavavajillas, cada cosa a su sitio|Limpiar la vitro|Pasar un paño a la encimera y la mesa|Vaciar y secar el fregadero|Sacar la basura si está llena|Barrer el suelo',
+      'bathroom':
+          'Ventilar|Recoger: toallas a su sitio, ropa al cesto|Lavabo y grifo|Espejo|Váter|Ducha o bañera: pasar la rasqueta|Barrer y fregar el suelo',
+      'bedroom':
+          'Abrir cortinas y ventilar|Hacer la cama|Mesillas: vasos a la cocina, papeles a la basura, superficie limpia|Ropa a su sitio: la sucia al cesto|Cómoda: despejar y pasar un paño|Quitar el polvo',
+      'living':
+          'Ventilar|Recoger: cada cosa a su sitio|Cojines y mantas en su sitio|Mesa: despejar y pasar un paño|Quitar el polvo|Aspirar',
+      'laundry':
+          'Poner o tender la lavadora|Doblar y guardar la ropa seca|Limpiar el filtro de la secadora|Ordenar los productos',
+      'outside':
+          'Recoger|Regar las plantas|Limpiar la mesa y las sillas|Barrer',
+      'other': 'Ventilar|Recoger|Quitar el polvo|Aspirar',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String repasoInfo(int steps, int minutes) {
+    return '$steps pasos · unos $minutes min';
+  }
+
+  @override
+  String get repasoStart => 'Empezar repaso';
+
+  @override
+  String get repasoAdd => 'Añadir repaso';
+
+  @override
+  String get repasoAddHint =>
+      'Una lista corta para dejarla lista en unos minutos. Puedes cambiar los pasos.';
+
+  @override
+  String repasoAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Repaso hace $days días',
+      one: 'Repaso hecho ayer',
+      zero: 'Repaso hecho hoy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repasoNever => 'Sin repasar todavía';
+
+  @override
+  String repasoLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Quedan $count',
+      one: 'Queda 1',
+      zero: 'Todo hecho',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repasoFinish => 'Terminar repaso';
+
+  @override
+  String get repasoFinishEarly => 'Terminar aunque falte algo';
+
+  @override
+  String get tskWhere => '¿Dónde?';
+
+  @override
+  String get tskSteps => 'Pasos del repaso';
+
+  @override
+  String get tskStepsHint =>
+      'Uno por línea. «Mesilla: vasos a la cocina» añade detalle.';
+
+  @override
+  String tskStepsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pasos',
+      one: '1 paso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hiDocuments => 'Papeles';
+
+  @override
+  String get hiFieldDocument => 'Qué papel es';
+
+  @override
+  String get hiFieldLocation => 'Dónde está el original';
+
+  @override
+  String get hiFieldBackup => 'Dónde está la copia';
+
+  @override
+  String get hiFieldExpiry => 'Fecha de caducidad';
+
+  @override
+  String hiExpires(String date) {
+    return 'Caduca el $date';
+  }
+
+  @override
+  String hiExpired(String date) {
+    return 'Caducó el $date';
+  }
+
+  @override
+  String hiCopyAt(String where) {
+    return 'Copia: $where';
+  }
+
+  @override
+  String hiDocGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'identity': 'Identidad',
+      'health': 'Salud',
+      'money': 'Dinero y seguros',
+      'home': 'Casa y coche',
+      'other': 'Otros',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String hiDocPreset(String doc) {
+    String _temp0 = intl.Intl.selectLogic(doc, {
+      'dni': 'DNI',
+      'passport': 'Pasaporte',
+      'license': 'Carnet de conducir',
+      'health': 'Tarjeta sanitaria',
+      'family': 'Libro de familia',
+      'deeds': 'Escrituras de la casa',
+      'car': 'Permiso de circulación',
+      'other': 'Papel',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String docDueText(String title) {
+    return '$title caduca';
+  }
+
+  @override
+  String remDoc(String title, String date) {
+    return '$title caduca el $date';
+  }
+
+  @override
+  String get remDocBody => 'Pide cita para renovarlo con tiempo.';
 
   @override
   String get awAllDone => 'Casa lista. ¡Buen viaje!';

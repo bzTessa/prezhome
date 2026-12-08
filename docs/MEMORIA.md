@@ -152,6 +152,13 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   `recipe-images/icons/`; cupo oculto `product_icon` 30/150 al mes);
   "Usar un dibujo" / "Otro dibujo" en la compra. Con marca u
   otras palabras se busca envase en OFF. Una foto de la persona gana siempre.
+- Fotos de recetas: función `recipe-photo` mira primero la caché compartida de
+  fotos hechas con IA (`recipe_photo_cache` + bucket `recipe-photos`, mismo
+  plato según `recipe-photo/cache_match.ts`), luego Unsplash/Pexels con Gemini
+  que mira las fotos. «Generar foto con IA» en el detalle (`generate_ai`, cupo
+  `meal_photo`) crea una y la deja en la caché. `RecipePhotoAudit` solo revisa
+  fotos de Unsplash/Pexels. Pre-generar platos típicos: Action «Pre-generar
+  fotos de platos» (`scripts/recipe_photos/`).
 - Fotos: `services/product_photo_resolver.dart` (caché `food_photo_cache` →
   búsqueda OFF), `services/product_search_service.dart` (8/min, caché; las
   búsquedas en segundo plano solo pueden gastar 4 para no bloquear a la persona).
@@ -221,6 +228,13 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   color de `utils/task_kinds.dart`, próximos días, hechas hoy; nueva tarea en
   `_TaskSheet`, la única hoja para crear y editar: típicas, cuándo, se repite
   (incl. algunos días), quién y "Detalles" con hora, notas y puntos).
+  Habitaciones (0124): `tasks.zone` (null = la deduce `utils/task_zones.dart`
+  por el nombre; 'all' = toda la casa) y `tasks.steps` (repaso paso a paso).
+  «Por habitación» en Casa, `RoomScreen` y `RepasoScreen` en
+  `widgets/tasks/rooms.dart`; completar una tarea con pasos abre el repaso.
+  Papeles en la Ficha de la casa: `home_info` kind 'document' con
+  location/backup/doc_group/valid_until; avisan en Hoy 60 días antes
+  (`houseDue`, siempre, sin apartado) y en el móvil (`Reminders._house`).
   Si solo hay una persona no se pregunta quién la hizo. Personas sin cuenta:
   tabla `home_people` (0053, `services/home_people.dart`), se añaden en Hogar
   y cuentan como miembros en Tareas, puntos y estadísticas (sus ids van en
@@ -272,6 +286,16 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   `FoodCategory`, adivinada con `guessTicketCategory`; se guarda su nombre;
   al guardar tacha de la lista lo comprado con `ticketCovers`). El gasto por
   mes va por la fecha del ticket (`purchased_at`, `utils/ticket_date.dart`).
+- Adaptar receta (`services/recipe_adapter.dart`, `widgets/adapt_recipe_sheet.dart`):
+  en la ficha (bajo «Tienes X de Y», arriba si falta algo; y en ⋯) se marca
+  lo que falta en casa, objetivos (`adaptGoals`) y una nota; la función
+  `generate-recipe` con `mode: 'adapt'` (`adapt_prompt.ts`, cupo `recipes`)
+  devuelve la receta y `changes`. Se guarda como receta nueva (sin foto si
+  `same_look` es false) o cambia la de ahora (pide confirmar).
+- Semanas listas (chip del plan y plan vacío): `widgets/plan_theme_sheet.dart`
+  elige tema → `plan-week` con `theme` (`plan-week/themes.ts`: cheap, quick,
+  protein, veggie, light, no_oven, lunchbox, kids, pantry; «Con lo de casa»
+  manda toda la despensa). Equilibrada = sin tema.
 - Añadir receta (`add_recipe_chooser.dart`, `add_recipe_screen.dart`): pegar
   enlace de vídeo (TikTok/Instagram —incl. `/share/...` e `instagr.am`— /
   YouTube / webs con JSON-LD `schema.org/Recipe` vía `link_text.dart`

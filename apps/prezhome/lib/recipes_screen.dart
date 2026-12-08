@@ -58,6 +58,8 @@ const recipeSectionOrder = [
   'dessert',
   'snack',
   'drink',
+  // Bolsas y piezas de congelador (ver Recipe.freezerPrep).
+  'freezer',
   'other',
 ];
 
@@ -86,9 +88,11 @@ List<MapEntry<String, List<Recipe>>> groupRecipesBySection(
 
   final groups = {for (final k in recipeSectionOrder) k: <Recipe>[]};
   for (final r in recipes) {
-    final key = recipeSectionOrder
-        .skip(1)
-        .firstWhere(r.mealTypes.contains, orElse: () => 'other');
+    final key = r.freezerPrep != null
+        ? 'freezer'
+        : recipeSectionOrder
+              .skip(1)
+              .firstWhere(r.mealTypes.contains, orElse: () => 'other');
     groups[key]!.add(r);
   }
   for (final g in groups.values) {
@@ -947,7 +951,11 @@ class _RecipesScreenState extends State<RecipesScreen> {
     RecipeSectionKind.auto => Icons.auto_awesome_rounded,
     RecipeSectionKind.usual => Icons.repeat_rounded,
     RecipeSectionKind.meal =>
-      s!.id == 'other' ? Icons.restaurant_rounded : mealTypeIcon(s.id),
+      s!.id == 'other'
+          ? Icons.restaurant_rounded
+          : s.id == 'freezer'
+          ? Icons.ac_unit_rounded
+          : mealTypeIcon(s.id),
   };
 
   @override
@@ -1275,7 +1283,7 @@ class _SectionHeader extends StatelessWidget {
                     child: Text(
                       tag!.toUpperCase(),
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.3,
                         color: AppColors.sage,
@@ -2021,7 +2029,7 @@ class _HomeStockPill extends StatelessWidget {
           Text(
             all ? context.l.recHaveAll : context.l.recMissingOne,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w800,
               color: all ? AppColors.onTerracotta : AppColors.terracottaText,
             ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/app_motion.dart';
+import '../theme/app_section.dart';
 import '../theme/app_theme.dart';
 import 'animations/spring_value.dart';
 
@@ -23,11 +24,19 @@ class SegmentedPill extends StatelessWidget {
   Widget build(BuildContext context) {
     // En el estilo cálido la opción elegida va en tinta, como la barra de abajo.
     final warm = AppColors.warmLight;
+    // Dentro de una pestaña, la opción elegida va en el color de su sección.
+    final sec = SectionScope.colorsOf(context);
+    final selectedFill = sec?.color ?? (warm ? AppColors.ink : AppColors.card);
+    final selectedText =
+        sec?.onColor ?? (warm ? AppColors.cream : AppColors.ink);
+    final flat = warm || sec != null;
     return Container(
       height: 44,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: AppColors.iconTile,
+        color: sec != null && AppColors.warm
+            ? AppColors.card
+            : AppColors.iconTile,
         borderRadius: BorderRadius.circular(999),
         border: Border.all(color: AppColors.cardEdge, width: 1),
       ),
@@ -50,9 +59,9 @@ class SegmentedPill extends StatelessWidget {
                       width: w,
                       height: double.infinity,
                       decoration: BoxDecoration(
-                        color: warm ? AppColors.ink : AppColors.card,
+                        color: selectedFill,
                         borderRadius: BorderRadius.circular(999),
-                        border: warm
+                        border: flat
                             ? null
                             : Border.all(
                                 color: AppColors.cardEdge.withValues(
@@ -60,7 +69,7 @@ class SegmentedPill extends StatelessWidget {
                                 ),
                                 width: 0.5,
                               ),
-                        boxShadow: warm ? null : AppElevation.level1,
+                        boxShadow: flat ? null : AppElevation.level1,
                       ),
                     ),
                   ),
@@ -92,7 +101,7 @@ class SegmentedPill extends StatelessWidget {
                                     ? FontWeight.w800
                                     : FontWeight.w600,
                                 color: i == selected
-                                    ? (warm ? AppColors.cream : AppColors.ink)
+                                    ? selectedText
                                     : AppColors.inkMuted,
                               ),
                             ),
