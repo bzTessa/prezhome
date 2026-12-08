@@ -7098,7 +7098,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hhSecHouse => 'La maison';
 
   @override
-  String get hhSecNumbers => 'Vos chiffres';
+  String get hhSecNumbers => 'Argent et chiffres';
 
   @override
   String get hhSecPrices => 'Prix';

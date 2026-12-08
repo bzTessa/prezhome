@@ -7073,7 +7073,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get hhSecHouse => 'La casa';
 
   @override
-  String get hhSecNumbers => 'Els vostres números';
+  String get hhSecNumbers => 'Diners i números';
 
   @override
   String get hhSecPrices => 'Preus';

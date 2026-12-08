@@ -7069,7 +7069,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get hhSecHouse => 'Das Zuhause';
 
   @override
-  String get hhSecNumbers => 'Eure Zahlen';
+  String get hhSecNumbers => 'Geld und Zahlen';
 
   @override
   String get hhSecPrices => 'Preise';

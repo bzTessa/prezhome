@@ -832,16 +832,6 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               onTap: () => _pickCountry(homeId),
             ),
           ),
-          if (data.peopleCount > 1)
-            SettingsRow(
-              icon: Icons.handshake_outlined,
-              title: context.l.sxTile,
-              image: 'assets/images/ilust_cuentas.png',
-              subtitle: context.l.sxTileSub,
-              iconBg: AppColors.sageBg,
-              iconFg: AppColors.sage,
-              onTap: () => push(SharedExpensesScreen(homeId: homeId)),
-            ),
           SettingsRow(
             icon: Icons.auto_awesome_outlined,
             title: context.l.hhLearned,
@@ -874,6 +864,16 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             iconFg: AppColors.lilac,
             onTap: () => push(const StatsScreen()),
           ),
+          if (data.peopleCount > 1)
+            SettingsRow(
+              icon: Icons.handshake_outlined,
+              title: context.l.sxTile,
+              image: 'assets/images/ilust_cuentas.png',
+              subtitle: context.l.sxTileSub,
+              iconBg: AppColors.sageBg,
+              iconFg: AppColors.sage,
+              onTap: () => push(SharedExpensesScreen(homeId: homeId)),
+            ),
         ],
       ),
       SettingsGroup(

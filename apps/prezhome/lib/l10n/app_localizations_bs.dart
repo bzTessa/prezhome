@@ -6979,7 +6979,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get hhSecHouse => 'Kuća';
 
   @override
-  String get hhSecNumbers => 'Vaši brojevi';
+  String get hhSecNumbers => 'Novac i brojevi';
 
   @override
   String get hhSecPrices => 'Cijene';

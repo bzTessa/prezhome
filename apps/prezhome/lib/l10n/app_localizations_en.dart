@@ -7047,7 +7047,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hhSecHouse => 'The house';
 
   @override
-  String get hhSecNumbers => 'Your numbers';
+  String get hhSecNumbers => 'Money and numbers';
 
   @override
   String get hhSecPrices => 'Prices';

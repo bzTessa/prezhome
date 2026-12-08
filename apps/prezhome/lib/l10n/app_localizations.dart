@@ -10842,7 +10842,7 @@ abstract class AppLocalizations {
   /// No description provided for @hhSecNumbers.
   ///
   /// In es, this message translates to:
-  /// **'Vuestros números'**
+  /// **'Dinero y números'**
   String get hhSecNumbers;
 
   /// No description provided for @hhSecPrices.

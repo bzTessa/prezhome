@@ -7073,7 +7073,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get hhSecHouse => 'A casa';
 
   @override
-  String get hhSecNumbers => 'Os vossos números';
+  String get hhSecNumbers => 'Dinheiro e números';
 
   @override
   String get hhSecPrices => 'Preços';

@@ -7070,7 +7070,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get hhSecHouse => 'La casa';
 
   @override
-  String get hhSecNumbers => 'I vostri numeri';
+  String get hhSecNumbers => 'Soldi e numeri';
 
   @override
   String get hhSecPrices => 'Prezzi';
