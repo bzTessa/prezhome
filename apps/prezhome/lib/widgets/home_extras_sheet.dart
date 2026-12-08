@@ -11,42 +11,41 @@ import '../utils/friendly_error.dart';
 String? homeExtraImage(HomeExtra e) => switch (e) {
   HomeExtra.pets => 'assets/images/casa_mascotas.png',
   HomeExtra.bills => 'assets/images/casa_facturas.png',
-  HomeExtra.trips => 'assets/images/casa_viaje.png',
   HomeExtra.guests => 'assets/images/casa_invitados.png',
   HomeExtra.plants => 'assets/images/casa_plantas.png',
-  HomeExtra.car => 'assets/images/casa_coche.png',
   HomeExtra.meds => 'assets/images/zona_botiquin.png',
+  HomeExtra.trips => 'assets/images/casa_viaje.png',
+  HomeExtra.car => 'assets/images/casa_coche.png',
 };
 
-/// Dibujo pequeño de lo que toca (solo se ve con «Con dibujos»). Null si
-/// aún no tiene dibujo propio (papeles de la casa).
-String? houseDueImage(HouseDue d) => d.kind == 'document'
-    ? null
-    : 'assets/images/${switch (d.kind) {
-        'care' => switch (d.care!.kind) {
-          'vaccine' => 'dia_vacuna',
-          'deworm_in' || 'deworm_out' => 'dia_pipeta',
-          'grooming' => 'dia_peluqueria',
-          _ => 'dia_veterinario',
-        },
-        'food' => 'dia_pienso',
-        'renewal' => switch (d.bill!.kind) {
-          'power' || 'gas' => 'dia_luz',
-          'water' => 'dia_agua',
-          'internet' || 'mobile' => 'dia_internet',
-          'home_insurance' || 'car_insurance' || 'health_insurance' || 'life_insurance' => 'dia_seguro',
-          'rent' || 'mortgage' => 'dia_alquiler',
-          _ => 'casa_facturas',
-        },
-        'car' => switch (d.carCare!.kind) {
-          'itv' => 'dia_itv',
-          'tyres' => 'dia_ruedas',
-          'service' || 'other' => 'dia_taller',
-          _ => 'casa_coche',
-        },
-        'guests' => 'dia_invitados',
+/// Dibujo pequeño de lo que toca (solo se ve con «Con dibujos»).
+String? houseDueImage(HouseDue d) =>
+    'assets/images/${switch (d.kind) {
+      'care' => switch (d.care!.kind) {
+        'vaccine' => 'dia_vacuna',
+        'deworm_in' || 'deworm_out' => 'dia_pipeta',
+        'grooming' => 'dia_peluqueria',
+        _ => 'dia_veterinario',
+      },
+      'food' => 'dia_pienso',
+      'renewal' => switch (d.bill!.kind) {
+        'power' || 'gas' => 'dia_luz',
+        'water' => 'dia_agua',
+        'internet' || 'mobile' => 'dia_internet',
+        'home_insurance' || 'car_insurance' || 'health_insurance' || 'life_insurance' => 'dia_seguro',
+        'rent' || 'mortgage' => 'dia_alquiler',
         _ => 'casa_facturas',
-      }}.png';
+      },
+      'car' => switch (d.carCare!.kind) {
+        'itv' => 'dia_itv',
+        'tyres' => 'dia_ruedas',
+        'service' || 'other' => 'dia_taller',
+        _ => 'casa_coche',
+      },
+      'guests' => 'dia_invitados',
+      'document' => 'casa_papeles',
+      _ => 'casa_facturas',
+    }}.png';
 
 /// Dibujo de cada casilla de «Para cerrar la casa».
 String awayChecklistImage(String key) =>

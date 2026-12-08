@@ -246,6 +246,14 @@ class _PrepSessionScreenState extends State<PrepSessionScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
         children: [
+          if (!AppColors.sober)
+            Center(
+              child: Image.asset(
+                'assets/images/frz_sesion.png',
+                height: 120,
+                cacheWidth: 360,
+              ),
+            ),
           if (!s.isEmpty)
             Text(
               [

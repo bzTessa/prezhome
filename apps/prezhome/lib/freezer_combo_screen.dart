@@ -111,6 +111,14 @@ class _FreezerComboScreenState extends State<FreezerComboScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
         children: [
+          if (!AppColors.sober)
+            Center(
+              child: Image.asset(
+                'assets/images/frz_taper.png',
+                height: 110,
+                cacheWidth: 330,
+              ),
+            ),
           Text(l.frzComboSub, style: AppTextStyles.bodyMuted),
           if (_pieces['base'] == null || _pieces['protein'] == null)
             Padding(

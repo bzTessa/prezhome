@@ -156,7 +156,7 @@ class _FreezerScreenState extends State<FreezerScreen> {
         padding: const EdgeInsets.fromLTRB(16, 24, 16, 40),
         children: [
           EmptyState(
-            image: 'assets/images/zona_congelador.png',
+            image: 'assets/images/frz_vacio.png',
             title: l.frzEmptyTitle,
             message: l.frzEmptyMsg,
             actionLabel: l.frzSessionTitle,
@@ -194,6 +194,7 @@ class _FreezerScreenState extends State<FreezerScreen> {
           title: l.frzSessionTitle,
           subtitle: summary.total < 6 ? l.frzRestock : l.frzSessionHint,
           action: l.view,
+          image: 'assets/images/frz_sesion.png',
           onTap: () => _open(PrepSessionScreen(data: data)),
         ),
         if (data.week.isNotEmpty) ...[
@@ -201,7 +202,11 @@ class _FreezerScreenState extends State<FreezerScreen> {
           FreezerCard(children: [for (final e in data.week) _weekRow(data, e)]),
         ],
         if (combos.isNotEmpty) ...[
-          FreezerSectionTitle(l.frzCombos, hint: l.frzCombosHint),
+          FreezerSectionTitle(
+            l.frzCombos,
+            hint: l.frzCombosHint,
+            image: 'assets/images/frz_taper.png',
+          ),
           FreezerCard(
             children: [
               for (final c in combos)
@@ -255,7 +260,7 @@ class _FreezerScreenState extends State<FreezerScreen> {
         ],
         if (byRole['kit'] case final kits?
             when kits.any((i) => !soonIds.contains(i.id))) ...[
-          FreezerSectionTitle(l.frzKits),
+          FreezerSectionTitle(l.frzKits, image: 'assets/images/frz_bolsa.png'),
           FreezerCard(
             children: [
               for (final i in kits)

@@ -148,37 +148,37 @@ class _CasaSectionState extends State<CasaSection> {
                 HomeExtra.pets => _CasaTile(
                   l.xtPets,
                   Icons.pets_rounded,
-                  'assets/images/est_mascotas.png',
+                  homeExtraImage(HomeExtra.pets),
                   () => _push(PetsScreen(homeId: homeId)),
                 ),
                 HomeExtra.bills => _CasaTile(
                   l.xtBills,
                   Icons.receipt_long_outlined,
-                  'assets/images/est_pagos.png',
+                  homeExtraImage(HomeExtra.bills),
                   () => _push(BillsScreen(homeId: homeId)),
                 ),
                 HomeExtra.trips => _CasaTile(
                   l.xtTrips,
                   Icons.luggage_outlined,
-                  null,
+                  homeExtraImage(HomeExtra.trips),
                   () => _push(AwayScreen(homeId: homeId)),
                 ),
                 HomeExtra.guests => _CasaTile(
                   l.xtGuests,
                   Icons.groups_outlined,
-                  'assets/images/cat_cena.png',
+                  homeExtraImage(HomeExtra.guests),
                   () => _push(GuestsScreen(homeId: homeId)),
                 ),
                 HomeExtra.plants => _CasaTile(
                   l.xtPlants,
                   Icons.local_florist_outlined,
-                  'assets/images/est_exterior.png',
+                  homeExtraImage(HomeExtra.plants),
                   () => _push(PlantsScreen(homeId: homeId)),
                 ),
                 HomeExtra.car => _CasaTile(
                   l.xtCar,
                   Icons.directions_car_outlined,
-                  null,
+                  homeExtraImage(HomeExtra.car),
                   () => _push(CarScreen(homeId: homeId)),
                 ),
                 HomeExtra.meds => _CasaTile(

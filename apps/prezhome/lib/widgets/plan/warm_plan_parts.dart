@@ -423,12 +423,16 @@ class WarmPlanPanel extends StatelessWidget {
     required this.subtitle,
     required this.action,
     required this.onTap,
+    this.image,
   });
 
   final String title;
   final String subtitle;
   final String action;
   final VoidCallback onTap;
+
+  /// Dibujo a la izquierda (no con el estilo sobrio).
+  final String? image;
 
   @override
   Widget build(BuildContext context) {
@@ -444,6 +448,10 @@ class WarmPlanPanel extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
           child: Row(
             children: [
+              if (image != null && !AppColors.sober) ...[
+                Image.asset(image!, width: 52, height: 52, cacheWidth: 156),
+                const SizedBox(width: 12),
+              ],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

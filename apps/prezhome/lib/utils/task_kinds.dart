@@ -211,6 +211,8 @@ String maintenanceImage(String key) =>
       'curtains' => 'est_salon',
       'boiler' => 'casa_electrodomesticos',
       'car' => 'est_exterior',
-      'heater' || 'radiators' => 'casa_electrodomesticos',
+      'smoke' => 'mnt_humo',
+      'radiators' => 'mnt_radiador',
+      'heater' => 'mnt_termo',
       _ => 'est_mantenimiento',
     }}.png';
