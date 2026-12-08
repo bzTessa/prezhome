@@ -8858,4 +8858,13 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get casaYourHome => 'Tvoj dom';
+
+  @override
+  String get planChipAi => 'Uz AI';
+
+  @override
+  String get planChipMonth => 'Mjesec';
+
+  @override
+  String get planChipSaved => 'Moje sedmice';
 }

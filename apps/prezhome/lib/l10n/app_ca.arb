@@ -1980,5 +1980,8 @@
   "homeNumbersSub": "La setmana de casa, calories i despesa",
   "shopSyncPlan": "Actualitzar amb el pla",
   "casaAddMore": "Afegir-ne més",
-  "casaYourHome": "La teva casa"
+  "casaYourHome": "La teva casa",
+  "planChipAi": "Amb IA",
+  "planChipMonth": "Mes",
+  "planChipSaved": "Les meves setmanes"
 }

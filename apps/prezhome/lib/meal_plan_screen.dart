@@ -1164,7 +1164,8 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
 
   Widget _planChip(IconData icon, String label, VoidCallback onTap) =>
       ActionChip(
-        avatar: Icon(icon, size: 18, color: AppColors.ink),
+        visualDensity: VisualDensity.compact,
+        avatar: Icon(icon, size: 16, color: AppColors.ink),
         label: Text(label),
         labelStyle: TextStyle(
           fontSize: 13,
@@ -2643,25 +2644,26 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
           ],
         ),
         // Lo bueno del plan, a la vista (antes escondido en el ⋯).
+        const SizedBox(height: 4),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
               _planChip(
                 Icons.auto_awesome_rounded,
-                context.l.bwMenu,
+                context.l.planChipAi,
                 () => _balancedWeek(data),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               _planChip(
                 Icons.bookmarks_outlined,
-                context.l.swSavedWeeks,
+                context.l.planChipSaved,
                 () => _openSavedWeeks(data),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               _planChip(
                 Icons.calendar_month_outlined,
-                context.l.planMonthCalendar,
+                context.l.planChipMonth,
                 _openCalendar,
               ),
             ],

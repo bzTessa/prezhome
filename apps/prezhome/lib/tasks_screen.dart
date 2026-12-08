@@ -1157,7 +1157,7 @@ class _TasksScreenState extends State<TasksScreen> {
             120,
           ),
           children: [
-            casa,
+            CasaSection(homeId: data.homeId!, showTiles: false),
             // En el cálido, "Hoy · X de Y hechas" ya dice cómo va el día.
             if (!AppColors.warmLight) ...[
               _TodayHero(
@@ -1201,6 +1201,8 @@ class _TasksScreenState extends State<TasksScreen> {
                 children: section,
               ),
             ),
+            const SizedBox(height: AppSpacing.xl),
+            CasaSection(homeId: data.homeId!, showDue: false),
             // Marcador de puntos solo con el "Modo Puntos".
             // Y solo si sois dos o más: con una persona no compara nada.
             if (data.pointsEnabled && data.members.length > 1) ...[

@@ -2212,5 +2212,8 @@
   "homeNumbersSub": "Home week, calories and spending",
   "shopSyncPlan": "Update from plan",
   "casaAddMore": "Add more",
-  "casaYourHome": "Your home"
+  "casaYourHome": "Your home",
+  "planChipAi": "With AI",
+  "planChipMonth": "Month",
+  "planChipSaved": "My weeks"
 }

@@ -8955,4 +8955,13 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get casaYourHome => 'La teva casa';
+
+  @override
+  String get planChipAi => 'Amb IA';
+
+  @override
+  String get planChipMonth => 'Mes';
+
+  @override
+  String get planChipSaved => 'Les meves setmanes';
 }

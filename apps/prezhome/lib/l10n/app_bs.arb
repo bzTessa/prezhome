@@ -1927,5 +1927,8 @@
   "homeNumbersSub": "Sedmica doma, kalorije i potrošnja",
   "shopSyncPlan": "Ažuriraj prema planu",
   "casaAddMore": "Dodaj još",
-  "casaYourHome": "Tvoj dom"
+  "casaYourHome": "Tvoj dom",
+  "planChipAi": "Uz AI",
+  "planChipMonth": "Mjesec",
+  "planChipSaved": "Moje sedmice"
 }

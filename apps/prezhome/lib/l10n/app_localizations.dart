@@ -13394,6 +13394,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Tu casa'**
   String get casaYourHome;
+
+  /// No description provided for @planChipAi.
+  ///
+  /// In es, this message translates to:
+  /// **'Con IA'**
+  String get planChipAi;
+
+  /// No description provided for @planChipMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes'**
+  String get planChipMonth;
+
+  /// No description provided for @planChipSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis semanas'**
+  String get planChipSaved;
 }
 
 class _AppLocalizationsDelegate

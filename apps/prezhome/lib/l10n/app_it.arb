@@ -1927,5 +1927,8 @@
   "homeNumbersSub": "La settimana di casa, calorie e spesa",
   "shopSyncPlan": "Aggiorna dal piano",
   "casaAddMore": "Aggiungi altro",
-  "casaYourHome": "La tua casa"
+  "casaYourHome": "La tua casa",
+  "planChipAi": "Con IA",
+  "planChipMonth": "Mese",
+  "planChipSaved": "Le mie settimane"
 }

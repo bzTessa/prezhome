@@ -64,9 +64,20 @@ Widget houseDueScreen(String homeId, HouseDue d) => switch (d.kind) {
 /// y los apartados de la casa como fichas («Tu casa»), con «Añadir más»
 /// para encender otros. Antes vivían en Mi hogar.
 class CasaSection extends StatefulWidget {
-  const CasaSection({super.key, required this.homeId});
+  const CasaSection({
+    super.key,
+    required this.homeId,
+    this.showDue = true,
+    this.showTiles = true,
+  });
 
   final String homeId;
+
+  /// «Para la casa»: va arriba, con lo que hay que hacer.
+  final bool showDue;
+
+  /// «Tu casa»: las fichas, debajo de las tareas.
+  final bool showTiles;
 
   @override
   State<CasaSection> createState() => _CasaSectionState();
@@ -190,7 +201,7 @@ class _CasaSectionState extends State<CasaSection> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (_due.isNotEmpty) ...[
+            if (widget.showDue && _due.isNotEmpty) ...[
               _label(l.xtTodayLabel),
               WarmTiles(
                 tiles: [
@@ -209,17 +220,19 @@ class _CasaSectionState extends State<CasaSection> {
               ),
               const SizedBox(height: 16),
             ],
-            _label(l.casaYourHome),
-            GridView.count(
-              crossAxisCount: 3,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 8,
-              crossAxisSpacing: 8,
-              childAspectRatio: 1.05,
-              children: [for (final t in tiles) _tile(t)],
-            ),
-            const SizedBox(height: 20),
+            if (widget.showTiles) ...[
+              _label(l.casaYourHome),
+              GridView.count(
+                crossAxisCount: 3,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 8,
+                crossAxisSpacing: 8,
+                childAspectRatio: 1.3,
+                children: [for (final t in tiles) _tile(t)],
+              ),
+              const SizedBox(height: 20),
+            ],
           ],
         );
       },
@@ -248,21 +261,21 @@ class _CasaSectionState extends State<CasaSection> {
     child: InkWell(
       onTap: t.onTap,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
+        padding: const EdgeInsets.fromLTRB(6, 8, 6, 6),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox.square(
-              dimension: 44,
+              dimension: 36,
               child: t.image != null && !AppColors.sober
                   ? ExcludeSemantics(
                       child: Image.asset(
                         t.image!,
                         fit: BoxFit.contain,
-                        cacheWidth: 132,
+                        cacheWidth: 108,
                       ),
                     )
-                  : Icon(t.icon, size: 28, color: AppColors.inkMuted),
+                  : Icon(t.icon, size: 26, color: AppColors.inkMuted),
             ),
             const SizedBox(height: 6),
             Text(
