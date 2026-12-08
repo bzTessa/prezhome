@@ -204,11 +204,13 @@ String _fold(String s) {
 }
 
 /// Dibujo de lo que se hace en el paso, para el modo cocina en el estilo
-/// cálido.
-String stepActionImage(StepAction a) =>
+/// cálido. Freír con [step] que no habla de huevos es la sartén con
+/// verdura (el huevo frito solo para huevos).
+String stepActionImage(StepAction a, [String step = '']) =>
     'assets/images/coc_${switch (a) {
       StepAction.cut => 'cortar',
-      StepAction.fry => 'freir',
+      StepAction.fry when _isEggStep(step) => 'freir',
+      StepAction.fry => 'sofreir',
       StepAction.boil => 'hervir',
       StepAction.oven => 'horno',
       StepAction.mix => 'mezclar',
@@ -219,3 +221,8 @@ String stepActionImage(StepAction a) =>
       StepAction.serve => 'servir',
       StepAction.other => 'paso',
     }}.png';
+
+bool _isEggStep(String step) => _words(step).any(
+  (w) =>
+      w.startsWith('huevo') || w == 'ou' || w == 'ous' || w.startsWith('egg'),
+);
