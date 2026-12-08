@@ -83,4 +83,10 @@ void main() {
       expect(normalizeCategoryText('ESPÁRRAGOS'), 'esparragos');
     });
   });
+
+  test('los huevos van con la leche, no a la carnicería', () {
+    expect(defaultCategoryFor('Huevos camperos'), 'Lácteos');
+    expect(defaultCategoryFor('Docena de huevos L'), 'Lácteos');
+    expect(defaultCategoryFor('Pechuga de pollo'), 'Carnes y Pescados');
+  });
 }

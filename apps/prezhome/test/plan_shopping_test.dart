@@ -9,6 +9,27 @@ Ingredient ing(String name, double? qty, String? unit) =>
 
 void main() {
   group('planShoppingNeeds', () {
+    test('lo que la receta marca En casa no va a la compra', () {
+      final needs = planShoppingNeeds(
+        [
+          ing('Aceite de oliva', 30, 'ml'),
+          ing('Pimentón dulce', 1, 'cucharadita'),
+          ing('Comino', null, null),
+          ing('Garbanzos cocidos', 400, 'g'),
+        ],
+        const [
+          PantryStock(
+            name: 'Aceite de oliva virgen extra',
+            quantity: 1,
+            unit: 'l',
+          ),
+          PantryStock(name: 'Pimentón dulce', quantity: 1, unit: 'ud'),
+          PantryStock(name: 'Comino molido', quantity: 0, unit: 'ud'),
+        ],
+      );
+      expect(needs.map((n) => n.name), ['Comino', 'Garbanzos cocidos']);
+    });
+
     test('suma el mismo ingrediente de varias recetas', () {
       final needs = planShoppingNeeds([
         ing('Arroz', 200, 'g'),
