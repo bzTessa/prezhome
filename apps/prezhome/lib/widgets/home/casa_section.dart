@@ -31,6 +31,7 @@ String houseDueText(BuildContext context, HouseDue d) {
     'food' => l.xtFoodLow(d.pet!.name),
     'car' => '${d.title} · ${d.car!.name}',
     'guests' => l.xtGuestsDue(d.title, d.event!.people),
+    'document' => l.docDueText(d.title),
     _ => [
       l.billKind(d.bill!.kind),
       if ((d.bill!.company ?? '').isNotEmpty) d.bill!.company!,
@@ -39,7 +40,11 @@ String houseDueText(BuildContext context, HouseDue d) {
 }
 
 /// Cuándo toca, en palabras.
-String houseDueWhen(BuildContext context, HouseDue d) => d.kind == 'renewal'
+String houseDueWhen(BuildContext context, HouseDue d) => d.kind == 'document'
+    ? (d.on.isBefore(DateTime.now())
+          ? context.l.hiExpired(shortDate(context, d.on))
+          : context.l.hiExpires(shortDate(context, d.on)))
+    : d.kind == 'renewal'
     ? context.l.billRenews(shortDate(context, d.on))
     : d.kind == 'food'
     ? context.l.petFoodRunsOut(shortDate(context, d.on))
@@ -50,6 +55,7 @@ IconData houseDueIcon(HouseDue d) => switch (d.kind) {
   'food' => Icons.rice_bowl_outlined,
   'care' => petIcon(d.pet!.kind),
   'car' => carCareIcon(d.carCare!.kind),
+  'document' => Icons.badge_outlined,
   _ => Icons.groups_outlined,
 };
 
@@ -58,6 +64,7 @@ Widget houseDueScreen(String homeId, HouseDue d) => switch (d.kind) {
   'renewal' => BillsScreen(homeId: homeId),
   'car' => CarScreen(homeId: homeId),
   'guests' => GuestsScreen(homeId: homeId),
+  'document' => HomeInfoScreen(homeId: homeId),
   _ => PetsScreen(homeId: homeId),
 };
 

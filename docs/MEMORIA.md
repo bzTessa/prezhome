@@ -228,6 +228,13 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   color de `utils/task_kinds.dart`, próximos días, hechas hoy; nueva tarea en
   `_TaskSheet`, la única hoja para crear y editar: típicas, cuándo, se repite
   (incl. algunos días), quién y "Detalles" con hora, notas y puntos).
+  Habitaciones (0124): `tasks.zone` (null = la deduce `utils/task_zones.dart`
+  por el nombre; 'all' = toda la casa) y `tasks.steps` (repaso paso a paso).
+  «Por habitación» en Casa, `RoomScreen` y `RepasoScreen` en
+  `widgets/tasks/rooms.dart`; completar una tarea con pasos abre el repaso.
+  Papeles en la Ficha de la casa: `home_info` kind 'document' con
+  location/backup/doc_group/valid_until; avisan en Hoy 60 días antes
+  (`houseDue`, siempre, sin apartado) y en el móvil (`Reminders._house`).
   Si solo hay una persona no se pregunta quién la hizo. Personas sin cuenta:
   tabla `home_people` (0053, `services/home_people.dart`), se añaden en Hogar
   y cuentan como miembros en Tareas, puntos y estadísticas (sus ids van en

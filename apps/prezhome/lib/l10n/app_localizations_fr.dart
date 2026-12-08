@@ -9837,4 +9837,239 @@ class AppLocalizationsFr extends AppLocalizations {
   String ptWorking(String name) {
     return 'Preparando la semana «$name»… tarda hasta un minuto.';
   }
+
+  @override
+  String roomName(String zone) {
+    String _temp0 = intl.Intl.selectLogic(zone, {
+      'kitchen': 'Cocina',
+      'bathroom': 'Baño',
+      'bedroom': 'Dormitorio',
+      'living': 'Salón',
+      'laundry': 'Lavadero',
+      'outside': 'Terraza y jardín',
+      'other': 'Toda la casa',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get roomSection => 'Por habitación';
+
+  @override
+  String get roomOther => 'Otra habitación';
+
+  @override
+  String get roomPick => '¿Qué habitación?';
+
+  @override
+  String roomDueToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count para hoy',
+      one: '1 para hoy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roomDoneOf(int done, int total) {
+    return '$done de $total hoy';
+  }
+
+  @override
+  String get roomUpToDate => 'Al día';
+
+  @override
+  String roomOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count atrasadas',
+      one: '1 atrasada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roomTasks => 'Tareas';
+
+  @override
+  String get roomNoTasks => 'Aún no hay tareas aquí.';
+
+  @override
+  String get roomNewTask => 'Nueva tarea aquí';
+
+  @override
+  String repasoTitle(String zone) {
+    String _temp0 = intl.Intl.selectLogic(zone, {
+      'kitchen': 'Repaso de la cocina',
+      'bathroom': 'Repaso del baño',
+      'bedroom': 'Repaso del dormitorio',
+      'living': 'Repaso del salón',
+      'laundry': 'Repaso del lavadero',
+      'outside': 'Repaso de la terraza',
+      'other': 'Repaso de la casa',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String repasoSteps(String zone) {
+    String _temp0 = intl.Intl.selectLogic(zone, {
+      'kitchen':
+          'Recoger la encimera: platos al lavavajillas, cada cosa a su sitio|Limpiar la vitro|Pasar un paño a la encimera y la mesa|Vaciar y secar el fregadero|Sacar la basura si está llena|Barrer el suelo',
+      'bathroom':
+          'Ventilar|Recoger: toallas a su sitio, ropa al cesto|Lavabo y grifo|Espejo|Váter|Ducha o bañera: pasar la rasqueta|Barrer y fregar el suelo',
+      'bedroom':
+          'Abrir cortinas y ventilar|Hacer la cama|Mesillas: vasos a la cocina, papeles a la basura, superficie limpia|Ropa a su sitio: la sucia al cesto|Cómoda: despejar y pasar un paño|Quitar el polvo',
+      'living':
+          'Ventilar|Recoger: cada cosa a su sitio|Cojines y mantas en su sitio|Mesa: despejar y pasar un paño|Quitar el polvo|Aspirar',
+      'laundry':
+          'Poner o tender la lavadora|Doblar y guardar la ropa seca|Limpiar el filtro de la secadora|Ordenar los productos',
+      'outside':
+          'Recoger|Regar las plantas|Limpiar la mesa y las sillas|Barrer',
+      'other': 'Ventilar|Recoger|Quitar el polvo|Aspirar',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String repasoInfo(int steps, int minutes) {
+    return '$steps pasos · unos $minutes min';
+  }
+
+  @override
+  String get repasoStart => 'Empezar repaso';
+
+  @override
+  String get repasoAdd => 'Añadir repaso';
+
+  @override
+  String get repasoAddHint =>
+      'Una lista corta para dejarla lista en unos minutos. Puedes cambiar los pasos.';
+
+  @override
+  String repasoAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Repaso hace $days días',
+      one: 'Repaso hecho ayer',
+      zero: 'Repaso hecho hoy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repasoNever => 'Sin repasar todavía';
+
+  @override
+  String repasoLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Quedan $count',
+      one: 'Queda 1',
+      zero: 'Todo hecho',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repasoFinish => 'Terminar repaso';
+
+  @override
+  String get repasoFinishEarly => 'Terminar aunque falte algo';
+
+  @override
+  String get tskWhere => '¿Dónde?';
+
+  @override
+  String get tskSteps => 'Pasos del repaso';
+
+  @override
+  String get tskStepsHint =>
+      'Uno por línea. «Mesilla: vasos a la cocina» añade detalle.';
+
+  @override
+  String tskStepsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pasos',
+      one: '1 paso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hiDocuments => 'Papeles';
+
+  @override
+  String get hiFieldDocument => 'Qué papel es';
+
+  @override
+  String get hiFieldLocation => 'Dónde está el original';
+
+  @override
+  String get hiFieldBackup => 'Dónde está la copia';
+
+  @override
+  String get hiFieldExpiry => 'Fecha de caducidad';
+
+  @override
+  String hiExpires(String date) {
+    return 'Caduca el $date';
+  }
+
+  @override
+  String hiExpired(String date) {
+    return 'Caducó el $date';
+  }
+
+  @override
+  String hiCopyAt(String where) {
+    return 'Copia: $where';
+  }
+
+  @override
+  String hiDocGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'identity': 'Identidad',
+      'health': 'Salud',
+      'money': 'Dinero y seguros',
+      'home': 'Casa y coche',
+      'other': 'Otros',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String hiDocPreset(String doc) {
+    String _temp0 = intl.Intl.selectLogic(doc, {
+      'dni': 'DNI',
+      'passport': 'Pasaporte',
+      'license': 'Carnet de conducir',
+      'health': 'Tarjeta sanitaria',
+      'family': 'Libro de familia',
+      'deeds': 'Escrituras de la casa',
+      'car': 'Permiso de circulación',
+      'other': 'Papel',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String docDueText(String title) {
+    return '$title caduca';
+  }
+
+  @override
+  String remDoc(String title, String date) {
+    return '$title caduca el $date';
+  }
+
+  @override
+  String get remDocBody => 'Pide cita para renovarlo con tiempo.';
 }

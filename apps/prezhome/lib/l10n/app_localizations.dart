@@ -8731,7 +8731,7 @@ abstract class AppLocalizations {
   /// No description provided for @maintPreset.
   ///
   /// In es, this message translates to:
-  /// **'{preset, select, fridge{Limpiar la nevera} washer{Limpiar la lavadora} filters{Limpiar los filtros} oven{Limpiar el horno} mattress{Girar el colchón} curtains{Lavar las cortinas} boiler{Revisar la caldera} other{Pasar la ITV}}'**
+  /// **'{preset, select, fridge{Limpiar la nevera} washer{Limpiar la lavadora} filters{Limpiar los filtros} oven{Limpiar el horno} mattress{Girar el colchón} curtains{Lavar las cortinas} boiler{Revisar la caldera} smoke{Probar el detector de humo} radiators{Purgar los radiadores} heater{Revisar el termo} other{Pasar la ITV}}'**
   String maintPreset(String preset);
 
   /// No description provided for @tskMaintTitle.
@@ -14450,6 +14450,240 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Preparando la semana «{name}»… tarda hasta un minuto.'**
   String ptWorking(String name);
+
+  /// No description provided for @roomName.
+  ///
+  /// In es, this message translates to:
+  /// **'{zone, select, kitchen{Cocina} bathroom{Baño} bedroom{Dormitorio} living{Salón} laundry{Lavadero} outside{Terraza y jardín} other{Toda la casa}}'**
+  String roomName(String zone);
+
+  /// No description provided for @roomSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Por habitación'**
+  String get roomSection;
+
+  /// No description provided for @roomOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otra habitación'**
+  String get roomOther;
+
+  /// No description provided for @roomPick.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué habitación?'**
+  String get roomPick;
+
+  /// No description provided for @roomDueToday.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 para hoy} other{{count} para hoy}}'**
+  String roomDueToday(int count);
+
+  /// No description provided for @roomDoneOf.
+  ///
+  /// In es, this message translates to:
+  /// **'{done} de {total} hoy'**
+  String roomDoneOf(int done, int total);
+
+  /// No description provided for @roomUpToDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Al día'**
+  String get roomUpToDate;
+
+  /// No description provided for @roomOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 atrasada} other{{count} atrasadas}}'**
+  String roomOverdue(int count);
+
+  /// No description provided for @roomTasks.
+  ///
+  /// In es, this message translates to:
+  /// **'Tareas'**
+  String get roomTasks;
+
+  /// No description provided for @roomNoTasks.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay tareas aquí.'**
+  String get roomNoTasks;
+
+  /// No description provided for @roomNewTask.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva tarea aquí'**
+  String get roomNewTask;
+
+  /// No description provided for @repasoTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{zone, select, kitchen{Repaso de la cocina} bathroom{Repaso del baño} bedroom{Repaso del dormitorio} living{Repaso del salón} laundry{Repaso del lavadero} outside{Repaso de la terraza} other{Repaso de la casa}}'**
+  String repasoTitle(String zone);
+
+  /// No description provided for @repasoSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'{zone, select, kitchen{Recoger la encimera: platos al lavavajillas, cada cosa a su sitio|Limpiar la vitro|Pasar un paño a la encimera y la mesa|Vaciar y secar el fregadero|Sacar la basura si está llena|Barrer el suelo} bathroom{Ventilar|Recoger: toallas a su sitio, ropa al cesto|Lavabo y grifo|Espejo|Váter|Ducha o bañera: pasar la rasqueta|Barrer y fregar el suelo} bedroom{Abrir cortinas y ventilar|Hacer la cama|Mesillas: vasos a la cocina, papeles a la basura, superficie limpia|Ropa a su sitio: la sucia al cesto|Cómoda: despejar y pasar un paño|Quitar el polvo} living{Ventilar|Recoger: cada cosa a su sitio|Cojines y mantas en su sitio|Mesa: despejar y pasar un paño|Quitar el polvo|Aspirar} laundry{Poner o tender la lavadora|Doblar y guardar la ropa seca|Limpiar el filtro de la secadora|Ordenar los productos} outside{Recoger|Regar las plantas|Limpiar la mesa y las sillas|Barrer} other{Ventilar|Recoger|Quitar el polvo|Aspirar}}'**
+  String repasoSteps(String zone);
+
+  /// No description provided for @repasoInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'{steps} pasos · unos {minutes} min'**
+  String repasoInfo(int steps, int minutes);
+
+  /// No description provided for @repasoStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar repaso'**
+  String get repasoStart;
+
+  /// No description provided for @repasoAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir repaso'**
+  String get repasoAdd;
+
+  /// No description provided for @repasoAddHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Una lista corta para dejarla lista en unos minutos. Puedes cambiar los pasos.'**
+  String get repasoAddHint;
+
+  /// No description provided for @repasoAgo.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =0{Repaso hecho hoy} =1{Repaso hecho ayer} other{Repaso hace {days} días}}'**
+  String repasoAgo(int days);
+
+  /// No description provided for @repasoNever.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin repasar todavía'**
+  String get repasoNever;
+
+  /// No description provided for @repasoLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Todo hecho} =1{Queda 1} other{Quedan {count}}}'**
+  String repasoLeft(int count);
+
+  /// No description provided for @repasoFinish.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminar repaso'**
+  String get repasoFinish;
+
+  /// No description provided for @repasoFinishEarly.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminar aunque falte algo'**
+  String get repasoFinishEarly;
+
+  /// No description provided for @tskWhere.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Dónde?'**
+  String get tskWhere;
+
+  /// No description provided for @tskSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Pasos del repaso'**
+  String get tskSteps;
+
+  /// No description provided for @tskStepsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno por línea. «Mesilla: vasos a la cocina» añade detalle.'**
+  String get tskStepsHint;
+
+  /// No description provided for @tskStepsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 paso} other{{count} pasos}}'**
+  String tskStepsCount(int count);
+
+  /// No description provided for @hiDocuments.
+  ///
+  /// In es, this message translates to:
+  /// **'Papeles'**
+  String get hiDocuments;
+
+  /// No description provided for @hiFieldDocument.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué papel es'**
+  String get hiFieldDocument;
+
+  /// No description provided for @hiFieldLocation.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde está el original'**
+  String get hiFieldLocation;
+
+  /// No description provided for @hiFieldBackup.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde está la copia'**
+  String get hiFieldBackup;
+
+  /// No description provided for @hiFieldExpiry.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de caducidad'**
+  String get hiFieldExpiry;
+
+  /// No description provided for @hiExpires.
+  ///
+  /// In es, this message translates to:
+  /// **'Caduca el {date}'**
+  String hiExpires(String date);
+
+  /// No description provided for @hiExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'Caducó el {date}'**
+  String hiExpired(String date);
+
+  /// No description provided for @hiCopyAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Copia: {where}'**
+  String hiCopyAt(String where);
+
+  /// No description provided for @hiDocGroup.
+  ///
+  /// In es, this message translates to:
+  /// **'{group, select, identity{Identidad} health{Salud} money{Dinero y seguros} home{Casa y coche} other{Otros}}'**
+  String hiDocGroup(String group);
+
+  /// No description provided for @hiDocPreset.
+  ///
+  /// In es, this message translates to:
+  /// **'{doc, select, dni{DNI} passport{Pasaporte} license{Carnet de conducir} health{Tarjeta sanitaria} family{Libro de familia} deeds{Escrituras de la casa} car{Permiso de circulación} other{Papel}}'**
+  String hiDocPreset(String doc);
+
+  /// No description provided for @docDueText.
+  ///
+  /// In es, this message translates to:
+  /// **'{title} caduca'**
+  String docDueText(String title);
+
+  /// No description provided for @remDoc.
+  ///
+  /// In es, this message translates to:
+  /// **'{title} caduca el {date}'**
+  String remDoc(String title, String date);
+
+  /// No description provided for @remDocBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Pide cita para renovarlo con tiempo.'**
+  String get remDocBody;
 }
 
 class _AppLocalizationsDelegate

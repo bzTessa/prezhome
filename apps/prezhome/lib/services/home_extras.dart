@@ -69,6 +69,27 @@ class HomeExtras {
     return [for (final r in rows as List) PetCare.fromMap(r)];
   }
 
+  /// Papeles de la ficha de la casa con fecha de caducidad.
+  Future<List<({String title, DateTime until})>> documents(
+    String homeId,
+  ) async {
+    try {
+      final rows = await _client
+          .from('home_info')
+          .select('title, valid_until')
+          .eq('home_id', homeId)
+          .eq('kind', 'document')
+          .not('valid_until', 'is', null);
+      return [
+        for (final r in rows as List)
+          if (DateTime.tryParse(r['valid_until'].toString()) case final d?)
+            (title: r['title'].toString(), until: d),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
+
   Future<List<HomeBill>> bills(String homeId) async {
     final rows = await _client
         .from('home_bills')
@@ -85,7 +106,7 @@ class HomeExtras {
     int days = 7,
   }) async {
     final on = await load(homeId);
-    if (on.isEmpty) return const [];
+    final docs = await documents(homeId);
     final withPets = on.contains(HomeExtra.pets);
     final withBills = on.contains(HomeExtra.bills);
     final withCar = on.contains(HomeExtra.car);
@@ -105,6 +126,7 @@ class HomeExtras {
       cars: r[3].cast<Car>(),
       carCare: r[4].cast<CarCare>(),
       events: r[5].cast<GuestEvent>(),
+      documents: docs,
       today: today ?? DateTime.now(),
       days: days,
     );
