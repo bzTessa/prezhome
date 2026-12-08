@@ -3402,6 +3402,32 @@
   "captureBarcode": "Código de barras",
   "captureTicket": "Ticket",
   "captureRecipe": "Receta",
+  "captureMeal": "Lo que he comido",
+  "mealQuickTitle": "Apuntar lo que he comido",
+  "mealQuickHint": "Un mantecado, 2 tostadas con aceite…",
+  "mealQuickSave": "Apuntar",
+  "mealQuickPhoto": "Con una foto",
+  "mealQuickRepeat": "Lo de siempre",
+  "mealQuickDone": "Apuntado: {name} · {kcal} kcal",
+  "@mealQuickDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "mealQuickDoneNoKcal": "Apuntado: {name}. No he podido calcular las calorías; ponlas desde el diario.",
+  "@mealQuickDoneNoKcal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mealQuickError": "No se pudo apuntar. Inténtalo otra vez.",
   "onbCountryLabel": "País",
   "onbPickCountry": "Elige tu país",
   "onbSummaryTitle": "Así queda tu casa",

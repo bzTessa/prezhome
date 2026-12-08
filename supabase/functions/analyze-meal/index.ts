@@ -18,7 +18,7 @@
 // mensual de IA (consume_ai_credit). El crédito de IA es por hogar aunque el
 // diario sea personal. La API key vive como secreto del servidor.
 //
-// Despliegue (manual, esta función NO se despliega sola):
+// Despliegue AUTOMÁTICO por CI (deploy.yml) al mergear a main.
 //   supabase functions deploy analyze-meal
 // (usa el mismo secreto GEMINI_API_KEY ya configurado)
 // ============================================================================
@@ -100,6 +100,37 @@ Reglas:
 - Usa 0 en cualquier valor numérico que no puedas estimar.
 - Si no reconoces ninguna comida en la imagen, devuelve "items" como lista vacía ([]) y "total_calories" en 0.
 - No inventes alimentos que no se vean en el plato.`;
+}
+
+function buildTextPrompt(language: string, description: string): string {
+  return `Una persona acaba de comer o beber esto y quiere apuntarlo en su diario:
+"${description.replace(/"/g, "'")}"
+
+Estima, para cada alimento o bebida que menciona, la cantidad y los valores
+nutricionales. Si no dice la cantidad, supón una ración normal. La persona podrá
+corregirlo después.
+
+Devuelve SOLO un objeto JSON válido (sin markdown, sin texto alrededor) con esta
+forma exacta:
+{
+  "items": [
+    {
+      "name": string,            // nombre corto del alimento en ${language}, con la cantidad si ayuda ("Mantecado", "2 tostadas con aceite")
+      "estimated_grams": number, // cantidad aproximada en gramos (0 si no puedes estimarla)
+      "calories": number,        // kcal de esa cantidad
+      "protein": number,         // gramos
+      "carbs": number,           // gramos
+      "fat": number              // gramos
+    }
+  ],
+  "total_calories": number,
+  "note": string
+}
+
+Reglas:
+- Un elemento por alimento distinto; no inventes nada que no se mencione.
+- Usa 0 en lo que no puedas estimar.
+- Si el texto no es comida ni bebida, "items" vacío.`;
 }
 
 function buildPantryPrompt(language: string): string {
@@ -194,7 +225,11 @@ serveAi("meal_photo", async (req, useCredit) => {
     const body = await req.json().catch(() => ({}));
     const imageBase64 = (body?.image_base64 ?? "").toString();
     const mimeType = (body?.mime_type ?? "image/jpeg").toString();
-    if (!imageBase64) {
+    const isText = body?.mode === "text";
+    const description = (body?.text ?? "").toString().trim().slice(0, 300);
+    if (isText) {
+      if (!description) return json({ error: "Falta qué has comido" }, 400);
+    } else if (!imageBase64) {
       return json({ error: "Falta la foto" }, 400);
     }
 
@@ -218,13 +253,17 @@ serveAi("meal_photo", async (req, useCredit) => {
         {
           parts: [
             {
-              text: body?.mode === "pantry"
+              text: isText
+                ? buildTextPrompt(recipeLocale(body).language, description)
+                : body?.mode === "pantry"
                 ? buildPantryPrompt(recipeLocale(body).language)
                 : body?.mode === "medicine"
                 ? buildMedicinePrompt(recipeLocale(body).language)
                 : buildPrompt(recipeLocale(body).language),
             },
-            { inline_data: { mime_type: mimeType, data: imageBase64 } },
+            ...(isText
+              ? []
+              : [{ inline_data: { mime_type: mimeType, data: imageBase64 } }]),
           ],
         },
       ],

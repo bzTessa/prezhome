@@ -8284,6 +8284,60 @@ abstract class AppLocalizations {
   /// **'Receta'**
   String get captureRecipe;
 
+  /// No description provided for @captureMeal.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que he comido'**
+  String get captureMeal;
+
+  /// No description provided for @mealQuickTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntar lo que he comido'**
+  String get mealQuickTitle;
+
+  /// No description provided for @mealQuickHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Un mantecado, 2 tostadas con aceite…'**
+  String get mealQuickHint;
+
+  /// No description provided for @mealQuickSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntar'**
+  String get mealQuickSave;
+
+  /// No description provided for @mealQuickPhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Con una foto'**
+  String get mealQuickPhoto;
+
+  /// No description provided for @mealQuickRepeat.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo de siempre'**
+  String get mealQuickRepeat;
+
+  /// No description provided for @mealQuickDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntado: {name} · {kcal} kcal'**
+  String mealQuickDone(String name, String kcal);
+
+  /// No description provided for @mealQuickDoneNoKcal.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntado: {name}. No he podido calcular las calorías; ponlas desde el diario.'**
+  String mealQuickDoneNoKcal(String name);
+
+  /// No description provided for @mealQuickError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo apuntar. Inténtalo otra vez.'**
+  String get mealQuickError;
+
   /// No description provided for @onbCountryLabel.
   ///
   /// In es, this message translates to:

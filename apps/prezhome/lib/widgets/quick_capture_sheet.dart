@@ -22,11 +22,12 @@ import '../utils/quick_capture.dart';
 import '../utils/shopping_categories.dart';
 import '../utils/shopping_display.dart';
 import 'miau_character.dart';
+import 'quick_meal_log_sheet.dart';
 import 'segmented_pill.dart';
 import '../services/inbox.dart';
 import '../theme/soft_input_border.dart';
 
-enum _QuickCaptureResult { saved, ticket, barcode, recipe }
+enum _QuickCaptureResult { saved, ticket, barcode, recipe, meal }
 
 /// Hoja de "Apuntar": campo rápido (texto o voz) para mandar algo a la compra,
 /// a "En casa" o a tareas, más accesos directos a ticket, código de barras y
@@ -105,6 +106,8 @@ Future<bool> showQuickCapture(
     case _QuickCaptureResult.recipe:
       final added = await AddRecipeChooser.show(context);
       return added == true;
+    case _QuickCaptureResult.meal:
+      return showQuickMealLog(context);
   }
 }
 
@@ -343,6 +346,11 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.sm,
               children: [
+                _quickChip(
+                  icon: Icons.restaurant_rounded,
+                  label: context.l.captureMeal,
+                  onTap: () => Navigator.pop(context, _QuickCaptureResult.meal),
+                ),
                 _quickChip(
                   icon: Icons.document_scanner_outlined,
                   label: context.l.captureTicket,

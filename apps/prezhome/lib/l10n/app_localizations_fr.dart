@@ -5442,6 +5442,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get captureRecipe => 'Recette';
 
   @override
+  String get captureMeal => 'Ce que j\'ai mangé';
+
+  @override
+  String get mealQuickTitle => 'Noter ce que j\'ai mangé';
+
+  @override
+  String get mealQuickHint => 'Un biscuit, 2 tartines à l\'huile…';
+
+  @override
+  String get mealQuickSave => 'Noter';
+
+  @override
+  String get mealQuickPhoto => 'Avec une photo';
+
+  @override
+  String get mealQuickRepeat => 'L\'habituel';
+
+  @override
+  String mealQuickDone(String name, String kcal) {
+    return 'Noté : $name · $kcal kcal';
+  }
+
+  @override
+  String mealQuickDoneNoKcal(String name) {
+    return 'Noté : $name. Je n\'ai pas pu calculer les calories ; ajoute-les depuis le journal.';
+  }
+
+  @override
+  String get mealQuickError => 'Impossible de noter. Réessaie.';
+
+  @override
   String get onbCountryLabel => 'Pays';
 
   @override

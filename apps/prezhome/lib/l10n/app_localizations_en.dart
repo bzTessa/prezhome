@@ -5411,6 +5411,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureRecipe => 'Recipe';
 
   @override
+  String get captureMeal => 'What I ate';
+
+  @override
+  String get mealQuickTitle => 'Log what I ate';
+
+  @override
+  String get mealQuickHint => 'A cookie, 2 slices of toast with oil…';
+
+  @override
+  String get mealQuickSave => 'Log it';
+
+  @override
+  String get mealQuickPhoto => 'With a photo';
+
+  @override
+  String get mealQuickRepeat => 'The usual';
+
+  @override
+  String mealQuickDone(String name, String kcal) {
+    return 'Logged: $name · $kcal kcal';
+  }
+
+  @override
+  String mealQuickDoneNoKcal(String name) {
+    return 'Logged: $name. Couldn\'t work out the calories; add them from the diary.';
+  }
+
+  @override
+  String get mealQuickError => 'Couldn\'t log it. Try again.';
+
+  @override
   String get onbCountryLabel => 'Country';
 
   @override
