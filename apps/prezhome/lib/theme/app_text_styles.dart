@@ -141,18 +141,18 @@ class AppTextStyles {
     height: 1.45,
   );
 
-  /// ~12 / medium — etiquetas, chips y textos pequeños.
+  /// ~13 / medium — etiquetas, chips y textos pequeños.
   static TextStyle get label => AppFonts.sans(
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: FontWeight.w600,
     color: AppColors.ink,
     letterSpacing: 0.1,
     height: 1.3,
   );
 
-  /// ~12 / medium — etiqueta secundaria (texto de apoyo en gris de marca).
+  /// ~13 / medium — etiqueta secundaria (texto de apoyo en gris de marca).
   static TextStyle get labelMuted => AppFonts.sans(
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: FontWeight.w500,
     color: AppColors.inkMuted,
     letterSpacing: 0.1,

@@ -1079,7 +1079,7 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
                               alignment: Alignment.topRight,
                               style: TextStyle(
                                 color: AppColors.sage,
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.bold,
                               ),
                               labelResolver: (_) => context.l.diaTarget,

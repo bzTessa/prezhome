@@ -93,43 +93,35 @@ class ComidasTabState extends State<ComidasTab> {
 
     return ColoredBox(
       color: AppColors.cream,
-      child: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            WarmTabHeader(title: context.l.tabLabel('comidas')),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                AppSpacing.sm,
-                AppSpacing.lg,
-                AppSpacing.xs,
-              ),
-              child: SegmentedPill(
-                labels: [for (final k in keys) context.l.comidasTab(k)],
-                selected: safeIndex,
-                onChanged: showSubTab,
-              ),
+      child: Column(
+        children: [
+          WarmTabHeader(
+            title: context.l.tabLabel('comidas'),
+            icon: Icons.restaurant_menu_rounded,
+            bottom: SegmentedPill(
+              labels: [for (final k in keys) context.l.comidasTab(k)],
+              selected: safeIndex,
+              onChanged: showSubTab,
             ),
-            Expanded(
-              child: IndexedStack(
-                index: safeIndex,
-                children: [
-                  for (var i = 0; i < keys.length; i++)
-                    TickerMode(
-                      enabled: safeIndex == i,
-                      child: _opened.contains(i)
-                          ? FadeInOnActivate(
-                              active: safeIndex == i,
-                              child: _buildChild(context, i),
-                            )
-                          : const SizedBox.shrink(),
-                    ),
-                ],
-              ),
+          ),
+          Expanded(
+            child: IndexedStack(
+              index: safeIndex,
+              children: [
+                for (var i = 0; i < keys.length; i++)
+                  TickerMode(
+                    enabled: safeIndex == i,
+                    child: _opened.contains(i)
+                        ? FadeInOnActivate(
+                            active: safeIndex == i,
+                            child: _buildChild(context, i),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

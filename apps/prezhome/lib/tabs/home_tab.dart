@@ -1334,7 +1334,7 @@ class HomeTabState extends State<HomeTab> {
           sub: context.l.warmInList,
           icon: Icons.shopping_basket_outlined,
           image: 'assets/images/vacio_compra.png',
-          tone: WarmTileTone.peach,
+          tone: WarmTileTone.compra,
           onTap: widget.onNavigateToShopping,
         ),
         WarmTileData(
@@ -1349,7 +1349,8 @@ class HomeTabState extends State<HomeTab> {
                   if (_expired > 0) context.l.homeExpiredShort(_expired),
                 ].join('\n'),
           image: 'assets/images/zona_nevera.png',
-          tone: WarmTileTone.terracotta,
+          tone: WarmTileTone.compra,
+          alert: _expired > 0,
           onTap: widget.onNavigateToDespensa,
         ),
         if (_prefs.isModuleEnabled(HomeModule.tasks))
@@ -1363,8 +1364,9 @@ class HomeTabState extends State<HomeTab> {
                 : _doneTodayTasks.isEmpty
                 ? (_pendingTasks.isEmpty ? context.l.warmAllDone : null)
                 : context.l.warmDoneToday(_doneTodayTasks.length),
+            tone: WarmTileTone.casa,
             // Atrasadas en el tono de aviso, como lo caducado.
-            tone: overdue > 0 ? WarmTileTone.terracotta : WarmTileTone.sage,
+            alert: overdue > 0,
             onTap: widget.onNavigateToTasks,
           ),
         // Lo casero de cada día, con su "Hecho".
@@ -1403,7 +1405,7 @@ class HomeTabState extends State<HomeTab> {
             icon: Icons.wb_twilight_rounded,
             number: false,
             image: 'assets/images/ilust_plan_semana.png',
-            tone: WarmTileTone.frost,
+            tone: WarmTileTone.comida,
             onTap: _openMealPlan,
           ),
         if (prompt == PlanPrompt.nextWeek &&
@@ -1414,7 +1416,7 @@ class HomeTabState extends State<HomeTab> {
             number: false,
             icon: Icons.event_note_rounded,
             image: 'assets/images/ilust_tanda.png',
-            tone: WarmTileTone.frost,
+            tone: WarmTileTone.comida,
             onTap: _prepareNextWeek,
           ),
       ],
@@ -1440,7 +1442,7 @@ class HomeTabState extends State<HomeTab> {
             number: false,
             icon: Icons.local_fire_department_outlined,
             image: 'assets/images/vacio_diario.png',
-            tone: WarmTileTone.terracotta,
+            tone: WarmTileTone.comida,
             onTap: () async {
               await Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const FoodDiaryScreen()),
@@ -1455,7 +1457,7 @@ class HomeTabState extends State<HomeTab> {
             number: false,
             icon: Icons.euro_rounded,
             image: 'assets/images/ilust_ahorro.png',
-            tone: WarmTileTone.sage,
+            tone: WarmTileTone.hoy,
             onTap: _openStats,
           ),
     ];
@@ -1607,7 +1609,7 @@ class HomeTabState extends State<HomeTab> {
                             Text(
                               context.l.homeNextUp.toUpperCase(),
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 0.8,
                                 color: AppColors.inkMuted,
@@ -1710,7 +1712,7 @@ class HomeTabState extends State<HomeTab> {
                         Text(
                           context.l.homeNextUp.toUpperCase(),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.8,
                             color: AppColors.inkMuted,
@@ -1787,7 +1789,7 @@ class HomeTabState extends State<HomeTab> {
                       Text(
                         context.l.homeDayRingToday,
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           height: 1.1,
                           color: AppColors.inkMuted,
                         ),
@@ -1940,7 +1942,8 @@ class HomeTabState extends State<HomeTab> {
         'guests' => 'assets/images/cat_cena.png',
         _ => null,
       },
-      tone: late ? WarmTileTone.terracotta : WarmTileTone.peach,
+      tone: WarmTileTone.casa,
+      alert: late,
       onTap: _openHouse,
     );
   }
@@ -3441,7 +3444,7 @@ class HomeTabState extends State<HomeTab> {
           Text(
             context.l.homePoints(t.points),
             style: AppTextStyles.label.copyWith(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: AppColors.woodDark,
             ),

@@ -218,9 +218,8 @@ class _CasaSectionState extends State<CasaSection> {
                       value: houseDueWhen(context, d),
                       number: false,
                       icon: houseDueIcon(d),
-                      tone: d.overdue(now)
-                          ? WarmTileTone.terracotta
-                          : WarmTileTone.peach,
+                      tone: WarmTileTone.casa,
+                      alert: d.overdue(now),
                       onTap: () => _push(houseDueScreen(homeId, d)),
                     ),
                 ],

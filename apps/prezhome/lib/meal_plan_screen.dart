@@ -2928,7 +2928,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                         child: Text(
                           context.l.today,
                           style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -3470,7 +3470,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(fontSize: 11, color: AppColors.inkMuted),
+              style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
             ),
           ),
         ],

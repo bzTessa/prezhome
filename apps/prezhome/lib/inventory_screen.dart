@@ -1334,7 +1334,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                       child: Text(
                         badgeFor(item),
                         style: AppTextStyles.label.copyWith(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: badgeColor(item),
                           fontWeight: FontWeight.w700,
                         ),
@@ -1531,7 +1531,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                               child: Text(
                                 context.l.panOpenedBadge,
                                 style: TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.soon,
                                 ),

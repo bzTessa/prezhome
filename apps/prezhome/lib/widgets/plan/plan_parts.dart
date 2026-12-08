@@ -281,7 +281,7 @@ class MealSlotCard extends StatelessWidget {
                                   Text(
                                     context.l.mealType(mealType).toUpperCase(),
                                     style: TextStyle(
-                                      fontSize: 11,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: 0.6,
                                       color: s.fg,
@@ -294,7 +294,7 @@ class MealSlotCard extends StatelessWidget {
                                           ? context.l.ppFastTime(time!)
                                           : time!,
                                       style: TextStyle(
-                                        fontSize: 11,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.w600,
                                         color: AppColors.inkMuted,
                                       ),
@@ -724,7 +724,7 @@ class PrepEventTile extends StatelessWidget {
                   Text(
                     '${_weekdayAbbr(context, d)} ${d.day}',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.6,
                       color: s.fg,
