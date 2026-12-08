@@ -5356,6 +5356,37 @@ class AppLocalizationsBs extends AppLocalizations {
   String get captureRecipe => 'Recept';
 
   @override
+  String get captureMeal => 'Šta sam pojeo';
+
+  @override
+  String get mealQuickTitle => 'Zapiši šta sam pojeo';
+
+  @override
+  String get mealQuickHint => 'Keks, 2 tosta s uljem…';
+
+  @override
+  String get mealQuickSave => 'Zapiši';
+
+  @override
+  String get mealQuickPhoto => 'Fotografijom';
+
+  @override
+  String get mealQuickRepeat => 'Uobičajeno';
+
+  @override
+  String mealQuickDone(String name, String kcal) {
+    return 'Zapisano: $name · $kcal kcal';
+  }
+
+  @override
+  String mealQuickDoneNoKcal(String name) {
+    return 'Zapisano: $name. Nisam uspio izračunati kalorije; dodaj ih iz dnevnika.';
+  }
+
+  @override
+  String get mealQuickError => 'Nije moguće zapisati. Pokušaj ponovo.';
+
+  @override
   String get onbCountryLabel => 'Država';
 
   @override
