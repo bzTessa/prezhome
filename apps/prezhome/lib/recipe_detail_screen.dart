@@ -44,6 +44,8 @@ import 'utils/shopping_categories.dart';
 import 'widgets/list_skeleton.dart';
 import 'l10n/l10n.dart';
 import 'widgets/recipe_collections_ui.dart';
+import 'widgets/adapt_recipe_sheet.dart';
+import 'services/recipe_adapter.dart';
 
 class RecipeDetailScreen extends StatefulWidget {
   final Recipe recipe;
@@ -1161,6 +1163,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                   if (!_changingPhoto) _openPhotoMenu();
                 case 'share':
                   _share();
+                case 'adapt':
+                  unawaited(_adaptFromMenu());
                 case 'edit':
                   _edit();
                 case 'delete':
@@ -1189,6 +1193,14 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                 child: ListTile(
                   leading: Icon(Icons.ios_share_rounded),
                   title: Text(context.l.share),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              PopupMenuItem(
+                value: 'adapt',
+                child: ListTile(
+                  leading: const Icon(Icons.swap_horiz_rounded),
+                  title: Text(context.l.adTitle),
                   contentPadding: EdgeInsets.zero,
                 ),
               ),
@@ -1334,6 +1346,12 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               ),
               _servingsHints(r),
               const SizedBox(height: 4),
+              // Si falta algo, cambiarlo por lo de casa va arriba, a la vista.
+              if (ings.isNotEmpty && split.missing.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                _adaptEntry(ings, split.missing),
+                const SizedBox(height: 6),
+              ],
               if (ings.isEmpty) ...[
                 Text(context.l.rdNoIngredients, style: AppTextStyles.bodyMuted),
                 const SizedBox(height: 12),
@@ -1345,9 +1363,14 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     label: Text(context.l.rdAddIngredients),
                   ),
                 ),
-              ] else
+              ] else ...[
                 for (var i = 0; i < ings.length; i++)
                   _warmIngredientRow(i, ings[i], inPantry: inPantry(ings[i])),
+                if (split.missing.isEmpty) ...[
+                  const SizedBox(height: 12),
+                  _adaptEntry(ings, split.missing),
+                ],
+              ],
             ],
           );
         }
@@ -1383,11 +1406,181 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                   ],
                 ),
               ),
+              const SizedBox(height: 12),
+              _adaptEntry(ings, split.missing),
             ],
           ],
         );
       },
     );
+  }
+
+  /// "Adaptar receta": lo que falta en casa, una dieta, menos picante...
+  Widget _adaptEntry(List<Ingredient> ings, List<String> missing) {
+    return Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        borderRadius: AppRadius.lgRadius,
+        onTap: _adapting ? null : () => _adapt(ings, missing),
+        child: Ink(
+          padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+          decoration: BoxDecoration(
+            color: AppColors.card,
+            borderRadius: AppRadius.lgRadius,
+            border: AppElevation.border,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: AppColors.sageBg,
+                  borderRadius: AppRadius.mdRadius,
+                ),
+                child: Icon(Icons.swap_horiz_rounded, color: AppColors.sage),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(context.l.adTitle, style: AppTextStyles.bodyStrong),
+                    const SizedBox(height: 1),
+                    Text(
+                      missing.isEmpty
+                          ? context.l.adEntryHint
+                          : context.l.adEntryMissing(missing.length),
+                      style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
+                    ),
+                  ],
+                ),
+              ),
+              if (_adapting)
+                const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              else
+                Icon(Icons.chevron_right_rounded, color: AppColors.inkMuted),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  bool _adapting = false;
+
+  Future<void> _adaptFromMenu() async {
+    if (_adapting) return;
+    final ings = await _ingredientsFuture;
+    if (!mounted) return;
+    final missing = _pantry.isEmpty
+        ? const <String>[]
+        : splitByPantry([for (final i in ings) i.name], _pantry).missing;
+    await _adapt(ings, missing);
+  }
+
+  Future<void> _adapt(List<Ingredient> ings, List<String> missing) async {
+    final ask = await showAdaptRequestSheet(context, missing: missing);
+    if (ask == null || !mounted) return;
+    setState(() => _adapting = true);
+    final nav = Navigator.of(context, rootNavigator: true);
+    var open = true;
+    unawaited(
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => AlertDialog(
+          content: Row(
+            children: [
+              const CircularProgressIndicator(),
+              const SizedBox(width: 16),
+              Expanded(child: Text(ctx.l.adWorking)),
+            ],
+          ),
+        ),
+      ).whenComplete(() => open = false),
+    );
+    final adapter = RecipeAdapter(_client);
+    try {
+      final limits = await HomeFoodRestrictions.load(_client);
+      final a = await adapter.request(
+        recipe: _recipe,
+        ingredients: ings,
+        goals: ask.goals,
+        missing: ask.missing,
+        note: ask.note,
+        pantry: _pantry,
+        allergies: limits.allergies.toList(),
+      );
+      if (open) nav.pop();
+      if (!mounted) return;
+      final choice = await showAdaptResultSheet(
+        context,
+        a,
+        originalTitle: _recipe.title,
+      );
+      if (choice == null || !mounted) return;
+      if (choice == AdaptChoice.replace) {
+        final ok = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text(ctx.l.adReplaceTitle),
+            content: Text(ctx.l.adReplaceBody),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: Text(ctx.l.cancel),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(ctx.l.adReplace),
+              ),
+            ],
+          ),
+        );
+        if (ok != true || !mounted) return;
+        final updated = await adapter.replace(_recipe, a);
+        if (!mounted) return;
+        HapticFeedback.mediumImpact();
+        setState(() {
+          _recipe = updated;
+          _servings = null;
+          _changed = true;
+          _ingredientsFuture = _fetchIngredients();
+        });
+        _loadCost();
+        _loadRestrictions();
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l.adReplaced)));
+      } else {
+        final saved = await adapter.saveAsNew(_recipe, a);
+        if (!mounted) return;
+        HapticFeedback.mediumImpact();
+        final messenger = ScaffoldMessenger.of(context);
+        await Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => RecipeDetailScreen(recipe: saved)),
+          result: true,
+        );
+        messenger.showSnackBar(SnackBar(content: Text(appL10n.adSavedNew)));
+      }
+    } catch (e) {
+      if (open) nav.pop();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(friendlyError(e)),
+            backgroundColor: AppColors.expired,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _adapting = false);
+    }
   }
 
   Widget _amountCard(Recipe r) {
