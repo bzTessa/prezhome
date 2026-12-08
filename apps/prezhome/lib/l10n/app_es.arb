@@ -5742,5 +5742,6 @@
   "@docDueText": {"placeholders": {"title": {"type": "String"}}},
   "remDoc": "{title} caduca el {date}",
   "@remDoc": {"placeholders": {"title": {"type": "String"}, "date": {"type": "String"}}},
-  "remDocBody": "Pide cita para renovarlo con tiempo."
+  "remDocBody": "Pide cita para renovarlo con tiempo.",
+  "awAllDone": "Casa lista. ¡Buen viaje!"
 }

@@ -2444,5 +2444,6 @@
   "@docDueText": {"placeholders": {"title": {"type": "String"}}},
   "remDoc": "{title} expires on {date}",
   "@remDoc": {"placeholders": {"title": {"type": "String"}, "date": {"type": "String"}}},
-  "remDocBody": "Book the renewal in good time."
+  "remDocBody": "Book the renewal in good time.",
+  "awAllDone": "Home all set. Have a good trip!"
 }

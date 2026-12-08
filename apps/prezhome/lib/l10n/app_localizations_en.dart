@@ -10016,4 +10016,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remDocBody => 'Book the renewal in good time.';
+
+  @override
+  String get awAllDone => 'Home all set. Have a good trip!';
 }

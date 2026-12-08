@@ -18,6 +18,50 @@ String? homeExtraImage(HomeExtra e) => switch (e) {
   HomeExtra.car => 'assets/images/casa_coche.png',
 };
 
+/// Dibujo pequeño de lo que toca (solo se ve con «Con dibujos»).
+String? houseDueImage(HouseDue d) =>
+    'assets/images/${switch (d.kind) {
+      'care' => switch (d.care!.kind) {
+        'vaccine' => 'dia_vacuna',
+        'deworm_in' || 'deworm_out' => 'dia_pipeta',
+        'grooming' => 'dia_peluqueria',
+        _ => 'dia_veterinario',
+      },
+      'food' => 'dia_pienso',
+      'renewal' => switch (d.bill!.kind) {
+        'power' || 'gas' => 'dia_luz',
+        'water' => 'dia_agua',
+        'internet' || 'mobile' => 'dia_internet',
+        'home_insurance' || 'car_insurance' || 'health_insurance' || 'life_insurance' => 'dia_seguro',
+        'rent' || 'mortgage' => 'dia_alquiler',
+        _ => 'casa_facturas',
+      },
+      'car' => switch (d.carCare!.kind) {
+        'itv' => 'dia_itv',
+        'tyres' => 'dia_ruedas',
+        'service' || 'other' => 'dia_taller',
+        _ => 'casa_coche',
+      },
+      'guests' => 'dia_invitados',
+      'document' => 'casa_papeles',
+      _ => 'casa_facturas',
+    }}.png';
+
+/// Dibujo de cada casilla de «Para cerrar la casa».
+String awayChecklistImage(String key) =>
+    'assets/images/${switch (key) {
+      'fridge' => 'dia_nevera',
+      'trash' => 'dia_basura',
+      'plants' => 'dia_regar',
+      'pets' => 'dia_mascota_cuidada',
+      'windows' => 'dia_ventanas',
+      'plugs' => 'dia_enchufes',
+      'heating' => 'dia_calefaccion',
+      'water' => 'dia_llave_paso',
+      'keys' => 'dia_llaves',
+      _ => 'casa_viaje',
+    }}.png';
+
 /// Icono cuando el apartado no tiene dibujo.
 IconData homeExtraIcon(HomeExtra e) => switch (e) {
   HomeExtra.pets => Icons.pets_outlined,
@@ -102,8 +146,13 @@ class _ExtrasSheet extends StatelessWidget {
                     width: 48,
                     height: 48,
                     child: switch (homeExtraImage(e)) {
-                      final img? => Image.asset(img, width: 48, height: 48),
-                      null => Icon(
+                      final img? when !AppColors.sober => Image.asset(
+                        img,
+                        width: 48,
+                        height: 48,
+                        cacheWidth: 144,
+                      ),
+                      _ => Icon(
                         homeExtraIcon(e),
                         size: 30,
                         color: AppColors.terracotta,

@@ -14684,6 +14684,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pide cita para renovarlo con tiempo.'**
   String get remDocBody;
+
+  /// No description provided for @awAllDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Casa lista. ¡Buen viaje!'**
+  String get awAllDone;
 }
 
 class _AppLocalizationsDelegate

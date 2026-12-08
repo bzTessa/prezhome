@@ -10040,4 +10040,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get remDocBody => 'Pide cita para renovarlo con tiempo.';
+
+  @override
+  String get awAllDone => 'Casa lista. ¡Buen viaje!';
 }
