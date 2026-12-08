@@ -1,13 +1,18 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'l10n/l10n.dart';
 import 'models/medicine.dart';
+import 'services/home_country.dart';
 import 'services/medicines.dart';
 import 'services/reminders.dart';
 import 'theme/app_theme.dart';
+import 'utils/shopping_categories.dart' show normalizeCategoryText;
 import 'utils/friendly_error.dart';
 import 'widgets/empty_state.dart';
 import 'widgets/error_view.dart';
@@ -60,6 +65,10 @@ class _MedicineCabinetScreenState extends State<MedicineCabinetScreen> {
   String? _who;
   bool _loading = true;
   Object? _error;
+
+  /// Leyendo la foto de una caja.
+  bool _reading = false;
+  Uint8List? _photo;
 
   @override
   void initState() {
@@ -172,6 +181,138 @@ class _MedicineCabinetScreenState extends State<MedicineCabinetScreen> {
     } catch (e) {
       _fail(e);
     }
+  }
+
+  /// "+": escribirlo o hacer foto de la caja.
+  Future<void> _addOptions() async {
+    final l = context.l;
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      useSafeArea: true,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(l.medPhotoCamera),
+              subtitle: Text(l.medPhotoCameraSub),
+              onTap: () => Navigator.pop(ctx, 'camera'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l.medPhotoGallery),
+              onTap: () => Navigator.pop(ctx, 'gallery'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.edit_outlined),
+              title: Text(l.medWriteIt),
+              onTap: () => Navigator.pop(ctx, 'write'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || choice == null) return;
+    switch (choice) {
+      case 'write':
+        await _edit();
+      case 'camera':
+        await _fromPhoto(ImageSource.camera);
+      default:
+        await _fromPhoto(ImageSource.gallery);
+    }
+  }
+
+  /// Foto de una o varias cajas: se lee lo impreso, se revisa y se guarda.
+  Future<void> _fromPhoto(ImageSource source) async {
+    final l = context.l;
+    List<Medicine> found;
+    String note = '';
+    try {
+      final file = await ImagePicker().pickImage(
+        source: source,
+        maxWidth: 1600,
+        imageQuality: 85,
+      );
+      if (file == null) return;
+      final bytes = await file.readAsBytes();
+      setState(() {
+        _reading = true;
+        _photo = bytes;
+      });
+      final res = await _client.functions.invoke(
+        'analyze-meal',
+        body: {
+          'mode': 'medicine',
+          'image_base64': base64Encode(bytes),
+          'mime_type': file.mimeType ?? 'image/jpeg',
+          ...HomeCountry.aiLocale,
+        },
+      );
+      final data = res.data;
+      if (data is! Map || data['meal'] is! Map) {
+        throw _errorFrom(data) ?? l.medPhotoNone;
+      }
+      final result = Map<String, dynamic>.from(data['meal'] as Map);
+      note = '${result['note'] ?? ''}'.trim();
+      found = medicinesFromPhoto(
+        result,
+        homeId: widget.homeId,
+        guess: guessForm,
+      );
+    } on FunctionException catch (e) {
+      _fail(_errorFrom(e.details) ?? l.medPhotoNone);
+      return;
+    } catch (e) {
+      _fail(e is String ? e : friendlyError(e, l.medPhotoNone));
+      return;
+    } finally {
+      if (mounted) setState(() => _reading = false);
+    }
+    if (!mounted) return;
+    if (found.isEmpty) {
+      _snack(note.isNotEmpty ? note : l.medPhotoNone);
+      return;
+    }
+    final have = {for (final m in _meds) normalizeCategoryText(m.name): m};
+    final chosen = await showModalBottomSheet<List<Medicine>>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => _PhotoReviewSheet(
+        found: found,
+        note: note,
+        have: have.keys.toSet(),
+        people: _people,
+        homeId: widget.homeId,
+      ),
+    );
+    if (chosen == null || chosen.isEmpty) return;
+    try {
+      for (final m in chosen) {
+        final old = have[normalizeCategoryText(m.name)];
+        await _svc.save(old == null ? m : mergeBox(old, m));
+      }
+      HapticFeedback.lightImpact();
+      await _load();
+      if (mounted) _snack(l.medPhotoSaved(chosen.length));
+    } catch (e) {
+      _fail(e);
+      await _load();
+    }
+  }
+
+  String? _errorFrom(dynamic d) {
+    if (d is Map && d['error'] != null) return d['error'].toString();
+    if (d is String && d.trim().isNotEmpty) {
+      try {
+        final m = jsonDecode(d);
+        if (m is Map && m['error'] != null) return m['error'].toString();
+      } catch (_) {}
+      return d;
+    }
+    return null;
   }
 
   Future<void> _delete(Medicine med) async {
@@ -390,11 +531,13 @@ class _MedicineCabinetScreenState extends State<MedicineCabinetScreen> {
             IconButton(
               tooltip: l.medAdd,
               icon: const Icon(Icons.add_rounded),
-              onPressed: _edit,
+              onPressed: _addOptions,
             ),
         ],
       ),
-      body: _loading
+      body: _reading
+          ? _ReadingBox(photo: _photo)
+          : _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
           ? ErrorView(error: _error)
@@ -405,7 +548,7 @@ class _MedicineCabinetScreenState extends State<MedicineCabinetScreen> {
               message: l.medEmptyMsg,
               actionLabel: l.medAdd,
               actionIcon: Icons.add_rounded,
-              onAction: _edit,
+              onAction: _addOptions,
             )
           : RefreshIndicator(
               onRefresh: _load,
@@ -621,7 +764,7 @@ class _MedicineSheetState extends State<_MedicineSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            widget.med == null ? l.medAdd : l.edit,
+            widget.med?.id == null ? l.medAdd : l.edit,
             style: AppTextStyles.sheetTitle,
           ),
           const SizedBox(height: 16),
@@ -721,7 +864,7 @@ class _MedicineSheetState extends State<_MedicineSheet> {
           ),
           const SizedBox(height: 12),
           FilledButton(onPressed: _save, child: Text(l.save)),
-          if (widget.med != null)
+          if (widget.med?.id != null)
             TextButton(
               onPressed: () =>
                   Navigator.of(context).pop(const _EditResult(delete: true)),
@@ -965,6 +1108,155 @@ class _ReminderSheetState extends State<_ReminderSheet> {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Mientras se lee la foto: la foto y una línea de qué pasa.
+class _ReadingBox extends StatelessWidget {
+  const _ReadingBox({this.photo});
+
+  final Uint8List? photo;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (photo != null)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Image.memory(
+                photo!,
+                height: 220,
+                fit: BoxFit.cover,
+                cacheHeight: 660,
+              ),
+            ),
+          const SizedBox(height: 20),
+          const SizedBox(width: 180, child: LinearProgressIndicator()),
+          const SizedBox(height: 12),
+          Text(context.l.medPhotoReading, style: AppTextStyles.bodyMuted),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Lo leído en la foto: se marca qué guardar y se toca para corregirlo.
+class _PhotoReviewSheet extends StatefulWidget {
+  const _PhotoReviewSheet({
+    required this.found,
+    required this.note,
+    required this.have,
+    required this.people,
+    required this.homeId,
+  });
+
+  final List<Medicine> found;
+  final String note;
+
+  /// Nombres (normalizados) que ya están en el botiquín: se suman.
+  final Set<String> have;
+  final List<_Person> people;
+  final String homeId;
+
+  @override
+  State<_PhotoReviewSheet> createState() => _PhotoReviewSheetState();
+}
+
+class _PhotoReviewSheetState extends State<_PhotoReviewSheet> {
+  late final _rows = [for (final m in widget.found) m];
+  late final _on = [for (final _ in widget.found) true];
+
+  Future<void> _edit(int i) async {
+    final r = await showModalBottomSheet<_EditResult>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => _MedicineSheet(
+        homeId: widget.homeId,
+        med: _rows[i],
+        people: widget.people,
+      ),
+    );
+    if (r?.med != null) setState(() => _rows[i] = r!.med!);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final count = _on.where((v) => v).length;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l.medPhotoReview, style: AppTextStyles.sheetTitle),
+            const SizedBox(height: 4),
+            Text(
+              widget.note.isNotEmpty ? widget.note : l.medPhotoReviewSub,
+              style: AppTextStyles.labelMuted,
+            ),
+            const SizedBox(height: 8),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  for (var i = 0; i < _rows.length; i++) _row(context, i),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: count == 0
+                  ? null
+                  : () => Navigator.of(context).pop([
+                      for (var i = 0; i < _rows.length; i++)
+                        if (_on[i]) _rows[i],
+                    ]),
+              child: Text(l.medPhotoSave(count)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _row(BuildContext context, int i) {
+    final l = context.l;
+    final m = _rows[i];
+    final known = widget.have.contains(normalizeCategoryText(m.name));
+    final parts = [
+      if (known) l.medPhotoAdds,
+      if (m.packUnits != null) l.medPhotoBox(_num(m.packUnits!)),
+      m.expiresOn == null
+          ? l.medPhotoNoDate
+          : l.medExpires(medMonth(context, m.expiresOn!)),
+    ];
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Checkbox(
+        value: _on[i],
+        onChanged: (v) => setState(() => _on[i] = v ?? false),
+      ),
+      title: Text(m.name, style: AppTextStyles.titleSmall),
+      subtitle: Text(
+        parts.join(' · '),
+        style: AppTextStyles.labelMuted.copyWith(
+          color: m.expiresOn == null ? AppColors.soon : null,
+        ),
+      ),
+      trailing: IconButton(
+        tooltip: l.edit,
+        icon: const Icon(Icons.edit_outlined),
+        onPressed: () => _edit(i),
+      ),
+      onTap: () => _edit(i),
     );
   }
 }

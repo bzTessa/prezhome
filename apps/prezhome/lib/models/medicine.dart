@@ -337,3 +337,84 @@ bool isPharmacyName(String name) {
 bool isPharmacyAisleItem(ShoppingListItem i) =>
     i.category != null &&
     normalizeCategoryText(i.category!) == normalizeCategoryText(kPharmacyAisle);
+
+/// Caducidad leída de la caja ("2027-03", "03/2027", "2027-03-15"): las cajas
+/// caducan a fin de mes. Null si no se entiende.
+DateTime? parseBoxExpiry(Object? raw) {
+  final t = '${raw ?? ''}'.trim();
+  if (t.isEmpty) return null;
+  int? y, m;
+  final iso = RegExp(r'^(\d{4})[-/.](\d{1,2})').firstMatch(t);
+  final eu = RegExp(r'^(\d{1,2})[-/.](\d{2}|\d{4})$').firstMatch(t);
+  if (iso != null) {
+    y = int.parse(iso.group(1)!);
+    m = int.parse(iso.group(2)!);
+  } else if (eu != null) {
+    m = int.parse(eu.group(1)!);
+    y = int.parse(eu.group(2)!);
+    if (y < 100) y += 2000;
+  }
+  if (y == null || m == null || m < 1 || m > 12 || y < 2000 || y > 2100) {
+    return null;
+  }
+  return DateTime(y, m + 1, 0);
+}
+
+/// Lo que se lee en la foto de las cajas, listo para revisar. [guess] da la
+/// forma cuando la foto no trae una conocida.
+List<Medicine> medicinesFromPhoto(
+  Map<String, dynamic> result, {
+  required String homeId,
+  required String Function(String name) guess,
+}) {
+  final raw = result['items'];
+  if (raw is! List) return const [];
+  final out = <Medicine>[];
+  for (final it in raw) {
+    if (it is! Map) continue;
+    final name = '${it['name'] ?? ''}'.trim();
+    if (name.isEmpty || name.length > 80) continue;
+    final form = '${it['form'] ?? ''}';
+    final units = _num(it['units_per_box']);
+    final pack = units != null && units > 0 ? units : null;
+    out.add(
+      Medicine(
+        homeId: homeId,
+        name: name,
+        form: Medicine.forms.contains(form) ? form : guess(name),
+        unitsLeft: pack,
+        packUnits: pack,
+        expiresOn: parseBoxExpiry(it['expires']),
+      ),
+    );
+    if (out.length >= 20) break;
+  }
+  return out;
+}
+
+/// Una caja nueva de algo que ya está en el botiquín: suma sus unidades y se
+/// queda con la caducidad más cercana (la de lo que queda de antes).
+Medicine mergeBox(Medicine have, Medicine box) {
+  final e1 = have.expiresOn, e2 = box.expiresOn;
+  final expires = e1 == null
+      ? e2
+      : e2 == null
+      ? e1
+      : (e1.isBefore(e2) ? e1 : e2);
+  final units = box.unitsLeft == null
+      ? have.unitsLeft
+      : (have.unitsLeft ?? 0) + box.unitsLeft!;
+  return Medicine(
+    id: have.id,
+    homeId: have.homeId,
+    name: have.name,
+    form: have.form,
+    unitsLeft: units,
+    packUnits: have.packUnits ?? box.packUnits,
+    lowAt: have.lowAt,
+    expiresOn: expires,
+    forUser: have.forUser,
+    forPerson: have.forPerson,
+    notes: have.notes,
+  );
+}

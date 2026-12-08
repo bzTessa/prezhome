@@ -6440,7 +6440,7 @@ abstract class AppLocalizations {
   /// No description provided for @planFeature.
   ///
   /// In es, this message translates to:
-  /// **'{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Fotos del plato y la nevera} other{Recetas desde un enlace}}'**
+  /// **'{id, select, scan_ticket{Escanear tickets} recipes{Ideas y recetas} meal_photo{Fotos del plato, la nevera y el botiquín} other{Recetas desde un enlace}}'**
   String planFeature(String id);
 
   /// No description provided for @puPlanName.
@@ -13682,6 +13682,84 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{1 cosa de farmacia, al botiquín} other{{count} cosas de farmacia, al botiquín}}'**
   String medToCabinet(int count);
+
+  /// No description provided for @medPhotoCamera.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto de la caja'**
+  String get medPhotoCamera;
+
+  /// No description provided for @medPhotoCameraSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lee el nombre, lo que trae y la caducidad'**
+  String get medPhotoCameraSub;
+
+  /// No description provided for @medPhotoGallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir una foto'**
+  String get medPhotoGallery;
+
+  /// No description provided for @medWriteIt.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribirlo'**
+  String get medWriteIt;
+
+  /// No description provided for @medPhotoNone.
+  ///
+  /// In es, this message translates to:
+  /// **'No se lee ningún medicamento en la foto'**
+  String get medPhotoNone;
+
+  /// No description provided for @medPhotoReading.
+  ///
+  /// In es, this message translates to:
+  /// **'Leyendo la caja…'**
+  String get medPhotoReading;
+
+  /// No description provided for @medPhotoSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 guardado en el botiquín} other{{count} guardados en el botiquín}}'**
+  String medPhotoSaved(int count);
+
+  /// No description provided for @medPhotoReview.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa lo que se lee'**
+  String get medPhotoReview;
+
+  /// No description provided for @medPhotoReviewSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca uno para corregirlo antes de guardarlo.'**
+  String get medPhotoReviewSub;
+
+  /// No description provided for @medPhotoSave.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Guardar 1} other{Guardar {count}}}'**
+  String medPhotoSave(int count);
+
+  /// No description provided for @medPhotoAdds.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo tienes: se suma'**
+  String get medPhotoAdds;
+
+  /// No description provided for @medPhotoBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Trae {n}'**
+  String medPhotoBox(String n);
+
+  /// No description provided for @medPhotoNoDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha: mírala en la caja'**
+  String get medPhotoNoDate;
 }
 
 class _AppLocalizationsDelegate

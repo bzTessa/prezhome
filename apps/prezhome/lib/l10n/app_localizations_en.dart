@@ -4099,7 +4099,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(id, {
       'scan_ticket': 'Scan receipts',
       'recipes': 'Ideas and recipes',
-      'meal_photo': 'Photos of meals and the fridge',
+      'meal_photo': 'Photos of meals, the fridge and medicines',
       'other': 'Recipes from a link',
     });
     return '$_temp0';
@@ -9146,4 +9146,62 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get medPhotoCamera => 'Photo of the box';
+
+  @override
+  String get medPhotoCameraSub =>
+      'Reads the name, the contents and the expiry date';
+
+  @override
+  String get medPhotoGallery => 'Choose a photo';
+
+  @override
+  String get medWriteIt => 'Type it in';
+
+  @override
+  String get medPhotoNone => 'No medicine can be read in the photo';
+
+  @override
+  String get medPhotoReading => 'Reading the box…';
+
+  @override
+  String medPhotoSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved to the cabinet',
+      one: '1 saved to the cabinet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoReview => 'Check what was read';
+
+  @override
+  String get medPhotoReviewSub => 'Tap one to fix it before saving.';
+
+  @override
+  String medPhotoSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Save $count',
+      one: 'Save 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoAdds => 'Already there: it adds up';
+
+  @override
+  String medPhotoBox(String n) {
+    return '$n per box';
+  }
+
+  @override
+  String get medPhotoNoDate => 'No date: check the box';
 }
