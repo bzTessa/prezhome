@@ -83,7 +83,7 @@ class _CabinetZoneRowState extends State<CabinetZoneRow> {
   Widget build(BuildContext context) {
     if (_home == null || !_on) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      padding: const EdgeInsets.only(top: AppSpacing.md),
       child: ValueListenableBuilder<CabinetSummary?>(
         valueListenable: Medicines.summary,
         builder: (context, s, _) => _tile(context, s),
@@ -112,80 +112,60 @@ class _CabinetZoneRowState extends State<CabinetZoneRow> {
       child: PressScale(
         onTap: _open,
         pressedScale: 0.98,
+        // Misma ficha que las zonas de la cocina, a lo ancho.
         child: Container(
-          padding: const EdgeInsets.fromLTRB(10, 8, 12, 8),
+          height: 104,
           decoration: BoxDecoration(
-            color: count > 0
-                ? AppColors.sageBg.withValues(alpha: 0.32)
-                : AppColors.card,
-            borderRadius: BorderRadius.circular(AppRadius.md),
-            border: Border.all(
-              color: count > 0
-                  ? AppColors.sage.withValues(alpha: 0.16)
-                  : AppColors.cardEdge,
-            ),
+            color: AppColors.sageBg,
+            borderRadius: BorderRadius.circular(24),
           ),
-          child: Row(
+          clipBehavior: Clip.antiAlias,
+          child: Stack(
             children: [
-              if (AppColors.sober)
-                SizedBox(
-                  width: 46,
-                  height: 46,
-                  child: Icon(
-                    Icons.medical_services_outlined,
-                    size: 30,
-                    color: AppColors.sage,
-                  ),
-                )
-              else
-                Image.asset(
-                  'assets/images/zona_botiquin.png',
-                  width: 46,
-                  height: 46,
-                  cacheWidth: 138,
-                ),
-              const SizedBox(width: 12),
-              Expanded(
+              Positioned(
+                right: 4,
+                bottom: -6,
+                child: AppColors.sober
+                    ? Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Icon(
+                          Icons.medical_services_outlined,
+                          size: 52,
+                          color: AppColors.sage,
+                        ),
+                      )
+                    : Image.asset(
+                        'assets/images/zona_botiquin.png',
+                        width: 96,
+                        height: 96,
+                        cacheWidth: 288,
+                      ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 112, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       l.medTitle,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.ink,
-                      ),
+                      style: AppTextStyles.headline.copyWith(fontSize: 21),
                     ),
-                    const SizedBox(height: 1),
+                    const SizedBox(height: 2),
                     Text(
-                      sub,
+                      count > 0 && alert == null ? l.medCount(count) : sub,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 14,
                         fontWeight: alert == null
-                            ? FontWeight.w500
-                            : FontWeight.w700,
-                        color: alert ?? AppColors.inkMuted,
+                            ? FontWeight.w600
+                            : FontWeight.w800,
+                        color: alert ?? AppColors.ink.withValues(alpha: 0.72),
                       ),
                     ),
                   ],
                 ),
               ),
-              if (count > 0)
-                Text(
-                  '$count',
-                  style: AppTextStyles.numeric(
-                    TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.inkMuted,
-                    ),
-                  ),
-                ),
-              const SizedBox(width: 4),
-              Icon(Icons.chevron_right_rounded, color: AppColors.inkMuted),
             ],
           ),
         ),

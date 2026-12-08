@@ -1,29 +1,30 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
-import '../../theme/app_motion.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/kitchen_zones.dart';
 import '../animations/press_scale.dart';
 
-/// "Mi cocina": cuadrícula de zonas (nevera, congelador, despensa…) con las
-/// ilustraciones propias de cada zona. Tocar una muestra debajo su contenido.
+/// "Mi cocina": las zonas (nevera, congelador, despensa…) en fichas grandes
+/// de su color con su dibujo. Tocar una la abre.
 class KitchenZonesGrid extends StatelessWidget {
   const KitchenZonesGrid({
     super.key,
     required this.zones,
-    required this.selected,
     required this.onSelect,
     this.onAdd,
+    this.onSearch,
     this.trailing,
   });
 
   final List<ZoneSummary> zones;
-  final KitchenZone? selected;
   final ValueChanged<KitchenZone> onSelect;
 
   /// Botón rápido "+" en la cabecera (p. ej. dentro de Compra > En casa).
   final VoidCallback? onAdd;
+
+  /// Lupa de la cabecera para buscar en casa.
+  final VoidCallback? onSearch;
 
   /// Acciones de la cabecera (p. ej. el menú para limpiar).
   final Widget? trailing;
@@ -63,62 +64,84 @@ class KitchenZonesGrid extends StatelessWidget {
       };
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      headerOnly(context),
+      const SizedBox(height: AppSpacing.sm),
+      bodyOnly(context),
+    ],
+  );
+
+  /// Título "Mi cocina", cuántas cosas hay y los botones.
+  Widget headerOnly(BuildContext context) {
     final total = zones.fold<int>(0, (s, z) => s + z.count);
+    return Row(
+      children: [
+        Expanded(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Flexible(
+                child: Text(
+                  context.l.kzMyKitchen,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.headline,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Text(
+                context.l.zoneItemCount(total),
+                style: AppTextStyles.labelMuted,
+              ),
+            ],
+          ),
+        ),
+        if (onSearch != null)
+          IconButton(
+            tooltip: context.l.panSearchHint,
+            visualDensity: VisualDensity.compact,
+            icon: Icon(Icons.search_rounded, color: AppColors.ink),
+            onPressed: onSearch,
+          ),
+        if (onAdd != null)
+          IconButton(
+            tooltip: context.l.panAddTooltip,
+            visualDensity: VisualDensity.compact,
+            icon: Icon(Icons.add_rounded, color: AppColors.ink),
+            onPressed: onAdd,
+          ),
+        ?trailing,
+      ],
+    );
+  }
+
+  /// Las zonas, de dos en dos.
+  Widget bodyOnly(BuildContext context) {
+    const cols = 2;
     final rows = <List<ZoneSummary>>[
-      for (var i = 0; i < zones.length; i += 3) zones.skip(i).take(3).toList(),
+      for (var i = 0; i < zones.length; i += cols)
+        zones.skip(i).take(cols).toList(),
     ];
+    const gap = AppSpacing.md;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  Flexible(
-                    child: Text(
-                      context.l.kzMyKitchen,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.display,
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    context.l.zoneItemCount(total),
-                    style: TextStyle(color: AppColors.inkMuted),
-                  ),
-                ],
-              ),
-            ),
-            if (onAdd != null)
-              IconButton(
-                tooltip: context.l.panAddTooltip,
-                visualDensity: VisualDensity.compact,
-                icon: Icon(Icons.add_rounded, color: AppColors.ink),
-                onPressed: onAdd,
-              ),
-            ?trailing,
-          ],
-        ),
-        const SizedBox(height: AppSpacing.md),
         for (var r = 0; r < rows.length; r++) ...[
-          if (r > 0) const SizedBox(height: AppSpacing.sm),
+          if (r > 0) const SizedBox(height: gap),
           Row(
             children: [
-              for (var c = 0; c < 3; c++) ...[
-                if (c > 0) const SizedBox(width: AppSpacing.sm),
+              for (var c = 0; c < cols; c++) ...[
+                if (c > 0) const SizedBox(width: gap),
                 Expanded(
-                  child: c < rows[r].length
-                      ? _ZoneTile(
+                  child: c >= rows[r].length
+                      ? const SizedBox.shrink()
+                      : _ZoneCard(
                           summary: rows[r][c],
-                          selected: selected == rows[r][c].zone,
                           onTap: () => onSelect(rows[r][c].zone),
-                        )
-                      : const SizedBox.shrink(),
+                        ),
                 ),
               ],
             ],
@@ -129,126 +152,132 @@ class KitchenZonesGrid extends StatelessWidget {
   }
 }
 
-class _ZoneTile extends StatelessWidget {
-  const _ZoneTile({
-    required this.summary,
-    required this.selected,
-    required this.onTap,
-  });
+/// Dibujo de la zona; si falta el archivo, su icono.
+class _ZoneArt extends StatelessWidget {
+  const _ZoneArt(this.zone, {required this.size});
+
+  final KitchenZone zone;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = KitchenZonesGrid.styleOf(zone);
+    return Image.asset(
+      zone.assetPath,
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      cacheWidth: (size * 3).round(),
+      errorBuilder: (_, _, _) => Icon(s.icon, size: size * 0.75, color: s.fg),
+    );
+  }
+}
+
+/// Línea de estado de una zona: lo caducado manda sobre lo que caduca pronto.
+(String, Color)? _zoneAlert(BuildContext context, ZoneSummary z) {
+  if (z.expired > 0) {
+    return (context.l.kzExpiredCount(z.expired), AppColors.expired);
+  }
+  if (z.soon > 0) return (context.l.kzSoonCount(z.soon), AppColors.soon);
+  return null;
+}
+
+String _semanticLabel(BuildContext context, ZoneSummary z) {
+  final alert = _zoneAlert(context, z);
+  return '${context.l.kitchenZone(z.zone.name)}: '
+      '${context.l.zoneItemCount(z.count)}'
+      '${alert == null ? '' : ', ${alert.$1}'}';
+}
+
+/// Ficha grande: fondo del color de la zona, nombre en serif arriba y el
+/// dibujo grande abajo a la derecha, asomando por la esquina.
+class _ZoneCard extends StatelessWidget {
+  const _ZoneCard({required this.summary, required this.onTap});
 
   final ZoneSummary summary;
-  final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final z = summary;
     final s = KitchenZonesGrid.styleOf(z.zone);
-    final label = context.l.kitchenZone(z.zone.name);
-    final count = z.count;
-    // Un punto avisa de lo caducado (rojo) o de lo que caduca pronto (ámbar).
-    final alert = z.expired > 0
-        ? AppColors.expired
-        : z.soon > 0
-        ? AppColors.soon
-        : null;
-    final empty = count == 0 && !selected;
+    final alert = _zoneAlert(context, z);
     return Semantics(
       button: true,
-      selected: selected,
-      label: '$label: ${context.l.zoneItemCount(count)}',
+      label: _semanticLabel(context, z),
       excludeSemantics: true,
       child: PressScale(
         onTap: onTap,
         pressedScale: 0.97,
-        child: AnimatedOpacity(
-          duration: AppMotion.effectiveDuration(
-            AppMotion.fast,
-            reduceMotion: AppMotion.reduceMotionOf(context),
+        child: Container(
+          height: 150,
+          decoration: BoxDecoration(
+            color: s.bg,
+            borderRadius: BorderRadius.circular(24),
           ),
-          opacity: empty ? 0.65 : 1,
-          child: AnimatedContainer(
-            duration: AppMotion.effectiveDuration(
-              AppMotion.fast,
-              reduceMotion: AppMotion.reduceMotionOf(context),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
-            decoration: BoxDecoration(
-              color: selected
-                  ? s.bg
-                  : count > 0
-                  ? s.bg.withValues(alpha: 0.32)
-                  : AppColors.card,
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              border: selected
-                  ? Border.all(color: s.fg, width: 1.5)
-                  : Border.all(
-                      color: count > 0
-                          ? s.fg.withValues(alpha: 0.16)
-                          : AppColors.cardEdge,
-                      width: 1,
-                    ),
-              boxShadow: selected ? AppElevation.level1 : AppElevation.level0,
-            ),
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Image.asset(
-                        z.zone.assetPath,
-                        width: 46,
-                        height: 46,
-                        fit: BoxFit.contain,
-                        cacheWidth: 138,
-                        errorBuilder: (_, _, _) =>
-                            Icon(s.icon, size: 36, color: s.fg),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        label,
+          clipBehavior: Clip.antiAlias,
+          child: Stack(
+            children: [
+              Positioned(
+                right: -6,
+                bottom: -8,
+                child: _ZoneArt(z.zone, size: 104),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 12, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        context.l.kitchenZone(z.zone.name),
                         maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: selected
-                              ? FontWeight.w800
-                              : FontWeight.w700,
-                          color: AppColors.ink,
+                        style: AppTextStyles.headline.copyWith(fontSize: 21),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      z.count == 0
+                          ? context.l.kzEmpty
+                          : context.l.zoneItemCount(z.count),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.numeric(
+                        TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.ink.withValues(alpha: 0.72),
                         ),
                       ),
-                      const SizedBox(height: 1),
-                      Text(
-                        '$count',
-                        style: AppTextStyles.numeric(
-                          TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.inkMuted,
+                    ),
+                    const Spacer(),
+                    if (alert != null)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: alert.$2,
+                          borderRadius: AppRadius.pillRadius,
+                        ),
+                        child: Text(
+                          alert.$1,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                  ],
                 ),
-                if (alert != null)
-                  Positioned(
-                    top: 0,
-                    right: 2,
-                    child: Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: alert,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

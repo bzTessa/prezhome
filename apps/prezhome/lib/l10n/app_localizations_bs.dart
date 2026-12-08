@@ -4281,6 +4281,28 @@ class AppLocalizationsBs extends AppLocalizations {
   String get kzMyKitchen => 'Moja kuhinja';
 
   @override
+  String kzSoonCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uskoro ističe',
+      one: '1 uskoro ističe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kzExpiredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count isteklo',
+      one: '1 isteklo',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get kzEmpty => 'Prazno';
 
   @override

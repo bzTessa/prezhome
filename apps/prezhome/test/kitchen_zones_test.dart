@@ -92,7 +92,6 @@ void main() {
             body: SingleChildScrollView(
               child: KitchenZonesGrid(
                 zones: summarizeZones(items),
-                selected: null,
                 onSelect: (z) => picked = z,
               ),
             ),
@@ -226,7 +225,6 @@ void main() {
               width: 320,
               child: KitchenZonesGrid(
                 zones: summarizeZones(items),
-                selected: null,
                 onAdd: () {},
                 onSelect: (z) => picked = z,
               ),

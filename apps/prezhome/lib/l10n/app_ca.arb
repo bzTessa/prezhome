@@ -1116,6 +1116,8 @@
   "aiSaveChanges": "Desa els canvis",
   "aiSaveNew": "Desa a l’inventari",
   "kzMyKitchen": "La meva cuina",
+  "kzSoonCount": "{count, plural, =1{1 caduca aviat} other{{count} caduquen aviat}}",
+  "kzExpiredCount": "{count, plural, =1{1 caducat} other{{count} caducats}}",
   "kzEmpty": "Buida",
   "kzAllGood": "Al dia",
   "phStore": "Tria producte del súper",
