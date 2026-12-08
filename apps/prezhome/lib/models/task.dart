@@ -27,6 +27,14 @@ class HomeTask {
   final String? completedBy;
   final DateTime? completedAt;
 
+  /// Dónde se hace: kitchen, bathroom, bedroom, living, laundry, outside o
+  /// 'all' (toda la casa). Null = se deduce del nombre (ver task_zones.dart).
+  final String? zone;
+
+  /// Pasos del repaso de una habitación ("Paso: detalle"). Con pasos, la
+  /// tarea se hace paso a paso.
+  final List<String> steps;
+
   HomeTask({
     required this.id,
     required this.homeId,
@@ -47,7 +55,11 @@ class HomeTask {
     this.isDone = false,
     this.completedBy,
     this.completedAt,
+    this.zone,
+    this.steps = const [],
   });
+
+  bool get isRepaso => steps.isNotEmpty;
 
   factory HomeTask.fromMap(Map<String, dynamic> map) {
     final rawWeekdays = map['weekdays'];
@@ -83,6 +95,10 @@ class HomeTask {
       completedAt: map['completed_at'] != null
           ? DateTime.tryParse(map['completed_at'])
           : null,
+      zone: map['zone'] as String?,
+      steps: map['steps'] is List
+          ? [for (final s in map['steps'] as List) s.toString()]
+          : const [],
     );
   }
 
@@ -109,6 +125,9 @@ class HomeTask {
           .split('T')
           .first,
       'due_time': dueTime, // "HH:mm" o null
+      // Solo si hay algo: crear tareas no depende de las columnas (0124).
+      if (zone != null) 'zone': zone,
+      if (steps.isNotEmpty) 'steps': steps,
       'created_by': createdBy,
     };
   }

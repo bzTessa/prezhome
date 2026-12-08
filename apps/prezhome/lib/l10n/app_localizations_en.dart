@@ -5742,6 +5742,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'mattress': 'Flip the mattress',
       'curtains': 'Wash the curtains',
       'boiler': 'Boiler service',
+      'smoke': 'Test the smoke alarm',
+      'radiators': 'Bleed the radiators',
+      'heater': 'Check the water heater',
       'other': 'Car inspection',
     });
     return '$_temp0';
@@ -9779,4 +9782,238 @@ class AppLocalizationsEn extends AppLocalizations {
   String ptWorking(String name) {
     return 'Preparing the «$name» week… it can take up to a minute.';
   }
+
+  @override
+  String roomName(String zone) {
+    String _temp0 = intl.Intl.selectLogic(zone, {
+      'kitchen': 'Kitchen',
+      'bathroom': 'Bathroom',
+      'bedroom': 'Bedroom',
+      'living': 'Living room',
+      'laundry': 'Laundry',
+      'outside': 'Outside',
+      'other': 'Whole home',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get roomSection => 'By room';
+
+  @override
+  String get roomOther => 'Another room';
+
+  @override
+  String get roomPick => 'Which room?';
+
+  @override
+  String roomDueToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count for today',
+      one: '1 for today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roomDoneOf(int done, int total) {
+    return '$done of $total today';
+  }
+
+  @override
+  String get roomUpToDate => 'All done';
+
+  @override
+  String roomOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overdue',
+      one: '1 overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roomTasks => 'Tasks';
+
+  @override
+  String get roomNoTasks => 'No tasks here yet.';
+
+  @override
+  String get roomNewTask => 'New task here';
+
+  @override
+  String repasoTitle(String zone) {
+    String _temp0 = intl.Intl.selectLogic(zone, {
+      'kitchen': 'Kitchen reset',
+      'bathroom': 'Bathroom reset',
+      'bedroom': 'Bedroom reset',
+      'living': 'Living room reset',
+      'laundry': 'Laundry reset',
+      'outside': 'Outside reset',
+      'other': 'Home reset',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String repasoSteps(String zone) {
+    String _temp0 = intl.Intl.selectLogic(zone, {
+      'kitchen':
+          'Clear the counter: dishes in the dishwasher, things put away|Wipe the hob|Wipe the counter and table|Empty and dry the sink|Take out the trash if full|Sweep the floor',
+      'bathroom':
+          'Open the window|Tidy up: towels hung, clothes in the basket|Sink and tap|Mirror|Toilet|Shower or bath: squeegee|Sweep and mop the floor',
+      'bedroom':
+          'Open curtains and air the room|Make the bed|Nightstands: glasses to the kitchen, papers in the bin, surface wiped|Clothes away: dirty ones in the basket|Dresser: clear and wipe|Dust',
+      'living':
+          'Open the window|Tidy up: things put away|Cushions and throws in place|Table: clear and wipe|Dust|Vacuum',
+      'laundry':
+          'Start or hang the laundry|Fold and put away dry clothes|Clean the dryer filter|Tidy the products',
+      'outside': 'Tidy up|Water the plants|Wipe the table and chairs|Sweep',
+      'other': 'Open the windows|Tidy up|Dust|Vacuum',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String repasoInfo(int steps, int minutes) {
+    return '$steps steps · about $minutes min';
+  }
+
+  @override
+  String get repasoStart => 'Start reset';
+
+  @override
+  String get repasoAdd => 'Add reset';
+
+  @override
+  String get repasoAddHint =>
+      'A short list to get it back in order in a few minutes. You can change the steps.';
+
+  @override
+  String repasoAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Reset $days days ago',
+      one: 'Reset done yesterday',
+      zero: 'Reset done today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repasoNever => 'Not reset yet';
+
+  @override
+  String repasoLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count left',
+      one: '1 left',
+      zero: 'All done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repasoFinish => 'Finish reset';
+
+  @override
+  String get repasoFinishEarly => 'Finish anyway';
+
+  @override
+  String get tskWhere => 'Where?';
+
+  @override
+  String get tskSteps => 'Reset steps';
+
+  @override
+  String get tskStepsHint =>
+      'One per line. \"Nightstand: glasses to the kitchen\" adds detail.';
+
+  @override
+  String tskStepsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hiDocuments => 'Documents';
+
+  @override
+  String get hiFieldDocument => 'Document';
+
+  @override
+  String get hiFieldLocation => 'Where the original is';
+
+  @override
+  String get hiFieldBackup => 'Where the copy is';
+
+  @override
+  String get hiFieldExpiry => 'Expiry date';
+
+  @override
+  String hiExpires(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String hiExpired(String date) {
+    return 'Expired $date';
+  }
+
+  @override
+  String hiCopyAt(String where) {
+    return 'Copy: $where';
+  }
+
+  @override
+  String hiDocGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'identity': 'Identity',
+      'health': 'Health',
+      'money': 'Money and insurance',
+      'home': 'Home and car',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String hiDocPreset(String doc) {
+    String _temp0 = intl.Intl.selectLogic(doc, {
+      'dni': 'ID card',
+      'passport': 'Passport',
+      'license': 'Driving licence',
+      'health': 'Health card',
+      'family': 'Family book',
+      'deeds': 'House deeds',
+      'car': 'Car registration',
+      'other': 'Document',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String docDueText(String title) {
+    return '$title expires';
+  }
+
+  @override
+  String remDoc(String title, String date) {
+    return '$title expires on $date';
+  }
+
+  @override
+  String get remDocBody => 'Book the renewal in good time.';
 }

@@ -232,4 +232,22 @@ void main() {
     expect(e.toMap()['on_date'], '2026-12-12');
     expect(e.daysToGo(DateTime(2026, 12, 10, 18)), 2);
   });
+
+  test('un papel sale 60 días antes de caducar y hasta 30 después', () {
+    final day = DateTime(2026, 12, 8);
+    final due = houseDue(
+      pets: const [],
+      care: const [],
+      bills: const [],
+      today: day,
+      documents: [
+        (title: 'DNI', until: DateTime(2027, 1, 20)),
+        (title: 'Pasaporte', until: DateTime(2027, 6, 1)),
+        (title: 'Carnet', until: DateTime(2026, 10, 1)),
+        (title: 'Tarjeta', until: DateTime(2026, 11, 20)),
+      ],
+    );
+    expect(due.map((d) => d.title), ['Tarjeta', 'DNI']);
+    expect(due.every((d) => d.kind == 'document'), isTrue);
+  });
 }

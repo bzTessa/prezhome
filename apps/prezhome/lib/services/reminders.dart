@@ -448,6 +448,16 @@ class Reminders {
         away = t;
       }
     }
+    // Papeles: 60 días antes de caducar, para pedir cita con tiempo.
+    for (final doc in await svc.documents(homeId)) {
+      final d = doc.until;
+      out.add((
+        at: at(d.subtract(const Duration(days: 60))),
+        title: appL10n.remDoc(doc.title, '${d.day}/${d.month}/${d.year}'),
+        body: appL10n.remDocBody,
+        kind: 'house',
+      ));
+    }
     final until = today.add(const Duration(days: _days));
     return [
       for (final r in out)

@@ -21,6 +21,9 @@ class HomeInfoItem {
     this.detail,
     this.phone,
     this.validUntil,
+    this.location,
+    this.backup,
+    this.docGroup,
   });
 
   final String? id;
@@ -32,10 +35,18 @@ class HomeInfoItem {
   final String? detail;
   final String? phone;
 
-  /// Fin de la garantía (electrodomésticos).
+  /// Fin de la garantía (electrodomésticos) o caducidad (papeles).
   final DateTime? validUntil;
 
-  static const kinds = ['wifi', 'contact', 'appliance', 'note'];
+  /// Papeles: dónde está el original y dónde la copia.
+  final String? location;
+  final String? backup;
+
+  /// Papeles: identity, health, money o home.
+  final String? docGroup;
+
+  static const kinds = ['wifi', 'contact', 'document', 'appliance', 'note'];
+  static const docGroups = ['identity', 'health', 'money', 'home'];
 
   factory HomeInfoItem.fromMap(Map<String, dynamic> m) => HomeInfoItem(
     id: m['id'] as String?,
@@ -47,6 +58,9 @@ class HomeInfoItem {
     validUntil: m['valid_until'] == null
         ? null
         : DateTime.tryParse(m['valid_until'] as String),
+    location: m['location'] as String?,
+    backup: m['backup'] as String?,
+    docGroup: m['doc_group'] as String?,
   );
 
   Map<String, dynamic> toMap() => {
@@ -56,6 +70,12 @@ class HomeInfoItem {
     'detail': _blank(detail),
     'phone': _blank(phone),
     'valid_until': validUntil?.toIso8601String().split('T').first,
+    // Solo los papeles usan estas columnas (0124).
+    if (kind == 'document') ...{
+      'location': _blank(location),
+      'backup': _blank(backup),
+      'doc_group': docGroup,
+    },
   };
 
   static String? _blank(String? s) =>
@@ -64,14 +84,28 @@ class HomeInfoItem {
 
 /// Estado de una garantía: null sin fecha, 'expired', 'soon' (60 días o
 /// menos) u 'ok'.
-String? warrantyState(DateTime? until, DateTime today) {
+String? warrantyState(DateTime? until, DateTime today, {int soonDays = 60}) {
   if (until == null) return null;
   final d = DateTime(until.year, until.month, until.day);
   final t = DateTime(today.year, today.month, today.day);
   if (d.isBefore(t)) return 'expired';
-  if (d.difference(t).inDays <= 60) return 'soon';
+  if (d.difference(t).inDays <= soonDays) return 'soon';
   return 'ok';
 }
+
+/// Un papel avisa 90 días antes de caducar: pasaportes y DNI piden cita.
+const docSoonDays = 90;
+
+/// Papeles típicos para añadir con un toque, con su grupo.
+const docPresets = <(String, String)>[
+  ('dni', 'identity'),
+  ('passport', 'identity'),
+  ('license', 'identity'),
+  ('family', 'identity'),
+  ('health', 'health'),
+  ('deeds', 'home'),
+  ('car', 'home'),
+];
 
 /// Texto para pasar el wifi a una visita.
 String wifiShareText(HomeInfoItem w, String networkLabel, String keyLabel) => [
@@ -94,6 +128,8 @@ String homeInfoIllustration(String kind) => switch (kind) {
   'wifi' => 'assets/images/casa_wifi.png',
   'contact' => 'assets/images/casa_contactos.png',
   'appliance' => 'assets/images/casa_electrodomesticos.png',
+  // Hasta que llegue su dibujo (casa_papeles), el de las notas.
+  'document' => 'assets/images/casa_notas.png',
   _ => 'assets/images/casa_notas.png',
 };
 
@@ -146,7 +182,12 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
     );
   }
 
-  Future<void> _edit({HomeInfoItem? item, String? kind, String? title}) async {
+  Future<void> _edit({
+    HomeInfoItem? item,
+    String? kind,
+    String? title,
+    String? group,
+  }) async {
     final r = await showModalBottomSheet<HomeInfoItem>(
       context: context,
       isScrollControlled: true,
@@ -156,6 +197,7 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
         item: item,
         kind: item?.kind ?? kind ?? 'note',
         title: title,
+        group: group,
       ),
     );
     if (r == null) return;
@@ -284,6 +326,7 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
     'wifi' => context.l.hiWifi,
     'contact' => context.l.hiContacts,
     'appliance' => context.l.hiAppliances,
+    'document' => context.l.hiDocuments,
     _ => context.l.hiNotes,
   };
 
@@ -291,6 +334,7 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
     'wifi' => AppColors.frostBg,
     'contact' => AppColors.terracottaBg,
     'appliance' => AppColors.sageBg,
+    'document' => AppColors.lilacBg,
     _ => AppColors.peachBg,
   };
 
@@ -399,11 +443,13 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
           const SizedBox(height: 10),
           Row(
             children: [
-              tile('appliance'),
+              tile('document'),
               const SizedBox(width: 10),
-              tile('note'),
+              tile('appliance'),
             ],
           ),
+          const SizedBox(height: 10),
+          Row(children: [tile('note')]),
         ],
       ),
     );
@@ -422,8 +468,17 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
       context.l.hiSugFridge,
       context.l.hiSugBoiler,
     ],
+    'document' => [for (final (k, _) in docPresets) context.l.hiDocPreset(k)],
     _ => [context.l.hiSugBins],
   };
+
+  /// Grupo del papel sugerido [title].
+  String? _presetGroup(String title) {
+    for (final (k, g) in docPresets) {
+      if (context.l.hiDocPreset(k) == title) return g;
+    }
+    return null;
+  }
 
   Widget _section(String kind) {
     final items = [
@@ -475,18 +530,10 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
               ],
             ),
           ),
-          if (items.isNotEmpty)
-            DecoratedBox(
-              decoration: AppTheme.surfaceDecoration(radius: 18),
-              child: Column(
-                children: [
-                  for (var i = 0; i < items.length; i++) ...[
-                    if (i > 0) const Divider(height: 1, indent: 16),
-                    _row(items[i]),
-                  ],
-                ],
-              ),
-            ),
+          if (kind == 'document')
+            ..._docGroups(items)
+          else if (items.isNotEmpty)
+            _card(items),
           if (sugg.isNotEmpty) ...[
             if (items.isNotEmpty) const SizedBox(height: 8),
             Wrap(
@@ -497,7 +544,11 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
                   ActionChip(
                     avatar: const Icon(Icons.add_rounded, size: 18),
                     label: Text(s),
-                    onPressed: () => _edit(kind: kind, title: s),
+                    onPressed: () => _edit(
+                      kind: kind,
+                      title: s,
+                      group: kind == 'document' ? _presetGroup(s) : null,
+                    ),
                   ),
               ],
             ),
@@ -507,11 +558,55 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
     );
   }
 
+  /// Papeles por grupo (identidad, salud...), cada grupo en su tarjeta.
+  List<Widget> _docGroups(List<HomeInfoItem> items) => [
+    for (final g in [...HomeInfoItem.docGroups, null])
+      if (items.any((i) => i.docGroup == g)) ...[
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 8, 0, 6),
+          child: Text(
+            context.l.hiDocGroup(g ?? 'other'),
+            style: AppTextStyles.labelMuted.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        _card([
+          for (final i in items)
+            if (i.docGroup == g) i,
+        ]),
+      ],
+  ];
+
+  Widget _card(List<HomeInfoItem> items) => DecoratedBox(
+    decoration: AppTheme.surfaceDecoration(radius: 18),
+    child: Column(
+      children: [
+        for (var i = 0; i < items.length; i++) ...[
+          if (i > 0) const Divider(height: 1, indent: 16),
+          _row(items[i]),
+        ],
+      ],
+    ),
+  );
+
   Widget _row(HomeInfoItem item) {
     final l = context.l;
     final locale = Localizations.localeOf(context).toString();
-    final w = warrantyState(item.validUntil, DateTime.now());
+    final doc = item.kind == 'document';
+    final w = warrantyState(
+      item.validUntil,
+      DateTime.now(),
+      soonDays: doc ? docSoonDays : 60,
+    );
+    final date = item.validUntil == null
+        ? ''
+        : DateFormat.yMMMd(locale).format(item.validUntil!);
     final lines = <Widget>[
+      if (doc && (item.location ?? '').isNotEmpty)
+        Text(item.location!, style: AppTextStyles.labelMuted),
+      if (doc && (item.backup ?? '').isNotEmpty)
+        Text(l.hiCopyAt(item.backup!), style: AppTextStyles.labelMuted),
       if ((item.detail ?? '').isNotEmpty)
         Text(
           item.kind == 'wifi' ? '${l.hiWifiKey}: ${item.detail}' : item.detail!,
@@ -523,13 +618,11 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
         Text(item.phone!, style: AppTextStyles.labelMuted),
       if (w != null)
         Text(
-          w == 'expired'
-              ? l.hiWarrantyExpired(
-                  DateFormat.yMMMd(locale).format(item.validUntil!),
-                )
-              : l.hiWarrantyUntil(
-                  DateFormat.yMMMd(locale).format(item.validUntil!),
-                ),
+          doc
+              ? (w == 'expired' ? l.hiExpired(date) : l.hiExpires(date))
+              : w == 'expired'
+              ? l.hiWarrantyExpired(date)
+              : l.hiWarrantyUntil(date),
           style: AppTextStyles.labelMuted.copyWith(
             color: w == 'ok' ? null : AppColors.expired,
             fontWeight: w == 'ok' ? null : FontWeight.w700,
@@ -600,12 +693,14 @@ class _EditSheet extends StatefulWidget {
     required this.kind,
     this.item,
     this.title,
+    this.group,
   });
 
   final String homeId;
   final String kind;
   final HomeInfoItem? item;
   final String? title;
+  final String? group;
 
   @override
   State<_EditSheet> createState() => _EditSheetState();
@@ -618,12 +713,19 @@ class _EditSheetState extends State<_EditSheet> {
   late final _detail = TextEditingController(text: widget.item?.detail ?? '');
   late final _phone = TextEditingController(text: widget.item?.phone ?? '');
   late DateTime? _until = widget.item?.validUntil;
+  late final _location = TextEditingController(
+    text: widget.item?.location ?? '',
+  );
+  late final _backup = TextEditingController(text: widget.item?.backup ?? '');
+  late String? _group = widget.item?.docGroup ?? widget.group;
 
   @override
   void dispose() {
     _title.dispose();
     _detail.dispose();
     _phone.dispose();
+    _location.dispose();
+    _backup.dispose();
     super.dispose();
   }
 
@@ -648,7 +750,12 @@ class _EditSheetState extends State<_EditSheet> {
         title: _title.text,
         detail: _detail.text,
         phone: widget.kind == 'contact' ? _phone.text : null,
-        validUntil: widget.kind == 'appliance' ? _until : null,
+        validUntil: widget.kind == 'appliance' || widget.kind == 'document'
+            ? _until
+            : null,
+        location: _location.text,
+        backup: _backup.text,
+        docGroup: _group,
       ),
     );
   }
@@ -683,10 +790,48 @@ class _EditSheetState extends State<_EditSheet> {
                 'wifi' => l.hiWifiNetwork,
                 'contact' => l.hiFieldWho,
                 'appliance' => l.hiFieldAppliance,
+                'document' => l.hiFieldDocument,
                 _ => l.hiFieldTitle,
               },
             ),
           ),
+          if (widget.kind == 'document') ...[
+            const SizedBox(height: 12),
+            TextField(
+              controller: _location,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(labelText: l.hiFieldLocation),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _backup,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(labelText: l.hiFieldBackup),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final g in HomeInfoItem.docGroups)
+                  ChoiceChip(
+                    label: Text(l.hiDocGroup(g)),
+                    selected: _group == g,
+                    onSelected: (_) => setState(() => _group = g),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            OutlinedButton.icon(
+              onPressed: _pickDate,
+              icon: const Icon(Icons.event_outlined),
+              label: Text(
+                _until == null
+                    ? l.hiFieldExpiry
+                    : l.hiExpires(DateFormat.yMMMd(locale).format(_until!)),
+              ),
+            ),
+          ],
           const SizedBox(height: 12),
           TextField(
             controller: _detail,
