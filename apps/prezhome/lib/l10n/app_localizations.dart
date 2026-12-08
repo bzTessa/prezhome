@@ -13416,7 +13416,7 @@ abstract class AppLocalizations {
   /// No description provided for @medCountSoon.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =1{1 caduca este mes} other{{count} caducan este mes}}'**
+  /// **'{count, plural, =1{1 caduca pronto} other{{count} caducan pronto}}'**
   String medCountSoon(int count);
 
   /// No description provided for @medCountLow.

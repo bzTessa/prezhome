@@ -8993,8 +8993,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count caducan este mes',
-      one: '1 caduca este mes',
+      other: '$count caducan pronto',
+      one: '1 caduca pronto',
     );
     return '$_temp0';
   }

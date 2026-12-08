@@ -37,17 +37,21 @@ typedef _Person = ({String id, String name, bool account});
 /// quién son. Avisos de toma privados (solo los ve quien los pone). No da
 /// consejos médicos.
 class MedicineCabinetScreen extends StatefulWidget {
-  const MedicineCabinetScreen({super.key, required this.homeId});
+  const MedicineCabinetScreen({super.key, required this.homeId, this.service});
 
   final String homeId;
+
+  /// Para pruebas y capturas sin red.
+  @visibleForTesting
+  final Medicines? service;
 
   @override
   State<MedicineCabinetScreen> createState() => _MedicineCabinetScreenState();
 }
 
 class _MedicineCabinetScreenState extends State<MedicineCabinetScreen> {
-  final _client = Supabase.instance.client;
-  late final _svc = Medicines(_client);
+  SupabaseClient get _client => Supabase.instance.client;
+  late final _svc = widget.service ?? Medicines(_client);
   List<Medicine> _meds = const [];
   List<MedReminder> _reminders = const [];
   List<_Person> _people = const [];
@@ -411,26 +415,22 @@ class _MedicineCabinetScreenState extends State<MedicineCabinetScreen> {
                   _Header(summary: s),
                   if (showFilter) ...[
                     const SizedBox(height: 12),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          for (final (id, label) in <(String?, String)>[
-                            (null, l.medAll),
-                            if (whoIds.contains(null)) ('', l.medForAll),
-                            for (final p in _people)
-                              if (whoIds.contains(p.id)) (p.id, p.name),
-                          ])
-                            Padding(
-                              padding: const EdgeInsets.only(right: 8),
-                              child: ChoiceChip(
-                                label: Text(label),
-                                selected: _who == id,
-                                onSelected: (_) => setState(() => _who = id),
-                              ),
-                            ),
-                        ],
-                      ),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final (id, label) in <(String?, String)>[
+                          (null, l.medAll),
+                          if (whoIds.contains(null)) ('', l.medForAll),
+                          for (final p in _people)
+                            if (whoIds.contains(p.id)) (p.id, p.name),
+                        ])
+                          ChoiceChip(
+                            label: Text(label),
+                            selected: _who == id,
+                            onSelected: (_) => setState(() => _who = id),
+                          ),
+                      ],
                     ),
                   ],
                   const SizedBox(height: 12),
@@ -751,7 +751,7 @@ class _MonthPickerState extends State<_MonthPicker> {
   Widget build(BuildContext context) {
     final l = context.l;
     final locale = Localizations.localeOf(context).toString();
-    final years = [for (var y = _now.year - 2; y <= _now.year + 6; y++) y];
+    final years = [for (var y = _now.year - 1; y <= _now.year + 5; y++) y];
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
       child: Column(

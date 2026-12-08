@@ -8963,8 +8963,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count expire this month',
-      one: '1 expires this month',
+      other: '$count expire soon',
+      one: '1 expires soon',
     );
     return '$_temp0';
   }

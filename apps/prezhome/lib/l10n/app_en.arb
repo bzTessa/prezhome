@@ -2216,7 +2216,7 @@
   "medNoAdvice": "The app gives no medical advice. Follow what your doctor or pharmacist tells you.",
   "medCount": "{count, plural, =1{1 medicine} other{{count} medicines}}",
   "medCountExpired": "{count, plural, =1{1 expired} other{{count} expired}}",
-  "medCountSoon": "{count, plural, =1{1 expires this month} other{{count} expire this month}}",
+  "medCountSoon": "{count, plural, =1{1 expires soon} other{{count} expire soon}}",
   "medCountLow": "{count, plural, =1{1 running low} other{{count} running low}}",
   "medAllGood": "All in date",
   "medName": "Name",

@@ -44,10 +44,14 @@ class _CabinetZoneRowState extends State<CabinetZoneRow> {
     try {
       final id = await widget.homeId();
       _home = id;
-      await HomeExtras(_client).load(id);
+      // Con lo último que se supo, mientras llega lo del servidor.
       if (mounted) setState(() {});
-      await _refresh();
-    } catch (_) {}
+      await HomeExtras(_client).load(id);
+    } catch (_) {
+      // Sin red: lo último que se supo de los apartados.
+    }
+    if (mounted) setState(() {});
+    await _refresh();
   }
 
   void _onExtras() {

@@ -5468,7 +5468,7 @@
   "@medCount": {"placeholders": {"count": {"type": "int"}}},
   "medCountExpired": "{count, plural, =1{1 caducado} other{{count} caducados}}",
   "@medCountExpired": {"placeholders": {"count": {"type": "int"}}},
-  "medCountSoon": "{count, plural, =1{1 caduca este mes} other{{count} caducan este mes}}",
+  "medCountSoon": "{count, plural, =1{1 caduca pronto} other{{count} caducan pronto}}",
   "@medCountSoon": {"placeholders": {"count": {"type": "int"}}},
   "medCountLow": "{count, plural, =1{1 se acaba} other{{count} se acaban}}",
   "@medCountLow": {"placeholders": {"count": {"type": "int"}}},
