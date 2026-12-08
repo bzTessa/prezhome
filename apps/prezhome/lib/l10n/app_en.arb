@@ -2209,5 +2209,6 @@
   "remGuests": "Tomorrow: {title}",
   "remGuestsBody": "{count, plural, =1{For 1. Check the menu, shopping and chores.} other{For {count}. Check the menu, shopping and chores.}}",
   "homeNumbersTitle": "Your numbers",
-  "homeNumbersSub": "Home week, calories and spending"
+  "homeNumbersSub": "Home week, calories and spending",
+  "shopSyncPlan": "Update from plan"
 }

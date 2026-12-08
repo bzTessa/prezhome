@@ -545,9 +545,9 @@ class MainShellState extends State<MainShell> {
     _arrived(index);
   }
 
-  /// Primeros pasos: entrar en Comida o Compra tacha su paso, y la primera
-  /// vez en cada pestaña sale una pista de una frase que se puede cerrar.
-  Future<void> _arrived(int index) async {
+  /// Primeros pasos: entrar en Comida o Compra tacha su paso. Sin avisos
+  /// por pestaña: la ayuda del primer uso es el minitour y Primeros pasos.
+  void _arrived(int index) {
     final id = _tabs[index].id;
     if (id == TabId.comidas) FirstSteps.mark(FirstStep.plan);
     if (id == TabId.compra) {
@@ -557,24 +557,6 @@ class MainShellState extends State<MainShell> {
           : _compraKey.currentState?.currentSubTab ?? 0;
       FirstSteps.mark(sub == 0 ? FirstStep.list : FirstStep.pantry);
     }
-    final l = context.l;
-    final hint = switch (id) {
-      TabId.comidas => l.hintComidas,
-      TabId.compra => l.hintCompra,
-      TabId.tareas => l.hintTareas,
-      _ => null,
-    };
-    if (hint == null || !await FirstSteps.takeHint(id.name)) return;
-    if (!mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(hint),
-          duration: const Duration(seconds: 8),
-          action: SnackBarAction(label: l.hintOk, onPressed: () {}),
-        ),
-      );
   }
 
   /// Atajos públicos para el buscador general.

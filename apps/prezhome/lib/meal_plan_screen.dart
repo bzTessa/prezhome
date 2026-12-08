@@ -37,6 +37,7 @@ import 'services/plan_shopping.dart';
 import 'services/balanced_week.dart';
 import 'services/saved_weeks.dart';
 import 'services/starter_week.dart';
+import 'main_shell.dart';
 import 'shopping_list_screen.dart';
 import 'widgets/food_image.dart';
 import 'widgets/product_search_sheet.dart';
@@ -1152,17 +1153,42 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               ? null
               : SnackBarAction(
                   label: context.l.view,
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => const ShoppingListScreen(),
-                    ),
-                  ),
+                  onPressed: _openShoppingTab,
                 ),
         ),
       );
     } catch (e) {
       debugPrint('MealPlanScreen._fillShoppingFromPlan error: $e');
     }
+  }
+
+  Widget _planChip(IconData icon, String label, VoidCallback onTap) =>
+      ActionChip(
+        avatar: Icon(icon, size: 18, color: AppColors.ink),
+        label: Text(label),
+        labelStyle: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+          color: AppColors.ink,
+        ),
+        backgroundColor: AppColors.card,
+        side: BorderSide(color: AppColors.cardEdge),
+        shape: const StadiumBorder(),
+        onPressed: onTap,
+      );
+
+  /// La lista está en la pestaña Compra: se va allí en vez de abrir otra
+  /// copia encima (al volver atrás no se perdía nadie en dos listas).
+  void _openShoppingTab() {
+    final shell = MainShell.current;
+    if (shell == null) {
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const ShoppingListScreen()));
+      return;
+    }
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    shell.openShopping();
   }
 
   /// Marca una comida como "hoy como fuera" (skip) o la reactiva.
@@ -2575,10 +2601,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               color: AppColors.card,
               onSelected: (v) => switch (v) {
                 'week' => setState(() => _weekView = !_weekView),
-                'month' => _openCalendar(),
                 'save' => _saveWeek(data),
-                'saved' => _openSavedWeeks(data),
-                'ai' => _balancedWeek(data),
                 _ => _openPlanSettings(data),
               },
               itemBuilder: (_) => [
@@ -2598,14 +2621,6 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                     ),
                   ),
                 ),
-                PopupMenuItem(
-                  value: 'month',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.calendar_month_outlined),
-                    title: Text(context.l.planMonthCalendar),
-                  ),
-                ),
                 if (data.entries.any((e) => !e.skipped))
                   PopupMenuItem(
                     value: 'save',
@@ -2615,22 +2630,6 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                       title: Text(context.l.swSaveWeek),
                     ),
                   ),
-                PopupMenuItem(
-                  value: 'ai',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.auto_awesome_rounded),
-                    title: Text(context.l.bwMenu),
-                  ),
-                ),
-                PopupMenuItem(
-                  value: 'saved',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.bookmarks_outlined),
-                    title: Text(context.l.swSavedWeeks),
-                  ),
-                ),
                 PopupMenuItem(
                   value: 'settings',
                   child: ListTile(
@@ -2642,6 +2641,31 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               ],
             ),
           ],
+        ),
+        // Lo bueno del plan, a la vista (antes escondido en el ⋯).
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              _planChip(
+                Icons.auto_awesome_rounded,
+                context.l.bwMenu,
+                () => _balancedWeek(data),
+              ),
+              const SizedBox(width: 8),
+              _planChip(
+                Icons.bookmarks_outlined,
+                context.l.swSavedWeeks,
+                () => _openSavedWeeks(data),
+              ),
+              const SizedBox(width: 8),
+              _planChip(
+                Icons.calendar_month_outlined,
+                context.l.planMonthCalendar,
+                _openCalendar,
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 12),
         if (_weekView) ...[

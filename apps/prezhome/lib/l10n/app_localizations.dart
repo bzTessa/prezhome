@@ -13376,6 +13376,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'La semana de la casa, calorías y gasto'**
   String get homeNumbersSub;
+
+  /// No description provided for @shopSyncPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar con el plan'**
+  String get shopSyncPlan;
 }
 
 class _AppLocalizationsDelegate

@@ -8946,4 +8946,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get homeNumbersSub => 'La setmana de casa, calories i despesa';
+
+  @override
+  String get shopSyncPlan => 'Actualitzar amb el pla';
 }

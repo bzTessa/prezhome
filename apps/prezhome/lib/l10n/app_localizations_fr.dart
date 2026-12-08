@@ -8975,4 +8975,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeNumbersSub => 'La semaine de la maison, calories et dépenses';
+
+  @override
+  String get shopSyncPlan => 'Mettre à jour avec le plan';
 }

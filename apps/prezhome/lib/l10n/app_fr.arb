@@ -1924,5 +1924,6 @@
   "onbPetsTitle": "Il y a des animaux à la maison",
   "onbPetsHint": "On te rappelle sa nourriture, le véto et ses soins.",
   "homeNumbersTitle": "Tes chiffres",
-  "homeNumbersSub": "La semaine de la maison, calories et dépenses"
+  "homeNumbersSub": "La semaine de la maison, calories et dépenses",
+  "shopSyncPlan": "Mettre à jour avec le plan"
 }

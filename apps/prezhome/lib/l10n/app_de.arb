@@ -1924,5 +1924,6 @@
   "onbPetsTitle": "Es gibt Haustiere",
   "onbPetsHint": "Wir erinnern dich an Futter, Tierarzt und Pflege.",
   "homeNumbersTitle": "Deine Zahlen",
-  "homeNumbersSub": "Haushaltswoche, Kalorien und Ausgaben"
+  "homeNumbersSub": "Haushaltswoche, Kalorien und Ausgaben",
+  "shopSyncPlan": "Mit dem Plan abgleichen"
 }

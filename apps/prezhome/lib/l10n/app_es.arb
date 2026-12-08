@@ -5454,5 +5454,6 @@
   "@remGuestsBody": {"placeholders": {"count": {"type": "int"}}},
   "homeNumbersTitle": "Tus números",
   "@homeNumbersTitle": {"description": "Hoy: fila plegada con racha, calorías y gasto"},
-  "homeNumbersSub": "La semana de la casa, calorías y gasto"
+  "homeNumbersSub": "La semana de la casa, calorías y gasto",
+  "shopSyncPlan": "Actualizar con el plan"
 }

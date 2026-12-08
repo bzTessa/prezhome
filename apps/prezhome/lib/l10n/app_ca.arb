@@ -1977,5 +1977,6 @@
   "onbPetsTitle": "Hi ha mascotes a casa",
   "onbPetsHint": "Et recordem el menjar, el veterinari i les cures.",
   "homeNumbersTitle": "Els teus números",
-  "homeNumbersSub": "La setmana de casa, calories i despesa"
+  "homeNumbersSub": "La setmana de casa, calories i despesa",
+  "shopSyncPlan": "Actualitzar amb el pla"
 }

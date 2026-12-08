@@ -8849,4 +8849,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get homeNumbersSub => 'Sedmica doma, kalorije i potrošnja';
+
+  @override
+  String get shopSyncPlan => 'Ažuriraj prema planu';
 }
