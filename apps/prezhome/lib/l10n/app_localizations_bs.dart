@@ -34,7 +34,7 @@ class AppLocalizationsBs extends AppLocalizations {
       'comidas': 'Obroci',
       'compra': 'Kupovina',
       'despensa': 'Ostava',
-      'tareas': 'Zadaci',
+      'tareas': 'Dom',
       'other': '',
     });
     return '$_temp0';
@@ -7607,11 +7607,11 @@ class AppLocalizationsBs extends AppLocalizations {
       'Šta imaš, po zonama, i kad ističe, da ne kupuješ dvaput.';
 
   @override
-  String get tourTareasTitle => 'Zadaci';
+  String get tourTareasTitle => 'Dom';
 
   @override
   String get tourTareasBody =>
-      'Podjela kućnih poslova. Oni koji se ponavljaju vraćaju se sami.';
+      'Zadaci i sve o domu: ljubimci, računi, biljke ili auto. Ono što se ponavlja vraća se samo.';
 
   @override
   String get tourMasTitle => 'Dugme +';
@@ -8852,4 +8852,10 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get shopSyncPlan => 'Ažuriraj prema planu';
+
+  @override
+  String get casaAddMore => 'Dodaj još';
+
+  @override
+  String get casaYourHome => 'Tvoj dom';
 }

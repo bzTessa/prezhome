@@ -5,7 +5,7 @@
   "avUseInitial": "Initial",
   "avChange": "Change {name}'s picture",
   "@@locale": "en",
-  "tabLabel": "{tab, select, inicio{Today} comidas{Meals} compra{Shopping} despensa{Pantry} tareas{Chores} other{}}",
+  "tabLabel": "{tab, select, inicio{Today} comidas{Meals} compra{Shopping} despensa{Pantry} tareas{Home} other{}}",
   "country": "Country",
   "countryHint": "Currency, supermarkets and reference prices",
   "continueLabel": "Continue",
@@ -1939,8 +1939,8 @@
   "tourListaBody": "It fills itself from the plan. What you tick goes to the cart and, when you save, to At home.",
   "tourEnCasaTitle": "At home",
   "tourEnCasaBody": "What you have, by zone, and when it expires, so you never buy it twice.",
-  "tourTareasTitle": "Chores",
-  "tourTareasBody": "Who does what at home. Repeating chores come back on their own.",
+  "tourTareasTitle": "Home",
+  "tourTareasBody": "Chores and everything about the home: pets, bills, plants or the car. What repeats comes back on its own.",
   "tourMasTitle": "The + button",
   "tourMasBody": "Jot down anything from any screen: something you are out of, a chore, a receipt or a photo of a dish.",
   "tourCasaTitle": "And more, whenever you like",
@@ -2210,5 +2210,7 @@
   "remGuestsBody": "{count, plural, =1{For 1. Check the menu, shopping and chores.} other{For {count}. Check the menu, shopping and chores.}}",
   "homeNumbersTitle": "Your numbers",
   "homeNumbersSub": "Home week, calories and spending",
-  "shopSyncPlan": "Update from plan"
+  "shopSyncPlan": "Update from plan",
+  "casaAddMore": "Add more",
+  "casaYourHome": "Your home"
 }

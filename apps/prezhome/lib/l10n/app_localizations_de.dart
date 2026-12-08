@@ -34,7 +34,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'comidas': 'Essen',
       'compra': 'Einkauf',
       'despensa': 'Vorrat',
-      'tareas': 'Aufgaben',
+      'tareas': 'Zuhause',
       'other': '',
     });
     return '$_temp0';
@@ -7700,11 +7700,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was du hast, nach Bereichen, und wann es abläuft, damit du nichts doppelt kaufst.';
 
   @override
-  String get tourTareasTitle => 'Aufgaben';
+  String get tourTareasTitle => 'Zuhause';
 
   @override
   String get tourTareasBody =>
-      'Wer was im Haushalt macht. Wiederkehrende Aufgaben kommen von selbst zurück.';
+      'Aufgaben und alles rund ums Zuhause: Haustiere, Rechnungen, Pflanzen oder das Auto. Was sich wiederholt, kommt von selbst zurück.';
 
   @override
   String get tourMasTitle => 'Der +-Knopf';
@@ -8944,4 +8944,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shopSyncPlan => 'Mit dem Plan abgleichen';
+
+  @override
+  String get casaAddMore => 'Mehr hinzufügen';
+
+  @override
+  String get casaYourHome => 'Dein Zuhause';
 }

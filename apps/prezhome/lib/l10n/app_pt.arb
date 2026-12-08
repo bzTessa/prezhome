@@ -5,7 +5,7 @@
   "avUseInitial": "Inicial",
   "avChange": "Mudar o desenho de {name}",
   "@@locale": "pt",
-  "tabLabel": "{tab, select, inicio{Hoje} comidas{Refeições} compra{Compras} despensa{Despensa} tareas{Tarefas} other{}}",
+  "tabLabel": "{tab, select, inicio{Hoje} comidas{Refeições} compra{Compras} despensa{Despensa} tareas{Casa} other{}}",
   "country": "País",
   "countryHint": "Moeda, supermercados e preços de referência",
   "continueLabel": "Continuar",
@@ -1886,8 +1886,8 @@
   "tourListaBody": "Sai sozinha do plano. O que marcas vai para o carrinho e, ao guardar, passa para Em casa.",
   "tourEnCasaTitle": "Em casa",
   "tourEnCasaBody": "O que tens, por zonas, e quando expira, para não comprares duas vezes.",
-  "tourTareasTitle": "Tarefas",
-  "tourTareasBody": "A divisão da casa. As que se repetem voltam sozinhas.",
+  "tourTareasTitle": "Casa",
+  "tourTareasBody": "As tarefas e tudo da casa: animais, faturas, plantas ou o carro. O que se repete volta sozinho.",
   "tourMasTitle": "O botão +",
   "tourMasBody": "Para anotar o que for em qualquer ecrã: algo que falta, uma tarefa, o talão ou a foto de um prato.",
   "tourCasaTitle": "E quando quiseres, mais",
@@ -1925,5 +1925,7 @@
   "onbPetsHint": "Lembramos a comida, o veterinário e os cuidados.",
   "homeNumbersTitle": "Os teus números",
   "homeNumbersSub": "A semana da casa, calorias e gastos",
-  "shopSyncPlan": "Atualizar com o plano"
+  "shopSyncPlan": "Atualizar com o plano",
+  "casaAddMore": "Adicionar mais",
+  "casaYourHome": "A tua casa"
 }

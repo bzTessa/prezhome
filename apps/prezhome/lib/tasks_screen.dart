@@ -26,6 +26,7 @@ import 'widgets/animations/press_scale.dart';
 import 'widgets/animations/staggered_entrance.dart';
 import 'widgets/animations/swipe_action.dart';
 import 'widgets/empty_state.dart';
+import 'widgets/home/casa_section.dart';
 import 'widgets/person_avatar.dart';
 import 'widgets/segmented_pill.dart';
 import 'widgets/skeleton.dart';
@@ -40,8 +41,13 @@ import 'utils/task_share.dart';
 import 'l10n/l10n.dart';
 import 'widgets/hide_fab_on_scroll.dart';
 
+/// La pestaña Casa: arriba lo de la casa (lo que toca de los apartados y
+/// sus fichas) y debajo las tareas del reparto. Sin el módulo de tareas,
+/// solo lo de la casa.
 class TasksScreen extends StatefulWidget {
-  const TasksScreen({super.key});
+  const TasksScreen({super.key, this.tasksEnabled = true});
+
+  final bool tasksEnabled;
 
   @override
   State<TasksScreen> createState() => _TasksScreenState();
@@ -844,13 +850,13 @@ class _TasksScreenState extends State<TasksScreen> {
         // Compra; en el clásico, la barra de siempre.
         appBar: AppColors.warmLight
             ? null
-            : AppBar(title: Text(context.l.tskTitle)),
+            : AppBar(title: Text(context.l.tabLabel('tareas'))),
         body: AppColors.warmLight
             ? SafeArea(
                 bottom: false,
                 child: Column(
                   children: [
-                    WarmTabHeader(title: context.l.tskTitle),
+                    WarmTabHeader(title: context.l.tabLabel('tareas')),
                     Expanded(child: _body()),
                   ],
                 ),
@@ -875,13 +881,26 @@ class _TasksScreenState extends State<TasksScreen> {
         if (data.homeId == null) {
           return Center(child: Text(context.l.planNoHome));
         }
-        if (data.tasks.isEmpty) {
-          return EmptyState(
-            title: context.l.tskEmptyTitle,
-            message: context.l.tskEmptyHint,
-            image: 'assets/images/vacio_tareas.png',
-            actionLabel: context.l.tskNew,
-            onAction: () => _openNew(data),
+        final casa = CasaSection(homeId: data.homeId!);
+        if (!widget.tasksEnabled || data.tasks.isEmpty) {
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.sm,
+              AppSpacing.lg,
+              120,
+            ),
+            children: [
+              casa,
+              if (widget.tasksEnabled)
+                EmptyState(
+                  title: context.l.tskEmptyTitle,
+                  message: context.l.tskEmptyHint,
+                  image: 'assets/images/vacio_tareas.png',
+                  actionLabel: context.l.tskNew,
+                  onAction: () => _openNew(data),
+                ),
+            ],
           );
         }
 
@@ -1138,6 +1157,7 @@ class _TasksScreenState extends State<TasksScreen> {
             120,
           ),
           children: [
+            casa,
             // En el cálido, "Hoy · X de Y hechas" ya dice cómo va el día.
             if (!AppColors.warmLight) ...[
               _TodayHero(

@@ -5,7 +5,7 @@
   "avUseInitial": "Initiale",
   "avChange": "Bild von {name} ändern",
   "@@locale": "de",
-  "tabLabel": "{tab, select, inicio{Heute} comidas{Essen} compra{Einkauf} despensa{Vorrat} tareas{Aufgaben} other{}}",
+  "tabLabel": "{tab, select, inicio{Heute} comidas{Essen} compra{Einkauf} despensa{Vorrat} tareas{Zuhause} other{}}",
   "country": "Land",
   "countryHint": "Währung, Supermärkte und Richtpreise",
   "continueLabel": "Weiter",
@@ -1886,8 +1886,8 @@
   "tourListaBody": "Sie füllt sich aus dem Plan. Abgehaktes kommt in den Wagen und beim Speichern nach Zu Hause.",
   "tourEnCasaTitle": "Zu Hause",
   "tourEnCasaBody": "Was du hast, nach Bereichen, und wann es abläuft, damit du nichts doppelt kaufst.",
-  "tourTareasTitle": "Aufgaben",
-  "tourTareasBody": "Wer was im Haushalt macht. Wiederkehrende Aufgaben kommen von selbst zurück.",
+  "tourTareasTitle": "Zuhause",
+  "tourTareasBody": "Aufgaben und alles rund ums Zuhause: Haustiere, Rechnungen, Pflanzen oder das Auto. Was sich wiederholt, kommt von selbst zurück.",
   "tourMasTitle": "Der +-Knopf",
   "tourMasBody": "Notiere alles von jedem Bildschirm aus: etwas, das fehlt, eine Aufgabe, einen Kassenbon oder ein Foto vom Teller.",
   "tourCasaTitle": "Und mehr, wann du willst",
@@ -1925,5 +1925,7 @@
   "onbPetsHint": "Wir erinnern dich an Futter, Tierarzt und Pflege.",
   "homeNumbersTitle": "Deine Zahlen",
   "homeNumbersSub": "Haushaltswoche, Kalorien und Ausgaben",
-  "shopSyncPlan": "Mit dem Plan abgleichen"
+  "shopSyncPlan": "Mit dem Plan abgleichen",
+  "casaAddMore": "Mehr hinzufügen",
+  "casaYourHome": "Dein Zuhause"
 }

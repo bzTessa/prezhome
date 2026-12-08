@@ -19,7 +19,7 @@
     }
   },
   "@@locale": "es",
-  "tabLabel": "{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Tareas} other{}}",
+  "tabLabel": "{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Casa} other{}}",
   "@tabLabel": {
     "description": "Pestaña de la barra inferior",
     "placeholders": {
@@ -4847,8 +4847,8 @@
   "tourListaBody": "Sale sola del plan. Lo que tachas va al carrito y, al guardar, pasa a En casa.",
   "tourEnCasaTitle": "En casa",
   "tourEnCasaBody": "Lo que tienes por zonas y cuándo caduca, para no comprar dos veces.",
-  "tourTareasTitle": "Tareas",
-  "tourTareasBody": "El reparto de la casa. Las que se repiten vuelven solas.",
+  "tourTareasTitle": "Casa",
+  "tourTareasBody": "Las tareas y todo lo de casa: mascotas, facturas, plantas o el coche. Lo que se repite vuelve solo.",
   "tourMasTitle": "El botón +",
   "tourMasBody": "Para apuntar lo que sea desde cualquier pantalla: algo que falta, una tarea, el ticket del súper o la foto de un plato.",
   "tourCasaTitle": "Y cuando quieras, más",
@@ -5455,5 +5455,7 @@
   "homeNumbersTitle": "Tus números",
   "@homeNumbersTitle": {"description": "Hoy: fila plegada con racha, calorías y gasto"},
   "homeNumbersSub": "La semana de la casa, calorías y gasto",
-  "shopSyncPlan": "Actualizar con el plan"
+  "shopSyncPlan": "Actualizar con el plan",
+  "casaAddMore": "Añadir más",
+  "casaYourHome": "Tu casa"
 }

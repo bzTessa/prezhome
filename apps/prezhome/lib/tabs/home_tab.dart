@@ -57,6 +57,7 @@ import '../widgets/plan/plan_parts.dart';
 import '../widgets/recipe_image.dart';
 import '../widgets/cat_glow.dart';
 import '../widgets/home/first_steps_card.dart';
+import '../widgets/home/casa_section.dart';
 import '../widgets/home/folded_numbers.dart';
 import '../utils/plan_prompt.dart';
 import '../widgets/home/warm_today.dart';
@@ -75,9 +76,6 @@ import '../utils/pantry_ideas.dart' show formatEuros, pantryNamesForIdeas;
 import '../utils/recipe_browse.dart' show readyToCook;
 import '../utils/ticket_date.dart';
 import '../l10n/l10n.dart';
-import '../bills_screen.dart';
-import '../car_screen.dart' show CarScreen, carCareIcon;
-import '../guests_screen.dart';
 import '../away_screen.dart';
 import '../models/home_extras.dart';
 import '../pets_screen.dart';
@@ -1921,33 +1919,11 @@ class HomeTabState extends State<HomeTab> {
     }
   }
 
-  String _houseText(HouseDue d) {
-    final l = context.l;
-    return switch (d.kind) {
-      'care' => '${d.title} · ${d.pet!.name}',
-      'food' => l.xtFoodLow(d.pet!.name),
-      'car' => '${d.title} · ${d.car!.name}',
-      'guests' => l.xtGuestsDue(d.title, d.event!.people),
-      _ => [
-        l.billKind(d.bill!.kind),
-        if ((d.bill!.company ?? '').isNotEmpty) d.bill!.company!,
-      ].join(' · '),
-    };
-  }
+  String _houseText(HouseDue d) => houseDueText(context, d);
 
-  String _houseWhen(HouseDue d) => d.kind == 'renewal'
-      ? context.l.billRenews(shortDate(context, d.on))
-      : d.kind == 'food'
-      ? context.l.petFoodRunsOut(shortDate(context, d.on))
-      : dueLabel(context, d.on);
+  String _houseWhen(HouseDue d) => houseDueWhen(context, d);
 
-  IconData _houseIcon(HouseDue d) => switch (d.kind) {
-    'renewal' => billIcon(d.bill!.kind),
-    'food' => Icons.rice_bowl_outlined,
-    'care' => petIcon(d.pet!.kind),
-    'car' => carCareIcon(d.carCare!.kind),
-    _ => Icons.groups_outlined,
-  };
+  IconData _houseIcon(HouseDue d) => houseDueIcon(d);
 
   WarmTileData _houseTile() {
     final first = _house.first;
@@ -2007,16 +1983,9 @@ class HomeTabState extends State<HomeTab> {
   Future<void> _openHouseScreen(HouseDue d) async {
     final homeId = _houseHomeId;
     if (homeId == null) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => switch (d.kind) {
-          'renewal' => BillsScreen(homeId: homeId),
-          'car' => CarScreen(homeId: homeId),
-          'guests' => GuestsScreen(homeId: homeId),
-          _ => PetsScreen(homeId: homeId),
-        },
-      ),
-    );
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => houseDueScreen(homeId, d)));
     if (mounted) await _loadHouse();
   }
 

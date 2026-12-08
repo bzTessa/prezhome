@@ -34,7 +34,7 @@ class AppLocalizationsCa extends AppLocalizations {
       'comidas': 'Menjar',
       'compra': 'Compra',
       'despensa': 'Rebost',
-      'tareas': 'Tasques',
+      'tareas': 'Casa',
       'other': '',
     });
     return '$_temp0';
@@ -7703,11 +7703,11 @@ class AppLocalizationsCa extends AppLocalizations {
       'El que tens per zones i quan caduca, per no comprar-ho dues vegades.';
 
   @override
-  String get tourTareasTitle => 'Tasques';
+  String get tourTareasTitle => 'Casa';
 
   @override
   String get tourTareasBody =>
-      'El repartiment de la casa. Les que es repeteixen tornen soles.';
+      'Les tasques i tot el de casa: mascotes, factures, plantes o el cotxe. El que es repeteix torna sol.';
 
   @override
   String get tourMasTitle => 'El botó +';
@@ -8949,4 +8949,10 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get shopSyncPlan => 'Actualitzar amb el pla';
+
+  @override
+  String get casaAddMore => 'Afegir-ne més';
+
+  @override
+  String get casaYourHome => 'La teva casa';
 }

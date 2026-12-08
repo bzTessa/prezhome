@@ -34,7 +34,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'comidas': 'Meals',
       'compra': 'Shopping',
       'despensa': 'Pantry',
-      'tareas': 'Chores',
+      'tareas': 'Home',
       'other': '',
     });
     return '$_temp0';
@@ -7676,11 +7676,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'What you have, by zone, and when it expires, so you never buy it twice.';
 
   @override
-  String get tourTareasTitle => 'Chores';
+  String get tourTareasTitle => 'Home';
 
   @override
   String get tourTareasBody =>
-      'Who does what at home. Repeating chores come back on their own.';
+      'Chores and everything about the home: pets, bills, plants or the car. What repeats comes back on its own.';
 
   @override
   String get tourMasTitle => 'The + button';
@@ -8920,4 +8920,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopSyncPlan => 'Update from plan';
+
+  @override
+  String get casaAddMore => 'Add more';
+
+  @override
+  String get casaYourHome => 'Your home';
 }

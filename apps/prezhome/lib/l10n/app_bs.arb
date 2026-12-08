@@ -5,7 +5,7 @@
   "avUseInitial": "Inicijal",
   "avChange": "Promijeni sliku za {name}",
   "@@locale": "bs",
-  "tabLabel": "{tab, select, inicio{Danas} comidas{Obroci} compra{Kupovina} despensa{Ostava} tareas{Zadaci} other{}}",
+  "tabLabel": "{tab, select, inicio{Danas} comidas{Obroci} compra{Kupovina} despensa{Ostava} tareas{Dom} other{}}",
   "country": "Država",
   "countryHint": "Valuta, supermarketi i okvirne cijene",
   "continueLabel": "Nastavi",
@@ -1886,8 +1886,8 @@
   "tourListaBody": "Sama se puni iz plana. Što označiš ide u korpu, a kad spremiš, prelazi u Kod kuće.",
   "tourEnCasaTitle": "Kod kuće",
   "tourEnCasaBody": "Šta imaš, po zonama, i kad ističe, da ne kupuješ dvaput.",
-  "tourTareasTitle": "Zadaci",
-  "tourTareasBody": "Podjela kućnih poslova. Oni koji se ponavljaju vraćaju se sami.",
+  "tourTareasTitle": "Dom",
+  "tourTareasBody": "Zadaci i sve o domu: ljubimci, računi, biljke ili auto. Ono što se ponavlja vraća se samo.",
   "tourMasTitle": "Dugme +",
   "tourMasBody": "Zapiši bilo šta s bilo kojeg ekrana: nešto što fali, zadatak, račun ili fotografiju jela.",
   "tourCasaTitle": "I još, kad god želiš",
@@ -1925,5 +1925,7 @@
   "onbPetsHint": "Podsjećamo te na hranu, veterinara i njegu.",
   "homeNumbersTitle": "Tvoji brojevi",
   "homeNumbersSub": "Sedmica doma, kalorije i potrošnja",
-  "shopSyncPlan": "Ažuriraj prema planu"
+  "shopSyncPlan": "Ažuriraj prema planu",
+  "casaAddMore": "Dodaj još",
+  "casaYourHome": "Tvoj dom"
 }

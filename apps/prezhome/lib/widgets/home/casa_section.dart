@@ -1,0 +1,294 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../away_screen.dart';
+import '../../bills_screen.dart';
+import '../../car_screen.dart' show CarScreen, carCareIcon;
+import '../../daily_items_screen.dart';
+import '../../guests_screen.dart';
+import '../../home_info_screen.dart';
+import '../../l10n/l10n.dart';
+import '../../models/home_extras.dart';
+import '../../models/home_person.dart';
+import '../../models/peques_guide.dart';
+import '../../peques_screen.dart';
+import '../../pets_screen.dart';
+import '../../plants_screen.dart';
+import '../../services/home_extras.dart';
+import '../../services/home_people.dart';
+import '../../theme/app_theme.dart';
+import '../home_extras_sheet.dart';
+import 'warm_today.dart';
+
+/// Qué es lo de la casa que toca, en una línea.
+String houseDueText(BuildContext context, HouseDue d) {
+  final l = context.l;
+  return switch (d.kind) {
+    'care' => '${d.title} · ${d.pet!.name}',
+    'food' => l.xtFoodLow(d.pet!.name),
+    'car' => '${d.title} · ${d.car!.name}',
+    'guests' => l.xtGuestsDue(d.title, d.event!.people),
+    _ => [
+      l.billKind(d.bill!.kind),
+      if ((d.bill!.company ?? '').isNotEmpty) d.bill!.company!,
+    ].join(' · '),
+  };
+}
+
+/// Cuándo toca, en palabras.
+String houseDueWhen(BuildContext context, HouseDue d) => d.kind == 'renewal'
+    ? context.l.billRenews(shortDate(context, d.on))
+    : d.kind == 'food'
+    ? context.l.petFoodRunsOut(shortDate(context, d.on))
+    : dueLabel(context, d.on);
+
+IconData houseDueIcon(HouseDue d) => switch (d.kind) {
+  'renewal' => billIcon(d.bill!.kind),
+  'food' => Icons.rice_bowl_outlined,
+  'care' => petIcon(d.pet!.kind),
+  'car' => carCareIcon(d.carCare!.kind),
+  _ => Icons.groups_outlined,
+};
+
+/// La pantalla del apartado de donde sale [d].
+Widget houseDueScreen(String homeId, HouseDue d) => switch (d.kind) {
+  'renewal' => BillsScreen(homeId: homeId),
+  'car' => CarScreen(homeId: homeId),
+  'guests' => GuestsScreen(homeId: homeId),
+  _ => PetsScreen(homeId: homeId),
+};
+
+/// Arriba de la pestaña Casa: lo que toca de los apartados («Para la casa»)
+/// y los apartados de la casa como fichas («Tu casa»), con «Añadir más»
+/// para encender otros. Antes vivían en Mi hogar.
+class CasaSection extends StatefulWidget {
+  const CasaSection({super.key, required this.homeId});
+
+  final String homeId;
+
+  @override
+  State<CasaSection> createState() => _CasaSectionState();
+}
+
+class _CasaSectionState extends State<CasaSection> {
+  final _client = Supabase.instance.client;
+  List<HouseDue> _due = const [];
+  List<HomePerson> _kids = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    HomeExtras.current.addListener(_reload);
+    _reload();
+  }
+
+  @override
+  void dispose() {
+    HomeExtras.current.removeListener(_reload);
+    super.dispose();
+  }
+
+  Future<void> _reload() async {
+    try {
+      final svc = HomeExtras(_client);
+      final r = await Future.wait<Object>([
+        svc.due(widget.homeId),
+        HomePeople(_client).loadPeople(widget.homeId),
+      ]);
+      if (!mounted) return;
+      setState(() {
+        _due = r[0] as List<HouseDue>;
+        _kids = PequesGuide.kidsOf(r[1] as List<HomePerson>, DateTime.now());
+      });
+    } catch (e) {
+      debugPrint('CasaSection._reload error: $e');
+    }
+  }
+
+  Future<void> _push(Widget screen) async {
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => screen));
+    if (mounted) unawaited(_reload());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final now = DateTime.now();
+    final homeId = widget.homeId;
+    return ValueListenableBuilder<Set<HomeExtra>>(
+      valueListenable: HomeExtras.current,
+      builder: (context, on, _) {
+        final tiles = <_CasaTile>[
+          for (final e in HomeExtra.values)
+            if (on.contains(e))
+              switch (e) {
+                HomeExtra.pets => _CasaTile(
+                  l.xtPets,
+                  Icons.pets_rounded,
+                  'assets/images/est_mascotas.png',
+                  () => _push(PetsScreen(homeId: homeId)),
+                ),
+                HomeExtra.bills => _CasaTile(
+                  l.xtBills,
+                  Icons.receipt_long_outlined,
+                  'assets/images/est_pagos.png',
+                  () => _push(BillsScreen(homeId: homeId)),
+                ),
+                HomeExtra.trips => _CasaTile(
+                  l.xtTrips,
+                  Icons.luggage_outlined,
+                  null,
+                  () => _push(AwayScreen(homeId: homeId)),
+                ),
+                HomeExtra.guests => _CasaTile(
+                  l.xtGuests,
+                  Icons.groups_outlined,
+                  'assets/images/cat_cena.png',
+                  () => _push(GuestsScreen(homeId: homeId)),
+                ),
+                HomeExtra.plants => _CasaTile(
+                  l.xtPlants,
+                  Icons.local_florist_outlined,
+                  'assets/images/est_exterior.png',
+                  () => _push(PlantsScreen(homeId: homeId)),
+                ),
+                HomeExtra.car => _CasaTile(
+                  l.xtCar,
+                  Icons.directions_car_outlined,
+                  null,
+                  () => _push(CarScreen(homeId: homeId)),
+                ),
+              },
+          if (_kids.isNotEmpty)
+            _CasaTile(
+              l.pqTitle,
+              Icons.child_care_rounded,
+              'assets/images/peq_fila.png',
+              () => _push(PequesScreen(homeId: homeId, kids: _kids)),
+            ),
+          _CasaTile(
+            l.dlyTitle,
+            Icons.local_drink_outlined,
+            'assets/images/cat_bebida.png',
+            () => _push(DailyItemsScreen(homeId: homeId)),
+          ),
+          _CasaTile(
+            l.hiTile,
+            Icons.home_work_outlined,
+            'assets/images/casa_wifi.png',
+            () => _push(HomeInfoScreen(homeId: homeId)),
+          ),
+          _CasaTile(l.casaAddMore, Icons.add_rounded, null, () async {
+            await showHomeExtrasSheet(context, homeId);
+            if (mounted) unawaited(_reload());
+          }),
+        ];
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (_due.isNotEmpty) ...[
+              _label(l.xtTodayLabel),
+              WarmTiles(
+                tiles: [
+                  for (final d in _due.take(4))
+                    WarmTileData(
+                      label: houseDueText(context, d),
+                      value: houseDueWhen(context, d),
+                      number: false,
+                      icon: houseDueIcon(d),
+                      tone: d.overdue(now)
+                          ? WarmTileTone.terracotta
+                          : WarmTileTone.peach,
+                      onTap: () => _push(houseDueScreen(homeId, d)),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+            ],
+            _label(l.casaYourHome),
+            GridView.count(
+              crossAxisCount: 3,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
+              childAspectRatio: 1.05,
+              children: [for (final t in tiles) _tile(t)],
+            ),
+            const SizedBox(height: 20),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _label(String text) => Padding(
+    padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+        color: AppColors.inkMuted,
+      ),
+    ),
+  );
+
+  Widget _tile(_CasaTile t) => Material(
+    color: AppColors.card,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(18),
+      side: BorderSide(color: AppColors.cardEdge),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: t.onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox.square(
+              dimension: 44,
+              child: t.image != null && !AppColors.sober
+                  ? ExcludeSemantics(
+                      child: Image.asset(
+                        t.image!,
+                        fit: BoxFit.contain,
+                        cacheWidth: 132,
+                      ),
+                    )
+                  : Icon(t.icon, size: 28, color: AppColors.inkMuted),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              t.label,
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12.5,
+                height: 1.2,
+                fontWeight: FontWeight.w600,
+                color: AppColors.ink,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _CasaTile {
+  const _CasaTile(this.label, this.icon, this.image, this.onTap);
+
+  final String label;
+  final IconData icon;
+  final String? image;
+  final VoidCallback onTap;
+}

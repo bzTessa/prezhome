@@ -42,15 +42,14 @@ import 'widgets/app_tour_card.dart';
 enum TabId { comidas, compra, inicio, tareas }
 
 /// Orden FIJO de las pestañas principales: Hoy, Comida, Compra (Lista | En
-/// casa) y Tareas, acompañadas del botón global "+". Tareas solo sale si el
-/// modo elegido la usa (en "Esencial" no hay tareas); se vuelve a encender
-/// desde Ajustes > Cómo usas PrezHome.
+/// casa) y Casa (tareas y apartados del hogar), con el botón global "+".
 List<TabId> computeVisibleTabIds(DashboardPrefs prefs) {
   return [
     TabId.inicio,
     TabId.comidas,
     TabId.compra,
-    if (prefs.isModuleEnabled(HomeModule.tasks)) TabId.tareas,
+    // Casa sale siempre: sin tareas, enseña solo lo de la casa.
+    TabId.tareas,
   ];
 }
 
@@ -298,7 +297,6 @@ class MainShellState extends State<MainShell> {
   /// Empieza el minitour en Hoy. Lo usa también Ajustes > Ayuda.
   void startTour() {
     final l = context.l;
-    final hasTasks = _tabs.any((t) => t.id == TabId.tareas);
     final stops = [
       (
         tab: TabId.inicio,
@@ -336,16 +334,15 @@ class MainShellState extends State<MainShell> {
           body: l.tourEnCasaBody,
         ),
       ),
-      if (hasTasks)
-        (
-          tab: TabId.tareas,
-          sub: 0,
-          stop: TourStop(
-            image: 'assets/images/reparto_semana.png',
-            title: l.tourTareasTitle,
-            body: l.tourTareasBody,
-          ),
+      (
+        tab: TabId.tareas,
+        sub: 0,
+        stop: TourStop(
+          image: 'assets/images/reparto_semana.png',
+          title: l.tourTareasTitle,
+          body: l.tourTareasBody,
         ),
+      ),
       (
         tab: TabId.inicio,
         sub: 0,
@@ -362,8 +359,8 @@ class MainShellState extends State<MainShell> {
           image: 'assets/images/onb_hogar.png',
           title: l.tourCasaTitle,
           body: l.tourCasaBody(
-            l.hhMyHome,
-            l.xtTile,
+            l.tabLabel('tareas'),
+            l.casaAddMore,
             l.settingsTitle,
             l.stSecHelp,
           ),
@@ -480,7 +477,9 @@ class MainShellState extends State<MainShell> {
       case TabId.tareas:
         return _TabDescriptor(
           id: id,
-          page: const TasksScreen(),
+          page: TasksScreen(
+            tasksEnabled: _prefs.isModuleEnabled(HomeModule.tasks),
+          ),
           icon: Icons.check_circle_outline,
           selectedIcon: Icons.check_circle,
         );

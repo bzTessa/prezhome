@@ -34,7 +34,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'comidas': 'Comida',
       'compra': 'Compra',
       'despensa': 'Despensa',
-      'tareas': 'Tareas',
+      'tareas': 'Casa',
       'other': '',
     });
     return '$_temp0';
@@ -7703,11 +7703,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Lo que tienes por zonas y cuándo caduca, para no comprar dos veces.';
 
   @override
-  String get tourTareasTitle => 'Tareas';
+  String get tourTareasTitle => 'Casa';
 
   @override
   String get tourTareasBody =>
-      'El reparto de la casa. Las que se repiten vuelven solas.';
+      'Las tareas y todo lo de casa: mascotas, facturas, plantas o el coche. Lo que se repite vuelve solo.';
 
   @override
   String get tourMasTitle => 'El botón +';
@@ -8950,4 +8950,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shopSyncPlan => 'Actualizar con el plan';
+
+  @override
+  String get casaAddMore => 'Añadir más';
+
+  @override
+  String get casaYourHome => 'Tu casa';
 }
