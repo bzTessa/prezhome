@@ -321,9 +321,20 @@ class RoomScreen extends StatelessWidget {
                   child: Text(l.roomTasks, style: AppTextStyles.title),
                 ),
                 if (rest.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    child: Text(l.roomNoTasks, style: AppTextStyles.bodyMuted),
+                  Column(
+                    children: [
+                      Image.asset(
+                        'assets/images/vacio_habitacion.png',
+                        height: 140,
+                        cacheWidth: 420,
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        l.roomNoTasks,
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.bodyMuted,
+                      ),
+                    ],
                   )
                 else
                   DecoratedBox(
@@ -498,14 +509,32 @@ class _AddRepasoCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l.repasoTitle(zone), style: AppTextStyles.titleSmall),
-          const SizedBox(height: 4),
-          Text(l.repasoAddHint, style: AppTextStyles.bodyMuted),
-          const SizedBox(height: 4),
-          Text(
-            l.repasoInfo(steps.length, repasoMinutes(steps.length)),
-            style: AppTextStyles.labelMuted,
+          Row(
+            children: [
+              Image.asset(
+                'assets/images/rep_repaso.png',
+                width: 64,
+                height: 64,
+                cacheWidth: 192,
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.repasoTitle(zone), style: AppTextStyles.titleSmall),
+                    const SizedBox(height: 4),
+                    Text(
+                      l.repasoInfo(steps.length, repasoMinutes(steps.length)),
+                      style: AppTextStyles.labelMuted,
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(l.repasoAddHint, style: AppTextStyles.bodyMuted),
           const SizedBox(height: AppSpacing.md),
           OutlinedButton.icon(
             onPressed: onAdd,
@@ -556,6 +585,14 @@ class _RepasoScreenState extends State<RepasoScreen> {
             AppSpacing.xl,
           ),
           children: [
+            Center(
+              child: Image.asset(
+                'assets/images/rep_repaso.png',
+                height: 110,
+                cacheWidth: 330,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
             Text(l.repasoLeft(left), style: AppTextStyles.bodyMuted),
             const SizedBox(height: AppSpacing.sm),
             ClipRRect(

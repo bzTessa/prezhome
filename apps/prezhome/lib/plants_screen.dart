@@ -146,7 +146,7 @@ class _PlantsScreenState extends State<PlantsScreen> {
           ? ErrorView(error: _error)
           : _plants.isEmpty
           ? EmptyState(
-              image: 'assets/images/est_exterior.png',
+              image: 'assets/images/casa_plantas.png',
               title: l.plantEmptyTitle,
               message: l.plantEmptyMsg,
               actionLabel: l.plantAdd,

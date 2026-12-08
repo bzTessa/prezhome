@@ -540,12 +540,14 @@ class _TasksScreenState extends State<TasksScreen> {
           context,
           points: data.pointsEnabled ? task.points : null,
         );
-        if (lastOfToday) {
+        if (lastOfToday || task.isRepaso) {
           HapticFeedback.heavyImpact();
           Celebrate.show(
             context,
             size: 220,
-            image: 'assets/images/fin_tareas.png',
+            image: task.isRepaso && !lastOfToday
+                ? 'assets/images/rep_hecho.png'
+                : 'assets/images/fin_tareas.png',
           );
         }
       }

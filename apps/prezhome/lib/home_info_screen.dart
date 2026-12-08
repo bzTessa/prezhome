@@ -128,8 +128,7 @@ String homeInfoIllustration(String kind) => switch (kind) {
   'wifi' => 'assets/images/casa_wifi.png',
   'contact' => 'assets/images/casa_contactos.png',
   'appliance' => 'assets/images/casa_electrodomesticos.png',
-  // Hasta que llegue su dibujo (casa_papeles), el de las notas.
-  'document' => 'assets/images/casa_notas.png',
+  'document' => 'assets/images/casa_papeles.png',
   _ => 'assets/images/casa_notas.png',
 };
 

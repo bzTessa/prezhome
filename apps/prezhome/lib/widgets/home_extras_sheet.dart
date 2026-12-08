@@ -9,13 +9,13 @@ import '../theme/app_theme.dart';
 import '../utils/friendly_error.dart';
 
 String? homeExtraImage(HomeExtra e) => switch (e) {
-  HomeExtra.pets => 'assets/images/est_mascotas.png',
-  HomeExtra.bills => 'assets/images/est_pagos.png',
-  HomeExtra.guests => 'assets/images/cat_cena.png',
-  HomeExtra.plants => 'assets/images/est_exterior.png',
+  HomeExtra.pets => 'assets/images/casa_mascotas.png',
+  HomeExtra.bills => 'assets/images/casa_facturas.png',
+  HomeExtra.guests => 'assets/images/casa_invitados.png',
+  HomeExtra.plants => 'assets/images/casa_plantas.png',
   HomeExtra.meds => 'assets/images/zona_botiquin.png',
-  // Aún sin dibujo propio: su icono.
-  HomeExtra.trips || HomeExtra.car => null,
+  HomeExtra.trips => 'assets/images/casa_viaje.png',
+  HomeExtra.car => 'assets/images/casa_coche.png',
 };
 
 /// Icono cuando el apartado no tiene dibujo.
