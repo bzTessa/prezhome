@@ -34,7 +34,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'comidas': 'Comida',
       'compra': 'Compra',
       'despensa': 'Despensa',
-      'tareas': 'Tareas',
+      'tareas': 'Casa',
       'other': '',
     });
     return '$_temp0';
@@ -7074,7 +7074,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hhSecHouse => 'La casa';
 
   @override
-  String get hhSecNumbers => 'Vuestros números';
+  String get hhSecNumbers => 'Dinero y números';
 
   @override
   String get hhSecPrices => 'Precios';
@@ -7704,11 +7704,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Lo que tienes por zonas y cuándo caduca, para no comprar dos veces.';
 
   @override
-  String get tourTareasTitle => 'Tareas';
+  String get tourTareasTitle => 'Casa';
 
   @override
   String get tourTareasBody =>
-      'El reparto de la casa. Las que se repiten vuelven solas.';
+      'Las tareas y todo lo de casa: mascotas, facturas, plantas o el coche. Lo que se repite vuelve solo.';
 
   @override
   String get tourMasTitle => 'El botón +';
@@ -9234,4 +9234,28 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get medPhotoNoDate => 'Sin fecha: mírala en la caja';
+
+  @override
+  String get homeNumbersTitle => 'Tus números';
+
+  @override
+  String get homeNumbersSub => 'La semana de la casa, calorías y gasto';
+
+  @override
+  String get shopSyncPlan => 'Actualizar con el plan';
+
+  @override
+  String get casaAddMore => 'Añadir más';
+
+  @override
+  String get casaYourHome => 'Tu casa';
+
+  @override
+  String get planChipAi => 'Con IA';
+
+  @override
+  String get planChipMonth => 'Mes';
+
+  @override
+  String get planChipSaved => 'Mis semanas';
 }

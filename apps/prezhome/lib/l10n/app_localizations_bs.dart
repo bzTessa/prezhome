@@ -34,7 +34,7 @@ class AppLocalizationsBs extends AppLocalizations {
       'comidas': 'Obroci',
       'compra': 'Kupovina',
       'despensa': 'Ostava',
-      'tareas': 'Zadaci',
+      'tareas': 'Dom',
       'other': '',
     });
     return '$_temp0';
@@ -6979,7 +6979,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get hhSecHouse => 'Kuća';
 
   @override
-  String get hhSecNumbers => 'Vaši brojevi';
+  String get hhSecNumbers => 'Novac i brojevi';
 
   @override
   String get hhSecPrices => 'Cijene';
@@ -7607,11 +7607,11 @@ class AppLocalizationsBs extends AppLocalizations {
       'Šta imaš, po zonama, i kad ističe, da ne kupuješ dvaput.';
 
   @override
-  String get tourTareasTitle => 'Zadaci';
+  String get tourTareasTitle => 'Dom';
 
   @override
   String get tourTareasBody =>
-      'Podjela kućnih poslova. Oni koji se ponavljaju vraćaju se sami.';
+      'Zadaci i sve o domu: ljubimci, računi, biljke ili auto. Ono što se ponavlja vraća se samo.';
 
   @override
   String get tourMasTitle => 'Dugme +';
@@ -9135,4 +9135,28 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get medPhotoNoDate => 'Sin fecha: mírala en la caja';
+
+  @override
+  String get homeNumbersTitle => 'Tvoji brojevi';
+
+  @override
+  String get homeNumbersSub => 'Sedmica doma, kalorije i potrošnja';
+
+  @override
+  String get shopSyncPlan => 'Ažuriraj prema planu';
+
+  @override
+  String get casaAddMore => 'Dodaj još';
+
+  @override
+  String get casaYourHome => 'Tvoj dom';
+
+  @override
+  String get planChipAi => 'Uz AI';
+
+  @override
+  String get planChipMonth => 'Mjesec';
+
+  @override
+  String get planChipSaved => 'Moje sedmice';
 }

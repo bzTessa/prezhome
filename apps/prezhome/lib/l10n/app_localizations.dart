@@ -140,7 +140,7 @@ abstract class AppLocalizations {
   /// Pestaña de la barra inferior
   ///
   /// In es, this message translates to:
-  /// **'{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Tareas} other{}}'**
+  /// **'{tab, select, inicio{Hoy} comidas{Comida} compra{Compra} despensa{Despensa} tareas{Casa} other{}}'**
   String tabLabel(String tab);
 
   /// No description provided for @country.
@@ -10842,7 +10842,7 @@ abstract class AppLocalizations {
   /// No description provided for @hhSecNumbers.
   ///
   /// In es, this message translates to:
-  /// **'Vuestros números'**
+  /// **'Dinero y números'**
   String get hhSecNumbers;
 
   /// No description provided for @hhSecPrices.
@@ -11754,13 +11754,13 @@ abstract class AppLocalizations {
   /// No description provided for @tourTareasTitle.
   ///
   /// In es, this message translates to:
-  /// **'Tareas'**
+  /// **'Casa'**
   String get tourTareasTitle;
 
   /// No description provided for @tourTareasBody.
   ///
   /// In es, this message translates to:
-  /// **'El reparto de la casa. Las que se repiten vuelven solas.'**
+  /// **'Las tareas y todo lo de casa: mascotas, facturas, plantas o el coche. Lo que se repite vuelve solo.'**
   String get tourTareasBody;
 
   /// No description provided for @tourMasTitle.
@@ -13760,6 +13760,54 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Sin fecha: mírala en la caja'**
   String get medPhotoNoDate;
+
+  /// Hoy: fila plegada con racha, calorías y gasto
+  ///
+  /// In es, this message translates to:
+  /// **'Tus números'**
+  String get homeNumbersTitle;
+
+  /// No description provided for @homeNumbersSub.
+  ///
+  /// In es, this message translates to:
+  /// **'La semana de la casa, calorías y gasto'**
+  String get homeNumbersSub;
+
+  /// No description provided for @shopSyncPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar con el plan'**
+  String get shopSyncPlan;
+
+  /// No description provided for @casaAddMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir más'**
+  String get casaAddMore;
+
+  /// No description provided for @casaYourHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu casa'**
+  String get casaYourHome;
+
+  /// No description provided for @planChipAi.
+  ///
+  /// In es, this message translates to:
+  /// **'Con IA'**
+  String get planChipAi;
+
+  /// No description provided for @planChipMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes'**
+  String get planChipMonth;
+
+  /// No description provided for @planChipSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis semanas'**
+  String get planChipSaved;
 }
 
 class _AppLocalizationsDelegate
