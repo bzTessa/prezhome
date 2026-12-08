@@ -85,6 +85,20 @@ List<PlanNeed> planShoppingNeeds(
     if (pantry.any((p) => p.isStaple && sameProduct(p.name, item.name))) {
       continue;
     }
+    // Lo que la receta marca "En casa" (mismo criterio que la receta) no se
+    // compra si es un condimento o un básico, o si no lleva cantidad: un
+    // bote de pimentón o 1 L de aceite de oliva virgen extra cubren la
+    // cucharadita o los 30 ml de "aceite de oliva".
+    if ((item.qty == null ||
+            isCondiment(item.name) ||
+            isPantryBasic(item.name)) &&
+        pantry.any(
+          (p) =>
+              (p.quantity == null || p.quantity! > 0) &&
+              pantryNameMatches(item.name, p.name),
+        )) {
+      continue;
+    }
     if (item.qty == null) {
       needs.add(PlanNeed(name: item.name, unit: item.unit));
       continue;

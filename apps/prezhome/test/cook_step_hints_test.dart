@@ -43,4 +43,18 @@ void main() {
     expect(marks.first.kind, StepMarkKind.ingredient);
     expect(marks.last.kind, StepMarkKind.amount);
   });
+
+  test('el huevo frito solo cuando el paso fríe huevos', () {
+    const veg = 'Sofríe la verdura en la olla';
+    expect(stepAction(veg), StepAction.fry);
+    expect(
+      stepActionImage(stepAction(veg), veg),
+      'assets/images/coc_sofreir.png',
+    );
+    const egg = 'Fríe los huevos en abundante aceite';
+    expect(
+      stepActionImage(stepAction(egg), egg),
+      'assets/images/coc_freir.png',
+    );
+  });
 }

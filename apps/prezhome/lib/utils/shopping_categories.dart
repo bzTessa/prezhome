@@ -95,9 +95,26 @@ String _normalizeCategoryText(String input) {
 /// Devuelve el NOMBRE de la categoría por defecto para [productName], o
 /// [kUncategorizedName] si no hay match claro. Lo de casa sin match
 /// ([itemType] 'hogar') va a "Limpieza y Hogar".
-String defaultCategoryFor(String productName, {String? itemType}) =>
-    _aisleOf[CategoryIcons.categoryFor(productName, itemType: itemType)] ??
-    kUncategorizedName;
+String defaultCategoryFor(String productName, {String? itemType}) {
+  final cat = CategoryIcons.categoryFor(productName, itemType: itemType);
+  // Los huevos cuentan como proteína (carne) para iconos y despensa, pero en
+  // el súper están junto a la leche, no en la carnicería.
+  if (cat == FoodCategory.carne && _isEggs(productName)) return 'Lácteos';
+  return _aisleOf[cat] ?? kUncategorizedName;
+}
+
+/// "Huevos camperos", "Docena de huevos", "Ous": el producto son huevos
+/// (no "Pechuga con huevo").
+bool _isEggs(String name) {
+  final words = normalizeCategoryText(name)
+      .split(RegExp(r'[^a-z0-9]+'))
+      .where((w) => w.isNotEmpty)
+      .skipWhile(
+        (w) => const {'docena', 'media', 'pack', 'de', 'caja'}.contains(w),
+      );
+  return words.isNotEmpty &&
+      const {'huevo', 'huevos', 'ou', 'ous'}.contains(words.first);
+}
 
 /// Nombres de las categorías por defecto, en orden, para sembrarlas en el
 /// hogar (la `position` es el índice en esta lista).
