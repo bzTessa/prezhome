@@ -46,6 +46,12 @@ class Recipe {
   /// quedado: no sale en Recetas ni en el plan automático hasta guardarla.
   final bool trial;
 
+  /// Receta pensada para el congelador: 'kit' (bolsa que se llena en crudo y
+  /// se cocina otro día), 'wrapped' (envuelta una a una, como los burritos)
+  /// o una pieza para combinar: 'base', 'protein',
+  /// 'sauce', 'veg' o 'chopped' (verdura troceada). Null = receta normal.
+  final String? freezerPrep;
+
   Recipe({
     required this.id,
     required this.homeId,
@@ -72,6 +78,7 @@ class Recipe {
     this.ingredientNames = const [],
     this.noCook,
     this.trial = false,
+    this.freezerPrep,
   });
 
   factory Recipe.fromMap(Map<String, dynamic> map) {
@@ -119,6 +126,10 @@ class Recipe {
             if (row is Map && row['name'] != null) row['name'].toString(),
       ],
       noCook: map['no_cook'] as bool?,
+      freezerPrep: switch (map['freezer_prep']) {
+        final String v when v.isNotEmpty => v,
+        _ => null,
+      },
     );
   }
 
@@ -271,6 +282,8 @@ class Recipe {
       // Solo se escribe si es de prueba: así los guardados normales no
       // dependen de la columna.
       if (trial) 'trial': true,
+      // Igual: solo si es de congelador (el editor manda null al quitarlo).
+      if (freezerPrep != null) 'freezer_prep': freezerPrep,
     };
   }
 
@@ -308,8 +321,20 @@ class Recipe {
       ingredientNames: ingredientNames,
       noCook: noCook,
       trial: trial,
+      freezerPrep: freezerPrep,
     );
   }
+
+  /// Bolsa para el congelador: se llena hoy y se cocina otro día.
+  bool get isFreezerKit => freezerPrep == 'kit';
+
+  /// Comida entera envuelta una a una (burritos): se calienta sin descongelar.
+  bool get isFreezerWrapped => freezerPrep == 'wrapped';
+
+  /// Pieza para combinar (arroz, pollo desmigado, salsa...): no es una comida
+  /// por sí sola, así que el plan automático no la pone.
+  bool get isFreezerPiece =>
+      freezerPrep != null && !isFreezerKit && !isFreezerWrapped;
 
   static const Map<String, String> applianceLabels = {
     'none': 'Ninguno',

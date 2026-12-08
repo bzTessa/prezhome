@@ -35,6 +35,7 @@ import 'models/shopping_list_item.dart';
 import 'theme/app_theme.dart';
 import 'widgets/batch_keep_card.dart';
 import 'widgets/post_cook_sheet.dart';
+import 'widgets/recipe_freezer_card.dart';
 import 'widgets/recipe_image.dart';
 import 'widgets/recipe_warm_header.dart';
 import 'utils/friendly_error.dart';
@@ -1062,7 +1063,11 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       ),
                     ],
                     if (_blocker != null) _blockerBanner(_blocker!),
-                    if (_batchHome && r.needsCooking) ...[
+                    if (r.freezerPrep != null) ...[
+                      const SizedBox(height: 16),
+                      RecipeFreezerCard(recipe: r),
+                    ],
+                    if (_batchHome && r.needsCooking && !r.isFreezerKit) ...[
                       const SizedBox(height: 16),
                       FutureBuilder<List<Ingredient>>(
                         future: _ingredientsFuture,
@@ -1217,10 +1222,14 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
 
   /// «COMIDA · OLLA · CONGELABLE» sobre el título (lo que se sepa).
   String? _overline(Recipe r) {
+    final prep = r.freezerPrep;
     final parts = [
-      for (final t in r.mealTypes.take(2)) context.l.mealType(t),
+      if (prep != null)
+        context.l.frzRole(prep)
+      else
+        for (final t in r.mealTypes.take(2)) context.l.mealType(t),
       if (r.appliance != 'none') context.l.appliance(r.appliance),
-      if (r.freezesWell) context.l.rdFreezable,
+      if (prep == null && r.freezesWell) context.l.rdFreezable,
     ];
     return parts.isEmpty ? null : parts.join(' · ');
   }

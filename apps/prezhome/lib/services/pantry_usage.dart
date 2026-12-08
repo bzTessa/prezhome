@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -11,10 +13,12 @@ import '../utils/practical_quantity.dart';
 import '../widgets/freeze_dish_sheet.dart';
 import 'cook_pantry_memory.dart';
 import 'count_prefs.dart';
+import 'freezer_stock.dart';
 import 'offline_provider.dart';
 import 'offline_repository.dart';
 import 'plan_prefs.dart';
 import 'plan_shopping.dart';
+import 'thaw_feedback.dart';
 
 /// Vista previa del cierre de cocina: ver [PantryUsage.previewCook].
 typedef CookPreview = ({
@@ -220,6 +224,68 @@ class PantryUsage {
   static Future<List<String>> syncPlan(SupabaseClient client) =>
       _running ??= _sync(client).whenComplete(() => _running = null);
 
+  /// Comidas del plan que salían de un producto del congelador: se descuenta
+  /// una bolsa o las raciones de quien comía. Cada comida una sola vez
+  /// (`pantry_used_at`). Si estaba congelado y es de una receta, Hoy pregunta
+  /// qué tal estaba.
+  static Future<void> _eatFromFreezer(
+    SupabaseClient client,
+    List<MealPlanEntry> due,
+  ) async {
+    if (due.isEmpty) return;
+    final repo = OfflineProvider.instance.inventory;
+    final items = {
+      for (final r in await repo.readCached())
+        if (r['id'] != null) r['id'] as String: InventoryItem.fromMap(r),
+    };
+    var seq = 0;
+    for (final e in due) {
+      final item = items[e.inventoryItemId];
+      if (item == null || item.category != 'Congelador') continue;
+      final claimed = await client
+          .from('meal_plan_entries')
+          .update({'pantry_used_at': DateTime.now().toUtc().toIso8601String()})
+          .eq('id', e.id!)
+          .isFilter('pantry_used_at', null)
+          .select('id');
+      if ((claimed as List).isEmpty) continue;
+      final after = FreezerStock.afterMeal(item, mealServings: e.servings);
+      final nowMs = DateTime.now().millisecondsSinceEpoch;
+      await repo.applyLocalWrite(
+        after == null
+            ? buildDeleteOp(
+                table: kInventoryTable,
+                id: item.id,
+                nowMillis: nowMs,
+                seq: seq++,
+              )
+            : buildUpdateOp(
+                table: kInventoryTable,
+                id: item.id,
+                changes: {
+                  'quantity': after.quantity,
+                  if (after.servings != null) 'servings': after.servings,
+                },
+                nowMillis: nowMs,
+                seq: seq++,
+              ),
+      );
+      if (after == null) {
+        items.remove(item.id);
+      } else {
+        items[item.id] = InventoryItem.fromMap({
+          ...item.toCacheMap(),
+          'quantity': after.quantity,
+          'servings': after.servings,
+        });
+      }
+      if (item.recipeId != null && item.frozenOn != null) {
+        await ThawFeedback.add(item.recipeId!, item.name);
+      }
+    }
+    unawaited(repo.tryDrain());
+  }
+
   static Future<List<String>> _sync(SupabaseClient client) async {
     final user = client.auth.currentUser;
     if (user == null) return const [];
@@ -242,23 +308,33 @@ class PantryUsage {
           .gte('plan_date', day(now.subtract(const Duration(days: 6))))
           .lte('plan_date', day(now));
       final prefs = PlanPrefs.current.value;
-      final due =
-          [
-            for (final m in rows as List)
-              MealPlanEntry.fromMap(Map<String, dynamic>.from(m)),
-          ].where((e) {
-            if (e.id == null || e.recipeId == null) return false;
-            // Lo que sale del congelador ya se cocinó (y se descontó) antes.
-            if (e.skipped || e.fromFreezer) return false;
-            final at = DateTime(
-              e.date.year,
-              e.date.month,
-              e.date.day,
-              0,
-              prefs.minutesOf(e.mealType),
-            );
-            return !at.isAfter(now);
-          }).toList();
+      bool passed(MealPlanEntry e) => !DateTime(
+        e.date.year,
+        e.date.month,
+        e.date.day,
+        0,
+        prefs.minutesOf(e.mealType),
+      ).isAfter(now);
+      final entries = [
+        for (final m in rows as List)
+          MealPlanEntry.fromMap(Map<String, dynamic>.from(m)),
+      ];
+      // Lo que sale de un táper o una bolsa del congelador se quita de ahí.
+      await _eatFromFreezer(client, [
+        for (final e in entries)
+          if (e.id != null &&
+              e.fromFreezer &&
+              e.inventoryItemId != null &&
+              !e.skipped &&
+              passed(e))
+            e,
+      ]);
+      final due = entries.where((e) {
+        if (e.id == null || e.recipeId == null) return false;
+        // Lo que sale del congelador ya se cocinó (y se descontó) antes.
+        if (e.skipped || e.fromFreezer) return false;
+        return passed(e);
+      }).toList();
       if (due.isEmpty) return const [];
 
       final recipeIds = due.map((e) => e.recipeId!).toSet().toList();

@@ -9159,4 +9159,404 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get planChipSaved => 'Moje sedmice';
+
+  @override
+  String get frzTitle => 'Moj zamrzivač';
+
+  @override
+  String frzReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count porcija spremno',
+      one: '1 porcija spremna',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzLegendDishes(int count) {
+    return '$count u jelima';
+  }
+
+  @override
+  String frzLegendKits(int count) {
+    return '$count u kesama';
+  }
+
+  @override
+  String frzLegendCombos(int count) {
+    return '$count za složiti';
+  }
+
+  @override
+  String get frzEmptyTitle => 'Zamrzivač radi za tebe';
+
+  @override
+  String get frzEmptyMsg =>
+      'Pripremi kese spremne za tavu i dijelove za slaganje obroka odjednom. Ovdje vidiš šta da izvadiš svaki dan.';
+
+  @override
+  String get frzSessionTitle => 'Sesija pripreme';
+
+  @override
+  String get frzSessionHint => 'Složena prema tvom vremenu i onome što fali';
+
+  @override
+  String get frzWeek => 'Ove sedmice vadiš';
+
+  @override
+  String get frzThawNight => 'U frižider večer prije';
+
+  @override
+  String get frzCombos => 'Složi obrok';
+
+  @override
+  String get frzCombosHint => 's onim što imaš';
+
+  @override
+  String frzComboCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dovoljno za $count obroka',
+      one: 'Dovoljno za 1 obrok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzComboOwn => 'Složi drugi';
+
+  @override
+  String get frzUseSoon => 'Potroši prvo';
+
+  @override
+  String frzSince(String date) {
+    return 'Od $date';
+  }
+
+  @override
+  String get frzToPlan => 'U plan';
+
+  @override
+  String get frzDishes => 'Gotova jela';
+
+  @override
+  String get frzKits => 'Kese za kuhanje';
+
+  @override
+  String get frzPieces => 'Za kombinovanje';
+
+  @override
+  String frzRole(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'kit': 'Kesa za kuhanje',
+      'wrapped': 'Umotano, jedno po jedno',
+      'base': 'Prilog',
+      'protein': 'Protein',
+      'sauce': 'Sos',
+      'veg': 'Povrće',
+      'chopped': 'Sjeckano povrće',
+      'other': 'Gotovo jelo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String frzBags(int bags, int portions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bags,
+      locale: localeName,
+      other: '$bags kese',
+      one: '1 kesa',
+    );
+    return '$_temp0 · $portions porcija';
+  }
+
+  @override
+  String frzPortions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count porcija',
+      one: '1 porcija',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I još $count kupljenih proizvoda, u Kod kuće',
+      one: 'I još 1 kupljen proizvod, u Kod kuće',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzEntrySub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count porcija spremno',
+      one: '1 porcija spremna',
+      zero: 'Pripremi kese i dijelove za sedmicu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzComboSub => 'Izaberi po jedno. Sve je iz tvog zamrzivača.';
+
+  @override
+  String get frzComboNone => 'Bez';
+
+  @override
+  String get frzComboNeed =>
+      'Za obrok ti treba prilog (riža, tjestenina) i protein u zamrzivaču.';
+
+  @override
+  String get frzComboNow => 'Za sada';
+
+  @override
+  String get frzComboFridge => 'U frižider za sutra';
+
+  @override
+  String get frzComboDoneNow => 'Gotovo: skinuto iz zamrzivača';
+
+  @override
+  String get frzComboDoneFridge => 'Obrok u frižideru za sutra';
+
+  @override
+  String frzComboFacts(int kcal, int protein) {
+    return '$kcal kcal · $protein g proteina';
+  }
+
+  @override
+  String get frzComboMicro => 'Oko 5 min u mikrovalnoj';
+
+  @override
+  String get frzAnd => 'i';
+
+  @override
+  String frzSessionSub(int minutes) {
+    return 'Oko $minutes min';
+  }
+
+  @override
+  String frzSessionSaves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count obroka riješeno za sedmicu',
+      one: '1 obrok riješen za sedmicu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzBestDay(String day) {
+    return 'Najbolje $day: tvoj najslobodniji dan';
+  }
+
+  @override
+  String get frzTime30 => '30 min';
+
+  @override
+  String get frzTime60 => '1 sat';
+
+  @override
+  String get frzTime120 => '2 sata';
+
+  @override
+  String get frzProcessor => 'Imam multipraktik';
+
+  @override
+  String get frzOut => 'Šta dobiješ';
+
+  @override
+  String get frzOrder => 'Ovim redom';
+
+  @override
+  String frzStepCook(String title, int minutes) {
+    return 'Stavi da se kuha: $title ($minutes min)';
+  }
+
+  @override
+  String frzStepChop(String list) {
+    return 'Sjeckaj sve odjednom: $list';
+  }
+
+  @override
+  String frzStepChopProc(String list) {
+    return 'Sameljaj sve odjednom u multipraktiku: $list';
+  }
+
+  @override
+  String frzStepFill(String title, int bags) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bags,
+      locale: localeName,
+      other: 'Napuni $bags kese',
+      one: 'Napuni 1 kesu',
+    );
+    return '$_temp0: $title';
+  }
+
+  @override
+  String get frzStepCool =>
+      'Ostavi kuhano da se ohladi, najviše 1 sat vani, i podijeli na porcije';
+
+  @override
+  String get frzStepLabel =>
+      'Spljošti kese i u zamrzivač: aplikacija bilježi datume';
+
+  @override
+  String get frzNew => 'Novo';
+
+  @override
+  String frzShopping(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Na listu ($count)',
+      one: 'Na listu (1)',
+      zero: 'Imaš sve',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzShoppingDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stvari na listi',
+      one: '1 stvar na listi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzDone => 'Gotovo, u zamrzivač';
+
+  @override
+  String frzDoneMsg(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count novih stvari u zamrzivaču',
+      one: '1 nova stvar u zamrzivaču',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzSessionEmpty => 'U tom vremenu ništa ne stane. Probaj s više.';
+
+  @override
+  String frzOutKit(int bags, int per) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bags,
+      locale: localeName,
+      other: '$bags kese',
+      one: '1 kesa',
+    );
+    return '$_temp0 po $per porcije · sirovo, kuha se drugi dan';
+  }
+
+  @override
+  String get frzRemove => 'Ukloni';
+
+  @override
+  String get frzFill => 'Napuni kese';
+
+  @override
+  String frzNoCookTime(int minutes) {
+    return '$minutes min · bez kuhanja';
+  }
+
+  @override
+  String get frzLater => 'Na dan kuhanja';
+
+  @override
+  String get frzToday => 'Danas';
+
+  @override
+  String frzCookMinutes(int minutes) {
+    return '$minutes min kuhanja';
+  }
+
+  @override
+  String get frzPrepare => 'Pripremi i zamrzni';
+
+  @override
+  String get frzPrepareTitle => 'Koliko porcija ide u zamrzivač?';
+
+  @override
+  String frzBagSize(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kese od $count porcije',
+      one: 'Kese od 1 porcije',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzPrepared => 'Zamrznuto. Nađi u Moj zamrzivač.';
+
+  @override
+  String get frzEditorLabel => 'Za zamrzivač';
+
+  @override
+  String get frzEditorHint =>
+      'Kesa se puni sirova i kuha drugi dan; dio se kombinuje u obroke.';
+
+  @override
+  String get frzEditorNone => 'Ne';
+
+  @override
+  String get frzRecipesSection => 'Za zamrzivač';
+
+  @override
+  String get frzPieceHint => 'Dijeli se na porcije za obroke';
+
+  @override
+  String get frzRestock => 'Zamrzivač se prazni';
+
+  @override
+  String get frzActionPlan => 'Stavi u plan';
+
+  @override
+  String get frzActionRecipe => 'Pogledaj recept';
+
+  @override
+  String get frzWrapped => 'Umotano, jedno po jedno';
+
+  @override
+  String get frzNoThaw => 'U rernu ili mikrovalnoj, bez odmrzavanja';
+
+  @override
+  String frzStepWrap(String title, int count) {
+    return 'Umotaj jedno po jedno u foliju: $title ($count)';
+  }
+
+  @override
+  String get frzWrappedHint => 'Jedno po osobi; grije se bez odmrzavanja';
+
+  @override
+  String frzUnits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count komada',
+      one: '1 komad',
+    );
+    return '$_temp0';
+  }
 }

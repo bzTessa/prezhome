@@ -16,7 +16,11 @@ String recipeSectionTitle(BuildContext context, RecipeSection s) =>
       RecipeSectionKind.auto => context.l.recAutoName(s.id),
       RecipeSectionKind.usual => context.l.recUsual,
       RecipeSectionKind.meal =>
-        s.id == 'other' ? context.l.recOther : context.l.mealType(s.id),
+        s.id == 'other'
+            ? context.l.recOther
+            : s.id == 'freezer'
+            ? context.l.frzRecipesSection
+            : context.l.mealType(s.id),
     };
 
 /// Pide el nombre de una sección (nueva o al renombrar). Null si se cancela.

@@ -13808,6 +13808,492 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Mis semanas'**
   String get planChipSaved;
+
+  /// No description provided for @frzTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi congelador'**
+  String get frzTitle;
+
+  /// No description provided for @frzReady.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 ración lista} other{{count} raciones listas}}'**
+  String frzReady(int count);
+
+  /// No description provided for @frzLegendDishes.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} de platos'**
+  String frzLegendDishes(int count);
+
+  /// No description provided for @frzLegendKits.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} en bolsas'**
+  String frzLegendKits(int count);
+
+  /// No description provided for @frzLegendCombos.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} para montar'**
+  String frzLegendCombos(int count);
+
+  /// No description provided for @frzEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu congelador, a tu favor'**
+  String get frzEmptyTitle;
+
+  /// No description provided for @frzEmptyMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Prepara bolsas para la sartén y piezas para montar tápers en un rato. Aquí verás qué sacar cada día.'**
+  String get frzEmptyMsg;
+
+  /// No description provided for @frzSessionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesión de preparar'**
+  String get frzSessionTitle;
+
+  /// No description provided for @frzSessionHint.
+  ///
+  /// In es, this message translates to:
+  /// **'La app la arma con tu tiempo y lo que falta'**
+  String get frzSessionHint;
+
+  /// No description provided for @frzWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta semana sacas'**
+  String get frzWeek;
+
+  /// No description provided for @frzThawNight.
+  ///
+  /// In es, this message translates to:
+  /// **'A la nevera la noche antes'**
+  String get frzThawNight;
+
+  /// No description provided for @frzCombos.
+  ///
+  /// In es, this message translates to:
+  /// **'Monta un táper'**
+  String get frzCombos;
+
+  /// No description provided for @frzCombosHint.
+  ///
+  /// In es, this message translates to:
+  /// **'con lo que ya tienes'**
+  String get frzCombosHint;
+
+  /// No description provided for @frzComboCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Da para 1 táper} other{Da para {count} tápers}}'**
+  String frzComboCount(int count);
+
+  /// No description provided for @frzComboOwn.
+  ///
+  /// In es, this message translates to:
+  /// **'Montar otro'**
+  String get frzComboOwn;
+
+  /// No description provided for @frzUseSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'Gástalo antes'**
+  String get frzUseSoon;
+
+  /// No description provided for @frzSince.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde el {date}'**
+  String frzSince(String date);
+
+  /// No description provided for @frzToPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Al plan'**
+  String get frzToPlan;
+
+  /// No description provided for @frzDishes.
+  ///
+  /// In es, this message translates to:
+  /// **'Platos listos'**
+  String get frzDishes;
+
+  /// No description provided for @frzKits.
+  ///
+  /// In es, this message translates to:
+  /// **'Bolsas para cocinar'**
+  String get frzKits;
+
+  /// No description provided for @frzPieces.
+  ///
+  /// In es, this message translates to:
+  /// **'Para combinar'**
+  String get frzPieces;
+
+  /// No description provided for @frzRole.
+  ///
+  /// In es, this message translates to:
+  /// **'{role, select, kit{Bolsa para cocinar} wrapped{Envuelto, uno a uno} base{Base} protein{Proteína} sauce{Salsa} veg{Verdura} chopped{Verdura troceada} other{Plato listo}}'**
+  String frzRole(String role);
+
+  /// No description provided for @frzBags.
+  ///
+  /// In es, this message translates to:
+  /// **'{bags, plural, =1{1 bolsa} other{{bags} bolsas}} · {portions} raciones'**
+  String frzBags(int bags, int portions);
+
+  /// No description provided for @frzPortions.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 ración} other{{count} raciones}}'**
+  String frzPortions(int count);
+
+  /// No description provided for @frzOthers.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Y 1 producto comprado más, en En casa} other{Y {count} productos comprados más, en En casa}}'**
+  String frzOthers(int count);
+
+  /// No description provided for @frzEntrySub.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Prepara bolsas y piezas para la semana} =1{1 ración lista} other{{count} raciones listas}}'**
+  String frzEntrySub(int count);
+
+  /// No description provided for @frzComboSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige una de cada. Todo sale de tu congelador.'**
+  String get frzComboSub;
+
+  /// No description provided for @frzComboNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin'**
+  String get frzComboNone;
+
+  /// No description provided for @frzComboNeed.
+  ///
+  /// In es, this message translates to:
+  /// **'Para montar un táper hace falta una base (arroz, pasta) y una proteína en el congelador.'**
+  String get frzComboNeed;
+
+  /// No description provided for @frzComboNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Para ahora'**
+  String get frzComboNow;
+
+  /// No description provided for @frzComboFridge.
+  ///
+  /// In es, this message translates to:
+  /// **'A la nevera para mañana'**
+  String get frzComboFridge;
+
+  /// No description provided for @frzComboDoneNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecho: descontado del congelador'**
+  String get frzComboDoneNow;
+
+  /// No description provided for @frzComboDoneFridge.
+  ///
+  /// In es, this message translates to:
+  /// **'Táper en la nevera para mañana'**
+  String get frzComboDoneFridge;
+
+  /// No description provided for @frzComboFacts.
+  ///
+  /// In es, this message translates to:
+  /// **'{kcal} kcal · {protein} g de proteína'**
+  String frzComboFacts(int kcal, int protein);
+
+  /// No description provided for @frzComboMicro.
+  ///
+  /// In es, this message translates to:
+  /// **'Unos 5 min de micro'**
+  String get frzComboMicro;
+
+  /// No description provided for @frzAnd.
+  ///
+  /// In es, this message translates to:
+  /// **'y'**
+  String get frzAnd;
+
+  /// No description provided for @frzSessionSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Unos {minutes} min'**
+  String frzSessionSub(int minutes);
+
+  /// No description provided for @frzSessionSaves.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 comida resuelta para entre semana} other{{count} comidas resueltas para entre semana}}'**
+  String frzSessionSaves(int count);
+
+  /// No description provided for @frzBestDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Mejor el {day}: es tu día más libre'**
+  String frzBestDay(String day);
+
+  /// No description provided for @frzTime30.
+  ///
+  /// In es, this message translates to:
+  /// **'30 min'**
+  String get frzTime30;
+
+  /// No description provided for @frzTime60.
+  ///
+  /// In es, this message translates to:
+  /// **'1 hora'**
+  String get frzTime60;
+
+  /// No description provided for @frzTime120.
+  ///
+  /// In es, this message translates to:
+  /// **'2 horas'**
+  String get frzTime120;
+
+  /// No description provided for @frzProcessor.
+  ///
+  /// In es, this message translates to:
+  /// **'Tengo procesadora'**
+  String get frzProcessor;
+
+  /// No description provided for @frzOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Sale de aquí'**
+  String get frzOut;
+
+  /// No description provided for @frzOrder.
+  ///
+  /// In es, this message translates to:
+  /// **'En este orden'**
+  String get frzOrder;
+
+  /// No description provided for @frzStepCook.
+  ///
+  /// In es, this message translates to:
+  /// **'Pon a cocinar {title} ({minutes} min)'**
+  String frzStepCook(String title, int minutes);
+
+  /// No description provided for @frzStepChop.
+  ///
+  /// In es, this message translates to:
+  /// **'Pica de una vez: {list}'**
+  String frzStepChop(String list);
+
+  /// No description provided for @frzStepChopProc.
+  ///
+  /// In es, this message translates to:
+  /// **'Tritura de una vez en la procesadora: {list}'**
+  String frzStepChopProc(String list);
+
+  /// No description provided for @frzStepFill.
+  ///
+  /// In es, this message translates to:
+  /// **'{bags, plural, =1{Llena 1 bolsa} other{Llena {bags} bolsas}}: {title}'**
+  String frzStepFill(String title, int bags);
+
+  /// No description provided for @frzStepCool.
+  ///
+  /// In es, this message translates to:
+  /// **'Deja enfriar lo cocinado, como mucho 1 hora fuera, y repártelo en raciones'**
+  String get frzStepCool;
+
+  /// No description provided for @frzStepLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplana las bolsas y al congelador: la app apunta las fechas'**
+  String get frzStepLabel;
+
+  /// No description provided for @frzNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva'**
+  String get frzNew;
+
+  /// No description provided for @frzShopping.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Tienes de todo} =1{A la compra (1)} other{A la compra ({count})}}'**
+  String frzShopping(int count);
+
+  /// No description provided for @frzShoppingDone.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 cosa a la compra} other{{count} cosas a la compra}}'**
+  String frzShoppingDone(int count);
+
+  /// No description provided for @frzDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecho, al congelador'**
+  String get frzDone;
+
+  /// No description provided for @frzDoneMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 cosa nueva en tu congelador} other{{count} cosas nuevas en tu congelador}}'**
+  String frzDoneMsg(int count);
+
+  /// No description provided for @frzSessionEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'En ese tiempo no cabe nada. Prueba con más.'**
+  String get frzSessionEmpty;
+
+  /// No description provided for @frzOutKit.
+  ///
+  /// In es, this message translates to:
+  /// **'{bags, plural, =1{1 bolsa} other{{bags} bolsas}} de {per} raciones · crudo, se cocina otro día'**
+  String frzOutKit(int bags, int per);
+
+  /// No description provided for @frzRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get frzRemove;
+
+  /// No description provided for @frzFill.
+  ///
+  /// In es, this message translates to:
+  /// **'Llenar las bolsas'**
+  String get frzFill;
+
+  /// No description provided for @frzNoCookTime.
+  ///
+  /// In es, this message translates to:
+  /// **'{minutes} min · sin cocinar'**
+  String frzNoCookTime(int minutes);
+
+  /// No description provided for @frzLater.
+  ///
+  /// In es, this message translates to:
+  /// **'El día que toque'**
+  String get frzLater;
+
+  /// No description provided for @frzToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get frzToday;
+
+  /// No description provided for @frzCookMinutes.
+  ///
+  /// In es, this message translates to:
+  /// **'{minutes} min al fuego'**
+  String frzCookMinutes(int minutes);
+
+  /// No description provided for @frzPrepare.
+  ///
+  /// In es, this message translates to:
+  /// **'Preparar y al congelador'**
+  String get frzPrepare;
+
+  /// No description provided for @frzPrepareTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuántas raciones van al congelador?'**
+  String get frzPrepareTitle;
+
+  /// No description provided for @frzBagSize.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Bolsas de 1 ración} other{Bolsas de {count} raciones}}'**
+  String frzBagSize(int count);
+
+  /// No description provided for @frzPrepared.
+  ///
+  /// In es, this message translates to:
+  /// **'Al congelador. Lo tienes en Mi congelador.'**
+  String get frzPrepared;
+
+  /// No description provided for @frzEditorLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Para el congelador'**
+  String get frzEditorLabel;
+
+  /// No description provided for @frzEditorHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Una bolsa se llena en crudo y se cocina otro día; una pieza se combina en tápers.'**
+  String get frzEditorHint;
+
+  /// No description provided for @frzEditorNone.
+  ///
+  /// In es, this message translates to:
+  /// **'No'**
+  String get frzEditorNone;
+
+  /// No description provided for @frzRecipesSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Para el congelador'**
+  String get frzRecipesSection;
+
+  /// No description provided for @frzPieceHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Se reparte en raciones para montar tápers'**
+  String get frzPieceHint;
+
+  /// No description provided for @frzRestock.
+  ///
+  /// In es, this message translates to:
+  /// **'Te queda poco en el congelador'**
+  String get frzRestock;
+
+  /// No description provided for @frzActionPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponerlo en el plan'**
+  String get frzActionPlan;
+
+  /// No description provided for @frzActionRecipe.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver la receta'**
+  String get frzActionRecipe;
+
+  /// No description provided for @frzWrapped.
+  ///
+  /// In es, this message translates to:
+  /// **'Envueltos, uno a uno'**
+  String get frzWrapped;
+
+  /// No description provided for @frzNoThaw.
+  ///
+  /// In es, this message translates to:
+  /// **'Al horno o al micro, sin descongelar'**
+  String get frzNoThaw;
+
+  /// No description provided for @frzStepWrap.
+  ///
+  /// In es, this message translates to:
+  /// **'Envuelve uno a uno en film o papel de aluminio: {title} ({count})'**
+  String frzStepWrap(String title, int count);
+
+  /// No description provided for @frzWrappedHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno por persona; se calienta sin descongelar'**
+  String get frzWrappedHint;
+
+  /// No description provided for @frzUnits.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 unidad} other{{count} unidades}}'**
+  String frzUnits(int count);
 }
 
 class _AppLocalizationsDelegate
