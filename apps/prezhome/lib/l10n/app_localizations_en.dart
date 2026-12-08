@@ -7637,6 +7637,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hintOk => 'Got it';
 
   @override
+  String get tourSkip => 'Skip';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourBack => 'Back';
+
+  @override
+  String get tourDone => 'Get started';
+
+  @override
+  String get tourHoyTitle => 'Today';
+
+  @override
+  String get tourHoyBody =>
+      'Your day at a glance: what you are eating, what needs doing and what expires soon.';
+
+  @override
+  String get tourComidaTitle => 'Meals';
+
+  @override
+  String get tourComidaBody =>
+      'Your week of meals. Tap one to change it, see the recipe or cook it step by step.';
+
+  @override
+  String get tourListaTitle => 'Shopping list';
+
+  @override
+  String get tourListaBody =>
+      'It fills itself from the plan. What you tick goes to the cart and, when you save, to At home.';
+
+  @override
+  String get tourEnCasaTitle => 'At home';
+
+  @override
+  String get tourEnCasaBody =>
+      'What you have, by zone, and when it expires, so you never buy it twice.';
+
+  @override
+  String get tourTareasTitle => 'Chores';
+
+  @override
+  String get tourTareasBody =>
+      'Who does what at home. Repeating chores come back on their own.';
+
+  @override
+  String get tourMasTitle => 'The + button';
+
+  @override
+  String get tourMasBody =>
+      'Jot down anything from any screen: something you are out of, a chore, a receipt or a photo of a dish.';
+
+  @override
+  String get tourCasaTitle => 'And more, whenever you like';
+
+  @override
+  String tourCasaBody(
+    String home,
+    String extras,
+    String settings,
+    String help,
+  ) {
+    return 'Pets, bills, plants or the car can be turned on in $home > $extras. This tour lives in $settings > $help.';
+  }
+
+  @override
+  String get stTour => 'Take the app tour';
+
+  @override
+  String get stTourSub => 'A quick look at each tab';
+
+  @override
   String get pqTitle => 'Little ones';
 
   @override

@@ -7663,6 +7663,79 @@ class AppLocalizationsCa extends AppLocalizations {
   String get hintOk => 'Entesos';
 
   @override
+  String get tourSkip => 'Salta';
+
+  @override
+  String get tourNext => 'Següent';
+
+  @override
+  String get tourBack => 'Enrere';
+
+  @override
+  String get tourDone => 'Comença';
+
+  @override
+  String get tourHoyTitle => 'Avui';
+
+  @override
+  String get tourHoyBody =>
+      'El teu dia d\'un cop d\'ull: què es menja, què toca fer i què caduca aviat.';
+
+  @override
+  String get tourComidaTitle => 'Menjar';
+
+  @override
+  String get tourComidaBody =>
+      'La teva setmana d\'àpats. Toca\'n un per canviar-lo, veure la recepta o cuinar-lo pas a pas.';
+
+  @override
+  String get tourListaTitle => 'Llista de la compra';
+
+  @override
+  String get tourListaBody =>
+      'Surt sola del pla. El que marques va al carro i, en desar, passa a A casa.';
+
+  @override
+  String get tourEnCasaTitle => 'A casa';
+
+  @override
+  String get tourEnCasaBody =>
+      'El que tens per zones i quan caduca, per no comprar-ho dues vegades.';
+
+  @override
+  String get tourTareasTitle => 'Tasques';
+
+  @override
+  String get tourTareasBody =>
+      'El repartiment de la casa. Les que es repeteixen tornen soles.';
+
+  @override
+  String get tourMasTitle => 'El botó +';
+
+  @override
+  String get tourMasBody =>
+      'Per apuntar el que sigui des de qualsevol pantalla: alguna cosa que falta, una tasca, el tiquet o la foto d\'un plat.';
+
+  @override
+  String get tourCasaTitle => 'I quan vulguis, més';
+
+  @override
+  String tourCasaBody(
+    String home,
+    String extras,
+    String settings,
+    String help,
+  ) {
+    return 'Mascotes, factures, plantes o el cotxe s\'activen a $home > $extras. Aquest tour és a $settings > $help.';
+  }
+
+  @override
+  String get stTour => 'Veure el tour de l\'app';
+
+  @override
+  String get stTourSub => 'Un repàs ràpid de cada pestanya';
+
+  @override
   String get pqTitle => 'Petits';
 
   @override

@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:intl/intl.dart';
 
+import 'main_shell.dart';
 import 'economy_screen.dart';
 import 'shared_expenses_screen.dart';
 import 'daily_items_screen.dart';
@@ -1266,6 +1267,13 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           title: context.l.stSecHelp,
           children: [
             SettingsRow(
+              icon: Icons.explore_outlined,
+              title: context.l.stTour,
+              subtitle: context.l.stTourSub,
+              image: 'assets/images/bienvenida_casa.png',
+              onTap: _replayTour,
+            ),
+            SettingsRow(
               icon: Icons.mail_outline_rounded,
               title: context.l.stSupport,
               subtitle: '${context.l.stSupportSub} · $supportEmail',
@@ -1280,6 +1288,14 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           ],
         ),
       ],
+    );
+  }
+
+  /// Vuelve a la pantalla principal y repite el minitour.
+  void _replayTour() {
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => MainShell.current?.startTour(),
     );
   }
 

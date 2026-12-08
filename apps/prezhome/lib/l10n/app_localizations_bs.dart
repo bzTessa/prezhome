@@ -7567,6 +7567,79 @@ class AppLocalizationsBs extends AppLocalizations {
   String get hintOk => 'Razumijem';
 
   @override
+  String get tourSkip => 'Preskoči';
+
+  @override
+  String get tourNext => 'Dalje';
+
+  @override
+  String get tourBack => 'Nazad';
+
+  @override
+  String get tourDone => 'Počni';
+
+  @override
+  String get tourHoyTitle => 'Danas';
+
+  @override
+  String get tourHoyBody =>
+      'Tvoj dan na prvi pogled: šta se jede, šta treba uraditi i šta uskoro ističe.';
+
+  @override
+  String get tourComidaTitle => 'Obroci';
+
+  @override
+  String get tourComidaBody =>
+      'Tvoja sedmica obroka. Dodirni obrok da ga promijeniš, vidiš recept ili kuhaš korak po korak.';
+
+  @override
+  String get tourListaTitle => 'Lista za kupovinu';
+
+  @override
+  String get tourListaBody =>
+      'Sama se puni iz plana. Što označiš ide u korpu, a kad spremiš, prelazi u Kod kuće.';
+
+  @override
+  String get tourEnCasaTitle => 'Kod kuće';
+
+  @override
+  String get tourEnCasaBody =>
+      'Šta imaš, po zonama, i kad ističe, da ne kupuješ dvaput.';
+
+  @override
+  String get tourTareasTitle => 'Zadaci';
+
+  @override
+  String get tourTareasBody =>
+      'Podjela kućnih poslova. Oni koji se ponavljaju vraćaju se sami.';
+
+  @override
+  String get tourMasTitle => 'Dugme +';
+
+  @override
+  String get tourMasBody =>
+      'Zapiši bilo šta s bilo kojeg ekrana: nešto što fali, zadatak, račun ili fotografiju jela.';
+
+  @override
+  String get tourCasaTitle => 'I još, kad god želiš';
+
+  @override
+  String tourCasaBody(
+    String home,
+    String extras,
+    String settings,
+    String help,
+  ) {
+    return 'Ljubimci, računi, biljke ili auto uključuju se u $home > $extras. Ova tura je u $settings > $help.';
+  }
+
+  @override
+  String get stTour => 'Pogledaj turu aplikacije';
+
+  @override
+  String get stTourSub => 'Brzi pregled svake kartice';
+
+  @override
   String get pqTitle => 'Mališani';
 
   @override

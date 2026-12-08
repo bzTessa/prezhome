@@ -7659,6 +7659,79 @@ class AppLocalizationsIt extends AppLocalizations {
   String get hintOk => 'Capito';
 
   @override
+  String get tourSkip => 'Salta';
+
+  @override
+  String get tourNext => 'Avanti';
+
+  @override
+  String get tourBack => 'Indietro';
+
+  @override
+  String get tourDone => 'Inizia';
+
+  @override
+  String get tourHoyTitle => 'Oggi';
+
+  @override
+  String get tourHoyBody =>
+      'La tua giornata a colpo d\'occhio: cosa si mangia, cosa c\'è da fare e cosa scade presto.';
+
+  @override
+  String get tourComidaTitle => 'Pasti';
+
+  @override
+  String get tourComidaBody =>
+      'La tua settimana di pasti. Tocca un pasto per cambiarlo, vedere la ricetta o cucinarlo passo passo.';
+
+  @override
+  String get tourListaTitle => 'Lista della spesa';
+
+  @override
+  String get tourListaBody =>
+      'Si riempie dal piano. Ciò che spunti va nel carrello e, salvando, passa a In casa.';
+
+  @override
+  String get tourEnCasaTitle => 'In casa';
+
+  @override
+  String get tourEnCasaBody =>
+      'Quello che hai, per zone, e quando scade, per non comprarlo due volte.';
+
+  @override
+  String get tourTareasTitle => 'Faccende';
+
+  @override
+  String get tourTareasBody =>
+      'La divisione della casa. Quelle che si ripetono tornano da sole.';
+
+  @override
+  String get tourMasTitle => 'Il pulsante +';
+
+  @override
+  String get tourMasBody =>
+      'Per annotare qualsiasi cosa da ogni schermata: qualcosa che manca, una faccenda, lo scontrino o la foto di un piatto.';
+
+  @override
+  String get tourCasaTitle => 'E quando vuoi, di più';
+
+  @override
+  String tourCasaBody(
+    String home,
+    String extras,
+    String settings,
+    String help,
+  ) {
+    return 'Animali, bollette, piante o l\'auto si attivano in $home > $extras. Questo tour è in $settings > $help.';
+  }
+
+  @override
+  String get stTour => 'Guarda il tour dell\'app';
+
+  @override
+  String get stTourSub => 'Un giro veloce di ogni scheda';
+
+  @override
   String get pqTitle => 'Piccoli';
 
   @override

@@ -11679,6 +11679,126 @@ abstract class AppLocalizations {
   /// **'Entendido'**
   String get hintOk;
 
+  /// No description provided for @tourSkip.
+  ///
+  /// In es, this message translates to:
+  /// **'Saltar'**
+  String get tourSkip;
+
+  /// No description provided for @tourNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get tourNext;
+
+  /// No description provided for @tourBack.
+  ///
+  /// In es, this message translates to:
+  /// **'Atrás'**
+  String get tourBack;
+
+  /// No description provided for @tourDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar'**
+  String get tourDone;
+
+  /// No description provided for @tourHoyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get tourHoyTitle;
+
+  /// No description provided for @tourHoyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu día de un vistazo: qué se come, qué toca hacer y qué caduca pronto.'**
+  String get tourHoyBody;
+
+  /// No description provided for @tourComidaTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Comida'**
+  String get tourComidaTitle;
+
+  /// No description provided for @tourComidaBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu semana de comidas. Toca una para cambiarla, ver la receta o cocinarla paso a paso.'**
+  String get tourComidaBody;
+
+  /// No description provided for @tourListaTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lista de la compra'**
+  String get tourListaTitle;
+
+  /// No description provided for @tourListaBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Sale sola del plan. Lo que tachas va al carrito y, al guardar, pasa a En casa.'**
+  String get tourListaBody;
+
+  /// No description provided for @tourEnCasaTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'En casa'**
+  String get tourEnCasaTitle;
+
+  /// No description provided for @tourEnCasaBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que tienes por zonas y cuándo caduca, para no comprar dos veces.'**
+  String get tourEnCasaBody;
+
+  /// No description provided for @tourTareasTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tareas'**
+  String get tourTareasTitle;
+
+  /// No description provided for @tourTareasBody.
+  ///
+  /// In es, this message translates to:
+  /// **'El reparto de la casa. Las que se repiten vuelven solas.'**
+  String get tourTareasBody;
+
+  /// No description provided for @tourMasTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'El botón +'**
+  String get tourMasTitle;
+
+  /// No description provided for @tourMasBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Para apuntar lo que sea desde cualquier pantalla: algo que falta, una tarea, el ticket del súper o la foto de un plato.'**
+  String get tourMasBody;
+
+  /// No description provided for @tourCasaTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Y cuando quieras, más'**
+  String get tourCasaTitle;
+
+  /// No description provided for @tourCasaBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Mascotas, facturas, plantas o el coche se encienden en {home} > {extras}. Este tour está en {settings} > {help}.'**
+  String tourCasaBody(String home, String extras, String settings, String help);
+
+  /// No description provided for @stTour.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver el tour de la app'**
+  String get stTour;
+
+  /// No description provided for @stTourSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Un repaso rápido de cada pestaña'**
+  String get stTourSub;
+
   /// No description provided for @pqTitle.
   ///
   /// In es, this message translates to:
