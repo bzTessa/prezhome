@@ -13,6 +13,7 @@ String? homeExtraImage(HomeExtra e) => switch (e) {
   HomeExtra.bills => 'assets/images/est_pagos.png',
   HomeExtra.guests => 'assets/images/cat_cena.png',
   HomeExtra.plants => 'assets/images/est_exterior.png',
+  HomeExtra.meds => 'assets/images/zona_botiquin.png',
   // Aún sin dibujo propio: su icono.
   HomeExtra.trips || HomeExtra.car => null,
 };
@@ -25,6 +26,7 @@ IconData homeExtraIcon(HomeExtra e) => switch (e) {
   HomeExtra.guests => Icons.groups_outlined,
   HomeExtra.plants => Icons.local_florist_outlined,
   HomeExtra.car => Icons.directions_car_outlined,
+  HomeExtra.meds => Icons.medical_services_outlined,
 };
 
 String homeExtraTitle(BuildContext context, HomeExtra e) => switch (e) {
@@ -34,6 +36,7 @@ String homeExtraTitle(BuildContext context, HomeExtra e) => switch (e) {
   HomeExtra.guests => context.l.xtGuests,
   HomeExtra.plants => context.l.xtPlants,
   HomeExtra.car => context.l.xtCar,
+  HomeExtra.meds => context.l.medTitle,
 };
 
 String homeExtraSub(BuildContext context, HomeExtra e) => switch (e) {
@@ -43,6 +46,7 @@ String homeExtraSub(BuildContext context, HomeExtra e) => switch (e) {
   HomeExtra.guests => context.l.xtGuestsSub,
   HomeExtra.plants => context.l.xtPlantsSub,
   HomeExtra.car => context.l.xtCarSub,
+  HomeExtra.meds => context.l.medExtraSub,
 };
 
 /// «¿Qué más hay en tu casa?»: enciende o apaga los apartados opcionales.

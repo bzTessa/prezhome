@@ -10,6 +10,7 @@ import '../../daily_items_screen.dart';
 import '../../guests_screen.dart';
 import '../../home_info_screen.dart';
 import '../../l10n/l10n.dart';
+import '../../medicine_cabinet_screen.dart';
 import '../../models/home_extras.dart';
 import '../../models/home_person.dart';
 import '../../models/peques_guide.dart';
@@ -172,6 +173,12 @@ class _CasaSectionState extends State<CasaSection> {
                   Icons.directions_car_outlined,
                   null,
                   () => _push(CarScreen(homeId: homeId)),
+                ),
+                HomeExtra.meds => _CasaTile(
+                  l.medTitle,
+                  Icons.medical_services_outlined,
+                  'assets/images/zona_botiquin.png',
+                  () => _push(MedicineCabinetScreen(homeId: homeId)),
                 ),
               },
           if (_kids.isNotEmpty)

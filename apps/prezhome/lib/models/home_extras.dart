@@ -6,7 +6,8 @@ enum HomeExtra {
   trips('trips'),
   guests('guests'),
   plants('plants'),
-  car('car');
+  car('car'),
+  meds('meds');
 
   const HomeExtra(this.id);
   final String id;

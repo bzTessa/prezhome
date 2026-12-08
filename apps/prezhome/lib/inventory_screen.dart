@@ -43,6 +43,7 @@ import 'widgets/pending_sync_indicator.dart';
 import 'utils/friendly_error.dart';
 import 'utils/kitchen_zones.dart';
 import 'widgets/kitchen/kitchen_zones_grid.dart';
+import 'widgets/kitchen/cabinet_zone_row.dart';
 import 'widgets/animations/app_transitions.dart';
 import 'discover_recipes_screen.dart';
 import 'l10n/l10n.dart';
@@ -854,12 +855,28 @@ class _InventoryScreenState extends State<InventoryScreen> {
 
             final items = snapshot.data ?? [];
             if (items.isEmpty) {
-              return EmptyState(
-                image: 'assets/images/vacio_despensa.png',
-                title: context.l.panEmptyTitle,
-                message: context.l.panEmptyHint,
-                actionLabel: context.l.panAddProduct,
-                onAction: _openAddOptions,
+              return Column(
+                children: [
+                  Expanded(
+                    child: EmptyState(
+                      image: 'assets/images/vacio_despensa.png',
+                      title: context.l.panEmptyTitle,
+                      message: context.l.panEmptyHint,
+                      actionLabel: context.l.panAddProduct,
+                      onAction: _openAddOptions,
+                    ),
+                  ),
+                  // El botiquín no depende de la cocina: se ve aunque esté vacía.
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.lg,
+                      0,
+                      AppSpacing.lg,
+                      96,
+                    ),
+                    child: CabinetZoneRow(homeId: _homeId),
+                  ),
+                ],
               );
             }
 
@@ -971,6 +988,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
           onAdd: widget.embedded ? _openAddOptions : null,
           trailing: _cleanupMenu(items, zone),
         ),
+        CabinetZoneRow(homeId: _homeId),
         const SizedBox(height: AppSpacing.md),
         TextField(
           controller: _searchCtrl,
