@@ -1116,6 +1116,8 @@
   "aiSaveChanges": "Änderungen speichern",
   "aiSaveNew": "Im Vorrat speichern",
   "kzMyKitchen": "Meine Küche",
+  "kzSoonCount": "{count, plural, =1{1 läuft bald ab} other{{count} laufen bald ab}}",
+  "kzExpiredCount": "{count, plural, =1{1 abgelaufen} other{{count} abgelaufen}}",
   "kzEmpty": "Leer",
   "kzAllGood": "Alles ok",
   "phStore": "Supermarkt-Produkt wählen",

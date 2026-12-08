@@ -1116,6 +1116,8 @@
   "aiSaveChanges": "Guardar alterações",
   "aiSaveNew": "Guardar na despensa",
   "kzMyKitchen": "A minha cozinha",
+  "kzSoonCount": "{count, plural, =1{1 expira em breve} other{{count} expiram em breve}}",
+  "kzExpiredCount": "{count, plural, =1{1 expirado} other{{count} expirados}}",
   "kzEmpty": "Vazia",
   "kzAllGood": "Em dia",
   "phStore": "Escolher produto do supermercado",

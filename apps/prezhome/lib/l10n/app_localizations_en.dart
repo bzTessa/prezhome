@@ -4329,6 +4329,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kzMyKitchen => 'My kitchen';
 
   @override
+  String kzSoonCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expiring soon',
+      one: '1 expiring soon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kzExpiredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expired',
+      one: '1 expired',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get kzEmpty => 'Empty';
 
   @override
@@ -9221,7 +9243,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get casaYourHome => 'Your home';
 
   @override
-  String get planChipAi => 'With AI';
+  String get planChipAi => 'Ready weeks';
 
   @override
   String get planChipMonth => 'Month';
@@ -9627,5 +9649,134 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 piece',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get adTitle => 'Adapt recipe';
+
+  @override
+  String get adEntryHint => 'Swap ingredients, diet or spice';
+
+  @override
+  String adEntryMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missing: swap them for what you have',
+      one: '1 missing: swap it for what you have',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adMissingTitle => 'I don\'t have';
+
+  @override
+  String get adMissingHint => 'I\'ll swap it for something you have at home.';
+
+  @override
+  String get adGoalsTitle => 'Make it';
+
+  @override
+  String adGoal(String goal) {
+    String _temp0 = intl.Intl.selectLogic(goal, {
+      'vegetarian': 'Vegetarian',
+      'vegan': 'Vegan',
+      'glutenFree': 'Gluten-free',
+      'lactoseFree': 'Lactose-free',
+      'lighter': 'Lighter',
+      'moreProtein': 'More protein',
+      'lessSpicy': 'Less spicy',
+      'quicker': 'Quicker',
+      'kids': 'For kids',
+      'cheaper': 'Cheaper',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get adNote => 'Anything else (optional)';
+
+  @override
+  String get adGo => 'Adapt';
+
+  @override
+  String get adCost => 'Uses 1 of this month\'s uses.';
+
+  @override
+  String get adWorking => 'Adapting the recipe…';
+
+  @override
+  String get adResultTitle => 'Here it is';
+
+  @override
+  String get adIngredients => 'See all ingredients';
+
+  @override
+  String get adSaveNew => 'Save as new recipe';
+
+  @override
+  String get adReplace => 'Change this recipe';
+
+  @override
+  String get adReplaceTitle => 'Change the recipe?';
+
+  @override
+  String get adReplaceBody =>
+      'The current version will be lost. To keep both, save it as a new recipe.';
+
+  @override
+  String get adSavedNew => 'Saved as a new recipe';
+
+  @override
+  String get adReplaced => 'Recipe changed';
+
+  @override
+  String get ptTitle => 'Ready weeks';
+
+  @override
+  String get ptHint =>
+      'New recipes for the people at home. Replaces this week\'s meals (repeating ones stay) and redoes the shopping list. Uses 1 of this month\'s uses.';
+
+  @override
+  String ptName(String theme) {
+    String _temp0 = intl.Intl.selectLogic(theme, {
+      'balanced': 'Balanced',
+      'cheap': 'Budget',
+      'quick': 'Quick',
+      'protein': 'High protein',
+      'veggie': 'Vegetarian',
+      'light': 'Light',
+      'noOven': 'No oven',
+      'lunchbox': 'Lunchbox',
+      'kids': 'For kids',
+      'pantry': 'From what you have',
+      'other': 'Week',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ptBlurb(String theme) {
+    String _temp0 = intl.Intl.selectLogic(theme, {
+      'balanced': 'Pulses, fish and veg well spread',
+      'cheap': 'Seasonal, nothing left over',
+      'quick': 'Everything in 30 minutes or less',
+      'protein': '30 g or more per plate',
+      'veggie': 'No meat or fish',
+      'light': 'Fewer calories, light dinners',
+      'noOven': 'Pan, pot or microwave',
+      'lunchbox': 'Meals that travel well',
+      'kids': 'Dishes kids enjoy',
+      'pantry': 'Use what you have, buy little',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ptWorking(String name) {
+    return 'Preparing the «$name» week… it can take up to a minute.';
   }
 }

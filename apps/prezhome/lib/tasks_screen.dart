@@ -852,14 +852,14 @@ class _TasksScreenState extends State<TasksScreen> {
             ? null
             : AppBar(title: Text(context.l.tabLabel('tareas'))),
         body: AppColors.warmLight
-            ? SafeArea(
-                bottom: false,
-                child: Column(
-                  children: [
-                    WarmTabHeader(title: context.l.tabLabel('tareas')),
-                    Expanded(child: _body()),
-                  ],
-                ),
+            ? Column(
+                children: [
+                  WarmTabHeader(
+                    title: context.l.tabLabel('tareas'),
+                    icon: Icons.check_circle_rounded,
+                  ),
+                  Expanded(child: _body()),
+                ],
               )
             : _body(),
       ),
@@ -3184,7 +3184,7 @@ class _PresetTile extends StatelessWidget {
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   height: 1.15,
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,

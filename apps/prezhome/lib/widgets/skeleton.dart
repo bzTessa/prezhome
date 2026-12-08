@@ -426,8 +426,8 @@ class ShoppingSkeleton extends StatelessWidget {
   }
 }
 
-/// Despensa: título "Mi cocina", fila de chips de zonas, botón de
-/// ideas y la lista de la zona (foto 52 + nombre y cantidad) en un bloque.
+/// En casa: título "Mi cocina", "Para gastar ya" (tres filas con foto 52) y
+/// las zonas en fichas grandes de dos en dos.
 class PantrySkeleton extends StatelessWidget {
   const PantrySkeleton({super.key});
 
@@ -436,55 +436,37 @@ class PantrySkeleton extends StatelessWidget {
     return _list(
       const EdgeInsets.fromLTRB(
         AppSpacing.lg,
-        AppSpacing.lg,
+        AppSpacing.md,
         AppSpacing.lg,
         112,
       ),
       [
         const Row(
           children: [
-            Bone(width: 130, height: 26, radius: 8),
+            Bone(width: 120, height: 22, radius: 8),
             SizedBox(width: AppSpacing.sm),
             Bone(width: 80, height: 12),
           ],
         ),
-        const SizedBox(height: AppSpacing.md),
-        // Misma forma que KitchenZonesGrid: una fila de chips.
-        const SizedBox(
-          height: 44,
-          child: Row(
-            children: [
-              Bone(width: 104, height: 44, radius: 999),
-              SizedBox(width: AppSpacing.sm),
-              Bone(width: 124, height: 44, radius: 999),
-              SizedBox(width: AppSpacing.sm),
-              Bone(width: 104, height: 44, radius: 999),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        const Bone(height: 44, radius: 999),
         const SizedBox(height: AppSpacing.lg),
-        const Padding(
-          padding: EdgeInsets.only(left: 4, bottom: AppSpacing.sm),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Bone(width: 90, height: 12),
-          ),
+        const Align(
+          alignment: Alignment.centerLeft,
+          child: Bone(width: 130, height: 18, radius: 6),
         ),
+        const SizedBox(height: AppSpacing.sm),
         BoneCard(
-          radius: AppRadius.md,
+          radius: AppRadius.lg,
           padding: EdgeInsets.zero,
           child: Column(
             children: [
-              for (var i = 0; i < 5; i++) ...[
+              for (var i = 0; i < 3; i++) ...[
                 if (i > 0)
-                  Divider(height: 1, indent: 76, color: AppColors.line),
+                  Divider(height: 1, indent: 80, color: AppColors.line),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                   child: Row(
                     children: [
-                      const Bone(width: 52, height: 52, radius: 14),
+                      const Bone(width: 52, height: 52, radius: 12),
                       const SizedBox(width: 12),
                       _lines(i.isEven ? 130 : 100, 70),
                     ],
@@ -494,6 +476,18 @@ class PantrySkeleton extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(height: AppSpacing.xl),
+        // Misma forma que KitchenZonesGrid: fichas de 150 de dos en dos.
+        for (var r = 0; r < 3; r++) ...[
+          if (r > 0) const SizedBox(height: AppSpacing.md),
+          const Row(
+            children: [
+              Expanded(child: Bone(height: 150, radius: 24)),
+              SizedBox(width: AppSpacing.md),
+              Expanded(child: Bone(height: 150, radius: 24)),
+            ],
+          ),
+        ],
       ],
     );
   }

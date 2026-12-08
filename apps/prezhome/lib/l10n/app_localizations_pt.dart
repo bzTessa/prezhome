@@ -4339,6 +4339,28 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kzMyKitchen => 'A minha cozinha';
 
   @override
+  String kzSoonCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expiram em breve',
+      one: '1 expira em breve',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kzExpiredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expirados',
+      one: '1 expirado',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get kzEmpty => 'Vazia';
 
   @override
@@ -9653,5 +9675,134 @@ class AppLocalizationsPt extends AppLocalizations {
       one: '1 unidade',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get adTitle => 'Adaptar receta';
+
+  @override
+  String get adEntryHint => 'Cambia ingredientes, dieta o picante';
+
+  @override
+  String adEntryMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Te faltan $count: cámbialos por lo que tienes',
+      one: 'Te falta 1: cámbialo por lo que tienes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adMissingTitle => 'No tengo';
+
+  @override
+  String get adMissingHint => 'Lo cambio por algo que tengas en casa.';
+
+  @override
+  String get adGoalsTitle => 'Hazla';
+
+  @override
+  String adGoal(String goal) {
+    String _temp0 = intl.Intl.selectLogic(goal, {
+      'vegetarian': 'Vegetariana',
+      'vegan': 'Vegana',
+      'glutenFree': 'Sin gluten',
+      'lactoseFree': 'Sin lactosa',
+      'lighter': 'Más ligera',
+      'moreProtein': 'Más proteína',
+      'lessSpicy': 'Menos picante',
+      'quicker': 'Más rápida',
+      'kids': 'Para peques',
+      'cheaper': 'Más barata',
+      'other': 'Otra',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get adNote => 'Otra cosa (opcional)';
+
+  @override
+  String get adGo => 'Adaptar';
+
+  @override
+  String get adCost => 'Gasta 1 uso del mes.';
+
+  @override
+  String get adWorking => 'Adaptando la receta…';
+
+  @override
+  String get adResultTitle => 'Así queda';
+
+  @override
+  String get adIngredients => 'Ver todos los ingredientes';
+
+  @override
+  String get adSaveNew => 'Guardar como receta nueva';
+
+  @override
+  String get adReplace => 'Cambiar esta receta';
+
+  @override
+  String get adReplaceTitle => '¿Cambiar la receta?';
+
+  @override
+  String get adReplaceBody =>
+      'La versión de ahora se pierde. Para conservar las dos, guárdala como receta nueva.';
+
+  @override
+  String get adSavedNew => 'Guardada como receta nueva';
+
+  @override
+  String get adReplaced => 'Receta cambiada';
+
+  @override
+  String get ptTitle => 'Semanas listas';
+
+  @override
+  String get ptHint =>
+      'Recetas nuevas para quien vive en casa. Cambia las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso del mes.';
+
+  @override
+  String ptName(String theme) {
+    String _temp0 = intl.Intl.selectLogic(theme, {
+      'balanced': 'Equilibrada',
+      'cheap': 'Barata',
+      'quick': 'Rápida',
+      'protein': 'Alta en proteína',
+      'veggie': 'Vegetariana',
+      'light': 'Ligera',
+      'noOven': 'Sin horno',
+      'lunchbox': 'Para el táper',
+      'kids': 'Para peques',
+      'pantry': 'Con lo de casa',
+      'other': 'Semana',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ptBlurb(String theme) {
+    String _temp0 = intl.Intl.selectLogic(theme, {
+      'balanced': 'Legumbre, pescado y verdura bien repartidos',
+      'cheap': 'De temporada y sin que sobre nada',
+      'quick': 'Todo en 30 minutos o menos',
+      'protein': '30 g o más por plato',
+      'veggie': 'Sin carne ni pescado',
+      'light': 'Menos calorías y cenas suaves',
+      'noOven': 'Sartén, olla o microondas',
+      'lunchbox': 'Comidas que aguantan para llevar',
+      'kids': 'Platos que gustan a los niños',
+      'pantry': 'Gasta lo que tienes y compra poco',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ptWorking(String name) {
+    return 'Preparando la semana «$name»… tarda hasta un minuto.';
   }
 }

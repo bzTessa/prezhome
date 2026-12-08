@@ -1116,6 +1116,8 @@
   "aiSaveChanges": "Enregistrer",
   "aiSaveNew": "Enregistrer au garde-manger",
   "kzMyKitchen": "Ma cuisine",
+  "kzSoonCount": "{count, plural, =1{1 périme bientôt} other{{count} périment bientôt}}",
+  "kzExpiredCount": "{count, plural, =1{1 périmé} other{{count} périmés}}",
   "kzEmpty": "Vide",
   "kzAllGood": "À jour",
   "phStore": "Choisir un produit du supermarché",

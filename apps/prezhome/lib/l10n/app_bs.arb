@@ -1116,6 +1116,8 @@
   "aiSaveChanges": "Sačuvaj izmjene",
   "aiSaveNew": "Sačuvaj u ostavu",
   "kzMyKitchen": "Moja kuhinja",
+  "kzSoonCount": "{count, plural, =1{1 uskoro ističe} other{{count} uskoro ističe}}",
+  "kzExpiredCount": "{count, plural, =1{1 isteklo} other{{count} isteklo}}",
   "kzEmpty": "Prazno",
   "kzAllGood": "Sve u redu",
   "phStore": "Odaberi proizvod iz marketa",

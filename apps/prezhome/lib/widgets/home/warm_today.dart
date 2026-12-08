@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import '../../models/recipe.dart';
 import '../../theme/app_motion.dart';
+import '../../theme/app_section.dart';
 import '../../theme/app_theme.dart';
 import '../animations/animated_counter.dart';
 import '../cat_glow.dart';
@@ -207,7 +208,19 @@ class WarmMealHero extends StatelessWidget {
   }
 }
 
-enum WarmTileTone { plain, terracotta, sage, peach, frost }
+enum WarmTileTone {
+  plain,
+  terracotta,
+  sage,
+  peach,
+  frost,
+
+  /// Colores de sección: la fila lleva a esa pestaña ([AppSection]).
+  hoy,
+  comida,
+  compra,
+  casa,
+}
 
 class WarmTileData {
   const WarmTileData({
@@ -217,6 +230,7 @@ class WarmTileData {
     this.sub,
     this.onTap,
     this.number = true,
+    this.alert = false,
     this.icon,
     this.image,
     this.extra,
@@ -243,6 +257,9 @@ class WarmTileData {
 
   /// Cifra grande en serifa; si no, texto normal en negrita.
   final bool number;
+
+  /// Algo atrasado o caducado: la línea de apoyo va en rojo de aviso.
+  final bool alert;
 }
 
 /// Resumen del día en una lista de papel.
@@ -302,6 +319,11 @@ class _TileList extends StatelessWidget {
     );
   }
 
+  (Color, Color) _section(AppSection s) {
+    final c = SectionColors.of(s);
+    return (c.tint, c.text);
+  }
+
   Widget _row(WarmTileData d) {
     final dk = AppColors.dark;
     final (Color bg, Color accent) = switch (d.tone) {
@@ -313,6 +335,10 @@ class _TileList extends StatelessWidget {
       WarmTileTone.peach => (AppColors.peachBg, AppColors.peach),
       WarmTileTone.frost => (AppColors.frostBg, AppColors.frost),
       WarmTileTone.plain => (AppColors.line, AppColors.inkMuted),
+      WarmTileTone.hoy => _section(AppSection.hoy),
+      WarmTileTone.comida => _section(AppSection.comida),
+      WarmTileTone.compra => _section(AppSection.compra),
+      WarmTileTone.casa => _section(AppSection.casa),
     };
     // Sin cifra (Mañana), el texto va en la línea de abajo.
     final sub = d.number ? d.sub?.replaceAll('\n', ' · ') : d.value;
@@ -375,7 +401,12 @@ class _TileList extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.3,
-                        color: d.number ? accent : AppColors.inkMuted,
+                        color: d.alert
+                            ? AppColors.expired
+                            : d.number
+                            ? accent
+                            : AppColors.inkMuted,
+                        fontWeight: d.alert ? FontWeight.w600 : null,
                       ),
                     ),
                   if (d.extra != null) ...[const SizedBox(height: 6), d.extra!],
@@ -478,7 +509,7 @@ class WeekDots extends StatelessWidget {
       child: Text(
         letter,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: FontWeight.w800,
           color: done
               ? AppColors.card

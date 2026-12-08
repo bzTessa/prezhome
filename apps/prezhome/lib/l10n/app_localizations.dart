@@ -6803,6 +6803,18 @@ abstract class AppLocalizations {
   /// **'Mi cocina'**
   String get kzMyKitchen;
 
+  /// No description provided for @kzSoonCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 caduca pronto} other{{count} caducan pronto}}'**
+  String kzSoonCount(int count);
+
+  /// No description provided for @kzExpiredCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 caducado} other{{count} caducados}}'**
+  String kzExpiredCount(int count);
+
   /// No description provided for @kzEmpty.
   ///
   /// In es, this message translates to:
@@ -13794,7 +13806,7 @@ abstract class AppLocalizations {
   /// No description provided for @planChipAi.
   ///
   /// In es, this message translates to:
-  /// **'Con IA'**
+  /// **'Semanas listas'**
   String get planChipAi;
 
   /// No description provided for @planChipMonth.
@@ -14294,6 +14306,150 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{1 unidad} other{{count} unidades}}'**
   String frzUnits(int count);
+
+  /// No description provided for @adTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Adaptar receta'**
+  String get adTitle;
+
+  /// No description provided for @adEntryHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambia ingredientes, dieta o picante'**
+  String get adEntryHint;
+
+  /// No description provided for @adEntryMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Te falta 1: cámbialo por lo que tienes} other{Te faltan {count}: cámbialos por lo que tienes}}'**
+  String adEntryMissing(int count);
+
+  /// No description provided for @adMissingTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'No tengo'**
+  String get adMissingTitle;
+
+  /// No description provided for @adMissingHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo cambio por algo que tengas en casa.'**
+  String get adMissingHint;
+
+  /// No description provided for @adGoalsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Hazla'**
+  String get adGoalsTitle;
+
+  /// No description provided for @adGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'{goal, select, vegetarian{Vegetariana} vegan{Vegana} glutenFree{Sin gluten} lactoseFree{Sin lactosa} lighter{Más ligera} moreProtein{Más proteína} lessSpicy{Menos picante} quicker{Más rápida} kids{Para peques} cheaper{Más barata} other{Otra}}'**
+  String adGoal(String goal);
+
+  /// No description provided for @adNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Otra cosa (opcional)'**
+  String get adNote;
+
+  /// No description provided for @adGo.
+  ///
+  /// In es, this message translates to:
+  /// **'Adaptar'**
+  String get adGo;
+
+  /// No description provided for @adCost.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasta 1 uso del mes.'**
+  String get adCost;
+
+  /// No description provided for @adWorking.
+  ///
+  /// In es, this message translates to:
+  /// **'Adaptando la receta…'**
+  String get adWorking;
+
+  /// No description provided for @adResultTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Así queda'**
+  String get adResultTitle;
+
+  /// No description provided for @adIngredients.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver todos los ingredientes'**
+  String get adIngredients;
+
+  /// No description provided for @adSaveNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar como receta nueva'**
+  String get adSaveNew;
+
+  /// No description provided for @adReplace.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar esta receta'**
+  String get adReplace;
+
+  /// No description provided for @adReplaceTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cambiar la receta?'**
+  String get adReplaceTitle;
+
+  /// No description provided for @adReplaceBody.
+  ///
+  /// In es, this message translates to:
+  /// **'La versión de ahora se pierde. Para conservar las dos, guárdala como receta nueva.'**
+  String get adReplaceBody;
+
+  /// No description provided for @adSavedNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardada como receta nueva'**
+  String get adSavedNew;
+
+  /// No description provided for @adReplaced.
+  ///
+  /// In es, this message translates to:
+  /// **'Receta cambiada'**
+  String get adReplaced;
+
+  /// No description provided for @ptTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanas listas'**
+  String get ptTitle;
+
+  /// No description provided for @ptHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Recetas nuevas para quien vive en casa. Cambia las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso del mes.'**
+  String get ptHint;
+
+  /// No description provided for @ptName.
+  ///
+  /// In es, this message translates to:
+  /// **'{theme, select, balanced{Equilibrada} cheap{Barata} quick{Rápida} protein{Alta en proteína} veggie{Vegetariana} light{Ligera} noOven{Sin horno} lunchbox{Para el táper} kids{Para peques} pantry{Con lo de casa} other{Semana}}'**
+  String ptName(String theme);
+
+  /// No description provided for @ptBlurb.
+  ///
+  /// In es, this message translates to:
+  /// **'{theme, select, balanced{Legumbre, pescado y verdura bien repartidos} cheap{De temporada y sin que sobre nada} quick{Todo en 30 minutos o menos} protein{30 g o más por plato} veggie{Sin carne ni pescado} light{Menos calorías y cenas suaves} noOven{Sartén, olla o microondas} lunchbox{Comidas que aguantan para llevar} kids{Platos que gustan a los niños} pantry{Gasta lo que tienes y compra poco} other{}}'**
+  String ptBlurb(String theme);
+
+  /// No description provided for @ptWorking.
+  ///
+  /// In es, this message translates to:
+  /// **'Preparando la semana «{name}»… tarda hasta un minuto.'**
+  String ptWorking(String name);
 }
 
 class _AppLocalizationsDelegate

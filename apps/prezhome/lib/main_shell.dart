@@ -23,6 +23,7 @@ import 'tasks_screen.dart';
 import 'inbox_screen.dart';
 import 'scan_ticket_screen.dart';
 import 'theme/app_motion.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
 import 'utils/quick_capture.dart';
 import 'widgets/offline_banner.dart';
@@ -40,6 +41,14 @@ import 'widgets/app_tour_card.dart';
 /// índices por identidad (no por número) de forma que la navegación siga
 /// funcionando aunque alguna pestaña opcional desaparezca.
 enum TabId { comidas, compra, inicio, tareas }
+
+/// Sección (y color) de cada pestaña.
+AppSection sectionOfTab(TabId id) => switch (id) {
+  TabId.inicio => AppSection.hoy,
+  TabId.comidas => AppSection.comida,
+  TabId.compra => AppSection.compra,
+  TabId.tareas => AppSection.casa,
+};
 
 /// Orden FIJO de las pestañas principales: Hoy, Comida, Compra (Lista | En
 /// casa) y Casa (tareas y apartados del hogar), con el botón global "+".
@@ -768,7 +777,11 @@ class MainShellState extends State<MainShell> {
                           child: _opened.contains(_tabs[i].id)
                               ? FadeInOnActivate(
                                   active: i == _index,
-                                  child: _tabs[i].page,
+                                  child: SectionScope.wrap(
+                                    context,
+                                    section: sectionOfTab(_tabs[i].id),
+                                    child: _tabs[i].page,
+                                  ),
                                 )
                               : const SizedBox.shrink(),
                         ),
@@ -829,6 +842,8 @@ class MainShellState extends State<MainShell> {
       );
     }
     final darkBar = AppColors.warm && !AppColors.dark;
+    // La pestaña elegida se pinta con el color de su sección.
+    final sec = SectionColors.of(sectionOfTab(_tabs[_index].id));
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: overlayStyle,
       child: Scaffold(
@@ -856,12 +871,8 @@ class MainShellState extends State<MainShell> {
               border: darkBar
                   ? null
                   : Border.all(color: AppColors.cardEdge, width: 1),
-              indicatorColor: darkBar
-                  ? AppColors.cream.withValues(alpha: 0.14)
-                  : AppColors.terracottaBg,
-              selectedColor: darkBar
-                  ? AppColors.cream
-                  : AppColors.terracottaText,
+              indicatorColor: sec.navFill,
+              selectedColor: sec.onNavFill,
               unselectedColor: darkBar
                   ? const Color(0xFFB9AC9C)
                   : AppColors.inkMuted,
