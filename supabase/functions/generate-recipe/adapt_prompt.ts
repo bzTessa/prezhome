@@ -46,8 +46,10 @@ export function buildAdaptPrompt(
   const asks = [
     ...goals.map((g) => `- Que sea ${g}.`),
     ...(missing.length
-      ? [`- En casa NO tienen: ${missing.join("; ")}. Cámbialos por otra cosa
-  (o quítalos si no hacen falta).`]
+      ? [`- En casa NO tienen: ${missing.join("; ")}. Cámbialos por algo de
+  casa que haga el mismo papel. Quita uno solo si el plato queda igual de bueno
+  sin él. Si da sabor o hace falta (ajo, cebolla, lo que liga) y no hay
+  sustituto en casa, déjalo en la receta y dilo en "note" para comprarlo.`]
       : []),
     ...(note ? [`- Petición de la persona: """${note}"""`] : []),
   ].join("\n");
@@ -65,6 +67,8 @@ ${(r.instructions ?? "").toString().slice(0, 4000)}
 Qué hay que cambiar:
 ${asks}
 ${pantry.length ? `\nLo que hay en casa (si sirve, usa esto para sustituir antes que comprar otra cosa): ${pantry.join("; ")}.\n` : ""}${allergies.length ? `\nALERGIAS en casa (restricción DURA, nunca las uses): ${allergies.join("; ")}.\n` : ""}
+Todo lo que usan los pasos (también sal o aceite) va en los ingredientes.
+
 Responde SOLO con JSON válido (sin markdown):
 {
   "title": string,            // el mismo título si el plato sigue siendo el mismo; si no, uno nuevo corto
