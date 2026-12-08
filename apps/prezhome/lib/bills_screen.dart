@@ -343,7 +343,7 @@ class _BillsScreenState extends State<BillsScreen> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
               children: [
                 EmptyState(
-                  image: 'assets/images/est_pagos.png',
+                  image: 'assets/images/casa_facturas.png',
                   title: l.billEmptyTitle,
                   message: l.billEmptyMsg,
                 ),

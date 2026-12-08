@@ -378,6 +378,7 @@ class _CarScreenState extends State<CarScreen> {
           ? ErrorView(error: _error)
           : _cars.isEmpty
           ? EmptyState(
+              image: 'assets/images/casa_coche.png',
               title: l.carEmptyTitle,
               message: l.carEmptyMsg,
               actionLabel: l.carAdd,

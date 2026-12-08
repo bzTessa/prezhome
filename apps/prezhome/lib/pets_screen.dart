@@ -449,7 +449,7 @@ class _PetsScreenState extends State<PetsScreen> {
           ? ErrorView(error: _error)
           : _pets.isEmpty
           ? EmptyState(
-              image: 'assets/images/est_mascotas.png',
+              image: 'assets/images/casa_mascotas.png',
               title: l.petEmptyTitle,
               message: l.petEmptyMsg,
               actionLabel: l.petAdd,

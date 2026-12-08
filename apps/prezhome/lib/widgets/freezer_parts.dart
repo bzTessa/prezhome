@@ -35,28 +35,41 @@ String freezerAmount(BuildContext context, InventoryItem i) {
 
 /// Título de sección de Mi congelador, con apoyo opcional al lado.
 class FreezerSectionTitle extends StatelessWidget {
-  const FreezerSectionTitle(this.title, {super.key, this.hint});
+  const FreezerSectionTitle(this.title, {super.key, this.hint, this.image});
 
   final String title;
   final String? hint;
 
+  /// Dibujo pequeño a la izquierda (no con el estilo sobrio).
+  final String? image;
+
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 22, 4, 8),
-      child: Semantics(
-        header: true,
-        child: Text.rich(
-          TextSpan(
-            text: title,
-            style: AppTextStyles.headline,
-            children: [
-              if (hint != null)
-                TextSpan(text: '  $hint', style: AppTextStyles.labelMuted),
-            ],
-          ),
+    final img = image;
+    final text = Semantics(
+      header: true,
+      child: Text.rich(
+        TextSpan(
+          text: title,
+          style: AppTextStyles.headline,
+          children: [
+            if (hint != null)
+              TextSpan(text: '  $hint', style: AppTextStyles.labelMuted),
+          ],
         ),
       ),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 22, 4, 8),
+      child: img == null || AppColors.sober
+          ? text
+          : Row(
+              children: [
+                Image.asset(img, width: 40, height: 40, cacheWidth: 120),
+                const SizedBox(width: 10),
+                Expanded(child: text),
+              ],
+            ),
     );
   }
 }
