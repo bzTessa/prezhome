@@ -16,6 +16,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { aiLimitMessage, serveAi } from "../_shared/ai_limit.ts";
 import { recipeLocale, recipeLocaleLine } from "../_shared/recipe_locale.ts";
+import { buildAdaptPrompt } from "./adapt_prompt.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -229,7 +230,14 @@ serveAi("recipes", async (req, useCredit) => {
     const query = (body?.query ?? "").toString().trim();
     const supermarket = (body?.supermarket ?? "").toString().trim();
     const loc = recipeLocale(body);
-    if (!query) {
+    const adapting = body?.mode === "adapt";
+    const prompt = adapting
+      ? buildAdaptPrompt(body, loc)
+      : buildPrompt(query, supermarket, loc);
+    if (adapting && !prompt) {
+      return json({ error: "Elige qué quieres cambiar" }, 400);
+    }
+    if (!adapting && !query) {
       return json({ error: "Falta el nombre o descripción de la receta" }, 400);
     }
     if (query.length > 8000) {
@@ -259,7 +267,7 @@ serveAi("recipes", async (req, useCredit) => {
     }
 
     const requestBody = JSON.stringify({
-      contents: [{ parts: [{ text: buildPrompt(query, supermarket, loc) }] }],
+      contents: [{ parts: [{ text: prompt! }] }],
       generationConfig: { responseMimeType: "application/json" },
     });
 

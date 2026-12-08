@@ -35,6 +35,8 @@ import 'services/plan_repeats.dart';
 import 'services/plan_prep.dart';
 import 'services/plan_shopping.dart';
 import 'services/balanced_week.dart';
+import 'widgets/plan_theme_sheet.dart';
+import 'utils/pantry_ideas.dart';
 import 'services/saved_weeks.dart';
 import 'services/starter_week.dart';
 import 'main_shell.dart';
@@ -908,30 +910,16 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
     }
   }
 
-  /// "Semana equilibrada con IA": recetas nuevas para quien vive en casa,
-  /// sin depender de las guardadas. Sustituye la semana que se ve (salvo lo
-  /// que se repite) y rehace la compra.
+  /// "Semanas listas": recetas nuevas para quien vive en casa, sin depender
+  /// de las guardadas, con un tema (barata, rápida…) o equilibrada sin más.
+  /// Sustituye la semana que se ve (salvo lo que se repite) y rehace la
+  /// compra.
   Future<void> _balancedWeek(_PlanData data) async {
     final homeId = data.homeId;
     if (homeId == null) return;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(ctx.l.bwTitle),
-        content: Text(ctx.l.bwExplain),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(ctx.l.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(ctx.l.bwGo),
-          ),
-        ],
-      ),
-    );
-    if (ok != true || !mounted) return;
+    final theme = await showPlanThemeSheet(context);
+    if (theme == null || !mounted) return;
+    final themeName = context.l.ptName(camelKey(theme));
     final start = _weekStart;
     final nav = Navigator.of(context, rootNavigator: true);
     var open = true;
@@ -944,7 +932,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
             children: [
               const CircularProgressIndicator(),
               const SizedBox(width: 16),
-              Expanded(child: Text(ctx.l.bwWorking)),
+              Expanded(child: Text(ctx.l.ptWorking(themeName))),
             ],
           ),
         ),
@@ -956,8 +944,12 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       final week = await service.request(
         meals: PlanPrefs.current.value.planned(data.activeMeals),
         avoid: [for (final r in data.recipes) r.title],
-        pantry: hints.expiring.take(25).toList(),
+        // "Con lo de casa" mira toda la despensa; el resto, lo que caduca.
+        pantry: theme == 'pantry'
+            ? await _pantryNames(homeId)
+            : hints.expiring.take(25).toList(),
         appliances: data.prefs.appliances?.toList() ?? const [],
+        theme: theme,
       );
       final n = await service.apply(
         week: week,
@@ -1003,6 +995,23 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
           backgroundColor: AppColors.expired,
         ),
       );
+    }
+  }
+
+  /// Lo que hay en casa (nombres), lo que caduca antes primero.
+  Future<List<String>> _pantryNames(String homeId) async {
+    try {
+      final rows = await _client
+          .from('inventory_items')
+          .select()
+          .eq('home_id', homeId);
+      final items = [
+        for (final r in rows as List)
+          InventoryItem.fromMap(Map<String, dynamic>.from(r)),
+      ];
+      return pantryNamesForIdeas(items, max: 80);
+    } catch (_) {
+      return const [];
     }
   }
 
@@ -2457,6 +2466,12 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                   : const Icon(Icons.restaurant_menu_rounded),
               label: Text(context.l.planStarterRecipes),
             ),
+            // Sin recetas guardadas también se puede empezar por un tema.
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: _seeding ? null : () => _balancedWeek(data),
+              child: Text(context.l.ptTitle),
+            ),
           ],
         ),
       ),
@@ -2650,7 +2665,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
           child: Row(
             children: [
               _planChip(
-                Icons.auto_awesome_rounded,
+                Icons.restaurant_menu_rounded,
                 context.l.planChipAi,
                 () => _balancedWeek(data),
               ),

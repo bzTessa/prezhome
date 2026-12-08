@@ -279,6 +279,16 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   `FoodCategory`, adivinada con `guessTicketCategory`; se guarda su nombre;
   al guardar tacha de la lista lo comprado con `ticketCovers`). El gasto por
   mes va por la fecha del ticket (`purchased_at`, `utils/ticket_date.dart`).
+- Adaptar receta (`services/recipe_adapter.dart`, `widgets/adapt_recipe_sheet.dart`):
+  en la ficha (bajo «Tienes X de Y», arriba si falta algo; y en ⋯) se marca
+  lo que falta en casa, objetivos (`adaptGoals`) y una nota; la función
+  `generate-recipe` con `mode: 'adapt'` (`adapt_prompt.ts`, cupo `recipes`)
+  devuelve la receta y `changes`. Se guarda como receta nueva (sin foto si
+  `same_look` es false) o cambia la de ahora (pide confirmar).
+- Semanas listas (chip del plan y plan vacío): `widgets/plan_theme_sheet.dart`
+  elige tema → `plan-week` con `theme` (`plan-week/themes.ts`: cheap, quick,
+  protein, veggie, light, no_oven, lunchbox, kids, pantry; «Con lo de casa»
+  manda toda la despensa). Equilibrada = sin tema.
 - Añadir receta (`add_recipe_chooser.dart`, `add_recipe_screen.dart`): pegar
   enlace de vídeo (TikTok/Instagram —incl. `/share/...` e `instagr.am`— /
   YouTube / webs con JSON-LD `schema.org/Recipe` vía `link_text.dart`
