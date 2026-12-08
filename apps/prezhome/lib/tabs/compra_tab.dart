@@ -87,66 +87,55 @@ class CompraTabState extends State<CompraTab> {
     _opened.add(_subTab);
     return ColoredBox(
       color: AppColors.cream,
-      child: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            WarmTabHeader(title: context.l.tabLabel('compra')),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                AppSpacing.sm,
-                AppSpacing.lg,
-                AppSpacing.xs,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: SegmentedPill(
-                      labels: [
-                        context.l.compraSubList,
-                        context.l.compraSubHome,
-                      ],
-                      selected: _subTab,
-                      onChanged: showSubTab,
-                    ),
+      child: Column(
+        children: [
+          WarmTabHeader(
+            title: context.l.tabLabel('compra'),
+            icon: Icons.shopping_cart_rounded,
+            bottom: Row(
+              children: [
+                Expanded(
+                  child: SegmentedPill(
+                    labels: [context.l.compraSubList, context.l.compraSubHome],
+                    selected: _subTab,
+                    onChanged: showSubTab,
                   ),
-                  const SizedBox(width: AppSpacing.sm),
-                  IconButton.filledTonal(
-                    tooltip: context.l.pushShopAction,
-                    onPressed: _sending ? null : _shoppingRun,
-                    icon: const Icon(Icons.campaign_outlined),
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                IconButton.filledTonal(
+                  tooltip: context.l.pushShopAction,
+                  onPressed: _sending ? null : _shoppingRun,
+                  icon: const Icon(Icons.campaign_outlined),
+                ),
+              ],
             ),
-            Expanded(
-              child: IndexedStack(
-                index: _subTab,
-                children: [
-                  TickerMode(
-                    enabled: _subTab == 0,
-                    child: _opened.contains(0)
-                        ? FadeInOnActivate(
-                            active: _subTab == 0,
-                            child: const ShoppingListScreen(embedded: true),
-                          )
-                        : const SizedBox.shrink(),
-                  ),
-                  TickerMode(
-                    enabled: _subTab == 1,
-                    child: _opened.contains(1)
-                        ? FadeInOnActivate(
-                            active: _subTab == 1,
-                            child: const InventoryScreen(embedded: true),
-                          )
-                        : const SizedBox.shrink(),
-                  ),
-                ],
-              ),
+          ),
+          Expanded(
+            child: IndexedStack(
+              index: _subTab,
+              children: [
+                TickerMode(
+                  enabled: _subTab == 0,
+                  child: _opened.contains(0)
+                      ? FadeInOnActivate(
+                          active: _subTab == 0,
+                          child: const ShoppingListScreen(embedded: true),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                TickerMode(
+                  enabled: _subTab == 1,
+                  child: _opened.contains(1)
+                      ? FadeInOnActivate(
+                          active: _subTab == 1,
+                          child: const InventoryScreen(embedded: true),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

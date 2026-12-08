@@ -34,7 +34,7 @@ class AppLocalizationsBs extends AppLocalizations {
       'comidas': 'Obroci',
       'compra': 'Kupovina',
       'despensa': 'Ostava',
-      'tareas': 'Zadaci',
+      'tareas': 'Dom',
       'other': '',
     });
     return '$_temp0';
@@ -7001,7 +7001,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get hhSecHouse => 'Kuća';
 
   @override
-  String get hhSecNumbers => 'Vaši brojevi';
+  String get hhSecNumbers => 'Novac i brojevi';
 
   @override
   String get hhSecPrices => 'Cijene';
@@ -7629,11 +7629,11 @@ class AppLocalizationsBs extends AppLocalizations {
       'Šta imaš, po zonama, i kad ističe, da ne kupuješ dvaput.';
 
   @override
-  String get tourTareasTitle => 'Zadaci';
+  String get tourTareasTitle => 'Dom';
 
   @override
   String get tourTareasBody =>
-      'Podjela kućnih poslova. Oni koji se ponavljaju vraćaju se sami.';
+      'Zadaci i sve o domu: ljubimci, računi, biljke ili auto. Ono što se ponavlja vraća se samo.';
 
   @override
   String get tourMasTitle => 'Dugme +';
@@ -8865,4 +8865,320 @@ class AppLocalizationsBs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get medTitle => 'Botiquín';
+
+  @override
+  String get medExtraSub => 'Medicinas, caducidad y avisos de toma';
+
+  @override
+  String get medZoneSub => 'Medicinas y tiritas';
+
+  @override
+  String get medNoDateHint =>
+      'Apunta la fecha de la caja y te avisa antes de que caduque';
+
+  @override
+  String medRemoved(String name) {
+    return '$name, fuera del botiquín';
+  }
+
+  @override
+  String medLeft(String n) {
+    return 'Quedan $n';
+  }
+
+  @override
+  String get medNoneLeft => 'No queda';
+
+  @override
+  String medRunningLow(String name) {
+    return 'Se acaba: $name';
+  }
+
+  @override
+  String medAddedToShopping(String name) {
+    return '$name, en la lista (Farmacia)';
+  }
+
+  @override
+  String get medReminderOn => 'Aviso guardado. Solo lo ves tú';
+
+  @override
+  String get medReminderOff => 'Aviso quitado';
+
+  @override
+  String medExpired(String month) {
+    return 'Caducó en $month';
+  }
+
+  @override
+  String medExpires(String month) {
+    return 'Caduca $month';
+  }
+
+  @override
+  String get medNoDate => 'Sin fecha';
+
+  @override
+  String medReminderTip(String times) {
+    return 'Aviso a las $times';
+  }
+
+  @override
+  String get medActions => 'Opciones';
+
+  @override
+  String get medTakeOne => 'Gastar una';
+
+  @override
+  String get medRemind => 'Aviso de toma';
+
+  @override
+  String get medRemindEdit => 'Cambiar el aviso';
+
+  @override
+  String get medAdd => 'Añadir medicamento';
+
+  @override
+  String get medEmptyTitle => 'El botiquín, a mano';
+
+  @override
+  String get medEmptyMsg =>
+      'Apunta lo que tienes en casa y te avisa antes de que caduque o se acabe.';
+
+  @override
+  String get medAll => 'Todo';
+
+  @override
+  String get medForAll => 'De todos';
+
+  @override
+  String get medExpiredNote =>
+      'Lo caducado se lleva a la farmacia: allí lo recogen.';
+
+  @override
+  String get medNoAdvice =>
+      'La app no da consejos médicos. Sigue lo que te digan tu médico o tu farmacéutico.';
+
+  @override
+  String medCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medicamentos',
+      one: '1 medicamento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medCountExpired(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count caducados',
+      one: '1 caducado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medCountSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count caducan pronto',
+      one: '1 caduca pronto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medCountLow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count se acaban',
+      one: '1 se acaba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medAllGood => 'Todo en fecha';
+
+  @override
+  String get medName => 'Nombre';
+
+  @override
+  String medForm(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'pills': 'Pastillas',
+      'syrup': 'Jarabe',
+      'sachets': 'Sobres',
+      'drops': 'Gotas',
+      'cream': 'Crema',
+      'spray': 'Spray',
+      'inhaler': 'Inhalador',
+      'firstaid': 'Curas',
+      'other': 'Otro',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get medPickExpiry => 'Fecha de caducidad';
+
+  @override
+  String get medFor => 'Para quién';
+
+  @override
+  String get medHowMany => 'Cuánto queda';
+
+  @override
+  String get medUnitsLeft => 'Quedan';
+
+  @override
+  String get medPackUnits => 'Una caja trae';
+
+  @override
+  String get medLowAt => 'Avisar cuando queden';
+
+  @override
+  String get medNotes => 'Notas';
+
+  @override
+  String get medExpiryTitle => 'Caduca';
+
+  @override
+  String get medExpiryHint => 'Viene en la caja como CAD o EXP';
+
+  @override
+  String get medRemindTitle => 'Aviso de toma';
+
+  @override
+  String get medRemindPrivate => 'Solo lo ves tú';
+
+  @override
+  String get medRemindTimes => 'A qué horas';
+
+  @override
+  String get medRemindAddTime => 'Añadir hora';
+
+  @override
+  String get medDose => 'Qué tomas (opcional)';
+
+  @override
+  String get medRemindNoEnd => 'Sin fecha de fin';
+
+  @override
+  String medRemindUntil(String date) {
+    return 'Hasta el $date';
+  }
+
+  @override
+  String get medRemindRemove => 'Quitar el aviso';
+
+  @override
+  String medNotifTitle(String name) {
+    return 'Toca: $name';
+  }
+
+  @override
+  String get medNotifBody => 'Tu aviso de toma';
+
+  @override
+  String medToCabinet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cosas de farmacia, al botiquín',
+      one: '1 cosa de farmacia, al botiquín',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoCamera => 'Foto de la caja';
+
+  @override
+  String get medPhotoCameraSub => 'Lee el nombre, lo que trae y la caducidad';
+
+  @override
+  String get medPhotoGallery => 'Elegir una foto';
+
+  @override
+  String get medWriteIt => 'Escribirlo';
+
+  @override
+  String get medPhotoNone => 'No se lee ningún medicamento en la foto';
+
+  @override
+  String get medPhotoReading => 'Leyendo la caja…';
+
+  @override
+  String medPhotoSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guardados en el botiquín',
+      one: '1 guardado en el botiquín',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoReview => 'Revisa lo que se lee';
+
+  @override
+  String get medPhotoReviewSub =>
+      'Toca uno para corregirlo antes de guardarlo.';
+
+  @override
+  String medPhotoSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Guardar $count',
+      one: 'Guardar 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medPhotoAdds => 'Ya lo tienes: se suma';
+
+  @override
+  String medPhotoBox(String n) {
+    return 'Trae $n';
+  }
+
+  @override
+  String get medPhotoNoDate => 'Sin fecha: mírala en la caja';
+
+  @override
+  String get homeNumbersTitle => 'Tvoji brojevi';
+
+  @override
+  String get homeNumbersSub => 'Sedmica doma, kalorije i potrošnja';
+
+  @override
+  String get shopSyncPlan => 'Ažuriraj prema planu';
+
+  @override
+  String get casaAddMore => 'Dodaj još';
+
+  @override
+  String get casaYourHome => 'Tvoj dom';
+
+  @override
+  String get planChipAi => 'Uz AI';
+
+  @override
+  String get planChipMonth => 'Mjesec';
+
+  @override
+  String get planChipSaved => 'Moje sedmice';
 }

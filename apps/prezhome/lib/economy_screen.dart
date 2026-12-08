@@ -1127,7 +1127,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
                               alignment: Alignment.topRight,
                               style: TextStyle(
                                 color: AppColors.woodDark,
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.bold,
                               ),
                               labelResolver: (_) => context.l.ecoBudgetShort,

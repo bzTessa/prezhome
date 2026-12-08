@@ -1275,7 +1275,7 @@ class _SectionHeader extends StatelessWidget {
                     child: Text(
                       tag!.toUpperCase(),
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.3,
                         color: AppColors.sage,
@@ -2021,7 +2021,7 @@ class _HomeStockPill extends StatelessWidget {
           Text(
             all ? context.l.recHaveAll : context.l.recMissingOne,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w800,
               color: all ? AppColors.onTerracotta : AppColors.terracottaText,
             ),
