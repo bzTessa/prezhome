@@ -6803,6 +6803,18 @@ abstract class AppLocalizations {
   /// **'Mi cocina'**
   String get kzMyKitchen;
 
+  /// No description provided for @kzSoonCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 caduca pronto} other{{count} caducan pronto}}'**
+  String kzSoonCount(int count);
+
+  /// No description provided for @kzExpiredCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 caducado} other{{count} caducados}}'**
+  String kzExpiredCount(int count);
+
   /// No description provided for @kzEmpty.
   ///
   /// In es, this message translates to:
