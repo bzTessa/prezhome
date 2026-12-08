@@ -846,14 +846,14 @@ class _TasksScreenState extends State<TasksScreen> {
             ? null
             : AppBar(title: Text(context.l.tskTitle)),
         body: AppColors.warmLight
-            ? SafeArea(
-                bottom: false,
-                child: Column(
-                  children: [
-                    WarmTabHeader(title: context.l.tskTitle),
-                    Expanded(child: _body()),
-                  ],
-                ),
+            ? Column(
+                children: [
+                  WarmTabHeader(
+                    title: context.l.tskTitle,
+                    icon: Icons.check_circle_rounded,
+                  ),
+                  Expanded(child: _body()),
+                ],
               )
             : _body(),
       ),
