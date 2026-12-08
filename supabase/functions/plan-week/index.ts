@@ -12,6 +12,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { aiLimitMessage, serveAi } from "../_shared/ai_limit.ts";
 import { recipeLocale, recipeLocaleLine } from "../_shared/recipe_locale.ts";
 import { pantryLimit, themeLine } from "./themes.ts";
+import { homePersonLine } from "./people.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -224,13 +225,14 @@ serveAi("recipes", async (req, useCredit) => {
         "sex, birth_date, height_cm, weight_kg, activity_level, goal, diet, allergies, disliked",
       )
       .eq("home_id", homeId);
-    const { count: extra } = await admin
+    const { data: extra } = await admin
       .from("home_people")
-      .select("id", { count: "exact", head: true })
-      .eq("home_id", homeId);
+      .select("kind, birth_date")
+      .eq("home_id", homeId)
+      .limit(8);
     const people = [
       ...(profiles ?? []).map((p) => personLine(p)),
-      ...Array(Math.min(extra ?? 0, 8)).fill("persona sin datos"),
+      ...(extra ?? []).map((p) => homePersonLine(p)),
     ];
     if (people.length === 0) people.push("adulto sin datos");
 

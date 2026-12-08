@@ -5,17 +5,15 @@ import '../l10n/l10n.dart';
 import '../theme/app_theme.dart';
 
 /// "Semanas listas": temas que entiende `plan-week` (`themes.ts`) con su
-/// dibujo. 'balanced' es la semana equilibrada de siempre (sin tema).
+/// dibujo. 'balanced' es la semana equilibrada de siempre (sin tema). Solo
+/// lo que cambia de una semana a otra: dieta, objetivo y edades ya salen de
+/// los perfiles de casa.
 const planThemes = [
   ('balanced', 'assets/images/ilust_plan_semana.png'),
   ('cheap', 'assets/images/ilust_ahorro.png'),
   ('quick', 'assets/images/cat_rapidas.png'),
-  ('protein', 'assets/images/pas_carnes_pescados.png'),
-  ('veggie', 'assets/images/pas_frutas_verduras.png'),
-  ('light', 'assets/images/cat_ligeras.png'),
   ('no_oven', 'assets/images/coc_freir.png'),
   ('lunchbox', 'assets/images/ilust_tanda.png'),
-  ('kids', 'assets/images/peq_nino.png'),
   ('pantry', 'assets/images/zona_despensa.png'),
 ];
 
