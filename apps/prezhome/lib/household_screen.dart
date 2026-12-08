@@ -15,6 +15,7 @@ import 'bills_screen.dart';
 import 'car_screen.dart';
 import 'guests_screen.dart';
 import 'plants_screen.dart';
+import 'medicine_cabinet_screen.dart';
 import 'pets_screen.dart';
 import 'away_screen.dart';
 import 'models/home_extras.dart';
@@ -906,6 +907,16 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               iconBg: AppColors.frostBg,
               iconFg: AppColors.ink,
               onTap: () => push(CarScreen(homeId: homeId)),
+            ),
+          if (extras.contains(HomeExtra.meds))
+            SettingsRow(
+              icon: Icons.medical_services_outlined,
+              title: context.l.medTitle,
+              image: 'assets/images/zona_botiquin.png',
+              subtitle: context.l.medExtraSub,
+              iconBg: AppColors.sageBg,
+              iconFg: AppColors.sage,
+              onTap: () => push(MedicineCabinetScreen(homeId: homeId)),
             ),
           _supermarketsRow(data),
           ValueListenableBuilder(

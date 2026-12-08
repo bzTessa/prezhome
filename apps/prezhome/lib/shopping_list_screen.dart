@@ -6,7 +6,11 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'models/home_extras.dart';
+import 'models/medicine.dart';
 import 'models/shopping_list_item.dart';
+import 'services/home_extras.dart';
+import 'services/medicines.dart';
 import 'services/food_photo_service.dart';
 import 'services/offline_provider.dart';
 import 'services/offline_repository.dart';
@@ -491,6 +495,23 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             .eq('home_id', homeId)
             .order('position');
       }
+      // Con el botiquín encendido, la compra tiene pasillo Farmacia.
+      try {
+        final extras = await HomeExtras(_client).load(homeId);
+        final hasPharmacy = (catRows as List).any(
+          (m) =>
+              normalizeCategoryText('${m['name']}') ==
+              normalizeCategoryText(kPharmacyAisle),
+        );
+        if (extras.contains(HomeExtra.meds) && !hasPharmacy) {
+          await Medicines(_client).ensurePharmacyAisle(homeId);
+          catRows = await _client
+              .from('shopping_categories')
+              .select()
+              .eq('home_id', homeId)
+              .order('position');
+        }
+      } catch (_) {}
       final categories = (catRows as List)
           .map(
             (m) =>
@@ -817,10 +838,23 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     setState(() => _finishing = true);
     try {
       final homeId = await _homeId();
-      final receipt = await ShoppingCheckout().checkoutToPantryWithReceipt(
-        targets,
-        homeId: homeId,
-      );
+      // Lo del pasillo Farmacia va al botiquín, no a la despensa. Si no se
+      // puede guardar (sin red), se queda en el carrito.
+      final pharmacy = targets.where(isPharmacyAisleItem).toList();
+      var restocked = const <MedicineRestock>[];
+      if (pharmacy.isNotEmpty) {
+        try {
+          restocked = await Medicines(_client).restock(homeId, pharmacy);
+        } catch (_) {
+          targets.removeWhere(isPharmacyAisleItem);
+          pharmacy.clear();
+          if (targets.isEmpty) rethrow;
+        }
+      }
+      final receipt = await ShoppingCheckout().checkoutToPantryWithReceipt([
+        for (final i in targets)
+          if (!isPharmacyAisleItem(i)) i,
+      ], homeId: homeId);
       final ids = {for (final i in targets) i.id!};
       final current = _shown;
       if (current != null && mounted) {
@@ -857,12 +891,19 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         ..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
-            content: Text(context.l.shopSavedToPantry(targets.length)),
+            content: Text(
+              pharmacy.isEmpty
+                  ? context.l.shopSavedToPantry(targets.length)
+                  : targets.length == pharmacy.length
+                  ? context.l.medToCabinet(pharmacy.length)
+                  : '${context.l.shopSavedToPantry(targets.length - pharmacy.length)}'
+                        ' · ${context.l.medToCabinet(pharmacy.length)}',
+            ),
             duration: const Duration(seconds: 6),
             persist: false,
             action: SnackBarAction(
               label: context.l.undo,
-              onPressed: () => _undoFinishShopping(targets, receipt),
+              onPressed: () => _undoFinishShopping(targets, receipt, restocked),
             ),
           ),
         );
@@ -881,9 +922,15 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
 
   Future<void> _undoFinishShopping(
     List<ShoppingListItem> targets,
-    PantryCheckoutResult receipt,
-  ) async {
+    PantryCheckoutResult receipt, [
+    List<MedicineRestock> restocked = const [],
+  ]) async {
     await ShoppingCheckout().undoCheckout(receipt);
+    if (restocked.isNotEmpty) {
+      try {
+        await Medicines(_client).undoRestock(restocked);
+      } catch (_) {}
+    }
     await _restore(targets);
     unawaited(_inventoryRepo.tryDrain(force: true));
   }
@@ -1847,7 +1894,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       final now = DateTime.now();
       final nowMillis = now.millisecondsSinceEpoch;
       final localId = newLocalId(nowMillis: nowMillis, seq: _nextSeq());
-      final catName = defaultCategoryFor(name, itemType: itemType);
+      // Lo de farmacia, a su pasillo si el hogar lo tiene.
+      final catName =
+          isPharmacyName(name) && _categoryIdForName(kPharmacyAisle) != null
+          ? kPharmacyAisle
+          : defaultCategoryFor(name, itemType: itemType);
       final item = ShoppingListItem(
         id: localId,
         homeId: homeId,
