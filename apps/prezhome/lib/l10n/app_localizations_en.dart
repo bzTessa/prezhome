@@ -4538,6 +4538,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'kitchen': 'Freezer and cooking',
       'expiry': 'Expiring products',
       'house': 'Pets, bills and more',
+      'meds': 'Medicine doses',
       'other': 'House week',
     });
     return '$_temp0';
@@ -8835,6 +8836,240 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'For $count. Check the menu, shopping and chores.',
       one: 'For 1. Check the menu, shopping and chores.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medTitle => 'Medicine cabinet';
+
+  @override
+  String get medExtraSub => 'Medicines, expiry dates and dose reminders';
+
+  @override
+  String get medZoneSub => 'Medicines and plasters';
+
+  @override
+  String get medNoDateHint =>
+      'Add the date on the box and you will be told before it expires';
+
+  @override
+  String medRemoved(String name) {
+    return '$name removed from the cabinet';
+  }
+
+  @override
+  String medLeft(String n) {
+    return '$n left';
+  }
+
+  @override
+  String get medNoneLeft => 'None left';
+
+  @override
+  String medRunningLow(String name) {
+    return 'Running low: $name';
+  }
+
+  @override
+  String medAddedToShopping(String name) {
+    return '$name added to the list (Pharmacy)';
+  }
+
+  @override
+  String get medReminderOn => 'Reminder saved. Only you can see it';
+
+  @override
+  String get medReminderOff => 'Reminder removed';
+
+  @override
+  String medExpired(String month) {
+    return 'Expired $month';
+  }
+
+  @override
+  String medExpires(String month) {
+    return 'Expires $month';
+  }
+
+  @override
+  String get medNoDate => 'No date';
+
+  @override
+  String medReminderTip(String times) {
+    return 'Reminder at $times';
+  }
+
+  @override
+  String get medActions => 'Options';
+
+  @override
+  String get medTakeOne => 'Use one';
+
+  @override
+  String get medRemind => 'Dose reminder';
+
+  @override
+  String get medRemindEdit => 'Change reminder';
+
+  @override
+  String get medAdd => 'Add medicine';
+
+  @override
+  String get medEmptyTitle => 'Your medicine cabinet';
+
+  @override
+  String get medEmptyMsg =>
+      'Add what you have at home and get a heads-up before it expires or runs out.';
+
+  @override
+  String get medAll => 'All';
+
+  @override
+  String get medForAll => 'Shared';
+
+  @override
+  String get medExpiredNote =>
+      'Take expired medicines to a pharmacy: they collect them.';
+
+  @override
+  String get medNoAdvice =>
+      'The app gives no medical advice. Follow what your doctor or pharmacist tells you.';
+
+  @override
+  String medCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medicines',
+      one: '1 medicine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medCountExpired(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expired',
+      one: '1 expired',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medCountSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expire this month',
+      one: '1 expires this month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medCountLow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count running low',
+      one: '1 running low',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medAllGood => 'All in date';
+
+  @override
+  String get medName => 'Name';
+
+  @override
+  String medForm(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'pills': 'Pills',
+      'syrup': 'Syrup',
+      'sachets': 'Sachets',
+      'drops': 'Drops',
+      'cream': 'Cream',
+      'spray': 'Spray',
+      'inhaler': 'Inhaler',
+      'firstaid': 'First aid',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get medPickExpiry => 'Expiry date';
+
+  @override
+  String get medFor => 'For whom';
+
+  @override
+  String get medHowMany => 'How much is left';
+
+  @override
+  String get medUnitsLeft => 'Left';
+
+  @override
+  String get medPackUnits => 'Units per box';
+
+  @override
+  String get medLowAt => 'Warn when this many are left';
+
+  @override
+  String get medNotes => 'Notes';
+
+  @override
+  String get medExpiryTitle => 'Expires';
+
+  @override
+  String get medExpiryHint => 'It is on the box as EXP';
+
+  @override
+  String get medRemindTitle => 'Dose reminder';
+
+  @override
+  String get medRemindPrivate => 'Only you can see it';
+
+  @override
+  String get medRemindTimes => 'At what times';
+
+  @override
+  String get medRemindAddTime => 'Add time';
+
+  @override
+  String get medDose => 'What you take (optional)';
+
+  @override
+  String get medRemindNoEnd => 'No end date';
+
+  @override
+  String medRemindUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get medRemindRemove => 'Remove reminder';
+
+  @override
+  String medNotifTitle(String name) {
+    return 'Time for: $name';
+  }
+
+  @override
+  String get medNotifBody => 'Your dose reminder';
+
+  @override
+  String medToCabinet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pharmacy items moved to the cabinet',
+      one: '1 pharmacy item moved to the cabinet',
     );
     return '$_temp0';
   }

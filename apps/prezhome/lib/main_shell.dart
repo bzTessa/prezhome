@@ -534,7 +534,7 @@ class MainShellState extends State<MainShell> {
       });
       return;
     }
-    if (kind == 'expiry') {
+    if (kind == 'expiry' || kind == 'meds') {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _goToDespensa();
       });
