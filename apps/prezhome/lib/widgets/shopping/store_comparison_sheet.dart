@@ -1364,7 +1364,7 @@ class _LineRow extends StatelessWidget {
                       line.targetLabel!,
                       money(line.checkoutCost),
                     ),
-                    style: AppTextStyles.labelMuted.copyWith(fontSize: 11),
+                    style: AppTextStyles.labelMuted.copyWith(fontSize: 12),
                   ),
               ],
             ),
@@ -1395,7 +1395,7 @@ class _LineRow extends StatelessWidget {
                   child: Text(
                     badgeText!,
                     style: AppTextStyles.label.copyWith(
-                      fontSize: 11,
+                      fontSize: 12,
                       color: badgePositive
                           ? AppColors.sage
                           : AppColors.inkMuted,

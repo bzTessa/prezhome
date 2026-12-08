@@ -1591,7 +1591,7 @@ class HomeTabState extends State<HomeTab> {
                             Text(
                               context.l.homeNextUp.toUpperCase(),
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 0.8,
                                 color: AppColors.inkMuted,
@@ -1694,7 +1694,7 @@ class HomeTabState extends State<HomeTab> {
                         Text(
                           context.l.homeNextUp.toUpperCase(),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.8,
                             color: AppColors.inkMuted,
@@ -1771,7 +1771,7 @@ class HomeTabState extends State<HomeTab> {
                       Text(
                         context.l.homeDayRingToday,
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           height: 1.1,
                           color: AppColors.inkMuted,
                         ),
@@ -3454,7 +3454,7 @@ class HomeTabState extends State<HomeTab> {
           Text(
             context.l.homePoints(t.points),
             style: AppTextStyles.label.copyWith(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: AppColors.woodDark,
             ),

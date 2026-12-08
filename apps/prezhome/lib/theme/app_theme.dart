@@ -70,8 +70,8 @@ class AppColors {
   static Color get inkMuted => dark
       ? const Color(0xFFA89F8E)
       : _w
-      ? const Color(0xFF6B5C4C)
-      : const Color(0xFF6E6558);
+      ? const Color(0xFF5A4C3E)
+      : const Color(0xFF5C5348); // ≥7:1 sobre crema y tarjeta
 
   /// Línea suave crema para separadores, asas de hojas y bordes discretos.
   static Color get line => dark
@@ -105,7 +105,7 @@ class AppColors {
       ? const Color(0xFFE3EEDF)
       : const Color(0xFFE8F3E9);
   static Color get sage =>
-      dark ? const Color(0xFF7E9C6E) : const Color(0xFF4E7A51);
+      dark ? const Color(0xFF8DB07C) : const Color(0xFF3D6A41);
 
   /// Terracota suave: calorías / energía (destacado cálido).
   static Color get terracottaBg => dark
@@ -138,13 +138,13 @@ class AppColors {
       ? const Color(0xFFF7E3C4)
       : const Color(0xFFF6E6CC);
   static Color get peach =>
-      dark ? const Color(0xFFD9AE73) : const Color(0xFF9B6B2E);
+      dark ? const Color(0xFFD9AE73) : const Color(0xFF7A5216);
 
   /// Azul grisáceo suave: congelable / frío.
   static Color get frostBg =>
       dark ? const Color(0xFF22303A) : const Color(0xFFDFE9EF);
   static Color get frost =>
-      dark ? const Color(0xFF8DB3C7) : const Color(0xFF4A7489);
+      dark ? const Color(0xFF8DB3C7) : const Color(0xFF3A6377);
 
   /// Dorado de la corona del logo: favorita y puntos.
   static Color get gold =>
@@ -172,8 +172,8 @@ class AppColors {
   static Color get cardEdge => dark
       ? const Color(0xFF363029)
       : _w
-      ? const Color(0xFFEDE3D3)
-      : const Color(0xFFEBE4D8);
+      ? const Color(0xFFE3D6C3)
+      : const Color(0xFFE2D9CA); // borde visible: la tarjeta se recorta del fondo
 
   /// Sombra cálida y difusa de las tarjetas.
   static Color get cardShadow =>
@@ -186,7 +186,7 @@ class AppColors {
 
   /// Verde de "hecho": producto en el carro, tarea completada.
   static Color get done =>
-      dark ? const Color(0xFF5FAF7E) : const Color(0xFF3B8A5A);
+      dark ? const Color(0xFF6FBF8C) : const Color(0xFF2E7049);
 
   /// Texto sobre los rellenos de marca claros (dorado, madera, verde):
   /// carbón para mantener contraste en claro y oscuro.
@@ -210,20 +210,20 @@ class AppColors {
   static Color get freshBg =>
       dark ? const Color(0xFF233026) : const Color(0xFFE6F4EA);
   static Color get fresh =>
-      dark ? const Color(0xFF5FAF7E) : const Color(0xFF3B8A5A);
+      dark ? const Color(0xFF6FBF8C) : const Color(0xFF2E7049);
 
   /// Ámbar suave: caduca pronto, conviene usarlo ya.
   static Color get soonBg =>
       dark ? const Color(0xFF3A3220) : const Color(0xFFFFF3D6);
   // Texto ámbar más oscuro que el #E89B23 de las insignias para que se lea.
   static Color get soon =>
-      dark ? const Color(0xFFE0B46A) : const Color(0xFFB5863C);
+      dark ? const Color(0xFFE0B46A) : const Color(0xFF8A5A0B);
 
   /// Rojo terroso suave: caducado (cálido, no alarmante).
   static Color get expiredBg =>
       dark ? const Color(0xFF3D2420) : const Color(0xFFFDE8E6);
   static Color get expired =>
-      dark ? const Color(0xFFE5675A) : const Color(0xFFD93829);
+      dark ? const Color(0xFFF07A6C) : const Color(0xFFB3261E);
 }
 
 class AppTheme {
@@ -482,7 +482,7 @@ class AppTheme {
           final selected = states.contains(WidgetState.selected);
           return TextStyle(
             color: selected ? AppColors.ink : AppColors.inkMuted,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
           );
         }),

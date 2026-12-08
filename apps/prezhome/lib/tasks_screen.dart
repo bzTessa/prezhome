@@ -3162,7 +3162,7 @@ class _PresetTile extends StatelessWidget {
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   height: 1.15,
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,

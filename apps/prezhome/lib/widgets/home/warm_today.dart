@@ -478,7 +478,7 @@ class WeekDots extends StatelessWidget {
       child: Text(
         letter,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: FontWeight.w800,
           color: done
               ? AppColors.card

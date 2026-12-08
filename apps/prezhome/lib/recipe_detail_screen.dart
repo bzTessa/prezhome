@@ -1849,7 +1849,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
                       context.l.rdApproxCost,
-                      style: TextStyle(fontSize: 11, color: AppColors.inkMuted),
+                      style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
                     ),
                   ),
               ],
