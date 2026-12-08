@@ -9280,6 +9280,407 @@ class AppLocalizationsCa extends AppLocalizations {
   String get planChipSaved => 'Les meves setmanes';
 
   @override
+  String get frzTitle => 'El meu congelador';
+
+  @override
+  String frzReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count racions llestes',
+      one: '1 ració llesta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzLegendDishes(int count) {
+    return '$count de plats';
+  }
+
+  @override
+  String frzLegendKits(int count) {
+    return '$count en bosses';
+  }
+
+  @override
+  String frzLegendCombos(int count) {
+    return '$count per muntar';
+  }
+
+  @override
+  String get frzEmptyTitle => 'El congelador, al teu favor';
+
+  @override
+  String get frzEmptyMsg =>
+      'Prepara bosses per a la paella i peces per muntar carmanyoles en una estona. Aquí veuràs què treure cada dia.';
+
+  @override
+  String get frzSessionTitle => 'Sessió de preparar';
+
+  @override
+  String get frzSessionHint =>
+      'L\'app la prepara amb el teu temps i el que falta';
+
+  @override
+  String get frzWeek => 'Aquesta setmana treus';
+
+  @override
+  String get frzThawNight => 'A la nevera la nit abans';
+
+  @override
+  String get frzCombos => 'Munta una carmanyola';
+
+  @override
+  String get frzCombosHint => 'amb el que ja tens';
+
+  @override
+  String frzComboCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dona per a $count carmanyoles',
+      one: 'Dona per a 1 carmanyola',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzComboOwn => 'Muntar-ne una altra';
+
+  @override
+  String get frzUseSoon => 'Gasta-ho abans';
+
+  @override
+  String frzSince(String date) {
+    return 'Des del $date';
+  }
+
+  @override
+  String get frzToPlan => 'Al pla';
+
+  @override
+  String get frzDishes => 'Plats llestos';
+
+  @override
+  String get frzKits => 'Bosses per cuinar';
+
+  @override
+  String get frzPieces => 'Per combinar';
+
+  @override
+  String frzRole(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'kit': 'Bossa per cuinar',
+      'wrapped': 'Embolicat, un a un',
+      'base': 'Base',
+      'protein': 'Proteïna',
+      'sauce': 'Salsa',
+      'veg': 'Verdura',
+      'chopped': 'Verdura tallada',
+      'other': 'Plat llest',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String frzBags(int bags, int portions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bags,
+      locale: localeName,
+      other: '$bags bosses',
+      one: '1 bossa',
+    );
+    return '$_temp0 · $portions racions';
+  }
+
+  @override
+  String frzPortions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count racions',
+      one: '1 ració',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I $count productes comprats més, a A casa',
+      one: 'I 1 producte comprat més, a A casa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzEntrySub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count racions llestes',
+      one: '1 ració llesta',
+      zero: 'Prepara bosses i peces per a la setmana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzComboSub => 'Tria\'n una de cada. Tot surt del teu congelador.';
+
+  @override
+  String get frzComboNone => 'Sense';
+
+  @override
+  String get frzComboNeed =>
+      'Per muntar una carmanyola cal una base (arròs, pasta) i una proteïna al congelador.';
+
+  @override
+  String get frzComboNow => 'Per ara';
+
+  @override
+  String get frzComboFridge => 'A la nevera per demà';
+
+  @override
+  String get frzComboDoneNow => 'Fet: descomptat del congelador';
+
+  @override
+  String get frzComboDoneFridge => 'Carmanyola a la nevera per demà';
+
+  @override
+  String frzComboFacts(int kcal, int protein) {
+    return '$kcal kcal · $protein g de proteïna';
+  }
+
+  @override
+  String get frzComboMicro => 'Uns 5 min de microones';
+
+  @override
+  String get frzAnd => 'i';
+
+  @override
+  String frzSessionSub(int minutes) {
+    return 'Uns $minutes min';
+  }
+
+  @override
+  String frzSessionSaves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count àpats resolts per entre setmana',
+      one: '1 àpat resolt per entre setmana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzBestDay(String day) {
+    return 'Millor el $day: és el teu dia més lliure';
+  }
+
+  @override
+  String get frzTime30 => '30 min';
+
+  @override
+  String get frzTime60 => '1 hora';
+
+  @override
+  String get frzTime120 => '2 hores';
+
+  @override
+  String get frzProcessor => 'Tinc picadora';
+
+  @override
+  String get frzOut => 'Surt d\'aquí';
+
+  @override
+  String get frzOrder => 'En aquest ordre';
+
+  @override
+  String frzStepCook(String title, int minutes) {
+    return 'Posa a coure $title ($minutes min)';
+  }
+
+  @override
+  String frzStepChop(String list) {
+    return 'Pica-ho tot d\'una vegada: $list';
+  }
+
+  @override
+  String frzStepChopProc(String list) {
+    return 'Tritura-ho tot d\'una vegada a la picadora: $list';
+  }
+
+  @override
+  String frzStepFill(String title, int bags) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bags,
+      locale: localeName,
+      other: 'Omple $bags bosses',
+      one: 'Omple 1 bossa',
+    );
+    return '$_temp0: $title';
+  }
+
+  @override
+  String get frzStepCool =>
+      'Deixa refredar el que has cuinat, com a molt 1 hora fora, i reparteix-ho en racions';
+
+  @override
+  String get frzStepLabel =>
+      'Aplana les bosses i al congelador: l\'app apunta les dates';
+
+  @override
+  String get frzNew => 'Nova';
+
+  @override
+  String frzShopping(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A la compra ($count)',
+      one: 'A la compra (1)',
+      zero: 'Tens de tot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzShoppingDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count coses a la compra',
+      one: '1 cosa a la compra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzDone => 'Fet, al congelador';
+
+  @override
+  String frzDoneMsg(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count coses noves al congelador',
+      one: '1 cosa nova al congelador',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzSessionEmpty => 'En aquest temps no hi cap res. Prova amb més.';
+
+  @override
+  String frzOutKit(int bags, int per) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bags,
+      locale: localeName,
+      other: '$bags bosses',
+      one: '1 bossa',
+    );
+    return '$_temp0 de $per racions · cru, es cuina un altre dia';
+  }
+
+  @override
+  String get frzRemove => 'Treure';
+
+  @override
+  String get frzFill => 'Omplir les bosses';
+
+  @override
+  String frzNoCookTime(int minutes) {
+    return '$minutes min · sense cuinar';
+  }
+
+  @override
+  String get frzLater => 'El dia que toqui';
+
+  @override
+  String get frzToday => 'Avui';
+
+  @override
+  String frzCookMinutes(int minutes) {
+    return '$minutes min al foc';
+  }
+
+  @override
+  String get frzPrepare => 'Preparar i al congelador';
+
+  @override
+  String get frzPrepareTitle => 'Quantes racions van al congelador?';
+
+  @override
+  String frzBagSize(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bosses de $count racions',
+      one: 'Bosses d\'1 ració',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzPrepared => 'Al congelador. Ho tens a El meu congelador.';
+
+  @override
+  String get frzEditorLabel => 'Per al congelador';
+
+  @override
+  String get frzEditorHint =>
+      'Una bossa s\'omple en cru i es cuina un altre dia; una peça es combina en carmanyoles.';
+
+  @override
+  String get frzEditorNone => 'No';
+
+  @override
+  String get frzRecipesSection => 'Per al congelador';
+
+  @override
+  String get frzPieceHint => 'Es reparteix en racions per muntar carmanyoles';
+
+  @override
+  String get frzRestock => 'Et queda poc al congelador';
+
+  @override
+  String get frzActionPlan => 'Posar-ho al pla';
+
+  @override
+  String get frzActionRecipe => 'Veure la recepta';
+
+  @override
+  String get frzWrapped => 'Embolicats, un a un';
+
+  @override
+  String get frzNoThaw => 'Al forn o al microones, sense descongelar';
+
+  @override
+  String frzStepWrap(String title, int count) {
+    return 'Embolica un a un amb film o paper d\'alumini: $title ($count)';
+  }
+
+  @override
+  String get frzWrappedHint => 'Un per persona; s\'escalfa sense descongelar';
+
+  @override
+  String frzUnits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unitats',
+      one: '1 unitat',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get adTitle => 'Adaptar receta';
 
   @override

@@ -10,7 +10,7 @@ import '../../utils/friendly_error.dart';
 
 /// "Poner en el plan" desde una receta: elige día (esta semana) y comida.
 /// Si ya hay algo en esa comida, se añade como otro plato.
-Future<void> addRecipeToPlan(BuildContext context, Recipe recipe) => addToPlan(
+Future<bool> addRecipeToPlan(BuildContext context, Recipe recipe) => addToPlan(
   context,
   homeId: recipe.homeId,
   title: recipe.title,
@@ -20,7 +20,9 @@ Future<void> addRecipeToPlan(BuildContext context, Recipe recipe) => addToPlan(
 );
 
 /// Lo mismo para una receta ([recipeId]) o un preparado ([readyMealId]).
-Future<void> addToPlan(
+/// Con [inventoryItemId] la comida sale de ese táper o bolsa del congelador
+/// (no se compra ni se cocina de cero).
+Future<bool> addToPlan(
   BuildContext context, {
   required String homeId,
   required String title,
@@ -28,6 +30,7 @@ Future<void> addToPlan(
   String? readyMealId,
   int servings = 2,
   List<String> mealTypes = const [],
+  String? inventoryItemId,
 }) async {
   const meals = ['breakfast', 'lunch', 'snack', 'dinner', 'dessert'];
   final today = DateTime.now();
@@ -109,7 +112,7 @@ Future<void> addToPlan(
       ),
     ),
   );
-  if (ok != true || !context.mounted) return;
+  if (ok != true || !context.mounted) return false;
   final l = context.l;
   final messenger = ScaffoldMessenger.of(context);
   final client = Supabase.instance.client;
@@ -132,6 +135,8 @@ Future<void> addToPlan(
             readyMealId: readyMealId,
             servings: servings,
             position: (slot as List).length,
+            fromFreezer: inventoryItemId != null,
+            inventoryItemId: inventoryItemId,
           ).toMap(),
         );
     messenger.showSnackBar(
@@ -144,6 +149,7 @@ Future<void> addToPlan(
         ),
       ),
     );
+    return true;
   } catch (e) {
     messenger.showSnackBar(
       SnackBar(
@@ -151,5 +157,6 @@ Future<void> addToPlan(
         backgroundColor: AppColors.expired,
       ),
     );
+    return false;
   }
 }

@@ -12,6 +12,7 @@ import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'batch_prep_timeline_screen.dart';
+import 'freezer_screen.dart';
 import 'models/dashboard_prefs.dart';
 import 'models/inventory_item.dart';
 import 'models/meal_plan_entry.dart';
@@ -528,17 +529,24 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
 
       // Platos ya congelados disponibles (kind='dish' en Congelador con receta).
       // Cada uno da para 'quantity' comidas de hogar. Los priorizamos.
+      // También las bolsas para cocinar (cada bolsa, una comida) y lo
+      // envuelto uno a uno (burritos). Se filtra
+      // aquí y no en la consulta para no depender de la columna nueva.
       final freezerRes = await _client
           .from('inventory_items')
-          .select('id, recipe_id, quantity, best_before')
+          .select()
           .eq('home_id', data.homeId!)
           .eq('category', 'Congelador')
-          .eq('kind', 'dish')
           .not('recipe_id', 'is', null)
           .order('best_before', ascending: true, nullsFirst: false);
       // Cola de "comidas congeladas" disponibles: {recipeId, itemId} por unidad.
       final freezerQueue = <_FrozenMeal>[];
       for (final f in (freezerRes as List)) {
+        if (f['kind'] != 'dish' &&
+            f['freezer_role'] != 'kit' &&
+            f['freezer_role'] != 'wrapped') {
+          continue;
+        }
         final recipeId = f['recipe_id'] as String?;
         final itemId = f['id'] as String;
         final qty = (f['quantity'] as num?)?.toDouble() ?? 0;
@@ -558,7 +566,9 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       // entran en el plan automático.
       final allowed = limits.safeRecipes([
         for (final r in data.recipes)
-          if (!r.trial) r,
+          // Las piezas de congelador (arroz en raciones, salsas) no son una
+          // comida por sí solas.
+          if (!r.trial && !r.isFreezerPiece) r,
       ]);
       final cookable = allowed
           .where((r) => data.prefs.canCook(r.appliance))
@@ -2882,8 +2892,12 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
         // Cocinar todo de una vez es cosa de la cocina en lote.
         if (_plannedRecipes(data).isNotEmpty &&
             (data.isMealPrep ||
-                data.prefs.isModuleEnabled(HomeModule.batchCooking)))
+                data.prefs.isModuleEnabled(HomeModule.batchCooking))) ...[
           _cookModeCard(data),
+          const SizedBox(height: 12),
+        ],
+        // Mi congelador: bolsas, piezas para tápers y sesión de preparar.
+        const FreezerEntryPanel(),
       ],
     );
   }

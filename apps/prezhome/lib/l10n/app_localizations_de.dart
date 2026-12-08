@@ -9275,6 +9275,408 @@ class AppLocalizationsDe extends AppLocalizations {
   String get planChipSaved => 'Meine Wochen';
 
   @override
+  String get frzTitle => 'Mein Gefrierfach';
+
+  @override
+  String frzReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Portionen fertig',
+      one: '1 Portion fertig',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzLegendDishes(int count) {
+    return '$count Gerichte';
+  }
+
+  @override
+  String frzLegendKits(int count) {
+    return '$count in Beuteln';
+  }
+
+  @override
+  String frzLegendCombos(int count) {
+    return '$count zum Kombinieren';
+  }
+
+  @override
+  String get frzEmptyTitle => 'Dein Gefrierfach arbeitet für dich';
+
+  @override
+  String get frzEmptyMsg =>
+      'Bereite pfannenfertige Beutel und Bausteine für Lunchboxen auf einmal vor. Hier siehst du, was du jeden Tag herausnimmst.';
+
+  @override
+  String get frzSessionTitle => 'Vorbereitungsrunde';
+
+  @override
+  String get frzSessionHint => 'Passend zu deiner Zeit und dem, was fehlt';
+
+  @override
+  String get frzWeek => 'Diese Woche nimmst du heraus';
+
+  @override
+  String get frzThawNight => 'Am Vorabend in den Kühlschrank';
+
+  @override
+  String get frzCombos => 'Lunchbox zusammenstellen';
+
+  @override
+  String get frzCombosHint => 'mit dem, was da ist';
+
+  @override
+  String frzComboCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Reicht für $count Lunchboxen',
+      one: 'Reicht für 1 Lunchbox',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzComboOwn => 'Andere zusammenstellen';
+
+  @override
+  String get frzUseSoon => 'Zuerst aufbrauchen';
+
+  @override
+  String frzSince(String date) {
+    return 'Seit $date';
+  }
+
+  @override
+  String get frzToPlan => 'In den Plan';
+
+  @override
+  String get frzDishes => 'Fertige Gerichte';
+
+  @override
+  String get frzKits => 'Beutel zum Kochen';
+
+  @override
+  String get frzPieces => 'Zum Kombinieren';
+
+  @override
+  String frzRole(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'kit': 'Beutel zum Kochen',
+      'wrapped': 'Einzeln eingewickelt',
+      'base': 'Beilage',
+      'protein': 'Eiweiß',
+      'sauce': 'Soße',
+      'veg': 'Gemüse',
+      'chopped': 'Gehacktes Gemüse',
+      'other': 'Fertiges Gericht',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String frzBags(int bags, int portions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bags,
+      locale: localeName,
+      other: '$bags Beutel',
+      one: '1 Beutel',
+    );
+    return '$_temp0 · $portions Portionen';
+  }
+
+  @override
+  String frzPortions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Portionen',
+      one: '1 Portion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Und $count gekaufte Produkte, unter Zu Hause',
+      one: 'Und 1 gekauftes Produkt, unter Zu Hause',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzEntrySub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Portionen fertig',
+      one: '1 Portion fertig',
+      zero: 'Beutel und Bausteine für die Woche vorbereiten',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzComboSub =>
+      'Wähle je eins. Alles kommt aus deinem Gefrierfach.';
+
+  @override
+  String get frzComboNone => 'Ohne';
+
+  @override
+  String get frzComboNeed =>
+      'Für eine Lunchbox brauchst du eine Beilage (Reis, Nudeln) und Eiweiß im Gefrierfach.';
+
+  @override
+  String get frzComboNow => 'Für jetzt';
+
+  @override
+  String get frzComboFridge => 'Für morgen in den Kühlschrank';
+
+  @override
+  String get frzComboDoneNow => 'Erledigt: aus dem Gefrierfach abgezogen';
+
+  @override
+  String get frzComboDoneFridge => 'Lunchbox für morgen im Kühlschrank';
+
+  @override
+  String frzComboFacts(int kcal, int protein) {
+    return '$kcal kcal · $protein g Eiweiß';
+  }
+
+  @override
+  String get frzComboMicro => 'Etwa 5 Min. Mikrowelle';
+
+  @override
+  String get frzAnd => 'und';
+
+  @override
+  String frzSessionSub(int minutes) {
+    return 'Etwa $minutes Min.';
+  }
+
+  @override
+  String frzSessionSaves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mahlzeiten für die Woche erledigt',
+      one: '1 Mahlzeit für die Woche erledigt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzBestDay(String day) {
+    return 'Am besten $day: dein freiester Tag';
+  }
+
+  @override
+  String get frzTime30 => '30 Min.';
+
+  @override
+  String get frzTime60 => '1 Stunde';
+
+  @override
+  String get frzTime120 => '2 Stunden';
+
+  @override
+  String get frzProcessor => 'Ich habe einen Zerkleinerer';
+
+  @override
+  String get frzOut => 'Das kommt dabei heraus';
+
+  @override
+  String get frzOrder => 'In dieser Reihenfolge';
+
+  @override
+  String frzStepCook(String title, int minutes) {
+    return '$title aufsetzen ($minutes Min.)';
+  }
+
+  @override
+  String frzStepChop(String list) {
+    return 'Alles auf einmal hacken: $list';
+  }
+
+  @override
+  String frzStepChopProc(String list) {
+    return 'Alles auf einmal im Zerkleinerer hacken: $list';
+  }
+
+  @override
+  String frzStepFill(String title, int bags) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bags,
+      locale: localeName,
+      other: '$bags Beutel füllen',
+      one: '1 Beutel füllen',
+    );
+    return '$_temp0: $title';
+  }
+
+  @override
+  String get frzStepCool =>
+      'Gekochtes abkühlen lassen, höchstens 1 Stunde draußen, und portionieren';
+
+  @override
+  String get frzStepLabel =>
+      'Beutel flach drücken und einfrieren: Die App merkt sich die Daten';
+
+  @override
+  String get frzNew => 'Neu';
+
+  @override
+  String frzShopping(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Auf die Liste ($count)',
+      one: 'Auf die Liste (1)',
+      zero: 'Alles da',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frzShoppingDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Sachen auf der Liste',
+      one: '1 Sache auf der Liste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzDone => 'Fertig, ab ins Gefrierfach';
+
+  @override
+  String frzDoneMsg(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count neue Sachen im Gefrierfach',
+      one: '1 neue Sache im Gefrierfach',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzSessionEmpty => 'In der Zeit passt nichts. Versuch mehr.';
+
+  @override
+  String frzOutKit(int bags, int per) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bags,
+      locale: localeName,
+      other: '$bags Beutel',
+      one: '1 Beutel',
+    );
+    return '$_temp0 à $per Portionen · roh, an einem anderen Tag kochen';
+  }
+
+  @override
+  String get frzRemove => 'Entfernen';
+
+  @override
+  String get frzFill => 'Beutel füllen';
+
+  @override
+  String frzNoCookTime(int minutes) {
+    return '$minutes Min. · ohne Kochen';
+  }
+
+  @override
+  String get frzLater => 'Am Kochtag';
+
+  @override
+  String get frzToday => 'Heute';
+
+  @override
+  String frzCookMinutes(int minutes) {
+    return '$minutes Min. Kochzeit';
+  }
+
+  @override
+  String get frzPrepare => 'Vorbereiten und einfrieren';
+
+  @override
+  String get frzPrepareTitle => 'Wie viele Portionen kommen ins Gefrierfach?';
+
+  @override
+  String frzBagSize(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Beutel à $count Portionen',
+      one: 'Beutel à 1 Portion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzPrepared =>
+      'Eingefroren. Du findest es unter Mein Gefrierfach.';
+
+  @override
+  String get frzEditorLabel => 'Für das Gefrierfach';
+
+  @override
+  String get frzEditorHint =>
+      'Ein Beutel wird roh gefüllt und an einem anderen Tag gekocht; ein Baustein kommt in Lunchboxen.';
+
+  @override
+  String get frzEditorNone => 'Nein';
+
+  @override
+  String get frzRecipesSection => 'Für das Gefrierfach';
+
+  @override
+  String get frzPieceHint => 'Portioniert für Lunchboxen';
+
+  @override
+  String get frzRestock => 'Dein Gefrierfach wird leer';
+
+  @override
+  String get frzActionPlan => 'In den Plan setzen';
+
+  @override
+  String get frzActionRecipe => 'Rezept ansehen';
+
+  @override
+  String get frzWrapped => 'Einzeln eingewickelt';
+
+  @override
+  String get frzNoThaw => 'Im Ofen oder in der Mikrowelle, ohne Auftauen';
+
+  @override
+  String frzStepWrap(String title, int count) {
+    return 'Einzeln in Folie oder Alufolie wickeln: $title ($count)';
+  }
+
+  @override
+  String get frzWrappedHint => 'Eins pro Person; ohne Auftauen erwärmen';
+
+  @override
+  String frzUnits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stück',
+      one: '1 Stück',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get adTitle => 'Adaptar receta';
 
   @override
