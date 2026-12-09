@@ -194,3 +194,46 @@ jobs:
             exit 1
           fi
           echo "Validacion de migraciones correcta."
+
+  # Tests unitarios de las Edge Functions de Supabase (Deno).
+  edge-functions:
+    name: Supabase (tests de Edge Functions)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Ejecutar tests de Edge Functions
+        run: deno test supabase/functions
+
+  # Verificación de sintaxis y pruebas internas de los scripts de catálogos.
+  scripts:
+    name: Scripts de catálogos (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Comprobar sintaxis y _self_check
+        run: |
+          python -m py_compile scripts/*.py
+          python - <<'PY'
+          import glob, importlib, os, sys
+          sys.path.insert(0, "scripts")
+          for path in sorted(glob.glob("scripts/*.py")):
+              name = os.path.splitext(os.path.basename(path))[0]
+              mod = importlib.import_module(name)
+              if hasattr(mod, "_self_check"):
+                  mod._self_check()
+                  print(f"OK: {name}")
+          PY

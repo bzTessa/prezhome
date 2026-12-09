@@ -214,7 +214,12 @@ class _BillsScreenState extends State<BillsScreen> {
       decoration: AppTheme.surfaceDecoration(radius: 18),
       child: Row(
         children: [
-          Image.asset('assets/images/est_pagos.png', width: 56, height: 56),
+          Image.asset(
+            'assets/images/est_pagos.png',
+            width: 56,
+            height: 56,
+            cacheWidth: 168,
+          ),
           const SizedBox(width: 14),
           Expanded(
             child: Column(

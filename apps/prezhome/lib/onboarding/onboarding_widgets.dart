@@ -151,6 +151,7 @@ class QuestionScaffold extends StatelessWidget {
                 child: Image.asset(
                   illustration!,
                   height: 104,
+                  cacheHeight: 312,
                   errorBuilder: (_, _, _) => const SizedBox.shrink(),
                 ),
               ),

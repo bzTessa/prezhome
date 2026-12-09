@@ -3688,6 +3688,7 @@ class _CompraCelebracionState extends State<_CompraCelebracion>
       'assets/images/fin_compra.png',
       width: 84,
       height: 84,
+      cacheWidth: 252,
       fit: BoxFit.contain,
     );
     final miau = animar ? ScaleTransition(scale: _scale, child: gato) : gato;

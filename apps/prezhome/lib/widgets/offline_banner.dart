@@ -38,6 +38,7 @@ class OfflineBanner extends StatelessWidget {
                   'assets/images/sin_conexion.png',
                   width: 40,
                   height: 40,
+                  cacheWidth: 120,
                   excludeFromSemantics: true,
                 ),
               )

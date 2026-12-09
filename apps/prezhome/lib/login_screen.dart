@@ -188,6 +188,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Image.asset(
                     'assets/images/bienvenida_casa.png',
                     height: 200,
+                    cacheHeight: 600,
                     fit: BoxFit.contain,
                     semanticLabel: 'PrezHome',
                   ),

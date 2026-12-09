@@ -1700,6 +1700,7 @@ class HomeTabState extends State<HomeTab> {
                             daySceneAsset(DateTime.now()),
                             height: 104,
                             width: 140,
+                            cacheWidth: 420,
                             fit: BoxFit.contain,
                             alignment: Alignment.bottomRight,
                           ),

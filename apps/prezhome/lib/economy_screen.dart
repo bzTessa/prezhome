@@ -1251,6 +1251,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
               'assets/images/vacio_ticket.png',
               width: 132,
               height: 132,
+              cacheWidth: 396,
               fit: BoxFit.contain,
             ),
           ),

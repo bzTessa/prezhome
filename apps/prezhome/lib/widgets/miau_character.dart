@@ -107,6 +107,7 @@ class _MiauCharacterState extends State<MiauCharacter>
               posePath,
               width: widget.size,
               height: widget.size,
+              cacheWidth: (widget.size * 3).round(),
               fit: BoxFit.contain,
               errorBuilder: (context, error, stack) => _baseImage(),
             )
@@ -159,6 +160,7 @@ class _MiauCharacterState extends State<MiauCharacter>
         MiauCharacter._base,
         width: widget.size,
         height: widget.size,
+        cacheWidth: (widget.size * 3).round(),
         fit: BoxFit.cover,
       ),
     );

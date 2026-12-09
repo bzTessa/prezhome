@@ -779,6 +779,7 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
                     key: ValueKey(_pantryMode),
                     width: 72,
                     height: 72,
+                    cacheWidth: 216,
                     fit: BoxFit.contain,
                   ),
                 ),

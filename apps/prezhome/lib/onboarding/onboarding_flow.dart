@@ -597,6 +597,7 @@ class _IntroFeatureTile extends StatelessWidget {
               Image.asset(
                 image,
                 height: 44,
+                cacheHeight: 132,
                 fit: BoxFit.contain,
                 errorBuilder: (_, _, _) =>
                     Icon(fallbackIcon, size: 32, color: accent),

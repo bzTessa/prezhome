@@ -30,7 +30,6 @@ import 'widgets/miau_character.dart';
 import 'widgets/skeleton.dart';
 import 'utils/debouncer.dart';
 import 'utils/offline_actions.dart';
-import 'widgets/animations/staggered_entrance.dart';
 import 'widgets/animations/swipe_action.dart';
 import 'widgets/food_image.dart';
 import 'widgets/freeze_dish_sheet.dart';
@@ -701,25 +700,28 @@ class _InventoryScreenState extends State<InventoryScreen> {
           constraints: BoxConstraints(
             maxHeight: MediaQuery.of(ctx).size.height * 0.7,
           ),
-          child: ListView(
+          child: ListView.builder(
             shrinkWrap: true,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                child: Text(
-                  context.l.panWhichDish,
-                  style: AppTextStyles.sheetTitle,
-                ),
-              ),
-              for (final r in recipes)
-                ListTile(
-                  title: Text(r.title),
-                  trailing: r.freezesWell
-                      ? Icon(Icons.ac_unit, size: 18, color: AppColors.sage)
-                      : null,
-                  onTap: () => Navigator.of(ctx).pop(r),
-                ),
-            ],
+            itemCount: recipes.length + 1,
+            itemBuilder: (_, index) {
+              if (index == 0) {
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                  child: Text(
+                    context.l.panWhichDish,
+                    style: AppTextStyles.sheetTitle,
+                  ),
+                );
+              }
+              final r = recipes[index - 1];
+              return ListTile(
+                title: Text(r.title),
+                trailing: r.freezesWell
+                    ? Icon(Icons.ac_unit, size: 18, color: AppColors.sage)
+                    : null,
+                onTap: () => Navigator.of(ctx).pop(r),
+              );
+            },
           ),
         ),
       ),
@@ -999,35 +1001,66 @@ class _InventoryScreenState extends State<InventoryScreen> {
       trailing: _cleanupMenu(items, null),
     );
 
-    return ListView(
+    return CustomScrollView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        AppSpacing.md,
-        AppSpacing.lg,
-        112,
-      ),
-      children: [
-        grid.headerOnly(context),
-        if (_searchOpen || searching) ...[
-          const SizedBox(height: AppSpacing.sm),
-          _searchField(),
-        ],
-        const SizedBox(height: AppSpacing.md),
-        if (searching)
-          _searchResults(matches)
-        else ...[
-          if (urgent.isNotEmpty) ...[
-            _urgentList(urgent),
-            const SizedBox(height: AppSpacing.xl),
-          ],
-          grid.bodyOnly(context),
-          CabinetZoneRow(homeId: _homeId),
-          if (urgent.isEmpty) ...[
-            const SizedBox(height: AppSpacing.lg),
-            _whatToCookRow(),
-          ],
-        ],
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.md,
+            AppSpacing.lg,
+            112,
+          ),
+          sliver: SliverMainAxisGroup(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    grid.headerOnly(context),
+                    if (_searchOpen || searching) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      _searchField(),
+                    ],
+                    const SizedBox(height: AppSpacing.md),
+                  ],
+                ),
+              ),
+              if (searching)
+                matches.isEmpty
+                    ? SliverToBoxAdapter(child: _emptySearchResults())
+                    : SliverList.builder(
+                        itemCount: matches.length,
+                        itemBuilder: (_, k) => _buildPantryCardRow(
+                          _PantryItemRow(
+                            matches[k],
+                            isFirst: k == 0,
+                            isLast: k == matches.length - 1,
+                            showZone: true,
+                          ),
+                        ),
+                      )
+              else
+                SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (urgent.isNotEmpty) ...[
+                        _urgentList(urgent),
+                        const SizedBox(height: AppSpacing.xl),
+                      ],
+                      grid.bodyOnly(context),
+                      CabinetZoneRow(homeId: _homeId),
+                      if (urgent.isEmpty) ...[
+                        const SizedBox(height: AppSpacing.lg),
+                        _whatToCookRow(),
+                      ],
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -1060,39 +1093,29 @@ class _InventoryScreenState extends State<InventoryScreen> {
       ),
       focusedBorder: SoftInputBorder(
         borderRadius: BorderRadius.circular(AppRadius.md),
-        borderSide: BorderSide(color: AppColors.woodDark, width: 1.5),
+        borderSide: BorderSide(color: AppColors.woodDark, width: 1.4),
       ),
     ),
   );
 
-  Widget _searchResults(List<InventoryItem> matches) {
-    if (matches.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 32),
-        child: Column(
-          children: [
-            const MiauCharacter(
-              mood: MiauMood.curious,
-              size: 76,
-              interactive: true,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              context.l.panSearchEmpty,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.bodyMuted,
-            ),
-          ],
+  Widget _emptySearchResults() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 32),
+    child: Column(
+      children: [
+        const MiauCharacter(
+          mood: MiauMood.curious,
+          size: 76,
+          interactive: true,
         ),
-      );
-    }
-    return _paper([
-      for (var k = 0; k < matches.length; k++) ...[
-        if (k > 0) Divider(height: 1, indent: 76, color: AppColors.line),
-        _itemRow(matches[k], showZone: true),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          context.l.panSearchEmpty,
+          textAlign: TextAlign.center,
+          style: AppTextStyles.bodyMuted,
+        ),
       ],
-    ]);
-  }
+    ),
+  );
 
   /// Hoja de papel: una sola tarjeta para un bloque de filas.
   Widget _paper(List<Widget> children) => Material(
@@ -1108,40 +1131,97 @@ class _InventoryScreenState extends State<InventoryScreen> {
     ),
   );
 
-  /// Lo de una zona, partido en estantes con su título.
-  Widget _zoneSection(List<InventoryItem> items, KitchenZone zone) {
+  List<_PantryRow> _zoneRows(List<InventoryItem> items, KitchenZone zone) {
     final (:shown, :alphabetical) = _zoneItems(items, zone);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (shown.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 32),
-            child: Column(
-              children: [
-                const MiauCharacter(
-                  mood: MiauMood.curious,
-                  size: 64,
-                  interactive: true,
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  context.l.panNothingHere,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: AppColors.inkMuted),
-                ),
-              ],
-            ),
-          )
-        else
-          // Al cambiar de zona, lo de dentro entra con un fundido suave.
-          StaggeredEntrance(
-            key: ValueKey('${zone.filterKey}-list'),
-            index: 0,
-            slideFrom: 8,
-            child: _shelfList(shown, alphabetical),
+    if (shown.isEmpty) return const [];
+    final buckets = <PantryShelf, List<InventoryItem>>{};
+    if (!alphabetical) {
+      for (final i in shown) {
+        buckets.putIfAbsent(shelfOf(i), () => []).add(i);
+      }
+    }
+    final groups = alphabetical || buckets.length < 2
+        ? [(label: null as String?, items: shown)]
+        : [
+            for (final k in PantryShelf.values)
+              if (buckets[k] case final list?)
+                (label: context.l.pantryShelf(k.name) as String?, items: list),
+          ];
+    final rows = <_PantryRow>[];
+    for (final (gi, g) in groups.indexed) {
+      if (g.label != null) {
+        rows.add(_PantryHeaderRow(g.label!, isFirstGroup: gi == 0));
+      }
+      for (var k = 0; k < g.items.length; k++) {
+        rows.add(
+          _PantryItemRow(
+            g.items[k],
+            isFirst: k == 0,
+            isLast: k == g.items.length - 1,
+            showZone: false,
           ),
-      ],
+        );
+      }
+    }
+    return rows;
+  }
+
+  Widget _buildPantryHeaderRow(_PantryHeaderRow row) => Padding(
+    padding: EdgeInsets.fromLTRB(4, row.isFirstGroup ? 0 : 20, 0, 8),
+    child: Text(
+      row.label.toUpperCase(),
+      style: AppTextStyles.label.copyWith(
+        fontSize: 11.5,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.8,
+        color: AppColors.inkMuted,
+      ),
+    ),
+  );
+
+  Widget _buildPantryCardRow(_PantryItemRow row) {
+    final r = row.isFirst && row.isLast
+        ? BorderRadius.circular(AppRadius.lg)
+        : row.isFirst
+        ? const BorderRadius.vertical(top: Radius.circular(AppRadius.lg))
+        : row.isLast
+        ? const BorderRadius.vertical(bottom: Radius.circular(AppRadius.lg))
+        : BorderRadius.zero;
+    final innerR = row.isFirst && row.isLast
+        ? BorderRadius.circular(AppRadius.lg - 1)
+        : row.isFirst
+        ? const BorderRadius.vertical(top: Radius.circular(AppRadius.lg - 1))
+        : row.isLast
+        ? const BorderRadius.vertical(bottom: Radius.circular(AppRadius.lg - 1))
+        : BorderRadius.zero;
+    return DecoratedBox(
+      decoration: BoxDecoration(color: AppColors.cardEdge, borderRadius: r),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          1,
+          row.isFirst ? 1 : 0,
+          1,
+          row.isLast ? 1 : 0,
+        ),
+        child: ClipRRect(
+          borderRadius: innerR,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (!row.isFirst)
+                ColoredBox(
+                  color: AppColors.card,
+                  child: Divider(
+                    height: 1,
+                    indent: row.showZone ? 76 : 80,
+                    color: AppColors.line,
+                  ),
+                ),
+              _itemRow(row.item, showZone: row.showZone),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -1177,15 +1257,56 @@ class _InventoryScreenState extends State<InventoryScreen> {
             builder: (_, _, _) => FutureBuilder<List<InventoryItem>>(
               future: _itemsFuture,
               initialData: _latestItems,
-              builder: (_, snap) => ListView(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.lg,
-                  AppSpacing.sm,
-                  AppSpacing.lg,
-                  48,
-                ),
-                children: [_zoneSection(snap.data ?? _latestItems, zone)],
-              ),
+              builder: (_, snap) {
+                final rows = _zoneRows(snap.data ?? _latestItems, zone);
+                return CustomScrollView(
+                  slivers: [
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.lg,
+                        AppSpacing.sm,
+                        AppSpacing.lg,
+                        48,
+                      ),
+                      sliver: rows.isEmpty
+                          ? SliverToBoxAdapter(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 32,
+                                ),
+                                child: Column(
+                                  children: [
+                                    const MiauCharacter(
+                                      mood: MiauMood.curious,
+                                      size: 64,
+                                      interactive: true,
+                                    ),
+                                    const SizedBox(height: AppSpacing.sm),
+                                    Text(
+                                      context.l.panNothingHere,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        color: AppColors.inkMuted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                          : SliverList.builder(
+                              itemCount: rows.length,
+                              itemBuilder: (_, i) => switch (rows[i]) {
+                                final _PantryHeaderRow h =>
+                                  _buildPantryHeaderRow(h),
+                                final _PantryItemRow r => _buildPantryCardRow(
+                                  r,
+                                ),
+                              },
+                            ),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
         ),
@@ -1258,50 +1379,6 @@ class _InventoryScreenState extends State<InventoryScreen> {
       > 60 => null,
       _ => (context.l.panExpiresIn(days), AppColors.fresh),
     };
-  }
-
-  /// Los productos de una zona en hojas blancas, una por estante, con el
-  /// nombre del estante encima.
-  Widget _shelfList(List<InventoryItem> items, bool alphabetical) {
-    final buckets = <PantryShelf, List<InventoryItem>>{};
-    if (!alphabetical) {
-      for (final i in items) {
-        buckets.putIfAbsent(shelfOf(i), () => []).add(i);
-      }
-    }
-    final groups = alphabetical || buckets.length < 2
-        ? [(label: null as String?, items: items)]
-        : [
-            for (final k in PantryShelf.values)
-              if (buckets[k] case final list?)
-                (label: context.l.pantryShelf(k.name) as String?, items: list),
-          ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (gi, g) in groups.indexed) ...[
-          if (g.label != null)
-            Padding(
-              padding: EdgeInsets.fromLTRB(4, gi == 0 ? 0 : 20, 0, 8),
-              child: Text(
-                g.label!.toUpperCase(),
-                style: AppTextStyles.label.copyWith(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.8,
-                  color: AppColors.inkMuted,
-                ),
-              ),
-            ),
-          _paper([
-            for (var k = 0; k < g.items.length; k++) ...[
-              if (k > 0) Divider(height: 1, indent: 80, color: AppColors.line),
-              _itemRow(g.items[k], showZone: false),
-            ],
-          ]),
-        ],
-      ],
-    );
   }
 
   /// Foto del producto en su marco blanco, sin fondos de color.
@@ -2473,58 +2550,85 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   : const ListSkeleton(rows: 5);
             }
             final list = snap.data!;
-            return ListView(
+            return ListView.builder(
               controller: scroll,
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-              children: [
-                Text(
-                  context.l.panUsedHistory,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 18,
-                    color: AppColors.ink,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                if (list.isEmpty)
-                  Text(
+              itemCount: list.isEmpty ? 2 : list.length + 1,
+              itemBuilder: (ctx, index) {
+                if (index == 0) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(
+                      context.l.panUsedHistory,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 18,
+                        color: AppColors.ink,
+                      ),
+                    ),
+                  );
+                }
+                if (list.isEmpty) {
+                  return Text(
                     context.l.panNothingYet,
                     style: TextStyle(color: AppColors.inkMuted),
+                  );
+                }
+                final r = list[index - 1];
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: FoodImage(
+                    name: (r['name'] ?? '').toString(),
+                    size: 40,
+                    radius: 10,
                   ),
-                for (final r in list)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: FoodImage(
-                      name: (r['name'] ?? '').toString(),
-                      size: 40,
-                      radius: 10,
-                    ),
-                    title: Text(
-                      shoppingCleanName((r['name'] ?? '').toString()),
-                    ),
-                    subtitle: Text(
-                      [
-                        inventoryQtyLabel(
-                          (r['quantity'] as num?)?.toDouble(),
-                          r['unit'] as String?,
-                        ),
-                        switch (r['reason']) {
-                          'receta' => context.l.panWhenCooking,
-                          'tirado' => context.l.panReviewThrown,
-                          _ => context.l.panConsumed,
-                        },
-                      ].where((t) => t.isNotEmpty).join(' · '),
-                    ),
-                    trailing: Text(
-                      _dayLabel(ctx, DateTime.parse(r['used_on'] as String)),
-                      style: TextStyle(color: AppColors.inkMuted),
-                    ),
+                  title: Text(shoppingCleanName((r['name'] ?? '').toString())),
+                  subtitle: Text(
+                    [
+                      inventoryQtyLabel(
+                        (r['quantity'] as num?)?.toDouble(),
+                        r['unit'] as String?,
+                      ),
+                      switch (r['reason']) {
+                        'receta' => context.l.panWhenCooking,
+                        'tirado' => context.l.panReviewThrown,
+                        _ => context.l.panConsumed,
+                      },
+                    ].where((t) => t.isNotEmpty).join(' · '),
                   ),
-              ],
+                  trailing: Text(
+                    _dayLabel(ctx, DateTime.parse(r['used_on'] as String)),
+                    style: TextStyle(color: AppColors.inkMuted),
+                  ),
+                );
+              },
             );
           },
         ),
       ),
     );
   }
+}
+
+sealed class _PantryRow {
+  const _PantryRow();
+}
+
+class _PantryHeaderRow extends _PantryRow {
+  const _PantryHeaderRow(this.label, {required this.isFirstGroup});
+  final String label;
+  final bool isFirstGroup;
+}
+
+class _PantryItemRow extends _PantryRow {
+  const _PantryItemRow(
+    this.item, {
+    required this.isFirst,
+    required this.isLast,
+    required this.showZone,
+  });
+  final InventoryItem item;
+  final bool isFirst;
+  final bool isLast;
+  final bool showZone;
 }

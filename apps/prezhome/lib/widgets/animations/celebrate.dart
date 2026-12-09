@@ -358,6 +358,7 @@ class _CelebrationBurstState extends State<_CelebrationBurst>
               widget.image!,
               width: widget.size,
               height: widget.size,
+              cacheWidth: (widget.size * 3).round(),
               fit: BoxFit.contain,
             )
           : MiauCharacter(

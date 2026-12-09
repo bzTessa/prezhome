@@ -742,6 +742,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                         'assets/images/ilust_ticket.png',
                         width: 128,
                         height: 128,
+                        cacheWidth: 384,
                         fit: BoxFit.contain,
                       ),
                     ),
@@ -786,6 +787,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                   child: CatGlow(
                     child: Image.asset(
                       'assets/images/tic_escanear.png',
+                      cacheWidth: 360,
                       fit: BoxFit.contain,
                     ),
                   ),
@@ -879,6 +881,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                               'assets/images/tic_listo.png',
                               width: 64,
                               height: 64,
+                              cacheWidth: 192,
                               excludeFromSemantics: true,
                             ),
                           ),

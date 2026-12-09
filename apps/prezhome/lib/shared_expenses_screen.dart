@@ -241,6 +241,7 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
                       : 'assets/images/gas_reparto.png',
                   width: 72,
                   height: 72,
+                  cacheWidth: 216,
                   fit: BoxFit.contain,
                 ),
               ),

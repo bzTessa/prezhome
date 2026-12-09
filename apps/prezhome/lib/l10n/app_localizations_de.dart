@@ -6747,75 +6747,75 @@ class AppLocalizationsDe extends AppLocalizations {
   String get warmTapToPlan => 'Tippen zum Planen';
 
   @override
-  String get hhOwnStores => 'Tus tiendas de barrio';
+  String get hhOwnStores => 'Deine Läden vor Ort';
 
   @override
   String get hhOwnStoresHint =>
-      'Verdulería, carnicería, mercado… Si escaneas un ticket de una tienda nueva, se añade sola.';
+      'Gemüseladen, Metzgerei, Wochenmarkt… Wenn du den Kassenbon eines neuen Ladens scannst, wird er von selbst hinzugefügt.';
 
   @override
-  String get hhOwnStoreName => 'Nombre (p. ej. Frutería Mari)';
+  String get hhOwnStoreName => 'Name (z. B. Obstladen Müller)';
 
   @override
-  String get hhOwnStoreAdd => 'Añadir';
+  String get hhOwnStoreAdd => 'Hinzufügen';
 
   @override
-  String get lsTitle => 'Ficha de la tienda';
+  String get lsTitle => 'Laden-Infos';
 
   @override
-  String get lsAddress => 'Dirección';
+  String get lsAddress => 'Adresse';
 
   @override
-  String get lsFindAddress => 'Buscar dirección';
+  String get lsFindAddress => 'Adresse suchen';
 
   @override
-  String get lsHere => 'Estoy aquí';
+  String get lsHere => 'Ich bin hier';
 
   @override
-  String get lsOpenMaps => 'Ver en Maps';
+  String get lsOpenMaps => 'In Maps öffnen';
 
   @override
-  String get lsPhoto => 'Foto de la tienda';
+  String get lsPhoto => 'Foto des Ladens';
 
   @override
-  String get lsPhotoAdd => 'Añadir foto';
+  String get lsPhotoAdd => 'Foto hinzufügen';
 
   @override
-  String get lsPhotoChange => 'Cambiar foto';
+  String get lsPhotoChange => 'Foto ändern';
 
   @override
-  String get lsPhotoRemove => 'Quitar foto';
+  String get lsPhotoRemove => 'Foto entfernen';
 
   @override
-  String get lsShared => 'Que salga a quien busque súpers cerca';
+  String get lsShared => 'Für alle anzeigen, die Läden in der Nähe suchen';
 
   @override
   String get lsSharedHint =>
-      'Se ven el nombre y dónde está, nunca quién la añadió. Si compartes precios, sus tickets ayudan a otros (siempre anónimos).';
+      'Sichtbar sind nur Name und Standort, niemals, wer ihn hinzugefügt hat. Wenn du Preise teilst, helfen die Kassenbons anderen (immer anonym).';
 
   @override
-  String get lsOnMap => 'En el mapa';
+  String get lsOnMap => 'Auf der Karte';
 
   @override
-  String get lsNoPlace => 'Aún sin ubicación';
+  String get lsNoPlace => 'Noch kein Standort';
 
   @override
-  String get lsNotFound => 'No encontramos esa dirección';
+  String get lsNotFound => 'Wir konnten diese Adresse nicht finden';
 
   @override
-  String get lsRemove => 'Quitar tienda';
+  String get lsRemove => 'Laden entfernen';
 
   @override
   String stkNewStore(String name) {
-    return '«$name» añadida a tus tiendas';
+    return '„$name“ zu deinen Läden hinzugefügt';
   }
 
   @override
-  String get hhSharePrices => 'Compartir precios de mis tickets';
+  String get hhSharePrices => 'Preise meiner Kassenbons teilen';
 
   @override
   String get hhSharePricesHint =>
-      'Ayuda a que todos tengan precios al día, también de tiendas de barrio. Es anónimo: solo se usa la media cuando 3 o más casas compran lo mismo.';
+      'Hilft allen, aktuelle Preise zu sehen – auch aus Läden vor Ort. Es ist anonym: Nur wenn 3 oder mehr Haushalte dasselbe kaufen, fließt der Durchschnitt ein.';
 
   @override
   String get stEditName => 'Namen ändern';
@@ -6961,47 +6961,47 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get bpToFreezer => 'Al congelador';
+  String get bpToFreezer => 'Ins Gefrierfach';
 
   @override
-  String get bpToFridge => 'A la nevera';
+  String get bpToFridge => 'In den Kühlschrank';
 
   @override
-  String get bpSameDay => 'Lo haces el mismo día';
+  String get bpSameDay => 'Machst du am selben Tag';
 
   @override
-  String get bpTodayShort => 'hoy';
+  String get bpTodayShort => 'heute';
 
   @override
   String bpFreshLine(String days, int minutes) {
-    return '$days · $minutes min';
+    return '$days · $minutes Min.';
   }
 
   @override
-  String get keepFreezer => 'Congelador';
+  String get keepFreezer => 'Gefrierfach';
 
   @override
-  String get keepFridge => 'Nevera';
+  String get keepFridge => 'Kühlschrank';
 
   @override
-  String get keepFresh => 'Al momento';
+  String get keepFresh => 'Am selben Tag';
 
   @override
-  String get keepCardTitle => 'Para cocinar en lote';
+  String get keepCardTitle => 'Zum Vorkochen';
 
   @override
-  String get keepChange => 'Cambiar';
+  String get keepChange => 'Ändern';
 
   @override
-  String get keepSheetTitle => 'Dónde va cada parte';
+  String get keepSheetTitle => 'Wohin jeder Teil kommt';
 
   @override
   String get keepSheetHint =>
-      'Lo que elijas aquí se usa al repartir los tápers.';
+      'Was du hier auswählst, gilt beim Aufteilen der Dosen.';
 
   @override
   String keepFreezesBetter(String part) {
-    return '$part (mejora)';
+    return '$part (wird besser)';
   }
 
   @override
@@ -7009,77 +7009,78 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: '$days días',
-      one: '1 día',
+      other: '$days Tage',
+      one: '1 Tag',
     );
     return '$part ($_temp0)';
   }
 
   @override
   String keepFreshPart(String part, int minutes) {
-    return '$part ($minutes min)';
+    return '$part ($minutes Min.)';
   }
 
   @override
   String get keepTipPotato =>
-      'La patata queda arenosa al congelar: añádela al recalentar.';
+      'Kartoffeln werden beim Einfrieren mehlig: erst beim Aufwärmen dazugeben.';
 
   @override
   String get keepTipBoiledEgg =>
-      'El huevo cocido se queda gomoso: ponlo al servir.';
+      'Gekochtes Ei wird gummiartig: erst beim Servieren dazugeben.';
 
   @override
   String get keepTipCreamSauce =>
-      'La nata o el yogur pueden cortarse: remueve al calentar.';
+      'Sahne oder Joghurt können gerinnen: beim Erwärmen umrühren.';
 
   @override
-  String get keepTipMayo => 'Con mayonesa no se congela.';
+  String get keepTipMayo => 'Mit Mayonnaise nicht einfrieren.';
 
   @override
   String get keepTipCrispy =>
-      'Lo frito pierde lo crujiente: fríelo el mismo día.';
+      'Frittiertes verliert die Knusprigkeit: erst am selben Tag zubereiten.';
 
   @override
-  String get keepTipRawVeg => 'Lo crudo, el mismo día para que esté fresco.';
+  String get keepTipRawVeg =>
+      'Rohes erst am selben Tag, damit es frisch bleibt.';
 
   @override
-  String get keepTipPasta => 'Cuece la pasta mientras se calienta lo demás.';
+  String get keepTipPasta => 'Koch die Nudeln, während der Rest warm wird.';
 
   @override
   String get keepTipRice =>
-      'El arroz cocido aguanta un día en la nevera: hazlo mientras se calienta lo demás.';
+      'Gekochter Reis hält sich einen Tag im Kühlschrank: koch ihn, während der Rest warm wird.';
 
   @override
-  String get kindFromTaper => 'Del táper';
+  String get kindFromTaper => 'Aus der Dose';
 
   @override
   String homeMakeFresh(String part, int minutes) {
-    return 'Haz $part ($minutes min)';
+    return 'Zubereiten: $part ($minutes Min.)';
   }
 
   @override
   String thawRateLine(String name) {
-    return '$name descongelado: ¿qué tal estaba?';
+    return '$name aufgetaut: Wie war es?';
   }
 
   @override
   String thawRateTitle(String name) {
-    return '$name: ¿qué tal estaba?';
+    return '$name: Wie war es?';
   }
 
   @override
   String get thawRateHint =>
-      'Era del congelador. Con tu respuesta, la próxima tanda lo guarda donde mejor queda.';
+      'Es kam aus dem Gefrierfach. Mit deiner Antwort plant die nächste Runde es dort ein, wo es am besten bleibt.';
 
   @override
-  String get thawRateGood => 'Bien, como recién hecho';
+  String get thawRateGood => 'Gut, wie frisch gemacht';
 
   @override
-  String get thawRateBad => 'Regular, mejor no congelarlo';
+  String get thawRateBad => 'Mäßig, lieber nicht einfrieren';
 
   @override
   String thawRateSaved(String name) {
-    return 'Hecho: $name irá a la nevera.';
+    return 'Gespeichert: $name kommt in den Kühlschrank.';
   }
 
   @override
@@ -7941,518 +7942,521 @@ class AppLocalizationsDe extends AppLocalizations {
       'Du kannst es jederzeit in den Einstellungen ändern.';
 
   @override
-  String get dlyTitle => 'Lo de cada día';
+  String get dlyTitle => 'Für jeden Tag';
 
   @override
-  String get dlyTileSub => 'Lo que haces o tomáis a diario: kéfir, pan, café…';
+  String get dlyTileSub =>
+      'Was ihr täglich macht oder nehmt: Kefir, Brot, Kaffee…';
 
   @override
   String get dlyEmpty =>
-      'Apunta lo que haces o tomáis cada día. La app lo lleva sola: lo descuenta de En casa, lo apunta en el diario y te avisa en la compra antes de que se acabe.';
+      'Trag ein, was ihr jeden Tag macht oder nehmt. Die App erledigt den Rest: Sie zieht es von Zu Hause ab, trägt es ins Tagebuch ein und erinnert dich auf der Einkaufsliste, bevor es ausgeht.';
 
   @override
-  String get dlyAdd => 'Añadir';
+  String get dlyAdd => 'Hinzufügen';
 
   @override
-  String get dlyNew => 'Nuevo';
+  String get dlyNew => 'Neu';
 
   @override
-  String get dlyName => 'Qué es';
+  String get dlyName => 'Was ist es';
 
   @override
-  String get dlyNameHint => 'Kéfir, pan, café…';
+  String get dlyNameHint => 'Kefir, Brot, Kaffee…';
 
   @override
-  String get dlyMade => 'Lo hago yo';
+  String get dlyMade => 'Mache ich selbst';
 
   @override
-  String get dlyBought => 'Lo compro';
+  String get dlyBought => 'Kaufe ich';
 
   @override
-  String get dlyRecipe => 'Receta';
+  String get dlyRecipe => 'Rezept';
 
   @override
-  String get dlyRecipeNone => 'Sin receta';
+  String get dlyRecipeNone => 'Kein Rezept';
 
   @override
   String get dlyRecipeHint =>
-      'Al marcarlo hecho, gasta sus ingredientes de En casa';
+      'Beim Abhaken werden die Zutaten von Zu Hause abgezogen';
 
   @override
-  String get dlySearchRecipe => 'Buscar receta';
+  String get dlySearchRecipe => 'Rezept suchen';
 
   @override
-  String get dlyEvery => 'Cada cuánto lo haces';
+  String get dlyEvery => 'Wie oft du es machst';
 
   @override
   String dlyEveryDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Cada $count días',
-      one: 'Todos los días',
+      other: 'Alle $count Tage',
+      one: 'Jeden Tag',
     );
     return '$_temp0';
   }
 
   @override
-  String get dlyLess => 'Menos';
+  String get dlyLess => 'Weniger';
 
   @override
-  String get dlyMore => 'Más';
+  String get dlyMore => 'Mehr';
 
   @override
-  String get dlyBatch => 'Cuánto sale cada vez';
+  String get dlyBatch => 'Wie viel jeweils entsteht';
 
   @override
-  String get dlyUnit => 'Cómo lo cuentas';
+  String get dlyUnit => 'Wie du es zählst';
 
   @override
-  String get dlyPortion => 'Cuánto toma cada persona al día';
+  String get dlyPortion => 'Wie viel jede Person pro Tag nimmt';
 
   @override
-  String get dlyWho => 'Quién lo toma';
+  String get dlyWho => 'Wer es nimmt';
 
   @override
-  String get dlyMeal => 'Cuándo';
+  String get dlyMeal => 'Wann';
 
   @override
-  String get dlyMe => 'Yo';
+  String get dlyMe => 'Ich';
 
   @override
-  String get dlyDiary => 'Apuntarlo en mi diario';
+  String get dlyDiary => 'In mein Tagebuch eintragen';
 
   @override
-  String get dlyDiarySub => 'Cada día, a su hora';
+  String get dlyDiarySub => 'Jeden Tag zur passenden Zeit';
 
   @override
-  String get dlyKcal => 'Por toma';
+  String get dlyKcal => 'Pro Portion';
 
   @override
-  String get dlyActive => 'Activo';
+  String get dlyActive => 'Aktiv';
 
   @override
-  String get dlyActiveSub => 'Apágalo si lo dejas una temporada';
+  String get dlyActiveSub => 'Ausschalten, wenn du eine Pause machst';
 
   @override
-  String get dlyPaused => 'En pausa';
+  String get dlyPaused => 'Pausiert';
 
   @override
   String dlyEach(String qty) {
-    return '$qty cada uno';
+    return '$qty pro Person';
   }
 
   @override
   String dlyPeople(int count) {
-    return '$count personas';
+    return '$count Personen';
   }
 
   @override
   String dlyDeleteQ(String name) {
-    return '¿Eliminar $name?';
+    return '$name löschen?';
   }
 
   @override
-  String get dlyDone => 'Hecho';
+  String get dlyDone => 'Erledigt';
 
   @override
-  String get dlyDue => 'Toca hacerlo hoy';
+  String get dlyDue => 'Heute fällig';
 
   @override
-  String get dlyMadeToday => 'Hecho hoy';
+  String get dlyMadeToday => 'Heute gemacht';
 
   @override
   String dlyNext(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Toca en $count días',
-      one: 'Toca mañana',
+      other: 'In $count Tagen fällig',
+      one: 'Morgen fällig',
     );
     return '$_temp0';
   }
 
   @override
   String dlyMadeSnack(String name) {
-    return '$name: hecho';
+    return '$name: erledigt';
   }
 
   @override
   String dlyUsed(String list) {
-    return 'Gastado: $list';
+    return 'Verbraucht: $list';
   }
 
   @override
   String dlyToFridge(String qty) {
-    return '$qty a la nevera';
+    return '$qty in den Kühlschrank';
   }
 
   @override
   String dlyShopFor(String name) {
-    return 'Para hacer $name';
+    return 'Für $name';
   }
 
   @override
-  String get dlyShopDaily => 'Lo tomáis cada día';
+  String get dlyShopDaily => 'Nehmt ihr jeden Tag';
 
   @override
-  String get dlyFromRecipe => 'Lo hago cada día';
+  String get dlyFromRecipe => 'Mache ich jeden Tag';
 
   @override
-  String get xtTile => 'Más cosas de casa';
+  String get xtTile => 'Mehr fürs Zuhause';
 
   @override
-  String get xtTileSub => 'Mascotas, facturas y viajes';
+  String get xtTileSub => 'Haustiere, Rechnungen und Reisen';
 
   @override
-  String get xtTileAll => 'Elige qué apartados se ven';
+  String get xtTileAll => 'Wähle, welche Bereiche angezeigt werden';
 
   @override
-  String get xtSheetTitle => '¿Qué más hay en tu casa?';
+  String get xtSheetTitle => 'Was gibt es noch in deinem Zuhause?';
 
   @override
-  String get xtSheetSub => 'Enciende solo lo que uses. Apagarlo no borra nada.';
+  String get xtSheetSub =>
+      'Schalte nur ein, was du nutzt. Ausschalten löscht nichts.';
 
   @override
-  String get xtPets => 'Mascotas';
+  String get xtPets => 'Haustiere';
 
   @override
-  String get xtPetsSub => 'Comida, veterinario y vacunas';
+  String get xtPetsSub => 'Futter, Tierarzt und Impfungen';
 
   @override
-  String get xtBills => 'Facturas y contratos';
+  String get xtBills => 'Rechnungen und Verträge';
 
   @override
-  String get xtBillsSub => 'Luz, agua, seguros y renovaciones';
+  String get xtBillsSub => 'Strom, Wasser, Versicherungen und Verlängerungen';
 
   @override
-  String get xtTodayLabel => 'Para la casa';
+  String get xtTodayLabel => 'Fürs Zuhause';
 
   @override
   String xtTodayMore(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count más',
-      one: '1 más',
+      other: '$count weitere',
+      one: '1 weiteres',
     );
     return '$_temp0';
   }
 
   @override
-  String get xtDueToday => 'Hoy';
+  String get xtDueToday => 'Heute';
 
   @override
-  String get xtDueTomorrow => 'Mañana';
+  String get xtDueTomorrow => 'Morgen';
 
   @override
   String xtDueIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'En $count días',
-      one: 'Mañana',
+      other: 'In $count Tagen',
+      one: 'Morgen',
     );
     return '$_temp0';
   }
 
   @override
   String xtFoodLow(String pet) {
-    return 'Comida de $pet';
+    return 'Futter für $pet';
   }
 
   @override
   String petKind(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'dog': 'Perro',
-      'cat': 'Gato',
-      'bird': 'Pájaro',
-      'fish': 'Peces',
-      'rodent': 'Roedor',
-      'other': 'Otra',
+      'dog': 'Hund',
+      'cat': 'Katze',
+      'bird': 'Vogel',
+      'fish': 'Fische',
+      'rodent': 'Nagetier',
+      'other': 'Anderes',
     });
     return '$_temp0';
   }
 
   @override
-  String get petAdd => 'Añadir mascota';
+  String get petAdd => 'Haustier hinzufügen';
 
   @override
   String petDeleteQ(String name) {
-    return '¿Eliminar a $name?';
+    return '$name löschen?';
   }
 
   @override
-  String get petDeleteBody => 'Se borran también sus cuidados.';
+  String get petDeleteBody => 'Die Pflegetermine werden ebenfalls gelöscht.';
 
   @override
-  String get petEmptyTitle => '¿Quién más vive en casa?';
+  String get petEmptyTitle => 'Wer wohnt noch zu Hause?';
 
   @override
   String get petEmptyMsg =>
-      'Apunta su comida, su veterinario y sus vacunas. Te avisamos cuando toque.';
+      'Trag Futter, Tierarzt und Impfungen ein. Wir erinnern dich, wenn es soweit ist.';
 
   @override
-  String get petName => 'Nombre';
+  String get petName => 'Name';
 
   @override
-  String get petBirth => 'Fecha de nacimiento (opcional)';
+  String get petBirth => 'Geburtsdatum (optional)';
 
   @override
-  String get petFood => 'Su comida';
+  String get petFood => 'Futter';
 
   @override
-  String get petFoodHint => 'Pienso, latas, arena…';
+  String get petFoodHint => 'Trockenfutter, Dosen, Katzenstreu…';
 
   @override
-  String get petFoodDays => '¿Cuántos días le dura un paquete?';
+  String get petFoodDays => 'Wie viele Tage reicht eine Packung?';
 
   @override
   String petFoodRunsOut(String date) {
-    return 'Se acaba hacia el $date';
+    return 'Geht etwa am $date aus';
   }
 
   @override
-  String get petFoodOut => 'Se acaba ya';
+  String get petFoodOut => 'Geht jetzt aus';
 
   @override
-  String get petToShopping => 'A la compra';
+  String get petToShopping => 'Auf die Liste';
 
   @override
   String petAddedToShopping(String food) {
-    return '$food, en la lista de la compra';
+    return '$food auf der Einkaufsliste';
   }
 
   @override
-  String get petAddFood => 'Su comida';
+  String get petAddFood => 'Futter';
 
   @override
-  String get petAddVet => 'Veterinario';
+  String get petAddVet => 'Tierarzt';
 
   @override
-  String get petVet => 'Veterinario';
+  String get petVet => 'Tierarzt';
 
   @override
-  String get petVetName => 'Clínica o veterinario';
+  String get petVetName => 'Praxis oder Tierarzt';
 
   @override
-  String get petCall => 'Llamar';
+  String get petCall => 'Anrufen';
 
   @override
-  String get petCareAdd => 'Cuidado';
+  String get petCareAdd => 'Pflege';
 
   @override
   String careAddFor(String name) {
-    return '¿Qué le toca a $name?';
+    return 'Was braucht $name?';
   }
 
   @override
-  String get careHint => 'Pon las fechas que te diga tu veterinario.';
+  String get careHint =>
+      'Trag die Termine ein, die deine Tierarztpraxis dir nennt.';
 
   @override
-  String get careWhat => 'Qué toca';
+  String get careWhat => 'Was ansteht';
 
   @override
-  String get careRhythm => 'Se repite';
+  String get careRhythm => 'Wiederholt sich';
 
   @override
-  String get careOnce => 'Una vez';
+  String get careOnce => 'Einmalig';
 
   @override
-  String get careYear => 'Cada año';
+  String get careYear => 'Jedes Jahr';
 
   @override
   String careEvery(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Cada $count meses',
-      one: 'Cada mes',
+      other: 'Alle $count Monate',
+      one: 'Jeden Monat',
     );
     return '$_temp0';
   }
 
   @override
-  String get careNextPick => '¿Cuándo toca?';
+  String get careNextPick => 'Wann ist es fällig?';
 
   @override
   String careNextOn(String date) {
-    return 'Toca el $date';
+    return 'Fällig am $date';
   }
 
   @override
   String careDueOn(String date) {
-    return 'Toca el $date';
+    return 'Fällig am $date';
   }
 
   @override
   String careOverdue(String date) {
-    return 'Tocaba el $date';
+    return 'War am $date fällig';
   }
 
   @override
-  String get careDone => 'Hecho';
+  String get careDone => 'Erledigt';
 
   @override
   String careDoneSnack(String title, String date) {
-    return '$title, hecho. La próxima, el $date';
+    return '$title, erledigt. Nächstes Mal am $date';
   }
 
   @override
   String careDoneOnce(String title) {
-    return '$title, hecho';
+    return '$title, erledigt';
   }
 
   @override
-  String get careRabies => 'Vacuna de la rabia';
+  String get careRabies => 'Tollwutimpfung';
 
   @override
-  String get careVaccineDog => 'Vacuna polivalente';
+  String get careVaccineDog => 'Mehrfachimpfung';
 
   @override
-  String get careVaccineCat => 'Vacuna trivalente';
+  String get careVaccineCat => 'Dreifachimpfung';
 
   @override
-  String get careDewormIn => 'Desparasitación interna';
+  String get careDewormIn => 'Entwurmung';
 
   @override
-  String get careDewormOut => 'Pipeta o collar';
+  String get careDewormOut => 'Floh- und Zeckenschutz';
 
   @override
-  String get careCheckup => 'Revisión en el veterinario';
+  String get careCheckup => 'Kontrolle beim Tierarzt';
 
   @override
-  String get careGrooming => 'Peluquería';
+  String get careGrooming => 'Fellpflege';
 
   @override
   String billKind(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'power': 'Luz',
-      'water': 'Agua',
+      'power': 'Strom',
+      'water': 'Wasser',
       'gas': 'Gas',
       'internet': 'Internet',
-      'mobile': 'Móvil',
-      'home_insurance': 'Seguro de hogar',
-      'car_insurance': 'Seguro del coche',
-      'health_insurance': 'Seguro de salud',
-      'life_insurance': 'Seguro de vida',
-      'rent': 'Alquiler',
-      'mortgage': 'Hipoteca',
-      'subscription': 'Suscripción',
-      'other': 'Otro',
+      'mobile': 'Handy',
+      'home_insurance': 'Hausratversicherung',
+      'car_insurance': 'Kfz-Versicherung',
+      'health_insurance': 'Krankenversicherung',
+      'life_insurance': 'Lebensversicherung',
+      'rent': 'Miete',
+      'mortgage': 'Hypothek',
+      'subscription': 'Abo',
+      'other': 'Sonstiges',
     });
     return '$_temp0';
   }
 
   @override
-  String get billOther => 'Otro';
+  String get billOther => 'Sonstiges';
 
   @override
-  String get billChangeKind => 'Cambiar tipo';
+  String get billChangeKind => 'Art ändern';
 
   @override
-  String get billCompany => 'Compañía';
+  String get billCompany => 'Anbieter';
 
   @override
-  String get billAmount => 'Importe (€)';
+  String get billAmount => 'Betrag (€)';
 
   @override
   String billEvery(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Cada $count meses',
-      one: 'Al mes',
+      other: 'Alle $count Monate',
+      one: 'Monatlich',
     );
     return '$_temp0';
   }
 
   @override
-  String get billYear => 'Al año';
+  String get billYear => 'Jährlich';
 
   @override
-  String get billRenewPick => 'Fecha de renovación (opcional)';
+  String get billRenewPick => 'Verlängerungsdatum (optional)';
 
   @override
   String billRenews(String date) {
-    return 'Renueva el $date';
+    return 'Verlängert sich am $date';
   }
 
   @override
   String billRenewsSoon(String date) {
-    return 'Renueva el $date: mira si te conviene';
+    return 'Verlängert sich am $date: prüfe, ob es sich noch lohnt';
   }
 
   @override
-  String get billNotice => 'Avisarme antes';
+  String get billNotice => 'Vorher erinnern';
 
   @override
   String billNoticeDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count días',
-      one: '1 día',
+      other: '$count Tage',
+      one: '1 Tag',
     );
     return '$_temp0';
   }
 
   @override
-  String get billPhone => 'Teléfono de atención';
+  String get billPhone => 'Kundenservice-Telefon';
 
   @override
-  String get billRef => 'Nº de contrato o de cliente';
+  String get billRef => 'Vertrags- oder Kundennummer';
 
   @override
-  String get billCopyRef => 'Copiar nº de contrato';
+  String get billCopyRef => 'Vertragsnummer kopieren';
 
   @override
-  String get billMonthly => 'Fijos al mes';
+  String get billMonthly => 'Fixkosten pro Monat';
 
   @override
   String billYearly(String amount) {
-    return 'Unos $amount al año';
+    return 'Etwa $amount im Jahr';
   }
 
   @override
-  String get billEmptyTitle => 'Lo que pagas, a mano';
+  String get billEmptyTitle => 'Was du zahlst, griffbereit';
 
   @override
   String get billEmptyMsg =>
-      'Apunta cada factura y cuándo renueva. Te avisamos antes para que mires si te conviene seguir.';
+      'Trag jede Rechnung und ihre Verlängerung ein. Wir erinnern dich rechtzeitig, damit du prüfen kannst, ob sich der Tarif noch lohnt.';
 
   @override
   String billDeleteQ(String name) {
-    return '¿Eliminar $name?';
+    return '$name löschen?';
   }
 
   @override
   String remCare(String title, String pet) {
-    return '$title de $pet: toca hoy';
+    return '$title für $pet: heute fällig';
   }
 
   @override
   String get remCareBody =>
-      'Cuando esté hecho, márcalo y te avisamos la próxima vez.';
+      'Wenn es erledigt ist, hake es ab – wir erinnern dich beim nächsten Mal.';
 
   @override
   String remFood(String pet) {
-    return 'A $pet le queda poca comida';
+    return '$pet hat fast kein Futter mehr';
   }
 
   @override
   String remFoodBody(String food) {
-    return 'Añádela a la compra: $food.';
+    return 'Auf die Einkaufsliste setzen: $food.';
   }
 
   @override
   String remRenewal(String what, String date) {
-    return '$what renueva el $date';
+    return '$what verlängert sich am $date';
   }
 
   @override
   String get remRenewalBody =>
-      'Buen momento para mirar si te conviene seguir o cambiar.';
+      'Guter Zeitpunkt zu prüfen, ob du bleiben oder wechseln möchtest.';
 
   @override
   String get onbPetsTitle => 'Es gibt Haustiere';
@@ -8461,242 +8465,242 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onbPetsHint => 'Wir erinnern dich an Futter, Tierarzt und Pflege.';
 
   @override
-  String get xtTrips => 'Nos vamos de viaje';
+  String get xtTrips => 'Wir verreisen';
 
   @override
-  String get xtTripsSub => 'Pausa el plan y prepara la casa';
+  String get xtTripsSub => 'Plan pausieren und das Zuhause vorbereiten';
 
   @override
-  String get awWhen => '¿Cuándo os vais?';
+  String get awWhen => 'Wann fahrt ihr weg?';
 
   @override
-  String get awEmptyTitle => '¿Os vais unos días?';
+  String get awEmptyTitle => 'Ein paar Tage weg?';
 
   @override
   String get awEmptyMsg =>
-      'Pon las fechas: el plan no pondrá comidas esos días, te diremos qué caduca antes de volver y tendrás la lista para cerrar la casa.';
+      'Trag die Daten ein: Der Plan legt für diese Tage keine Mahlzeiten an, wir sagen dir, was vor eurer Rückkehr abläuft, und du bekommst eine Checkliste fürs Abschließen zu Hause.';
 
   @override
   String awLeaveIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Os vais en $count días',
-      one: 'Os vais mañana',
+      other: 'Ihr fahrt in $count Tagen los',
+      one: 'Ihr fahrt morgen los',
     );
     return '$_temp0';
   }
 
   @override
-  String get awLeaveTomorrow => 'Os vais mañana';
+  String get awLeaveTomorrow => 'Ihr fahrt morgen los';
 
   @override
-  String get awLeaveToday => 'Os vais hoy';
+  String get awLeaveToday => 'Ihr fahrt heute los';
 
   @override
   String awAwayUntil(String date) {
-    return 'De viaje hasta el $date';
+    return 'Unterwegs bis $date';
   }
 
   @override
   String awRange(String from, String until, int nights) {
-    return 'Del $from al $until · $nights días';
+    return 'Vom $from bis $until · $nights Tage';
   }
 
   @override
   String get awWhatChanges =>
-      'Esos días el plan no pone comidas y no hay avisos de cocina ni de caducidades.';
+      'An diesen Tagen legt der Plan keine Mahlzeiten an und es gibt keine Koch- oder Ablauferinnerungen.';
 
   @override
-  String get awChangeDates => 'Cambiar fechas';
+  String get awChangeDates => 'Daten ändern';
 
   @override
-  String get awCancel => 'Ya no nos vamos';
+  String get awCancel => 'Wir fahren doch nicht';
 
   @override
-  String get awCancelQ => '¿Quitar el viaje?';
+  String get awCancelQ => 'Reise entfernen?';
 
   @override
-  String get awCancelBody => 'El plan vuelve a contar con esos días.';
+  String get awCancelBody => 'Der Plan berücksichtigt diese Tage wieder.';
 
   @override
-  String get awBeforeLeaving => 'Gastar o congelar antes de iros';
+  String get awBeforeLeaving => 'Vor der Abreise aufbrauchen oder einfrieren';
 
   @override
-  String get awNothingExpires => 'Nada caduca antes de volver.';
+  String get awNothingExpires => 'Vor eurer Rückkehr läuft nichts ab.';
 
   @override
   String awExpiresOn(String date) {
-    return 'Caduca el $date';
+    return 'Läuft am $date ab';
   }
 
   @override
-  String get awToFreezer => 'Al congelador';
+  String get awToFreezer => 'Ins Gefrierfach';
 
   @override
   String awFrozen(String name) {
-    return '$name, al congelador';
+    return '$name ins Gefrierfach verschoben';
   }
 
   @override
-  String get awCloseHouse => 'Para cerrar la casa';
+  String get awCloseHouse => 'Zuhause abschließen';
 
   @override
   String awChecklistCount(int done, int total) {
-    return 'Llevas $done de $total';
+    return '$done von $total erledigt';
   }
 
   @override
-  String get awAddItem => 'Añadir a la lista';
+  String get awAddItem => 'Zur Liste hinzufügen';
 
   @override
-  String get awPaused => 'Plan y avisos en pausa';
+  String get awPaused => 'Plan und Hinweise pausiert';
 
   @override
   String awChk(String key) {
     String _temp0 = intl.Intl.selectLogic(key, {
-      'fridge': 'Gastar o congelar lo que caduca',
-      'trash': 'Sacar la basura',
-      'plants': 'Regar las plantas o pedir que las rieguen',
-      'pets': 'Quién cuida de las mascotas',
-      'windows': 'Cerrar ventanas y bajar persianas',
-      'plugs': 'Desenchufar lo que no haga falta',
-      'heating': 'Apagar la calefacción o el aire',
-      'water': 'Cerrar la llave del agua y del gas',
-      'keys': 'Dejar llaves a alguien de confianza',
-      'other': 'Otra cosa',
+      'fridge': 'Aufbrauchen oder einfrieren, was abläuft',
+      'trash': 'Müll rausbringen',
+      'plants': 'Pflanzen gießen oder jemanden bitten',
+      'pets': 'Klären, wer sich um die Haustiere kümmert',
+      'windows': 'Fenster schließen und Rollläden herunterlassen',
+      'plugs': 'Nicht benötigte Stecker ziehen',
+      'heating': 'Heizung oder Klimaanlage ausschalten',
+      'water': 'Wasser- und Gashahn zudrehen',
+      'keys': 'Schlüssel bei einer Vertrauensperson lassen',
+      'other': 'Etwas anderes',
     });
     return '$_temp0';
   }
 
   @override
-  String get remTripTomorrow => 'Mañana os vais';
+  String get remTripTomorrow => 'Morgen fahrt ihr los';
 
   @override
-  String get remTripTomorrowBody => 'Repasa la lista para cerrar la casa.';
+  String get remTripTomorrowBody => 'Geh die Checkliste fürs Zuhause durch.';
 
   @override
-  String get remTripBack => 'Hoy volvéis a casa';
+  String get remTripBack => 'Heute kommt ihr nach Hause';
 
   @override
   String get remTripBackBody =>
-      'Mira qué hay en casa y haz la compra de vuelta.';
+      'Schau, was zu Hause ist, und mach den Einkauf für die Rückkehr.';
 
   @override
-  String get xtGuests => 'Invitados';
+  String get xtGuests => 'Gäste';
 
   @override
-  String get xtGuestsSub => 'Menú para todos, compra y tareas';
+  String get xtGuestsSub => 'Menü für alle, Einkauf und Aufgaben';
 
   @override
-  String get xtPlants => 'Plantas';
+  String get xtPlants => 'Pflanzen';
 
   @override
-  String get xtPlantsSub => 'Riego y abono en Tareas';
+  String get xtPlantsSub => 'Gießen und Düngen in Aufgaben';
 
   @override
-  String get xtCar => 'Coche';
+  String get xtCar => 'Auto';
 
   @override
-  String get xtCarSub => 'ITV, taller, ruedas e impuesto';
+  String get xtCarSub => 'HU/TÜV, Werkstatt, Reifen und Steuer';
 
   @override
   String carEveryYears(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Cada $count años',
-      one: 'Cada año',
+      other: 'Alle $count Jahre',
+      one: 'Jedes Jahr',
     );
     return '$_temp0';
   }
 
   @override
   String carDeleteQ(String name) {
-    return '¿Quitar $name?';
+    return '$name entfernen?';
   }
 
   @override
   String get carDeleteBody =>
-      'Se borran también sus revisiones. El seguro sigue en Facturas.';
+      'Die zugehörigen Termine werden ebenfalls gelöscht. Die Versicherung bleibt unter Rechnungen.';
 
   @override
   String carInsuranceRenews(String date) {
-    return 'Seguro · renueva el $date';
+    return 'Versicherung · verlängert sich am $date';
   }
 
   @override
   String carCareKind(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'itv': 'ITV',
-      'service': 'Revisión del taller',
-      'tyres': 'Cambiar ruedas',
-      'tax': 'Impuesto de circulación',
-      'other': 'Otra cosa',
+      'itv': 'HU / TÜV',
+      'service': 'Werkstatt-Inspektion',
+      'tyres': 'Reifen wechseln',
+      'tax': 'Kfz-Steuer',
+      'other': 'Etwas anderes',
     });
     return '$_temp0';
   }
 
   @override
-  String get carCareOther => 'Otra cosa';
+  String get carCareOther => 'Etwas anderes';
 
   @override
-  String get carAdd => 'Añadir coche';
+  String get carAdd => 'Auto hinzufügen';
 
   @override
-  String get carEmptyTitle => 'Que no se pase la ITV';
+  String get carEmptyTitle => 'Den TÜV nie verpassen';
 
   @override
   String get carEmptyMsg =>
-      'Apunta el coche y te avisamos de la ITV, el taller, las ruedas y el impuesto antes de que toquen.';
+      'Trag dein Auto ein und wir erinnern dich rechtzeitig an HU/TÜV, Werkstatt, Reifen und Steuer.';
 
   @override
-  String get carName => 'Cómo lo llamáis';
+  String get carName => 'Wie ihr es nennt';
 
   @override
-  String get carNameHint => 'El coche, la furgo, la moto…';
+  String get carNameHint => 'Das Auto, der Transporter, das Motorrad…';
 
   @override
-  String get carPlate => 'Matrícula (opcional)';
+  String get carPlate => 'Kennzeichen (optional)';
 
   @override
   String carCareAddFor(String name) {
-    return 'Algo de $name';
+    return 'Etwas für $name';
   }
 
   @override
   String get carItvHint =>
-      'Pon la fecha de la pegatina. Los primeros 4 años no pasa; luego cada 2 años y desde los 10, cada año.';
+      'Trag das Datum von der Plakette ein. Die Fristen hängen vom Land und vom Alter des Fahrzeugs ab.';
 
   @override
   String get carCareHint =>
-      'Pon cuándo toca y cada cuánto. Te avisamos ese día y en Hoy.';
+      'Stell ein, wann es fällig ist und wie oft. Wir erinnern dich an dem Tag und unter Heute.';
 
   @override
-  String get carAmount => 'Lo que suele costar (€, opcional)';
+  String get carAmount => 'Was es meist kostet (€, optional)';
 
   @override
   String plantMore(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'y $count más',
-      one: 'y 1 más',
+      other: 'und $count weitere',
+      one: 'und 1 weitere',
     );
     return '$_temp0';
   }
 
   @override
-  String get plantAnd => 'y';
+  String get plantAnd => 'und';
 
   @override
   String plantWaterTask(String names) {
-    return 'Regar: $names';
+    return 'Gießen: $names';
   }
 
   @override
   String plantFeedTask(String names) {
-    return 'Abonar: $names';
+    return 'Düngen: $names';
   }
 
   @override
@@ -8704,8 +8708,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Riego cada $count días',
-      one: 'Riego a diario',
+      other: 'Alle $count Tage gießen',
+      one: 'Täglich gießen',
     );
     return '$_temp0';
   }
@@ -8715,8 +8719,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Abono cada $count días',
-      one: 'Abono a diario',
+      other: 'Alle $count Tage düngen',
+      one: 'Täglich düngen',
     );
     return '$_temp0';
   }
@@ -8726,117 +8730,118 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Cada $count días',
-      one: 'A diario',
+      other: 'Alle $count Tage',
+      one: 'Täglich',
     );
     return '$_temp0';
   }
 
   @override
-  String get plantAdd => 'Añadir planta';
+  String get plantAdd => 'Pflanze hinzufügen';
 
   @override
-  String get plantEmptyTitle => 'Que no se quede ninguna sin regar';
+  String get plantEmptyTitle => 'Keine Pflanze bleibt durstig';
 
   @override
   String get plantEmptyMsg =>
-      'Apunta tus plantas y cada cuánto se riegan. Las tareas de riego y abono aparecen solas en Tareas.';
+      'Trag deine Pflanzen ein und wie oft sie Wasser brauchen. Aufgaben zum Gießen und Düngen erscheinen von selbst in Aufgaben.';
 
   @override
-  String get plantTasksTitle => 'En Tareas';
+  String get plantTasksTitle => 'In Aufgaben';
 
   @override
   String get plantTasksHint =>
-      'Las plantas que se riegan igual van en una sola tarea.';
+      'Pflanzen mit gleichem Gießrhythmus teilen sich eine Aufgabe.';
 
   @override
   String get plantPresetHint =>
-      'Elige qué planta es y ponemos su riego habitual. Lo puedes cambiar.';
+      'Wähle die Pflanze aus und wir tragen das übliche Gießen ein. Du kannst es ändern.';
 
   @override
   String plantKind(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'pothos': 'Potos',
+      'pothos': 'Efeutute',
       'monstera': 'Monstera',
       'ficus': 'Ficus',
       'calathea': 'Calathea',
-      'orchid': 'Orquídea',
-      'snake': 'Sansevieria',
-      'succulent': 'Suculenta',
-      'cactus': 'Cactus',
-      'herbs': 'Aromáticas',
-      'other': 'Otra',
+      'orchid': 'Orchidee',
+      'snake': 'Bogenhanf',
+      'succulent': 'Sukkulente',
+      'cactus': 'Kaktus',
+      'herbs': 'Kräuter',
+      'other': 'Andere',
     });
     return '$_temp0';
   }
 
   @override
-  String get plantName => 'Nombre';
+  String get plantName => 'Name';
 
   @override
-  String get plantRoom => 'Dónde está (opcional)';
+  String get plantRoom => 'Wo sie steht (optional)';
 
   @override
-  String get plantRoomHint => 'Salón, terraza…';
+  String get plantRoomHint => 'Wohnzimmer, Balkon…';
 
   @override
-  String get plantWater => 'Riego';
+  String get plantWater => 'Gießen';
 
   @override
-  String get plantFeed => 'Abono';
+  String get plantFeed => 'Düngen';
 
   @override
-  String get plantNoFeed => 'Sin abono';
+  String get plantNoFeed => 'Kein Dünger';
 
   @override
   String get plantTaskNote =>
-      'En invierno suelen pedir menos agua: cámbialo cuando quieras.';
+      'Im Winter brauchen Pflanzen meist weniger Wasser: Du kannst es jederzeit ändern.';
 
   @override
   String guSavedSnack(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Menú en el plan para $count',
-      one: 'Menú en el plan para 1',
+      other: 'Menü für $count Personen im Plan',
+      one: 'Menü für 1 Person im Plan',
     );
     return '$_temp0';
   }
 
   @override
-  String get guToShopping => 'Lo que falta, a la compra';
+  String get guToShopping => 'Fehlendes auf die Einkaufsliste';
 
   @override
-  String get guNothingMissing => 'Tienes todo en casa o ya en la lista';
+  String get guNothingMissing =>
+      'Du hast alles zu Hause oder schon auf der Liste';
 
   @override
   String guAddedN(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count productos a la compra',
-      one: '1 producto a la compra',
+      other: '$count Produkte zur Einkaufsliste',
+      one: '1 Produkt zur Einkaufsliste',
     );
     return '$_temp0';
   }
 
   @override
   String guDeleteQ(String title) {
-    return '¿Anular «$title»?';
+    return '„$title“ absagen?';
   }
 
   @override
   String get guDeleteBody =>
-      'Se quitan sus platos del plan y las tareas que no estén hechas.';
+      'Die Gerichte verschwinden aus dem Plan und noch nicht erledigte Aufgaben werden entfernt.';
 
   @override
   String guMeal(String meal) {
     String _temp0 = intl.Intl.selectLogic(meal, {
-      'breakfast': 'Desayuno',
-      'lunch': 'Comida',
-      'dinner': 'Cena',
-      'snack': 'Merienda',
-      'other': 'Comida',
+      'breakfast': 'Frühstück',
+      'lunch': 'Mittagessen',
+      'dinner': 'Abendessen',
+      'snack': 'Snack',
+      'other': 'Mahlzeit',
     });
     return '$_temp0';
   }
@@ -8846,53 +8851,53 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count personas',
-      one: '1 persona',
+      other: '$count Personen',
+      one: '1 Person',
     );
     return '$_temp0';
   }
 
   @override
-  String get guCancel => 'Anular';
+  String get guCancel => 'Absagen';
 
   @override
-  String get guNoMenu => 'Aún sin menú';
+  String get guNoMenu => 'Noch kein Menü';
 
   @override
   String guTasksDone(int done, int total) {
-    return '$done de $total tareas hechas';
+    return '$done von $total Aufgaben erledigt';
   }
 
   @override
-  String get guAddMenu => 'Poner el menú';
+  String get guAddMenu => 'Menü festlegen';
 
   @override
-  String get guAdd => 'Vienen invitados';
+  String get guAdd => 'Es kommen Gäste';
 
   @override
-  String get guEmptyTitle => '¿Viene gente a comer?';
+  String get guEmptyTitle => 'Kommt Besuch zum Essen?';
 
   @override
   String get guEmptyMsg =>
-      'Di cuándo y cuántos sois, elige el menú y te lo dejamos en el plan, con lo que falta para la compra y las tareas de antes y después.';
+      'Sag wann und wie viele ihr seid, wähle das Menü und wir setzen es in den Plan – samt Einkaufsliste für Fehlendes und Aufgaben davor und danach.';
 
   @override
-  String get guAddDish => 'Añadir un plato';
+  String get guAddDish => 'Gericht hinzufügen';
 
   @override
   String guDefaultTitle(String meal) {
-    return '$meal con invitados';
+    return '$meal mit Gästen';
   }
 
   @override
   String guTask(String key, String event) {
     String _temp0 = intl.Intl.selectLogic(key, {
-      'clean': 'Limpiar la casa para $event',
-      'drinks': 'Comprar bebida y hielo para $event',
-      'table': 'Poner la mesa para $event',
-      'cook': 'Cocinar para $event',
-      'dishes': 'Recoger y fregar después de $event',
-      'leftovers': 'Guardar las sobras de $event',
+      'clean': 'Zuhause für $event sauber machen',
+      'drinks': 'Getränke und Eis für $event kaufen',
+      'table': 'Tisch für $event decken',
+      'cook': 'Für $event kochen',
+      'dishes': 'Nach $event abräumen und spülen',
+      'leftovers': 'Reste von $event aufbewahren',
       'other': '$event',
     });
     return '$_temp0';
@@ -8901,82 +8906,82 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String guTaskChip(String key) {
     String _temp0 = intl.Intl.selectLogic(key, {
-      'clean': 'Limpiar la víspera',
-      'drinks': 'Bebida y hielo',
-      'table': 'Poner la mesa',
-      'cook': 'Cocinar',
-      'dishes': 'Recoger y fregar',
-      'leftovers': 'Guardar sobras',
-      'other': 'Otra',
+      'clean': 'Am Vortag putzen',
+      'drinks': 'Getränke und Eis',
+      'table': 'Tisch decken',
+      'cook': 'Kochen',
+      'dishes': 'Abräumen und spülen',
+      'leftovers': 'Reste verstauen',
+      'other': 'Sonstiges',
     });
     return '$_temp0';
   }
 
   @override
-  String get guTitle => 'Qué es';
+  String get guTitle => 'Was steht an';
 
   @override
-  String get guTitleHint => 'Cena con los primos, cumple de Leo…';
+  String get guTitleHint => 'Abendessen mit Freunden, Leos Geburtstag…';
 
   @override
-  String get guHowMany => 'Cuántos sois';
+  String get guHowMany => 'Wie viele seid ihr';
 
   @override
-  String get guHowManyHint => 'Contando a los de casa';
+  String get guHowManyHint => 'Inklusive der Haushaltsmitglieder';
 
   @override
-  String get guLess => 'Uno menos';
+  String get guLess => 'Eine Person weniger';
 
   @override
-  String get guMore => 'Uno más';
+  String get guMore => 'Eine Person mehr';
 
   @override
-  String get guMenu => 'Menú';
+  String get guMenu => 'Menü';
 
   @override
   String guMenuHint(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Va al plan de ese día para $count personas.',
-      one: 'Va al plan de ese día para 1 persona.',
+      other: 'Kommt für $count Personen in den Tagesplan.',
+      one: 'Kommt für 1 Person in den Tagesplan.',
     );
     return '$_temp0';
   }
 
   @override
-  String get guTasks => 'Tareas';
+  String get guTasks => 'Aufgaben';
 
   @override
   String get guTasksHint =>
-      'Se apuntan en Tareas el día que toca: la víspera, ese día o el siguiente.';
+      'Werden am passenden Tag unter Aufgaben eingetragen: am Vortag, am selben Tag oder am Tag danach.';
 
   @override
   String xtGuestsDue(String title, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count personas',
-      one: '1 persona',
+      other: '$count Personen',
+      one: '1 Person',
     );
     return '$title · $_temp0';
   }
 
   @override
   String get remCarBody =>
-      'Márcalo hecho en Coche y te avisamos la próxima vez.';
+      'Hake es unter Auto als erledigt ab – wir erinnern dich beim nächsten Mal.';
 
   @override
   String remCarSoon(String title, String car) {
-    return 'En una semana: $title ($car)';
+    return 'In einer Woche: $title ($car)';
   }
 
   @override
-  String get remCarSoonBody => 'Buen momento para pedir cita.';
+  String get remCarSoonBody => 'Guter Zeitpunkt, einen Termin zu vereinbaren.';
 
   @override
   String remGuests(String title) {
-    return 'Mañana: $title';
+    return 'Morgen: $title';
   }
 
   @override
@@ -8984,115 +8989,116 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Para $count. Mira el menú, la compra y las tareas.',
-      one: 'Para 1. Mira el menú, la compra y las tareas.',
+      other: 'Für $count Personen. Prüfe Menü, Einkauf und Aufgaben.',
+      one: 'Für 1 Person. Prüfe Menü, Einkauf und Aufgaben.',
     );
     return '$_temp0';
   }
 
   @override
-  String get medTitle => 'Botiquín';
+  String get medTitle => 'Hausapotheke';
 
   @override
-  String get medExtraSub => 'Medicinas, caducidad y avisos de toma';
+  String get medExtraSub =>
+      'Medikamente, Ablaufdaten und Einnahme-Erinnerungen';
 
   @override
-  String get medZoneSub => 'Medicinas y tiritas';
+  String get medZoneSub => 'Medikamente und Pflaster';
 
   @override
   String get medNoDateHint =>
-      'Apunta la fecha de la caja y te avisa antes de que caduque';
+      'Trag das Datum von der Packung ein, dann wirst du vor dem Ablauf gewarnt';
 
   @override
   String medRemoved(String name) {
-    return '$name, fuera del botiquín';
+    return '$name aus der Hausapotheke entfernt';
   }
 
   @override
   String medLeft(String n) {
-    return 'Quedan $n';
+    return 'Noch $n';
   }
 
   @override
-  String get medNoneLeft => 'No queda';
+  String get medNoneLeft => 'Nichts mehr da';
 
   @override
   String medRunningLow(String name) {
-    return 'Se acaba: $name';
+    return 'Wird knapp: $name';
   }
 
   @override
   String medAddedToShopping(String name) {
-    return '$name, en la lista (Farmacia)';
+    return '$name auf der Liste (Apotheke)';
   }
 
   @override
-  String get medReminderOn => 'Aviso guardado. Solo lo ves tú';
+  String get medReminderOn => 'Erinnerung gespeichert. Nur für dich sichtbar';
 
   @override
-  String get medReminderOff => 'Aviso quitado';
+  String get medReminderOff => 'Erinnerung entfernt';
 
   @override
   String medExpired(String month) {
-    return 'Caducó en $month';
+    return 'Abgelaufen $month';
   }
 
   @override
   String medExpires(String month) {
-    return 'Caduca $month';
+    return 'Läuft ab: $month';
   }
 
   @override
-  String get medNoDate => 'Sin fecha';
+  String get medNoDate => 'Ohne Datum';
 
   @override
   String medReminderTip(String times) {
-    return 'Aviso a las $times';
+    return 'Erinnerung um $times';
   }
 
   @override
-  String get medActions => 'Opciones';
+  String get medActions => 'Optionen';
 
   @override
-  String get medTakeOne => 'Gastar una';
+  String get medTakeOne => '1 verbrauchen';
 
   @override
-  String get medRemind => 'Aviso de toma';
+  String get medRemind => 'Einnahme-Erinnerung';
 
   @override
-  String get medRemindEdit => 'Cambiar el aviso';
+  String get medRemindEdit => 'Erinnerung ändern';
 
   @override
-  String get medAdd => 'Añadir medicamento';
+  String get medAdd => 'Medikament hinzufügen';
 
   @override
-  String get medEmptyTitle => 'El botiquín, a mano';
+  String get medEmptyTitle => 'Die Hausapotheke, griffbereit';
 
   @override
   String get medEmptyMsg =>
-      'Apunta lo que tienes en casa y te avisa antes de que caduque o se acabe.';
+      'Trag ein, was du zu Hause hast, und lass dich erinnern, bevor es abläuft oder ausgeht.';
 
   @override
-  String get medAll => 'Todo';
+  String get medAll => 'Alle';
 
   @override
-  String get medForAll => 'De todos';
+  String get medForAll => 'Für alle';
 
   @override
   String get medExpiredNote =>
-      'Lo caducado se lleva a la farmacia: allí lo recogen.';
+      'Abgelaufenes bringst du in die Apotheke: Dort wird es zurückgenommen.';
 
   @override
   String get medNoAdvice =>
-      'La app no da consejos médicos. Sigue lo que te digan tu médico o tu farmacéutico.';
+      'Die App gibt keinen medizinischen Rat. Folge dem, was deine Ärztin, dein Arzt oder die Apotheke dir empfiehlt.';
 
   @override
   String medCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count medicamentos',
-      one: '1 medicamento',
+      other: '$count Medikamente',
+      one: '1 Medikament',
     );
     return '$_temp0';
   }
@@ -9102,8 +9108,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count caducados',
-      one: '1 caducado',
+      other: '$count abgelaufen',
+      one: '1 abgelaufen',
     );
     return '$_temp0';
   }
@@ -9113,8 +9119,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count caducan pronto',
-      one: '1 caduca pronto',
+      other: '$count laufen bald ab',
+      one: '1 läuft bald ab',
     );
     return '$_temp0';
   }
@@ -9124,163 +9130,164 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count se acaban',
-      one: '1 se acaba',
+      other: '$count werden knapp',
+      one: '1 wird knapp',
     );
     return '$_temp0';
   }
 
   @override
-  String get medAllGood => 'Todo en fecha';
+  String get medAllGood => 'Alles noch haltbar';
 
   @override
-  String get medName => 'Nombre';
+  String get medName => 'Name';
 
   @override
   String medForm(String form) {
     String _temp0 = intl.Intl.selectLogic(form, {
-      'pills': 'Pastillas',
-      'syrup': 'Jarabe',
-      'sachets': 'Sobres',
-      'drops': 'Gotas',
-      'cream': 'Crema',
+      'pills': 'Tabletten',
+      'syrup': 'Saft',
+      'sachets': 'Beutel',
+      'drops': 'Tropfen',
+      'cream': 'Creme',
       'spray': 'Spray',
-      'inhaler': 'Inhalador',
-      'firstaid': 'Curas',
-      'other': 'Otro',
+      'inhaler': 'Inhalator',
+      'firstaid': 'Erste Hilfe',
+      'other': 'Sonstiges',
     });
     return '$_temp0';
   }
 
   @override
-  String get medPickExpiry => 'Fecha de caducidad';
+  String get medPickExpiry => 'Ablaufdatum';
 
   @override
-  String get medFor => 'Para quién';
+  String get medFor => 'Für wen';
 
   @override
-  String get medHowMany => 'Cuánto queda';
+  String get medHowMany => 'Wie viel ist noch da';
 
   @override
-  String get medUnitsLeft => 'Quedan';
+  String get medUnitsLeft => 'Übrig';
 
   @override
-  String get medPackUnits => 'Una caja trae';
+  String get medPackUnits => 'Inhalt pro Packung';
 
   @override
-  String get medLowAt => 'Avisar cuando queden';
+  String get medLowAt => 'Erinnern, wenn nur noch so viele übrig sind';
 
   @override
-  String get medNotes => 'Notas';
+  String get medNotes => 'Notizen';
 
   @override
-  String get medExpiryTitle => 'Caduca';
+  String get medExpiryTitle => 'Läuft ab';
 
   @override
-  String get medExpiryHint => 'Viene en la caja como CAD o EXP';
+  String get medExpiryHint =>
+      'Steht auf der Packung oft als EXP oder verwendbar bis';
 
   @override
-  String get medRemindTitle => 'Aviso de toma';
+  String get medRemindTitle => 'Einnahme-Erinnerung';
 
   @override
-  String get medRemindPrivate => 'Solo lo ves tú';
+  String get medRemindPrivate => 'Nur für dich sichtbar';
 
   @override
-  String get medRemindTimes => 'A qué horas';
+  String get medRemindTimes => 'Zu welchen Zeiten';
 
   @override
-  String get medRemindAddTime => 'Añadir hora';
+  String get medRemindAddTime => 'Uhrzeit hinzufügen';
 
   @override
-  String get medDose => 'Qué tomas (opcional)';
+  String get medDose => 'Was du nimmst (optional)';
 
   @override
-  String get medRemindNoEnd => 'Sin fecha de fin';
+  String get medRemindNoEnd => 'Kein Enddatum';
 
   @override
   String medRemindUntil(String date) {
-    return 'Hasta el $date';
+    return 'Bis $date';
   }
 
   @override
-  String get medRemindRemove => 'Quitar el aviso';
+  String get medRemindRemove => 'Erinnerung entfernen';
 
   @override
   String medNotifTitle(String name) {
-    return 'Toca: $name';
+    return 'Zeit für: $name';
   }
 
   @override
-  String get medNotifBody => 'Tu aviso de toma';
+  String get medNotifBody => 'Deine Einnahme-Erinnerung';
 
   @override
   String medToCabinet(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count cosas de farmacia, al botiquín',
-      one: '1 cosa de farmacia, al botiquín',
+      other: '$count Artikel aus der Apotheke in die Hausapotheke verschoben',
+      one: '1 Artikel aus der Apotheke in die Hausapotheke verschoben',
     );
     return '$_temp0';
   }
 
   @override
-  String get medPhotoCamera => 'Foto de la caja';
+  String get medPhotoCamera => 'Foto der Packung';
 
   @override
-  String get medPhotoCameraSub => 'Lee el nombre, lo que trae y la caducidad';
+  String get medPhotoCameraSub => 'Liest Name, Inhalt und Ablaufdatum aus';
 
   @override
-  String get medPhotoGallery => 'Elegir una foto';
+  String get medPhotoGallery => 'Foto auswählen';
 
   @override
-  String get medWriteIt => 'Escribirlo';
+  String get medWriteIt => 'Eintippen';
 
   @override
-  String get medPhotoNone => 'No se lee ningún medicamento en la foto';
+  String get medPhotoNone => 'Auf dem Foto ist kein Medikament lesbar';
 
   @override
-  String get medPhotoReading => 'Leyendo la caja…';
+  String get medPhotoReading => 'Lese die Packung…';
 
   @override
   String medPhotoSaved(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count guardados en el botiquín',
-      one: '1 guardado en el botiquín',
+      other: '$count in der Hausapotheke gespeichert',
+      one: '1 in der Hausapotheke gespeichert',
     );
     return '$_temp0';
   }
 
   @override
-  String get medPhotoReview => 'Revisa lo que se lee';
+  String get medPhotoReview => 'Prüfe, was erkannt wurde';
 
   @override
   String get medPhotoReviewSub =>
-      'Toca uno para corregirlo antes de guardarlo.';
+      'Tippe auf einen Eintrag, um ihn vor dem Speichern zu korrigieren.';
 
   @override
   String medPhotoSave(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Guardar $count',
-      one: 'Guardar 1',
+      other: '$count speichern',
+      one: '1 speichern',
     );
     return '$_temp0';
   }
 
   @override
-  String get medPhotoAdds => 'Ya lo tienes: se suma';
+  String get medPhotoAdds => 'Schon vorhanden: wird addiert';
 
   @override
   String medPhotoBox(String n) {
-    return 'Trae $n';
+    return 'Enthält $n';
   }
 
   @override
-  String get medPhotoNoDate => 'Sin fecha: mírala en la caja';
+  String get medPhotoNoDate => 'Ohne Datum: auf der Packung nachsehen';
 
   @override
   String get homeNumbersTitle => 'Deine Zahlen';
@@ -9709,107 +9716,108 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get adTitle => 'Adaptar receta';
+  String get adTitle => 'Rezept anpassen';
 
   @override
-  String get adEntryHint => 'Cambia ingredientes, dieta o picante';
+  String get adEntryHint => 'Zutaten, Ernährung oder Schärfe ändern';
 
   @override
   String adEntryMissing(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Te faltan $count: cámbialos por lo que tienes',
-      one: 'Te falta 1: cámbialo por lo que tienes',
+      other: '$count fehlen: gegen das tauschen, was du da hast',
+      one: '1 fehlt: gegen das tauschen, was du da hast',
     );
     return '$_temp0';
   }
 
   @override
-  String get adMissingTitle => 'No tengo';
+  String get adMissingTitle => 'Habe ich nicht';
 
   @override
-  String get adMissingHint => 'Lo cambio por algo que tengas en casa.';
+  String get adMissingHint =>
+      'Ich tausche es gegen etwas, das du zu Hause hast.';
 
   @override
-  String get adGoalsTitle => 'Hazla';
+  String get adGoalsTitle => 'Mach es';
 
   @override
   String adGoal(String goal) {
     String _temp0 = intl.Intl.selectLogic(goal, {
-      'vegetarian': 'Vegetariana',
-      'vegan': 'Vegana',
-      'glutenFree': 'Sin gluten',
-      'lactoseFree': 'Sin lactosa',
-      'lighter': 'Más ligera',
-      'moreProtein': 'Más proteína',
-      'lessSpicy': 'Menos picante',
-      'quicker': 'Más rápida',
-      'kids': 'Para peques',
-      'cheaper': 'Más barata',
-      'other': 'Otra',
+      'vegetarian': 'Vegetarisch',
+      'vegan': 'Vegan',
+      'glutenFree': 'Glutenfrei',
+      'lactoseFree': 'Laktosefrei',
+      'lighter': 'Leichter',
+      'moreProtein': 'Mehr Eiweiß',
+      'lessSpicy': 'Weniger scharf',
+      'quicker': 'Schneller',
+      'kids': 'Für Kinder',
+      'cheaper': 'Günstiger',
+      'other': 'Anders',
     });
     return '$_temp0';
   }
 
   @override
-  String get adNote => 'Otra cosa (opcional)';
+  String get adNote => 'Noch etwas (optional)';
 
   @override
-  String get adGo => 'Adaptar';
+  String get adGo => 'Anpassen';
 
   @override
-  String get adCost => 'Gasta 1 uso del mes.';
+  String get adCost => 'Verbraucht 1 Nutzung dieses Monats.';
 
   @override
-  String get adWorking => 'Adaptando la receta…';
+  String get adWorking => 'Passe das Rezept an…';
 
   @override
-  String get adResultTitle => 'Así queda';
+  String get adResultTitle => 'So sieht es aus';
 
   @override
-  String get adIngredients => 'Ver todos los ingredientes';
+  String get adIngredients => 'Alle Zutaten ansehen';
 
   @override
-  String get adSaveNew => 'Guardar como receta nueva';
+  String get adSaveNew => 'Als neues Rezept speichern';
 
   @override
-  String get adReplace => 'Cambiar esta receta';
+  String get adReplace => 'Dieses Rezept ersetzen';
 
   @override
-  String get adReplaceTitle => '¿Cambiar la receta?';
+  String get adReplaceTitle => 'Rezept ändern?';
 
   @override
   String get adReplaceBody =>
-      'La versión de ahora se pierde. Para conservar las dos, guárdala como receta nueva.';
+      'Die aktuelle Version geht verloren. Um beide zu behalten, speichere es als neues Rezept.';
 
   @override
-  String get adSavedNew => 'Guardada como receta nueva';
+  String get adSavedNew => 'Als neues Rezept gespeichert';
 
   @override
-  String get adReplaced => 'Receta cambiada';
+  String get adReplaced => 'Rezept geändert';
 
   @override
-  String get ptTitle => 'Semanas listas';
+  String get ptTitle => 'Fertige Wochen';
 
   @override
   String get ptHint =>
-      'Recetas nuevas para quien vive en casa. Cambia las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso del mes.';
+      'Neue Rezepte für die Menschen im Haushalt. Ersetzt die Mahlzeiten dieser Woche (wiederkehrende bleiben) und erstellt die Einkaufsliste neu. Verbraucht 1 Nutzung dieses Monats.';
 
   @override
   String ptName(String theme) {
     String _temp0 = intl.Intl.selectLogic(theme, {
-      'balanced': 'Equilibrada',
-      'cheap': 'Barata',
-      'quick': 'Rápida',
-      'protein': 'Alta en proteína',
-      'veggie': 'Vegetariana',
-      'light': 'Ligera',
-      'noOven': 'Sin horno',
-      'lunchbox': 'Para el táper',
-      'kids': 'Para peques',
-      'pantry': 'Con lo de casa',
-      'other': 'Semana',
+      'balanced': 'Ausgewogen',
+      'cheap': 'Günstig',
+      'quick': 'Schnell',
+      'protein': 'Eiweißreich',
+      'veggie': 'Vegetarisch',
+      'light': 'Leicht',
+      'noOven': 'Ohne Ofen',
+      'lunchbox': 'Für die Lunchbox',
+      'kids': 'Für Kinder',
+      'pantry': 'Mit dem, was da ist',
+      'other': 'Woche',
     });
     return '$_temp0';
   }
@@ -9817,16 +9825,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String ptBlurb(String theme) {
     String _temp0 = intl.Intl.selectLogic(theme, {
-      'balanced': 'Legumbre, pescado y verdura bien repartidos',
-      'cheap': 'De temporada y sin que sobre nada',
-      'quick': 'Todo en 30 minutos o menos',
-      'protein': '30 g o más por plato',
-      'veggie': 'Sin carne ni pescado',
-      'light': 'Menos calorías y cenas suaves',
-      'noOven': 'Sartén, olla o microondas',
-      'lunchbox': 'Comidas que aguantan para llevar',
-      'kids': 'Platos que gustan a los niños',
-      'pantry': 'Gasta lo que tienes y compra poco',
+      'balanced': 'Hülsenfrüchte, Fisch und Gemüse gut verteilt',
+      'cheap': 'Saisonal und ohne Reste',
+      'quick': 'Alles in höchstens 30 Minuten',
+      'protein': '30 g oder mehr pro Portion',
+      'veggie': 'Ohne Fleisch und Fisch',
+      'light': 'Weniger Kalorien und leichte Abendessen',
+      'noOven': 'Pfanne, Topf oder Mikrowelle',
+      'lunchbox': 'Gerichte zum Mitnehmen',
+      'kids': 'Gerichte, die Kindern schmecken',
+      'pantry': 'Aufbrauchen, was da ist, wenig kaufen',
       'other': '',
     });
     return '$_temp0';
@@ -9834,81 +9842,81 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String ptWorking(String name) {
-    return 'Preparando la semana «$name»… tarda hasta un minuto.';
+    return 'Bereite die Woche „$name“ vor… das dauert bis zu einer Minute.';
   }
 
   @override
   String roomName(String zone) {
     String _temp0 = intl.Intl.selectLogic(zone, {
-      'kitchen': 'Cocina',
-      'bathroom': 'Baño',
-      'bedroom': 'Dormitorio',
-      'living': 'Salón',
-      'laundry': 'Lavadero',
-      'outside': 'Terraza y jardín',
-      'other': 'Toda la casa',
+      'kitchen': 'Küche',
+      'bathroom': 'Bad',
+      'bedroom': 'Schlafzimmer',
+      'living': 'Wohnzimmer',
+      'laundry': 'Waschküche',
+      'outside': 'Terrasse und Garten',
+      'other': 'Ganzes Zuhause',
     });
     return '$_temp0';
   }
 
   @override
-  String get roomSection => 'Por habitación';
+  String get roomSection => 'Nach Zimmer';
 
   @override
-  String get roomOther => 'Otra habitación';
+  String get roomOther => 'Anderes Zimmer';
 
   @override
-  String get roomPick => '¿Qué habitación?';
+  String get roomPick => 'Welches Zimmer?';
 
   @override
   String roomDueToday(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count para hoy',
-      one: '1 para hoy',
+      other: '$count für heute',
+      one: '1 für heute',
     );
     return '$_temp0';
   }
 
   @override
   String roomDoneOf(int done, int total) {
-    return '$done de $total hoy';
+    return '$done von $total heute';
   }
 
   @override
-  String get roomUpToDate => 'Al día';
+  String get roomUpToDate => 'Alles erledigt';
 
   @override
   String roomOverdue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count atrasadas',
-      one: '1 atrasada',
+      other: '$count überfällig',
+      one: '1 überfällig',
     );
     return '$_temp0';
   }
 
   @override
-  String get roomTasks => 'Tareas';
+  String get roomTasks => 'Aufgaben';
 
   @override
-  String get roomNoTasks => 'Aún no hay tareas aquí.';
+  String get roomNoTasks => 'Hier gibt es noch keine Aufgaben.';
 
   @override
-  String get roomNewTask => 'Nueva tarea aquí';
+  String get roomNewTask => 'Neue Aufgabe hier';
 
   @override
   String repasoTitle(String zone) {
     String _temp0 = intl.Intl.selectLogic(zone, {
-      'kitchen': 'Repaso de la cocina',
-      'bathroom': 'Repaso del baño',
-      'bedroom': 'Repaso del dormitorio',
-      'living': 'Repaso del salón',
-      'laundry': 'Repaso del lavadero',
-      'outside': 'Repaso de la terraza',
-      'other': 'Repaso de la casa',
+      'kitchen': 'Küchen-Check',
+      'bathroom': 'Bad-Check',
+      'bedroom': 'Schlafzimmer-Check',
+      'living': 'Wohnzimmer-Check',
+      'laundry': 'Waschküchen-Check',
+      'outside': 'Terrassen-Check',
+      'other': 'Haus-Check',
     });
     return '$_temp0';
   }
@@ -9917,129 +9925,128 @@ class AppLocalizationsDe extends AppLocalizations {
   String repasoSteps(String zone) {
     String _temp0 = intl.Intl.selectLogic(zone, {
       'kitchen':
-          'Recoger la encimera: platos al lavavajillas, cada cosa a su sitio|Limpiar la vitro|Pasar un paño a la encimera y la mesa|Vaciar y secar el fregadero|Sacar la basura si está llena|Barrer el suelo',
+          'Arbeitsfläche abräumen: Geschirr in die Spülmaschine, alles an seinen Platz|Kochfeld abwischen|Arbeitsplatte und Tisch abwischen|Spüle leeren und trocknen|Müll rausbringen, wenn er voll ist|Boden fegen',
       'bathroom':
-          'Ventilar|Recoger: toallas a su sitio, ropa al cesto|Lavabo y grifo|Espejo|Váter|Ducha o bañera: pasar la rasqueta|Barrer y fregar el suelo',
+          'Lüften|Aufräumen: Handtücher aufhängen, Wäsche in den Korb|Waschbecken und Armatur|Spiegel|Toilette|Dusche oder Badewanne: abziehen|Boden fegen und wischen',
       'bedroom':
-          'Abrir cortinas y ventilar|Hacer la cama|Mesillas: vasos a la cocina, papeles a la basura, superficie limpia|Ropa a su sitio: la sucia al cesto|Cómoda: despejar y pasar un paño|Quitar el polvo',
+          'Vorhänge öffnen und lüften|Bett machen|Nachttische: Gläser in die Küche, Zettel in den Müll, Fläche abwischen|Kleidung wegräumen: Schmutziges in den Korb|Kommode: freiräumen und abwischen|Staub wischen',
       'living':
-          'Ventilar|Recoger: cada cosa a su sitio|Cojines y mantas en su sitio|Mesa: despejar y pasar un paño|Quitar el polvo|Aspirar',
+          'Lüften|Aufräumen: alles an seinen Platz|Kissen und Decken zurechtlegen|Tisch: freiräumen und abwischen|Staub wischen|Staubsaugen',
       'laundry':
-          'Poner o tender la lavadora|Doblar y guardar la ropa seca|Limpiar el filtro de la secadora|Ordenar los productos',
-      'outside':
-          'Recoger|Regar las plantas|Limpiar la mesa y las sillas|Barrer',
-      'other': 'Ventilar|Recoger|Quitar el polvo|Aspirar',
+          'Waschmaschine anstellen oder Wäsche aufhängen|Trockene Wäsche falten und wegräumen|Flusensieb des Trockners reinigen|Waschmittel und Co. ordnen',
+      'outside': 'Aufräumen|Pflanzen gießen|Tisch und Stühle abwischen|Fegen',
+      'other': 'Lüften|Aufräumen|Staub wischen|Staubsaugen',
     });
     return '$_temp0';
   }
 
   @override
   String repasoInfo(int steps, int minutes) {
-    return '$steps pasos · unos $minutes min';
+    return '$steps Schritte · ca. $minutes Min.';
   }
 
   @override
-  String get repasoStart => 'Empezar repaso';
+  String get repasoStart => 'Check starten';
 
   @override
-  String get repasoAdd => 'Añadir repaso';
+  String get repasoAdd => 'Check hinzufügen';
 
   @override
   String get repasoAddHint =>
-      'Una lista corta para dejarla lista en unos minutos. Puedes cambiar los pasos.';
+      'Eine kurze Liste, um in wenigen Minuten wieder Ordnung zu schaffen. Du kannst die Schritte ändern.';
 
   @override
   String repasoAgo(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Repaso hace $days días',
-      one: 'Repaso hecho ayer',
-      zero: 'Repaso hecho hoy',
+      other: 'Check vor $days Tagen',
+      one: 'Check gestern gemacht',
+      zero: 'Check heute gemacht',
     );
     return '$_temp0';
   }
 
   @override
-  String get repasoNever => 'Sin repasar todavía';
+  String get repasoNever => 'Noch kein Check gemacht';
 
   @override
   String repasoLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Quedan $count',
-      one: 'Queda 1',
-      zero: 'Todo hecho',
+      other: 'Noch $count',
+      one: 'Noch 1',
+      zero: 'Alles erledigt',
     );
     return '$_temp0';
   }
 
   @override
-  String get repasoFinish => 'Terminar repaso';
+  String get repasoFinish => 'Check beenden';
 
   @override
-  String get repasoFinishEarly => 'Terminar aunque falte algo';
+  String get repasoFinishEarly => 'Trotzdem beenden';
 
   @override
-  String get tskWhere => '¿Dónde?';
+  String get tskWhere => 'Wo?';
 
   @override
-  String get tskSteps => 'Pasos del repaso';
+  String get tskSteps => 'Schritte des Checks';
 
   @override
   String get tskStepsHint =>
-      'Uno por línea. «Mesilla: vasos a la cocina» añade detalle.';
+      'Einer pro Zeile. „Nachttisch: Gläser in die Küche“ fügt ein Detail hinzu.';
 
   @override
   String tskStepsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count pasos',
-      one: '1 paso',
+      other: '$count Schritte',
+      one: '1 Schritt',
     );
     return '$_temp0';
   }
 
   @override
-  String get hiDocuments => 'Papeles';
+  String get hiDocuments => 'Dokumente';
 
   @override
-  String get hiFieldDocument => 'Qué papel es';
+  String get hiFieldDocument => 'Welches Dokument ist es';
 
   @override
-  String get hiFieldLocation => 'Dónde está el original';
+  String get hiFieldLocation => 'Wo liegt das Original';
 
   @override
-  String get hiFieldBackup => 'Dónde está la copia';
+  String get hiFieldBackup => 'Wo liegt die Kopie';
 
   @override
-  String get hiFieldExpiry => 'Fecha de caducidad';
+  String get hiFieldExpiry => 'Ablaufdatum';
 
   @override
   String hiExpires(String date) {
-    return 'Caduca el $date';
+    return 'Läuft ab am $date';
   }
 
   @override
   String hiExpired(String date) {
-    return 'Caducó el $date';
+    return 'Abgelaufen am $date';
   }
 
   @override
   String hiCopyAt(String where) {
-    return 'Copia: $where';
+    return 'Kopie: $where';
   }
 
   @override
   String hiDocGroup(String group) {
     String _temp0 = intl.Intl.selectLogic(group, {
-      'identity': 'Identidad',
-      'health': 'Salud',
-      'money': 'Dinero y seguros',
-      'home': 'Casa y coche',
-      'other': 'Otros',
+      'identity': 'Ausweise',
+      'health': 'Gesundheit',
+      'money': 'Geld und Versicherungen',
+      'home': 'Zuhause und Auto',
+      'other': 'Sonstiges',
     });
     return '$_temp0';
   }
@@ -10047,44 +10054,45 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String hiDocPreset(String doc) {
     String _temp0 = intl.Intl.selectLogic(doc, {
-      'dni': 'DNI',
-      'passport': 'Pasaporte',
-      'license': 'Carnet de conducir',
-      'health': 'Tarjeta sanitaria',
-      'family': 'Libro de familia',
-      'deeds': 'Escrituras de la casa',
-      'car': 'Permiso de circulación',
-      'other': 'Papel',
+      'dni': 'Personalausweis',
+      'passport': 'Reisepass',
+      'license': 'Führerschein',
+      'health': 'Krankenkassenkarte',
+      'family': 'Familienstammbuch',
+      'deeds': 'Kaufvertrag / Grundbuch',
+      'car': 'Fahrzeugschein',
+      'other': 'Dokument',
     });
     return '$_temp0';
   }
 
   @override
   String docDueText(String title) {
-    return '$title caduca';
+    return '$title läuft ab';
   }
 
   @override
   String remDoc(String title, String date) {
-    return '$title caduca el $date';
+    return '$title läuft am $date ab';
   }
 
   @override
-  String get remDocBody => 'Pide cita para renovarlo con tiempo.';
+  String get remDocBody =>
+      'Vereinbare rechtzeitig einen Termin zur Verlängerung.';
 
   @override
   String kidSnackProduct(String key) {
     String _temp0 = intl.Intl.selectLogic(key, {
-      'bocadillo': 'Pan de bocadillo',
-      'sandwich': 'Pan de molde',
-      'fruta': 'Fruta',
-      'yogur': 'Yogur bebible',
-      'galletas': 'Galletas',
-      'york': 'Jamón cocido',
-      'pavo': 'Pechuga de pavo',
-      'queso': 'Queso en lonchas',
-      'serrano': 'Jamón serrano',
-      'tortilla': 'Huevos',
+      'bocadillo': 'Brötchen',
+      'sandwich': 'Toastbrot',
+      'fruta': 'Obst',
+      'yogur': 'Trinkjoghurt',
+      'galletas': 'Kekse',
+      'york': 'Kochschinken',
+      'pavo': 'Putenbrust',
+      'queso': 'Scheibenkäse',
+      'serrano': 'Serrano-Schinken',
+      'tortilla': 'Eier',
       'other': 'Chorizo',
     });
     return '$_temp0';
@@ -10093,11 +10101,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String kidSnackItem(String item) {
     String _temp0 = intl.Intl.selectLogic(item, {
-      'bocadillo': 'Bocadillo',
-      'sandwich': 'Sándwich',
-      'fruta': 'Fruta',
-      'yogur': 'Yogur',
-      'other': 'Galletas',
+      'bocadillo': 'Brötchen',
+      'sandwich': 'Sandwich',
+      'fruta': 'Obst',
+      'yogur': 'Joghurt',
+      'other': 'Kekse',
     });
     return '$_temp0';
   }
@@ -10105,11 +10113,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String kidFilling(String filling) {
     String _temp0 = intl.Intl.selectLogic(filling, {
-      'york': 'Jamón york',
-      'pavo': 'Pavo',
-      'queso': 'Queso',
-      'serrano': 'Jamón serrano',
-      'tortilla': 'Tortilla',
+      'york': 'Kochschinken',
+      'pavo': 'Putenbrust',
+      'queso': 'Käse',
+      'serrano': 'Serrano-Schinken',
+      'tortilla': 'Omelett',
       'other': 'Chorizo',
     });
     return '$_temp0';
@@ -10118,117 +10126,118 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String kidSandwichItem(String filling) {
     String _temp0 = intl.Intl.selectLogic(filling, {
-      'york': 'Bocadillos de jamón york',
-      'pavo': 'Bocadillos de pavo',
-      'queso': 'Bocadillos de queso',
-      'serrano': 'Bocadillos de jamón serrano',
-      'tortilla': 'Bocadillos de tortilla',
-      'chorizo': 'Bocadillos de chorizo',
-      'other': 'Bocadillos',
+      'york': 'Brötchen mit Kochschinken',
+      'pavo': 'Brötchen mit Putenbrust',
+      'queso': 'Brötchen mit Käse',
+      'serrano': 'Brötchen mit Serrano-Schinken',
+      'tortilla': 'Brötchen mit Omelett',
+      'chorizo': 'Brötchen mit Chorizo',
+      'other': 'Brötchen',
     });
     return '$_temp0';
   }
 
   @override
-  String get kidSchoolTitle => 'Comedor';
+  String get kidSchoolTitle => 'Schulessen';
 
   @override
   String kidHolidaysUntil(String date) {
-    return 'De vacaciones hasta el $date';
+    return 'In den Ferien bis $date';
   }
 
   @override
   String get kidHolidaysHint =>
-      'Sin comedor, almuerzo ni extraescolares hasta ese día.';
+      'Kein Schulessen, Pausenbrot oder Aktivitäten bis zu diesem Tag.';
 
   @override
-  String get kidHolidaysEnd => 'Ya hay cole';
+  String get kidHolidaysEnd => 'Schule läuft wieder';
 
   @override
-  String get kidSnackTitle => 'Almuerzo para el cole';
+  String get kidSnackTitle => 'Pausenbrot für die Schule';
 
   @override
-  String get kidSnackDays => 'Qué días';
+  String get kidSnackDays => 'Welche Tage';
 
   @override
-  String get kidSnackWhat => 'Qué se lleva';
+  String get kidSnackWhat => 'Was mitkommt';
 
   @override
-  String get kidSnackFillings => 'Relleno';
+  String get kidSnackFillings => 'Belag';
 
   @override
   String kidFrozenCount(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n bocadillos congelados',
-      one: '1 bocadillo congelado',
-      zero: 'Ningún bocadillo congelado',
+      other: '$n eingefrorene Brötchen',
+      one: '1 eingefrorenes Brötchen',
+      zero: 'Keine eingefrorenen Brötchen',
     );
     return '$_temp0';
   }
 
   @override
-  String get kidFrozenAdd => 'Apuntar';
+  String get kidFrozenAdd => 'Hinzufügen';
 
   @override
   String get kidFrozenHow =>
-      'Envuélvelos uno a uno, sin lechuga, tomate ni mayonesa. Aguantan un mes. Sácalo por la mañana y a la hora del recreo está listo.';
+      'Wickle sie einzeln ein, ohne Salat, Tomate oder Mayonnaise. Sie halten einen Monat. Nimm morgens eins heraus, und zur Pause ist es fertig.';
 
   @override
-  String get kidFrozenSave => 'Guardar en el congelador';
+  String get kidFrozenSave => 'Im Gefrierfach speichern';
 
   @override
   String kidFrozenSaved(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n bocadillos en el congelador',
-      one: '1 bocadillo en el congelador',
+      other: '$n Brötchen im Gefrierfach',
+      one: '1 Brötchen im Gefrierfach',
     );
     return '$_temp0';
   }
 
   @override
-  String get kidHowMany => 'Cuántos';
+  String get kidHowMany => 'Wie viele';
 
   @override
-  String get kidActivitiesTitle => 'Extraescolares';
+  String get kidActivitiesTitle => 'Aktivitäten';
 
   @override
-  String get kidActivitiesEmpty => 'Salen en Hoy el día que toca.';
+  String get kidActivitiesEmpty =>
+      'Erscheinen am jeweiligen Tag unter Heute, samt dem, was mitzunehmen ist.';
 
   @override
-  String get kidActivityAdd => 'Añadir extraescolar';
+  String get kidActivityAdd => 'Aktivität hinzufügen';
 
   @override
-  String get kidActivityName => 'Qué es';
+  String get kidActivityName => 'Was ist es';
 
   @override
-  String get kidActivityDays => 'Qué días';
+  String get kidActivityDays => 'Welche Tage';
 
   @override
-  String get kidActivityTime => 'A qué hora';
+  String get kidActivityTime => 'Um wie viel Uhr';
 
   @override
-  String get kidActivityNoTime => 'Sin hora';
+  String get kidActivityNoTime => 'Ohne Uhrzeit';
 
   @override
-  String get kidActivityBring => 'Qué hay que llevar (opcional)';
+  String get kidActivityBring => 'Was mitzubringen ist (optional)';
 
   @override
   String kidActivityDelete(String name) {
-    return '¿Eliminar $name?';
+    return '$name löschen?';
   }
 
   @override
   String kidActivitySuggest(String key) {
     String _temp0 = intl.Intl.selectLogic(key, {
-      'natacion': 'Natación',
-      'futbol': 'Fútbol',
-      'ingles': 'Inglés',
-      'musica': 'Música',
-      'baile': 'Baile',
+      'natacion': 'Schwimmen',
+      'futbol': 'Fußball',
+      'ingles': 'Englisch',
+      'musica': 'Musik',
+      'baile': 'Tanzen',
       'other': 'Judo',
     });
     return '$_temp0';
@@ -10236,108 +10245,108 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String kidActivityLine(String name, String kid, String time) {
-    return '$name de $kid a las $time';
+    return '$name von $kid um $time';
   }
 
   @override
   String kidActivityLineNoTime(String name, String kid) {
-    return 'Hoy $name de $kid';
+    return 'Heute $name von $kid';
   }
 
   @override
   String kidActivityBringLine(String what) {
-    return 'Llevar: $what';
+    return 'Mitbringen: $what';
   }
 
   @override
   String kidSandwichToday(String names) {
-    return 'Saca del congelador el bocadillo de $names';
+    return 'Nimm das Brötchen von $names aus dem Gefrierfach';
   }
 
   @override
   String kidSandwichTomorrow(String names) {
-    return 'Mañana: bocadillo del congelador para $names';
+    return 'Morgen: Brötchen aus dem Gefrierfach für $names';
   }
 
   @override
-  String get kidSandwichTaken => 'Sacado del congelador';
+  String get kidSandwichTaken => 'Aus dem Gefrierfach genommen';
 
   @override
   String kidSnackToday(String names, String what) {
-    return 'Almuerzo de $names: $what';
+    return 'Pausenbrot von $names: $what';
   }
 
   @override
-  String get kidPlanSnack => 'Almuerzo del cole';
+  String get kidPlanSnack => 'Pausenbrot';
 
   @override
   String kidPlanCanteen(String names) {
-    return 'Comedor: $names';
+    return 'Schulessen: $names';
   }
 
   @override
   String remSandwich(String names) {
-    return 'Saca el bocadillo de $names';
+    return 'Nimm das Brötchen von $names heraus';
   }
 
   @override
   String get remSandwichBody =>
-      'Del congelador a la mochila: al recreo estará listo.';
+      'Aus dem Gefrierfach in den Rucksack: Bis zur Pause ist es fertig.';
 
   @override
   String remActivityBody(String what) {
-    return 'Recuerda: $what';
+    return 'Denk daran: $what';
   }
 
   @override
   String kidSnackWith(String item, String filling) {
-    return '$item de $filling';
+    return '$item mit $filling';
   }
 
   @override
-  String get kidOther => 'Otro…';
+  String get kidOther => 'Anderes…';
 
   @override
-  String get kidOtherSnack => '¿Qué más se lleva?';
+  String get kidOtherSnack => 'Was kommt noch mit?';
 
   @override
-  String get kidOtherFilling => 'Otro relleno';
+  String get kidOtherFilling => 'Anderer Belag';
 
   @override
   String kidSandwichCustom(String filling) {
-    return 'Bocadillos de $filling';
+    return 'Brötchen mit $filling';
   }
 
   @override
-  String get kidFrozenSheetTitle => 'Bocadillos congelados';
+  String get kidFrozenSheetTitle => 'Eingefrorene Brötchen';
 
   @override
-  String get kidWeekTitle => 'Su semana';
+  String get kidWeekTitle => 'Die Woche';
 
   @override
-  String get kidWeekHint => 'Toca un día para cambiarlo';
+  String get kidWeekHint => 'Tippe auf einen Tag, um ihn zu ändern';
 
   @override
-  String get kidAtHome => 'En casa';
+  String get kidAtHome => 'Zu Hause';
 
   @override
-  String get kidSnackShort => 'Almuerzo';
+  String get kidSnackShort => 'Pausenbrot';
 
   @override
-  String get kidSnackNone => 'No se lleva almuerzo';
+  String get kidSnackNone => 'Kein Pausenbrot';
 
   @override
-  String get kidTapToSet => 'Toca para elegir';
+  String get kidTapToSet => 'Tippen zum Wählen';
 
   @override
-  String get kidSnackStop => 'No se lleva nada';
+  String get kidSnackStop => 'Nichts mitnehmen';
 
   @override
-  String get kidHolidaysTitle => 'Vacaciones';
+  String get kidHolidaysTitle => 'Ferien';
 
   @override
-  String get kidSchoolOn => 'Hay cole';
+  String get kidSchoolOn => 'Schulzeit';
 
   @override
-  String get kidHolidaysTap => 'Toca si está de vacaciones';
+  String get kidHolidaysTap => 'Tippen, wenn Ferien sind';
 }

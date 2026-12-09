@@ -1349,6 +1349,7 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
               'assets/images/vacio_diario.png',
               width: 148,
               height: 148,
+              cacheWidth: 444,
               fit: BoxFit.contain,
             ),
           ),

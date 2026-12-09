@@ -20,27 +20,35 @@ import 'services/share_inbox.dart';
 import 'add_recipe_screen.dart';
 import 'onboarding/onboarding_flow.dart';
 
+Future<void> _preloadLookFonts(AppLook look) {
+  if (look == AppLook.calida) {
+    // Estilo "Cocina cálida": DM Sans y DM Serif Display (van dentro de la app).
+    for (final w in FontWeight.values.sublist(3, 8)) {
+      GoogleFonts.dmSans(fontWeight: w);
+    }
+    GoogleFonts.dmSerifDisplay();
+  } else {
+    // Clásico: Plus Jakarta Sans y Fraunces (también dentro de la app).
+    for (final w in FontWeight.values.sublist(3, 8)) {
+      GoogleFonts.plusJakartaSans(fontWeight: w);
+    }
+    for (final w in const [FontWeight.w500, FontWeight.w600, FontWeight.w700]) {
+      GoogleFonts.fraunces(fontWeight: w);
+    }
+  }
+  // Si fallara, la app arranca igual con la letra del sistema.
+  return GoogleFonts.pendingFonts().then((_) {}, onError: (_) {});
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // La letra va dentro de la app: se carga aquí (milisegundos) para que el
-  // primer fotograma ya salga con ella y el texto no salte al cambiar.
-  for (final w in FontWeight.values.sublist(3, 8)) {
-    GoogleFonts.plusJakartaSans(fontWeight: w);
-  }
-  // Títulos en Fraunces (también va dentro de la app).
-  for (final w in const [FontWeight.w500, FontWeight.w600, FontWeight.w700]) {
-    GoogleFonts.fraunces(fontWeight: w);
-  }
-  // Estilo "Cocina cálida": DM Sans y DM Serif Display, también dentro.
-  for (final w in FontWeight.values.sublist(3, 8)) {
-    GoogleFonts.dmSans(fontWeight: w);
-  }
-  GoogleFonts.dmSerifDisplay();
-  // Las preferencias locales se leen a la vez que arranca Supabase.
+  GoogleFonts.config.allowRuntimeFetching = false;
+  // Las preferencias locales se leen a la vez que arranca Supabase y solo se
+  // precargan las fuentes del estilo visual activo para acelerar el arranque.
   final prefs = Future.wait([
-    // Si fallara, la app arranca igual con la letra del sistema.
-    GoogleFonts.pendingFonts().then((_) {}, onError: (_) {}),
-    ThemePreference.load(),
+    ThemePreference.load().then(
+      (_) => _preloadLookFonts(ThemePreference.look.value),
+    ),
     PlanPrefs.load(),
     Reminders.load(),
   ]);
@@ -157,6 +165,9 @@ class _PrezHomeAppState extends State<PrezHomeApp> with WidgetsBindingObserver {
     final warm = ThemePreference.look.value == AppLook.calida;
     final sober = !ThemePreference.drawings.value;
     if (warm == AppColors.warm && sober == AppColors.sober) return;
+    if (warm != AppColors.warm) {
+      unawaited(_preloadLookFonts(ThemePreference.look.value));
+    }
     AppColors.warm = warm;
     AppColors.sober = sober;
     _rebuildAll();

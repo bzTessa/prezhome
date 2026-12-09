@@ -806,6 +806,7 @@ class StatSectionHeader extends StatelessWidget {
                     image!,
                     width: 48,
                     height: 48,
+                    cacheWidth: 144,
                     fit: BoxFit.contain,
                   ),
                 ),

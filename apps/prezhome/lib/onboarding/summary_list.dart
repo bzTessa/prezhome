@@ -138,7 +138,12 @@ class SummaryList extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 child: Row(
                   children: [
-                    Image.asset(r.image, width: 44, height: 44),
+                    Image.asset(
+                      r.image,
+                      width: 44,
+                      height: 44,
+                      cacheWidth: 132,
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
