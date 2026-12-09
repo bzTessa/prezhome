@@ -966,10 +966,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
         appBar: widget.embedded
             ? null
             : AppBar(
-                title: Text(
-                  context.l.recTitle,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
+                title: Text(context.l.recTitle),
                 backgroundColor: AppColors.cream,
                 elevation: 0,
               ),

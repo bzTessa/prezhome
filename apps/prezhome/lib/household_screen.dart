@@ -603,43 +603,41 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
   Widget _buildNoHome() {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(AppSpacing.xxl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             const MiauCharacter(mood: MiauMood.curious, size: 110),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.lg),
             Text(
               context.l.hhNoHome,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              style: AppTextStyles.headline,
+              textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 24),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.wood,
-                foregroundColor: AppColors.ink,
+            const SizedBox(height: AppSpacing.xxl),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.terracotta,
+                foregroundColor: AppColors.onTerracotta,
                 minimumSize: const Size.fromHeight(50),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
+                shape: const StadiumBorder(),
                 elevation: 0,
               ),
               onPressed: _createHome,
               child: Text(context.l.hhCreateHome),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
             OutlinedButton(
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.ink,
+                side: BorderSide(color: AppColors.cardEdge),
                 minimumSize: const Size.fromHeight(50),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
+                shape: const StadiumBorder(),
               ),
               onPressed: _joinHome,
               child: Text(context.l.hhJoinExisting),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.xxl),
             _deleteAccountButton(),
           ],
         ),
@@ -649,7 +647,12 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
 
   Widget _buildHome(_HouseholdData data) {
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.md,
+        AppSpacing.lg,
+        48,
+      ),
       children: [
         // Cabecera cozy: Miau saluda y presenta el hogar.
         Container(
@@ -992,7 +995,12 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     );
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.md,
+        AppSpacing.lg,
+        48,
+      ),
       children: [
         SettingsProfileCard(
           name: myName,

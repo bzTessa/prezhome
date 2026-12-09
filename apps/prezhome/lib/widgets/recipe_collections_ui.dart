@@ -352,10 +352,7 @@ class _PickRecipesScreenState extends State<PickRecipesScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.cream,
         elevation: 0,
-        title: Text(
-          context.l.recPickTitle(widget.collection.name),
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
+        title: Text(context.l.recPickTitle(widget.collection.name)),
       ),
       body: ListView.builder(
         padding: const EdgeInsets.fromLTRB(12, 4, 12, 120),

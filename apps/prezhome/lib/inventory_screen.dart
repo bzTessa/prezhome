@@ -814,13 +814,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
         appBar: widget.embedded
             ? null
             : AppBar(
-                title: Text(
-                  context.l.panTitle,
-                  style: TextStyle(
-                    color: AppColors.ink,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                title: Text(context.l.panTitle),
                 backgroundColor: AppColors.cream,
                 elevation: 0,
                 iconTheme: IconThemeData(color: AppColors.ink),

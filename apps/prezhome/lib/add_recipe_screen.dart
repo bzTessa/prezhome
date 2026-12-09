@@ -1015,10 +1015,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
-        title: Text(
-          widget.isEditing ? context.l.rdEdit : context.l.recNew,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
+        title: Text(widget.isEditing ? context.l.rdEdit : context.l.recNew),
         backgroundColor: AppColors.cream,
         elevation: 0,
       ),

@@ -217,10 +217,7 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
-        title: Text(
-          context.l.nutTitle,
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
+        title: Text(context.l.nutTitle),
         backgroundColor: AppColors.cream,
         elevation: 0,
         actions: [
