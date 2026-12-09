@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app_links/app_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -156,10 +157,15 @@ class MainShellState extends State<MainShell> {
   }
 
   StreamSubscription<Uri?>? _widgetClicks;
+  StreamSubscription<Uri>? _widgetLinks;
+  String? _lastWidgetLink;
+  DateTime _lastWidgetLinkAt = DateTime(0);
 
   /// Al tocar un widget de la pantalla de inicio, abre lo que enseña.
   void _listenHomeWidgets() {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    if (kIsWeb) return;
+    final ios = defaultTargetPlatform == TargetPlatform.iOS;
+    if (!ios && defaultTargetPlatform != TargetPlatform.android) return;
     try {
       _widgetClicks = HomeWidget.widgetClicked.listen(
         _openFromWidget,
@@ -168,6 +174,14 @@ class MainShellState extends State<MainShell> {
       HomeWidget.initiallyLaunchedFromHomeWidget()
           .then(_openFromWidget)
           .catchError((_) {});
+      // En iPhone el enlace prezhome:// también lo puede recoger app_links
+      // antes que home_widget: se escuchan los dos y se abre una sola vez.
+      if (ios) {
+        _widgetLinks = AppLinks().uriLinkStream.listen(
+          _openFromWidget,
+          onError: (_) {},
+        );
+      }
     } catch (_) {
       // Web, tests o sin el plugin: no hay widgets.
     }
@@ -175,6 +189,13 @@ class MainShellState extends State<MainShell> {
 
   void _openFromWidget(Uri? uri) {
     if (uri == null || uri.scheme != 'prezhome') return;
+    final now = DateTime.now();
+    if ('$uri' == _lastWidgetLink &&
+        now.difference(_lastWidgetLinkAt) < const Duration(seconds: 2)) {
+      return;
+    }
+    _lastWidgetLink = '$uri';
+    _lastWidgetLinkAt = now;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       switch (uri.host) {
@@ -196,6 +217,7 @@ class MainShellState extends State<MainShell> {
   @override
   void dispose() {
     _widgetClicks?.cancel();
+    _widgetLinks?.cancel();
     Reminders.opened.removeListener(_openReminder);
     if (identical(MainShell.current, this)) MainShell.current = null;
     super.dispose();

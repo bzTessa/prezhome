@@ -20,6 +20,18 @@
 	<string>PrezHome entiende órdenes como «siguiente» o «repite» en el modo cocina.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<!-- Idiomas de la app: también los usan los textos de los avisos push. -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>es</string>
+		<string>en</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>it</string>
+		<string>pt</string>
+		<string>bs</string>
+		<string>ca</string>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -44,6 +56,11 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<!-- Avisos push de Firebase con la app en segundo plano. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -93,6 +110,13 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>com.prezhome.app</string>
+			</array>
+		</dict>
+		<dict>
+			<!-- Al tocar un widget de la pantalla de inicio (prezhome://compra?homeWidget). -->
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>prezhome</string>
 			</array>
 		</dict>
 		<dict>
