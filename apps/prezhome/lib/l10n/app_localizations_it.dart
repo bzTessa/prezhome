@@ -10130,14 +10130,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get kidSchoolTitle => 'El cole';
-
-  @override
-  String get kidCanteen => 'Come en el comedor';
+  String get kidSchoolTitle => 'Comedor';
 
   @override
   String get kidCanteenHint =>
-      'Esos días su comida no cuenta en el plan ni en la compra.';
+      'Los días marcados come en el cole y no cuenta en el plan.';
 
   @override
   String kidHolidaysUntil(String date) {
@@ -10167,28 +10164,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get kidSnackWhat => 'Qué se lleva';
 
   @override
-  String get kidSnackFillings => 'Relleno, se van turnando';
-
-  @override
-  String get kidSnackHint => 'Entra en la lista cuando la haces desde el plan.';
-
-  @override
-  String get kidFrozenTitle => 'En el congelador';
+  String get kidSnackFillings => 'Relleno';
 
   @override
   String kidFrozenCount(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n bocadillos',
-      one: '1 bocadillo',
-      zero: 'No hay bocadillos',
+      other: '$n bocadillos congelados',
+      one: '1 bocadillo congelado',
+      zero: 'Ningún bocadillo congelado',
     );
     return '$_temp0';
   }
 
   @override
-  String get kidFrozenAdd => 'Apuntar bocadillos congelados';
+  String get kidFrozenAdd => 'Apuntar';
 
   @override
   String get kidFrozenHow =>
@@ -10215,8 +10206,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get kidActivitiesTitle => 'Extraescolares';
 
   @override
-  String get kidActivitiesEmpty =>
-      'Salen en Hoy el día que toca, con lo que hay que llevar.';
+  String get kidActivitiesEmpty => 'Salen en Hoy el día que toca.';
 
   @override
   String get kidActivityAdd => 'Añadir extraescolar';
@@ -10313,4 +10303,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String kidSnackWith(String item, String filling) {
     return '$item de $filling';
   }
+
+  @override
+  String get kidOther => 'Otro…';
+
+  @override
+  String get kidOtherSnack => '¿Qué más se lleva?';
+
+  @override
+  String get kidOtherFilling => 'Otro relleno';
+
+  @override
+  String kidSandwichCustom(String filling) {
+    return 'Bocadillos de $filling';
+  }
+
+  @override
+  String get kidFrozenSheetTitle => 'Bocadillos congelados';
 }

@@ -168,13 +168,9 @@ class KidSchool {
     return KidSchool(
       canteenDays: _days(m['canteen']),
       snackDays: _days(m['snack_days']),
-      snack: {
-        for (final s in (m['snack'] as List?) ?? const [])
-          if (kSnackItems.contains(s)) '$s',
-      },
+      snack: {for (final s in (m['snack'] as List?) ?? const []) ?_custom(s)},
       fillings: [
-        for (final s in (m['fillings'] as List?) ?? const [])
-          if (kSnackFillings.contains(s)) '$s',
+        for (final s in (m['fillings'] as List?) ?? const []) ?_custom(s),
       ],
       activities: [
         for (final a in (m['activities'] as List?) ?? const [])
@@ -191,6 +187,8 @@ class KidSchool {
       'snack': [
         for (final s in kSnackItems)
           if (snack.contains(s)) s,
+        for (final s in snack)
+          if (!kSnackItems.contains(s)) s,
       ],
     if (fillings.isNotEmpty) 'fillings': fillings,
     if (activities.isNotEmpty)
@@ -218,8 +216,10 @@ List<SnackNeed> schoolSnackNeeds(
 }) {
   final qty = <String, double>{};
   final units = <String, String>{};
-  void add(String key) {
-    final (q, u) = snackPortion(key);
+  void add(String key, {bool filling = false}) {
+    final (q, u) = isCustomSnack(key) && !filling
+        ? (1.0, 'unidad')
+        : snackPortion(key);
     qty[key] = (qty[key] ?? 0) + q;
     units[key] = u;
   }
@@ -234,11 +234,11 @@ List<SnackNeed> schoolSnackNeeds(
         } else {
           add(k.snack.contains('bocadillo') ? 'bocadillo' : 'sandwich');
           final f = k.fillingOn(d);
-          if (f != null) add(f);
+          if (f != null) add(f, filling: true);
         }
       }
-      for (final s in const ['fruta', 'yogur', 'galletas']) {
-        if (k.snack.contains(s)) add(s);
+      for (final s in k.snack) {
+        if (s != 'bocadillo' && s != 'sandwich') add(s);
       }
     }
   }
@@ -248,7 +248,12 @@ List<SnackNeed> schoolSnackNeeds(
   ];
 }
 
-/// Cantidad de un almuerzo o un relleno, por día.
+/// ¿Lo escribió la persona (no es de la lista)?
+bool isCustomSnack(String key) =>
+    !kSnackItems.contains(key) && !kSnackFillings.contains(key);
+
+/// Cantidad de un almuerzo o un relleno, por día. Lo escrito a mano cuenta
+/// como una unidad al día si es lo que se lleva y 30 g si es relleno.
 (double, String) snackPortion(String key) => switch (key) {
   'bocadillo' || 'fruta' || 'yogur' || 'tortilla' => (1, 'unidad'),
   'sandwich' => (50, 'g'),
@@ -272,6 +277,13 @@ Set<int> _days(Object? raw) => {
   for (final x in (raw as List?) ?? const [])
     if (x is num && x >= 1 && x <= 7) x.toInt(),
 };
+
+/// Lo de la lista o un texto propio corto; null si está vacío.
+String? _custom(Object? raw) {
+  final s = raw?.toString().trim() ?? '';
+  if (s.isEmpty) return null;
+  return s.length > 40 ? s.substring(0, 40) : s;
+}
 
 String? _str(Object? raw) {
   final s = raw?.toString().trim() ?? '';
