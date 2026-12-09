@@ -151,7 +151,7 @@ class _ModeOption extends StatelessWidget {
       selected: selected,
       button: true,
       child: Material(
-        color: selected ? AppColors.goldBg : AppColors.cream,
+        color: selected ? AppColors.terracottaBg : AppColors.card,
         borderRadius: AppRadius.lgRadius,
         child: InkWell(
           onTap: enabled ? onTap : null,
@@ -162,8 +162,8 @@ class _ModeOption extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: AppRadius.lgRadius,
               border: Border.all(
-                color: selected ? AppColors.gold : AppColors.line,
-                width: selected ? 2 : 1,
+                color: selected ? AppColors.terracotta : AppColors.cardEdge,
+                width: selected ? 1.8 : 1,
               ),
             ),
             child: Row(
@@ -172,12 +172,14 @@ class _ModeOption extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: selected ? AppColors.gold : AppColors.iconTile,
+                    color: selected ? AppColors.terracotta : AppColors.iconTile,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     icon,
-                    color: selected ? AppColors.ink : AppColors.inkMuted,
+                    color: selected
+                        ? AppColors.onTerracotta
+                        : AppColors.inkMuted,
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -191,7 +193,7 @@ class _ModeOption extends StatelessWidget {
                   ),
                 ),
                 if (selected)
-                  Icon(Icons.check_circle_rounded, color: AppColors.woodDark),
+                  Icon(Icons.check_circle_rounded, color: AppColors.terracotta),
               ],
             ),
           ),

@@ -305,8 +305,8 @@ class AppTheme {
         ),
       ),
       // Pulsación cálida y con esquinas, no el gris cuadrado de Material.
-      splashColor: AppColors.wood.withValues(alpha: 0.22),
-      highlightColor: AppColors.wood.withValues(alpha: 0.14),
+      splashColor: AppColors.terracotta.withValues(alpha: 0.10),
+      highlightColor: AppColors.terracotta.withValues(alpha: 0.06),
       listTileTheme: ListTileThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
@@ -326,7 +326,7 @@ class AppTheme {
           textStyle: AppFonts.sans(fontWeight: FontWeight.bold, fontSize: 16),
         ),
       ),
-      // Campos de texto: rellenos en blanco, sin borde y con foco en madera.
+      // Campos de texto: rellenos en blanco con borde sutil arena y foco terracota.
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.card,
@@ -336,21 +336,21 @@ class AppTheme {
         ),
         labelStyle: TextStyle(color: AppColors.inkMuted),
         floatingLabelStyle: TextStyle(
-          color: AppColors.woodDark,
+          color: AppColors.terracottaText,
           fontWeight: FontWeight.w700,
         ),
         hintStyle: TextStyle(color: AppColors.inkMuted),
         border: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: AppColors.cardEdge, width: 1),
         ),
         enabledBorder: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: AppColors.cardEdge, width: 1),
         ),
         focusedBorder: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: BorderSide(color: AppColors.woodDark, width: 1.5),
+          borderSide: BorderSide(color: AppColors.terracotta, width: 1.6),
         ),
         errorBorder: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
@@ -374,7 +374,7 @@ class AppTheme {
           foregroundBuilder: pressFeedbackBuilder,
           foregroundColor: AppColors.ink,
           minimumSize: const Size(64, 48),
-          side: BorderSide(color: AppColors.wood, width: 1.5),
+          side: BorderSide(color: AppColors.cardEdge, width: 1.2),
           shape: const StadiumBorder(),
           textStyle: AppFonts.sans(fontWeight: FontWeight.w700),
         ),
@@ -382,7 +382,7 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundBuilder: pressFeedbackBuilder,
-          foregroundColor: AppColors.woodDark,
+          foregroundColor: AppColors.terracottaText,
           textStyle: AppFonts.sans(fontWeight: FontWeight.w700),
         ),
       ),

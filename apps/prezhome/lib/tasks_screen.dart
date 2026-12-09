@@ -1446,7 +1446,7 @@ class _TareasCelebracion extends StatelessWidget {
         child: visible
             ? Container(
                 padding: AppSpacing.cardPadding,
-                decoration: AppTheme.tactileDecoration(
+                decoration: AppTheme.surfaceDecoration(
                   radius: AppRadius.lg,
                   color: AppColors.sageBg,
                 ),
@@ -1542,7 +1542,7 @@ class _Scoreboard extends StatelessWidget {
 
     return Container(
       padding: AppSpacing.cardPadding,
-      decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1620,7 +1620,9 @@ class _Scoreboard extends StatelessWidget {
                                 value: v,
                                 minHeight: 8,
                                 backgroundColor: AppColors.line,
-                                color: i == 0 ? AppColors.gold : AppColors.wood,
+                                color: i == 0
+                                    ? AppColors.gold
+                                    : AppColors.terracotta,
                               ),
                             ),
                           ),
@@ -2041,7 +2043,7 @@ class _TaskTile extends StatelessWidget {
                     color: AppColors.cream,
                     border: Border(bottom: BorderSide(color: AppColors.line)),
                   )
-                : AppTheme.tactileDecoration(radius: AppRadius.md),
+                : AppTheme.cardDecoration(radius: AppRadius.md),
             child: Row(
               children: [
                 Semantics(
@@ -2061,7 +2063,7 @@ class _TaskTile extends StatelessWidget {
                         border: Border.all(
                           color: completing
                               ? AppColors.done
-                              : AppColors.woodDark.withValues(alpha: 0.55),
+                              : AppColors.terracotta.withValues(alpha: 0.55),
                           width: 1.8,
                         ),
                       ),
@@ -2266,7 +2268,7 @@ class _WeekSplit extends StatelessWidget {
     final balanced = total < 3 || most <= total / people.length * 1.5;
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -2503,7 +2505,7 @@ class _MaintenanceSection extends StatelessWidget {
             )
         else if (tasks.isNotEmpty)
           Container(
-            decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
+            decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
             clipBehavior: Clip.antiAlias,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2603,12 +2605,12 @@ class _MaintCard extends StatelessWidget {
       pressedScale: 0.98,
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
-        decoration: BoxDecoration(
+        decoration: AppTheme.surfaceDecoration(
+          radius: AppRadius.lg,
           color: Color.alphaBlend(
-            AppColors.wood.withValues(alpha: 0.32),
-            AppColors.cream,
+            AppColors.terracottaBg.withValues(alpha: 0.55),
+            AppColors.card,
           ),
-          borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         child: Row(
           children: [
@@ -3339,11 +3341,14 @@ class _WeekdayDot extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: selected ? AppColors.wood : AppColors.card,
+            color: selected ? AppColors.terracotta : AppColors.card,
+            border: selected ? null : Border.all(color: AppColors.cardEdge),
           ),
           child: Text(
             label,
-            style: AppTextStyles.bodyStrong.copyWith(color: AppColors.ink),
+            style: AppTextStyles.bodyStrong.copyWith(
+              color: selected ? AppColors.onTerracotta : AppColors.ink,
+            ),
           ),
         ),
       ),

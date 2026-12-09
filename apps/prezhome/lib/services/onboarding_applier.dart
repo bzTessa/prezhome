@@ -112,14 +112,18 @@ class OnboardingApplier {
 
       // Si falla, el cuestionario queda aplicado igual: el plan se puede
       // generar a mano desde Comida.
-      try {
-        weekBuilt = await StarterWeek.buildIfEmpty(
-          client,
-          homeId,
-          answers.servingsOn(DateTime.now()),
-        );
-      } catch (e) {
-        debugPrint('StarterWeek error: $e');
+      final wantsMeals =
+          answers.goals.isEmpty || answers.goals.contains(HomeGoal.comidas);
+      if (wantsMeals) {
+        try {
+          weekBuilt = await StarterWeek.buildIfEmpty(
+            client,
+            homeId,
+            answers.servingsOn(DateTime.now()),
+          );
+        } catch (e) {
+          debugPrint('StarterWeek error: $e');
+        }
       }
 
       // Guía corta de bienvenida en Hoy. Invitar solo si en casa hay otro
@@ -128,6 +132,7 @@ class OnboardingApplier {
         withInvite: answers.members
             .skip(1)
             .any((p) => p.group == AgeGroup.adult || p.group == AgeGroup.teen),
+        withPlan: wantsMeals,
       );
 
       await store.remove(OnboardingAnswers.storageKey);

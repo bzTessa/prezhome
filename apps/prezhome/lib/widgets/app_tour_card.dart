@@ -69,13 +69,15 @@ class AppTourLayer extends StatelessWidget {
                 liveRegion: true,
                 child: Material(
                   color: AppColors.card,
+                  elevation: 4,
+                  shadowColor: AppColors.softShadow,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(24),
                     side: BorderSide(color: AppColors.cardEdge),
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 14, 12, 8),
+                    padding: const EdgeInsets.fromLTRB(20, 14, 14, 12),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -96,17 +98,34 @@ class AppTourLayer extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 8),
                         Row(
                           children: [
                             _Dots(index: index, total: stops.length),
+                            const SizedBox(width: 8),
+                            Text(
+                              '${index + 1}/${stops.length}',
+                              style: AppTextStyles.numeric(
+                                AppTextStyles.labelMuted,
+                              ),
+                            ),
                             const Spacer(),
-                            if (!last)
+                            if (!last) ...[
                               TextButton(
                                 onPressed: onSkip,
                                 child: Text(l.tourSkip, style: muted),
-                              )
-                            else if (index > 0)
+                              ),
+                              if (index > 0)
+                                IconButton(
+                                  onPressed: onBack,
+                                  tooltip: l.tourBack,
+                                  icon: Icon(
+                                    Icons.arrow_back_rounded,
+                                    size: 18,
+                                    color: AppColors.inkMuted,
+                                  ),
+                                ),
+                            ] else if (index > 0)
                               TextButton(
                                 onPressed: onBack,
                                 child: Text(l.tourBack, style: muted),
@@ -114,6 +133,12 @@ class AppTourLayer extends StatelessWidget {
                             const SizedBox(width: 4),
                             FilledButton(
                               onPressed: onNext,
+                              style: FilledButton.styleFrom(
+                                backgroundColor: AppColors.terracotta,
+                                foregroundColor: AppColors.onTerracotta,
+                                shape: const StadiumBorder(),
+                                minimumSize: const Size(0, 42),
+                              ),
                               child: Text(last ? l.tourDone : l.tourNext),
                             ),
                           ],

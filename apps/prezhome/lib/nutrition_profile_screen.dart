@@ -259,7 +259,7 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                     decoration: BoxDecoration(
                       color: AppColors.card,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.wood, width: 1.4),
+                      border: Border.all(color: AppColors.cardEdge, width: 1.2),
                     ),
                     child: Row(
                       children: [
@@ -516,7 +516,7 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                           max: 100,
                           divisions: 20,
                           label: '$value%',
-                          activeColor: AppColors.wood,
+                          activeColor: AppColors.terracotta,
                           onChanged: (v) =>
                               setState(() => _mealSplit[key] = v.round()),
                         ),
@@ -553,7 +553,7 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                   title: Text(context.l.nutShare),
                   subtitle: Text(context.l.nutShareSub),
                   value: _isPublic,
-                  activeThumbColor: AppColors.wood,
+                  activeThumbColor: AppColors.terracotta,
                   contentPadding: EdgeInsets.zero,
                   onChanged: (v) => setState(() => _isPublic = v),
                 ),
@@ -562,19 +562,16 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                 _ResultCard(profile: _current),
                 const SizedBox(height: 24),
 
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.wood,
-                    foregroundColor: AppColors.ink,
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.terracotta,
+                    foregroundColor: AppColors.onTerracotta,
                     minimumSize: const Size.fromHeight(52),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    elevation: 0,
+                    shape: const StadiumBorder(),
                   ),
                   onPressed: _saving ? null : _save,
                   child: _saving
-                      ? const CircularProgressIndicator()
+                      ? CircularProgressIndicator(color: AppColors.onTerracotta)
                       : Text(
                           context.l.nutSave,
                           style: TextStyle(
@@ -611,11 +608,11 @@ class _ModeCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: selected ? AppColors.wood : AppColors.card,
+          color: selected ? AppColors.terracottaBg : AppColors.card,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected ? AppColors.woodDark : Colors.transparent,
-            width: 1.5,
+            color: selected ? AppColors.terracotta : AppColors.cardEdge,
+            width: selected ? 1.8 : 1,
           ),
         ),
         child: Row(

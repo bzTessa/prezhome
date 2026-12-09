@@ -196,9 +196,10 @@ class _ProductStatsScreenState extends State<ProductStatsScreen> {
                       ),
                       Text(
                         label(s),
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.woodDark,
+                        style: AppTextStyles.numeric(
+                          AppTextStyles.bodyStrong.copyWith(
+                            color: AppColors.terracottaText,
+                          ),
                         ),
                       ),
                     ],
@@ -210,8 +211,8 @@ class _ProductStatsScreenState extends State<ProductStatsScreen> {
                     child: LinearProgressIndicator(
                       value: maxV > 0 ? (value(s) / maxV).clamp(0.0, 1.0) : 0,
                       minHeight: 8,
-                      backgroundColor: AppColors.cream,
-                      valueColor: AlwaysStoppedAnimation(AppColors.wood),
+                      backgroundColor: AppColors.iconTile,
+                      valueColor: AlwaysStoppedAnimation(AppColors.terracotta),
                     ),
                   ),
                 ],

@@ -373,92 +373,105 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
     return Scaffold(
       backgroundColor: AppColors.cream,
       body: SafeArea(
-        child: Column(
-          children: [
-            // Barra de progreso superior.
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: LinearProgressIndicator(
-                  value: (_page + 1) / _totalPages,
-                  minHeight: 8,
-                  backgroundColor: AppColors.wood.withValues(alpha: 0.25),
-                  valueColor: AlwaysStoppedAnimation<Color>(AppColors.wood),
-                ),
-              ),
-            ),
-            Expanded(
-              child: PageView(
-                controller: _controller,
-                physics: const NeverScrollableScrollPhysics(),
-                onPageChanged: (i) => setState(() {
-                  _page = i;
-                }),
-                children: [
-                  _buildWelcomeStep(),
-                  _buildSexStep(),
-                  _buildBirthDateStep(),
-                  _buildHeightStep(),
-                  _buildWeightStep(),
-                  _buildActivityStep(),
-                  _buildGoalStep(),
-                  _buildDietStep(),
-                  _buildAllergiesStep(),
-                  _buildDislikedStep(),
-                  _buildCookTimeStep(),
-                  _buildCuisinesStep(),
-                  _buildAppliancesStep(),
-                  _buildCookingStyleStep(),
-                  _buildModulesStep(),
-                  _buildResultStep(),
-                ],
-              ),
-            ),
-            // Botones inferiores: Atras (desde el paso 2) + principal.
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-              child: Row(
-                children: [
-                  if (_page >= 1 && !isResult) ...[
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: _saving ? null : _goBack,
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.ink,
-                          minimumSize: const Size.fromHeight(52),
-                          side: BorderSide(color: AppColors.wood),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                        ),
-                        child: Text(context.l.back),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: Column(
+              children: [
+                // Barra de progreso superior.
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: LinearProgressIndicator(
+                      value: (_page + 1) / _totalPages,
+                      minHeight: 8,
+                      backgroundColor: AppColors.iconTile,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        AppColors.terracotta,
                       ),
                     ),
-                    const SizedBox(width: 12),
-                  ],
-                  Expanded(
-                    flex: 2,
-                    child: ElevatedButton(
-                      onPressed: _saving ? null : (isResult ? _save : _goNext),
-                      child: _saving
-                          ? SizedBox(
-                              height: 24,
-                              width: 24,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.5,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  AppColors.ink,
-                                ),
-                              ),
-                            )
-                          : Text(primaryLabel),
-                    ),
                   ),
-                ],
-              ),
+                ),
+                Expanded(
+                  child: PageView(
+                    controller: _controller,
+                    physics: const NeverScrollableScrollPhysics(),
+                    onPageChanged: (i) => setState(() {
+                      _page = i;
+                    }),
+                    children: [
+                      _buildWelcomeStep(),
+                      _buildSexStep(),
+                      _buildBirthDateStep(),
+                      _buildHeightStep(),
+                      _buildWeightStep(),
+                      _buildActivityStep(),
+                      _buildGoalStep(),
+                      _buildDietStep(),
+                      _buildAllergiesStep(),
+                      _buildDislikedStep(),
+                      _buildCookTimeStep(),
+                      _buildCuisinesStep(),
+                      _buildAppliancesStep(),
+                      _buildCookingStyleStep(),
+                      _buildModulesStep(),
+                      _buildResultStep(),
+                    ],
+                  ),
+                ),
+                // Botones inferiores: Atras (desde el paso 2) + principal.
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                  child: Row(
+                    children: [
+                      if (_page >= 1 && !isResult) ...[
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: _saving ? null : _goBack,
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.ink,
+                              minimumSize: const Size.fromHeight(52),
+                              side: BorderSide(color: AppColors.cardEdge),
+                              shape: const StadiumBorder(),
+                            ),
+                            child: Text(context.l.back),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                      ],
+                      Expanded(
+                        flex: 2,
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppColors.terracotta,
+                            foregroundColor: AppColors.onTerracotta,
+                            minimumSize: const Size.fromHeight(52),
+                            shape: const StadiumBorder(),
+                          ),
+                          onPressed: _saving
+                              ? null
+                              : (isResult ? _save : _goNext),
+                          child: _saving
+                              ? SizedBox(
+                                  height: 24,
+                                  width: 24,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2.5,
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                      AppColors.onTerracotta,
+                                    ),
+                                  ),
+                                )
+                              : Text(primaryLabel),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -1051,14 +1064,20 @@ class _OptionCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       child: Container(
         padding: const EdgeInsets.all(18),
-        decoration: AppTheme.tactileDecoration(
-          color: selected ? AppColors.wood : AppColors.card,
-          shadow: selected ? 0 : AppElevation.restOffset,
-        ),
+        decoration: selected
+            ? BoxDecoration(
+                color: AppColors.terracottaBg,
+                borderRadius: AppRadius.mdRadius,
+                border: Border.all(color: AppColors.terracotta, width: 1.8),
+              )
+            : AppTheme.cardDecoration(radius: AppRadius.md),
         child: Row(
           children: [
             if (icon != null) ...[
-              Icon(icon, color: AppColors.woodDark),
+              Icon(
+                icon,
+                color: selected ? AppColors.terracotta : AppColors.inkMuted,
+              ),
               const SizedBox(width: 14),
             ],
             Expanded(
@@ -1086,7 +1105,7 @@ class _OptionCard extends StatelessWidget {
                 ],
               ),
             ),
-            if (selected) Icon(Icons.check_circle, color: AppColors.woodDark),
+            if (selected) Icon(Icons.check_circle, color: AppColors.terracotta),
           ],
         ),
       ),
@@ -1114,24 +1133,19 @@ class _SelectCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: selected ? AppColors.wood : AppColors.card,
-        borderRadius: AppRadius.mdRadius,
-        border: Border.all(
-          color: selected ? AppColors.woodDark : Colors.transparent,
-          width: 1.5,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.softShadow,
-            blurRadius: 8,
-            offset: Offset(0, 3),
-          ),
-        ],
-      ),
+      decoration: selected
+          ? BoxDecoration(
+              color: AppColors.terracottaBg,
+              borderRadius: AppRadius.mdRadius,
+              border: Border.all(color: AppColors.terracotta, width: 1.8),
+            )
+          : AppTheme.cardDecoration(radius: AppRadius.md),
       child: Row(
         children: [
-          Icon(icon, color: AppColors.woodDark),
+          Icon(
+            icon,
+            color: selected ? AppColors.terracotta : AppColors.inkMuted,
+          ),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -1156,7 +1170,7 @@ class _SelectCard extends StatelessWidget {
               ],
             ),
           ),
-          if (selected) Icon(Icons.check_circle, color: AppColors.woodDark),
+          if (selected) Icon(Icons.check_circle, color: AppColors.terracotta),
         ],
       ),
     );
@@ -1187,8 +1201,8 @@ class _ModuleToggleCard extends StatelessWidget {
         color: AppColors.card,
         borderRadius: AppRadius.mdRadius,
         border: Border.all(
-          color: value ? AppColors.woodDark : Colors.transparent,
-          width: 1.5,
+          color: value ? AppColors.terracotta : AppColors.cardEdge,
+          width: value ? 1.8 : 1,
         ),
         boxShadow: [
           BoxShadow(
@@ -1202,10 +1216,13 @@ class _ModuleToggleCard extends StatelessWidget {
         value: value,
         onChanged: onChanged,
         activeThumbColor: AppColors.card,
-        activeTrackColor: AppColors.wood,
+        activeTrackColor: AppColors.terracotta,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.mdRadius),
-        secondary: Icon(icon, color: AppColors.woodDark),
+        secondary: Icon(
+          icon,
+          color: value ? AppColors.terracotta : AppColors.inkMuted,
+        ),
         title: Text(
           title,
           style: TextStyle(

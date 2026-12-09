@@ -36,6 +36,15 @@ void main() {
     );
   });
 
+  test('sin objetivo de comidas omite el paso de plan y se serializa', () {
+    const state = FirstStepsState(withInvite: false, withPlan: false);
+    expect(state.steps, [FirstStep.list, FirstStep.pantry]);
+    final decoded = FirstStepsState.decode(state.encode());
+    expect(decoded, isNotNull);
+    expect(decoded!.withPlan, isFalse);
+    expect(decoded.steps, [FirstStep.list, FirstStep.pantry]);
+  });
+
   test('se guarda, se tacha y se cierra al acabar', () async {
     await FirstSteps.start(withInvite: false);
     await FirstSteps.mark(FirstStep.plan);

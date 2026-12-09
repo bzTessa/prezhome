@@ -76,6 +76,12 @@ void main() {
     expect(find.text('La familia'), findsOneWidget);
     expect(find.text('Carga mental hoy'), findsOneWidget);
     expect(find.text('Con PrezHome'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is Text && RegExp(r'^-\d+%$').hasMatch(w.data ?? ''),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Así queda tu casa'), findsOneWidget);
     expect(find.text('2 personas'), findsOneWidget);
     expect(find.text('Mercadona'), findsOneWidget);
@@ -84,6 +90,9 @@ void main() {
       MiauMood.celebrating,
     );
     expect(find.text('Crear mi cuenta'), findsOneWidget);
+    await _tapText(tester, 'Crear mi cuenta');
+    expect(find.text('La familia'), findsOneWidget);
+    expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

@@ -343,15 +343,16 @@ class MainShellState extends State<MainShell> {
           body: l.tourEnCasaBody,
         ),
       ),
-      (
-        tab: TabId.tareas,
-        sub: 0,
-        stop: TourStop(
-          image: 'assets/images/reparto_semana.png',
-          title: l.tourTareasTitle,
-          body: l.tourTareasBody,
+      if (_tabs.any((t) => t.id == TabId.tareas))
+        (
+          tab: TabId.tareas,
+          sub: 0,
+          stop: TourStop(
+            image: 'assets/images/reparto_semana.png',
+            title: l.tourTareasTitle,
+            body: l.tourTareasBody,
+          ),
         ),
-      ),
       (
         tab: TabId.inicio,
         sub: 0,

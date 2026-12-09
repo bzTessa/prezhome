@@ -63,6 +63,7 @@ void main() {
     final log = <String>[];
     await pump(tester, 0, log: log);
     expect(find.text('Uno'), findsOneWidget);
+    expect(find.text('1/2'), findsOneWidget);
     await tester.tap(find.text('Siguiente'));
     await tester.tap(find.text('Saltar'));
     expect(log, ['next', 'skip']);
@@ -70,9 +71,43 @@ void main() {
     log.clear();
     await pump(tester, 1, log: log);
     await tester.pumpAndSettle();
+    expect(find.text('2/2'), findsOneWidget);
     expect(find.text('Saltar'), findsNothing);
     await tester.tap(find.text('Atrás'));
     await tester.tap(find.text('Empezar'));
     expect(log, ['back', 'next']);
+  });
+
+  testWidgets('parada intermedia ofrece tanto Atrás como Saltar', (
+    tester,
+  ) async {
+    final log = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('es'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: AppTourLayer(
+            stops: const [
+              ..._stops,
+              TourStop(
+                image: 'assets/images/onb_hogar.png',
+                title: 'Tres',
+                body: 'c',
+              ),
+            ],
+            index: 1,
+            onNext: () => log.add('next'),
+            onBack: () => log.add('back'),
+            onSkip: () => log.add('skip'),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('2/3'), findsOneWidget);
+    await tester.tap(find.text('Saltar'));
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    expect(log, ['skip', 'back']);
   });
 }

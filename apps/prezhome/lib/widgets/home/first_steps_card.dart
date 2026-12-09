@@ -46,6 +46,8 @@ class _Card extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     final steps = state.steps;
+    final nextStep = steps.where((s) => !state.done.contains(s)).firstOrNull;
+    final progress = steps.isEmpty ? 0.0 : state.doneCount / steps.length;
     return Material(
       color: AppColors.card,
       shape: RoundedRectangleBorder(
@@ -100,12 +102,31 @@ class _Card extends StatelessWidget {
               style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
             ),
           ),
-          for (final step in steps)
-            _StepRow(
-              step: step,
-              done: state.done.contains(step),
-              onTap: () => onOpen(step),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 6, 18, 8),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: progress),
+                duration: AppMotion.normal,
+                builder: (_, v, _) => LinearProgressIndicator(
+                  value: v,
+                  minHeight: 5,
+                  backgroundColor: AppColors.iconTile,
+                  color: AppColors.sage,
+                ),
+              ),
             ),
+          ),
+          for (var i = 0; i < steps.length; i++) ...[
+            if (i > 0) Divider(height: 1, indent: 58, color: AppColors.line),
+            _StepRow(
+              step: steps[i],
+              done: state.done.contains(steps[i]),
+              isNext: steps[i] == nextStep,
+              onTap: () => onOpen(steps[i]),
+            ),
+          ],
           const SizedBox(height: 6),
         ],
       ),
@@ -114,10 +135,16 @@ class _Card extends StatelessWidget {
 }
 
 class _StepRow extends StatelessWidget {
-  const _StepRow({required this.step, required this.done, required this.onTap});
+  const _StepRow({
+    required this.step,
+    required this.done,
+    required this.isNext,
+    required this.onTap,
+  });
 
   final FirstStep step;
   final bool done;
+  final bool isNext;
   final VoidCallback onTap;
 
   @override
@@ -132,59 +159,75 @@ class _StepRow extends StatelessWidget {
     return Semantics(
       button: true,
       checked: done,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 10, 12, 10),
-          child: Row(
-            children: [
-              AnimatedContainer(
-                duration: AppMotion.normal,
-                width: 26,
-                height: 26,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: done ? AppColors.sage : Colors.transparent,
-                  border: Border.all(
-                    color: done ? AppColors.sage : AppColors.inkMuted,
-                    width: 2,
-                  ),
-                ),
-                child: done
-                    ? Icon(Icons.check_rounded, size: 16, color: AppColors.card)
-                    : null,
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: 15,
-                        height: 1.3,
-                        fontWeight: FontWeight.w700,
-                        color: done ? AppColors.inkMuted : AppColors.ink,
-                        decoration: done ? TextDecoration.lineThrough : null,
-                        decorationColor: AppColors.inkMuted,
-                      ),
+      child: Ink(
+        color: isNext && !done
+            ? AppColors.terracottaBg.withValues(alpha: 0.45)
+            : Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 10, 12, 10),
+            child: Row(
+              children: [
+                AnimatedContainer(
+                  duration: AppMotion.normal,
+                  width: 26,
+                  height: 26,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: done ? AppColors.sage : Colors.transparent,
+                    border: Border.all(
+                      color: done
+                          ? AppColors.sage
+                          : (isNext
+                                ? AppColors.terracotta
+                                : AppColors.inkMuted),
+                      width: 2,
                     ),
-                    if (!done)
+                  ),
+                  child: done
+                      ? Icon(
+                          Icons.check_rounded,
+                          size: 16,
+                          color: AppColors.card,
+                        )
+                      : null,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        sub,
+                        title,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 15,
                           height: 1.3,
-                          color: AppColors.inkMuted,
+                          fontWeight: FontWeight.w700,
+                          color: done ? AppColors.inkMuted : AppColors.ink,
+                          decoration: done ? TextDecoration.lineThrough : null,
+                          decorationColor: AppColors.inkMuted,
                         ),
                       ),
-                  ],
+                      if (!done)
+                        Text(
+                          sub,
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.3,
+                            color: AppColors.inkMuted,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-              if (!done)
-                Icon(Icons.chevron_right_rounded, color: AppColors.inkMuted),
-            ],
+                if (!done)
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    color: isNext ? AppColors.terracotta : AppColors.inkMuted,
+                  ),
+              ],
+            ),
           ),
         ),
       ),

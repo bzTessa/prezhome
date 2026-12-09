@@ -105,8 +105,13 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     }
     if (!mounted) return;
     if (widget.onDone != null) return widget.onDone!();
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => LoginScreen(startInSignUp: signUp)),
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => LoginScreen(
+          startInSignUp: signUp,
+          onboardingProfileKind: signUp ? _a.profile.kind : null,
+        ),
+      ),
     );
   }
 
@@ -941,14 +946,14 @@ class _ResultPage extends StatelessWidget {
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.woodDark.withValues(alpha: 0.12),
+                        color: AppColors.terracottaBg,
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
                         context.l.onbProfileBadge,
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
-                          color: AppColors.woodDark,
+                          color: AppColors.terracottaText,
                         ),
                       ),
                     ),
@@ -963,45 +968,100 @@ class _ResultPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    Container(
-                      padding: const EdgeInsets.all(18),
-                      decoration: AppTheme.surfaceDecoration(
-                        radius: AppRadius.lg,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            context.l.onbProfileDescription(profile.kind),
-                            textAlign: TextAlign.center,
-                            style: AppTextStyles.body,
+                    Builder(
+                      builder: (context) {
+                        final reductionPct = profile.loadToday > 0
+                            ? ((profile.loadToday - profile.loadWithApp) /
+                                      profile.loadToday *
+                                      100)
+                                  .round()
+                                  .clamp(15, 75)
+                            : 50;
+                        return Container(
+                          padding: const EdgeInsets.all(18),
+                          decoration: AppTheme.surfaceDecoration(
+                            radius: AppRadius.lg,
                           ),
-                          Divider(height: 24, color: AppColors.line),
-                          _LoadBar(
-                            label: context.l.onbLoadToday,
-                            badge: context.l.onbLoad(
-                              _loadLevel(profile.loadToday),
-                            ),
-                            ratio: (profile.loadToday / 10).clamp(0.15, 1.0),
-                            color: AppColors.terracotta,
-                            badgeBg: AppColors.terracottaBg,
-                            badgeFg: AppColors.terracottaText,
-                            reducedMotion: reduced,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                context.l.onbProfileDescription(profile.kind),
+                                textAlign: TextAlign.center,
+                                style: AppTextStyles.body,
+                              ),
+                              Divider(height: 24, color: AppColors.line),
+                              Center(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 6,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.sageBg,
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(
+                                      color: AppColors.sage.withValues(
+                                        alpha: 0.25,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.trending_down_rounded,
+                                        size: 18,
+                                        color: AppColors.sage,
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        '-$reductionPct%',
+                                        style: AppTextStyles.numeric(
+                                          AppTextStyles.title.copyWith(
+                                            color: AppColors.sage,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              _LoadBar(
+                                label: context.l.onbLoadToday,
+                                badge: context.l.onbLoad(
+                                  _loadLevel(profile.loadToday),
+                                ),
+                                ratio: (profile.loadToday / 10).clamp(
+                                  0.15,
+                                  1.0,
+                                ),
+                                color: AppColors.terracotta,
+                                badgeBg: AppColors.terracottaBg,
+                                badgeFg: AppColors.terracottaText,
+                                reducedMotion: reduced,
+                              ),
+                              const SizedBox(height: 12),
+                              _LoadBar(
+                                label: context.l.onbLoadWithApp,
+                                badge: context.l.onbLoad(
+                                  _loadLevel(profile.loadWithApp),
+                                ),
+                                ratio: (profile.loadWithApp / 10).clamp(
+                                  0.15,
+                                  1.0,
+                                ),
+                                color: AppColors.sage,
+                                badgeBg: AppColors.sageBg,
+                                badgeFg: AppColors.sage,
+                                reducedMotion: reduced,
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 12),
-                          _LoadBar(
-                            label: context.l.onbLoadWithApp,
-                            badge: context.l.onbLoad(
-                              _loadLevel(profile.loadWithApp),
-                            ),
-                            ratio: (profile.loadWithApp / 10).clamp(0.15, 1.0),
-                            color: AppColors.sage,
-                            badgeBg: AppColors.sageBg,
-                            badgeFg: AppColors.sage,
-                            reducedMotion: reduced,
-                          ),
-                        ],
-                      ),
+                        );
+                      },
                     ),
                     const SizedBox(height: 20),
                     Align(
