@@ -21,6 +21,10 @@ import '../recipe_detail_screen.dart';
 import '../scan_ticket_screen.dart';
 import '../shopping_list_screen.dart';
 import '../models/home_person.dart';
+import '../models/kid_school.dart';
+import '../services/offline_provider.dart';
+import '../services/school_sandwiches.dart';
+import '../widgets/kids/kid_school_section.dart';
 import '../models/peques_guide.dart';
 import '../stats_screen.dart';
 import '../models/dashboard_prefs.dart';
@@ -132,6 +136,12 @@ class HomeTabState extends State<HomeTab> {
   /// Bebés y niños de casa (sin cuenta): con alguno sale la fila «Peques».
   List<HomePerson> _kids = const [];
   String? _kidsHomeId;
+
+  /// Semana de cole de cada peque (por nombre) y bocadillos congelados,
+  /// para las líneas de los peques en "Tu día".
+  Map<String, KidSchool> _kidSchools = const {};
+  List<InventoryItem> _sandwiches = const [];
+  DateTime? _sandwichTakenFor;
 
   /// Lo que toca esta semana de los apartados de la casa (mascotas,
   /// facturas…), solo si el hogar los tiene encendidos.
@@ -496,12 +506,63 @@ class HomeTabState extends State<HomeTab> {
   /// favoritas primero; si no, la que menos ingredientes pide.
   /// Bebés y niños de casa, para la fila «Peques».
   Future<void> _loadKids(String homeId) async {
-    final people = await HomePeople(_client).loadPeople(homeId);
+    final svc = HomePeople(_client);
+    final people = await svc.loadPeople(homeId);
+    final kids = PequesGuide.kidsOf(people, DateTime.now());
+    final schools = kids.isEmpty
+        ? const <String, KidSchool>{}
+        : await svc.schools(homeId);
+    var sandwiches = const <InventoryItem>[];
+    if (schools.values.any((s) => s.snack.isNotEmpty)) {
+      try {
+        sandwiches = SchoolSandwiches.inFreezer([
+          for (final row
+              in await OfflineProvider.instance.inventory.readCached())
+            InventoryItem.fromMap(row),
+        ]);
+      } catch (_) {}
+    }
+    final takenFor = await SchoolSandwiches.takenFor();
     if (!mounted) return;
     setState(() {
-      _kids = PequesGuide.kidsOf(people, DateTime.now());
+      _sandwichTakenFor = takenFor;
+      _kids = kids;
       _kidsHomeId = homeId;
+      _kidSchools = {
+        for (final k in kids)
+          if (schools[k.id] case final s? when !s.isEmpty) k.name: s,
+      };
+      _sandwiches = sandwiches;
     });
+  }
+
+  String _snackLabel(KidSchool s, DateTime day) =>
+      kidSnackLabel(context.l, s, day);
+
+  /// Saca del congelador un bocadillo por peque, con deshacer.
+  Future<void> _takeSandwiches(int n) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l = context.l;
+    final before = await SchoolSandwiches.take(_sandwiches, n);
+    final prev = _sandwichTakenFor;
+    await SchoolSandwiches.setTakenFor(DateTime.now());
+    unawaited(HapticFeedback.lightImpact());
+    final home = _kidsHomeId;
+    if (home != null) await _loadKids(home);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(l.kidSandwichTaken),
+        persist: false,
+        action: SnackBarAction(
+          label: l.undo,
+          onPressed: () async {
+            await SchoolSandwiches.restore(before);
+            await SchoolSandwiches.setTakenFor(prev);
+            if (home != null && mounted) await _loadKids(home);
+          },
+        ),
+      ),
+    );
   }
 
   Future<void> _loadSuggestion(String homeId) async {
@@ -2197,11 +2258,16 @@ class HomeTabState extends State<HomeTab> {
   void _openPeques() {
     final homeId = _kidsHomeId;
     if (homeId == null || _kids.isEmpty) return;
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => PequesScreen(homeId: homeId, kids: _kids),
-      ),
-    );
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute(
+            builder: (_) => PequesScreen(homeId: homeId, kids: _kids),
+          ),
+        )
+        .then((_) {
+          // Puede haber cambiado su semana de cole o los bocadillos.
+          if (mounted) unawaited(_loadKids(homeId));
+        });
   }
 
   void _openFirstStep(FirstStep step) => switch (step) {
@@ -2725,6 +2791,16 @@ class HomeTabState extends State<HomeTab> {
       tasks: tasksOn ? _todayTasks : const [],
       shopping: _pendingShopping,
       thawRating: [for (final p in _thawPending) p.name],
+      kids: _kidSchools.isEmpty
+          ? const []
+          : kidDayLines(
+              now: DateTime.now(),
+              kids: _kidSchools,
+              frozen: SchoolSandwiches.count(_sandwiches),
+              evening: _evening,
+              snackLabel: _snackLabel,
+              takenFor: _sandwichTakenFor,
+            ),
     );
   }
 
@@ -3010,14 +3086,41 @@ class HomeTabState extends State<HomeTab> {
         null,
         _thawPending.isEmpty ? null : () => _rateThaw(_thawPending.first),
       ),
+      DayLineKind.sandwich => (
+        Icons.ac_unit_rounded,
+        context.l.kidSandwichToday(_names(line.names)),
+        context.l.remSandwichBody,
+        () => _takeSandwiches(line.count),
+      ),
+      DayLineKind.sandwichTomorrow => (
+        Icons.ac_unit_rounded,
+        context.l.kidSandwichTomorrow(_names(line.names)),
+        null,
+        _openPeques,
+      ),
+      DayLineKind.kidSnack => (
+        Icons.backpack_outlined,
+        context.l.kidSnackToday(line.names[0], line.names[1]),
+        null,
+        _openPeques,
+      ),
+      DayLineKind.activity => (
+        Icons.directions_run_rounded,
+        _activityText(line),
+        line.names[3].isEmpty
+            ? null
+            : context.l.kidActivityBringLine(line.names[3]),
+        _openPeques,
+      ),
     };
     // En el estilo cálido la comida de arriba ya es el bloque terracota: la
     // franja va en terracota suave para no tener dos bloques que griten.
     final soft = AppColors.warmLight;
     final onBrand = soft ? AppColors.ink : AppColors.onTerracotta;
     final isTask = line.kind == DayLineKind.task;
+    final isSandwich = line.kind == DayLineKind.sandwich;
     final doIt = isTask ? () => _completeTaskFromDashboard(line.task!) : open;
-    final doLabel = isTask
+    final doLabel = isTask || isSandwich
         ? context.l.homeNextDone
         : line.kind == DayLineKind.overdue
         ? context.l.tskCatchUp
@@ -3117,7 +3220,7 @@ class HomeTabState extends State<HomeTab> {
                         : AppColors.terracotta,
                   ),
                   icon: Icon(
-                    isTask
+                    isTask || isSandwich
                         ? Icons.check_rounded
                         : line.kind == DayLineKind.overdue
                         ? Icons.event_available_rounded
@@ -3188,8 +3291,45 @@ class HomeTabState extends State<HomeTab> {
             ? null
             : () => _rateThaw(_thawPending.first),
       ),
+      DayLineKind.sandwich => _dayAction(
+        icon: Icons.ac_unit_rounded,
+        color: AppColors.frost,
+        text: context.l.kidSandwichToday(_names(line.names)),
+        onTap: () => _takeSandwiches(line.count),
+      ),
+      DayLineKind.sandwichTomorrow => _dayAction(
+        icon: Icons.ac_unit_rounded,
+        color: AppColors.frost,
+        text: context.l.kidSandwichTomorrow(_names(line.names)),
+        onTap: _openPeques,
+      ),
+      DayLineKind.kidSnack => _dayAction(
+        icon: Icons.backpack_outlined,
+        color: AppColors.sage,
+        text: context.l.kidSnackToday(line.names[0], line.names[1]),
+        onTap: _openPeques,
+      ),
+      DayLineKind.activity => _dayAction(
+        icon: Icons.directions_run_rounded,
+        color: AppColors.lilac,
+        text: [
+          _activityText(line),
+          if (line.names[3].isNotEmpty)
+            context.l.kidActivityBringLine(line.names[3]),
+        ].join(' · '),
+        onTap: _openPeques,
+      ),
     };
   }
+
+  /// "Leo y Marta".
+  String _names(List<String> names) => names.length < 2
+      ? names.join()
+      : context.l.listAnd(names.take(names.length - 1).join(', '), names.last);
+
+  String _activityText(DayLine line) => line.names[2].isEmpty
+      ? context.l.kidActivityLineNoTime(line.names[0], line.names[1])
+      : context.l.kidActivityLine(line.names[0], line.names[1], line.names[2]);
 
   /// Línea de "Tu día" que lleva a donde se resuelve.
   Widget _dayAction({

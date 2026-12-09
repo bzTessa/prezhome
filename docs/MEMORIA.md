@@ -286,6 +286,20 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   `FoodCategory`, adivinada con `guessTicketCategory`; se guarda su nombre;
   al guardar tacha de la lista lo comprado con `ticketCovers`). El gasto por
   mes va por la fecha del ticket (`purchased_at`, `utils/ticket_date.dart`).
+- Peques en el cole (0125 `home_people.school`, `models/kid_school.dart`):
+  por peque desde 1 año, en «Peques» (`widgets/kids/kid_school_section.dart`):
+  días de comedor (su comida no cuenta en las raciones del plan,
+  `KidSchool.mealsAtHome`; al cambiarlos, `services/kid_plan_sync.dart`
+  pone las raciones nuevas en las comidas ya planificadas que no se tocaron a
+  mano), vacaciones hasta una fecha, almuerzo (días, qué se lleva, rellenos
+  que se turnan; entra en `syncFromPlan` con `schoolSnackNeeds`, desde
+  mañana) y extraescolares. Bocadillos congelados = Mi cocina > Congelador,
+  rol `wrapped`, por nombre (`services/school_sandwiches.dart`): cubren días
+  en la compra, no cuentan como comidas resueltas. Hoy (`kidDayLines` en
+  `utils/day_brief.dart`): sacar el bocadillo hasta las 10 (marca de día en
+  el móvil), almuerzo sin congelados, extraescolar hasta 1 h después;
+  avisos del móvil `Reminders.kidReminders` (7:30 y 1 h antes). El plan
+  enseña comedor y almuerzo por día; `plan-week` dice los días de comedor.
 - Adaptar receta (`services/recipe_adapter.dart`, `widgets/adapt_recipe_sheet.dart`):
   en la ficha (bajo «Tienes X de Y», arriba si falta algo; y en ⋯) se marca
   lo que falta en casa, objetivos (`adaptGoals`) y una nota; la función

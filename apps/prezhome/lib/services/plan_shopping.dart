@@ -2,7 +2,9 @@ import 'dart:math';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../l10n/l10n.dart';
 import '../models/ingredient.dart';
+import '../models/kid_school.dart';
 import '../models/shopping_list_item.dart';
 import '../utils/offline_actions.dart';
 import '../utils/pantry_ideas.dart';
@@ -12,6 +14,7 @@ import '../utils/shopping_categories.dart';
 import '../widgets/food_category_icon.dart';
 import 'count_prefs.dart';
 import 'food_photo_service.dart';
+import 'home_people.dart';
 import 'meal_prep_planner.dart';
 import 'pantry_usage.dart';
 import 'price_memory.dart';
@@ -414,7 +417,13 @@ class PlanShoppingService {
         entryServings.add((row['servings'] as num?)?.toDouble());
       }
     }
-    if (recipeIds.isEmpty && readyServings.isEmpty) return const [];
+    // Almuerzos del cole de los peques en esos días.
+    final schools = (await HomePeople(
+      _client,
+    ).schools(homeId)).values.where((k) => k.snack.isNotEmpty).toList();
+    if (recipeIds.isEmpty && readyServings.isEmpty && schools.isEmpty) {
+      return const [];
+    }
 
     // Una receta que se repite en el plan se compra tantas veces como salga.
     final ingRes = recipeIds.isEmpty
@@ -470,8 +479,31 @@ class PlanShoppingService {
 
     final invRes = await _client
         .from('inventory_items')
-        .select('name, quantity, unit, is_staple')
+        .select('name, quantity, unit, is_staple, category')
         .eq('home_id', homeId);
+    if (schools.isNotEmpty) {
+      // Los bocadillos que ya están en el congelador cubren esos días.
+      var frozen = 0;
+      for (final m in invRes as List) {
+        if (m['category'] == 'Congelador' &&
+            isSandwichName((m['name'] ?? '').toString())) {
+          frozen += ((m['quantity'] as num?) ?? 0).floor();
+        }
+      }
+      // El almuerzo de hoy ya va en la mochila: se compra desde mañana.
+      final now = DateTime.now();
+      final tomorrow = DateTime(now.year, now.month, now.day + 1);
+      final start = from.isAfter(tomorrow) ? from : tomorrow;
+      for (final n in schoolSnackNeeds(schools, start, to, frozen: frozen)) {
+        ingredients.add(
+          Ingredient(
+            name: appL10n.kidSnackProduct(n.key),
+            quantity: n.qty,
+            unit: n.unit,
+          ),
+        );
+      }
+    }
     final pantry = [
       for (final m in invRes as List)
         PantryStock(

@@ -1,4 +1,5 @@
 import '../models/task.dart';
+import '../models/kid_school.dart';
 
 /// Tipos de línea de "Tu día" en Inicio.
 enum DayLineKind {
@@ -13,6 +14,16 @@ enum DayLineKind {
 
   /// "¿Qué tal estaba el curry descongelado?"
   thawRating,
+
+  /// Peques: sacar el bocadillo del congelador (hoy o, por la noche, mañana).
+  sandwich,
+  sandwichTomorrow,
+
+  /// Peques: el almuerzo que se lleva hoy (sin bocadillo congelado).
+  kidSnack,
+
+  /// Peques: una extraescolar de hoy. names = [qué, peque, hora, llevar].
+  activity,
 }
 
 /// Una línea accionable de "Tu día": lo que toca hoy, ya decidido.
@@ -57,6 +68,7 @@ List<DayLine> buildDayBrief({
   int shopping = 0,
   int maxTasks = 3,
   List<String> thawRating = const [],
+  List<DayLine> kids = const [],
 }) {
   final t0 = _day(today);
   int rank(HomeTask t) {
@@ -87,6 +99,7 @@ List<DayLine> buildDayBrief({
     if (defrost.isNotEmpty) DayLine(DayLineKind.defrost, names: defrost),
     if (defrostTomorrow.isNotEmpty)
       DayLine(DayLineKind.defrostTomorrow, names: defrostTomorrow),
+    ...kids,
     if (expiring.isNotEmpty)
       DayLine(
         DayLineKind.expiring,
@@ -103,4 +116,71 @@ List<DayLine> buildDayBrief({
     if (thawRating.isNotEmpty)
       DayLine(DayLineKind.thawRating, names: thawRating.take(1).toList()),
   ];
+}
+
+/// Lo de los peques en "Tu día" ([kids] = nombre -> su semana de cole):
+/// - Bocadillo del congelador: por la mañana (hasta las 10) el de hoy; por
+///   la noche ([evening]) el de mañana. Solo si quedan ([frozen]) y no se
+///   han sacado ya para ese día ([takenFor]).
+/// - Sin bocadillos congelados, por la mañana, qué se lleva de almuerzo
+///   ([snackLabel] lo describe).
+/// - Las extraescolares de hoy que aún no han acabado (una hora después
+///   de empezar).
+List<DayLine> kidDayLines({
+  required DateTime now,
+  required Map<String, KidSchool> kids,
+  required int frozen,
+  required bool evening,
+  required String Function(KidSchool, DateTime) snackLabel,
+  DateTime? takenFor,
+}) {
+  final today = DateTime(now.year, now.month, now.day);
+  final tomorrow = DateTime(now.year, now.month, now.day + 1);
+  final morning = now.hour < 10;
+  final out = <DayLine>[];
+  final day = morning ? today : tomorrow;
+  final taken =
+      takenFor != null &&
+      takenFor.year == day.year &&
+      takenFor.month == day.month &&
+      takenFor.day == day.day;
+  if (frozen > 0 && (morning || evening) && !taken) {
+    final names = [
+      for (final e in kids.entries)
+        if (e.value.takesSandwich(day)) e.key,
+    ].take(frozen).toList();
+    if (names.isNotEmpty) {
+      out.add(
+        DayLine(
+          morning ? DayLineKind.sandwich : DayLineKind.sandwichTomorrow,
+          names: names,
+          count: names.length,
+        ),
+      );
+    }
+  }
+  if (morning) {
+    for (final e in kids.entries) {
+      final s = e.value;
+      if (!s.takesSnack(today)) continue;
+      if ((frozen > 0 || taken) && s.takesSandwich(today)) continue;
+      out.add(
+        DayLine(DayLineKind.kidSnack, names: [e.key, snackLabel(s, today)]),
+      );
+    }
+  }
+  final minutes = now.hour * 60 + now.minute;
+  for (final e in kids.entries) {
+    for (final a in e.value.activitiesOn(today)) {
+      final start = a.minutes;
+      if (start != null && minutes > start + 60) continue;
+      out.add(
+        DayLine(
+          DayLineKind.activity,
+          names: [a.name, e.key, a.time ?? '', a.bring ?? ''],
+        ),
+      );
+    }
+  }
+  return out;
 }

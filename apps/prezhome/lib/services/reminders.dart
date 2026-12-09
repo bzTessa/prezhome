@@ -7,6 +7,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../models/inventory_item.dart';
+import '../models/kid_school.dart';
+import '../models/peques_guide.dart';
 import '../models/meal_plan_entry.dart';
 import '../models/nutrition_profile.dart';
 import '../models/recipe.dart';
@@ -15,6 +17,8 @@ import 'calendar_sync.dart';
 import '../models/home_extras.dart';
 import 'file_local_store.dart';
 import 'home_extras.dart';
+import 'home_people.dart';
+import 'school_sandwiches.dart';
 import 'medicines.dart';
 import '../models/medicine.dart';
 import 'plan_prefs.dart';
@@ -303,6 +307,11 @@ class Reminders {
         house = await _house(client, homeId, today);
       } catch (_) {}
     }
+    if (!skip.contains('house')) {
+      try {
+        house = [...house, ...await _kids(client, homeId, now)];
+      } catch (_) {}
+    }
     var doses = <Reminder>[];
     if (!skip.contains('meds')) {
       try {
@@ -462,6 +471,86 @@ class Reminders {
     return [
       for (final r in out)
         if (r.at.isBefore(until)) r,
+    ];
+  }
+
+  /// Peques: bocadillo del congelador y extraescolares.
+  static Future<List<Reminder>> _kids(
+    SupabaseClient client,
+    String homeId,
+    DateTime now,
+  ) async {
+    final svc = HomePeople(client);
+    final kids = PequesGuide.kidsOf(await svc.loadPeople(homeId), now);
+    if (kids.isEmpty) return const [];
+    final schools = await svc.schools(homeId);
+    final byName = {
+      for (final k in kids)
+        if (schools[k.id] case final s? when !s.isEmpty) k.name: s,
+    };
+    if (byName.isEmpty) return const [];
+    var frozen = 0;
+    if (byName.values.any((s) => s.snack.isNotEmpty)) {
+      final rows = await client
+          .from('inventory_items')
+          .select()
+          .eq('home_id', homeId)
+          .eq('category', 'Congelador')
+          .gt('quantity', 0);
+      frozen = SchoolSandwiches.count([
+        for (final r in rows as List) InventoryItem.fromMap(r),
+      ]);
+    }
+    return kidReminders(byName, frozen: frozen, now: now);
+  }
+
+  /// Avisos de los peques de los próximos días: a las 7:30, sacar el
+  /// bocadillo (mientras queden en el congelador) y, una hora antes, cada
+  /// extraescolar con lo que hay que llevar. Lógica pura.
+  @visibleForTesting
+  static List<Reminder> kidReminders(
+    Map<String, KidSchool> kids, {
+    required int frozen,
+    required DateTime now,
+  }) {
+    final out = <Reminder>[];
+    var left = frozen;
+    String names(List<String> n) => n.length < 2
+        ? n.join()
+        : appL10n.listAnd(n.take(n.length - 1).join(', '), n.last);
+    for (var i = 0; i < _days; i++) {
+      final day = DateTime(now.year, now.month, now.day + i);
+      final who = [
+        for (final e in kids.entries)
+          if (e.value.takesSandwich(day)) e.key,
+      ].take(left).toList();
+      if (who.isNotEmpty) {
+        left -= who.length;
+        out.add((
+          at: DateTime(day.year, day.month, day.day, 7, 30),
+          title: appL10n.remSandwich(names(who)),
+          body: appL10n.remSandwichBody,
+          kind: 'house',
+        ));
+      }
+      for (final e in kids.entries) {
+        for (final a in e.value.activitiesOn(day)) {
+          final m = a.minutes;
+          if (m == null) continue;
+          out.add((
+            at: DateTime(day.year, day.month, day.day, 0, m - 60),
+            title: appL10n.kidActivityLine(a.name, e.key, a.time!),
+            body: a.bring == null
+                ? appL10n.kidActivitiesTitle
+                : appL10n.remActivityBody(a.bring!),
+            kind: 'house',
+          ));
+        }
+      }
+    }
+    return [
+      for (final r in out)
+        if (r.at.isAfter(now)) r,
     ];
   }
 

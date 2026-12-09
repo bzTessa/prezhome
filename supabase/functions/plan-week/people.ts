@@ -7,9 +7,38 @@ const KIND: Record<string, string> = {
   baby: "bebé",
 };
 
+const DAYS = ["", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+
+// Días que un peque come en el comedor del cole (home_people.school), para
+// que la cena complemente y la comida de esos días sea para menos.
+export function canteenNote(school: unknown, now = new Date()): string {
+  if (!school || typeof school !== "object") return "";
+  const s = school as { canteen?: unknown; holidays_until?: unknown };
+  const days = Array.isArray(s.canteen)
+    ? s.canteen.filter((d): d is number => typeof d === "number" && d >= 1 && d <= 7)
+    : [];
+  if (days.length === 0) return "";
+  if (typeof s.holidays_until === "string") {
+    const until = new Date(s.holidays_until);
+    if (!isNaN(until.getTime()) && until >= now) return "";
+  }
+  const sorted = [...new Set(days)].sort();
+  const list = sorted.join(",") === "1,2,3,4,5"
+    ? "de lunes a viernes"
+    : "los " + sorted.map((d) => DAYS[d]).join(", ");
+  return `; come en el comedor del cole ${list} (esos días no come en casa a mediodía: la cena, que complemente)`;
+}
+
 export function homePersonLine(
-  p: { kind?: string | null; birth_date?: string | null },
+  p: { kind?: string | null; birth_date?: string | null; school?: unknown },
   now = new Date(),
+): string {
+  return baseLine(p, now) + canteenNote(p.school, now);
+}
+
+function baseLine(
+  p: { kind?: string | null; birth_date?: string | null },
+  now: Date,
 ): string {
   if (p.birth_date) {
     const b = new Date(p.birth_date);

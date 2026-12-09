@@ -10047,4 +10047,246 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remDocBody => 'Book the renewal in good time.';
+
+  @override
+  String kidSnackProduct(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'bocadillo': 'Baguette rolls',
+      'sandwich': 'Sliced bread',
+      'fruta': 'Fruit',
+      'yogur': 'Drinking yogurt',
+      'galletas': 'Biscuits',
+      'york': 'Cooked ham',
+      'pavo': 'Turkey breast',
+      'queso': 'Sliced cheese',
+      'serrano': 'Cured ham',
+      'tortilla': 'Eggs',
+      'other': 'Chorizo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String kidSnackItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'bocadillo': 'Baguette',
+      'sandwich': 'Sandwich',
+      'fruta': 'Fruit',
+      'yogur': 'Yogurt',
+      'other': 'Biscuits',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String kidFilling(String filling) {
+    String _temp0 = intl.Intl.selectLogic(filling, {
+      'york': 'Ham',
+      'pavo': 'Turkey',
+      'queso': 'Cheese',
+      'serrano': 'Cured ham',
+      'tortilla': 'Omelette',
+      'other': 'Chorizo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String kidSandwichItem(String filling) {
+    String _temp0 = intl.Intl.selectLogic(filling, {
+      'york': 'Ham sandwiches',
+      'pavo': 'Turkey sandwiches',
+      'queso': 'Cheese sandwiches',
+      'serrano': 'Cured ham sandwiches',
+      'tortilla': 'Omelette sandwiches',
+      'chorizo': 'Chorizo sandwiches',
+      'other': 'Sandwiches',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get kidSchoolTitle => 'School';
+
+  @override
+  String get kidCanteen => 'Has school lunch';
+
+  @override
+  String get kidCanteenHint =>
+      'On those days their lunch doesn\'t count in the plan or the shopping.';
+
+  @override
+  String kidHolidaysUntil(String date) {
+    return 'On holiday until $date';
+  }
+
+  @override
+  String get kidHolidaysSet => 'On holiday';
+
+  @override
+  String get kidHolidaysHint =>
+      'No school lunch, snack or activities until that day.';
+
+  @override
+  String get kidHolidaysEnd => 'School\'s back';
+
+  @override
+  String get kidSnackTitle => 'School snack';
+
+  @override
+  String get kidSnackOn => 'Takes a snack';
+
+  @override
+  String get kidSnackDays => 'Which days';
+
+  @override
+  String get kidSnackWhat => 'What they take';
+
+  @override
+  String get kidSnackFillings => 'Filling, taking turns';
+
+  @override
+  String get kidSnackHint => 'Goes on the list when you make it from the plan.';
+
+  @override
+  String get kidFrozenTitle => 'In the freezer';
+
+  @override
+  String kidFrozenCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sandwiches',
+      one: '1 sandwich',
+      zero: 'No sandwiches',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kidFrozenAdd => 'Add frozen sandwiches';
+
+  @override
+  String get kidFrozenHow =>
+      'Wrap them one by one, without lettuce, tomato or mayo. They keep for a month. Take one out in the morning and it\'s ready by break time.';
+
+  @override
+  String get kidFrozenSave => 'Save in the freezer';
+
+  @override
+  String kidFrozenSaved(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sandwiches in the freezer',
+      one: '1 sandwich in the freezer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kidHowMany => 'How many';
+
+  @override
+  String get kidActivitiesTitle => 'Activities';
+
+  @override
+  String get kidActivitiesEmpty =>
+      'They show on Today on the day, with what to bring.';
+
+  @override
+  String get kidActivityAdd => 'Add activity';
+
+  @override
+  String get kidActivityName => 'What is it';
+
+  @override
+  String get kidActivityDays => 'Which days';
+
+  @override
+  String get kidActivityTime => 'What time';
+
+  @override
+  String get kidActivityNoTime => 'No time';
+
+  @override
+  String get kidActivityBring => 'What to bring (optional)';
+
+  @override
+  String kidActivityDelete(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String kidActivitySuggest(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'natacion': 'Swimming',
+      'futbol': 'Football',
+      'ingles': 'English',
+      'musica': 'Music',
+      'baile': 'Dance',
+      'other': 'Judo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String kidActivityLine(String name, String kid, String time) {
+    return '$kid\'s $name at $time';
+  }
+
+  @override
+  String kidActivityLineNoTime(String name, String kid) {
+    return '$kid\'s $name today';
+  }
+
+  @override
+  String kidActivityBringLine(String what) {
+    return 'Bring: $what';
+  }
+
+  @override
+  String kidSandwichToday(String names) {
+    return 'Take $names\'s sandwich out of the freezer';
+  }
+
+  @override
+  String kidSandwichTomorrow(String names) {
+    return 'Tomorrow: frozen sandwich for $names';
+  }
+
+  @override
+  String get kidSandwichTaken => 'Taken out of the freezer';
+
+  @override
+  String kidSnackToday(String names, String what) {
+    return '$names\'s snack: $what';
+  }
+
+  @override
+  String get kidPlanSnack => 'School snack';
+
+  @override
+  String kidPlanCanteen(String names) {
+    return 'School lunch: $names';
+  }
+
+  @override
+  String remSandwich(String names) {
+    return 'Take out $names\'s sandwich';
+  }
+
+  @override
+  String get remSandwichBody =>
+      'From the freezer to the bag: it\'ll be ready by break time.';
+
+  @override
+  String remActivityBody(String what) {
+    return 'Remember: $what';
+  }
+
+  @override
+  String kidSnackWith(String item, String filling) {
+    return '$item with $filling';
+  }
 }
