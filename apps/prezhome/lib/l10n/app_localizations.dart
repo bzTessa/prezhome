@@ -14738,6 +14738,288 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pide cita para renovarlo con tiempo.'**
   String get remDocBody;
+
+  /// No description provided for @kidSnackProduct.
+  ///
+  /// In es, this message translates to:
+  /// **'{key, select, bocadillo{Pan de bocadillo} sandwich{Pan de molde} fruta{Fruta} yogur{Yogur bebible} galletas{Galletas} york{Jamón cocido} pavo{Pechuga de pavo} queso{Queso en lonchas} serrano{Jamón serrano} tortilla{Huevos} other{Chorizo}}'**
+  String kidSnackProduct(String key);
+
+  /// No description provided for @kidSnackItem.
+  ///
+  /// In es, this message translates to:
+  /// **'{item, select, bocadillo{Bocadillo} sandwich{Sándwich} fruta{Fruta} yogur{Yogur} other{Galletas}}'**
+  String kidSnackItem(String item);
+
+  /// No description provided for @kidFilling.
+  ///
+  /// In es, this message translates to:
+  /// **'{filling, select, york{Jamón york} pavo{Pavo} queso{Queso} serrano{Jamón serrano} tortilla{Tortilla} other{Chorizo}}'**
+  String kidFilling(String filling);
+
+  /// No description provided for @kidSandwichItem.
+  ///
+  /// In es, this message translates to:
+  /// **'{filling, select, york{Bocadillos de jamón york} pavo{Bocadillos de pavo} queso{Bocadillos de queso} serrano{Bocadillos de jamón serrano} tortilla{Bocadillos de tortilla} chorizo{Bocadillos de chorizo} other{Bocadillos}}'**
+  String kidSandwichItem(String filling);
+
+  /// No description provided for @kidSchoolTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'El cole'**
+  String get kidSchoolTitle;
+
+  /// No description provided for @kidCanteen.
+  ///
+  /// In es, this message translates to:
+  /// **'Come en el comedor'**
+  String get kidCanteen;
+
+  /// No description provided for @kidCanteenHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Esos días su comida no cuenta en el plan ni en la compra.'**
+  String get kidCanteenHint;
+
+  /// No description provided for @kidHolidaysUntil.
+  ///
+  /// In es, this message translates to:
+  /// **'De vacaciones hasta el {date}'**
+  String kidHolidaysUntil(String date);
+
+  /// No description provided for @kidHolidaysSet.
+  ///
+  /// In es, this message translates to:
+  /// **'Está de vacaciones'**
+  String get kidHolidaysSet;
+
+  /// No description provided for @kidHolidaysHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin comedor, almuerzo ni extraescolares hasta ese día.'**
+  String get kidHolidaysHint;
+
+  /// No description provided for @kidHolidaysEnd.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya hay cole'**
+  String get kidHolidaysEnd;
+
+  /// No description provided for @kidSnackTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Almuerzo para el cole'**
+  String get kidSnackTitle;
+
+  /// No description provided for @kidSnackOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Se lleva almuerzo'**
+  String get kidSnackOn;
+
+  /// No description provided for @kidSnackDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué días'**
+  String get kidSnackDays;
+
+  /// No description provided for @kidSnackWhat.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué se lleva'**
+  String get kidSnackWhat;
+
+  /// No description provided for @kidSnackFillings.
+  ///
+  /// In es, this message translates to:
+  /// **'Relleno, se van turnando'**
+  String get kidSnackFillings;
+
+  /// No description provided for @kidSnackHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Entra en la lista cuando la haces desde el plan.'**
+  String get kidSnackHint;
+
+  /// No description provided for @kidFrozenTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'En el congelador'**
+  String get kidFrozenTitle;
+
+  /// No description provided for @kidFrozenCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =0{No hay bocadillos} =1{1 bocadillo} other{{n} bocadillos}}'**
+  String kidFrozenCount(int n);
+
+  /// No description provided for @kidFrozenAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntar bocadillos congelados'**
+  String get kidFrozenAdd;
+
+  /// No description provided for @kidFrozenHow.
+  ///
+  /// In es, this message translates to:
+  /// **'Envuélvelos uno a uno, sin lechuga, tomate ni mayonesa. Aguantan un mes. Sácalo por la mañana y a la hora del recreo está listo.'**
+  String get kidFrozenHow;
+
+  /// No description provided for @kidFrozenSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar en el congelador'**
+  String get kidFrozenSave;
+
+  /// No description provided for @kidFrozenSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 bocadillo en el congelador} other{{n} bocadillos en el congelador}}'**
+  String kidFrozenSaved(int n);
+
+  /// No description provided for @kidHowMany.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuántos'**
+  String get kidHowMany;
+
+  /// No description provided for @kidActivitiesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Extraescolares'**
+  String get kidActivitiesTitle;
+
+  /// No description provided for @kidActivitiesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Salen en Hoy el día que toca, con lo que hay que llevar.'**
+  String get kidActivitiesEmpty;
+
+  /// No description provided for @kidActivityAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir extraescolar'**
+  String get kidActivityAdd;
+
+  /// No description provided for @kidActivityName.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué es'**
+  String get kidActivityName;
+
+  /// No description provided for @kidActivityDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué días'**
+  String get kidActivityDays;
+
+  /// No description provided for @kidActivityTime.
+  ///
+  /// In es, this message translates to:
+  /// **'A qué hora'**
+  String get kidActivityTime;
+
+  /// No description provided for @kidActivityNoTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin hora'**
+  String get kidActivityNoTime;
+
+  /// No description provided for @kidActivityBring.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué hay que llevar (opcional)'**
+  String get kidActivityBring;
+
+  /// No description provided for @kidActivityDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar {name}?'**
+  String kidActivityDelete(String name);
+
+  /// No description provided for @kidActivitySuggest.
+  ///
+  /// In es, this message translates to:
+  /// **'{key, select, natacion{Natación} futbol{Fútbol} ingles{Inglés} musica{Música} baile{Baile} other{Judo}}'**
+  String kidActivitySuggest(String key);
+
+  /// No description provided for @kidActivityLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} de {kid} a las {time}'**
+  String kidActivityLine(String name, String kid, String time);
+
+  /// No description provided for @kidActivityLineNoTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy {name} de {kid}'**
+  String kidActivityLineNoTime(String name, String kid);
+
+  /// No description provided for @kidActivityBringLine.
+  ///
+  /// In es, this message translates to:
+  /// **'Llevar: {what}'**
+  String kidActivityBringLine(String what);
+
+  /// No description provided for @kidSandwichToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Saca del congelador el bocadillo de {names}'**
+  String kidSandwichToday(String names);
+
+  /// No description provided for @kidSandwichTomorrow.
+  ///
+  /// In es, this message translates to:
+  /// **'Mañana: bocadillo del congelador para {names}'**
+  String kidSandwichTomorrow(String names);
+
+  /// No description provided for @kidSandwichTaken.
+  ///
+  /// In es, this message translates to:
+  /// **'Sacado del congelador'**
+  String get kidSandwichTaken;
+
+  /// No description provided for @kidSnackToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Almuerzo de {names}: {what}'**
+  String kidSnackToday(String names, String what);
+
+  /// No description provided for @kidPlanSnack.
+  ///
+  /// In es, this message translates to:
+  /// **'Almuerzo del cole'**
+  String get kidPlanSnack;
+
+  /// No description provided for @kidPlanCanteen.
+  ///
+  /// In es, this message translates to:
+  /// **'Comedor: {names}'**
+  String kidPlanCanteen(String names);
+
+  /// No description provided for @remSandwich.
+  ///
+  /// In es, this message translates to:
+  /// **'Saca el bocadillo de {names}'**
+  String remSandwich(String names);
+
+  /// No description provided for @remSandwichBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Del congelador a la mochila: al recreo estará listo.'**
+  String get remSandwichBody;
+
+  /// No description provided for @remActivityBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuerda: {what}'**
+  String remActivityBody(String what);
+
+  /// No description provided for @kidSnackWith.
+  ///
+  /// In es, this message translates to:
+  /// **'{item} de {filling}'**
+  String kidSnackWith(String item, String filling);
 }
 
 class _AppLocalizationsDelegate

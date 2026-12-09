@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import '../models/inventory_item.dart';
+import '../models/kid_school.dart';
 import '../utils/shopping_categories.dart';
 
 /// Qué puede ser cada cosa del congelador en "Mi congelador".
@@ -161,6 +162,7 @@ class FreezerStock {
   static const _meatSauce = [' bolonesa', ' albondiga'];
   static const _wrapped = [
     ' burrito',
+    ' bocadillo',
     ' wrap',
     ' sandwich',
     ' empanadilla',
@@ -390,7 +392,10 @@ class FreezerStock {
     for (final i in items) {
       if (i.category != 'Congelador' || i.quantity <= 0) continue;
       final r = roleOf(i);
-      if (r == 'dish' || r == 'wrapped') dish += portionsOf(i);
+      // Los bocadillos del cole son almuerzos, no comidas resueltas.
+      if ((r == 'dish' || r == 'wrapped') && !isSandwichName(i.name)) {
+        dish += portionsOf(i);
+      }
       if (r == 'kit') kit += portionsOf(i);
       if (r == null) others++;
     }

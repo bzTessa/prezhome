@@ -227,7 +227,7 @@ serveAi("recipes", async (req, useCredit) => {
       .eq("home_id", homeId);
     const { data: extra } = await admin
       .from("home_people")
-      .select("kind, birth_date")
+      .select("kind, birth_date, school")
       .eq("home_id", homeId)
       .limit(8);
     const people = [

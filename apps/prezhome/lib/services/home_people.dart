@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/home_person.dart';
+import '../models/kid_school.dart';
 
 /// Personas de casa sin cuenta (tabla home_people): se pueden asignar a
 /// tareas, marcar como quien la hizo y sumar puntos, como un miembro más.
@@ -57,6 +58,28 @@ class HomePeople {
 
   Future<void> setTriedFoods(String id, Map<String, String> tried) =>
       _client.from('home_people').update({'tried_foods': tried}).eq('id', id);
+
+  /// Semana de cole de cada peque (id -> semana). Aparte de [loadPeople]
+  /// para que nada más dependa de esta columna. Vacío si falla.
+  Future<Map<String, KidSchool>> schools(String homeId) async {
+    try {
+      final rows = await _client
+          .from('home_people')
+          .select('id, school')
+          .eq('home_id', homeId);
+      return {
+        for (final r in rows as List)
+          r['id'] as String: KidSchool.fromJson(r['school']),
+      };
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> setSchool(String id, KidSchool school) => _client
+      .from('home_people')
+      .update({'school': school.toJson()})
+      .eq('id', id);
 
   /// Al borrarla, la base de datos le quita sus tareas y sus puntos.
   Future<void> remove(String id) =>

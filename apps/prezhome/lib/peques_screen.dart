@@ -3,12 +3,15 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'l10n/l10n.dart';
 import 'models/home_person.dart';
+import 'models/inventory_item.dart';
+import 'models/kid_school.dart';
 import 'models/peques_guide.dart';
 import 'models/shopping_list_item.dart';
 import 'onboarding/members_editor.dart';
 import 'services/home_people.dart';
 import 'theme/app_theme.dart';
 import 'utils/shopping_categories.dart';
+import 'widgets/kids/kid_school_section.dart';
 
 /// Espacio «Peques»: solo existe si en casa hay bebés o niños. Una ficha por
 /// peque con lo que hay que vigilar a su edad, los alimentos que ya ha
@@ -20,7 +23,15 @@ class PequesScreen extends StatefulWidget {
     required this.kids,
     this.initial = 0,
     this.client,
+    this.previewSchool,
+    this.previewItems,
   });
+
+  /// Para tests y vistas previas: la semana de cole ya cargada.
+  @visibleForTesting
+  final KidSchool? previewSchool;
+  @visibleForTesting
+  final List<InventoryItem>? previewItems;
 
   final String homeId;
   final List<HomePerson> kids;
@@ -150,6 +161,18 @@ class _PequesScreenState extends State<PequesScreen> {
           ],
           _header(kid, today),
           const SizedBox(height: AppSpacing.lg),
+          // Desde que va a la guarde: comedor, almuerzo y extraescolares.
+          if ((kid.monthsOn(today) ?? 12) >= 12) ...[
+            KidSchoolSection(
+              key: ValueKey('school-${kid.id}'),
+              homeId: widget.homeId,
+              kid: kid,
+              client: widget.client,
+              initial: widget.previewSchool,
+              initialItems: widget.previewItems,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+          ],
           if (rules.isNotEmpty) ...[
             _AgeCard(rules: rules),
             const SizedBox(height: AppSpacing.lg),

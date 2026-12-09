@@ -22,6 +22,8 @@ import 'models/recipe.dart';
 import 'month_calendar_screen.dart';
 import 'services/calendar_sync.dart';
 import 'services/home_people.dart';
+import 'models/kid_school.dart';
+import 'widgets/kids/kid_school_section.dart';
 import 'services/household_servings.dart';
 import 'services/leftovers.dart';
 import 'services/home_food_restrictions.dart';
@@ -277,11 +279,21 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
         ),
       );
     }
-    // Personas sin cuenta (niños, quien no usa la app): comen siempre en
-    // casa y un niño cuenta menos.
+    // Personas sin cuenta (niños, quien no usa la app): un niño cuenta
+    // menos y, los días que come en el comedor, no cuenta en la comida.
     final today = DateTime.now();
+    final schools = await HomePeople(_client).schools(homeId);
+    final kidSchools = <String, KidSchool>{};
     for (final p in await HomePeople(_client).loadPeople(homeId)) {
-      members.add(HouseholdMember(name: p.name, portion: p.portionOn(today)));
+      final s = schools[p.id];
+      if (s != null && !s.isEmpty && p.isKidOn(today)) kidSchools[p.name] = s;
+      members.add(
+        HouseholdMember(
+          name: p.name,
+          portion: p.portionOn(today),
+          mealsAtHome: schools[p.id]?.mealsAtHome(_weekStart) ?? const {},
+        ),
+      );
     }
     // Garantizamos al menos al usuario actual (si profiles no lo devolviera).
     if (!members.any((m) => m.isMe)) {
@@ -350,6 +362,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
         : await _laterEntries(homeId, end);
     return _PlanData(
       homeId: homeId,
+      kidSchools: kidSchools,
       activeMeals: activeMeals.isEmpty ? ['lunch', 'dinner'] : activeMeals,
       recipes: recipes,
       recipesById: {for (final r in recipes) r.id: r},
@@ -2764,6 +2777,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
             ],
           ),
           const SizedBox(height: 12),
+          ?_kidsNote(data, date),
           for (final ev in agenda)
             if (_isSameDay(ev.date, date))
               PrepEventTile(event: ev, batches: _batchesFor(prepPlan, ev)),
@@ -3045,6 +3059,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                   ),
                 );
               }(),
+            ?_kidsNote(data, date, compact: true),
           ],
         ),
       ),
@@ -3460,6 +3475,61 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
     );
   }
 
+  /// Peques ese día: quién come en el comedor y el almuerzo del cole.
+  Widget? _kidsNote(_PlanData data, DateTime date, {bool compact = false}) {
+    final l = context.l;
+    final canteen = [
+      for (final e in data.kidSchools.entries)
+        if (e.value.eatsAtCanteen(date)) e.key,
+    ];
+    final snacks = [
+      for (final e in data.kidSchools.entries)
+        if (e.value.takesSnack(date))
+          '${e.key}: ${kidSnackLabel(l, e.value, date).toLowerCase()}',
+    ];
+    if (canteen.isEmpty && snacks.isEmpty) return null;
+    final style = TextStyle(
+      fontSize: compact ? 12 : 13,
+      color: AppColors.inkMuted,
+    );
+    Widget row(IconData icon, String text) => Padding(
+      padding: const EdgeInsets.only(top: 2),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: compact ? 13 : 15, color: AppColors.woodDark),
+          const SizedBox(width: 6),
+          Expanded(child: Text(text, style: style)),
+        ],
+      ),
+    );
+    final lines = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (canteen.isNotEmpty)
+          row(Icons.restaurant_rounded, l.kidPlanCanteen(canteen.join(', '))),
+        if (snacks.isNotEmpty)
+          row(
+            Icons.backpack_outlined,
+            '${l.kidPlanSnack} · ${snacks.join(' · ')}',
+          ),
+      ],
+    );
+    if (compact) {
+      return Padding(padding: const EdgeInsets.only(top: 4), child: lines);
+    }
+    return Container(
+      margin: const EdgeInsets.only(bottom: AppSpacing.md),
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: AppColors.cardEdge),
+      ),
+      child: lines,
+    );
+  }
+
   Widget _servingsLine(_PlanData data, MealPlanEntry e) {
     // Fuente de verdad: el nº de raciones PERSISTIDO en la entrada (e.servings),
     // que es el mismo que usa la logística de meal prep. Así la etiqueta visible
@@ -3537,8 +3607,13 @@ class _PlanData {
 
   /// Objetivo de calorías diario de la persona (null si no lo tiene).
   final int? targetKcal;
+
+  /// Semana de cole de los peques (por nombre): comedor y almuerzo.
+  final Map<String, KidSchool> kidSchools;
+
   _PlanData({
     required this.homeId,
+    this.kidSchools = const {},
     this.activeMeals = const ['lunch', 'dinner'],
     this.recipes = const [],
     this.recipesById = const {},
