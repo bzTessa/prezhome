@@ -10109,16 +10109,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kidSchoolTitle => 'School lunch';
 
   @override
-  String get kidCanteenHint =>
-      'On the marked days they eat at school and don\'t count in the plan.';
-
-  @override
   String kidHolidaysUntil(String date) {
     return 'On holiday until $date';
   }
-
-  @override
-  String get kidHolidaysSet => 'On holiday';
 
   @override
   String get kidHolidaysHint =>
@@ -10129,9 +10122,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kidSnackTitle => 'School snack';
-
-  @override
-  String get kidSnackOn => 'Takes a snack';
 
   @override
   String get kidSnackDays => 'Which days';
@@ -10297,4 +10287,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kidFrozenSheetTitle => 'Frozen sandwiches';
+
+  @override
+  String get kidWeekTitle => 'Their week';
+
+  @override
+  String get kidWeekHint => 'Tap a day to change it';
+
+  @override
+  String get kidAtHome => 'At home';
+
+  @override
+  String get kidSnackShort => 'School snack';
+
+  @override
+  String get kidSnackNone => 'No school snack';
+
+  @override
+  String get kidTapToSet => 'Tap to choose';
+
+  @override
+  String get kidSnackStop => 'Nothing to take';
+
+  @override
+  String get kidHolidaysTitle => 'Holidays';
+
+  @override
+  String get kidSchoolOn => 'School is on';
+
+  @override
+  String get kidHolidaysTap => 'Tap if they are on holiday';
 }
