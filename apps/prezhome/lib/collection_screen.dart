@@ -85,7 +85,12 @@ class _CollectionScreenState extends State<CollectionScreen> {
     final (days, asset) = p;
     final won = best >= days;
     Widget img = CatGlow(
-      child: Image.asset(asset, height: 120, fit: BoxFit.contain),
+      child: Image.asset(
+        asset,
+        height: 120,
+        cacheHeight: 360,
+        fit: BoxFit.contain,
+      ),
     );
     if (!won) {
       img = Opacity(

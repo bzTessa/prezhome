@@ -331,14 +331,17 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
               ),
             ),
             const SizedBox(height: AppSpacing.md),
-            FilledButton.icon(
-              onPressed: _saving ? null : _save,
-              icon: const Icon(Icons.check_rounded),
-              label: Text(context.l.captureSave),
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.terracotta,
-                foregroundColor: AppColors.onTerracotta,
-                minimumSize: const Size.fromHeight(48),
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _text,
+              builder: (_, value, _) => FilledButton.icon(
+                onPressed: _saving || value.text.trim().isEmpty ? null : _save,
+                icon: const Icon(Icons.check_rounded),
+                label: Text(context.l.captureSave),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.terracotta,
+                  foregroundColor: AppColors.onTerracotta,
+                  minimumSize: const Size.fromHeight(48),
+                ),
               ),
             ),
             const SizedBox(height: AppSpacing.md),
@@ -357,12 +360,13 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
                   onTap: () =>
                       Navigator.pop(context, _QuickCaptureResult.ticket),
                 ),
-                _quickChip(
-                  icon: Icons.qr_code_scanner_rounded,
-                  label: context.l.captureBarcode,
-                  onTap: () =>
-                      Navigator.pop(context, _QuickCaptureResult.barcode),
-                ),
+                if (!kIsWeb)
+                  _quickChip(
+                    icon: Icons.qr_code_scanner_rounded,
+                    label: context.l.captureBarcode,
+                    onTap: () =>
+                        Navigator.pop(context, _QuickCaptureResult.barcode),
+                  ),
                 _quickChip(
                   icon: Icons.restaurant_menu_rounded,
                   label: context.l.captureRecipe,

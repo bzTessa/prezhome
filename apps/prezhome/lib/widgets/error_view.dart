@@ -42,6 +42,7 @@ class ErrorView extends StatelessWidget {
                 image,
                 width: 150,
                 height: 150,
+                cacheWidth: 450,
                 excludeFromSemantics: true,
               ),
             ),

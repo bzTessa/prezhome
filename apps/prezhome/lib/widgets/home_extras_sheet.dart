@@ -102,7 +102,12 @@ class _ExtrasSheet extends StatelessWidget {
                     width: 48,
                     height: 48,
                     child: switch (homeExtraImage(e)) {
-                      final img? => Image.asset(img, width: 48, height: 48),
+                      final img? => Image.asset(
+                        img,
+                        width: 48,
+                        height: 48,
+                        cacheWidth: 144,
+                      ),
                       null => Icon(
                         homeExtraIcon(e),
                         size: 30,

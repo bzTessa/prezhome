@@ -1158,11 +1158,11 @@ class HomeTabState extends State<HomeTab> {
                       onDismiss: _dismissWeek,
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.lg),
+                  SizedBox(height: warm ? AppSpacing.md : AppSpacing.lg),
                 ],
                 if (next != null) ...[
                   StaggeredEntrance(index: 1, child: _nextUpCard(next)),
-                  const SizedBox(height: AppSpacing.lg),
+                  SizedBox(height: warm ? AppSpacing.md : AppSpacing.lg),
                 ],
                 // Lo grande de Hoy: Tu día (comidas, tareas, caducidades y
                 // compra). Tocar lleva a su pestaña.
@@ -1173,7 +1173,7 @@ class HomeTabState extends State<HomeTab> {
                     _todayItems.isNotEmpty ||
                     _doneTodayTasks.isNotEmpty) ...[
                   StaggeredEntrance(index: 1, child: _dayCard(restLines)),
-                  const SizedBox(height: AppSpacing.lg),
+                  SizedBox(height: warm ? AppSpacing.md : AppSpacing.lg),
                 ],
                 // Lo apuntado con el "+" sin ordenar todavía.
                 ValueListenableBuilder<int>(
@@ -1181,7 +1181,9 @@ class HomeTabState extends State<HomeTab> {
                   builder: (_, n, _) => n == 0
                       ? const SizedBox.shrink()
                       : Padding(
-                          padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                          padding: EdgeInsets.only(
+                            bottom: warm ? AppSpacing.md : AppSpacing.lg,
+                          ),
                           child: _inboxCard(n),
                         ),
                 ),
@@ -1189,9 +1191,11 @@ class HomeTabState extends State<HomeTab> {
                   valueListenable: PlanPrefs.current,
                   builder: (_, p, _) => p.fastHours == null
                       ? const SizedBox.shrink()
-                      : const Padding(
-                          padding: EdgeInsets.only(bottom: AppSpacing.lg),
-                          child: FastingCard(),
+                      : Padding(
+                          padding: EdgeInsets.only(
+                            bottom: warm ? AppSpacing.md : AppSpacing.lg,
+                          ),
+                          child: const FastingCard(),
                         ),
                 ),
 
@@ -1235,9 +1239,9 @@ class HomeTabState extends State<HomeTab> {
                 const SizedBox(height: AppSpacing.md),
 
                 if (_shortcuts.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacing.sm),
+                  if (!warm) const SizedBox(height: AppSpacing.sm),
                   StaggeredEntrance(index: 5, child: _quickAccessRow()),
-                  const SizedBox(height: AppSpacing.lg),
+                  SizedBox(height: warm ? AppSpacing.md : AppSpacing.lg),
                 ],
               ],
             ],
@@ -1700,6 +1704,7 @@ class HomeTabState extends State<HomeTab> {
                             daySceneAsset(DateTime.now()),
                             height: 104,
                             width: 140,
+                            cacheWidth: 420,
                             fit: BoxFit.contain,
                             alignment: Alignment.bottomRight,
                           ),

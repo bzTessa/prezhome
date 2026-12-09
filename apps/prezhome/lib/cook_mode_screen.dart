@@ -754,6 +754,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
               child: Image.asset(
                 'assets/images/coc_empezar.png',
                 height: 120,
+                cacheHeight: 360,
                 excludeFromSemantics: true,
               ),
             ),
@@ -1384,6 +1385,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
                       'assets/images/coc_temporizador.png',
                       width: 30,
                       height: 30,
+                      cacheWidth: 90,
                       excludeFromSemantics: true,
                     ),
                   )

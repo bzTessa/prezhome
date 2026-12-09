@@ -688,11 +688,11 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
           width: 84,
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
-            color: sel ? AppColors.peachBg : AppColors.paper,
+            color: sel ? AppColors.terracottaBg : AppColors.card,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: sel ? AppColors.wood : AppColors.line,
-              width: sel ? 2 : 1,
+              color: sel ? AppColors.terracotta : AppColors.cardEdge,
+              width: sel ? 1.8 : 1,
             ),
           ),
           child: Column(
@@ -779,6 +779,7 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
                     key: ValueKey(_pantryMode),
                     width: 72,
                     height: 72,
+                    cacheWidth: 216,
                     fit: BoxFit.contain,
                   ),
                 ),
@@ -904,16 +905,22 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
               ),
             ),
             const SizedBox(height: 4),
-            ElevatedButton.icon(
+            FilledButton.icon(
               onPressed: _loading ? null : _generate,
-              style: ElevatedButton.styleFrom(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.terracotta,
+                foregroundColor: AppColors.onTerracotta,
                 minimumSize: const Size.fromHeight(52),
+                shape: const StadiumBorder(),
               ),
               icon: _loading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 18,
                       height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.onTerracotta,
+                      ),
                     )
                   : const Icon(Icons.search_rounded),
               label: Text(
@@ -1130,16 +1137,22 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
                       ),
                     ),
                   )
-                : ElevatedButton(
+                : FilledButton(
                     onPressed: saving ? null : () => _saveIdea(index),
-                    style: ElevatedButton.styleFrom(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.terracotta,
+                      foregroundColor: AppColors.onTerracotta,
                       minimumSize: const Size.fromHeight(44),
+                      shape: const StadiumBorder(),
                     ),
                     child: saving
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 18,
                             height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.onTerracotta,
+                            ),
                           )
                         : Text(context.l.drSaveToRecipes),
                   ),

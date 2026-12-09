@@ -118,78 +118,90 @@ class QuestionScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                IconButton(
-                  onPressed: onBack,
-                  icon: const Icon(Icons.arrow_back_rounded),
-                  tooltip: context.l.back,
+                Row(
+                  children: [
+                    IconButton(
+                      onPressed: onBack,
+                      icon: const Icon(Icons.arrow_back_rounded),
+                      tooltip: context.l.back,
+                    ),
+                    Expanded(
+                      child: Text(
+                        section,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.inkMuted,
+                        ),
+                      ),
+                    ),
+                    if (illustration != null && catMood != null)
+                      MiauCharacter(
+                        mood: catMood!,
+                        size: 40,
+                        interactive: true,
+                      ),
+                  ],
                 ),
-                Expanded(
-                  child: Text(
-                    section,
+                const SizedBox(height: 8),
+                StepProgress(step: step, total: total),
+                SizedBox(
+                  height: illustration == null && catMood == null ? 32 : 12,
+                ),
+                if (illustration != null) ...[
+                  CatGlow(
+                    child: Image.asset(
+                      illustration!,
+                      height: 104,
+                      cacheHeight: 312,
+                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ] else if (catMood != null) ...[
+                  Center(
+                    child: MiauCharacter(
+                      mood: catMood!,
+                      size: 104,
+                      interactive: true,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.display,
+                ),
+                if (subtitle != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    subtitle!,
+                    textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                      height: 1.4,
                       color: AppColors.inkMuted,
                     ),
                   ),
+                ],
+                const SizedBox(height: 24),
+                Expanded(child: SingleChildScrollView(child: child)),
+                const SizedBox(height: 12),
+                OnboardingButton(
+                  label: continueLabel ?? context.l.continueLabel,
+                  onPressed: onContinue,
                 ),
-                if (illustration != null && catMood != null)
-                  MiauCharacter(mood: catMood!, size: 40, interactive: true),
               ],
             ),
-            const SizedBox(height: 8),
-            StepProgress(step: step, total: total),
-            SizedBox(height: illustration == null && catMood == null ? 32 : 12),
-            if (illustration != null) ...[
-              CatGlow(
-                child: Image.asset(
-                  illustration!,
-                  height: 104,
-                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                ),
-              ),
-              const SizedBox(height: 12),
-            ] else if (catMood != null) ...[
-              Center(
-                child: MiauCharacter(
-                  mood: catMood!,
-                  size: 104,
-                  interactive: true,
-                ),
-              ),
-              const SizedBox(height: 12),
-            ],
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.display,
-            ),
-            if (subtitle != null) ...[
-              const SizedBox(height: 10),
-              Text(
-                subtitle!,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                  height: 1.4,
-                  color: AppColors.inkMuted,
-                ),
-              ),
-            ],
-            const SizedBox(height: 24),
-            Expanded(child: SingleChildScrollView(child: child)),
-            const SizedBox(height: 12),
-            OnboardingButton(
-              label: continueLabel ?? context.l.continueLabel,
-              onPressed: onContinue,
-            ),
-          ],
+          ),
         ),
       ),
     );

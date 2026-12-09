@@ -273,11 +273,11 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
               onPressed: () => Navigator.of(context).pop(),
               child: Text(context.l.cancel),
             ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.wood,
-                foregroundColor: AppColors.ink,
-                elevation: 0,
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.terracotta,
+                foregroundColor: AppColors.onTerracotta,
+                shape: const StadiumBorder(),
               ),
               onPressed: () =>
                   Navigator.of(context).pop(controller.text.trim()),
@@ -447,11 +447,11 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                       onPressed: () => Navigator.of(ctx).pop(),
                       child: Text(context.l.cancel),
                     ),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.wood,
-                        foregroundColor: AppColors.ink,
-                        elevation: 0,
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.terracotta,
+                        foregroundColor: AppColors.onTerracotta,
+                        shape: const StadiumBorder(),
                       ),
                       onPressed: () => Navigator.of(
                         ctx,
@@ -1015,10 +1015,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
-        title: Text(
-          widget.isEditing ? context.l.rdEdit : context.l.recNew,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
+        title: Text(widget.isEditing ? context.l.rdEdit : context.l.recNew),
         backgroundColor: AppColors.cream,
         elevation: 0,
       ),
@@ -1266,7 +1263,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                   SwitchListTile(
                     title: Text(context.l.arFreezable),
                     value: _freezable,
-                    activeThumbColor: AppColors.wood,
+                    activeThumbColor: AppColors.terracotta,
                     contentPadding: EdgeInsets.zero,
                     onChanged: (v) => setState(() {
                       _freezable = v;
@@ -1308,14 +1305,14 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                               (_parseI(_cookController) ?? 0),
                           appliance: _appliance,
                         ),
-                    activeThumbColor: AppColors.wood,
+                    activeThumbColor: AppColors.terracotta,
                     contentPadding: EdgeInsets.zero,
                     onChanged: (v) => setState(() => _noCook = v),
                   ),
                   SwitchListTile(
                     title: Text(context.l.recFavorite),
                     value: _isFavorite,
-                    activeThumbColor: AppColors.wood,
+                    activeThumbColor: AppColors.terracotta,
                     contentPadding: EdgeInsets.zero,
                     onChanged: (v) => setState(() => _isFavorite = v),
                   ),
@@ -1355,19 +1352,18 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                   ),
                   const SizedBox(height: 24),
 
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.wood,
-                      foregroundColor: AppColors.ink,
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.terracotta,
+                      foregroundColor: AppColors.onTerracotta,
                       minimumSize: const Size.fromHeight(52),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      elevation: 0,
+                      shape: const StadiumBorder(),
                     ),
                     onPressed: _isLoading ? null : _save,
                     child: _isLoading
-                        ? const CircularProgressIndicator()
+                        ? CircularProgressIndicator(
+                            color: AppColors.onTerracotta,
+                          )
                         : Text(
                             widget.isEditing
                                 ? context.l.arSaveChanges

@@ -320,7 +320,7 @@ class _StatsScreenState extends State<StatsScreen> {
           }
           final sections = _sections(d);
           return RefreshIndicator(
-            color: AppColors.woodDark,
+            color: AppColors.terracotta,
             onRefresh: () async => _reload(),
             child: ListView.separated(
               padding: const EdgeInsets.fromLTRB(
@@ -351,13 +351,13 @@ class _StatsScreenState extends State<StatsScreen> {
       _card(
         title: context.l.stSpendByMonth,
         icon: Icons.bar_chart_rounded,
-        accent: (AppColors.peachBg, AppColors.woodDark),
+        accent: (AppColors.terracottaBg, AppColors.terracottaText),
         footer: d.spent > 0 ? context.l.stForecastFooter : null,
         child: d.months.every((m) => m.$2 == 0)
             ? _noData(context.l.stNoSpend)
             : ColumnChart(
                 values: d.months,
-                color: AppColors.wood,
+                color: AppColors.terracotta,
                 euros: true,
                 lastGhost: d.forecast,
                 guide: d.budget > 0 ? d.budget : null,
@@ -366,13 +366,17 @@ class _StatsScreenState extends State<StatsScreen> {
       _card(
         title: context.l.stWhereSpend,
         icon: Icons.donut_small_outlined,
-        accent: (AppColors.peachBg, AppColors.woodDark),
+        accent: (AppColors.terracottaBg, AppColors.terracottaText),
         child: d.byCategory.isEmpty
             ? _noData(
                 context.l.stNoTicketsMonth,
                 image: 'assets/images/vacio_gastos.png',
               )
-            : BarList(items: d.byCategory, color: AppColors.wood, euros: true),
+            : BarList(
+                items: d.byCategory,
+                color: AppColors.terracotta,
+                euros: true,
+              ),
       ),
       ?f.byStore(),
       ?f.shopDays(),
@@ -476,7 +480,9 @@ class _StatsScreenState extends State<StatsScreen> {
                     AnimatedCounter(
                       value: d.spent,
                       formatter: (v) => money(v),
-                      style: AppTextStyles.display.copyWith(fontSize: 34),
+                      style: AppTextStyles.numeric(
+                        AppFonts.serif(fontSize: 34, color: AppColors.ink),
+                      ),
                     ),
                   ],
                 ),
@@ -487,6 +493,7 @@ class _StatsScreenState extends State<StatsScreen> {
                   'assets/images/dat_resumen.png',
                   width: 84,
                   height: 84,
+                  cacheWidth: 252,
                   fit: BoxFit.contain,
                 ),
               ),
@@ -499,7 +506,7 @@ class _StatsScreenState extends State<StatsScreen> {
                 Icon(
                   Icons.trending_up_rounded,
                   size: 20,
-                  color: over ? AppColors.expired : AppColors.woodDark,
+                  color: over ? AppColors.expired : AppColors.terracottaText,
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
@@ -536,8 +543,9 @@ class _StatsScreenState extends State<StatsScreen> {
                 child: FilledButton.icon(
                   onPressed: _scan,
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.wood,
-                    foregroundColor: AppColors.ink,
+                    backgroundColor: AppColors.terracotta,
+                    foregroundColor: AppColors.onTerracotta,
+                    shape: const StadiumBorder(),
                   ),
                   icon: const Icon(Icons.document_scanner_outlined),
                   label: Text(context.l.ecoScan),
@@ -546,7 +554,11 @@ class _StatsScreenState extends State<StatsScreen> {
               const SizedBox(width: AppSpacing.sm),
               OutlinedButton(
                 onPressed: _openTickets,
-                style: OutlinedButton.styleFrom(foregroundColor: AppColors.ink),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.ink,
+                  side: BorderSide(color: AppColors.cardEdge),
+                  shape: const StadiumBorder(),
+                ),
                 child: Text(context.l.stTickets),
               ),
             ],
@@ -618,6 +630,7 @@ class _StatsScreenState extends State<StatsScreen> {
                   image,
                   width: 56,
                   height: 56,
+                  cacheWidth: 168,
                   excludeFromSemantics: true,
                 ),
               ),
@@ -658,7 +671,7 @@ class _BudgetBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final over = forecast > budget;
-    final color = over ? AppColors.expired : AppColors.wood;
+    final color = over ? AppColors.expired : AppColors.terracotta;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

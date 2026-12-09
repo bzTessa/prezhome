@@ -11,10 +11,17 @@ import 'l10n/l10n.dart';
 import 'theme/soft_input_border.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, this.startInSignUp = false});
+  const LoginScreen({
+    super.key,
+    this.startInSignUp = false,
+    this.onboardingProfileKind,
+  });
 
   /// Abrir directamente en "Crear cuenta" (al terminar el cuestionario).
   final bool startInSignUp;
+
+  /// Tipo de perfil calculado en el onboarding para confirmar continuidad.
+  final String? onboardingProfileKind;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -154,15 +161,15 @@ class _LoginScreenState extends State<LoginScreen> {
     suffixIcon: suffixIcon,
     enabledBorder: SoftInputBorder(
       borderRadius: AppRadius.mdRadius,
-      borderSide: BorderSide(color: AppColors.wood),
+      borderSide: BorderSide(color: AppColors.cardEdge, width: 1),
     ),
     focusedBorder: SoftInputBorder(
       borderRadius: AppRadius.mdRadius,
-      borderSide: BorderSide(color: AppColors.woodDark, width: 2),
+      borderSide: BorderSide(color: AppColors.terracotta, width: 1.8),
     ),
     border: SoftInputBorder(
       borderRadius: AppRadius.mdRadius,
-      borderSide: BorderSide(color: AppColors.wood),
+      borderSide: BorderSide(color: AppColors.cardEdge, width: 1),
     ),
   );
 
@@ -172,172 +179,245 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: AppColors.cream,
       resizeToAvoidBottomInset: true,
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.only(
-              left: 24,
-              right: 24,
-              top: 24,
-              bottom: 24 + MediaQuery.viewInsetsOf(context).bottom,
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    'assets/images/bienvenida_casa.png',
-                    height: 200,
-                    fit: BoxFit.contain,
-                    semanticLabel: 'PrezHome',
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    _isLoginMode
-                        ? context.l.loginWelcomeBack
-                        : context.l.loginCreateAccount,
-                    style: AppTextStyles.display,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(context.l.loginTagline, style: AppTextStyles.bodyMuted),
-                  const SizedBox(height: 28),
-
-                  // Botón de Google
-                  _OAuthButton(
-                    label: context.l.loginContinueWith('Google'),
-                    icon: const Text(
-                      'G',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
-                        color: Color(0xFF4285F4),
-                      ),
-                    ),
-                    loading: _oauthLoading,
-                    onPressed: _oauthLoading
-                        ? null
-                        : () => _signInWith(OAuthProvider.google, 'Google'),
-                  ),
-                  // App Store exige "Iniciar sesión con Apple" si hay Google.
-                  if (!kIsWeb &&
-                      defaultTargetPlatform == TargetPlatform.iOS) ...[
-                    const SizedBox(height: 12),
-                    _OAuthButton(
-                      label: context.l.loginContinueWith('Apple'),
-                      icon: const Icon(Icons.apple, size: 22),
-                      loading: _oauthLoading,
-                      onPressed: _oauthLoading
-                          ? null
-                          : () => _signInWith(OAuthProvider.apple, 'Apple'),
-                    ),
-                  ],
-                  const SizedBox(height: 16),
-
-                  Row(
+        child: Stack(
+          children: [
+            Center(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.only(
+                  left: 24,
+                  right: 24,
+                  top: 24,
+                  bottom: 24 + MediaQuery.viewInsetsOf(context).bottom,
+                ),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Expanded(child: Divider()),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          context.l.loginOrEmail,
-                          style: AppTextStyles.bodyMuted,
+                      Image.asset(
+                        'assets/images/bienvenida_casa.png',
+                        height: 200,
+                        cacheHeight: 600,
+                        fit: BoxFit.contain,
+                        semanticLabel: 'PrezHome',
+                      ),
+                      const SizedBox(height: 16),
+                      if (widget.startInSignUp) ...[
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.sageBg,
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(
+                              color: AppColors.sage.withValues(alpha: 0.25),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.check_circle_rounded,
+                                size: 16,
+                                color: AppColors.sage,
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                widget.onboardingProfileKind != null
+                                    ? context.l.onbProfileName(
+                                        widget.onboardingProfileKind!,
+                                      )
+                                    : context.l.onbProfileBadge,
+                                style: AppTextStyles.label.copyWith(
+                                  color: AppColors.sage,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+                      Text(
+                        _isLoginMode
+                            ? context.l.loginWelcomeBack
+                            : context.l.loginCreateAccount,
+                        textAlign: TextAlign.center,
+                        style: AppFonts.serif(
+                          fontSize: 32,
+                          letterSpacing: -0.4,
+                          color: AppColors.ink,
                         ),
                       ),
-                      const Expanded(child: Divider()),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
+                      const SizedBox(height: 6),
+                      Text(
+                        context.l.loginTagline,
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.bodyMuted,
+                      ),
+                      const SizedBox(height: 28),
 
-                  Form(
-                    key: _formKey,
-                    child: Column(
-                      children: [
-                        TextFormField(
-                          controller: _emailController,
-                          keyboardType: TextInputType.emailAddress,
-                          decoration: _dec(context.l.loginEmail),
-                          validator: (value) {
-                            if (value == null ||
-                                value.isEmpty ||
-                                !value.contains('@')) {
-                              return context.l.loginEmailInvalid;
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 16),
-                        TextFormField(
-                          controller: _passwordController,
-                          obscureText: _obscurePassword,
-                          decoration: _dec(
-                            context.l.loginPassword,
-                            suffixIcon: IconButton(
-                              onPressed: () => setState(
-                                () => _obscurePassword = !_obscurePassword,
-                              ),
-                              icon: Icon(
-                                _obscurePassword
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
-                                color: AppColors.inkMuted,
-                              ),
-                              tooltip: _obscurePassword
-                                  ? context.l.loginShowPassword
-                                  : context.l.loginHidePassword,
+                      // Botón de Google
+                      _OAuthButton(
+                        label: context.l.loginContinueWith('Google'),
+                        icon: Container(
+                          width: 28,
+                          height: 28,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: const Color(
+                              0xFF4285F4,
+                            ).withValues(alpha: 0.10),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Text(
+                            'G',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 17,
+                              color: Color(0xFF4285F4),
                             ),
                           ),
-                          validator: (value) {
-                            if (value == null || value.length < 6) {
-                              return context.l.loginPasswordShort;
-                            }
-                            return null;
-                          },
                         ),
-                        // Al crear la cuenta no hay contraseña que olvidar.
-                        if (_isLoginMode)
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: TextButton(
-                              onPressed: _resetPassword,
-                              child: Text(
-                                context.l.loginForgot,
-                                style: AppTextStyles.labelMuted,
-                              ),
-                            ),
-                          ),
-                        const SizedBox(height: 8),
-                        SizedBox(
-                          width: double.infinity,
-                          child: TactileButton(
-                            label: _isLoading
-                                ? context.l.oneMoment
-                                : (_isLoginMode
-                                      ? context.l.loginSignIn
-                                      : context.l.loginSignUp),
-                            onPressed: _isLoading ? null : _submitAuth,
-                          ),
+                        loading: _oauthLoading,
+                        onPressed: _oauthLoading
+                            ? null
+                            : () => _signInWith(OAuthProvider.google, 'Google'),
+                      ),
+                      // App Store exige "Iniciar sesión con Apple" si hay Google.
+                      if (!kIsWeb &&
+                          defaultTargetPlatform == TargetPlatform.iOS) ...[
+                        const SizedBox(height: 12),
+                        _OAuthButton(
+                          label: context.l.loginContinueWith('Apple'),
+                          icon: const Icon(Icons.apple, size: 22),
+                          loading: _oauthLoading,
+                          onPressed: _oauthLoading
+                              ? null
+                              : () => _signInWith(OAuthProvider.apple, 'Apple'),
                         ),
                       ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextButton(
-                    onPressed: () =>
-                        setState(() => _isLoginMode = !_isLoginMode),
-                    child: Text(
-                      _isLoginMode
-                          ? context.l.loginNoAccount
-                          : context.l.loginHaveAccount,
-                      style: TextStyle(
-                        color: AppColors.ink,
-                        fontWeight: FontWeight.w600,
+                      const SizedBox(height: 16),
+
+                      Row(
+                        children: [
+                          const Expanded(child: Divider()),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: Text(
+                              context.l.loginOrEmail,
+                              style: AppTextStyles.bodyMuted,
+                            ),
+                          ),
+                          const Expanded(child: Divider()),
+                        ],
                       ),
-                    ),
+                      const SizedBox(height: 16),
+
+                      Form(
+                        key: _formKey,
+                        child: Column(
+                          children: [
+                            TextFormField(
+                              controller: _emailController,
+                              keyboardType: TextInputType.emailAddress,
+                              decoration: _dec(context.l.loginEmail),
+                              validator: (value) {
+                                if (value == null ||
+                                    value.isEmpty ||
+                                    !value.contains('@')) {
+                                  return context.l.loginEmailInvalid;
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(height: 16),
+                            TextFormField(
+                              controller: _passwordController,
+                              obscureText: _obscurePassword,
+                              decoration: _dec(
+                                context.l.loginPassword,
+                                suffixIcon: IconButton(
+                                  onPressed: () => setState(
+                                    () => _obscurePassword = !_obscurePassword,
+                                  ),
+                                  icon: Icon(
+                                    _obscurePassword
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                    color: AppColors.inkMuted,
+                                  ),
+                                  tooltip: _obscurePassword
+                                      ? context.l.loginShowPassword
+                                      : context.l.loginHidePassword,
+                                ),
+                              ),
+                              validator: (value) {
+                                if (value == null || value.length < 6) {
+                                  return context.l.loginPasswordShort;
+                                }
+                                return null;
+                              },
+                            ),
+                            // Al crear la cuenta no hay contraseña que olvidar.
+                            if (_isLoginMode)
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: TextButton(
+                                  onPressed: _resetPassword,
+                                  child: Text(
+                                    context.l.loginForgot,
+                                    style: AppTextStyles.labelMuted,
+                                  ),
+                                ),
+                              ),
+                            const SizedBox(height: 8),
+                            SizedBox(
+                              width: double.infinity,
+                              child: TactileButton(
+                                label: _isLoading
+                                    ? context.l.oneMoment
+                                    : (_isLoginMode
+                                          ? context.l.loginSignIn
+                                          : context.l.loginSignUp),
+                                onPressed: _isLoading ? null : _submitAuth,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextButton(
+                        onPressed: () =>
+                            setState(() => _isLoginMode = !_isLoginMode),
+                        child: Text(
+                          _isLoginMode
+                              ? context.l.loginNoAccount
+                              : context.l.loginHaveAccount,
+                          style: TextStyle(
+                            color: AppColors.terracottaText,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
-          ),
+            if (Navigator.canPop(context))
+              Positioned(
+                top: 8,
+                left: 8,
+                child: IconButton(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: const Icon(Icons.arrow_back_rounded),
+                  tooltip: context.l.back,
+                ),
+              ),
+          ],
         ),
       ),
     );
@@ -358,24 +438,31 @@ class _OAuthButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 52,
-      child: OutlinedButton.icon(
-        onPressed: onPressed,
-        style: OutlinedButton.styleFrom(
-          backgroundColor: AppColors.card,
-          foregroundColor: AppColors.ink,
-          side: BorderSide.none,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(999),
+        boxShadow: AppElevation.level1,
+      ),
+      child: SizedBox(
+        width: double.infinity,
+        height: 54,
+        child: OutlinedButton.icon(
+          onPressed: onPressed,
+          style: OutlinedButton.styleFrom(
+            backgroundColor: AppColors.card,
+            foregroundColor: AppColors.ink,
+            side: BorderSide(color: AppColors.cardEdge),
+            shape: const StadiumBorder(),
+          ),
+          icon: loading
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : icon,
+          label: Text(label, style: AppTextStyles.title),
         ),
-        icon: loading
-            ? const SizedBox(
-                width: 18,
-                height: 18,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : icon,
-        label: Text(label, style: AppTextStyles.title),
       ),
     );
   }

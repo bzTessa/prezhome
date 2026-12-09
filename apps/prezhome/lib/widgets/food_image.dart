@@ -68,7 +68,7 @@ class FoodImage extends StatelessWidget {
                       ),
                     )
                   : _network(context, fit, w)
-            : _cozyIllustration(),
+            : _cozyIllustration(context),
       ),
     );
   }
@@ -83,19 +83,25 @@ class FoodImage extends StatelessWidget {
   Widget _network(BuildContext context, BoxFit boxFit, double w) {
     if (w.isFinite && w > 0) {
       return _buildNetworkImage(
+        context,
         boxFit,
         cacheWidth: _cacheWidthFromLogical(context, w),
       );
     }
     return LayoutBuilder(
       builder: (context, constraints) => _buildNetworkImage(
+        context,
         boxFit,
         cacheWidth: _cacheWidthFor(context, constraints, w),
       ),
     );
   }
 
-  Widget _buildNetworkImage(BoxFit boxFit, {int? cacheWidth}) {
+  Widget _buildNetworkImage(
+    BuildContext context,
+    BoxFit boxFit, {
+    int? cacheWidth,
+  }) {
     return Image.network(
       imageUrl!,
       fit: boxFit,
@@ -103,14 +109,14 @@ class FoodImage extends StatelessWidget {
       cacheWidth: cacheWidth,
       errorBuilder: (context, error, stack) {
         brokenPhotos.add(imageUrl!);
-        return _cozyIllustration();
+        return _cozyIllustration(context);
       },
       frameBuilder: (context, child, frame, sync) => fadeInPhoto(
         context: context,
         image: child,
         frame: frame,
         wasSynchronouslyLoaded: sync,
-        placeholder: _cozyIllustration(loading: true),
+        placeholder: _cozyIllustration(context, loading: true),
       ),
     );
   }
@@ -134,12 +140,20 @@ class FoodImage extends StatelessWidget {
     return (logicalWidth * dpr).round();
   }
 
-  Widget _cozyIllustration({bool loading = false}) {
+  Widget _cozyIllustration(BuildContext context, {bool loading = false}) {
     if (loading) return _categoryIcon(loading: true);
     if (photoOnly && !illustrationFallback) return const SizedBox.expand();
     final asset = ProductIcons.assetFor(name);
     if (asset != null) {
-      return _iconBox(Image.asset(asset, fit: BoxFit.contain), width ?? size);
+      final w = width ?? size;
+      return _iconBox(
+        Image.asset(
+          asset,
+          fit: BoxFit.contain,
+          cacheWidth: _cacheWidthFromLogical(context, w),
+        ),
+        w,
+      );
     }
     final drawn = DrawnIcons.urlFor(name);
     if (drawn == null) return _categoryIcon();

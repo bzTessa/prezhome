@@ -460,42 +460,6 @@ class _EconomyScreenState extends State<EconomyScreen> {
           ),
         ],
       ),
-      floatingActionButton: FutureBuilder<_EconomyData>(
-        future: _future,
-        builder: (context, snap) {
-          final homeId = snap.data?.homeId;
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              if (homeId != null && widget.showPoints)
-                FloatingActionButton.extended(
-                  heroTag: 'fab-reward',
-                  onPressed: () => _createReward(homeId),
-                  backgroundColor: AppColors.card,
-                  foregroundColor: AppColors.ink,
-                  icon: const Icon(Icons.card_giftcard_outlined),
-                  label: Text(
-                    context.l.ecoNewReward,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ),
-              const SizedBox(height: 12),
-              FloatingActionButton.extended(
-                heroTag: 'fab-economy',
-                onPressed: _openScan,
-                backgroundColor: AppColors.wood,
-                foregroundColor: AppColors.ink,
-                icon: const Icon(Icons.document_scanner_outlined),
-                label: Text(
-                  context.l.ecoScan,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-            ],
-          );
-        },
-      ),
       body: FutureBuilder<_EconomyData>(
         future: _future,
         builder: (context, snapshot) {
@@ -513,37 +477,45 @@ class _EconomyScreenState extends State<EconomyScreen> {
           final children = <Widget>[
             // --- Gastos y tickets ---------------------------------------
             _monthNavigator(),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
             _budgetCard(data),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
             if (data.last6Months.any((m) => m.total > 0))
               _spendChartCard(data)
             else
               _spendChartEmpty(),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
             _historicalCard(data),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.lg),
             _sectionLabel(
               context.l
                   .ecoTicketsOf(DateFormat.MMMM().format(_viewMonth))
                   .toUpperCase(),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
             if (data.tickets.isEmpty)
               _empty()
             else
               ...data.tickets.map((t) => _ticketCard(t)),
             if (widget.showPoints) ...[
-              const SizedBox(height: 24),
-              _sectionLabel('PUNTOS Y RECOMPENSAS'),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.xxl),
+              _sectionLabel(
+                '${context.l.tskPoints} · ${context.l.ecoRewards}'
+                    .toUpperCase(),
+              ),
+              const SizedBox(height: AppSpacing.sm),
               _balanceCard(data),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
               _rewardsCard(data),
             ],
           ];
           return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 160),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.md,
+              AppSpacing.lg,
+              48,
+            ),
             children: [
               for (var i = 0; i < children.length; i++)
                 StaggeredEntrance(index: i, child: children[i]),
@@ -557,9 +529,9 @@ class _EconomyScreenState extends State<EconomyScreen> {
   Widget _sectionLabel(String text) {
     return Text(
       text,
-      style: TextStyle(
-        fontSize: 12,
-        letterSpacing: 1,
+      style: AppTextStyles.label.copyWith(
+        fontSize: 11.5,
+        letterSpacing: 0.9,
         fontWeight: FontWeight.w700,
         color: AppColors.inkMuted,
       ),
@@ -582,8 +554,8 @@ class _EconomyScreenState extends State<EconomyScreen> {
     );
 
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -594,22 +566,19 @@ class _EconomyScreenState extends State<EconomyScreen> {
                 size: 56,
                 float: false,
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       context.l.ecoPointsBalance,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: AppTextStyles.title,
                     ),
                     const SizedBox(height: 2),
                     Text(
                       context.l.ecoPointsBalanceSub,
-                      style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+                      style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
                     ),
                   ],
                 ),
@@ -735,24 +704,48 @@ class _EconomyScreenState extends State<EconomyScreen> {
   Widget _rewardsCard(_EconomyData data) {
     final myBalance = data.balances[data.currentUserId] ?? 0;
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            context.l.ecoRewards,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(context.l.ecoRewards, style: AppTextStyles.title),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      context.l.ecoBalance(myBalance),
+                      style: AppTextStyles.label.copyWith(
+                        color: AppColors.terracottaText,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (data.homeId != null)
+                OutlinedButton.icon(
+                  onPressed: () => _createReward(data.homeId!),
+                  icon: const Icon(Icons.add_rounded, size: 17),
+                  label: Text(context.l.ecoNewReward),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.terracottaText,
+                    side: BorderSide(color: AppColors.cardEdge),
+                    shape: const StadiumBorder(),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ),
+            ],
           ),
-          const SizedBox(height: 4),
-          Text(
-            context.l.ecoBalance(myBalance),
-            style: TextStyle(
-              color: AppColors.woodDark,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           if (data.rewards.isEmpty)
             _rewardsEmpty()
           else
@@ -774,35 +767,31 @@ class _EconomyScreenState extends State<EconomyScreen> {
     final canRedeem = myBalance >= cost;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: AppSpacing.md),
       padding: const EdgeInsets.all(14),
-      decoration: AppTheme.tactileDecoration(radius: 18),
+      decoration: AppTheme.cardDecoration(radius: 18),
       child: Row(
         children: [
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 15,
-                  ),
-                ),
+                Text(title, style: AppTextStyles.bodyStrong),
                 if (desc != null && desc.isNotEmpty) ...[
                   const SizedBox(height: 2),
                   Text(
                     desc,
-                    style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+                    style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
                   ),
                 ],
                 const SizedBox(height: 4),
                 Text(
                   context.l.tskPts(cost),
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.woodDark,
+                  style: AppTextStyles.numeric(
+                    AppTextStyles.label.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.terracottaText,
+                    ),
                   ),
                 ),
               ],
@@ -868,9 +857,11 @@ class _EconomyScreenState extends State<EconomyScreen> {
   }
 
   Widget _monthNavigator() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: AppTheme.tactileDecoration(radius: 20),
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs,
+        vertical: AppSpacing.xs,
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -881,7 +872,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
           ),
           Text(
             DateFormat.yMMMM().format(_viewMonth),
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            style: AppTextStyles.title,
           ),
           IconButton(
             tooltip: context.l.next,
@@ -897,38 +888,34 @@ class _EconomyScreenState extends State<EconomyScreen> {
   Widget _historicalCard(_EconomyData data) {
     if (data.historicalTicketCount == 0) return const SizedBox.shrink();
     return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: AppTheme.tactileDecoration(radius: 20),
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Row(
         children: [
           Container(
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: AppColors.cream,
-              borderRadius: BorderRadius.circular(16),
+              color: AppColors.iconTile,
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(Icons.history, color: AppColors.ink),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  context.l.ecoTotalSpent,
-                  style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
-                ),
+                Text(context.l.ecoTotalSpent, style: AppTextStyles.labelMuted),
                 Text(
                   money(data.historicalTotal),
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
+                  style: AppTextStyles.numeric(
+                    AppTextStyles.headline.copyWith(fontSize: 20),
                   ),
                 ),
                 Text(
                   context.l.ecoTicketCount(data.historicalTicketCount),
-                  style: TextStyle(color: AppColors.inkMuted, fontSize: 12),
+                  style: AppTextStyles.labelMuted.copyWith(fontSize: 12),
                 ),
               ],
             ),
@@ -945,20 +932,14 @@ class _EconomyScreenState extends State<EconomyScreen> {
     final over = budget > 0 && spent > budget;
 
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Text(
-                context.l.ecoThisMonth,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              Text(context.l.ecoThisMonth, style: AppTextStyles.title),
               const Spacer(),
               TextButton.icon(
                 onPressed: () => _editBudget(budget),
@@ -969,23 +950,20 @@ class _EconomyScreenState extends State<EconomyScreen> {
                       : context.l.ecoSetBudget,
                 ),
                 style: TextButton.styleFrom(
-                  foregroundColor: AppColors.woodDark,
+                  foregroundColor: AppColors.terracottaText,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.sm),
           Text(
             money(spent),
-            style: TextStyle(
-              fontSize: 32,
-              letterSpacing: -0.6,
-              fontWeight: FontWeight.bold,
-              color: AppColors.ink,
+            style: AppTextStyles.numeric(
+              AppFonts.serif(fontSize: 34, color: AppColors.ink),
             ),
           ),
           if (budget > 0) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
             Container(
               height: 14,
               decoration: BoxDecoration(
@@ -1017,6 +995,18 @@ class _EconomyScreenState extends State<EconomyScreen> {
               ),
             ),
           ],
+          const SizedBox(height: 14),
+          FilledButton.icon(
+            onPressed: _openScan,
+            icon: const Icon(Icons.document_scanner_outlined, size: 19),
+            label: Text(context.l.ecoScan),
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.terracotta,
+              foregroundColor: AppColors.onTerracotta,
+              minimumSize: const Size.fromHeight(48),
+              shape: const StadiumBorder(),
+            ),
+          ),
         ],
       ),
     );
@@ -1041,23 +1031,20 @@ class _EconomyScreenState extends State<EconomyScreen> {
     final maxY = maxValue <= 0 ? 100.0 : maxValue * 1.2;
 
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            context.l.ecoLastMonths,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
+          Text(context.l.ecoLastMonths, style: AppTextStyles.title),
           if (hasBudget) ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.xs),
             Text(
               context.l.ecoBudgetPerMonth(money(budget, decimals: 0)),
-              style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+              style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
             ),
           ],
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           SizedBox(
             height: 180,
             child: BarChart(
@@ -1119,14 +1106,14 @@ class _EconomyScreenState extends State<EconomyScreen> {
                         horizontalLines: [
                           HorizontalLine(
                             y: budget,
-                            color: AppColors.woodDark,
+                            color: AppColors.terracottaText,
                             strokeWidth: 2,
                             dashArray: [6, 4],
                             label: HorizontalLineLabel(
                               show: true,
                               alignment: Alignment.topRight,
                               style: TextStyle(
-                                color: AppColors.woodDark,
+                                color: AppColors.terracottaText,
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -1143,7 +1130,9 @@ class _EconomyScreenState extends State<EconomyScreen> {
                       barRods: [
                         BarChartRodData(
                           toY: months[i].total,
-                          color: AppColors.wood,
+                          color: i == months.length - 1
+                              ? AppColors.terracotta
+                              : AppColors.terracotta.withValues(alpha: 0.35),
                           width: 18,
                           borderRadius: const BorderRadius.vertical(
                             top: Radius.circular(6),
@@ -1164,19 +1153,16 @@ class _EconomyScreenState extends State<EconomyScreen> {
   /// mostrar una gráfica rota.
   Widget _spendChartEmpty() {
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            context.l.ecoLastMonths,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 8),
+          Text(context.l.ecoLastMonths, style: AppTextStyles.title),
+          const SizedBox(height: AppSpacing.sm),
           Text(
             context.l.ecoNoTrend,
-            style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+            style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
           ),
         ],
       ),
@@ -1195,19 +1181,19 @@ class _EconomyScreenState extends State<EconomyScreen> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
-        decoration: AppTheme.tactileDecoration(radius: 18),
+        decoration: AppTheme.cardDecoration(radius: 18),
         child: Row(
           children: [
             Container(
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: AppColors.cream,
-                borderRadius: BorderRadius.circular(16),
+                color: AppColors.iconTile,
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(Icons.receipt_long_outlined, color: AppColors.ink),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1216,19 +1202,21 @@ class _EconomyScreenState extends State<EconomyScreen> {
                     merchant?.isNotEmpty == true
                         ? merchant!
                         : context.l.ecoTicket,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: AppTextStyles.bodyStrong,
                   ),
                   if (date != null)
                     Text(
                       DateFormat.yMd().format(date),
-                      style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+                      style: AppTextStyles.labelMuted,
                     ),
                 ],
               ),
             ),
             Text(
               money(amount),
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              style: AppTextStyles.numeric(
+                AppTextStyles.title.copyWith(fontSize: 16),
+              ),
             ),
             IconButton(
               tooltip: context.l.delete,
@@ -1251,6 +1239,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
               'assets/images/vacio_ticket.png',
               width: 132,
               height: 132,
+              cacheWidth: 396,
               fit: BoxFit.contain,
             ),
           ),

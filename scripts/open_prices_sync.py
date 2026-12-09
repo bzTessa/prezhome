@@ -221,6 +221,9 @@ def _self_check() -> None:
     assert groups == {("cebolla", "kg"): [1.0, 2.0, 3.0]}
 
 
+MIN_ROWS = 5
+
+
 def main() -> None:
     _self_check()
     dry = "--dry-run" in sys.argv
@@ -228,8 +231,11 @@ def main() -> None:
     for r in sorted(rows, key=lambda r: (r["country_code"], r["keyword"])):
         print(f"{r['country_code']} {r['keyword']:<12} {r['median_price']:>6} "
               f"{r['currency']}/{r['unit']}  ({r['samples']} precios)")
-    if not rows:
-        sys.exit("Open Prices no devolvió precios válidos: no se toca la tabla.")
+    if len(rows) < MIN_ROWS:
+        sys.exit(
+            f"Open Prices devolvió muy pocos precios ({len(rows)} < {MIN_ROWS}): "
+            "no se toca la tabla."
+        )
     if not dry:
         upsert(rows)
         print(f"Guardados {len(rows)} precios de referencia.")

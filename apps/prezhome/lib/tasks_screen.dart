@@ -1057,259 +1057,338 @@ class _TasksScreenState extends State<TasksScreen> {
               : null,
         );
 
-        // Filas, una debajo de otra, como en el concepto.
-        Widget grid(List<HomeTask> tasks) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final (i, t) in tasks.indexed)
-              Padding(
-                key: ValueKey(t.id),
-                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                child: StaggeredEntrance(index: i, child: tile(t)),
-              ),
+        // Lista plana de constructores perezosos para renderizar con
+        // SliverList.builder sin instanciar toda la pantalla a la vez.
+        final entries = <Widget Function(BuildContext)>[
+          (_) => CasaSection(homeId: data.homeId!, showTiles: false),
+          if (!AppColors.warmLight) ...[
+            (_) => _TodayHero(
+              done: doneToday.length,
+              left: today.length,
+              overdue: overdue,
+            ),
+            (_) => const SizedBox(height: AppSpacing.lg),
           ],
-        );
+          (_) => SegmentedPill(
+            labels: [for (final v in views) context.l.tskView(v.name)],
+            selected: views.indexOf(view),
+            onChanged: (i) => setState(() => _view = views[i]),
+          ),
+        ];
 
-        final List<Widget> section = switch (view) {
-          _TaskView.pending => [
-            if (overdue >= 2) ...[
-              const SizedBox(height: AppSpacing.md),
-              _CatchUpCard(
-                count: overdue,
-                onTap: () => _catchUp(today.where(_isOverdue).toList()),
-              ),
-            ],
-            if (warm) ...[
-              if (showWho && data.weekDone.values.any((c) => c > 0)) ...[
-                const SizedBox(height: AppSpacing.lg),
-                _WeekSplit(
-                  members: data.members,
-                  counts: data.weekDone,
-                  currentUserId: data.currentUserId,
-                ),
-              ],
-              const SizedBox(height: AppSpacing.lg),
-              _TodayHeader(
-                done: doneToday.length,
-                total: doneToday.length + today.length,
-              ),
-              if (today.isEmpty)
-                _TareasCelebracion(
-                  visible: true,
-                  nothingToday: upcoming.isNotEmpty,
-                ),
-              for (final (i, t) in [
-                if (showWho)
-                  for (final g in groupByPerson(
-                    today,
-                    data.currentUserId,
-                    data.members,
-                  ))
-                    ...g.value
-                else
-                  ...today,
-              ].indexed)
-                StaggeredEntrance(
-                  key: ValueKey(t.id),
+        void addTaskRows(List<HomeTask> tasks, {bool flat = false}) {
+          for (final (i, t) in tasks.indexed) {
+            entries.add(
+              (_) => Padding(
+                key: ValueKey(t.id),
+                padding: EdgeInsets.only(bottom: flat ? 0 : AppSpacing.sm),
+                child: StaggeredEntrance(
                   index: i,
-                  child: tile(t, flat: true),
+                  child: tile(t, flat: flat),
                 ),
-              for (final t in doneToday)
-                if (!today.any((x) => x.id == t.id))
-                  _DoneRow(
-                    key: ValueKey('done-${t.id}'),
-                    task: t,
-                    avatar: showWho
-                        ? data.members[t.completedBy ?? t.assignedTo]
-                        : null,
-                    avatarId: t.completedBy ?? t.assignedTo,
-                    onTap: () => _showActions(t, data),
+              ),
+            );
+          }
+        }
+
+        switch (view) {
+          case _TaskView.pending:
+            if (overdue >= 2) {
+              entries.add(
+                (_) => Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.md),
+                  child: _CatchUpCard(
+                    count: overdue,
+                    onTap: () => _catchUp(today.where(_isOverdue).toList()),
                   ),
-            ] else ...[
-              const SizedBox(height: AppSpacing.lg),
-              if (today.isEmpty)
-                _TareasCelebracion(
-                  visible: true,
-                  nothingToday: upcoming.isNotEmpty,
-                )
-              else if (showWho)
+                ),
+              );
+            }
+            if (warm) {
+              if (showWho && data.weekDone.values.any((c) => c > 0)) {
+                entries.add(
+                  (_) => Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.lg),
+                    child: _WeekSplit(
+                      members: data.members,
+                      counts: data.weekDone,
+                      currentUserId: data.currentUserId,
+                    ),
+                  ),
+                );
+              }
+              entries.add(
+                (_) => Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.lg),
+                  child: _TodayHeader(
+                    done: doneToday.length,
+                    total: doneToday.length + today.length,
+                  ),
+                ),
+              );
+              if (today.isEmpty) {
+                entries.add(
+                  (_) => _TareasCelebracion(
+                    visible: true,
+                    nothingToday: upcoming.isNotEmpty,
+                  ),
+                );
+              }
+              final warmToday = showWho
+                  ? [
+                      for (final g in groupByPerson(
+                        today,
+                        data.currentUserId,
+                        data.members,
+                      ))
+                        ...g.value,
+                    ]
+                  : today;
+              addTaskRows(warmToday, flat: true);
+              for (final t in doneToday) {
+                if (!today.any((x) => x.id == t.id)) {
+                  entries.add(
+                    (_) => _DoneRow(
+                      key: ValueKey('done-${t.id}'),
+                      task: t,
+                      avatar: showWho
+                          ? data.members[t.completedBy ?? t.assignedTo]
+                          : null,
+                      avatarId: t.completedBy ?? t.assignedTo,
+                      onTap: () => _showActions(t, data),
+                    ),
+                  );
+                }
+              }
+            } else {
+              entries.add((_) => const SizedBox(height: AppSpacing.lg));
+              if (today.isEmpty) {
+                entries.add(
+                  (_) => _TareasCelebracion(
+                    visible: true,
+                    nothingToday: upcoming.isNotEmpty,
+                  ),
+                );
+              } else if (showWho) {
                 // Una sección por persona, empezando por ti: ya hace de
                 // filtro.
                 for (final (gi, g) in groupByPerson(
                   today,
                   data.currentUserId,
                   data.members,
-                ).indexed) ...[
-                  if (gi > 0) const SizedBox(height: AppSpacing.lg),
-                  _SectionTitle(
-                    g.key == null
-                        ? context.l.tskAnyone
-                        : g.key == data.currentUserId
-                        ? context.l.tskYourTurn
-                        : data.members[g.key]!,
-                    count: g.value.length,
-                    avatar: g.key == null ? null : data.members[g.key],
-                    avatarId: g.key,
+                ).indexed) {
+                  if (gi > 0) {
+                    entries.add((_) => const SizedBox(height: AppSpacing.lg));
+                  }
+                  entries.add(
+                    (ctx) => _SectionTitle(
+                      g.key == null
+                          ? ctx.l.tskAnyone
+                          : g.key == data.currentUserId
+                          ? ctx.l.tskYourTurn
+                          : data.members[g.key]!,
+                      count: g.value.length,
+                      avatar: g.key == null ? null : data.members[g.key],
+                      avatarId: g.key,
+                    ),
+                  );
+                  addTaskRows(g.value);
+                }
+              } else {
+                entries.add(
+                  (ctx) =>
+                      _SectionTitle(ctx.l.tskForToday, count: today.length),
+                );
+                addTaskRows(today);
+              }
+            }
+            if (rooms.isNotEmpty) {
+              entries.add(
+                (_) => Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.xl),
+                  child: RoomsSection(
+                    rooms: rooms,
+                    onOpen: _openRoom,
+                    onAddRoom: rooms.length < roomZones.length
+                        ? () => _addRoom(rooms)
+                        : null,
                   ),
-                  grid(g.value),
-                ]
-              else ...[
-                _SectionTitle(context.l.tskForToday, count: today.length),
-                grid(today),
-              ],
-            ],
-            if (rooms.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.xl),
-              RoomsSection(
-                rooms: rooms,
-                onOpen: _openRoom,
-                onAddRoom: rooms.length < roomZones.length
-                    ? () => _addRoom(rooms)
-                    : null,
-              ),
-            ],
-            if (upcoming.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.xl),
-              _SectionTitle(context.l.tskUpcoming, count: upcoming.length),
-              Container(
-                decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final (gi, g) in groupUpcomingByDay(
-                      upcoming,
-                    ).indexed) ...[
-                      if (gi > 0) Divider(height: 1, color: AppColors.line),
-                      _DayHeader(g.key),
-                      for (final t in g.value)
-                        _UpcomingRow(
+                ),
+              );
+            }
+            if (upcoming.isNotEmpty) {
+              entries.add(
+                (ctx) => Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.xl),
+                  child: _SectionTitle(
+                    ctx.l.tskUpcoming,
+                    count: upcoming.length,
+                  ),
+                ),
+              );
+              final upcomingGroups = groupUpcomingByDay(upcoming);
+              for (final (gi, g) in upcomingGroups.indexed) {
+                final isFirstGroup = gi == 0;
+                final isLastGroup = gi == upcomingGroups.length - 1;
+                entries.add(
+                  (_) => _buildUpcomingCardSlice(
+                    isFirst: isFirstGroup,
+                    isLast: false,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (gi > 0) Divider(height: 1, color: AppColors.line),
+                        _DayHeader(g.key),
+                      ],
+                    ),
+                  ),
+                );
+                for (final (ti, t) in g.value.indexed) {
+                  final isLastItem = ti == g.value.length - 1;
+                  entries.add(
+                    (_) => _buildUpcomingCardSlice(
+                      isFirst: false,
+                      isLast: isLastGroup && isLastItem,
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          bottom: isLastItem ? AppSpacing.xs : 0,
+                        ),
+                        child: _UpcomingRow(
                           task: t,
                           who: who(t),
                           onTap: () => _showActions(t, data),
                         ),
-                      const SizedBox(height: AppSpacing.xs),
-                    ],
+                      ),
+                    ),
+                  );
+                }
+              }
+            }
+            if (maint.isNotEmpty || maintSuggestions.isNotEmpty) {
+              entries.add(
+                (_) => Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.xl),
+                  child: _MaintenanceSection(
+                    tasks: maint,
+                    suggestions: maintSuggestions,
+                    onTapTask: (t) => _showActions(t, data),
+                    onAdd: (p) => _addMaintenance(p, data),
+                    onHide: _hideMaintSuggestions,
+                  ),
+                ),
+              );
+            }
+          case _TaskView.pool:
+            entries.add((_) => const SizedBox(height: AppSpacing.lg));
+            if (pool.isEmpty) {
+              entries.add((ctx) => _ViewEmpty(ctx.l.tskPoolEmpty));
+            } else {
+              entries.add(
+                (ctx) => Padding(
+                  padding: const EdgeInsets.only(
+                    left: AppSpacing.xs,
+                    bottom: AppSpacing.md,
+                  ),
+                  child: Text(
+                    ctx.l.tskSwipeToClaim,
+                    style: AppTextStyles.bodyMuted,
+                  ),
+                ),
+              );
+              addTaskRows(pool);
+            }
+          case _TaskView.done:
+            entries.add((_) => const SizedBox(height: AppSpacing.lg));
+            if (doneToday.isEmpty) {
+              entries.add((ctx) => _ViewEmpty(ctx.l.tskNothingDone));
+            } else {
+              entries.add(
+                (_) => Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: [
+                    for (final (i, t) in doneToday.indexed)
+                      StaggeredEntrance(
+                        index: i,
+                        child: _DoneChip(task: t),
+                      ),
                   ],
                 ),
-              ),
-            ],
-            if (maint.isNotEmpty || maintSuggestions.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.xl),
-              _MaintenanceSection(
-                tasks: maint,
-                suggestions: maintSuggestions,
-                onTapTask: (t) => _showActions(t, data),
-                onAdd: (p) => _addMaintenance(p, data),
-                onHide: _hideMaintSuggestions,
-              ),
-            ],
-          ],
-          _TaskView.pool => [
-            const SizedBox(height: AppSpacing.lg),
-            if (pool.isEmpty)
-              _ViewEmpty(context.l.tskPoolEmpty)
-            else ...[
-              Padding(
-                padding: const EdgeInsets.only(
-                  left: AppSpacing.xs,
-                  bottom: AppSpacing.md,
-                ),
-                child: Text(
-                  context.l.tskSwipeToClaim,
-                  style: AppTextStyles.bodyMuted,
-                ),
-              ),
-              grid(pool),
-            ],
-          ],
-          _TaskView.done => [
-            const SizedBox(height: AppSpacing.lg),
-            if (doneToday.isEmpty)
-              _ViewEmpty(context.l.tskNothingDone)
-            else
-              Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  for (final (i, t) in doneToday.indexed)
-                    StaggeredEntrance(
-                      index: i,
-                      child: _DoneChip(task: t),
-                    ),
-                ],
-              ),
-          ],
-        };
+              );
+            }
+        }
 
-        return ListView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            AppSpacing.sm,
-            AppSpacing.lg,
-            120,
+        entries.add(
+          (_) => Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.xl),
+            child: CasaSection(homeId: data.homeId!, showDue: false),
           ),
-          children: [
-            CasaSection(homeId: data.homeId!, showTiles: false),
-            // En el cálido, "Hoy · X de Y hechas" ya dice cómo va el día.
-            if (!AppColors.warmLight) ...[
-              _TodayHero(
-                done: doneToday.length,
-                left: today.length,
-                overdue: overdue,
-              ),
-              const SizedBox(height: AppSpacing.lg),
-            ],
-            SegmentedPill(
-              labels: [for (final v in views) context.l.tskView(v.name)],
-              selected: views.indexOf(view),
-              onChanged: (i) => setState(() => _view = views[i]),
-            ),
-            // Al cambiar de vista, la nueva entra con un fundido y un leve
-            // deslizamiento en lugar de aparecer de golpe.
-            AnimatedSwitcher(
-              duration: AppMotion.effectiveDuration(
-                AppMotion.base,
-                reduceMotion: AppMotion.reduceMotionOf(context),
-              ),
-              switchInCurve: AppMotion.easeOut,
-              switchOutCurve: AppMotion.easeOut,
-              layoutBuilder: (current, previous) => Stack(
-                alignment: Alignment.topCenter,
-                children: [...previous, ?current],
-              ),
-              transitionBuilder: (child, anim) => FadeTransition(
-                opacity: anim,
-                child: SlideTransition(
-                  position: Tween(
-                    begin: const Offset(0, 0.02),
-                    end: Offset.zero,
-                  ).animate(anim),
-                  child: child,
-                ),
-              ),
-              child: Column(
-                key: ValueKey(view),
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: section,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            CasaSection(homeId: data.homeId!, showDue: false),
-            // Marcador de puntos solo con el "Modo Puntos".
-            // Y solo si sois dos o más: con una persona no compara nada.
-            if (data.pointsEnabled && data.members.length > 1) ...[
-              const SizedBox(height: AppSpacing.xl),
-              _Scoreboard(
+        );
+        // Marcador de puntos solo con el "Modo Puntos".
+        // Y solo si sois dos o más: con una persona no compara nada.
+        if (data.pointsEnabled && data.members.length > 1) {
+          entries.add(
+            (_) => Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.xl),
+              child: _Scoreboard(
                 members: data.members,
                 scores: data.scores,
                 currentUserId: data.currentUserId,
                 onResetPoints: (userId) => _resetPoints(data, userId),
               ),
-            ],
+            ),
+          );
+        }
+
+        return CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.sm,
+                AppSpacing.lg,
+                120,
+              ),
+              sliver: SliverList.builder(
+                itemCount: entries.length,
+                itemBuilder: (ctx, index) => entries[index](ctx),
+              ),
+            ),
           ],
         );
       },
+    );
+  }
+
+  Widget _buildUpcomingCardSlice({
+    required bool isFirst,
+    required bool isLast,
+    required Widget child,
+  }) {
+    final r = isFirst && isLast
+        ? BorderRadius.circular(AppRadius.lg)
+        : isFirst
+        ? const BorderRadius.vertical(top: Radius.circular(AppRadius.lg))
+        : isLast
+        ? const BorderRadius.vertical(bottom: Radius.circular(AppRadius.lg))
+        : BorderRadius.zero;
+    final innerR = isFirst && isLast
+        ? BorderRadius.circular(AppRadius.lg - 1)
+        : isFirst
+        ? const BorderRadius.vertical(top: Radius.circular(AppRadius.lg - 1))
+        : isLast
+        ? const BorderRadius.vertical(bottom: Radius.circular(AppRadius.lg - 1))
+        : BorderRadius.zero;
+    return DecoratedBox(
+      decoration: BoxDecoration(color: AppColors.cardEdge, borderRadius: r),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(1, isFirst ? 1 : 0, 1, isLast ? 1 : 0),
+        child: ClipRRect(
+          borderRadius: innerR,
+          child: ColoredBox(color: AppColors.paper, child: child),
+        ),
+      ),
     );
   }
 
@@ -1367,7 +1446,7 @@ class _TareasCelebracion extends StatelessWidget {
         child: visible
             ? Container(
                 padding: AppSpacing.cardPadding,
-                decoration: AppTheme.tactileDecoration(
+                decoration: AppTheme.surfaceDecoration(
                   radius: AppRadius.lg,
                   color: AppColors.sageBg,
                 ),
@@ -1377,6 +1456,7 @@ class _TareasCelebracion extends StatelessWidget {
                       'assets/images/fin_tareas.png',
                       width: 84,
                       height: 84,
+                      cacheWidth: 252,
                       fit: BoxFit.contain,
                     ),
                     const SizedBox(width: AppSpacing.md),
@@ -1462,7 +1542,7 @@ class _Scoreboard extends StatelessWidget {
 
     return Container(
       padding: AppSpacing.cardPadding,
-      decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1540,7 +1620,9 @@ class _Scoreboard extends StatelessWidget {
                                 value: v,
                                 minHeight: 8,
                                 backgroundColor: AppColors.line,
-                                color: i == 0 ? AppColors.gold : AppColors.wood,
+                                color: i == 0
+                                    ? AppColors.gold
+                                    : AppColors.terracotta,
                               ),
                             ),
                           ),
@@ -1961,7 +2043,7 @@ class _TaskTile extends StatelessWidget {
                     color: AppColors.cream,
                     border: Border(bottom: BorderSide(color: AppColors.line)),
                   )
-                : AppTheme.tactileDecoration(radius: AppRadius.md),
+                : AppTheme.cardDecoration(radius: AppRadius.md),
             child: Row(
               children: [
                 Semantics(
@@ -1981,7 +2063,7 @@ class _TaskTile extends StatelessWidget {
                         border: Border.all(
                           color: completing
                               ? AppColors.done
-                              : AppColors.woodDark.withValues(alpha: 0.55),
+                              : AppColors.terracotta.withValues(alpha: 0.55),
                           width: 1.8,
                         ),
                       ),
@@ -2186,7 +2268,7 @@ class _WeekSplit extends StatelessWidget {
     final balanced = total < 3 || most <= total / people.length * 1.5;
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -2423,7 +2505,7 @@ class _MaintenanceSection extends StatelessWidget {
             )
         else if (tasks.isNotEmpty)
           Container(
-            decoration: AppTheme.tactileDecoration(radius: AppRadius.lg),
+            decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
             clipBehavior: Clip.antiAlias,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2523,12 +2605,12 @@ class _MaintCard extends StatelessWidget {
       pressedScale: 0.98,
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
-        decoration: BoxDecoration(
+        decoration: AppTheme.surfaceDecoration(
+          radius: AppRadius.lg,
           color: Color.alphaBlend(
-            AppColors.wood.withValues(alpha: 0.32),
-            AppColors.cream,
+            AppColors.terracottaBg.withValues(alpha: 0.55),
+            AppColors.card,
           ),
-          borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         child: Row(
           children: [
@@ -3259,11 +3341,14 @@ class _WeekdayDot extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: selected ? AppColors.wood : AppColors.card,
+            color: selected ? AppColors.terracotta : AppColors.card,
+            border: selected ? null : Border.all(color: AppColors.cardEdge),
           ),
           child: Text(
             label,
-            style: AppTextStyles.bodyStrong.copyWith(color: AppColors.ink),
+            style: AppTextStyles.bodyStrong.copyWith(
+              color: selected ? AppColors.onTerracotta : AppColors.ink,
+            ),
           ),
         ),
       ),

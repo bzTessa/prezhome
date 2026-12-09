@@ -14,6 +14,7 @@ enum FirstStep { plan, list, pantry, invite }
 class FirstStepsState {
   const FirstStepsState({
     this.withInvite = false,
+    this.withPlan = true,
     this.done = const {},
     this.hints = const {},
     this.off = false,
@@ -21,6 +22,9 @@ class FirstStepsState {
 
   /// Solo si en casa hay alguien más que pueda tener cuenta.
   final bool withInvite;
+
+  /// Solo si el usuario quiere planificar comidas.
+  final bool withPlan;
   final Set<FirstStep> done;
 
   /// Pestañas cuya pista de una frase ya salió.
@@ -30,7 +34,7 @@ class FirstStepsState {
   final bool off;
 
   List<FirstStep> get steps => [
-    FirstStep.plan,
+    if (withPlan) FirstStep.plan,
     FirstStep.list,
     FirstStep.pantry,
     if (withInvite) FirstStep.invite,
@@ -50,6 +54,7 @@ class FirstStepsState {
     bool? off,
   }) => FirstStepsState(
     withInvite: withInvite,
+    withPlan: withPlan,
     done: done ?? this.done,
     hints: hints ?? this.hints,
     off: off ?? this.off,
@@ -57,6 +62,7 @@ class FirstStepsState {
 
   String encode() => jsonEncode({
     'invite': withInvite,
+    'plan': withPlan,
     'done': [for (final s in done) s.name],
     'hints': hints.toList(),
     'off': off,
@@ -68,6 +74,7 @@ class FirstStepsState {
       final m = jsonDecode(raw) as Map;
       return FirstStepsState(
         withInvite: m['invite'] == true,
+        withPlan: m['plan'] != false,
         done: {
           for (final s in (m['done'] as List? ?? const []))
             for (final f in FirstStep.values)
@@ -99,8 +106,8 @@ class FirstSteps {
   }
 
   /// La empieza el cuestionario al aplicarse en una casa nueva.
-  static Future<void> start({required bool withInvite}) =>
-      _save(FirstStepsState(withInvite: withInvite));
+  static Future<void> start({required bool withInvite, bool withPlan = true}) =>
+      _save(FirstStepsState(withInvite: withInvite, withPlan: withPlan));
 
   static Future<void> mark(FirstStep step) async {
     final s = state.value;

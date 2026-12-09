@@ -641,30 +641,31 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
             final data = snapshot.data!;
 
             return ListView(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.md,
+                AppSpacing.lg,
+                widget.embedded ? 48 : 96,
+              ),
               children: [
                 _dayNavigator(),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.md),
                 _summaryCard(data),
                 _askedCard(),
                 if (data.last7Days.any((d) => d.calories > 0)) ...[
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.lg),
                   _caloriesChartCard(data),
                 ],
-                if (data.entries.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  _macrosCard(data),
-                ],
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.lg),
                 if (data.entries.isEmpty)
                   _empty()
                 else
                   ..._buildGroups(data.entries),
                 if (data.prefs.trackCalories) ...[
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.lg),
                   _askSwitch(data.prefs),
                 ],
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.lg),
                 WeightCard(onSaved: _reload),
               ],
             );
@@ -675,9 +676,11 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
   }
 
   Widget _dayNavigator() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: AppTheme.cardDecoration(radius: 20),
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs,
+        vertical: AppSpacing.xs,
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -686,10 +689,7 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
             icon: const Icon(Icons.chevron_left),
             onPressed: () => _changeDay(-1),
           ),
-          Text(
-            _dayLabel(),
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
+          Text(_dayLabel(), style: AppTextStyles.title),
           IconButton(
             tooltip: context.l.next,
             icon: const Icon(Icons.chevron_right),
@@ -744,7 +744,7 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
     final over = hasTarget && total > target;
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(AppSpacing.xl),
       decoration: AppTheme.cardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -754,10 +754,7 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
               Expanded(
                 child: Text(
                   context.l.diaDayCalories,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: AppTextStyles.title,
                 ),
               ),
               if (widget.embedded) _addMealPill(),
@@ -779,10 +776,7 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
                     if (hasTarget)
                       Text(
                         context.l.diaOfTarget(target),
-                        style: TextStyle(
-                          color: AppColors.inkMuted,
-                          fontSize: 15,
-                        ),
+                        style: AppTextStyles.bodyMuted.copyWith(fontSize: 15),
                       ),
                   ],
                 ),
@@ -828,7 +822,7 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
                 color: over ? AppColors.expired : AppColors.terracotta,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
             Text(
               over
                   ? context.l.homeKcalOver((total - target).round())
@@ -839,12 +833,9 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
               ),
             ),
           ] else ...[
-            const SizedBox(height: 8),
-            Text(
-              context.l.diaNoTarget,
-              style: TextStyle(color: AppColors.inkMuted),
-            ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
+            Text(context.l.diaNoTarget, style: AppTextStyles.bodyMuted),
+            const SizedBox(height: AppSpacing.sm),
             Align(
               alignment: Alignment.centerLeft,
               child: OutlinedButton.icon(
@@ -858,15 +849,17 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
                 },
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.ink,
-                  side: BorderSide(color: AppColors.wood, width: 1.5),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                  side: BorderSide(color: AppColors.cardEdge),
+                  shape: const StadiumBorder(),
                 ),
                 icon: const Icon(Icons.person_outline),
                 label: Text(context.l.diaCompleteProfile),
               ),
             ),
+          ],
+          if (data.entries.isNotEmpty) ...[
+            Divider(height: 24, color: AppColors.line),
+            _macrosSection(data),
           ],
         ],
       ),
@@ -883,15 +876,15 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
       final group = entries.where((e) => e.mealType == type).toList();
       if (group.isEmpty) continue;
       widgets.add(_groupHeader(context.l.mealType(type)));
-      widgets.addAll(group.map(_entryCard));
-      widgets.add(const SizedBox(height: 8));
+      widgets.add(_entryGroupCard(group));
+      widgets.add(const SizedBox(height: AppSpacing.md));
     }
 
     final others = entries.where((e) => e.mealType == null).toList();
     if (others.isNotEmpty) {
       widgets.add(_groupHeader(context.l.diaOthers));
-      widgets.addAll(others.map(_entryCard));
-      widgets.add(const SizedBox(height: 8));
+      widgets.add(_entryGroupCard(others));
+      widgets.add(const SizedBox(height: AppSpacing.md));
     }
 
     return widgets;
@@ -899,12 +892,12 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
 
   Widget _groupHeader(String label) {
     return Padding(
-      padding: const EdgeInsets.only(top: 4, bottom: 8),
+      padding: const EdgeInsets.only(top: AppSpacing.xs, bottom: AppSpacing.sm),
       child: Text(
         label.toUpperCase(),
-        style: TextStyle(
-          fontSize: 12,
-          letterSpacing: 1,
+        style: AppTextStyles.label.copyWith(
+          fontSize: 11.5,
+          letterSpacing: 0.9,
           fontWeight: FontWeight.w700,
           color: AppColors.inkMuted,
         ),
@@ -912,24 +905,37 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
     );
   }
 
-  Widget _entryCard(FoodLogEntry e) {
+  Widget _entryGroupCard(List<FoodLogEntry> items) {
+    return Container(
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0) Divider(height: 1, indent: 68, color: AppColors.line),
+            _entryRow(items[i]),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _entryRow(FoodLogEntry e) {
     final macros = <String>[];
     if (e.protein != null) macros.add('P ${e.protein!.round()} g');
     if (e.carbs != null) macros.add('C ${e.carbs!.round()} g');
     if (e.fat != null) macros.add('G ${e.fat!.round()} g');
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(14),
-      decoration: AppTheme.cardDecoration(radius: 18),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: Row(
         children: [
           Container(
-            width: 44,
-            height: 44,
+            width: 42,
+            height: 42,
             decoration: BoxDecoration(
-              color: AppColors.cream,
-              borderRadius: BorderRadius.circular(16),
+              color: AppColors.iconTile,
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
               e.source == 'receta'
@@ -938,23 +944,23 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
               color: AppColors.ink,
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   e.name.isNotEmpty ? e.name : context.l.diaMeal,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  style: AppTextStyles.bodyStrong,
                 ),
                 Text(
                   '${(e.calories ?? 0).round()} kcal',
-                  style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+                  style: AppTextStyles.numeric(AppTextStyles.labelMuted),
                 ),
                 if (macros.isNotEmpty)
                   Text(
                     macros.join('  ·  '),
-                    style: TextStyle(color: AppColors.inkMuted, fontSize: 12),
+                    style: AppTextStyles.labelMuted.copyWith(fontSize: 12),
                   ),
               ],
             ),
@@ -992,23 +998,20 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
     final maxY = maxValue <= 0 ? 100.0 : maxValue * 1.2;
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(AppSpacing.xl),
       decoration: AppTheme.cardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            context.l.diaLast7,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
+          Text(context.l.diaLast7, style: AppTextStyles.title),
           if (hasTarget) ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.xs),
             Text(
               context.l.diaTargetPerDay(target),
-              style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
+              style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
             ),
           ],
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           SizedBox(
             height: 180,
             child: BarChart(
@@ -1115,93 +1118,78 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
   /// Tarjeta con el reparto de macros (proteína/carbos/grasa) del día visible.
   /// Si no hay macros registrados, muestra un mensaje amable en vez de una
   /// tarta vacía.
-  Widget _macrosCard(_DiaryData data) {
+  Widget _macrosSection(_DiaryData data) {
     final protein = data.dayProtein;
     final carbs = data.dayCarbs;
     final fat = data.dayFat;
     final total = protein + carbs + fat;
 
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: AppTheme.cardDecoration(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            context.l.diaTodaySplit,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 12),
-          if (total <= 0)
-            Text(
-              context.l.diaNoMacros,
-              style: TextStyle(color: AppColors.inkMuted),
-            )
-          else
-            Row(
-              children: [
-                SizedBox(
-                  height: 120,
-                  width: 120,
-                  child: PieChart(
-                    PieChartData(
-                      sectionsSpace: 3,
-                      centerSpaceRadius: 30,
-                      sections: [
-                        PieChartSectionData(
-                          value: protein,
-                          color: AppColors.terracotta,
-                          radius: 26,
-                          showTitle: false,
-                        ),
-                        PieChartSectionData(
-                          value: carbs,
-                          color: AppColors.gold,
-                          radius: 26,
-                          showTitle: false,
-                        ),
-                        PieChartSectionData(
-                          value: fat,
-                          color: AppColors.sage,
-                          radius: 26,
-                          showTitle: false,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 20),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _macroLegend(
-                        AppColors.terracotta,
-                        context.l.diaProtein,
-                        protein,
-                        total,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(context.l.diaTodaySplit, style: AppTextStyles.titleSmall),
+        const SizedBox(height: AppSpacing.md),
+        if (total <= 0)
+          Text(context.l.diaNoMacros, style: AppTextStyles.bodyMuted)
+        else
+          Row(
+            children: [
+              SizedBox(
+                height: 104,
+                width: 104,
+                child: PieChart(
+                  PieChartData(
+                    sectionsSpace: 3,
+                    centerSpaceRadius: 24,
+                    sections: [
+                      PieChartSectionData(
+                        value: protein,
+                        color: AppColors.terracotta,
+                        radius: 22,
+                        showTitle: false,
                       ),
-                      const SizedBox(height: 8),
-                      _macroLegend(
-                        AppColors.gold,
-                        context.l.diaCarbs,
-                        carbs,
-                        total,
+                      PieChartSectionData(
+                        value: carbs,
+                        color: AppColors.gold,
+                        radius: 22,
+                        showTitle: false,
                       ),
-                      const SizedBox(height: 8),
-                      _macroLegend(
-                        AppColors.sage,
-                        context.l.diaFat,
-                        fat,
-                        total,
+                      PieChartSectionData(
+                        value: fat,
+                        color: AppColors.sage,
+                        radius: 22,
+                        showTitle: false,
                       ),
                     ],
                   ),
                 ),
-              ],
-            ),
-        ],
-      ),
+              ),
+              const SizedBox(width: AppSpacing.xl),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _macroLegend(
+                      AppColors.terracotta,
+                      context.l.diaProtein,
+                      protein,
+                      total,
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    _macroLegend(
+                      AppColors.gold,
+                      context.l.diaCarbs,
+                      carbs,
+                      total,
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    _macroLegend(AppColors.sage, context.l.diaFat, fat, total),
+                  ],
+                ),
+              ),
+            ],
+          ),
+      ],
     );
   }
 
@@ -1349,6 +1337,7 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
               'assets/images/vacio_diario.png',
               width: 148,
               height: 148,
+              cacheWidth: 444,
               fit: BoxFit.contain,
             ),
           ),

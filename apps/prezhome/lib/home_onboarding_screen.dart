@@ -6,11 +6,14 @@ import 'main_shell.dart';
 import 'models/onboarding_answers.dart';
 import 'onboarding/onboarding_flow.dart';
 import 'onboarding/onboarding_widgets.dart';
+import 'services/app_tour.dart';
+import 'services/first_steps.dart';
 import 'services/home_country.dart';
 import 'services/home_invites.dart';
 import 'services/offline_provider.dart';
 import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
+import 'theme/soft_input_border.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/miau_character.dart';
 import 'l10n/l10n.dart';
@@ -73,6 +76,9 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
 
     await _runHomeAction(() async {
       await HomeInvites(_client).join(normalizeInviteCode(code));
+      if (FirstSteps.state.value == null && !(await AppTour.seen())) {
+        await FirstSteps.start(withInvite: false);
+      }
     });
   }
 
@@ -152,7 +158,11 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
                   Text(
                     context.l.homeLastStep,
                     textAlign: TextAlign.center,
-                    style: AppTextStyles.display,
+                    style: AppFonts.serif(
+                      fontSize: 32,
+                      letterSpacing: -0.4,
+                      color: AppColors.ink,
+                    ),
                   ),
                   const SizedBox(height: 10),
                   Text(
@@ -186,7 +196,7 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.ink,
+                                color: AppColors.terracottaText,
                               ),
                             ),
                           )
@@ -203,6 +213,29 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
                                 decoration: InputDecoration(
                                   labelText: context.l.homeInviteCode,
                                   hintText: 'ABCD-EFGH',
+                                  filled: true,
+                                  fillColor: AppColors.card,
+                                  enabledBorder: SoftInputBorder(
+                                    borderRadius: AppRadius.mdRadius,
+                                    borderSide: BorderSide(
+                                      color: AppColors.cardEdge,
+                                      width: 1,
+                                    ),
+                                  ),
+                                  focusedBorder: SoftInputBorder(
+                                    borderRadius: AppRadius.mdRadius,
+                                    borderSide: BorderSide(
+                                      color: AppColors.terracotta,
+                                      width: 1.8,
+                                    ),
+                                  ),
+                                  border: SoftInputBorder(
+                                    borderRadius: AppRadius.mdRadius,
+                                    borderSide: BorderSide(
+                                      color: AppColors.cardEdge,
+                                      width: 1,
+                                    ),
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 12),

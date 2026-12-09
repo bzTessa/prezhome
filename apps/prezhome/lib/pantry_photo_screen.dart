@@ -199,6 +199,7 @@ class _PantryPhotoScreenState extends State<PantryPhotoScreen> {
                   KitchenZone.byFilterKey(z)!.assetPath,
                   width: 36,
                   height: 36,
+                  cacheWidth: 108,
                 ),
                 title: Text(_zoneLabel(ctx, z)),
                 trailing: z == r.zone ? const Icon(Icons.check_rounded) : null,
@@ -316,6 +317,7 @@ class _PantryPhotoScreenState extends State<PantryPhotoScreen> {
       'assets/images/zona_nevera.png',
       width: size,
       height: size,
+      cacheWidth: (size * 3).round(),
       fit: BoxFit.contain,
     ),
   );

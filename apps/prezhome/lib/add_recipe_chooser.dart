@@ -45,6 +45,7 @@ class AddRecipeChooser extends StatelessWidget {
                     'assets/images/vacio_recetas.png',
                     width: 52,
                     height: 52,
+                    cacheWidth: 156,
                     fit: BoxFit.contain,
                   ),
                 ),

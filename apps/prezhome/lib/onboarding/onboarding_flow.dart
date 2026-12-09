@@ -105,8 +105,13 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     }
     if (!mounted) return;
     if (widget.onDone != null) return widget.onDone!();
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => LoginScreen(startInSignUp: signUp)),
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => LoginScreen(
+          startInSignUp: signUp,
+          onboardingProfileKind: signUp ? _a.profile.kind : null,
+        ),
+      ),
     );
   }
 
@@ -451,10 +456,9 @@ class _IntroPageState extends State<_IntroPage> {
                         ),
                         Text(
                           'PrezHome',
-                          style: TextStyle(
-                            fontSize: 42,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: -1,
+                          style: AppFonts.serif(
+                            fontSize: 40,
+                            letterSpacing: -0.6,
                             color: AppColors.ink,
                           ),
                         ),
@@ -520,6 +524,51 @@ class _IntroPageState extends State<_IntroPage> {
                               ],
                             ),
                           ],
+                        ),
+                        const SizedBox(height: 14),
+                        AnimatedSwitcher(
+                          duration: AppMotion.effectiveDuration(
+                            AppMotion.fast,
+                            reduceMotion: reduced,
+                          ),
+                          child: Container(
+                            key: ValueKey(current.id),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: current.bg,
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(
+                                color: current.accent.withValues(alpha: 0.25),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 8,
+                                  height: 8,
+                                  decoration: BoxDecoration(
+                                    color: current.accent,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Flexible(
+                                  child: Text(
+                                    context.l.goalHint(current.id),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTextStyles.label.copyWith(
+                                      color: AppColors.ink,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                         const Spacer(flex: 2),
                         const SizedBox(height: 16),
@@ -597,6 +646,7 @@ class _IntroFeatureTile extends StatelessWidget {
               Image.asset(
                 image,
                 height: 44,
+                cacheHeight: 132,
                 fit: BoxFit.contain,
                 errorBuilder: (_, _, _) =>
                     Icon(fallbackIcon, size: 32, color: accent),
@@ -851,10 +901,14 @@ class _ResultPage extends StatelessWidget {
   final String continueLabel;
   final VoidCallback onContinue;
 
+  static String _loadLevel(int load) =>
+      load >= 7 ? 'high' : (load >= 4 ? 'medium' : 'low');
+
   @override
   Widget build(BuildContext context) {
     final profile = answers.profile;
     final rows = summaryRows(context, answers);
+    final reduced = AppMotion.reduceMotionOf(context);
 
     // Con letra grande del sistema no cabe en pantalla: se desplaza en vez de
     // desbordarse, y los Spacer siguen centrando cuando sí cabe.
@@ -862,101 +916,256 @@ class _ResultPage extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) => SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight - 28),
-            child: IntrinsicHeight(
-              child: Column(
-                children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: IconButton(
-                      onPressed: onBack,
-                      icon: const Icon(Icons.arrow_back_rounded),
-                      tooltip: context.l.back,
-                    ),
-                  ),
-                  const Spacer(),
-                  const MiauCharacter(
-                    mood: MiauMood.celebrating,
-                    size: 108,
-                    interactive: true,
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.woodDark.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      context.l.onbProfileBadge,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.woodDark,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: 520,
+                minHeight: (constraints.maxHeight - 28).clamp(0.0, 2000.0),
+              ),
+              child: IntrinsicHeight(
+                child: Column(
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: IconButton(
+                        onPressed: onBack,
+                        icon: const Icon(Icons.arrow_back_rounded),
+                        tooltip: context.l.back,
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    context.l.onbProfileName(profile.kind),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 38,
-                      letterSpacing: -0.6,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.ink,
+                    const Spacer(),
+                    const MiauCharacter(
+                      mood: MiauMood.celebrating,
+                      size: 108,
+                      interactive: true,
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  Container(
-                    padding: const EdgeInsets.all(18),
-                    decoration: AppTheme.surfaceDecoration(
-                      radius: AppRadius.lg,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          context.l.onbProfileDescription(profile.kind),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 15.5,
-                            height: 1.45,
-                            color: AppColors.ink,
-                          ),
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.terracottaBg,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        context.l.onbProfileBadge,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.terracottaText,
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      context.l.onbSummaryTitle,
-                      style: AppTextStyles.headline,
+                    const SizedBox(height: 12),
+                    Text(
+                      context.l.onbProfileName(profile.kind),
+                      textAlign: TextAlign.center,
+                      style: AppFonts.serif(
+                        fontSize: 36,
+                        letterSpacing: -0.5,
+                        color: AppColors.ink,
+                      ),
                     ),
-                  ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      context.l.onbSummaryEditHint,
-                      style: AppTextStyles.bodyMuted,
+                    const SizedBox(height: 16),
+                    Builder(
+                      builder: (context) {
+                        final reductionPct = profile.loadToday > 0
+                            ? ((profile.loadToday - profile.loadWithApp) /
+                                      profile.loadToday *
+                                      100)
+                                  .round()
+                                  .clamp(15, 75)
+                            : 50;
+                        return Container(
+                          padding: const EdgeInsets.all(18),
+                          decoration: AppTheme.surfaceDecoration(
+                            radius: AppRadius.lg,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                context.l.onbProfileDescription(profile.kind),
+                                textAlign: TextAlign.center,
+                                style: AppTextStyles.body,
+                              ),
+                              Divider(height: 24, color: AppColors.line),
+                              Center(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 6,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.sageBg,
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(
+                                      color: AppColors.sage.withValues(
+                                        alpha: 0.25,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.trending_down_rounded,
+                                        size: 18,
+                                        color: AppColors.sage,
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        '-$reductionPct%',
+                                        style: AppTextStyles.numeric(
+                                          AppTextStyles.title.copyWith(
+                                            color: AppColors.sage,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              _LoadBar(
+                                label: context.l.onbLoadToday,
+                                badge: context.l.onbLoad(
+                                  _loadLevel(profile.loadToday),
+                                ),
+                                ratio: (profile.loadToday / 10).clamp(
+                                  0.15,
+                                  1.0,
+                                ),
+                                color: AppColors.terracotta,
+                                badgeBg: AppColors.terracottaBg,
+                                badgeFg: AppColors.terracottaText,
+                                reducedMotion: reduced,
+                              ),
+                              const SizedBox(height: 12),
+                              _LoadBar(
+                                label: context.l.onbLoadWithApp,
+                                badge: context.l.onbLoad(
+                                  _loadLevel(profile.loadWithApp),
+                                ),
+                                ratio: (profile.loadWithApp / 10).clamp(
+                                  0.15,
+                                  1.0,
+                                ),
+                                color: AppColors.sage,
+                                badgeBg: AppColors.sageBg,
+                                badgeFg: AppColors.sage,
+                                reducedMotion: reduced,
+                              ),
+                            ],
+                          ),
+                        );
+                      },
                     ),
-                  ),
-                  const SizedBox(height: 10),
-                  SummaryList(rows: rows, onTap: onEdit),
-                  const Spacer(flex: 2),
-                  const SizedBox(height: 16),
-                  OnboardingButton(label: continueLabel, onPressed: onContinue),
-                ],
+                    const SizedBox(height: 20),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        context.l.onbSummaryTitle,
+                        style: AppTextStyles.headline,
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        context.l.onbSummaryEditHint,
+                        style: AppTextStyles.bodyMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    SummaryList(rows: rows, onTap: onEdit),
+                    const Spacer(flex: 2),
+                    const SizedBox(height: 16),
+                    OnboardingButton(
+                      label: continueLabel,
+                      onPressed: onContinue,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _LoadBar extends StatelessWidget {
+  const _LoadBar({
+    required this.label,
+    required this.badge,
+    required this.ratio,
+    required this.color,
+    required this.badgeBg,
+    required this.badgeFg,
+    required this.reducedMotion,
+  });
+
+  final String label;
+  final String badge;
+  final double ratio;
+  final Color color;
+  final Color badgeBg;
+  final Color badgeFg;
+  final bool reducedMotion;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(child: Text(label, style: AppTextStyles.label)),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+              decoration: BoxDecoration(
+                color: badgeBg,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                badge,
+                style: AppTextStyles.label.copyWith(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: badgeFg,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Container(
+          height: 10,
+          decoration: BoxDecoration(
+            color: AppColors.iconTile,
+            borderRadius: BorderRadius.circular(999),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: reducedMotion ? ratio : 0.0, end: ratio),
+            duration: reducedMotion ? Duration.zero : AppMotion.slow,
+            curve: Curves.easeOutCubic,
+            builder: (_, value, _) => FractionallySizedBox(
+              alignment: Alignment.centerLeft,
+              widthFactor: value.clamp(0.0, 1.0),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

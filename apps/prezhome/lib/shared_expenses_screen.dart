@@ -147,12 +147,14 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(title: Text(context.l.sxTitle)),
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: 'fab-shared-expenses',
-        onPressed: _loading ? null : _add,
-        icon: const Icon(Icons.add_rounded),
-        label: Text(context.l.sxAdd),
-      ),
+      floatingActionButton: _loading || _expenses.isEmpty
+          ? null
+          : FloatingActionButton.extended(
+              heroTag: 'fab-shared-expenses',
+              onPressed: _add,
+              icon: const Icon(Icons.add_rounded),
+              label: Text(context.l.sxAdd),
+            ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
@@ -167,6 +169,9 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
                       image: 'assets/images/gas_saldado.png',
                       title: context.l.sxEven,
                       message: context.l.sxEmpty,
+                      actionLabel: context.l.sxAdd,
+                      actionIcon: Icons.add_rounded,
+                      onAction: _add,
                     )
                   else ...[
                     _summary(transfers, total),
@@ -175,10 +180,10 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
                       padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
                       child: Text(
                         context.l.sxPending.toUpperCase(),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.8,
+                        style: AppTextStyles.label.copyWith(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.9,
                           color: AppColors.inkMuted,
                         ),
                       ),
@@ -241,6 +246,7 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
                       : 'assets/images/gas_reparto.png',
                   width: 72,
                   height: 72,
+                  cacheWidth: 216,
                   fit: BoxFit.contain,
                 ),
               ),
@@ -273,6 +279,11 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
             const SizedBox(height: 14),
             FilledButton.icon(
               onPressed: _settle,
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.terracotta,
+                foregroundColor: AppColors.onTerracotta,
+                shape: const StadiumBorder(),
+              ),
               icon: const Icon(Icons.handshake_outlined),
               label: Text(context.l.sxSettle),
             ),

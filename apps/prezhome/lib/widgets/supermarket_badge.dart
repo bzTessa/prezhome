@@ -40,6 +40,7 @@ class SupermarketBadge extends StatelessWidget {
               url,
               width: size,
               height: size,
+              cacheWidth: (size * 3).round(),
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) => _initials(),
             ),
@@ -51,7 +52,13 @@ class SupermarketBadge extends StatelessWidget {
     if (logo != null) {
       return ClipRRect(
         borderRadius: BorderRadius.circular(size * 0.24),
-        child: Image.asset(logo, width: size, height: size, fit: BoxFit.cover),
+        child: Image.asset(
+          logo,
+          width: size,
+          height: size,
+          cacheWidth: (size * 3).round(),
+          fit: BoxFit.cover,
+        ),
       );
     }
     return _initials();

@@ -307,6 +307,7 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
                         'assets/images/ilust_foto_plato.png',
                         width: 128,
                         height: 128,
+                        cacheWidth: 384,
                         fit: BoxFit.contain,
                       ),
                     ),
@@ -351,6 +352,7 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
                   child: CatGlow(
                     child: Image.asset(
                       'assets/images/ilust_foto_plato.png',
+                      cacheWidth: 360,
                       fit: BoxFit.contain,
                     ),
                   ),

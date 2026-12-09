@@ -8,7 +8,9 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   `apps/prezhome` (si no está, descargar el stable de
   `storage.googleapis.com/flutter_infra_release` en `/opt/flutter-sdk`). Tras `flutter analyze`/`test`/`pub get`, deshacer cambios
   en `analysis_options.yaml` (`git checkout analysis_options.yaml`).
-- Antes de push: `dart format .`, `flutter analyze`, `flutter test`.
+- Antes de push: `dart format .`, `flutter analyze`, `flutter test`,
+  `deno test supabase/functions` y `python3 -m py_compile scripts/*.py`
+  (el CI ejecuta todo esto en `ci.yml`, además de `_self_check()` en `scripts/`).
   `apps/prezhome/docs/architecture/dependency-map.md` es generado y NO se
   versiona (está en `.gitignore`); el CI lo genera y lo sube como artefacto.
 - Entrega por PR a `main` desde `claude/life-management-apps-ffjpwf`. Al

@@ -170,7 +170,11 @@ class WarmMealHero extends StatelessWidget {
                             foregroundColor: const Color(0xFF241C15),
                             minimumSize: const Size(0, 48),
                           ),
-                          child: Text(actionLabel, maxLines: 1),
+                          child: Text(
+                            actionLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ),
                       if (onNotCooking != null) ...[

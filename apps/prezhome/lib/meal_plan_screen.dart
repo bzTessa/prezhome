@@ -2793,6 +2793,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                       'assets/images/ilust_plan_semana.png',
                       width: 76,
                       height: 76,
+                      cacheWidth: 228,
                       fit: BoxFit.contain,
                     ),
                   ),

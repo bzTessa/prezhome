@@ -343,15 +343,16 @@ class MainShellState extends State<MainShell> {
           body: l.tourEnCasaBody,
         ),
       ),
-      (
-        tab: TabId.tareas,
-        sub: 0,
-        stop: TourStop(
-          image: 'assets/images/reparto_semana.png',
-          title: l.tourTareasTitle,
-          body: l.tourTareasBody,
+      if (_tabs.any((t) => t.id == TabId.tareas))
+        (
+          tab: TabId.tareas,
+          sub: 0,
+          stop: TourStop(
+            image: 'assets/images/reparto_semana.png',
+            title: l.tourTareasTitle,
+            body: l.tourTareasBody,
+          ),
         ),
-      ),
       (
         tab: TabId.inicio,
         sub: 0,
@@ -512,16 +513,6 @@ class MainShellState extends State<MainShell> {
     if (i >= 0) return i;
     final home = _tabs.indexWhere((t) => t.id == TabId.inicio);
     return home >= 0 ? home : 0;
-  }
-
-  /// Deslizar rápido a la izquierda: siguiente pestaña; a la derecha: la
-  /// anterior.
-  void _onSwipeTabs(DragEndDetails d) {
-    final v = d.primaryVelocity ?? 0;
-    if (v.abs() < 500) return;
-    final next = _index + (v < 0 ? 1 : -1);
-    if (next < 0 || next >= _tabs.length) return;
-    _onDestinationSelected(next);
   }
 
   /// Pasa a la pestaña de al lado (+1 / -1). Lo usa Comida cuando se desliza
@@ -760,33 +751,27 @@ class MainShellState extends State<MainShell> {
               child: MediaQuery.removePadding(
                 context: context,
                 removeTop: showTop,
-                // Deslizar a los lados cambia de pestaña. Lo que ya se desliza
-                // por dentro (filas, pestañas de Comida) tiene preferencia.
-                child: GestureDetector(
-                  behavior: HitTestBehavior.translucent,
-                  onHorizontalDragEnd: wide ? null : _onSwipeTabs,
-                  child: IndexedStack(
-                    index: _index,
-                    children: [
-                      for (var i = 0; i < _tabs.length; i++)
-                        // Cada pestaña se construye la primera vez que se abre
-                        // (no todas a la vez al arrancar) y, ya abierta, se
-                        // conserva viva; las ocultas no animan (TickerMode).
-                        TickerMode(
-                          enabled: i == _index,
-                          child: _opened.contains(_tabs[i].id)
-                              ? FadeInOnActivate(
-                                  active: i == _index,
-                                  child: SectionScope.wrap(
-                                    context,
-                                    section: sectionOfTab(_tabs[i].id),
-                                    child: _tabs[i].page,
-                                  ),
-                                )
-                              : const SizedBox.shrink(),
-                        ),
-                    ],
-                  ),
+                child: IndexedStack(
+                  index: _index,
+                  children: [
+                    for (var i = 0; i < _tabs.length; i++)
+                      // Cada pestaña se construye la primera vez que se abre
+                      // (no todas a la vez al arrancar) y, ya abierta, se
+                      // conserva viva; las ocultas no animan (TickerMode).
+                      TickerMode(
+                        enabled: i == _index,
+                        child: _opened.contains(_tabs[i].id)
+                            ? FadeInOnActivate(
+                                active: i == _index,
+                                child: SectionScope.wrap(
+                                  context,
+                                  section: sectionOfTab(_tabs[i].id),
+                                  child: _tabs[i].page,
+                                ),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                  ],
                 ),
               ),
             ),

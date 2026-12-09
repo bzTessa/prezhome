@@ -116,8 +116,10 @@ class _ProScreenState extends State<ProScreen> {
                         children: [
                           Text(
                             context.l.proHeadline,
-                            style: AppTextStyles.headline.copyWith(
-                              fontSize: 23,
+                            style: AppFonts.serif(
+                              fontSize: 26,
+                              letterSpacing: -0.3,
+                              color: AppColors.ink,
                             ),
                           ),
                           const SizedBox(height: 6),
@@ -145,27 +147,22 @@ class _ProScreenState extends State<ProScreen> {
                 MonthWinsCard(wins: wins),
               ],
               const SizedBox(height: 24),
-              Text(
-                context.l.proMoreUses,
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 17,
-                  color: AppColors.ink,
-                ),
-              ),
+              Text(context.l.proMoreUses, style: AppTextStyles.title),
               const SizedBox(height: 10),
               Container(
                 padding: const EdgeInsets.all(16),
-                decoration: AppTheme.tactileDecoration(),
+                decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
                 child: Column(
                   children: [
                     _row('', context.l.proFree, 'Pro', header: true),
-                    for (final r in pro)
+                    for (final r in pro) ...[
+                      Divider(height: 1, color: AppColors.line),
                       _row(
                         context.l.planFeature(r.feature),
                         '${free[r.feature] ?? 0}',
                         '${r.limit}',
                       ),
+                    ],
                   ],
                 ),
               ),
@@ -240,14 +237,18 @@ class _ProScreenState extends State<ProScreen> {
           Expanded(child: Text(label, style: style)),
           SizedBox(
             width: 56,
-            child: Text(free, textAlign: TextAlign.end, style: style),
+            child: Text(
+              free,
+              textAlign: TextAlign.end,
+              style: header ? style : AppTextStyles.numeric(style),
+            ),
           ),
           SizedBox(
             width: 56,
             child: Text(
               pro,
               textAlign: TextAlign.end,
-              style: style.copyWith(
+              style: (header ? style : AppTextStyles.numeric(style)).copyWith(
                 color: header ? null : AppColors.terracotta,
                 fontWeight: FontWeight.w800,
               ),

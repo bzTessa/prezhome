@@ -49,7 +49,12 @@ class EmptyState extends StatelessWidget {
             if (image != null)
               _Floating(
                 child: CatGlow(
-                  child: Image.asset(image!, width: 160, height: 160),
+                  child: Image.asset(
+                    image!,
+                    width: 160,
+                    height: 160,
+                    cacheWidth: 480,
+                  ),
                 ),
               )
             else
