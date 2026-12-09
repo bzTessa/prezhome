@@ -14769,23 +14769,11 @@ abstract class AppLocalizations {
   /// **'Comedor'**
   String get kidSchoolTitle;
 
-  /// No description provided for @kidCanteenHint.
-  ///
-  /// In es, this message translates to:
-  /// **'Los días marcados come en el cole y no cuenta en el plan.'**
-  String get kidCanteenHint;
-
   /// No description provided for @kidHolidaysUntil.
   ///
   /// In es, this message translates to:
   /// **'De vacaciones hasta el {date}'**
   String kidHolidaysUntil(String date);
-
-  /// No description provided for @kidHolidaysSet.
-  ///
-  /// In es, this message translates to:
-  /// **'Está de vacaciones'**
-  String get kidHolidaysSet;
 
   /// No description provided for @kidHolidaysHint.
   ///
@@ -14804,12 +14792,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Almuerzo para el cole'**
   String get kidSnackTitle;
-
-  /// No description provided for @kidSnackOn.
-  ///
-  /// In es, this message translates to:
-  /// **'Se lleva almuerzo'**
-  String get kidSnackOn;
 
   /// No description provided for @kidSnackDays.
   ///
@@ -15032,6 +15014,66 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Bocadillos congelados'**
   String get kidFrozenSheetTitle;
+
+  /// No description provided for @kidWeekTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Su semana'**
+  String get kidWeekTitle;
+
+  /// No description provided for @kidWeekHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca un día para cambiarlo'**
+  String get kidWeekHint;
+
+  /// No description provided for @kidAtHome.
+  ///
+  /// In es, this message translates to:
+  /// **'En casa'**
+  String get kidAtHome;
+
+  /// No description provided for @kidSnackShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Almuerzo'**
+  String get kidSnackShort;
+
+  /// No description provided for @kidSnackNone.
+  ///
+  /// In es, this message translates to:
+  /// **'No se lleva almuerzo'**
+  String get kidSnackNone;
+
+  /// No description provided for @kidTapToSet.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para elegir'**
+  String get kidTapToSet;
+
+  /// No description provided for @kidSnackStop.
+  ///
+  /// In es, this message translates to:
+  /// **'No se lleva nada'**
+  String get kidSnackStop;
+
+  /// No description provided for @kidHolidaysTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Vacaciones'**
+  String get kidHolidaysTitle;
+
+  /// No description provided for @kidSchoolOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay cole'**
+  String get kidSchoolOn;
+
+  /// No description provided for @kidHolidaysTap.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca si está de vacaciones'**
+  String get kidHolidaysTap;
 }
 
 class _AppLocalizationsDelegate

@@ -5802,7 +5802,6 @@
     }
   },
   "kidSchoolTitle": "Comedor",
-  "kidCanteenHint": "Los días marcados come en el cole y no cuenta en el plan.",
   "kidHolidaysUntil": "De vacaciones hasta el {date}",
   "@kidHolidaysUntil": {
     "placeholders": {
@@ -5811,11 +5810,9 @@
       }
     }
   },
-  "kidHolidaysSet": "Está de vacaciones",
   "kidHolidaysHint": "Sin comedor, almuerzo ni extraescolares hasta ese día.",
   "kidHolidaysEnd": "Ya hay cole",
   "kidSnackTitle": "Almuerzo para el cole",
-  "kidSnackOn": "Se lleva almuerzo",
   "kidSnackDays": "Qué días",
   "kidSnackWhat": "Qué se lleva",
   "kidSnackFillings": "Relleno",
@@ -5972,5 +5969,15 @@
       }
     }
   },
-  "kidFrozenSheetTitle": "Bocadillos congelados"
+  "kidFrozenSheetTitle": "Bocadillos congelados",
+  "kidWeekTitle": "Su semana",
+  "kidWeekHint": "Toca un día para cambiarlo",
+  "kidAtHome": "En casa",
+  "kidSnackShort": "Almuerzo",
+  "kidSnackNone": "No se lleva almuerzo",
+  "kidTapToSet": "Toca para elegir",
+  "kidSnackStop": "No se lleva nada",
+  "kidHolidaysTitle": "Vacaciones",
+  "kidSchoolOn": "Hay cole",
+  "kidHolidaysTap": "Toca si está de vacaciones"
 }
