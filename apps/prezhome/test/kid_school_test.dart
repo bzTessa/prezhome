@@ -161,4 +161,27 @@ void main() {
     ];
     expect(SchoolSandwiches.count(items), 8);
   });
+
+  test('almuerzo y relleno propios: se guardan y van a la compra', () {
+    const k = KidSchool(
+      snackDays: {1},
+      snack: {'bocadillo', 'Tortitas de arroz'},
+      fillings: ['Lomo'],
+    );
+    final back = KidSchool.fromJson(k.toJson());
+    expect(back.snack, contains('Tortitas de arroz'));
+    expect(back.fillings, ['Lomo']);
+    final needs = {
+      for (final n in schoolSnackNeeds(
+        [back],
+        monday,
+        monday.add(const Duration(days: 1)),
+      ))
+        n.key: n,
+    };
+    expect(needs['Tortitas de arroz']!.unit, 'unidad');
+    expect(needs['Lomo']!.qty, 30);
+    expect(needs['Lomo']!.unit, 'g');
+    expect(isCustomSnack('fruta'), isFalse);
+  });
 }

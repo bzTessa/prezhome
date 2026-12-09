@@ -150,9 +150,7 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
             image: 'assets/images/cat_comida.png',
             title: l.kidSchoolTitle,
           ),
-          const SizedBox(height: 12),
-          Text(l.kidCanteen, style: AppTextStyles.titleSmall),
-          const SizedBox(height: 8),
+          const SizedBox(height: 14),
           WeekdayPills(
             selected: s.canteenDays,
             onChanged: (d) => _save(s.copyWith(canteenDays: d)),
@@ -267,9 +265,12 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final item in kSnackItems)
+                for (final item in [
+                  ...kSnackItems,
+                  ...s.snack.where(isCustomSnack),
+                ])
                   KidChip(
-                    label: l.kidSnackItem(item),
+                    label: snackName(l, item),
                     selected: s.snack.contains(item),
                     onTap: () {
                       final next = {...s.snack};
@@ -283,6 +284,18 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
                       _save(s.copyWith(snack: next));
                     },
                   ),
+                KidChip(
+                  label: l.kidOther,
+                  selected: false,
+                  icon: Icons.add_rounded,
+                  onTap: () async {
+                    final text = await _askText(l.kidOtherSnack);
+                    if (text == null) return;
+                    await _save(
+                      _school.copyWith(snack: {..._school.snack, text}),
+                    );
+                  },
+                ),
               ],
             ),
             if (bread) ...[
@@ -293,9 +306,12 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  for (final f in kSnackFillings)
+                  for (final f in [
+                    ...kSnackFillings,
+                    ...s.fillings.where(isCustomSnack),
+                  ])
                     KidChip(
-                      label: l.kidFilling(f),
+                      label: fillingName(l, f),
                       selected: s.fillings.contains(f),
                       onTap: () {
                         final next = [...s.fillings];
@@ -303,69 +319,63 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
                         _save(s.copyWith(fillings: next));
                       },
                     ),
+                  KidChip(
+                    label: l.kidOther,
+                    selected: false,
+                    icon: Icons.add_rounded,
+                    onTap: () async {
+                      final text = await _askText(l.kidOtherFilling);
+                      if (text == null) return;
+                      if (_school.fillings.contains(text)) return;
+                      await _save(
+                        _school.copyWith(fillings: [..._school.fillings, text]),
+                      );
+                    },
+                  ),
                 ],
               ),
             ],
-            const SizedBox(height: 8),
-            Text(
-              l.kidSnackHint,
-              style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
-            ),
-            if (bread) ...[const SizedBox(height: 14), _frozenBox()],
+            if (bread) ...[const SizedBox(height: 16), _frozenBox()],
           ],
         ],
       ),
     );
   }
 
-  /// Cuántos bocadillos quedan en el congelador.
+  /// Cuántos bocadillos quedan en el congelador: una fila, como las de
+  /// Mi congelador.
   Widget _frozenBox() {
     final l = context.l;
     final n = SchoolSandwiches.count(_items);
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      padding: const EdgeInsets.fromLTRB(10, 8, 6, 8),
       decoration: BoxDecoration(
         color: AppColors.frostBg,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.md),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Row(
-            children: [
-              SizedBox.square(
-                dimension: 44,
-                child: ExcludeSemantics(
-                  child: Image.asset(
-                    'assets/images/cat_congelador.png',
-                    cacheWidth: 132,
-                  ),
-                ),
+          SizedBox.square(
+            dimension: 40,
+            child: ExcludeSemantics(
+              child: Image.asset(
+                'assets/images/cat_congelador.png',
+                cacheWidth: 120,
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l.kidFrozenTitle,
-                      style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
-                    ),
-                    Text(
-                      l.kidFrozenCount(n),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+            ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              l.kidFrozenCount(n),
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: AppColors.ink,
+              ),
+            ),
+          ),
           TextButton.icon(
-            style: TextButton.styleFrom(padding: EdgeInsets.zero),
             onPressed: _addFrozen,
             icon: const Icon(Icons.add_rounded, size: 20),
             label: Text(l.kidFrozenAdd),
@@ -373,6 +383,17 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
         ],
       ),
     );
+  }
+
+  /// Pide un texto propio (almuerzo o relleno). Null si se cancela.
+  Future<String?> _askText(String title) async {
+    final text = await showDialog<String>(
+      context: context,
+      builder: (_) => _TextDialog(title: title),
+    );
+    final t = text?.trim() ?? '';
+    if (t.isEmpty) return null;
+    return t.length > 40 ? t.substring(0, 40) : t;
   }
 
   Future<void> _addFrozen() async {
@@ -392,7 +413,9 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
     try {
       await SchoolSandwiches.add(
         homeId: widget.homeId,
-        name: l.kidSandwichItem(filling),
+        name: isCustomSnack(filling)
+            ? l.kidSandwichCustom(filling.toLowerCase())
+            : l.kidSandwichItem(filling),
         n: n,
         existing: _items,
       );
@@ -429,27 +452,8 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
               style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
             ),
           ],
-          for (final (i, a) in list.indexed)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(
-                a.name,
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-              subtitle: Text(
-                [
-                  activityDaysLabel(context, a.days),
-                  ?a.time,
-                  if (a.bring != null) l.kidActivityBringLine(a.bring!),
-                ].join(' · '),
-              ),
-              onTap: () => _editActivity(i),
-              trailing: IconButton(
-                tooltip: l.delete,
-                icon: Icon(Icons.close_rounded, color: AppColors.inkMuted),
-                onPressed: () => _deleteActivity(i),
-              ),
-            ),
+          const SizedBox(height: 6),
+          for (final (i, a) in list.indexed) _activityRow(i, a),
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
@@ -459,6 +463,85 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  /// Una extraescolar: la hora en su ficha, qué y qué días, y lo que hay
+  /// que llevar. Tocarla la abre para cambiarla o quitarla.
+  Widget _activityRow(int i, KidActivity a) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      onTap: () => _editActivity(i),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          children: [
+            Container(
+              width: 58,
+              height: 48,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColors.iconTile,
+                borderRadius: BorderRadius.circular(AppRadius.sm),
+              ),
+              child: a.time == null
+                  ? Icon(Icons.schedule_rounded, color: AppColors.inkMuted)
+                  : Text(
+                      a.time!,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.ink,
+                      ),
+                    ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    a.name,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.ink,
+                    ),
+                  ),
+                  Text(
+                    activityDaysLabel(context, a.days),
+                    style: TextStyle(fontSize: 13.5, color: AppColors.inkMuted),
+                  ),
+                  if (a.bring != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.backpack_outlined,
+                            size: 15,
+                            color: AppColors.woodDark,
+                          ),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              a.bring!,
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                color: AppColors.ink,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right_rounded, color: AppColors.inkMuted),
+          ],
+        ),
       ),
     );
   }
@@ -474,6 +557,11 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
           _ActivitySheet(initial: index == null ? null : list[index]),
     );
     if (res == null) return;
+    // Nombre vacío = «Quitar» desde la hoja.
+    if (res.name.isEmpty) {
+      if (index != null) await _deleteActivity(index);
+      return;
+    }
     if (index == null) {
       list.add(res);
     } else {
@@ -511,14 +599,64 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
 String kidSnackLabel(AppLocalizations l, KidSchool s, DateTime day) {
   final f = s.fillingOn(day);
   final parts = [
-    for (final item in kSnackItems)
+    for (final item in [...kSnackItems, ...s.snack.where(isCustomSnack)])
       if (s.snack.contains(item))
         (item == 'bocadillo' || item == 'sandwich') && f != null
-            ? l.kidSnackWith(l.kidSnackItem(item), l.kidFilling(f))
-            : l.kidSnackItem(item),
+            ? l.kidSnackWith(snackName(l, item), fillingName(l, f))
+            : snackName(l, item),
   ];
   final text = parts.join(', ').toLowerCase();
   return text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);
+}
+
+/// Nombre de lo que se lleva: el de la lista o lo que escribió.
+String snackName(AppLocalizations l, String key) =>
+    kSnackItems.contains(key) ? l.kidSnackItem(key) : key;
+
+/// Nombre de un relleno: el de la lista o lo que escribió.
+String fillingName(AppLocalizations l, String key) =>
+    kSnackFillings.contains(key) ? l.kidFilling(key) : key;
+
+/// Diálogo con su propio campo de texto (el controlador vive con él).
+class _TextDialog extends StatefulWidget {
+  const _TextDialog({required this.title});
+
+  final String title;
+
+  @override
+  State<_TextDialog> createState() => _TextDialogState();
+}
+
+class _TextDialogState extends State<_TextDialog> {
+  final _text = TextEditingController();
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(widget.title),
+    content: TextField(
+      controller: _text,
+      autofocus: true,
+      maxLength: 40,
+      textCapitalization: TextCapitalization.sentences,
+      onSubmitted: (v) => Navigator.pop(context, v),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: Text(context.l.cancel),
+      ),
+      TextButton(
+        onPressed: () => Navigator.pop(context, _text.text),
+        child: Text(context.l.add),
+      ),
+    ],
+  );
 }
 
 /// «lun, mié».
@@ -551,7 +689,7 @@ class _FrozenSheetState extends State<_FrozenSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l.kidFrozenAdd, style: AppTextStyles.sheetTitle),
+            Text(l.kidFrozenSheetTitle, style: AppTextStyles.sheetTitle),
             const SizedBox(height: 6),
             Text(
               l.kidFrozenHow,
@@ -590,7 +728,7 @@ class _FrozenSheetState extends State<_FrozenSheet> {
               children: [
                 for (final f in widget.fillings)
                   KidChip(
-                    label: l.kidFilling(f),
+                    label: fillingName(l, f),
                     selected: f == _filling,
                     onTap: () => setState(() => _filling = f),
                   ),
@@ -748,6 +886,17 @@ class _ActivitySheetState extends State<_ActivitySheet> {
                   child: Text(l.save),
                 ),
               ),
+              if (widget.initial != null)
+                Center(
+                  child: TextButton(
+                    onPressed: () =>
+                        Navigator.pop(context, const KidActivity(name: '')),
+                    child: Text(
+                      l.delete,
+                      style: TextStyle(color: AppColors.expired),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
@@ -798,14 +947,18 @@ class WeekdayPills extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: on ? AppColors.sage : AppColors.cream,
-            border: Border.all(color: on ? AppColors.sage : AppColors.cardEdge),
+            color: on ? AppColors.ink : Colors.transparent,
+            border: Border.all(
+              color: on
+                  ? AppColors.ink
+                  : AppColors.stroke.withValues(alpha: 0.45),
+            ),
           ),
           child: Text(
             DateFormat.EEEEE(locale).format(day).toUpperCase(),
             style: TextStyle(
               fontWeight: FontWeight.w700,
-              color: on ? AppColors.card : AppColors.ink,
+              color: on ? AppColors.cream : AppColors.ink,
             ),
           ),
         ),
@@ -814,53 +967,33 @@ class WeekdayPills extends StatelessWidget {
   }
 }
 
-/// Pastilla tocable: crema con borde; marcada, en salvia con su tic.
+/// Chip de elegir con el estilo de la app (tinta al marcarlo).
 class KidChip extends StatelessWidget {
   const KidChip({
     super.key,
     required this.label,
     required this.selected,
     required this.onTap,
+    this.icon,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
 
+  /// Icono delante (p. ej. + en «Otro…»).
+  final IconData? icon;
+
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
+  Widget build(BuildContext context) => FilterChip(
+    // Sin el difuminado del chip: en web cortaba la letra por abajo.
+    label: Text(label, overflow: TextOverflow.visible),
     selected: selected,
-    child: Material(
-      color: selected ? AppColors.sageBg : AppColors.cream,
-      shape: StadiumBorder(
-        side: BorderSide(color: selected ? AppColors.sage : AppColors.cardEdge),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (selected) ...[
-                Icon(Icons.check_rounded, size: 16, color: AppColors.sage),
-                const SizedBox(width: 4),
-              ],
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: selected ? AppColors.sage : AppColors.ink,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
+    avatar: icon == null ? null : Icon(icon, size: 18, color: AppColors.ink),
+    onSelected: (_) {
+      HapticFeedback.selectionClick();
+      onTap();
+    },
   );
 }
 

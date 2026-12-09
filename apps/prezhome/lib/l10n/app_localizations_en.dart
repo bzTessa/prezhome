@@ -10106,14 +10106,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get kidSchoolTitle => 'School';
-
-  @override
-  String get kidCanteen => 'Has school lunch';
+  String get kidSchoolTitle => 'School lunch';
 
   @override
   String get kidCanteenHint =>
-      'On those days their lunch doesn\'t count in the plan or the shopping.';
+      'On the marked days they eat at school and don\'t count in the plan.';
 
   @override
   String kidHolidaysUntil(String date) {
@@ -10143,28 +10140,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kidSnackWhat => 'What they take';
 
   @override
-  String get kidSnackFillings => 'Filling, taking turns';
-
-  @override
-  String get kidSnackHint => 'Goes on the list when you make it from the plan.';
-
-  @override
-  String get kidFrozenTitle => 'In the freezer';
+  String get kidSnackFillings => 'Filling';
 
   @override
   String kidFrozenCount(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n sandwiches',
-      one: '1 sandwich',
-      zero: 'No sandwiches',
+      other: '$n frozen sandwiches',
+      one: '1 frozen sandwich',
+      zero: 'No frozen sandwiches',
     );
     return '$_temp0';
   }
 
   @override
-  String get kidFrozenAdd => 'Add frozen sandwiches';
+  String get kidFrozenAdd => 'Add';
 
   @override
   String get kidFrozenHow =>
@@ -10289,4 +10280,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String kidSnackWith(String item, String filling) {
     return '$item with $filling';
   }
+
+  @override
+  String get kidOther => 'Other…';
+
+  @override
+  String get kidOtherSnack => 'What else do they take?';
+
+  @override
+  String get kidOtherFilling => 'Other filling';
+
+  @override
+  String kidSandwichCustom(String filling) {
+    return '$filling sandwiches';
+  }
+
+  @override
+  String get kidFrozenSheetTitle => 'Frozen sandwiches';
 }

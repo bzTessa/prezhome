@@ -497,7 +497,7 @@ class PlanShoppingService {
       for (final n in schoolSnackNeeds(schools, start, to, frozen: frozen)) {
         ingredients.add(
           Ingredient(
-            name: appL10n.kidSnackProduct(n.key),
+            name: isCustomSnack(n.key) ? n.key : appL10n.kidSnackProduct(n.key),
             quantity: n.qty,
             unit: n.unit,
           ),

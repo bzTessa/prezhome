@@ -14766,19 +14766,13 @@ abstract class AppLocalizations {
   /// No description provided for @kidSchoolTitle.
   ///
   /// In es, this message translates to:
-  /// **'El cole'**
+  /// **'Comedor'**
   String get kidSchoolTitle;
-
-  /// No description provided for @kidCanteen.
-  ///
-  /// In es, this message translates to:
-  /// **'Come en el comedor'**
-  String get kidCanteen;
 
   /// No description provided for @kidCanteenHint.
   ///
   /// In es, this message translates to:
-  /// **'Esos días su comida no cuenta en el plan ni en la compra.'**
+  /// **'Los días marcados come en el cole y no cuenta en el plan.'**
   String get kidCanteenHint;
 
   /// No description provided for @kidHolidaysUntil.
@@ -14832,31 +14826,19 @@ abstract class AppLocalizations {
   /// No description provided for @kidSnackFillings.
   ///
   /// In es, this message translates to:
-  /// **'Relleno, se van turnando'**
+  /// **'Relleno'**
   String get kidSnackFillings;
-
-  /// No description provided for @kidSnackHint.
-  ///
-  /// In es, this message translates to:
-  /// **'Entra en la lista cuando la haces desde el plan.'**
-  String get kidSnackHint;
-
-  /// No description provided for @kidFrozenTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'En el congelador'**
-  String get kidFrozenTitle;
 
   /// No description provided for @kidFrozenCount.
   ///
   /// In es, this message translates to:
-  /// **'{n, plural, =0{No hay bocadillos} =1{1 bocadillo} other{{n} bocadillos}}'**
+  /// **'{n, plural, =0{Ningún bocadillo congelado} =1{1 bocadillo congelado} other{{n} bocadillos congelados}}'**
   String kidFrozenCount(int n);
 
   /// No description provided for @kidFrozenAdd.
   ///
   /// In es, this message translates to:
-  /// **'Apuntar bocadillos congelados'**
+  /// **'Apuntar'**
   String get kidFrozenAdd;
 
   /// No description provided for @kidFrozenHow.
@@ -14892,7 +14874,7 @@ abstract class AppLocalizations {
   /// No description provided for @kidActivitiesEmpty.
   ///
   /// In es, this message translates to:
-  /// **'Salen en Hoy el día que toca, con lo que hay que llevar.'**
+  /// **'Salen en Hoy el día que toca.'**
   String get kidActivitiesEmpty;
 
   /// No description provided for @kidActivityAdd.
@@ -15020,6 +15002,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{item} de {filling}'**
   String kidSnackWith(String item, String filling);
+
+  /// No description provided for @kidOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro…'**
+  String get kidOther;
+
+  /// No description provided for @kidOtherSnack.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué más se lleva?'**
+  String get kidOtherSnack;
+
+  /// No description provided for @kidOtherFilling.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro relleno'**
+  String get kidOtherFilling;
+
+  /// No description provided for @kidSandwichCustom.
+  ///
+  /// In es, this message translates to:
+  /// **'Bocadillos de {filling}'**
+  String kidSandwichCustom(String filling);
+
+  /// No description provided for @kidFrozenSheetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Bocadillos congelados'**
+  String get kidFrozenSheetTitle;
 }
 
 class _AppLocalizationsDelegate
