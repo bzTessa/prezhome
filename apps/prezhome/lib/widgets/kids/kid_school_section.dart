@@ -388,7 +388,9 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
         if (s.snack.contains(item)) snackName(l, item),
     ].join(', ');
     final fillings = bread
-        ? [for (final f in s.fillings) fillingName(l, f)].join(', ').toLowerCase()
+        ? [
+            for (final f in s.fillings) fillingName(l, f),
+          ].join(', ').toLowerCase()
         : '';
     final n = SchoolSandwiches.count(_items);
     return [
