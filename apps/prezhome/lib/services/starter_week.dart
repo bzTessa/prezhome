@@ -43,6 +43,17 @@ class StarterWeek {
           'meal_types': s.mealTypes,
           'meal_type': s.mealTypes.first,
           'freezable': s.freezable,
+          if (starterNutrition[s.title] case (
+            final k,
+            final p,
+            final c,
+            final f,
+          )) ...{
+            'calories_per_serving': k,
+            'protein_grams': p,
+            'carbs_grams': c,
+            'fat_grams': f,
+          },
         },
     ]).select();
     final recipes = [for (final m in inserted) Recipe.fromMap(m)];
