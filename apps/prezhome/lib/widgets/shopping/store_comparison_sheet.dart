@@ -1277,7 +1277,7 @@ class _StoreCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     for (final (n, line) in lines.indexed) ...[
-                      if (n > 0 && !storeCompareCompactRows)
+                      if (n > 0)
                         Divider(
                           height: 1,
                           thickness: 1,
@@ -1294,12 +1294,11 @@ class _StoreCard extends StatelessWidget {
                       ),
                     ],
                     for (final i in missing) ...[
-                      if (!storeCompareCompactRows)
-                        Divider(
-                          height: 1,
-                          thickness: 1,
-                          color: AppColors.cardEdge.withValues(alpha: 0.6),
-                        ),
+                      Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: AppColors.cardEdge.withValues(alpha: 0.6),
+                      ),
                       _MissingRow(name: itemNames[i]),
                     ],
                     if (onPick != null && !isMain) ...[
@@ -1325,10 +1324,6 @@ class _StoreCard extends StatelessWidget {
     );
   }
 }
-
-/// Filas en formato ticket (una línea, foto pequeña) en vez de foto + detalle.
-/// Opción B de la propuesta; la A es la de por defecto.
-bool storeCompareCompactRows = false;
 
 class _Pill extends StatelessWidget {
   const _Pill({required this.text, required this.fg, required this.bg});
@@ -1400,7 +1395,6 @@ class _LineRow extends StatelessWidget {
     final perPack = line.packs > 1 && p.price != null
         ? '${line.packs} × ${money(p.price!)}'
         : null;
-    final compact = storeCompareCompactRows;
 
     final priceStyle = AppTextStyles.numeric(
       AppTextStyles.bodyStrong,
@@ -1418,43 +1412,6 @@ class _LineRow extends StatelessWidget {
             fg: badgePositive ? AppColors.sage : AppColors.inkMuted,
             bg: badgePositive ? AppColors.sageBg : AppColors.iconTile,
           );
-
-    if (compact) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 5),
-        child: Row(
-          children: [
-            FoodImage(
-              name: query,
-              imageUrl: p.imageUrl,
-              size: 30,
-              radius: 8,
-              fit: BoxFit.contain,
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            if (line.packs > 1) ...[
-              Text(
-                '${line.packs}×',
-                style: AppTextStyles.bodyStrong.copyWith(
-                  color: SectionColors.of(AppSection.compra).text,
-                ),
-              ),
-              const SizedBox(width: 4),
-            ],
-            Expanded(
-              child: Text(
-                _capitalized(query),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.body,
-              ),
-            ),
-            if (badge != null) ...[badge, const SizedBox(width: 6)],
-            Text(money(cost), style: priceStyle),
-          ],
-        ),
-      );
-    }
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
@@ -1515,10 +1472,9 @@ class _MissingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final compact = storeCompareCompactRows;
-    final size = compact ? 30.0 : 48.0;
+    const size = 48.0;
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: compact ? 5 : 10),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
           Container(
@@ -1526,22 +1482,23 @@ class _MissingRow extends StatelessWidget {
             height: size,
             decoration: BoxDecoration(
               color: AppColors.iconTile,
-              borderRadius: BorderRadius.circular(compact ? 8 : 12),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
               Icons.remove_shopping_cart_outlined,
-              size: compact ? 16 : 22,
+              size: 22,
               color: AppColors.inkMuted,
             ),
           ),
-          SizedBox(width: compact ? AppSpacing.sm : AppSpacing.md),
+          const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Text(
               _capitalized(name),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: (compact ? AppTextStyles.body : AppTextStyles.bodyStrong)
-                  .copyWith(color: AppColors.inkMuted),
+              style: AppTextStyles.bodyStrong.copyWith(
+                color: AppColors.inkMuted,
+              ),
             ),
           ),
           Text(
