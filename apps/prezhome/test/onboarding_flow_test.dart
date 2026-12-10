@@ -89,6 +89,11 @@ void main() {
       tester.widget<MiauCharacter>(find.byType(MiauCharacter)).mood,
       MiauMood.celebrating,
     );
+    // Cambiar una línea del resumen vuelve al resumen al continuar.
+    await _tapText(tester, '2 personas');
+    expect(find.text('¿Quién vive en casa?'), findsOneWidget);
+    await _tapText(tester, 'Continuar');
+    expect(find.text('Tu perfil de hogar'), findsOneWidget);
     expect(find.text('Crear mi cuenta'), findsOneWidget);
     await _tapText(tester, 'Crear mi cuenta');
     expect(find.text('La familia'), findsOneWidget);
