@@ -2515,5 +2515,6 @@
   "kidSnackStop": "Nothing to take",
   "kidHolidaysTitle": "Holidays",
   "kidSchoolOn": "School is on",
-  "kidHolidaysTap": "Tap if they are on holiday"
+  "kidHolidaysTap": "Tap if they are on holiday",
+  "shopCartCount": "{count} in the cart"
 }

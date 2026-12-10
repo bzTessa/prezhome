@@ -10364,4 +10364,9 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get kidHolidaysTap => 'Toca si és de vacances';
+
+  @override
+  String shopCartCount(int count) {
+    return '$count al carro';
+  }
 }

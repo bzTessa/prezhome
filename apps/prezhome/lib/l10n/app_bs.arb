@@ -2498,5 +2498,6 @@
   "kidSnackStop": "Ne nosi ništa",
   "kidHolidaysTitle": "Raspust",
   "kidSchoolOn": "Ima škole",
-  "kidHolidaysTap": "Dodirni ako je na raspustu"
+  "kidHolidaysTap": "Dodirni ako je na raspustu",
+  "shopCartCount": "{count} u korpi"
 }
