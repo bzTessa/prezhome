@@ -5990,6 +5990,14 @@
   "kidHolidaysTitle": "Vacaciones",
   "kidSchoolOn": "Hay cole",
   "kidHolidaysTap": "Toca si está de vacaciones",
+  "shopCartCount": "{count} en el carro",
+  "@shopCartCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "savedSharesTitle": "Recetas que guardaste",
   "savedSharesHint": "Las guardaste desde Compartir sin salir de la app. Impórtalas cuando quieras.",
   "savedSharesLater": "Luego"

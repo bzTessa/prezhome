@@ -15111,6 +15111,12 @@ abstract class AppLocalizations {
   /// **'Toca si está de vacaciones'**
   String get kidHolidaysTap;
 
+  /// No description provided for @shopCartCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} en el carro'**
+  String shopCartCount(int count);
+
   /// No description provided for @savedSharesTitle.
   ///
   /// In es, this message translates to:

@@ -10339,6 +10339,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kidHolidaysTap => 'Tap if they are on holiday';
 
   @override
+  String shopCartCount(int count) {
+    return '$count in the cart';
+  }
+
+  @override
   String get savedSharesTitle => 'Recipes you saved';
 
   @override

@@ -10298,6 +10298,11 @@ class AppLocalizationsBs extends AppLocalizations {
   String get kidHolidaysTap => 'Dodirni ako je na raspustu';
 
   @override
+  String shopCartCount(int count) {
+    return '$count u korpi';
+  }
+
+  @override
   String get savedSharesTitle => 'Sačuvani recepti';
 
   @override
