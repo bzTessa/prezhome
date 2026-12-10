@@ -7,7 +7,9 @@ import '../models/ingredient.dart';
 import '../models/meal_plan_entry.dart';
 import '../models/recipe.dart';
 import 'home_food_restrictions.dart';
+import '../utils/meal_states.dart';
 import 'meal_planner.dart';
+import 'plan_prefs.dart';
 import 'plan_shopping.dart';
 
 /// Al terminar el cuestionario, un hogar sin recetas recibe unas caseras y
@@ -75,16 +77,26 @@ class StarterWeek {
         minLiked: 8,
       ),
     );
+    // Las comidas de hoy que ya pasaron no se planean: saldrían como hechas
+    // en "Tu día" sin haberlas cocinado.
+    final prefs = PlanPrefs.current.value;
+    final todayStates = mealSlotStates([
+      for (final type in const ['lunch', 'dinner'])
+        (type: type, time: prefs.timeOf(type), filled: true),
+    ], now);
+    bool past(DateTime day, String type) =>
+        day == start && todayStates[type] == MealSlotState.done;
     final rows = [
       for (final day in plan.entries)
         for (final meal in day.value.entries)
-          MealPlanEntry(
-            homeId: homeId,
-            date: day.key,
-            mealType: meal.key,
-            recipeId: meal.value,
-            servings: people,
-          ).toMap(),
+          if (!past(day.key, meal.key))
+            MealPlanEntry(
+              homeId: homeId,
+              date: day.key,
+              mealType: meal.key,
+              recipeId: meal.value,
+              servings: people,
+            ).toMap(),
     ];
     if (rows.isEmpty) return false;
     await client.from('meal_plan_entries').insert(rows);
