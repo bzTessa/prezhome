@@ -20,6 +20,7 @@ import '../utils/friendly_error.dart';
 import '../utils/offline_actions.dart';
 import '../utils/quick_capture.dart';
 import '../utils/shopping_categories.dart';
+import '../utils/shopping_quick_add.dart';
 import '../utils/shopping_display.dart';
 import 'miau_character.dart';
 import 'quick_meal_log_sheet.dart';
@@ -423,12 +424,16 @@ Future<void> saveCapture(
       final repo = OfflineProvider.instance.shopping;
       final nowMillis = DateTime.now().millisecondsSinceEpoch;
       for (var i = 0; i < items.length; i++) {
-        final name = items[i];
+        // "2 leche" o "1 kg tomates": cantidad aparte, como en la lista.
+        final parsed = parseQuickAdd(items[i]);
+        final name = parsed?.name ?? items[i];
         final localId = newLocalId(nowMillis: nowMillis, seq: i);
         final entry = ShoppingListItem(
           id: localId,
           homeId: homeId,
           name: name,
+          quantity: parsed?.quantity,
+          unit: parsed?.unit,
           category: defaultCategoryFor(name),
         );
         await repo.applyLocalWrite(
@@ -444,11 +449,15 @@ Future<void> saveCapture(
       unawaited(repo.tryDrain());
     case CaptureTarget.pantry:
       final checkout = ShoppingCheckout();
-      for (final name in items) {
+      for (final raw in items) {
+        final parsed = parseQuickAdd(raw);
+        final name = parsed?.name ?? raw;
         await checkout.addToPantry(
           ShoppingListItem(
             homeId: homeId,
             name: name,
+            quantity: parsed?.quantity,
+            unit: parsed?.unit,
             category: defaultCategoryFor(name),
           ),
           homeId: homeId,
