@@ -7157,6 +7157,21 @@ class AppLocalizationsBs extends AppLocalizations {
   String get recYourBook => 'Tvoja kuharica';
 
   @override
+  String get recViewList => 'Lista';
+
+  @override
+  String get recViewPhotos => 'Slike';
+
+  @override
+  String get recSortUsual => 'Najčešće';
+
+  @override
+  String get recFilterTitle => 'Filtriraj recepte';
+
+  @override
+  String get recFilterDone => 'Gotovo';
+
+  @override
   String get recOrganize => 'Organizuj';
 
   @override

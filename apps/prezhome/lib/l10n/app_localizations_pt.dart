@@ -7252,6 +7252,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get recYourBook => 'O teu livro de receitas';
 
   @override
+  String get recViewList => 'Lista';
+
+  @override
+  String get recViewPhotos => 'Fotos';
+
+  @override
+  String get recSortUsual => 'As que mais fazem';
+
+  @override
+  String get recFilterTitle => 'Filtrar receitas';
+
+  @override
+  String get recFilterDone => 'Feito';
+
+  @override
   String get recOrganize => 'Organizar';
 
   @override

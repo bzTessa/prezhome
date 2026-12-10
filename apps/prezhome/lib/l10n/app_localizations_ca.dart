@@ -7251,6 +7251,21 @@ class AppLocalizationsCa extends AppLocalizations {
   String get recYourBook => 'El teu receptari';
 
   @override
+  String get recViewList => 'Llista';
+
+  @override
+  String get recViewPhotos => 'Fotos';
+
+  @override
+  String get recSortUsual => 'Les que més feu';
+
+  @override
+  String get recFilterTitle => 'Filtrar receptes';
+
+  @override
+  String get recFilterDone => 'Fet';
+
+  @override
   String get recOrganize => 'Organitzar';
 
   @override

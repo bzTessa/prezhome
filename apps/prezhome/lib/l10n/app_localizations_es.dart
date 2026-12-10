@@ -7255,6 +7255,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recYourBook => 'Tu recetario';
 
   @override
+  String get recViewList => 'Lista';
+
+  @override
+  String get recViewPhotos => 'Fotos';
+
+  @override
+  String get recSortUsual => 'Las que más hacéis';
+
+  @override
+  String get recFilterTitle => 'Filtrar recetas';
+
+  @override
+  String get recFilterDone => 'Listo';
+
+  @override
   String get recOrganize => 'Organizar';
 
   @override

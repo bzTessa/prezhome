@@ -7279,6 +7279,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recYourBook => 'Ton livre de recettes';
 
   @override
+  String get recViewList => 'Liste';
+
+  @override
+  String get recViewPhotos => 'Photos';
+
+  @override
+  String get recSortUsual => 'Les plus faites';
+
+  @override
+  String get recFilterTitle => 'Filtrer les recettes';
+
+  @override
+  String get recFilterDone => 'OK';
+
+  @override
   String get recOrganize => 'Organiser';
 
   @override
