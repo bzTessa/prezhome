@@ -24,9 +24,28 @@ class _Offline implements RemoteSender {
 }
 
 const names = [
-  'Leche', 'Huevos', 'Pan', 'Tomate', 'Cebolla', 'Pollo', 'Arroz', 'Yogur',
-  'Manzana', 'Plátano', 'Queso', 'Aceite', 'Pasta', 'Lechuga', 'Zanahoria',
-  'Patata', 'Ajo', 'Atún', 'Café', 'Galletas', 'Mantequilla', 'Jamón',
+  'Leche',
+  'Huevos',
+  'Pan',
+  'Tomate',
+  'Cebolla',
+  'Pollo',
+  'Arroz',
+  'Yogur',
+  'Manzana',
+  'Plátano',
+  'Queso',
+  'Aceite',
+  'Pasta',
+  'Lechuga',
+  'Zanahoria',
+  'Patata',
+  'Ajo',
+  'Atún',
+  'Café',
+  'Galletas',
+  'Mantequilla',
+  'Jamón',
 ];
 
 /// Marcar un producto ("al carro") daba cortes: la fila desaparecía de golpe

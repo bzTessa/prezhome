@@ -86,45 +86,56 @@ class ShoppingSummaryHeader extends StatelessWidget {
         Row(
           children: [
             if (onTapStore != null)
-              InkWell(
-                onTap: onTapStore,
-                borderRadius: AppRadius.pillRadius,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.terracottaBg,
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: InkWell(
+                    onTap: onTapStore,
                     borderRadius: AppRadius.pillRadius,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.storefront_rounded,
-                        size: 14,
-                        color: AppColors.terracottaText,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
                       ),
-                      const SizedBox(width: 5),
-                      Text(
-                        (storeLabel ?? context.l.shopPickStore),
-                        style: AppTextStyles.label.copyWith(
-                          color: AppColors.terracottaText,
-                          fontWeight: FontWeight.w800,
-                        ),
+                      decoration: BoxDecoration(
+                        color: AppColors.terracottaBg,
+                        borderRadius: AppRadius.pillRadius,
                       ),
-                      const SizedBox(width: 2),
-                      Icon(
-                        Icons.expand_more_rounded,
-                        size: 16,
-                        color: AppColors.terracottaText,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.storefront_rounded,
+                            size: 14,
+                            color: AppColors.terracottaText,
+                          ),
+                          const SizedBox(width: 5),
+                          Flexible(
+                            child: Text(
+                              (storeLabel ?? context.l.shopPickStore),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.label.copyWith(
+                                color: AppColors.terracottaText,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 2),
+                          Icon(
+                            Icons.expand_more_rounded,
+                            size: 16,
+                            color: AppColors.terracottaText,
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            const Spacer(),
+              )
+            else
+              const Spacer(),
+            const SizedBox(width: AppSpacing.sm),
             if (onToggleStore != null && total > 0)
               // Contorno: al lado del súper en terracota, un segundo botón
               // relleno competía con él y con el título de la lista.
@@ -212,25 +223,37 @@ class ShoppingSummaryHeader extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         Row(
           children: [
-            _HeaderActionChip(
-              // La lista ya se rellena sola al hacer el plan: con productos,
-              // el botón solo la pone al día si el plan ha cambiado.
-              icon: total > 0 ? Icons.sync_rounded : Icons.event_note_rounded,
-              label: total > 0
-                  ? context.l.shopSyncPlan
-                  : context.l.shopFromPlanAction,
-              loading: generating,
-              onTap: generating ? null : onGenerate,
-            ),
-            if (onCompare != null && pending > 0) ...[
-              const SizedBox(width: AppSpacing.sm),
-              _HeaderActionChip(
-                icon: Icons.compare_arrows_rounded,
-                label: context.l.shopCompare,
-                onTap: onCompare,
+            Expanded(
+              child: Row(
+                children: [
+                  Flexible(
+                    child: _HeaderActionChip(
+                      // La lista ya se rellena sola al hacer el plan: con productos,
+                      // el botón solo la pone al día si el plan ha cambiado.
+                      icon: total > 0
+                          ? Icons.sync_rounded
+                          : Icons.event_note_rounded,
+                      label: total > 0
+                          ? context.l.shopSyncPlan
+                          : context.l.shopFromPlanAction,
+                      loading: generating,
+                      onTap: generating ? null : onGenerate,
+                    ),
+                  ),
+                  if (onCompare != null && pending > 0) ...[
+                    const SizedBox(width: AppSpacing.sm),
+                    Flexible(
+                      child: _HeaderActionChip(
+                        icon: Icons.compare_arrows_rounded,
+                        label: context.l.shopCompare,
+                        onTap: onCompare,
+                      ),
+                    ),
+                  ],
+                ],
               ),
-            ],
-            const Spacer(),
+            ),
+            const SizedBox(width: AppSpacing.sm),
             if (onShare != null) ...[
               IconButton(
                 tooltip: context.l.shopShareList,
@@ -287,11 +310,15 @@ class _HeaderActionChip extends StatelessWidget {
               else
                 Icon(icon, size: 16, color: AppColors.terracottaText),
               const SizedBox(width: 6),
-              Text(
-                label,
-                style: AppTextStyles.label.copyWith(
-                  color: AppColors.ink,
-                  fontWeight: FontWeight.w700,
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.label.copyWith(
+                    color: AppColors.ink,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],
@@ -1418,16 +1445,20 @@ class ShoppingGridTile extends StatelessWidget {
   Widget _compact(BuildContext context) {
     final qty = quantityLabel?.trim() ?? '';
     final radius = BorderRadius.circular(20);
+    final sec = SectionColors.of(AppSection.compra);
+    final fade = AppMotion.effectiveDuration(
+      AppMotion.fast,
+      reduceMotion: AppMotion.reduceMotionOf(context),
+    );
+    // En el carro: la ficha se apaga en su sitio con el check azul de Compra.
     return Semantics(
       checked: checked,
       label: name,
       child: Material(
-        color: checked ? AppColors.sageBg : AppColors.card,
+        color: AppColors.card,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
-          side: checked
-              ? BorderSide(color: AppColors.sage, width: 2)
-              : BorderSide.none,
+          side: BorderSide(color: AppColors.cardEdge),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -1444,21 +1475,25 @@ class ShoppingGridTile extends StatelessWidget {
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      Container(
-                        width: 64,
-                        height: 64,
-                        decoration: BoxDecoration(
-                          color: AppColors.iconTile,
-                          shape: BoxShape.circle,
+                      AnimatedOpacity(
+                        opacity: checked ? 0.45 : 1,
+                        duration: fade,
+                        child: Container(
+                          width: 64,
+                          height: 64,
+                          decoration: BoxDecoration(
+                            color: AppColors.iconTile,
+                            shape: BoxShape.circle,
+                          ),
+                          clipBehavior: Clip.antiAlias,
+                          alignment: Alignment.center,
+                          child: photo,
                         ),
-                        clipBehavior: Clip.antiAlias,
-                        alignment: Alignment.center,
-                        child: photo,
                       ),
                       if (checked)
                         Positioned(
                           right: -4,
-                          bottom: -4,
+                          top: -4,
                           child: _CheckCircle(checked: checked),
                         ),
                     ],
@@ -1474,8 +1509,9 @@ class ShoppingGridTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13.5,
                       height: 1.2,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.ink,
+                      fontWeight: checked ? FontWeight.w500 : FontWeight.w700,
+                      color: checked ? AppColors.inkMuted : AppColors.ink,
+                      decoration: checked ? TextDecoration.lineThrough : null,
                     ),
                   ),
                 ),
@@ -1491,7 +1527,7 @@ class ShoppingGridTile extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: checked ? AppColors.sage : AppColors.inkMuted,
+                    color: checked ? sec.text : AppColors.inkMuted,
                   ),
                 ),
               ],
