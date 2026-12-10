@@ -6673,5 +6673,13 @@
   "kidHolidaysTitle": "Vacaciones",
   "kidSchoolOn": "Hay cole",
   "kidHolidaysTap": "Toca si está de vacaciones",
+  "shopCartCount": "{count} en el carro",
+  "@shopCartCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "tskStartTypical": "Empezar con las de siempre"
 }

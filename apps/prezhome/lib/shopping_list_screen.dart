@@ -57,6 +57,7 @@ import 'widgets/shopping/store_comparison_sheet.dart';
 import 'widgets/animations/app_transitions.dart';
 import 'utils/debouncer.dart';
 import 'utils/friendly_error.dart';
+import 'theme/app_section.dart';
 import 'utils/money.dart';
 import 'l10n/l10n.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -155,14 +156,6 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   // Contador monótono para desempatar de forma estable el orden de las ops
   // encoladas (y para generar ids temporales de inserts offline).
   int _opSeq = 0;
-
-  // Panel "YA EN EL CARRO" colapsable: arranca COLAPSADO porque lo ya comprado
-  // deja de ser urgente (NN/g: lo que no apremia no debe ocupar scroll). La
-  // usuaria puede desplegarlo para desmarcar o borrar.
-  bool _cartExpanded = false;
-
-  // Recién marcados: un asentamiento breve para ver el check antes de pasar al carrito.
-  final Set<String> _settling = {};
 
   // Fila cuya píldora de cantidad está expandida en − / +.
   String? _editingQtyId;
@@ -278,8 +271,21 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   List<ShoppingListItem> _rowsToItems(List<Map<String, dynamic>> rows) {
     final items = rows.map(ShoppingListItem.fromMap).toList();
     items.sort(compareShoppingItems);
+    // Orden congelado: lo que ya se ve no cambia de sitio al marcarlo ni al
+    // llegar un refresco; lo nuevo va detrás. Así ninguna fila salta.
+    for (final i in items) {
+      _order.putIfAbsent(_orderKey(i), () => _orderNext++);
+    }
+    items.sort(
+      (a, b) => _order[_orderKey(a)]!.compareTo(_order[_orderKey(b)]!),
+    );
     return items;
   }
+
+  /// Posición de cada producto en pantalla mientras esté abierta.
+  final Map<String, int> _order = {};
+  int _orderNext = 0;
+  static String _orderKey(ShoppingListItem i) => i.id ?? 'n:${i.name}';
 
   /// Carga INSTANTÁNEA desde la caché local (último estado conocido + ops
   /// pendientes aplicadas de forma optimista). No toca la red.
@@ -747,6 +753,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
 
   /// Obtiene el home_id del usuario autenticado leyendo su perfil.
   Future<String> _homeId() async {
+    // El hogar de la sesión ya lo sabe la caché offline: sin red también.
+    final local = _repo.homeId;
+    if (local != kDefaultLocalHome) return local;
+    final cached = _homeIdCache;
+    if (cached != null) return cached;
     final user = _client.auth.currentUser;
     if (user == null) throw 'No hay usuario autenticado';
     final profile = await _client
@@ -756,8 +767,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         .single();
     final homeId = profile['home_id'] as String?;
     if (homeId == null) throw 'El usuario no esta asignado a ningun hogar.';
-    return homeId;
+    return _homeIdCache = homeId;
   }
+
+  /// Hogar ya leído: añadir no espera a la red para saberlo otra vez.
+  String? _homeIdCache;
 
   /// Huella de los precios recordados, para saber si cambiaron.
   String _pricesKey() => [
@@ -856,6 +870,8 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           if (!isPharmacyAisleItem(i)) i,
       ], homeId: homeId);
       final ids = {for (final i in targets) i.id!};
+      // Lista nueva tras guardar: lo que quede se reordena (pendiente arriba).
+      _order.clear();
       final current = _shown;
       if (current != null && mounted) {
         setState(() {
@@ -947,52 +963,19 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     }
   }
 
+  /// Marca o desmarca en su sitio: la fila se tacha y suma al carro de
+  /// abajo, sin moverse ni repintar el resto. Se deshace tocando otra vez.
   Future<void> _toggleChecked(ShoppingListItem item, bool value) async {
     if (item.id == null) return;
-    final id = item.id!;
-    if (_editingQtyId == id) _editingQtyId = null;
-    if (value) {
-      HapticFeedback.selectionClick();
-      _settling.add(id);
-      _showChanged(item, {'checked': true});
-      Timer(const Duration(milliseconds: 220), () {
-        if (mounted && _settling.remove(id)) {
-          setState(() {});
-        }
-      });
-    } else {
-      HapticFeedback.selectionClick();
-      _settling.remove(id);
-      _showChanged(item, {'checked': false});
-    }
+    if (_editingQtyId == item.id) _editingQtyId = null;
+    HapticFeedback.selectionClick();
+    _showChanged(item, {'checked': value});
     try {
       await ShoppingCheckout().setInCart(item, value);
-      if (value && mounted) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              content: Text(
-                '${shoppingCleanName(item.name)} · ${context.l.shopToCart}',
-              ),
-              duration: const Duration(seconds: 3),
-              persist: false,
-              action: SnackBarAction(
-                label: context.l.undo,
-                onPressed: () => _toggleChecked(
-                  ShoppingListItem.fromMap({
-                    ...item.toCacheMap(),
-                    'checked': true,
-                  }),
-                  false,
-                ),
-              ),
-            ),
-          );
-      }
       _scheduleConverge();
     } catch (e) {
       if (!mounted) return;
+      _showChanged(item, {'checked': !value});
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(friendlyError(e, context.l.couldNotUpdate)),
@@ -1849,44 +1832,21 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     final productPhoto = imageUrl;
     try {
       final homeId = await _homeId();
-      // Foto real del artículo. Para comida en modo "ingrediente crudo"; para
-      // hogar como producto tal cual. Best-effort y cacheado por hogar.
-      String? imageUrl = productPhoto;
-      if (imageUrl != null) {
-        // Se recuerda para la próxima vez que se escriba este producto.
-        await FoodPhotoService(_client).rememberPhoto(
-          homeId: homeId,
-          name: name,
-          url: imageUrl,
-          manual: true,
+      // La fila entra YA, con la foto elegida o sin foto. La del súper de
+      // ESTA lista (cada lista puede ser de un súper distinto) y su precio se
+      // buscan después y se ponen solas (antes se esperaba hasta 4 s).
+      final imageUrl = productPhoto;
+      if (productPhoto != null) {
+        unawaited(
+          FoodPhotoService(_client)
+              .rememberPhoto(
+                homeId: homeId,
+                name: name,
+                url: productPhoto,
+                manual: true,
+              )
+              .catchError((_) {}),
         );
-      } else {
-        // Foto del envase del catálogo (o la ya guardada) Y el precio real del
-        // producto más probable, como el buscador manual. Si tarda, el
-        // producto entra sin foto y se le pone después.
-        final resolved = await ProductPhotoResolver(_client)
-            .resolveWithPrice(
-              homeId: homeId,
-              name: name,
-              supermarketKey: _listStoreKey,
-              // Acción DIRECTA de la persona (acaba de escribir el producto):
-              // background: false para no caer en el límite de 4/min de fondo y
-              // que la foto+precio del catálogo lleguen antes del timeout de 4 s.
-              background: false,
-            )
-            .timeout(
-              const Duration(seconds: 4),
-              onTimeout: () => (url: null, price: null),
-            );
-        imageUrl = resolved.url;
-        // El precio real del catálogo se recuerda para que el "≈" salga como
-        // en el buscador (p. ej. "Cerveza Heineken · 0,68 € aprox.").
-        final price = resolved.price;
-        if (price != null) {
-          final mem = PriceMemory(_client);
-          await mem.rememberCatalogPrice(homeId, name, price);
-          _prices = await mem.loadAll(homeId);
-        }
       }
       // Alta OPTIMISTA con id temporal local y created_at = ahora: la fila
       // aparece en la lista al instante (ordenada por fecha de creación) y se
@@ -1922,8 +1882,18 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           nowMillis: nowMillis,
           seq: _nextSeq(),
         ),
+        awaitDrain: false,
       );
       await _reload();
+      if (imageUrl == null) {
+        unawaited(
+          _photoForNewItem(
+            homeId: homeId,
+            localId: localId,
+            item: item,
+          ).catchError((_) {}),
+        );
+      }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -1933,6 +1903,67 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         ),
       );
     }
+  }
+
+  /// Foto del envase y precio del súper para lo recién añadido, en segundo
+  /// plano. Si el alta aún no ha salido, la foto viaja con ella; si ya salió,
+  /// se pone en la fila del servidor.
+  Future<void> _photoForNewItem({
+    required String homeId,
+    required String localId,
+    required ShoppingListItem item,
+  }) async {
+    final resolved = await ProductPhotoResolver(_client)
+        .resolveWithPrice(
+          homeId: homeId,
+          name: item.name,
+          supermarketKey: _listStoreKey,
+          // Acción directa de la persona: sin el límite de fondo.
+          background: false,
+        )
+        .timeout(
+          const Duration(seconds: 8),
+          onTimeout: () => (url: null, price: null),
+        );
+    final price = resolved.price;
+    if (price != null) {
+      final mem = PriceMemory(_client);
+      await mem.rememberCatalogPrice(homeId, item.name, price);
+      _prices = await mem.loadAll(homeId);
+    }
+    final url = resolved.url;
+    if (!mounted) return;
+    if (url == null) {
+      if (price != null) setState(() {});
+      return;
+    }
+    var id = localId;
+    if (!_repo.hasPendingFor(localId)) {
+      // Ya está en el servidor con su id real: la fila más nueva con ese
+      // nombre, en esa lista y aún sin foto.
+      final rows = _rowsToItems(await _repo.readCached());
+      final match = rows.reversed.where(
+        (i) =>
+            i.id != null &&
+            !isLocalId(i.id!) &&
+            i.name == item.name &&
+            i.listId == item.listId &&
+            i.imageUrl == null,
+      );
+      if (match.isEmpty) return;
+      id = match.first.id!;
+    }
+    await _repo.applyLocalWrite(
+      buildUpdateOp(
+        table: kShoppingTable,
+        id: id,
+        changes: {'image_url': url},
+        nowMillis: DateTime.now().millisecondsSinceEpoch,
+        seq: _nextSeq(),
+      ),
+      awaitDrain: false,
+    );
+    if (mounted) await _reload();
   }
 
   /// Lunes de esta semana (igual que meal_plan_screen.dart).
@@ -2052,20 +2083,16 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             if (all.isEmpty && !_remoteTried) return const ShoppingSkeleton();
             // Filtramos por la LISTA ACTIVA: list_id null = Lista principal.
             final items = all.where((i) => i.listId == _activeListId).toList();
-            bool settling(ShoppingListItem i) => _settling.contains(i.id);
-            final pendientes = items
-                .where((i) => !i.checked || settling(i))
-                .toList();
-            final comprados = items
-                .where((i) => i.checked && !settling(i))
-                .toList();
+            // Todo se queda en su sitio: lo marcado se tacha donde está y
+            // solo sale de la lista al guardarlo en casa.
+            final comprados = items.where((i) => i.checked).toList();
 
             // Compra terminada: hay items y todos están marcados. Mostramos a
             // Miau celebrando (rebote + confeti al vaciar). La detección de la
             // transición ya se hizo al resolver el fetch (gate puro); aquí solo
             // se CONSUME, para no repetir el confeti en cada rebuild.
-            final compraTerminada = pendientes.isEmpty && comprados.isNotEmpty;
-            final porComprar = pendientes.where((i) => !i.checked).toList();
+            final porComprar = items.where((i) => !i.checked).toList();
+            final compraTerminada = porComprar.isEmpty && comprados.isNotEmpty;
             final celebrar = _celebrationGate.consume();
             final est = _estimate(porComprar);
 
@@ -2073,7 +2100,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
               SliverToBoxAdapter(
                 child: ShoppingSummaryHeader(
                   listName: _activeListName,
-                  pending: pendientes.length,
+                  pending: porComprar.length,
                   done: comprados.length,
                   estimate: est?.total,
                   unpriced: est == null ? 0 : est.totalItems - est.priced,
@@ -2103,7 +2130,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                   ),
                 ),
               // En la tienda, a mano: pasar todo al carrito de un toque.
-              if (_inStore && pendientes.length > 1)
+              if (_inStore && porComprar.length > 1)
                 SliverToBoxAdapter(
                   child: Align(
                     alignment: Alignment.centerRight,
@@ -2118,11 +2145,12 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                 SliverToBoxAdapter(child: _suggestions(items)),
               const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.md)),
               if (items.isEmpty) SliverToBoxAdapter(child: _emptyState()),
+              ..._buildVirtualListSlivers(items),
+              // Debajo de la lista, para no empujar nada al marcar lo último.
               if (compraTerminada)
                 SliverToBoxAdapter(
                   child: _CompraCelebracion(celebrar: celebrar),
                 ),
-              ..._buildVirtualListSlivers(pendientes, comprados),
             ];
 
             final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
@@ -2134,12 +2162,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                       ScrollViewKeyboardDismissBehavior.onDrag,
                   slivers: [
                     SliverPadding(
-                      padding: EdgeInsets.fromLTRB(
-                        16,
-                        16,
-                        16,
-                        comprados.isNotEmpty ? 124 : 32,
-                      ),
+                      padding: EdgeInsets.fromLTRB(16, 16, 16, 124),
                       sliver: SliverMainAxisGroup(slivers: slivers),
                     ),
                   ],
@@ -2780,82 +2803,115 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     return est.priced == 0 ? null : est;
   }
 
-  /// Barra flotante unificada para terminar la compra y escanear el ticket.
+  /// Carro de abajo: cuánto llevas y "Guardar en casa". Aparece con lo
+  /// primero que marcas y no empuja la lista (va por encima, con hueco
+  /// reservado abajo).
   Widget _checkoutBar(
     List<ShoppingListItem> comprados, {
     required bool visible,
   }) {
+    final reduce = AppMotion.reduceMotionOf(context);
+    final sec = SectionColors.of(AppSection.compra);
+    final total = _estimate(comprados)?.total;
+    final onDark = AppColors.dark ? AppColors.ink : AppColors.card;
+    final bg = AppColors.dark ? AppColors.card : AppColors.ink;
     return IgnorePointer(
       ignoring: !visible,
       child: AnimatedSlide(
         offset: visible ? Offset.zero : const Offset(0, 1.3),
         duration: AppMotion.effectiveDuration(
           AppMotion.normal,
-          reduceMotion: AppMotion.reduceMotionOf(context),
+          reduceMotion: reduce,
         ),
         curve: AppMotion.easeOut,
         child: AnimatedOpacity(
           opacity: visible ? 1 : 0,
-          duration: AppMotion.fast,
+          duration: AppMotion.effectiveDuration(
+            AppMotion.fast,
+            reduceMotion: reduce,
+          ),
           child: Container(
-            padding: const EdgeInsets.all(6),
+            padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
             decoration: BoxDecoration(
-              color: AppColors.card,
-              borderRadius: AppRadius.pillRadius,
-              border: Border.all(color: AppColors.cardEdge),
+              color: bg,
+              borderRadius: BorderRadius.circular(24),
+              border: AppColors.dark
+                  ? Border.all(color: AppColors.cardEdge)
+                  : null,
               boxShadow: AppElevation.level2,
             ),
             child: Row(
               children: [
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: _finishing
-                        ? null
-                        : () => _finishShopping(comprados),
-                    icon: const Icon(Icons.kitchen_rounded, size: 19),
-                    label: Text(
-                      comprados.isEmpty
-                          ? context.l.shopSaveToHome
-                          : context.l.shopSaveToHomeCount(comprados.length),
-                    ),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.terracotta,
-                      foregroundColor: AppColors.onTerracotta,
-                      minimumSize: const Size.fromHeight(46),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: AppRadius.pillRadius,
-                      ),
-                      textStyle: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 6),
                 Tooltip(
                   message: context.l.shopScanTicket,
                   child: Semantics(
                     button: true,
                     label: context.l.shopScanTicket,
-                    child: Material(
-                      color: AppColors.iconTile,
-                      shape: const CircleBorder(),
-                      clipBehavior: Clip.antiAlias,
-                      child: InkWell(
-                        onTap: _openScanTicket,
-                        child: SizedBox(
-                          width: 46,
-                          height: 46,
-                          child: Icon(
-                            Icons.document_scanner_outlined,
-                            color: AppColors.ink,
-                            size: 21,
-                          ),
+                    child: InkResponse(
+                      onTap: _openScanTicket,
+                      radius: 24,
+                      child: SizedBox(
+                        width: 44,
+                        height: 44,
+                        child: Icon(
+                          Icons.document_scanner_outlined,
+                          color: onDark,
+                          size: 21,
                         ),
                       ),
                     ),
                   ),
+                ),
+                const SizedBox(width: 2),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.l.shopCartCount(comprados.length),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: onDark,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      if (total != null)
+                        Text(
+                          '≈ ${money(total)}',
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.fade,
+                          style: TextStyle(
+                            color: onDark.withValues(alpha: 0.72),
+                            fontSize: 12.5,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                FilledButton(
+                  onPressed: _finishing
+                      ? null
+                      : () => _finishShopping(comprados),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: sec.navFill,
+                    foregroundColor: sec.onNavFill,
+                    minimumSize: const Size(0, 46),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: AppRadius.pillRadius,
+                    ),
+                    textStyle: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  child: Text(context.l.shopSaveToHome),
                 ),
               ],
             ),
@@ -2867,13 +2923,15 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
 
   // ---- Secciones virtualizadas --------------------------------------------
 
-  List<Widget> _buildVirtualListSlivers(
-    List<ShoppingListItem> pendientes,
-    List<ShoppingListItem> comprados,
-  ) {
+  List<Widget> _buildVirtualListSlivers(List<ShoppingListItem> pendientes) {
     final rows = <_ShopRow>[];
 
-    void addSection({
+    // Fichas (vista B): una sola cuadrícula ordenada por pasillo, sin
+    // cabeceras que dejen filas de una ficha sola.
+    final flatGrid = _view.grid && _view.groupByAisle;
+    final flatItems = <ShoppingListItem>[];
+
+    void addSectionNow({
       required String key,
       required String title,
       required int count,
@@ -2925,6 +2983,36 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           );
         }
       }
+    }
+
+    void addSection({
+      required String key,
+      required String title,
+      required int count,
+      required bool complete,
+      required IconData icon,
+      required Color iconColor,
+      required Color iconBg,
+      required List<ShoppingListItem> items,
+      required bool expanded,
+      required VoidCallback onToggle,
+    }) {
+      if (flatGrid) {
+        flatItems.addAll(items);
+        return;
+      }
+      addSectionNow(
+        key: key,
+        title: title,
+        count: count,
+        complete: complete,
+        icon: icon,
+        iconColor: iconColor,
+        iconBg: iconBg,
+        items: items,
+        expanded: expanded,
+        onToggle: onToggle,
+      );
     }
 
     if (pendientes.isNotEmpty) {
@@ -2997,27 +3085,40 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       }
     }
 
-    if (comprados.isNotEmpty) {
-      addSection(
-        key: '_cart',
-        title: context.l.shopInCart,
-        count: comprados.length,
-        complete: false,
-        icon: Icons.shopping_cart_rounded,
-        iconColor: AppColors.done,
-        iconBg: AppColors.sageBg,
-        items: comprados,
-        expanded: _cartExpanded,
-        isCart: true,
-        onToggle: () => setState(() => _cartExpanded = !_cartExpanded),
+    if (flatGrid && flatItems.isNotEmpty) {
+      const key = '_todo';
+      final expanded = !(_catCollapsed[key] ?? false);
+      addSectionNow(
+        key: key,
+        title: context.l.shopToBuy,
+        count: flatItems.where((i) => !i.checked).length,
+        complete: flatItems.every((i) => i.checked),
+        icon: Icons.shopping_basket_outlined,
+        iconColor: SectionColors.of(AppSection.compra).color,
+        iconBg: SectionColors.of(AppSection.compra).tint,
+        items: flatItems,
+        expanded: expanded,
+        onToggle: () => setState(() => _catCollapsed[key] = expanded),
       );
     }
 
     if (rows.isEmpty) return const [];
+    // Cada fila lleva la clave de su producto y la lista la busca por clave:
+    // si cambia algo arriba, las de debajo conservan su widget y su foto en
+    // vez de reconstruirse (eso eran los cortes al marcar).
+    final indexByKey = <Key, int>{
+      for (var i = 0; i < rows.length; i++) rows[i].key: i,
+    };
     return [
-      SliverList.builder(
-        itemCount: rows.length,
-        itemBuilder: (context, index) => _buildShopRow(rows[index]),
+      SliverList(
+        delegate: SliverChildBuilderDelegate(
+          (context, index) => KeyedSubtree(
+            key: rows[index].key,
+            child: _buildShopRow(rows[index]),
+          ),
+          childCount: rows.length,
+          findChildIndexCallback: (key) => indexByKey[key],
+        ),
       ),
     ];
   }
@@ -3748,6 +3849,9 @@ class _CompraCelebracionState extends State<_CompraCelebracion>
 
 sealed class _ShopRow {
   const _ShopRow();
+
+  /// Identidad estable de la fila (la de su producto o su pasillo).
+  Key get key;
 }
 
 class _ShopHeaderRow extends _ShopRow {
@@ -3774,6 +3878,9 @@ class _ShopHeaderRow extends _ShopRow {
   final bool expanded;
   final bool isCart;
   final VoidCallback onToggle;
+
+  @override
+  Key get key => ValueKey('h:$sectionKey');
 }
 
 class _ShopItemRow extends _ShopRow {
@@ -3786,6 +3893,9 @@ class _ShopItemRow extends _ShopRow {
   final ShoppingListItem item;
   final bool isFirst;
   final bool isLast;
+
+  @override
+  Key get key => ValueKey('i:${item.id ?? item.name}');
 }
 
 class _ShopGridPairRow extends _ShopRow {
@@ -3801,4 +3911,7 @@ class _ShopGridPairRow extends _ShopRow {
   final int columns;
   final bool hasPhoto;
   final bool isLast;
+
+  @override
+  Key get key => ValueKey('g:${items.map((i) => i.id ?? i.name).join('|')}');
 }
