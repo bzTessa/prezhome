@@ -4985,17 +4985,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shopCompareTwoStores => 'Dividir em 2';
 
   @override
-  String get shopCompareSameQty => 'Mesma quantidade';
-
-  @override
-  String get shopCompareCheckout => 'No caixa';
-
-  @override
-  String shopCompareEquiv(String target, String pack) {
-    return 'equiv. $target · emb. $pack';
-  }
-
-  @override
   String shopCompareSplitSave(String amount) {
     return 'Poupas ≈ $amount';
   }
@@ -5010,6 +4999,22 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get shopCompareSplitOnlyHere => 'Só aqui';
+
+  @override
+  String shopCompareMissingOne(String name) {
+    return 'falta $name';
+  }
+
+  @override
+  String shopCompareMissingMany(int count) {
+    return 'faltam $count';
+  }
+
+  @override
+  String get shopCompareNotHere => 'Não têm';
+
+  @override
+  String get shopCompareNotCounted => 'fora do total';
 
   @override
   String shopCompareSplitMissing(String names) {

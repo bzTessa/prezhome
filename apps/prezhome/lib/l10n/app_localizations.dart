@@ -7637,24 +7637,6 @@ abstract class AppLocalizations {
   /// **'Repartir en 2'**
   String get shopCompareTwoStores;
 
-  /// No description provided for @shopCompareSameQty.
-  ///
-  /// In es, this message translates to:
-  /// **'Misma cantidad'**
-  String get shopCompareSameQty;
-
-  /// No description provided for @shopCompareCheckout.
-  ///
-  /// In es, this message translates to:
-  /// **'En caja'**
-  String get shopCompareCheckout;
-
-  /// No description provided for @shopCompareEquiv.
-  ///
-  /// In es, this message translates to:
-  /// **'equiv. {target} · envase {pack}'**
-  String shopCompareEquiv(String target, String pack);
-
   /// No description provided for @shopCompareSplitSave.
   ///
   /// In es, this message translates to:
@@ -7678,6 +7660,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Solo aquí'**
   String get shopCompareSplitOnlyHere;
+
+  /// No description provided for @shopCompareMissingOne.
+  ///
+  /// In es, this message translates to:
+  /// **'falta {name}'**
+  String shopCompareMissingOne(String name);
+
+  /// No description provided for @shopCompareMissingMany.
+  ///
+  /// In es, this message translates to:
+  /// **'faltan {count}'**
+  String shopCompareMissingMany(int count);
+
+  /// No description provided for @shopCompareNotHere.
+  ///
+  /// In es, this message translates to:
+  /// **'No lo tienen'**
+  String get shopCompareNotHere;
+
+  /// No description provided for @shopCompareNotCounted.
+  ///
+  /// In es, this message translates to:
+  /// **'fuera del total'**
+  String get shopCompareNotCounted;
 
   /// No description provided for @shopCompareSplitMissing.
   ///

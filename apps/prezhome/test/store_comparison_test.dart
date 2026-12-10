@@ -193,6 +193,80 @@ void main() {
     });
   });
 
+  group('lo que pagas de verdad', () {
+    test('junta líneas repetidas y suma cantidades compatibles', () {
+      final m = mergeBasketItems([
+        (name: 'Concentrado de tomate', quantity: null, unit: null),
+        (name: 'Espárragos verdes', quantity: 200, unit: 'g'),
+        (name: 'concentrado de tomate', quantity: null, unit: null),
+        (name: 'Espárragos  verdes', quantity: 0.3, unit: 'kg'),
+        (name: 'Pimentón dulce', quantity: 10, unit: 'g'),
+        (name: 'Pimentón dulce', quantity: 10, unit: 'g'),
+      ]);
+      expect(m.items.length, 3);
+      expect(m.groups, [
+        [0, 2],
+        [1, 3],
+        [4, 5],
+      ]);
+      expect(m.items[1].quantity, 500);
+      expect(m.items[1].unit, 'g');
+      // Especias: con un bote basta, no se suman.
+      expect(m.items[2].quantity, 10);
+    });
+
+    test('una especia es un bote aunque la receta pida mucho', () {
+      expect(
+        packsNeeded((
+          name: 'Pimentón dulce',
+          quantity: 233.33,
+          unit: 'g',
+        ), p('bonarea', 'Pimentón dulce', 0.59, size: '38 g')),
+        1,
+      );
+    });
+
+    test(
+      'en caja: envases enteros, sin ajustar especias al tamaño de otros',
+      () {
+        final items = <BasketItem>[
+          (name: 'Pimentón dulce', quantity: null, unit: null),
+        ];
+        final c = compareBaskets(items, {
+          'bonarea': {
+            0: [p('bonarea', 'Pimentón dulce', 0.59, size: '38 g')],
+          },
+          'mercadona': {
+            0: [p('mercadona', 'Pimentón dulce', 1.6, size: '250 g')],
+          },
+          'consum': {
+            0: [p('consum', 'Pimentón dulce', 1.5, size: '233 g')],
+          },
+        });
+        final b = c.ranked.firstWhere((b) => b.store == 'bonarea');
+        expect(b.lines[0]!.packs, 1);
+        expect(
+          b.totalForBasis(CompareBasis.checkoutTotal),
+          closeTo(0.59, 1e-9),
+        );
+      },
+    );
+
+    test('el nombre del producto no repite el formato', () {
+      expect(
+        productLineText(p('b', 'Vino blanco 1 l', 1.45, size: '1 L'), '1 L'),
+        'Vino blanco 1 l',
+      );
+      expect(
+        productLineText(
+          p('b', 'Tomate concentrado Mutti tubo', 2.5, size: '130 g'),
+          '130 g',
+        ),
+        'Tomate concentrado Mutti tubo · 130 g',
+      );
+    });
+  });
+
   group('pickBasketLine', () {
     test('elige el más barato para la cantidad pedida', () {
       final line = pickBasketLine(
@@ -617,8 +691,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Mercadona'), findsOneWidget);
       expect(find.text('Lo más barato'), findsOneWidget);
-      expect(find.text('Misma cantidad'), findsOneWidget);
-      expect(find.text('En caja'), findsOneWidget);
+      // Solo lo que pagas en caja: ya no hay selector de criterio.
+      expect(find.text('Misma cantidad'), findsNothing);
 
       await tester.tap(find.text('Consum'));
       await tester.pumpAndSettle();

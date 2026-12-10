@@ -8,8 +8,10 @@ import '../../services/home_country.dart';
 import '../../services/nearby_stores_service.dart';
 import '../../services/product_search_service.dart';
 import '../../services/store_comparison.dart';
+import '../../theme/app_section.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/money.dart';
+import '../food_image.dart';
 import '../segmented_pill.dart';
 import '../supermarket_badge.dart';
 import '../../theme/soft_input_border.dart';
@@ -68,7 +70,8 @@ class _StoreComparisonSheetState extends State<StoreComparisonSheet> {
   late Future<BasketComparison> _future = widget.load();
   String? _open;
   int _tab = 0; // 0 = 1 súper, 1 = Repartir en 2
-  CompareBasis _basis = CompareBasis.sameQuantity;
+  // Siempre lo que pagas en caja: envases enteros, redondeando hacia arriba.
+  static const _basis = CompareBasis.checkoutTotal;
   CompareScope _scope = CompareScope.all;
   NearbyStoresResult? _nearby;
   bool _locating = false;
@@ -282,6 +285,19 @@ class _StoreComparisonSheetState extends State<StoreComparisonSheet> {
     final waitingNearby =
         _scope == CompareScope.nearby && (_locating || _nearby == null);
 
+    return SectionScope.wrap(
+      context,
+      section: AppSection.compra,
+      child: _sheet(context, l, showScopes, waitingNearby),
+    );
+  }
+
+  Widget _sheet(
+    BuildContext context,
+    AppLocalizations l,
+    bool showScopes,
+    bool waitingNearby,
+  ) {
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.86,
@@ -470,8 +486,7 @@ class _StoreComparisonSheetState extends State<StoreComparisonSheet> {
         ),
         const SizedBox(height: AppSpacing.sm),
       ],
-      _BasisToggle(basis: _basis, onChanged: (b) => setState(() => _basis = b)),
-      const SizedBox(height: AppSpacing.md),
+      const SizedBox(height: AppSpacing.xs),
       if (effectiveTab == 0)
         ..._singleStoreList(c)
       else if (autoSplit != null)
@@ -658,15 +673,15 @@ class _StoreComparisonSheetState extends State<StoreComparisonSheet> {
                   height: 18,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: AppColors.onBrand,
+                    color: SectionColors.of(AppSection.compra).onColor,
                   ),
                 )
               : const Icon(Icons.call_split_rounded, size: 18),
           label: Text(l.shopCompareSplitBtn),
           style: FilledButton.styleFrom(
             minimumSize: const Size.fromHeight(48),
-            backgroundColor: AppColors.terracotta,
-            foregroundColor: AppColors.onBrand,
+            backgroundColor: SectionColors.of(AppSection.compra).color,
+            foregroundColor: SectionColors.of(AppSection.compra).onColor,
           ),
         ),
       ],
@@ -696,6 +711,7 @@ class _ScopeBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    final sec = SectionColors.of(AppSection.compra);
     Widget pill(CompareScope value, IconData icon, String label) {
       final active = scope == value;
       return Material(
@@ -706,10 +722,10 @@ class _ScopeBar extends StatelessWidget {
           child: Ink(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
             decoration: BoxDecoration(
-              color: active ? AppColors.terracottaBg : AppColors.card,
+              color: active ? sec.tint : AppColors.card,
               borderRadius: BorderRadius.circular(999),
               border: Border.all(
-                color: active ? AppColors.terracotta : AppColors.cardEdge,
+                color: active ? sec.color : AppColors.cardEdge,
               ),
             ),
             child: Row(
@@ -718,13 +734,13 @@ class _ScopeBar extends StatelessWidget {
                 Icon(
                   icon,
                   size: 16,
-                  color: active ? AppColors.terracottaText : AppColors.inkMuted,
+                  color: active ? sec.text : AppColors.inkMuted,
                 ),
                 const SizedBox(width: 6),
                 Text(
                   label,
                   style: AppTextStyles.label.copyWith(
-                    color: active ? AppColors.terracottaText : AppColors.ink,
+                    color: active ? sec.text : AppColors.ink,
                     fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                   ),
                 ),
@@ -834,8 +850,12 @@ class _NearbyBanner extends StatelessWidget {
                           ? null
                           : () => onSubmitPlace(controller.text),
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.terracotta,
-                        foregroundColor: AppColors.onBrand,
+                        backgroundColor: SectionColors.of(
+                          AppSection.compra,
+                        ).color,
+                        foregroundColor: SectionColors.of(
+                          AppSection.compra,
+                        ).onColor,
                       ),
                       child: Text(l.shopCompareSearch),
                     ),
@@ -865,7 +885,7 @@ class _NearbyBanner extends StatelessWidget {
                 Icon(
                   Icons.location_on_outlined,
                   size: 18,
-                  color: AppColors.terracottaText,
+                  color: SectionColors.of(AppSection.compra).text,
                 ),
                 const SizedBox(width: 6),
                 Expanded(
@@ -899,62 +919,6 @@ class _NearbyBanner extends StatelessWidget {
                 ),
               ],
             ),
-    );
-  }
-}
-
-class _BasisToggle extends StatelessWidget {
-  const _BasisToggle({required this.basis, required this.onChanged});
-
-  final CompareBasis basis;
-  final ValueChanged<CompareBasis> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l;
-    Widget chip(String label, CompareBasis value) {
-      final selected = basis == value;
-      return Expanded(
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: () => onChanged(value),
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-            child: Ink(
-              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
-              decoration: BoxDecoration(
-                color: selected ? AppColors.terracottaBg : AppColors.card,
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-                border: Border.all(
-                  color: selected
-                      ? AppColors.terracotta.withValues(alpha: 0.45)
-                      : AppColors.cardEdge,
-                ),
-              ),
-              child: Text(
-                label,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.label.copyWith(
-                  color: selected
-                      ? AppColors.terracottaText
-                      : AppColors.inkMuted,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Row(
-      children: [
-        chip(l.shopCompareSameQty, CompareBasis.sameQuantity),
-        const SizedBox(width: AppSpacing.xs),
-        chip(l.shopCompareCheckout, CompareBasis.checkoutTotal),
-      ],
     );
   }
 }
@@ -1015,6 +979,7 @@ class _PairSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final sec = SectionColors.of(AppSection.compra);
     // Súpers en filas que saltan de línea: nada que deslizar.
     return Wrap(
       spacing: 6,
@@ -1033,12 +998,10 @@ class _PairSelector extends StatelessWidget {
                   child: Ink(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     decoration: BoxDecoration(
-                      color: active ? AppColors.terracottaBg : AppColors.card,
+                      color: active ? sec.tint : AppColors.card,
                       borderRadius: BorderRadius.circular(999),
                       border: Border.all(
-                        color: active
-                            ? AppColors.terracotta
-                            : AppColors.cardEdge,
+                        color: active ? sec.color : AppColors.cardEdge,
                       ),
                     ),
                     child: Row(
@@ -1051,9 +1014,7 @@ class _PairSelector extends StatelessWidget {
                         Text(
                           info.label,
                           style: AppTextStyles.label.copyWith(
-                            color: active
-                                ? AppColors.terracottaText
-                                : AppColors.ink,
+                            color: active ? sec.text : AppColors.ink,
                             fontWeight: active
                                 ? FontWeight.w700
                                 : FontWeight.w500,
@@ -1132,8 +1093,10 @@ class _SplitStoreCard extends StatelessWidget {
                 ),
               ),
               Text(
-                '≈ ${money(total)}',
-                style: AppTextStyles.numeric(AppTextStyles.title),
+                money(total),
+                style: AppTextStyles.numeric(
+                  AppTextStyles.title,
+                ).copyWith(fontWeight: FontWeight.w800),
               ),
             ],
           ),
@@ -1188,6 +1151,7 @@ class _StoreCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    final sec = SectionColors.of(AppSection.compra);
     final key = homeKeyForCatalog(basket.store);
     final market = Supermarket.byKey(key);
     final label = market?.label ?? Supermarket.labelFor(key);
@@ -1197,114 +1161,213 @@ class _StoreCard extends StatelessWidget {
         : comparison.comparableTotal(basket, basis: basis);
     final missing = [
       for (var i = 0; i < itemNames.length; i++)
-        if (!basket.lines.containsKey(i)) itemNames[i],
+        if (!basket.lines.containsKey(i)) i,
     ];
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        child: Ink(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          decoration: AppTheme.surfaceDecoration(
+    final sub = [
+      l.shopCompareFound(basket.found, comparison.itemCount),
+      if (missing.length == 1)
+        l.shopCompareMissingOne(itemNames[missing.first].toLowerCase())
+      else if (missing.length > 1)
+        l.shopCompareMissingMany(missing.length),
+      if (distanceMeters != null) formatDistance(distanceMeters!),
+      if (isMain) l.shopCompareIsMain,
+    ].join(' · ');
+    final lines = basket.lines.values.toList()
+      ..sort((a, b) => a.index.compareTo(b.index));
+
+    return Container(
+      decoration:
+          AppTheme.surfaceDecoration(
             radius: AppRadius.md,
             elevation: cheapest ? 2 : 1,
-            color: cheapest ? AppColors.sageBg : null,
+          ).copyWith(
+            border: cheapest
+                ? Border.all(
+                    color: sec.color.withValues(alpha: 0.55),
+                    width: 1.5,
+                  )
+                : null,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  if (market != null)
-                    SupermarketBadge(supermarket: market, size: 36)
-                  else
-                    Icon(
-                      Icons.storefront_outlined,
-                      size: 36,
-                      color: AppColors.woodDark,
+      clipBehavior: Clip.antiAlias,
+      child: Material(
+        color: Colors.transparent,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            InkWell(
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Row(
+                  children: [
+                    if (market != null)
+                      SupermarketBadge(supermarket: market, size: 40)
+                    else
+                      Icon(
+                        Icons.storefront_outlined,
+                        size: 40,
+                        color: AppColors.woodDark,
+                      ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(label, style: AppTextStyles.title),
+                          const SizedBox(height: 2),
+                          Text(
+                            sub,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.labelMuted,
+                          ),
+                        ],
+                      ),
                     ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    const SizedBox(width: AppSpacing.sm),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text(label, style: AppTextStyles.title),
                         Text(
-                          [
-                            l.shopCompareFound(
-                              basket.found,
-                              comparison.itemCount,
-                            ),
-                            if (distanceMeters != null)
-                              formatDistance(distanceMeters!),
-                            if (isMain) l.shopCompareIsMain,
-                          ].join(' · '),
-                          style: AppTextStyles.labelMuted,
+                          money(total),
+                          style: AppTextStyles.numeric(
+                            AppTextStyles.title,
+                          ).copyWith(fontSize: 20, fontWeight: FontWeight.w800),
                         ),
+                        const SizedBox(height: 2),
+                        if (cheapest)
+                          _Pill(
+                            text: l.shopCompareCheapest,
+                            fg: sec.onColor,
+                            bg: sec.color,
+                          )
+                        else if (!partial && extra > 0.005)
+                          Text(
+                            '+${money(extra)}',
+                            style: AppTextStyles.label.copyWith(
+                              color: AppColors.terracottaText,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
                       ],
                     ),
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        '≈ ${money(total)}',
-                        style: AppTextStyles.numeric(AppTextStyles.title),
+                    const SizedBox(width: 4),
+                    AnimatedRotation(
+                      turns: expanded ? 0.5 : 0,
+                      duration: const Duration(milliseconds: 200),
+                      child: Icon(
+                        Icons.expand_more_rounded,
+                        color: AppColors.inkMuted,
                       ),
-                      if (cheapest)
-                        Text(
-                          l.shopCompareCheapest,
-                          style: AppTextStyles.label.copyWith(
-                            color: AppColors.sage,
-                          ),
-                        )
-                      else if (!partial && extra > 0.005)
-                        Text(
-                          '+${money(extra)}',
-                          style: AppTextStyles.label.copyWith(
-                            color: AppColors.terracottaText,
-                          ),
-                        ),
-                    ],
-                  ),
-                ],
-              ),
-              if (expanded) ...[
-                const SizedBox(height: AppSpacing.md),
-                for (final line in basket.lines.values)
-                  _LineRow(
-                    line: line,
-                    query: itemNames[line.index],
-                    basis: basis,
-                  ),
-                if (missing.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    l.shopCompareMissing(missing.join(', ')),
-                    style: AppTextStyles.labelMuted,
-                  ),
-                ],
-                if (onPick != null && !isMain) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  FilledButton.icon(
-                    onPressed: onPick,
-                    icon: const Icon(Icons.storefront_rounded, size: 18),
-                    label: Text(l.shopCompareSetMain),
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(44),
-                      backgroundColor: AppColors.terracotta,
-                      foregroundColor: AppColors.onBrand,
                     ),
-                  ),
-                ],
-              ],
+                  ],
+                ),
+              ),
+            ),
+            if (expanded) ...[
+              Divider(height: 1, thickness: 1, color: AppColors.cardEdge),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.xs,
+                  AppSpacing.md,
+                  AppSpacing.md,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (n, line) in lines.indexed) ...[
+                      if (n > 0 && !storeCompareCompactRows)
+                        Divider(
+                          height: 1,
+                          thickness: 1,
+                          color: AppColors.cardEdge.withValues(alpha: 0.6),
+                        ),
+                      _LineRow(
+                        line: line,
+                        query: itemNames[line.index],
+                        basis: basis,
+                        counted:
+                            partial ||
+                            comparison.common.isEmpty ||
+                            comparison.common.contains(line.index),
+                      ),
+                    ],
+                    for (final i in missing) ...[
+                      if (!storeCompareCompactRows)
+                        Divider(
+                          height: 1,
+                          thickness: 1,
+                          color: AppColors.cardEdge.withValues(alpha: 0.6),
+                        ),
+                      _MissingRow(name: itemNames[i]),
+                    ],
+                    if (onPick != null && !isMain) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      FilledButton.icon(
+                        onPressed: onPick,
+                        icon: const Icon(Icons.storefront_rounded, size: 18),
+                        label: Text(l.shopCompareSetMain),
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size.fromHeight(46),
+                          backgroundColor: sec.color,
+                          foregroundColor: sec.onColor,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
             ],
-          ),
+          ],
         ),
       ),
     );
   }
+}
+
+/// Filas en formato ticket (una línea, foto pequeña) en vez de foto + detalle.
+/// Opción B de la propuesta; la A es la de por defecto.
+bool storeCompareCompactRows = false;
+
+class _Pill extends StatelessWidget {
+  const _Pill({required this.text, required this.fg, required this.bg});
+
+  final String text;
+  final Color fg;
+  final Color bg;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    decoration: BoxDecoration(
+      color: bg,
+      borderRadius: BorderRadius.circular(999),
+    ),
+    child: Text(
+      text,
+      style: AppTextStyles.label.copyWith(
+        fontSize: 12,
+        color: fg,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
+}
+
+String _capitalized(String s) =>
+    s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+
+String _squash(String s) => s.toLowerCase().replaceAll(RegExp(r'\s+'), '');
+
+/// Nombre del producto del súper sin repetir el formato: "Vino blanco 1 l"
+/// en vez de "Vino blanco 1 l · 1 L".
+String productLineText(SupermarketProduct p, String? packLabel) {
+  final name = p.displayName;
+  final pack = packLabel ?? p.quantity;
+  if (pack == null || pack.trim().isEmpty) return name;
+  if (_squash(name).contains(_squash(pack))) return name;
+  return '$name · $pack';
 }
 
 class _LineRow extends StatelessWidget {
@@ -1314,8 +1377,11 @@ class _LineRow extends StatelessWidget {
     required this.basis,
     this.badgeText,
     this.badgePositive = false,
+    this.counted = true,
   });
 
+  /// `false` si la línea no entra en el total (no la tienen todos los súpers).
+  final bool counted;
   final BasketLine line;
   final String query;
   final CompareBasis basis;
@@ -1327,45 +1393,98 @@ class _LineRow extends StatelessWidget {
     final l = context.l;
     final p = line.product;
     final ticket = isTicketPrice(p);
-    final packText = line.packLabel ?? p.quantity ?? '';
-    final unitText = line.unitPrice != null && line.unitLabel != null
-        ? '${money(line.unitPrice!)}/${line.unitLabel}'
-        : '';
-    final detail = [
-      if (ticket) l.shopCompareFromTickets else p.displayName,
-      if (!ticket && packText.isNotEmpty) packText,
-      if (!ticket && unitText.isNotEmpty) unitText,
-    ].join(' · ');
-    final showEquiv =
-        basis == CompareBasis.sameQuantity &&
-        line.sizeAdjusted &&
-        line.targetLabel != null &&
-        !ticket;
+    final detail = ticket
+        ? l.shopCompareFromTickets
+        : productLineText(p, line.packLabel);
+    final cost = line.costFor(basis);
+    final perPack = line.packs > 1 && p.price != null
+        ? '${line.packs} × ${money(p.price!)}'
+        : null;
+    final compact = storeCompareCompactRows;
+
+    final priceStyle = AppTextStyles.numeric(
+      AppTextStyles.bodyStrong,
+    ).copyWith(color: counted ? null : AppColors.inkMuted);
+    final badge = !counted
+        ? _Pill(
+            text: l.shopCompareNotCounted,
+            fg: AppColors.inkMuted,
+            bg: AppColors.iconTile,
+          )
+        : badgeText == null
+        ? null
+        : _Pill(
+            text: badgeText!,
+            fg: badgePositive ? AppColors.sage : AppColors.inkMuted,
+            bg: badgePositive ? AppColors.sageBg : AppColors.iconTile,
+          );
+
+    if (compact) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 5),
+        child: Row(
+          children: [
+            FoodImage(
+              name: query,
+              imageUrl: p.imageUrl,
+              size: 30,
+              radius: 8,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            if (line.packs > 1) ...[
+              Text(
+                '${line.packs}×',
+                style: AppTextStyles.bodyStrong.copyWith(
+                  color: SectionColors.of(AppSection.compra).text,
+                ),
+              ),
+              const SizedBox(width: 4),
+            ],
+            Expanded(
+              child: Text(
+                _capitalized(query),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.body,
+              ),
+            ),
+            if (badge != null) ...[badge, const SizedBox(width: 6)],
+            Text(money(cost), style: priceStyle),
+          ],
+        ),
+      );
+    }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          FoodImage(
+            name: query,
+            imageUrl: p.imageUrl,
+            size: 48,
+            radius: 12,
+            fit: BoxFit.contain,
+          ),
+          const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(query, style: AppTextStyles.bodyStrong),
+                Text(
+                  _capitalized(query),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.bodyStrong,
+                ),
+                const SizedBox(height: 2),
                 Text(
                   detail,
-                  maxLines: 2,
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.labelMuted,
                 ),
-                if (showEquiv)
-                  Text(
-                    l.shopCompareEquiv(
-                      line.targetLabel!,
-                      money(line.checkoutCost),
-                    ),
-                    style: AppTextStyles.labelMuted.copyWith(fontSize: 12),
-                  ),
               ],
             ),
           ),
@@ -1373,36 +1492,63 @@ class _LineRow extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(
-                basis == CompareBasis.checkoutTotal && line.packs > 1
-                    ? '${line.packs} × ${money(p.price!)}'
-                    : money(line.costFor(basis)),
-                style: AppTextStyles.numeric(AppTextStyles.body),
-              ),
-              if (badgeText != null)
-                Container(
-                  margin: const EdgeInsets.only(top: 2),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 1,
-                  ),
-                  decoration: BoxDecoration(
-                    color: badgePositive
-                        ? AppColors.sageBg
-                        : AppColors.iconTile,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    badgeText!,
-                    style: AppTextStyles.label.copyWith(
-                      fontSize: 12,
-                      color: badgePositive
-                          ? AppColors.sage
-                          : AppColors.inkMuted,
-                    ),
-                  ),
+              Text(money(cost), style: priceStyle),
+              if (perPack != null)
+                Text(
+                  perPack,
+                  style: AppTextStyles.labelMuted.copyWith(fontSize: 12),
                 ),
+              if (badge != null) ...[const SizedBox(height: 2), badge],
             ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MissingRow extends StatelessWidget {
+  const _MissingRow({required this.name});
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final compact = storeCompareCompactRows;
+    final size = compact ? 30.0 : 48.0;
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: compact ? 5 : 10),
+      child: Row(
+        children: [
+          Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              color: AppColors.iconTile,
+              borderRadius: BorderRadius.circular(compact ? 8 : 12),
+            ),
+            child: Icon(
+              Icons.remove_shopping_cart_outlined,
+              size: compact ? 16 : 22,
+              color: AppColors.inkMuted,
+            ),
+          ),
+          SizedBox(width: compact ? AppSpacing.sm : AppSpacing.md),
+          Expanded(
+            child: Text(
+              _capitalized(name),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: (compact ? AppTextStyles.body : AppTextStyles.bodyStrong)
+                  .copyWith(color: AppColors.inkMuted),
+            ),
+          ),
+          Text(
+            l.shopCompareNotHere,
+            style: AppTextStyles.labelMuted.copyWith(
+              fontStyle: FontStyle.italic,
+            ),
           ),
         ],
       ),

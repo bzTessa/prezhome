@@ -4921,17 +4921,6 @@ class AppLocalizationsBs extends AppLocalizations {
   String get shopCompareTwoStores => 'Podijeli na 2';
 
   @override
-  String get shopCompareSameQty => 'Ista količina';
-
-  @override
-  String get shopCompareCheckout => 'Na blagajni';
-
-  @override
-  String shopCompareEquiv(String target, String pack) {
-    return 'ekviv. $target · pak. $pack';
-  }
-
-  @override
   String shopCompareSplitSave(String amount) {
     return 'Ušteda ≈ $amount';
   }
@@ -4946,6 +4935,22 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get shopCompareSplitOnlyHere => 'Samo ovdje';
+
+  @override
+  String shopCompareMissingOne(String name) {
+    return 'nema $name';
+  }
+
+  @override
+  String shopCompareMissingMany(int count) {
+    return 'nedostaje $count';
+  }
+
+  @override
+  String get shopCompareNotHere => 'Nemaju';
+
+  @override
+  String get shopCompareNotCounted => 'van ukupnog';
 
   @override
   String shopCompareSplitMissing(String names) {

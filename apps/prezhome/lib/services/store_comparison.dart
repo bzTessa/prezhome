@@ -401,6 +401,63 @@ String? comparisonRelaxedQuery(String cleanQuery) {
   return relaxed.join(' ');
 }
 
+/// Especias y hierbas: se compra un bote, pida lo que pida la receta. El
+/// aceite, el vinagre o las salsas sí van por cantidad.
+bool _oneJarIsEnough(String name) =>
+    isCondiment(name) &&
+    !RegExp(
+      r'aceite|vinagre|vino|salsa|caldo|tomate',
+    ).hasMatch(_stripAccents(name));
+
+/// Junta las líneas repetidas de la lista ("concentrado de tomate" de dos
+/// recetas) en una sola, sumando cantidades cuando la unidad casa (g/kg y
+/// ml/l se pasan a g y ml). Las especias no se suman: con un bote basta.
+/// [groups] dice qué posiciones originales hay detrás de cada línea.
+({List<BasketItem> items, List<List<int>> groups}) mergeBasketItems(
+  List<BasketItem> input,
+) {
+  final items = <BasketItem>[];
+  final groups = <List<int>>[];
+  final byKey = <String, int>{};
+  ({double qty, String unit})? norm(BasketItem i) {
+    final base = _itemBaseMeasure(i);
+    if (base != null) return base;
+    final q = i.quantity;
+    if (q == null || q <= 0) return null;
+    return (qty: q, unit: (i.unit ?? '').trim().toLowerCase());
+  }
+
+  for (var idx = 0; idx < input.length; idx++) {
+    final it = input[idx];
+    final key = _cleanTokens(it.name).join(' ');
+    final at = key.isEmpty ? null : byKey[key];
+    if (at == null) {
+      if (key.isNotEmpty) byKey[key] = items.length;
+      items.add(it);
+      groups.add([idx]);
+      continue;
+    }
+    groups[at].add(idx);
+    final prev = items[at];
+    final a = norm(prev);
+    final b = norm(it);
+    if (_oneJarIsEnough(it.name) || b == null) continue;
+    if (a == null) {
+      // Uno sin cantidad y otro con ella: manda la cantidad conocida.
+      if (prev.quantity == null) items[at] = it;
+      continue;
+    }
+    if (a.unit != b.unit) continue;
+    final base = _itemBaseMeasure(prev) != null;
+    items[at] = (
+      name: prev.name,
+      quantity: a.qty + b.qty,
+      unit: base ? a.unit : prev.unit,
+    );
+  }
+  return (items: items, groups: groups);
+}
+
 /// Unidades del producto si el formato las dice ("12 ud", "6 x 33 cl",
 /// "6 huevos"). Null si no.
 int? _countInSize(String? size) => packUnitCount(size);
@@ -580,6 +637,8 @@ int _specialtyCount(String query, SupermarketProduct product) {
 int packsNeeded(BasketItem item, SupermarketProduct product) {
   final qty = item.quantity;
   if (qty == null || qty <= 0) return 1;
+  // Un bote de especia basta: "233 g de pimentón" no son 7 botes.
+  if (_oneJarIsEnough(item.name)) return 1;
   // Del ticket no se sabe el formato: se cuenta lo que se suele comprar.
   if (isTicketPrice(product)) return 1;
   // Algunos catálogos (Consum) no traen formato: va en el nombre
@@ -788,6 +847,7 @@ BasketLine? pickBasketLine(
     final effMeasure = effectiveMeasure(p);
     int packs;
     if (effectiveTarget != null &&
+        !_oneJarIsEnough(item.name) &&
         _itemBaseMeasure(item) == null &&
         effMeasure != null &&
         effMeasure.unit == effectiveTarget.unit &&
