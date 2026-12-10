@@ -193,6 +193,16 @@ class ApproxPrice {
       return null;
     }
 
+    // Cucharadas, pizcas, tazas…: a gramos (o ml) y al precio por kilo o
+    // litro. "2 cda" de aceite son 30 ml, no una botella.
+    final spoonGrams = _spoonGrams(u);
+    if (spoonGrams != null) {
+      final amount = spoonGrams * qty / 1000.0;
+      final perKgOrL = _l(tokens) ?? _kg(tokens) ?? _byCategoryKg(name);
+      if (perKgOrL != null) return perKgOrL * amount;
+      return 0.05 * qty;
+    }
+
     // Peso: convertir a kg.
     double? kg;
     if (u == 'g' || u == 'gr' || u == 'gramo' || u == 'gramos') {
@@ -219,14 +229,21 @@ class ApproxPrice {
       return null;
     }
 
-    // Cucharadas/pizcas de especias: coste despreciable pero no nulo.
-    if (u.contains('cucharad') || u.contains('pizca')) {
-      return 0.05 * qty;
-    }
-
     // Sin unidad clara: asumimos ~0.15 kg por el precio del alimento/categoría.
     final perKg = _kg(tokens) ?? _byCategoryKg(name);
     if (perKg != null) return perKg * 0.15 * qty;
+    return null;
+  }
+
+  /// Gramos (o ml) de una medida de cocina; null si no lo es.
+  static double? _spoonGrams(String u) {
+    if (u.startsWith('cucharadita') || u.startsWith('cdta') || u == 'cdtas') {
+      return 5;
+    }
+    if (u.startsWith('cucharada') || u == 'cda' || u == 'cdas') return 15;
+    if (u.startsWith('pizca')) return 0.5;
+    if (u.startsWith('chorr')) return 10;
+    if (u.startsWith('taza') || u.startsWith('vaso')) return 200;
     return null;
   }
 
