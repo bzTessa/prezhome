@@ -405,9 +405,9 @@ String? comparisonRelaxedQuery(String cleanQuery) {
 /// aceite, el vinagre o las salsas sí van por cantidad.
 bool _oneJarIsEnough(String name) =>
     isCondiment(name) &&
-    !RegExp(r'aceite|vinagre|vino|salsa|caldo|tomate').hasMatch(
-      _stripAccents(name),
-    );
+    !RegExp(
+      r'aceite|vinagre|vino|salsa|caldo|tomate',
+    ).hasMatch(_stripAccents(name));
 
 /// Junta las líneas repetidas de la lista ("concentrado de tomate" de dos
 /// recetas) en una sola, sumando cantidades cuando la unidad casa (g/kg y
