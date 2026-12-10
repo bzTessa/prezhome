@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../theme/app_motion.dart';
+import '../../theme/app_section.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/aisle_label.dart';
 import '../../utils/shopping_display.dart';
@@ -983,27 +984,28 @@ class _CheckCircle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Azul de Compra: el check dice "en el carro" con el color de la pestaña.
+    final sec = SectionColors.of(AppSection.compra);
     return AnimatedContainer(
-      duration: AppMotion.fast,
+      duration: AppMotion.effectiveDuration(
+        AppMotion.fast,
+        reduceMotion: AppMotion.reduceMotionOf(context),
+      ),
       curve: AppMotion.easeOut,
       width: 26,
       height: 26,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: checked ? AppColors.done : Colors.transparent,
+        color: checked ? sec.color : Colors.transparent,
         border: Border.all(
           color: checked
-              ? AppColors.done
+              ? sec.color
               : AppColors.woodDark.withValues(alpha: 0.45),
           width: 2,
         ),
       ),
       child: checked
-          ? const Icon(
-              Icons.check_rounded,
-              size: 18,
-              color: AppColors.onTerracotta,
-            )
+          ? Icon(Icons.check_rounded, size: 18, color: sec.onColor)
           : null,
     );
   }

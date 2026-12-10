@@ -189,6 +189,10 @@ class OfflineRepository {
   /// Número de operaciones pendientes de sincronizar (tras cargar la cola).
   int get pendingCount => _queue.length;
 
+  /// ¿Queda por enviar algún cambio de la fila [id]?
+  bool hasPendingFor(String id) =>
+      _queue.pending.any((op) => op.table == table && op.id == id);
+
   /// Clave de caché de la lista remota, namespaced por hogar.
   String get _cacheKey => 'cache:$table:$_homeId';
 
@@ -327,7 +331,10 @@ class OfflineRepository {
   /// Aplica un cambio local de forma OPTIMISTA: lo encola, persiste la cola,
   /// actualiza la caché efectiva en disco e intenta drenar en segundo plano.
   /// El cambio NO se pierde aunque no haya red: queda en la cola.
-  Future<void> applyLocalWrite(PendingOp op) async {
+  ///
+  /// Con [awaitDrain] en false vuelve en cuanto el cambio está en la caché
+  /// (la pantalla lo pinta ya) y el envío sigue en segundo plano.
+  Future<void> applyLocalWrite(PendingOp op, {bool awaitDrain = true}) async {
     await _ensureQueueLoaded();
     _queue.enqueue(op);
     await _persistQueue();
@@ -345,7 +352,12 @@ class OfflineRepository {
     _changes.add(null);
 
     // Intento de drenado en segundo plano (idempotente, respeta el gate).
-    await tryDrain();
+    final drain = tryDrain();
+    if (awaitDrain) {
+      await drain;
+    } else {
+      unawaited(drain.then((_) {}, onError: (_) {}));
+    }
   }
 
   /// Intenta drenar la cola SOLO si el gate lo permite (idempotente: un intento
@@ -367,7 +379,15 @@ class OfflineRepository {
   /// éxito la quita y persiste; si FALLA (sin red), DETIENE el drenado sin
   /// perder las restantes y marca el gate como "offline". Documentado como
   /// parada ante el primer fallo para no spamear reintentos.
-  Future<DrainResult> _drainInternal() async {
+  Future<DrainResult> _drainInternal() {
+    // Un solo drenado a la vez: dos en paralelo enviaban la misma op dos
+    // veces (productos repetidos al añadir y refrescar a la vez).
+    return _draining ??= _drainOnce().whenComplete(() => _draining = null);
+  }
+
+  Future<DrainResult>? _draining;
+
+  Future<DrainResult> _drainOnce() async {
     final ops = _pendingForTable();
     if (ops.isEmpty) {
       return const DrainResult(sent: 0, stoppedByFailure: false, remaining: 0);

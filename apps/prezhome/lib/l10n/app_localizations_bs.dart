@@ -10296,4 +10296,9 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get kidHolidaysTap => 'Dodirni ako je na raspustu';
+
+  @override
+  String shopCartCount(int count) {
+    return '$count u korpi';
+  }
 }

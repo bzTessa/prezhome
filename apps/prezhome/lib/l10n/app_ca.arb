@@ -2498,5 +2498,6 @@
   "kidSnackStop": "No s'emporta res",
   "kidHolidaysTitle": "Vacances",
   "kidSchoolOn": "Hi ha escola",
-  "kidHolidaysTap": "Toca si és de vacances"
+  "kidHolidaysTap": "Toca si és de vacances",
+  "shopCartCount": "{count} al carro"
 }

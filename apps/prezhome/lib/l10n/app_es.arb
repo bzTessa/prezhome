@@ -5989,5 +5989,13 @@
   "kidSnackStop": "No se lleva nada",
   "kidHolidaysTitle": "Vacaciones",
   "kidSchoolOn": "Hay cole",
-  "kidHolidaysTap": "Toca si está de vacaciones"
+  "kidHolidaysTap": "Toca si está de vacaciones",
+  "shopCartCount": "{count} en el carro",
+  "@shopCartCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

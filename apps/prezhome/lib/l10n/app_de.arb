@@ -2498,5 +2498,6 @@
   "kidSnackStop": "Nichts mitnehmen",
   "kidHolidaysTitle": "Ferien",
   "kidSchoolOn": "Schulzeit",
-  "kidHolidaysTap": "Tippen, wenn Ferien sind"
+  "kidHolidaysTap": "Tippen, wenn Ferien sind",
+  "shopCartCount": "{count} im Wagen"
 }

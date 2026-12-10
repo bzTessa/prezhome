@@ -10397,4 +10397,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get kidHolidaysTap => 'Touche si c\'est les vacances';
+
+  @override
+  String shopCartCount(int count) {
+    return '$count dans le panier';
+  }
 }
