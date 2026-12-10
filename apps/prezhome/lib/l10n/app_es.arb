@@ -3077,19 +3077,6 @@
   },
   "shopCompareOneStore": "1 súper",
   "shopCompareTwoStores": "Repartir en 2",
-  "shopCompareSameQty": "Misma cantidad",
-  "shopCompareCheckout": "En caja",
-  "shopCompareEquiv": "equiv. {target} · envase {pack}",
-  "@shopCompareEquiv": {
-    "placeholders": {
-      "target": {
-        "type": "String"
-      },
-      "pack": {
-        "type": "String"
-      }
-    }
-  },
   "shopCompareSplitSave": "Ahorras ≈ {amount}",
   "@shopCompareSplitSave": {
     "placeholders": {
@@ -3108,6 +3095,24 @@
     }
   },
   "shopCompareSplitOnlyHere": "Solo aquí",
+  "shopCompareMissingOne": "falta {name}",
+  "@shopCompareMissingOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopCompareMissingMany": "faltan {count}",
+  "@shopCompareMissingMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopCompareNotHere": "No lo tienen",
+  "shopCompareNotCounted": "fuera del total",
   "shopCompareSplitMissing": "Se quedan en esta lista: {names}",
   "@shopCompareSplitMissing": {
     "placeholders": {

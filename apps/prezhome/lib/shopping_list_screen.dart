@@ -2386,6 +2386,10 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   Future<void> _compareStores(List<ShoppingListItem> items) async {
     if (items.isEmpty) return;
     final list = items.take(StoreComparisonService.maxItems).toList();
+    // La misma cosa apuntada dos veces (de dos recetas) se compara una vez.
+    final merged = mergeBasketItems([
+      for (final i in list) (name: i.name, quantity: i.quantity, unit: i.unit),
+    ]);
     final service = StoreComparisonService(_client);
     await showModalBottomSheet<void>(
       context: context,
@@ -2394,20 +2398,14 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       builder: (ctx) => StoreComparisonSheet(
-        itemNames: [for (final i in list) i.name],
+        itemNames: [for (final i in merged.items) i.name],
         currentStore: _listStoreKey,
         homeStores: _superKeys,
         nearbyService: NearbyStoresService(),
-        load: () => service.compare([
-          for (final i in list)
-            (name: i.name, quantity: i.quantity, unit: i.unit),
-        ], catalogSearchOrder(null)),
+        load: () => service.compare(merged.items, catalogSearchOrder(null)),
         loadForStores: (catalogs, {allowedHomeStores, includeTickets = true}) =>
             service.compare(
-              [
-                for (final i in list)
-                  (name: i.name, quantity: i.quantity, unit: i.unit),
-              ],
+              merged.items,
               catalogs,
               allowedHomeStores: allowedHomeStores,
               includeTickets: includeTickets,
@@ -2418,7 +2416,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         },
         onSplitIntoTwoLists: (split) async {
           Navigator.of(ctx).pop();
-          await _splitIntoTwoLists(list, split);
+          await _splitIntoTwoLists(list, merged.groups, split);
         },
       ),
     );
@@ -2445,6 +2443,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   /// persistiendo el cambio de `list_id` offline-first con opción a deshacer.
   Future<void> _splitIntoTwoLists(
     List<ShoppingListItem> sourceItems,
+    List<List<int>> groups,
     TwoStoreSplit split,
   ) async {
     final listAId = await _findOrCreateStoreList(split.storeA);
@@ -2457,19 +2456,21 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
 
     Future<void> moveLines(List<SplitLine> lines, String targetListId) async {
       for (final sl in lines) {
-        if (sl.itemIndex < 0 || sl.itemIndex >= sourceItems.length) continue;
-        final item = sourceItems[sl.itemIndex];
-        if (item.id == null || item.listId == targetListId) continue;
-        previous.add((item, item.listId));
-        await _repo.applyLocalWrite(
-          buildUpdateOp(
-            table: kShoppingTable,
-            id: item.id!,
-            changes: {'list_id': targetListId},
-            nowMillis: nowMillis,
-            seq: _nextSeq(),
-          ),
-        );
+        if (sl.itemIndex < 0 || sl.itemIndex >= groups.length) continue;
+        for (final at in groups[sl.itemIndex]) {
+          final item = sourceItems[at];
+          if (item.id == null || item.listId == targetListId) continue;
+          previous.add((item, item.listId));
+          await _repo.applyLocalWrite(
+            buildUpdateOp(
+              table: kShoppingTable,
+              id: item.id!,
+              changes: {'list_id': targetListId},
+              nowMillis: nowMillis,
+              seq: _nextSeq(),
+            ),
+          );
+        }
       }
     }
 
