@@ -10369,4 +10369,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get kidHolidaysTap => 'Tippen, wenn Ferien sind';
+
+  @override
+  String get tskStartTypical => 'Mit den üblichen starten';
 }

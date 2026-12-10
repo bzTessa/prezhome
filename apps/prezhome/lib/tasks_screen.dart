@@ -323,6 +323,45 @@ class _TasksScreenState extends State<TasksScreen> {
     super.dispose();
   }
 
+  /// Casa nueva sin tareas: las de siempre de un toque, para hoy y con su
+  /// repetición, sin repartir (en casa puede haber peques).
+  Future<void> _startTypical(_TasksData data) async {
+    final user = _client.auth.currentUser;
+    final homeId = data.homeId;
+    if (user == null || homeId == null) return;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    HapticFeedback.lightImpact();
+    try {
+      await _client.from('tasks').insert([
+        for (final p in taskPresets)
+          if (const {
+            'dishes',
+            'trash',
+            'vacuum',
+            'bathroom',
+            'laundry',
+          }.contains(p.key))
+            HomeTask(
+              id: '',
+              homeId: homeId,
+              title: context.l.taskPreset(p.key),
+              recurrence: p.recurrence,
+              dueDate: today,
+            ).toInsertMap(createdBy: user.id),
+      ]);
+      _reload();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(friendlyError(e)),
+          backgroundColor: AppColors.expired,
+        ),
+      );
+    }
+  }
+
   void _reload() {
     final future = _load();
     setState(() {
@@ -981,6 +1020,8 @@ class _TasksScreenState extends State<TasksScreen> {
                   image: 'assets/images/vacio_tareas.png',
                   actionLabel: context.l.tskNew,
                   onAction: () => _openNew(data),
+                  secondaryLabel: context.l.tskStartTypical,
+                  onSecondary: () => _startTypical(data),
                 ),
             ],
           );

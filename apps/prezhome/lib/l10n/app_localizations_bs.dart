@@ -10296,4 +10296,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get kidHolidaysTap => 'Dodirni ako je na raspustu';
+
+  @override
+  String get tskStartTypical => 'Počni s uobičajenim';
 }

@@ -15110,6 +15110,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Toca si está de vacaciones'**
   String get kidHolidaysTap;
+
+  /// No description provided for @tskStartTypical.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar con las de siempre'**
+  String get tskStartTypical;
 }
 
 class _AppLocalizationsDelegate

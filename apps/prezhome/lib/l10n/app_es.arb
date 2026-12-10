@@ -2581,9 +2581,21 @@
   "aiSaveNew": "Guardar en el inventario",
   "kzMyKitchen": "Mi cocina",
   "kzSoonCount": "{count, plural, =1{1 caduca pronto} other{{count} caducan pronto}}",
-  "@kzSoonCount": {"placeholders": {"count": {"type": "int"}}},
+  "@kzSoonCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "kzExpiredCount": "{count, plural, =1{1 caducado} other{{count} caducados}}",
-  "@kzExpiredCount": {"placeholders": {"count": {"type": "int"}}},
+  "@kzExpiredCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "kzEmpty": "Vacía",
   "kzAllGood": "Al día",
   "phStore": "Elegir producto del súper",
@@ -4893,7 +4905,22 @@
   "tourMasBody": "Para apuntar lo que sea desde cualquier pantalla: algo que falta, una tarea, el ticket del súper o la foto de un plato.",
   "tourCasaTitle": "Y cuando quieras, más",
   "tourCasaBody": "Mascotas, facturas, plantas o el coche se encienden en {home} > {extras}. Este tour está en {settings} > {help}.",
-  "@tourCasaBody": {"placeholders": {"home": {"type": "String"}, "extras": {"type": "String"}, "settings": {"type": "String"}, "help": {"type": "String"}}},
+  "@tourCasaBody": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "extras": {
+        "type": "String"
+      },
+      "settings": {
+        "type": "String"
+      },
+      "help": {
+        "type": "String"
+      }
+    }
+  },
   "stTour": "Ver el tour de la app",
   "stTourSub": "Un repaso rápido de cada pestaña",
   "pqTitle": "Peques",
@@ -5358,13 +5385,37 @@
   "awEmptyTitle": "¿Os vais unos días?",
   "awEmptyMsg": "Pon las fechas: el plan no pondrá comidas esos días, te diremos qué caduca antes de volver y tendrás la lista para cerrar la casa.",
   "awLeaveIn": "{count, plural, =1{Os vais mañana} other{Os vais en {count} días}}",
-  "@awLeaveIn": {"placeholders": {"count": {"type": "int"}}},
+  "@awLeaveIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "awLeaveTomorrow": "Os vais mañana",
   "awLeaveToday": "Os vais hoy",
   "awAwayUntil": "De viaje hasta el {date}",
-  "@awAwayUntil": {"placeholders": {"date": {"type": "String"}}},
+  "@awAwayUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "awRange": "Del {from} al {until} · {nights} días",
-  "@awRange": {"placeholders": {"from": {"type": "String"}, "until": {"type": "String"}, "nights": {"type": "int"}}},
+  "@awRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      },
+      "nights": {
+        "type": "int"
+      }
+    }
+  },
   "awWhatChanges": "Esos días el plan no pone comidas y no hay avisos de cocina ni de caducidades.",
   "awChangeDates": "Cambiar fechas",
   "awCancel": "Ya no nos vamos",
@@ -5373,17 +5424,44 @@
   "awBeforeLeaving": "Gastar o congelar antes de iros",
   "awNothingExpires": "Nada caduca antes de volver.",
   "awExpiresOn": "Caduca el {date}",
-  "@awExpiresOn": {"placeholders": {"date": {"type": "String"}}},
+  "@awExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "awToFreezer": "Al congelador",
   "awFrozen": "{name}, al congelador",
-  "@awFrozen": {"placeholders": {"name": {"type": "String"}}},
+  "@awFrozen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "awCloseHouse": "Para cerrar la casa",
   "awChecklistCount": "Llevas {done} de {total}",
-  "@awChecklistCount": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@awChecklistCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "awAddItem": "Añadir a la lista",
   "awPaused": "Plan y avisos en pausa",
   "awChk": "{key, select, fridge{Gastar o congelar lo que caduca} trash{Sacar la basura} plants{Regar las plantas o pedir que las rieguen} pets{Quién cuida de las mascotas} windows{Cerrar ventanas y bajar persianas} plugs{Desenchufar lo que no haga falta} heating{Apagar la calefacción o el aire} water{Cerrar la llave del agua y del gas} keys{Dejar llaves a alguien de confianza} other{Otra cosa}}",
-  "@awChk": {"placeholders": {"key": {"type": "String"}}},
+  "@awChk": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
   "remTripTomorrow": "Mañana os vais",
   "remTripTomorrowBody": "Repasa la lista para cerrar la casa.",
   "remTripBack": "Hoy volvéis a casa",
@@ -5395,14 +5473,38 @@
   "xtCar": "Coche",
   "xtCarSub": "ITV, taller, ruedas e impuesto",
   "carEveryYears": "{count, plural, =1{Cada año} other{Cada {count} años}}",
-  "@carEveryYears": {"placeholders": {"count": {"type": "int"}}},
+  "@carEveryYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "carDeleteQ": "¿Quitar {name}?",
-  "@carDeleteQ": {"placeholders": {"name": {"type": "String"}}},
+  "@carDeleteQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "carDeleteBody": "Se borran también sus revisiones. El seguro sigue en Facturas.",
   "carInsuranceRenews": "Seguro · renueva el {date}",
-  "@carInsuranceRenews": {"placeholders": {"date": {"type": "String"}}},
+  "@carInsuranceRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "carCareKind": "{kind, select, itv{ITV} service{Revisión del taller} tyres{Cambiar ruedas} tax{Impuesto de circulación} other{Otra cosa}}",
-  "@carCareKind": {"placeholders": {"kind": {"type": "String"}}},
+  "@carCareKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "carCareOther": "Otra cosa",
   "carAdd": "Añadir coche",
   "carEmptyTitle": "Que no se pase la ITV",
@@ -5411,23 +5513,65 @@
   "carNameHint": "El coche, la furgo, la moto…",
   "carPlate": "Matrícula (opcional)",
   "carCareAddFor": "Algo de {name}",
-  "@carCareAddFor": {"placeholders": {"name": {"type": "String"}}},
+  "@carCareAddFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "carItvHint": "Pon la fecha de la pegatina. Los primeros 4 años no pasa; luego cada 2 años y desde los 10, cada año.",
   "carCareHint": "Pon cuándo toca y cada cuánto. Te avisamos ese día y en Hoy.",
   "carAmount": "Lo que suele costar (€, opcional)",
   "plantMore": "{count, plural, =1{y 1 más} other{y {count} más}}",
-  "@plantMore": {"placeholders": {"count": {"type": "int"}}},
+  "@plantMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "plantAnd": "y",
   "plantWaterTask": "Regar: {names}",
-  "@plantWaterTask": {"placeholders": {"names": {"type": "String"}}},
+  "@plantWaterTask": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "plantFeedTask": "Abonar: {names}",
-  "@plantFeedTask": {"placeholders": {"names": {"type": "String"}}},
+  "@plantFeedTask": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "plantWaterEvery": "{count, plural, =1{Riego a diario} other{Riego cada {count} días}}",
-  "@plantWaterEvery": {"placeholders": {"count": {"type": "int"}}},
+  "@plantWaterEvery": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "plantFeedEvery": "{count, plural, =1{Abono a diario} other{Abono cada {count} días}}",
-  "@plantFeedEvery": {"placeholders": {"count": {"type": "int"}}},
+  "@plantFeedEvery": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "plantEveryDays": "{count, plural, =1{A diario} other{Cada {count} días}}",
-  "@plantEveryDays": {"placeholders": {"count": {"type": "int"}}},
+  "@plantEveryDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "plantAdd": "Añadir planta",
   "plantEmptyTitle": "Que no se quede ninguna sin regar",
   "plantEmptyMsg": "Apunta tus plantas y cada cuánto se riegan. Las tareas de riego y abono aparecen solas en Tareas.",
@@ -5435,7 +5579,13 @@
   "plantTasksHint": "Las plantas que se riegan igual van en una sola tarea.",
   "plantPresetHint": "Elige qué planta es y ponemos su riego habitual. Lo puedes cambiar.",
   "plantKind": "{kind, select, pothos{Potos} monstera{Monstera} ficus{Ficus} calathea{Calathea} orchid{Orquídea} snake{Sansevieria} succulent{Suculenta} cactus{Cactus} herbs{Aromáticas} other{Otra}}",
-  "@plantKind": {"placeholders": {"kind": {"type": "String"}}},
+  "@plantKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "plantName": "Nombre",
   "plantRoom": "Dónde está (opcional)",
   "plantRoomHint": "Salón, terraza…",
@@ -5444,33 +5594,93 @@
   "plantNoFeed": "Sin abono",
   "plantTaskNote": "En invierno suelen pedir menos agua: cámbialo cuando quieras.",
   "guSavedSnack": "{count, plural, =1{Menú en el plan para 1} other{Menú en el plan para {count}}}",
-  "@guSavedSnack": {"placeholders": {"count": {"type": "int"}}},
+  "@guSavedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guToShopping": "Lo que falta, a la compra",
   "guNothingMissing": "Tienes todo en casa o ya en la lista",
   "guAddedN": "{count, plural, =1{1 producto a la compra} other{{count} productos a la compra}}",
-  "@guAddedN": {"placeholders": {"count": {"type": "int"}}},
+  "@guAddedN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guDeleteQ": "¿Anular «{title}»?",
-  "@guDeleteQ": {"placeholders": {"title": {"type": "String"}}},
+  "@guDeleteQ": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "guDeleteBody": "Se quitan sus platos del plan y las tareas que no estén hechas.",
   "guMeal": "{meal, select, breakfast{Desayuno} lunch{Comida} dinner{Cena} snack{Merienda} other{Comida}}",
-  "@guMeal": {"placeholders": {"meal": {"type": "String"}}},
+  "@guMeal": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
   "guPeople": "{count, plural, =1{1 persona} other{{count} personas}}",
-  "@guPeople": {"placeholders": {"count": {"type": "int"}}},
+  "@guPeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guCancel": "Anular",
   "guNoMenu": "Aún sin menú",
   "guTasksDone": "{done} de {total} tareas hechas",
-  "@guTasksDone": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@guTasksDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "guAddMenu": "Poner el menú",
   "guAdd": "Vienen invitados",
   "guEmptyTitle": "¿Viene gente a comer?",
   "guEmptyMsg": "Di cuándo y cuántos sois, elige el menú y te lo dejamos en el plan, con lo que falta para la compra y las tareas de antes y después.",
   "guAddDish": "Añadir un plato",
   "guDefaultTitle": "{meal} con invitados",
-  "@guDefaultTitle": {"placeholders": {"meal": {"type": "String"}}},
+  "@guDefaultTitle": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
   "guTask": "{key, select, clean{Limpiar la casa para {event}} drinks{Comprar bebida y hielo para {event}} table{Poner la mesa para {event}} cook{Cocinar para {event}} dishes{Recoger y fregar después de {event}} leftovers{Guardar las sobras de {event}} other{{event}}}",
-  "@guTask": {"placeholders": {"key": {"type": "String"}, "event": {"type": "String"}}},
+  "@guTask": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "event": {
+        "type": "String"
+      }
+    }
+  },
   "guTaskChip": "{key, select, clean{Limpiar la víspera} drinks{Bebida y hielo} table{Poner la mesa} cook{Cocinar} dishes{Recoger y fregar} leftovers{Guardar sobras} other{Otra}}",
-  "@guTaskChip": {"placeholders": {"key": {"type": "String"}}},
+  "@guTaskChip": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
   "guTitle": "Qué es",
   "guTitleHint": "Cena con los primos, cumple de Leo…",
   "guHowMany": "Cuántos sois",
@@ -5479,41 +5689,119 @@
   "guMore": "Uno más",
   "guMenu": "Menú",
   "guMenuHint": "{count, plural, =1{Va al plan de ese día para 1 persona.} other{Va al plan de ese día para {count} personas.}}",
-  "@guMenuHint": {"placeholders": {"count": {"type": "int"}}},
+  "@guMenuHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guTasks": "Tareas",
   "guTasksHint": "Se apuntan en Tareas el día que toca: la víspera, ese día o el siguiente.",
   "xtGuestsDue": "{title} · {count, plural, =1{1 persona} other{{count} personas}}",
-  "@xtGuestsDue": {"placeholders": {"title": {"type": "String"}, "count": {"type": "int"}}},
+  "@xtGuestsDue": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "remCarBody": "Márcalo hecho en Coche y te avisamos la próxima vez.",
   "remCarSoon": "En una semana: {title} ({car})",
-  "@remCarSoon": {"placeholders": {"title": {"type": "String"}, "car": {"type": "String"}}},
+  "@remCarSoon": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "car": {
+        "type": "String"
+      }
+    }
+  },
   "remCarSoonBody": "Buen momento para pedir cita.",
   "remGuests": "Mañana: {title}",
-  "@remGuests": {"placeholders": {"title": {"type": "String"}}},
+  "@remGuests": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "remGuestsBody": "{count, plural, =1{Para 1. Mira el menú, la compra y las tareas.} other{Para {count}. Mira el menú, la compra y las tareas.}}",
-  "@remGuestsBody": {"placeholders": {"count": {"type": "int"}}},
+  "@remGuestsBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "medTitle": "Botiquín",
   "medExtraSub": "Medicinas, caducidad y avisos de toma",
   "medZoneSub": "Medicinas y tiritas",
   "medNoDateHint": "Apunta la fecha de la caja y te avisa antes de que caduque",
   "medRemoved": "{name}, fuera del botiquín",
-  "@medRemoved": {"placeholders": {"name": {"type": "String"}}},
+  "@medRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "medLeft": "Quedan {n}",
-  "@medLeft": {"placeholders": {"n": {"type": "String"}}},
+  "@medLeft": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "medNoneLeft": "No queda",
   "medRunningLow": "Se acaba: {name}",
-  "@medRunningLow": {"placeholders": {"name": {"type": "String"}}},
+  "@medRunningLow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "medAddedToShopping": "{name}, en la lista (Farmacia)",
-  "@medAddedToShopping": {"placeholders": {"name": {"type": "String"}}},
+  "@medAddedToShopping": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "medReminderOn": "Aviso guardado. Solo lo ves tú",
   "medReminderOff": "Aviso quitado",
   "medExpired": "Caducó en {month}",
-  "@medExpired": {"placeholders": {"month": {"type": "String"}}},
+  "@medExpired": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "medExpires": "Caduca {month}",
-  "@medExpires": {"placeholders": {"month": {"type": "String"}}},
+  "@medExpires": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "medNoDate": "Sin fecha",
   "medReminderTip": "Aviso a las {times}",
-  "@medReminderTip": {"placeholders": {"times": {"type": "String"}}},
+  "@medReminderTip": {
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
   "medActions": "Opciones",
   "medTakeOne": "Gastar una",
   "medRemind": "Aviso de toma",
@@ -5526,17 +5814,47 @@
   "medExpiredNote": "Lo caducado se lleva a la farmacia: allí lo recogen.",
   "medNoAdvice": "La app no da consejos médicos. Sigue lo que te digan tu médico o tu farmacéutico.",
   "medCount": "{count, plural, =1{1 medicamento} other{{count} medicamentos}}",
-  "@medCount": {"placeholders": {"count": {"type": "int"}}},
+  "@medCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "medCountExpired": "{count, plural, =1{1 caducado} other{{count} caducados}}",
-  "@medCountExpired": {"placeholders": {"count": {"type": "int"}}},
+  "@medCountExpired": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "medCountSoon": "{count, plural, =1{1 caduca pronto} other{{count} caducan pronto}}",
-  "@medCountSoon": {"placeholders": {"count": {"type": "int"}}},
+  "@medCountSoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "medCountLow": "{count, plural, =1{1 se acaba} other{{count} se acaban}}",
-  "@medCountLow": {"placeholders": {"count": {"type": "int"}}},
+  "@medCountLow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "medAllGood": "Todo en fecha",
   "medName": "Nombre",
   "medForm": "{form, select, pills{Pastillas} syrup{Jarabe} sachets{Sobres} drops{Gotas} cream{Crema} spray{Spray} inhaler{Inhalador} firstaid{Curas} other{Otro}}",
-  "@medForm": {"placeholders": {"form": {"type": "String"}}},
+  "@medForm": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
   "medPickExpiry": "Fecha de caducidad",
   "medFor": "Para quién",
   "medHowMany": "Cuánto queda",
@@ -5553,13 +5871,31 @@
   "medDose": "Qué tomas (opcional)",
   "medRemindNoEnd": "Sin fecha de fin",
   "medRemindUntil": "Hasta el {date}",
-  "@medRemindUntil": {"placeholders": {"date": {"type": "String"}}},
+  "@medRemindUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "medRemindRemove": "Quitar el aviso",
   "medNotifTitle": "Toca: {name}",
-  "@medNotifTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@medNotifTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "medNotifBody": "Tu aviso de toma",
   "medToCabinet": "{count, plural, =1{1 cosa de farmacia, al botiquín} other{{count} cosas de farmacia, al botiquín}}",
-  "@medToCabinet": {"placeholders": {"count": {"type": "int"}}},
+  "@medToCabinet": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "medPhotoCamera": "Foto de la caja",
   "medPhotoCameraSub": "Lee el nombre, lo que trae y la caducidad",
   "medPhotoGallery": "Elegir una foto",
@@ -5567,17 +5903,37 @@
   "medPhotoNone": "No se lee ningún medicamento en la foto",
   "medPhotoReading": "Leyendo la caja…",
   "medPhotoSaved": "{count, plural, =1{1 guardado en el botiquín} other{{count} guardados en el botiquín}}",
-  "@medPhotoSaved": {"placeholders": {"count": {"type": "int"}}},
+  "@medPhotoSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "medPhotoReview": "Revisa lo que se lee",
   "medPhotoReviewSub": "Toca uno para corregirlo antes de guardarlo.",
   "medPhotoSave": "{count, plural, =1{Guardar 1} other{Guardar {count}}}",
-  "@medPhotoSave": {"placeholders": {"count": {"type": "int"}}},
+  "@medPhotoSave": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "medPhotoAdds": "Ya lo tienes: se suma",
   "medPhotoBox": "Trae {n}",
-  "@medPhotoBox": {"placeholders": {"n": {"type": "String"}}},
+  "@medPhotoBox": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "medPhotoNoDate": "Sin fecha: mírala en la caja",
   "homeNumbersTitle": "Tus números",
-  "@homeNumbersTitle": {"description": "Hoy: fila plegada con racha, calorías y gasto"},
+  "@homeNumbersTitle": {
+    "description": "Hoy: fila plegada con racha, calorías y gasto"
+  },
   "homeNumbersSub": "La semana de la casa, calorías y gasto",
   "shopSyncPlan": "Actualizar con el plan",
   "casaAddMore": "Añadir más",
@@ -5587,13 +5943,37 @@
   "planChipSaved": "Mis semanas",
   "frzTitle": "Mi congelador",
   "frzReady": "{count, plural, =1{1 ración lista} other{{count} raciones listas}}",
-  "@frzReady": {"placeholders": {"count": {"type": "int"}}},
+  "@frzReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzLegendDishes": "{count} de platos",
-  "@frzLegendDishes": {"placeholders": {"count": {"type": "int"}}},
+  "@frzLegendDishes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzLegendKits": "{count} en bolsas",
-  "@frzLegendKits": {"placeholders": {"count": {"type": "int"}}},
+  "@frzLegendKits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzLegendCombos": "{count} para montar",
-  "@frzLegendCombos": {"placeholders": {"count": {"type": "int"}}},
+  "@frzLegendCombos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzEmptyTitle": "Tu congelador, a tu favor",
   "frzEmptyMsg": "Prepara bolsas para la sartén y piezas para montar tápers en un rato. Aquí verás qué sacar cada día.",
   "frzSessionTitle": "Sesión de preparar",
@@ -5603,25 +5983,70 @@
   "frzCombos": "Monta un táper",
   "frzCombosHint": "con lo que ya tienes",
   "frzComboCount": "{count, plural, =1{Da para 1 táper} other{Da para {count} tápers}}",
-  "@frzComboCount": {"placeholders": {"count": {"type": "int"}}},
+  "@frzComboCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzComboOwn": "Montar otro",
   "frzUseSoon": "Gástalo antes",
   "frzSince": "Desde el {date}",
-  "@frzSince": {"placeholders": {"date": {"type": "String"}}},
+  "@frzSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "frzToPlan": "Al plan",
   "frzDishes": "Platos listos",
   "frzKits": "Bolsas para cocinar",
   "frzPieces": "Para combinar",
   "frzRole": "{role, select, kit{Bolsa para cocinar} wrapped{Envuelto, uno a uno} base{Base} protein{Proteína} sauce{Salsa} veg{Verdura} chopped{Verdura troceada} other{Plato listo}}",
-  "@frzRole": {"placeholders": {"role": {"type": "String"}}},
+  "@frzRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
   "frzBags": "{bags, plural, =1{1 bolsa} other{{bags} bolsas}} · {portions} raciones",
-  "@frzBags": {"placeholders": {"bags": {"type": "int"}, "portions": {"type": "int"}}},
+  "@frzBags": {
+    "placeholders": {
+      "bags": {
+        "type": "int"
+      },
+      "portions": {
+        "type": "int"
+      }
+    }
+  },
   "frzPortions": "{count, plural, =1{1 ración} other{{count} raciones}}",
-  "@frzPortions": {"placeholders": {"count": {"type": "int"}}},
+  "@frzPortions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzOthers": "{count, plural, =1{Y 1 producto comprado más, en En casa} other{Y {count} productos comprados más, en En casa}}",
-  "@frzOthers": {"placeholders": {"count": {"type": "int"}}},
+  "@frzOthers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzEntrySub": "{count, plural, =0{Prepara bolsas y piezas para la semana} =1{1 ración lista} other{{count} raciones listas}}",
-  "@frzEntrySub": {"placeholders": {"count": {"type": "int"}}},
+  "@frzEntrySub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzComboSub": "Elige una de cada. Todo sale de tu congelador.",
   "frzComboNone": "Sin",
   "frzComboNeed": "Para montar un táper hace falta una base (arroz, pasta) y una proteína en el congelador.",
@@ -5630,15 +6055,42 @@
   "frzComboDoneNow": "Hecho: descontado del congelador",
   "frzComboDoneFridge": "Táper en la nevera para mañana",
   "frzComboFacts": "{kcal} kcal · {protein} g de proteína",
-  "@frzComboFacts": {"placeholders": {"kcal": {"type": "int"}, "protein": {"type": "int"}}},
+  "@frzComboFacts": {
+    "placeholders": {
+      "kcal": {
+        "type": "int"
+      },
+      "protein": {
+        "type": "int"
+      }
+    }
+  },
   "frzComboMicro": "Unos 5 min de micro",
   "frzAnd": "y",
   "frzSessionSub": "Unos {minutes} min",
-  "@frzSessionSub": {"placeholders": {"minutes": {"type": "int"}}},
+  "@frzSessionSub": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "frzSessionSaves": "{count, plural, =1{1 comida resuelta para entre semana} other{{count} comidas resueltas para entre semana}}",
-  "@frzSessionSaves": {"placeholders": {"count": {"type": "int"}}},
+  "@frzSessionSaves": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzBestDay": "Mejor el {day}: es tu día más libre",
-  "@frzBestDay": {"placeholders": {"day": {"type": "String"}}},
+  "@frzBestDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "frzTime30": "30 min",
   "frzTime60": "1 hora",
   "frzTime120": "2 horas",
@@ -5646,38 +6098,113 @@
   "frzOut": "Sale de aquí",
   "frzOrder": "En este orden",
   "frzStepCook": "Pon a cocinar {title} ({minutes} min)",
-  "@frzStepCook": {"placeholders": {"title": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@frzStepCook": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "frzStepChop": "Pica de una vez: {list}",
-  "@frzStepChop": {"placeholders": {"list": {"type": "String"}}},
+  "@frzStepChop": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
   "frzStepChopProc": "Tritura de una vez en la procesadora: {list}",
-  "@frzStepChopProc": {"placeholders": {"list": {"type": "String"}}},
+  "@frzStepChopProc": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
   "frzStepFill": "{bags, plural, =1{Llena 1 bolsa} other{Llena {bags} bolsas}}: {title}",
-  "@frzStepFill": {"placeholders": {"title": {"type": "String"}, "bags": {"type": "int"}}},
+  "@frzStepFill": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "bags": {
+        "type": "int"
+      }
+    }
+  },
   "frzStepCool": "Deja enfriar lo cocinado, como mucho 1 hora fuera, y repártelo en raciones",
   "frzStepLabel": "Aplana las bolsas y al congelador: la app apunta las fechas",
   "frzNew": "Nueva",
   "frzShopping": "{count, plural, =0{Tienes de todo} =1{A la compra (1)} other{A la compra ({count})}}",
-  "@frzShopping": {"placeholders": {"count": {"type": "int"}}},
+  "@frzShopping": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzShoppingDone": "{count, plural, =1{1 cosa a la compra} other{{count} cosas a la compra}}",
-  "@frzShoppingDone": {"placeholders": {"count": {"type": "int"}}},
+  "@frzShoppingDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzDone": "Hecho, al congelador",
   "frzDoneMsg": "{count, plural, =1{1 cosa nueva en tu congelador} other{{count} cosas nuevas en tu congelador}}",
-  "@frzDoneMsg": {"placeholders": {"count": {"type": "int"}}},
+  "@frzDoneMsg": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzSessionEmpty": "En ese tiempo no cabe nada. Prueba con más.",
   "frzOutKit": "{bags, plural, =1{1 bolsa} other{{bags} bolsas}} de {per} raciones · crudo, se cocina otro día",
-  "@frzOutKit": {"placeholders": {"bags": {"type": "int"}, "per": {"type": "int"}}},
+  "@frzOutKit": {
+    "placeholders": {
+      "bags": {
+        "type": "int"
+      },
+      "per": {
+        "type": "int"
+      }
+    }
+  },
   "frzRemove": "Quitar",
   "frzFill": "Llenar las bolsas",
   "frzNoCookTime": "{minutes} min · sin cocinar",
-  "@frzNoCookTime": {"placeholders": {"minutes": {"type": "int"}}},
+  "@frzNoCookTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "frzLater": "El día que toque",
   "frzToday": "Hoy",
   "frzCookMinutes": "{minutes} min al fuego",
-  "@frzCookMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@frzCookMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "frzPrepare": "Preparar y al congelador",
   "frzPrepareTitle": "¿Cuántas raciones van al congelador?",
   "frzBagSize": "{count, plural, =1{Bolsas de 1 ración} other{Bolsas de {count} raciones}}",
-  "@frzBagSize": {"placeholders": {"count": {"type": "int"}}},
+  "@frzBagSize": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzPrepared": "Al congelador. Lo tienes en Mi congelador.",
   "frzEditorLabel": "Para el congelador",
   "frzEditorHint": "Una bolsa se llena en crudo y se cocina otro día; una pieza se combina en tápers.",
@@ -5690,19 +6217,46 @@
   "frzWrapped": "Envueltos, uno a uno",
   "frzNoThaw": "Al horno o al micro, sin descongelar",
   "frzStepWrap": "Envuelve uno a uno en film o papel de aluminio: {title} ({count})",
-  "@frzStepWrap": {"placeholders": {"title": {"type": "String"}, "count": {"type": "int"}}},
+  "@frzStepWrap": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "frzWrappedHint": "Uno por persona; se calienta sin descongelar",
   "frzUnits": "{count, plural, =1{1 unidad} other{{count} unidades}}",
-  "@frzUnits": {"placeholders": {"count": {"type": "int"}}},
+  "@frzUnits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "adTitle": "Adaptar receta",
   "adEntryHint": "Cambia ingredientes, dieta o picante",
   "adEntryMissing": "{count, plural, =1{Te falta 1: cámbialo por lo que tienes} other{Te faltan {count}: cámbialos por lo que tienes}}",
-  "@adEntryMissing": {"placeholders": {"count": {"type": "int"}}},
+  "@adEntryMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "adMissingTitle": "No tengo",
   "adMissingHint": "Lo cambio por algo que tengas en casa.",
   "adGoalsTitle": "Hazla",
   "adGoal": "{goal, select, vegetarian{Vegetariana} vegan{Vegana} glutenFree{Sin gluten} lactoseFree{Sin lactosa} lighter{Más ligera} moreProtein{Más proteína} lessSpicy{Menos picante} quicker{Más rápida} kids{Para peques} cheaper{Más barata} other{Otra}}",
-  "@adGoal": {"placeholders": {"goal": {"type": "String"}}},
+  "@adGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
   "adNote": "Otra cosa (opcional)",
   "adGo": "Adaptar",
   "adCost": "Gasta 1 uso del mes.",
@@ -5718,66 +6272,195 @@
   "ptTitle": "Semanas listas",
   "ptHint": "Recetas nuevas para quien vive en casa. Cambia las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso del mes.",
   "ptName": "{theme, select, balanced{Equilibrada} cheap{Barata} quick{Rápida} protein{Alta en proteína} veggie{Vegetariana} light{Ligera} noOven{Sin horno} lunchbox{Para el táper} kids{Para peques} pantry{Con lo de casa} other{Semana}}",
-  "@ptName": {"placeholders": {"theme": {"type": "String"}}},
+  "@ptName": {
+    "placeholders": {
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
   "ptBlurb": "{theme, select, balanced{Legumbre, pescado y verdura bien repartidos} cheap{De temporada y sin que sobre nada} quick{Todo en 30 minutos o menos} protein{30 g o más por plato} veggie{Sin carne ni pescado} light{Menos calorías y cenas suaves} noOven{Sartén, olla o microondas} lunchbox{Comidas que aguantan para llevar} kids{Platos que gustan a los niños} pantry{Gasta lo que tienes y compra poco} other{}}",
-  "@ptBlurb": {"placeholders": {"theme": {"type": "String"}}},
+  "@ptBlurb": {
+    "placeholders": {
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
   "ptWorking": "Preparando la semana «{name}»… tarda hasta un minuto.",
-  "@ptWorking": {"placeholders": {"name": {"type": "String"}}},
+  "@ptWorking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roomName": "{zone, select, kitchen{Cocina} bathroom{Baño} bedroom{Dormitorio} living{Salón} laundry{Lavadero} outside{Terraza y jardín} other{Toda la casa}}",
-  "@roomName": {"placeholders": {"zone": {"type": "String"}}},
+  "@roomName": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
   "roomSection": "Por habitación",
   "roomOther": "Otra habitación",
   "roomPick": "¿Qué habitación?",
   "roomDueToday": "{count, plural, =1{1 para hoy} other{{count} para hoy}}",
-  "@roomDueToday": {"placeholders": {"count": {"type": "int"}}},
+  "@roomDueToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roomDoneOf": "{done} de {total} hoy",
-  "@roomDoneOf": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@roomDoneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "roomUpToDate": "Al día",
   "roomOverdue": "{count, plural, =1{1 atrasada} other{{count} atrasadas}}",
-  "@roomOverdue": {"placeholders": {"count": {"type": "int"}}},
+  "@roomOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roomTasks": "Tareas",
   "roomNoTasks": "Aún no hay tareas aquí.",
   "roomNewTask": "Nueva tarea aquí",
   "repasoTitle": "{zone, select, kitchen{Repaso de la cocina} bathroom{Repaso del baño} bedroom{Repaso del dormitorio} living{Repaso del salón} laundry{Repaso del lavadero} outside{Repaso de la terraza} other{Repaso de la casa}}",
-  "@repasoTitle": {"placeholders": {"zone": {"type": "String"}}},
+  "@repasoTitle": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
   "repasoSteps": "{zone, select, kitchen{Recoger la encimera: platos al lavavajillas, cada cosa a su sitio|Limpiar la vitro|Pasar un paño a la encimera y la mesa|Vaciar y secar el fregadero|Sacar la basura si está llena|Barrer el suelo} bathroom{Ventilar|Recoger: toallas a su sitio, ropa al cesto|Lavabo y grifo|Espejo|Váter|Ducha o bañera: pasar la rasqueta|Barrer y fregar el suelo} bedroom{Abrir cortinas y ventilar|Hacer la cama|Mesillas: vasos a la cocina, papeles a la basura, superficie limpia|Ropa a su sitio: la sucia al cesto|Cómoda: despejar y pasar un paño|Quitar el polvo} living{Ventilar|Recoger: cada cosa a su sitio|Cojines y mantas en su sitio|Mesa: despejar y pasar un paño|Quitar el polvo|Aspirar} laundry{Poner o tender la lavadora|Doblar y guardar la ropa seca|Limpiar el filtro de la secadora|Ordenar los productos} outside{Recoger|Regar las plantas|Limpiar la mesa y las sillas|Barrer} other{Ventilar|Recoger|Quitar el polvo|Aspirar}}",
-  "@repasoSteps": {"placeholders": {"zone": {"type": "String"}}},
+  "@repasoSteps": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
   "repasoInfo": "{steps} pasos · unos {minutes} min",
-  "@repasoInfo": {"placeholders": {"steps": {"type": "int"}, "minutes": {"type": "int"}}},
+  "@repasoInfo": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "repasoStart": "Empezar repaso",
   "repasoAdd": "Añadir repaso",
   "repasoAddHint": "Una lista corta para dejarla lista en unos minutos. Puedes cambiar los pasos.",
   "repasoAgo": "{days, plural, =0{Repaso hecho hoy} =1{Repaso hecho ayer} other{Repaso hace {days} días}}",
-  "@repasoAgo": {"placeholders": {"days": {"type": "int"}}},
+  "@repasoAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "repasoNever": "Sin repasar todavía",
   "repasoLeft": "{count, plural, =0{Todo hecho} =1{Queda 1} other{Quedan {count}}}",
-  "@repasoLeft": {"placeholders": {"count": {"type": "int"}}},
+  "@repasoLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "repasoFinish": "Terminar repaso",
   "repasoFinishEarly": "Terminar aunque falte algo",
   "tskWhere": "¿Dónde?",
   "tskSteps": "Pasos del repaso",
   "tskStepsHint": "Uno por línea. «Mesilla: vasos a la cocina» añade detalle.",
   "tskStepsCount": "{count, plural, =1{1 paso} other{{count} pasos}}",
-  "@tskStepsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@tskStepsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hiDocuments": "Papeles",
   "hiFieldDocument": "Qué papel es",
   "hiFieldLocation": "Dónde está el original",
   "hiFieldBackup": "Dónde está la copia",
   "hiFieldExpiry": "Fecha de caducidad",
   "hiExpires": "Caduca el {date}",
-  "@hiExpires": {"placeholders": {"date": {"type": "String"}}},
+  "@hiExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "hiExpired": "Caducó el {date}",
-  "@hiExpired": {"placeholders": {"date": {"type": "String"}}},
+  "@hiExpired": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "hiCopyAt": "Copia: {where}",
-  "@hiCopyAt": {"placeholders": {"where": {"type": "String"}}},
+  "@hiCopyAt": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
   "hiDocGroup": "{group, select, identity{Identidad} health{Salud} money{Dinero y seguros} home{Casa y coche} other{Otros}}",
-  "@hiDocGroup": {"placeholders": {"group": {"type": "String"}}},
+  "@hiDocGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "hiDocPreset": "{doc, select, dni{DNI} passport{Pasaporte} license{Carnet de conducir} health{Tarjeta sanitaria} family{Libro de familia} deeds{Escrituras de la casa} car{Permiso de circulación} other{Papel}}",
-  "@hiDocPreset": {"placeholders": {"doc": {"type": "String"}}},
+  "@hiDocPreset": {
+    "placeholders": {
+      "doc": {
+        "type": "String"
+      }
+    }
+  },
   "docDueText": "{title} caduca",
-  "@docDueText": {"placeholders": {"title": {"type": "String"}}},
+  "@docDueText": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "remDoc": "{title} caduca el {date}",
-  "@remDoc": {"placeholders": {"title": {"type": "String"}, "date": {"type": "String"}}},
+  "@remDoc": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "remDocBody": "Pide cita para renovarlo con tiempo.",
   "kidSnackProduct": "{key, select, bocadillo{Pan de bocadillo} sandwich{Pan de molde} fruta{Fruta} yogur{Yogur bebible} galletas{Galletas} york{Jamón cocido} pavo{Pechuga de pavo} queso{Queso en lonchas} serrano{Jamón serrano} tortilla{Huevos} other{Chorizo}}",
   "@kidSnackProduct": {
@@ -5989,5 +6672,6 @@
   "kidSnackStop": "No se lleva nada",
   "kidHolidaysTitle": "Vacaciones",
   "kidSchoolOn": "Hay cole",
-  "kidHolidaysTap": "Toca si está de vacaciones"
+  "kidHolidaysTap": "Toca si está de vacaciones",
+  "tskStartTypical": "Empezar con las de siempre"
 }
