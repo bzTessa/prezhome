@@ -21,7 +21,7 @@ class MainActivity : FlutterActivity() {
                         intent.removeExtra(Intent.EXTRA_TEXT)
                     }
                     // Lo guardado con "Guardar en PrezHome" (SaveShareActivity).
-                    "pending" -> result.success(SavedShares.take(this))
+                    "pending" -> result.success(SavedShares.take(this@MainActivity))
                     else -> result.notImplemented()
                 }
             }
