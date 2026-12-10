@@ -2515,5 +2515,8 @@
   "kidSnackStop": "Nothing to take",
   "kidHolidaysTitle": "Holidays",
   "kidSchoolOn": "School is on",
-  "kidHolidaysTap": "Tap if they are on holiday"
+  "kidHolidaysTap": "Tap if they are on holiday",
+  "savedSharesTitle": "Recipes you saved",
+  "savedSharesHint": "You saved these from Share without leaving the app. Import them whenever you like.",
+  "savedSharesLater": "Later"
 }

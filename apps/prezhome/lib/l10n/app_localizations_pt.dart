@@ -10360,4 +10360,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kidHolidaysTap => 'Toca se estiver de férias';
+
+  @override
+  String get savedSharesTitle => 'Receitas que guardaste';
+
+  @override
+  String get savedSharesHint =>
+      'Guardaste-as a partir de Partilhar sem sair da app. Importa-as quando quiseres.';
+
+  @override
+  String get savedSharesLater => 'Depois';
 }

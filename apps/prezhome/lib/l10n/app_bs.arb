@@ -2498,5 +2498,8 @@
   "kidSnackStop": "Ne nosi ništa",
   "kidHolidaysTitle": "Raspust",
   "kidSchoolOn": "Ima škole",
-  "kidHolidaysTap": "Dodirni ako je na raspustu"
+  "kidHolidaysTap": "Dodirni ako je na raspustu",
+  "savedSharesTitle": "Sačuvani recepti",
+  "savedSharesHint": "Sačuvani su preko Dijeli bez napuštanja aplikacije. Uvezi ih kad želiš.",
+  "savedSharesLater": "Kasnije"
 }

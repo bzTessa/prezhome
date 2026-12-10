@@ -10369,4 +10369,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get kidHolidaysTap => 'Tippen, wenn Ferien sind';
+
+  @override
+  String get savedSharesTitle => 'Gespeicherte Rezepte';
+
+  @override
+  String get savedSharesHint =>
+      'Du hast sie über Teilen gespeichert, ohne die App zu verlassen. Importiere sie, wann du willst.';
+
+  @override
+  String get savedSharesLater => 'Später';
 }

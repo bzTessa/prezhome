@@ -15,11 +15,14 @@ class MainActivity : FlutterActivity() {
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "prezhome/share").apply {
             // Arranque en frío: el texto compartido viene en el intent inicial.
             setMethodCallHandler { call, result ->
-                if (call.method == "initial") {
-                    result.success(sharedText(intent))
-                    intent.removeExtra(Intent.EXTRA_TEXT)
-                } else {
-                    result.notImplemented()
+                when (call.method) {
+                    "initial" -> {
+                        result.success(sharedText(intent))
+                        intent.removeExtra(Intent.EXTRA_TEXT)
+                    }
+                    // Lo guardado con "Guardar en PrezHome" (SaveShareActivity).
+                    "pending" -> result.success(SavedShares.take(this))
+                    else -> result.notImplemented()
                 }
             }
         }

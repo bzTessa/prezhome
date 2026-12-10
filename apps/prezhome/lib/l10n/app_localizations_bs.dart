@@ -10296,4 +10296,14 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get kidHolidaysTap => 'Dodirni ako je na raspustu';
+
+  @override
+  String get savedSharesTitle => 'Sačuvani recepti';
+
+  @override
+  String get savedSharesHint =>
+      'Sačuvani su preko Dijeli bez napuštanja aplikacije. Uvezi ih kad želiš.';
+
+  @override
+  String get savedSharesLater => 'Kasnije';
 }

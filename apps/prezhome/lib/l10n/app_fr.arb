@@ -2498,5 +2498,8 @@
   "kidSnackStop": "Rien à emporter",
   "kidHolidaysTitle": "Vacances",
   "kidSchoolOn": "Il y a école",
-  "kidHolidaysTap": "Touche si c'est les vacances"
+  "kidHolidaysTap": "Touche si c'est les vacances",
+  "savedSharesTitle": "Recettes enregistrées",
+  "savedSharesHint": "Tu les as enregistrées depuis Partager sans quitter l'app. Importe-les quand tu veux.",
+  "savedSharesLater": "Plus tard"
 }

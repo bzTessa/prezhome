@@ -2498,5 +2498,8 @@
   "kidSnackStop": "Non porta nulla",
   "kidHolidaysTitle": "Vacanze",
   "kidSchoolOn": "C'è scuola",
-  "kidHolidaysTap": "Tocca se è in vacanza"
+  "kidHolidaysTap": "Tocca se è in vacanza",
+  "savedSharesTitle": "Ricette che hai salvato",
+  "savedSharesHint": "Le hai salvate da Condividi senza uscire dall'app. Importale quando vuoi.",
+  "savedSharesLater": "Più tardi"
 }

@@ -15,5 +15,18 @@ import UserNotifications
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    // Recetas guardadas desde la hoja de compartir sin abrir la app
+    // (ShareExtension/ShareViewController.swift, App Group compartido).
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PrezHomeShare") {
+      let channel = FlutterMethodChannel(
+        name: "prezhome/share", binaryMessenger: registrar.messenger())
+      channel.setMethodCallHandler { call, result in
+        guard call.method == "pending" else { return result(FlutterMethodNotImplemented) }
+        let defaults = UserDefaults(suiteName: "group.com.prezhome.app")
+        let list = defaults?.stringArray(forKey: "share.pending") ?? []
+        defaults?.removeObject(forKey: "share.pending")
+        result(list)
+      }
+    }
   }
 }

@@ -13,6 +13,7 @@ import 'services/offline_provider.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_preference.dart';
 import 'widgets/drawn_icons.dart';
+import 'widgets/saved_shares_sheet.dart';
 import 'services/plan_prefs.dart';
 import 'services/push.dart';
 import 'services/reminders.dart';
@@ -115,22 +116,59 @@ class _PrezHomeAppState extends State<PrezHomeApp> with WidgetsBindingObserver {
         unawaited(HomeCountry.load(Supabase.instance.client));
         unawaited(Reminders.sync(Supabase.instance.client));
         unawaited(Push.register(Supabase.instance.client));
+        if (s.event == AuthChangeEvent.signedIn) {
+          Future.delayed(const Duration(seconds: 2), _offerSavedShares);
+        }
       }
     });
     AppColors.warm = ThemePreference.look.value == AppLook.calida;
     AppColors.sober = !ThemePreference.drawings.value;
     _syncBrightness();
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => listenSharedText(_importShared),
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      listenSharedText(_importShared);
+      // Tras la pantalla de arranque, para no tapar la carga inicial.
+      Future.delayed(const Duration(seconds: 2), _offerSavedShares);
+    });
   }
 
   /// Receta compartida desde Instagram/TikTok/YouTube: se importa al momento.
   void _importShared(String text) {
+    // Sin sesión se guarda y se ofrece al entrar.
+    if (Supabase.instance.client.auth.currentSession == null) {
+      unawaited(addPendingShare(text));
+      return;
+    }
+    _offeringSaved = true; // que no salga la lista encima de esta importación
+    _navigator.currentState
+        ?.push(MaterialPageRoute(builder: (_) => AddRecipeScreen(shared: text)))
+        .whenComplete(() => _offeringSaved = false);
+  }
+
+  bool _offeringSaved = false;
+
+  /// Recetas guardadas con "Guardar en PrezHome" sin salir de TikTok/Instagram:
+  /// al abrir la app se ofrecen para importarlas, una a una.
+  Future<void> _offerSavedShares() async {
+    if (_offeringSaved) return;
     if (Supabase.instance.client.auth.currentSession == null) return;
-    _navigator.currentState?.push(
-      MaterialPageRoute(builder: (_) => AddRecipeScreen(shared: text)),
-    );
+    _offeringSaved = true;
+    try {
+      var items = await pendingShares();
+      while (items.isNotEmpty) {
+        final ctx = _navigator.currentContext;
+        if (ctx == null || !ctx.mounted) return;
+        final pick = await showSavedSharesSheet(ctx, items);
+        if (pick == null) return;
+        final saved = await _navigator.currentState?.push<bool>(
+          MaterialPageRoute(builder: (_) => AddRecipeScreen(shared: pick)),
+        );
+        if (saved == true) await removePendingShare(pick);
+        items = await pendingShares();
+        if (saved != true) return;
+      }
+    } finally {
+      _offeringSaved = false;
+    }
   }
 
   @override
@@ -154,6 +192,7 @@ class _PrezHomeAppState extends State<PrezHomeApp> with WidgetsBindingObserver {
     if (Supabase.instance.client.auth.currentSession == null) return;
     if (state == AppLifecycleState.resumed) {
       ConnectionStatus.instance.start();
+      unawaited(_offerSavedShares());
     } else if (state == AppLifecycleState.paused) {
       ConnectionStatus.instance.stop();
       // Al salir, los avisos se rehacen con lo que se haya hecho en la app.
