@@ -84,8 +84,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -93,9 +92,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -11069,6 +11066,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Tu recetario'**
   String get recYourBook;
+
+  /// No description provided for @recViewList.
+  ///
+  /// In es, this message translates to:
+  /// **'Lista'**
+  String get recViewList;
+
+  /// No description provided for @recViewPhotos.
+  ///
+  /// In es, this message translates to:
+  /// **'Fotos'**
+  String get recViewPhotos;
+
+  /// No description provided for @recSortUsual.
+  ///
+  /// In es, this message translates to:
+  /// **'Las que más hacéis'**
+  String get recSortUsual;
+
+  /// No description provided for @recFilterTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Filtrar recetas'**
+  String get recFilterTitle;
+
+  /// No description provided for @recFilterDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo'**
+  String get recFilterDone;
 
   /// No description provided for @recOrganize.
   ///

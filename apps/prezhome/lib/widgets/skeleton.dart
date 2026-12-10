@@ -206,72 +206,68 @@ class PlanSkeleton extends StatelessWidget {
   }
 }
 
-/// Comidas > Recetas: buscador, aviso de despensa, título de sección y las
-/// filas de recetas (foto pequeña, título y datos).
+/// Comidas > Recetas: buscador, fila de filtros pequeños, la primera
+/// sección abierta (3 filas con foto pequeña) y las demás plegadas.
 class RecipesSkeleton extends StatelessWidget {
   const RecipesSkeleton({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Skeleton(
-      child: CustomScrollView(
+      child: ListView(
         physics: const NeverScrollableScrollPhysics(),
-        slivers: [
-          const SliverPadding(
-            padding: EdgeInsets.fromLTRB(16, 12, 16, 4),
-            sliver: SliverToBoxAdapter(
-              child: BoneCard(height: 48, radius: 16, child: SizedBox()),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 120),
+        children: [
+          const BoneCard(height: 48, radius: 16, child: SizedBox()),
+          const SizedBox(height: 10),
+          const Row(
+            children: [
+              Bone(width: 160, height: 40, radius: 20),
+              SizedBox(width: 8),
+              Bone(width: 110, height: 40, radius: 20),
+              SizedBox(width: 8),
+              Bone(width: 64, height: 40, radius: 20),
+            ],
+          ),
+          const SizedBox(height: 22),
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: Bone(width: 150, height: 20),
+          ),
+          const SizedBox(height: 12),
+          BoneCard(
+            radius: 18,
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            child: Column(
+              children: [
+                for (var i = 0; i < 3; i++)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Row(
+                      children: [
+                        const Bone(width: 54, height: 54, radius: 12),
+                        const SizedBox(width: 12),
+                        _lines(i.isEven ? 170 : 130, 90),
+                      ],
+                    ),
+                  ),
+              ],
             ),
           ),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
-            sliver: SliverToBoxAdapter(
-              child: BoneCard(
-                radius: 24,
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    const Bone.circle(44),
-                    const SizedBox(width: 12),
-                    _lines(170, 120),
-                  ],
-                ),
+          for (var i = 0; i < 4; i++) ...[
+            const SizedBox(height: 8),
+            BoneCard(
+              radius: 16,
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                children: [
+                  Bone(width: i.isEven ? 150 : 120, height: 18),
+                  const Spacer(),
+                  const Bone(width: 66, height: 26, radius: 9),
+                ],
               ),
             ),
-          ),
-          const SliverPadding(
-            padding: EdgeInsets.fromLTRB(20, 18, 20, 10),
-            sliver: SliverToBoxAdapter(
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Bone(width: 120, height: 20),
-              ),
-            ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 120),
-            sliver: SliverToBoxAdapter(
-              child: BoneCard(
-                radius: AppRadius.md,
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  children: [
-                    for (var i = 0; i < 6; i++)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        child: Row(
-                          children: [
-                            const Bone(width: 64, height: 64, radius: 14),
-                            const SizedBox(width: 12),
-                            _lines(i.isEven ? 170 : 130, 90),
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          ],
         ],
       ),
     );

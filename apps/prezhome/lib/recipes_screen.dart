@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -120,8 +121,15 @@ class _RecipesScreenState extends State<RecipesScreen> {
   final SupabaseClient supabase = Supabase.instance.client;
   late Future<_RecipesData> _future;
 
-  // Secciones desplegadas con "Ver todas"; el resto enseña solo 4 recetas.
-  final Set<String> _expanded = {};
+  // Secciones abiertas o plegadas a mano (se recuerda en el móvil). Sin
+  // entrada, solo la primera sale abierta: el recetario se ve como un índice.
+  Map<String, bool> _open = {};
+
+  // Filas compactas (por defecto) o tarjetas con foto grande.
+  bool _photos = false;
+
+  // Últimos datos cargados: la página de una sección se actualiza con ellos.
+  final ValueNotifier<_RecipesData?> _data = ValueNotifier(null);
 
   // Texto del buscador (en cliente, sobre nombre, descripción e ingredientes).
   final TextEditingController _searchCtrl = TextEditingController();
@@ -146,6 +154,26 @@ class _RecipesScreenState extends State<RecipesScreen> {
   // El orden elegido se recuerda en el móvil.
   static final _settings = FileLocalStore(folderName: 'settings');
   static const _sortKey = 'recipes_sort';
+  static const _viewKey = 'recipes_view';
+  static const _openKey = 'recipes_open';
+
+  bool _isOpen(String key, int index) => _open[key] ?? index == 0;
+
+  void _setOpen(String key, bool open) {
+    HapticFeedback.selectionClick();
+    setState(() => _open = {..._open, key: open});
+    _settings
+        .write(
+          _openKey,
+          _open.entries.map((e) => '${e.key}=${e.value ? 1 : 0}').join('\n'),
+        )
+        .catchError((_) {});
+  }
+
+  void _setPhotos(bool photos) {
+    setState(() => _photos = photos);
+    _settings.write(_viewKey, photos ? 'photos' : 'list').catchError((_) {});
+  }
 
   void _setSort(RecipeSort s) {
     setState(() => _sort = s);
@@ -169,11 +197,31 @@ class _RecipesScreenState extends State<RecipesScreen> {
           if (s != null && mounted) setState(() => _sort = s);
         })
         .catchError((_) {});
+    _settings
+        .read(_viewKey)
+        .then((v) {
+          if (v == 'photos' && mounted) setState(() => _photos = true);
+        })
+        .catchError((_) {});
+    _settings
+        .read(_openKey)
+        .then((v) {
+          if (v == null || v.isEmpty || !mounted) return;
+          setState(
+            () => _open = {
+              for (final line in v.split('\n'))
+                if (line.lastIndexOf('=') > 0)
+                  line.substring(0, line.lastIndexOf('=')): line.endsWith('=1'),
+            },
+          );
+        })
+        .catchError((_) {});
   }
 
   @override
   void dispose() {
     _searchCtrl.dispose();
+    _data.dispose();
     super.dispose();
   }
 
@@ -267,7 +315,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
       collections = results[0] as List<RecipeCollection>;
       sectionPrefs = results[1] as Map<String, RecipeSectionPref>;
     } catch (_) {}
-    return _RecipesData(
+    final data = _RecipesData(
       recipes: recipes,
       profile: profile,
       pantry: pantry,
@@ -276,6 +324,8 @@ class _RecipesScreenState extends State<RecipesScreen> {
       collections: collections,
       sectionPrefs: sectionPrefs,
     );
+    if (mounted) _data.value = data;
+    return data;
   }
 
   void _reload() {
@@ -441,24 +491,31 @@ class _RecipesScreenState extends State<RecipesScreen> {
     }
   }
 
-  Widget _card(Recipe recipe, int? perMeal, {required String heroTag}) =>
-      _RecipeCard(
-        recipe: recipe,
-        caloriesPerMeal: perMeal,
-        missing: missingAtHome(recipe, _pantry),
-        heroTag: heroTag,
-        onToggleFavorite: () => _toggleFavorite(recipe),
-        onLongPress: () => _openQuickActions(recipe),
-        onTap: () async {
-          final changed = await Navigator.of(context).push<bool>(
-            MaterialPageRoute(
-              builder: (_) =>
-                  RecipeDetailScreen(recipe: recipe, heroTag: heroTag),
-            ),
-          );
-          if (changed == true) _reload();
-        },
-      );
+  Future<void> _openRecipe(Recipe recipe, {String? heroTag}) async {
+    final changed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => RecipeDetailScreen(recipe: recipe, heroTag: heroTag),
+      ),
+    );
+    if (changed == true) _reload();
+  }
+
+  Widget _card(
+    Recipe recipe,
+    int? perMeal, {
+    required String heroTag,
+    bool compact = false,
+  }) => _RecipeCard(
+    recipe: recipe,
+    caloriesPerMeal: perMeal,
+    // En la tarjeta pequeña no cabe la pastilla de despensa.
+    missing: compact ? null : missingAtHome(recipe, _pantry),
+    heroTag: heroTag,
+    compact: compact,
+    onToggleFavorite: () => _toggleFavorite(recipe),
+    onLongPress: () => _openQuickActions(recipe),
+    onTap: () => _openRecipe(recipe, heroTag: heroTag),
+  );
 
   /// Recetas en cuadrícula visual de 2 columnas con foto protagonista.
   SliverPadding _grid(
@@ -486,91 +543,135 @@ class _RecipesScreenState extends State<RecipesScreen> {
     ),
   );
 
-  /// Recetario por secciones, en el orden del hogar: las que se pueden hacer
-  /// ya, las de siempre, tus colecciones, las automáticas (temporada,
-  /// ingrediente, tipo de plato) y los momentos del día. Cada sección enseña
-  /// como mucho 4 recetas hasta pulsar "Ver las N". Las ocultas no salen.
-  List<Widget> _sections(
-    List<Recipe> recipes,
-    List<Recipe> ready,
-    int? perMeal,
-  ) {
-    const preview = 4;
+  /// Filas compactas (foto pequeña, nombre, tiempo y favorita).
+  Widget _rows(List<Recipe> recipes, {VoidCallback? onSeeAll, int? total}) =>
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: DecoratedBox(
+          decoration: AppTheme.surfaceDecoration(radius: 18),
+          child: Column(
+            children: [
+              for (final (i, r) in recipes.indexed) ...[
+                if (i > 0)
+                  Divider(height: 1, indent: 76, color: AppColors.cardEdge),
+                _RecipeRow(
+                  recipe: r,
+                  missing: missingAtHome(r, _pantry),
+                  onTap: () => _openRecipe(r),
+                  onLongPress: () => _openQuickActions(r),
+                  onToggleFavorite: () => _toggleFavorite(r),
+                ),
+              ],
+              if (onSeeAll != null) ...[
+                Divider(height: 1, color: AppColors.cardEdge),
+                _SeeAllButton(count: total ?? recipes.length, onTap: onSeeAll),
+              ],
+            ],
+          ),
+        ),
+      );
+
+  /// Recetario por secciones, en el orden del hogar: las de siempre, tus
+  /// colecciones, las automáticas (temporada, ingrediente, tipo de plato) y
+  /// los momentos del día. Cada sección se pliega con un toque (se recuerda);
+  /// abierta enseña 3 filas (o 4 fotos) y "Ver las N" abre la sección entera
+  /// en su propia página, así la lista no se alarga sin fin.
+  List<Widget> _sections(List<Recipe> recipes, int? perMeal) {
     final slivers = <Widget>[];
-    final sections = _allSections(recipes).where((s) => !s.hidden).toList();
-    final entries = [
-      if (ready.isNotEmpty) (key: 'ready', section: null, items: ready),
-      for (final s in sections) (key: s.key, section: s, items: s.recipes),
+    final sections = [
+      for (final s in _allSections(recipes))
+        // Las automáticas y las de tipo de comida vacías no salen; las tuyas
+        // sí, con un aviso para llenarlas.
+        if (!s.hidden &&
+            (s.recipes.isNotEmpty || s.kind == RecipeSectionKind.own))
+          s,
     ];
-    for (final e in entries) {
-      final s = e.section;
-      final key = e.key;
-      final items = e.items;
-      // Las automáticas y las de tipo de comida vacías no salen; las tuyas
-      // sí, con un aviso para llenarlas.
-      if (items.isEmpty && s?.kind != RecipeSectionKind.own) continue;
-      final open = _expanded.contains(key) || items.length <= preview;
+    for (final (i, s) in sections.indexed) {
+      final items = s.recipes;
+      final open = _isOpen(s.key, i);
+      final title = recipeSectionTitle(context, s);
       slivers.add(
         SliverToBoxAdapter(
           child: _SectionHeader(
             icon: _sectionIcon(s),
-            title: s == null
-                ? context.l.recReadyNow
-                : recipeSectionTitle(context, s),
+            title: title,
             count: items.length,
-            tag: s?.kind == RecipeSectionKind.auto
-                ? context.l.recAutoTag
-                : null,
-            onMenu: s == null ? null : () => _openSectionMenu(s),
+            tag: s.kind == RecipeSectionKind.auto ? context.l.recAutoTag : null,
+            open: open,
+            preview: items.take(3).toList(),
+            onToggle: () => _setOpen(s.key, !open),
+            onMenu: () => _openSectionMenu(s),
           ),
         ),
       );
+      if (!open) continue;
       if (items.isEmpty) {
         slivers.add(
           SliverToBoxAdapter(
-            child: _EmptySectionCard(onAdd: () => _pickRecipesFor(s!)),
+            child: _EmptySectionCard(onAdd: () => _pickRecipesFor(s)),
           ),
         );
         continue;
       }
-      slivers.add(
-        _grid(
-          open ? items : items.take(preview).toList(),
-          perMeal,
-          scopeKey: key,
-        ),
-      );
-      if (!open) {
-        final mealKey = s?.kind == RecipeSectionKind.meal ? s!.id : null;
+      final preview = _photos ? 4 : 3;
+      final more = items.length > preview;
+      void seeAll() => _openSectionPage(s.key, title);
+      if (_photos) {
+        slivers.add(
+          _grid(items.take(preview).toList(), perMeal, scopeKey: s.key),
+        );
+        if (more) {
+          slivers.add(
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                child: _SeeAllButton(count: items.length, onTap: seeAll),
+              ),
+            ),
+          );
+        }
+      } else {
         slivers.add(
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: TextButton(
-                // En "Listas para hacer" y en los momentos del día, "Ver las
-                // N" abre el filtro entero; el resto se despliega aquí.
-                onPressed: () => setState(() {
-                  if (key == 'ready') {
-                    _onlyReady = true;
-                  } else if (mealKey != null &&
-                      recipeBrowseCategories.contains(mealKey)) {
-                    _filters.add(mealKey);
-                  } else {
-                    _expanded.add(key);
-                  }
-                }),
-                style: TextButton.styleFrom(
-                  foregroundColor: AppColors.woodDark,
-                  textStyle: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-                child: Text(context.l.recSeeAll(items.length)),
-              ),
+            child: _rows(
+              items.take(preview).toList(),
+              onSeeAll: more ? seeAll : null,
+              total: items.length,
             ),
           ),
         );
       }
     }
     return slivers;
+  }
+
+  List<RecipeSection> _sectionsOf(_RecipesData d) => buildRecipeSections(
+    recipes: d.recipes,
+    mealSections: groupRecipesBySection(d.recipes, eaten: d.eaten),
+    collections: d.collections,
+    prefs: d.sectionPrefs,
+  );
+
+  /// La sección entera en su propia página. Se actualiza sola si cambias
+  /// algo (favorita, borrar…) desde ella.
+  Future<void> _openSectionPage(String key, String title) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => _RecipeSectionPage(
+          title: title,
+          data: _data,
+          resolve: (d) =>
+              _sectionsOf(d).where((s) => s.key == key).firstOrNull?.recipes ??
+              const [],
+          card: (r, tag) => _card(
+            r,
+            _data.value?.profile?.caloriesPerMeal,
+            heroTag: tag,
+            compact: true,
+          ),
+        ),
+      ),
+    );
   }
 
   List<RecipeSection> _allSections(List<Recipe> recipes) => buildRecipeSections(
@@ -840,49 +941,53 @@ class _RecipesScreenState extends State<RecipesScreen> {
   }
 
   /// "Tus preparados": lo que compráis ya hecho, al final del recetario.
+  /// Plegada por defecto, como las demás secciones salvo la primera.
   List<Widget> _readyMealsSection(List<ReadyMeal> meals) => [
     SliverToBoxAdapter(
       child: _SectionHeader(
         icon: Icons.storefront_outlined,
         title: context.l.recReadyMeals,
         count: meals.length,
+        open: _isOpen('ready_meals', 1),
+        onToggle: () => _setOpen('ready_meals', !_isOpen('ready_meals', 1)),
       ),
     ),
-    SliverToBoxAdapter(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: DecoratedBox(
-          decoration: AppTheme.surfaceDecoration(radius: 18),
-          child: Column(
-            children: [
-              for (final (i, m) in meals.indexed) ...[
-                if (i > 0) const Divider(height: 1, indent: 76),
-                ListTile(
-                  leading: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: FoodImage(
-                      name: m.name,
-                      imageUrl: m.imageUrl,
-                      size: 44,
-                      radius: 12,
+    if (_isOpen('ready_meals', 1))
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: DecoratedBox(
+            decoration: AppTheme.surfaceDecoration(radius: 18),
+            child: Column(
+              children: [
+                for (final (i, m) in meals.indexed) ...[
+                  if (i > 0) const Divider(height: 1, indent: 76),
+                  ListTile(
+                    leading: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: FoodImage(
+                        name: m.name,
+                        imageUrl: m.imageUrl,
+                        size: 44,
+                        radius: 12,
+                      ),
                     ),
+                    title: Text(m.name),
+                    subtitle: Text(
+                      m.isDessert
+                          ? context.l.mealType('dessert')
+                          : context.l.kindReady,
+                      style: AppTextStyles.labelMuted,
+                    ),
+                    trailing: const Icon(Icons.more_horiz_rounded),
+                    onTap: () => _readyMealActions(m),
                   ),
-                  title: Text(m.name),
-                  subtitle: Text(
-                    m.isDessert
-                        ? context.l.mealType('dessert')
-                        : context.l.kindReady,
-                    style: AppTextStyles.labelMuted,
-                  ),
-                  trailing: const Icon(Icons.more_horiz_rounded),
-                  onTap: () => _readyMealActions(m),
-                ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),
-    ),
   ];
 
   Future<void> _readyMealActions(ReadyMeal m) async {
@@ -957,6 +1062,59 @@ class _RecipesScreenState extends State<RecipesScreen> {
           ? Icons.ac_unit_rounded
           : mealTypeIcon(s.id),
   };
+
+  void _openPantryIdeas() => Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => const DiscoverRecipesScreen(pantryMode: true),
+    ),
+  );
+
+  /// El resto de categorías (desayuno, cena, rápidas…) en una hoja, con los
+  /// mismos círculos de siempre. Se combinan entre sí.
+  Future<void> _openMoreFilters(List<Recipe> recipes) => showModalBottomSheet(
+    context: context,
+    backgroundColor: AppColors.cream,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    ),
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setSheet) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 14),
+                child: Text(
+                  context.l.recFilterTitle,
+                  style: AppTextStyles.sheetTitle,
+                ),
+              ),
+              RecipeCategoryChips(
+                recipes: recipes,
+                selectedSet: _filters,
+                showAll: true,
+                onToggle: (k) {
+                  _toggleFilter(k);
+                  setSheet(() {});
+                },
+              ),
+              const SizedBox(height: 12),
+              Align(
+                alignment: Alignment.centerRight,
+                child: FilledButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(context.l.recFilterDone),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -1056,35 +1214,23 @@ class _RecipesScreenState extends State<RecipesScreen> {
                   ),
                 ),
                 SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
-                    child: RecipeCategoryChips(
-                      recipes: allRecipes,
-                      selectedSet: _filters,
-                      onToggle: _toggleFilter,
-                    ),
+                  child: _QuickFilters(
+                    recipes: allRecipes,
+                    readyCount: ready.length,
+                    onlyReady: _onlyReady,
+                    filters: _filters,
+                    onReady: () {
+                      HapticFeedback.selectionClick();
+                      if (ready.isEmpty && !_onlyReady) {
+                        _openPantryIdeas();
+                      } else {
+                        setState(() => _onlyReady = !_onlyReady);
+                      }
+                    },
+                    onToggle: _toggleFilter,
+                    onMore: () => _openMoreFilters(allRecipes),
                   ),
                 ),
-                if (ready.isNotEmpty || _onlyReady)
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 2, 16, 8),
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          _ReadyFilterPill(
-                            count: ready.length,
-                            selected: _onlyReady,
-                            onTap: () {
-                              HapticFeedback.selectionClick();
-                              setState(() => _onlyReady = !_onlyReady);
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
                 if (browsing)
                   SliverToBoxAdapter(
                     child: _ResultsBar(
@@ -1099,18 +1245,30 @@ class _RecipesScreenState extends State<RecipesScreen> {
                       }),
                     ),
                   ),
-                if (!browsing) ...[
+                if (browsing && _onlyReady)
                   SliverToBoxAdapter(
-                    child: _PantryBanner(
-                      readyCount: ready.length,
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              const DiscoverRecipesScreen(pantryMode: true),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 0, 8, 4),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: _openPantryIdeas,
+                          style: TextButton.styleFrom(
+                            foregroundColor: AppColors.terracottaText,
+                            textStyle: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          icon: const Icon(
+                            Icons.auto_awesome_rounded,
+                            size: 18,
+                          ),
+                          label: Text(context.l.recWhatToCook),
                         ),
                       ),
                     ),
                   ),
+                if (!browsing) ...[
                   if (suggestion != null)
                     SliverToBoxAdapter(
                       child: _SuggestionCard(
@@ -1133,9 +1291,13 @@ class _RecipesScreenState extends State<RecipesScreen> {
                       ),
                     ),
                   SliverToBoxAdapter(
-                    child: _BookBar(onOrganize: _openOrganize),
+                    child: _BookBar(
+                      onOrganize: _openOrganize,
+                      photos: _photos,
+                      onPhotos: _setPhotos,
+                    ),
                   ),
-                  ..._sections(allRecipes, ready, perMeal),
+                  ..._sections(allRecipes, perMeal),
                   if (data.readyMeals.isNotEmpty)
                     ..._readyMealsSection(data.readyMeals),
                   const SliverToBoxAdapter(child: SizedBox(height: 120)),
@@ -1144,8 +1306,13 @@ class _RecipesScreenState extends State<RecipesScreen> {
                     hasScrollBody: false,
                     child: _NoSearchResults(query: _query.trim()),
                   )
+                else if (_photos)
+                  _grid(found, perMeal, scopeKey: 'search', bottom: 120)
                 else
-                  _grid(found, perMeal, scopeKey: 'search', bottom: 120),
+                  SliverPadding(
+                    padding: const EdgeInsets.only(bottom: 120),
+                    sliver: SliverToBoxAdapter(child: _rows(found)),
+                  ),
               ],
             );
           },
@@ -1231,12 +1398,17 @@ class _ResultsBar extends StatelessWidget {
 }
 
 /// Título de una sección del recetario: icono, nombre, etiqueta
-/// "Automática" si la agrupa la app, cuántas recetas hay y su menú.
+/// "Automática" si la agrupa la app, cuántas recetas hay, flecha de plegar y
+/// su menú. Se pliega o abre con un toque; plegada es una tarjeta baja con
+/// las fotos de sus primeras recetas, como la entrada de un índice.
 class _SectionHeader extends StatelessWidget {
   const _SectionHeader({
     required this.icon,
     required this.title,
     required this.count,
+    required this.open,
+    required this.onToggle,
+    this.preview = const [],
     this.tag,
     this.onMenu,
   });
@@ -1244,70 +1416,160 @@ class _SectionHeader extends StatelessWidget {
   final IconData icon;
   final String title;
   final int count;
+  final bool open;
+  final VoidCallback onToggle;
+  final List<Recipe> preview;
   final String? tag;
   final VoidCallback? onMenu;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(20, 18, onMenu == null ? 20 : 4, 10),
-      child: Row(
-        children: [
-          Icon(icon, size: 20, color: AppColors.woodDark),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Row(
-              children: [
-                Flexible(
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.headline.copyWith(fontSize: 20),
+    final row = Row(
+      children: [
+        Icon(icon, size: 20, color: AppColors.woodDark),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.headline.copyWith(
+                    fontSize: open ? 20 : 18,
                   ),
                 ),
-                if (tag != null) ...[
-                  const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 7,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.sageBg,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      tag!.toUpperCase(),
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.3,
-                        color: AppColors.sage,
-                      ),
+              ),
+              if (tag != null && open) ...[
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.sageBg,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    tag!.toUpperCase(),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.3,
+                      color: AppColors.sage,
                     ),
                   ),
-                ],
+                ),
               ],
-            ),
+            ],
           ),
-          const SizedBox(width: 8),
-          Text(
-            '$count',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w800,
-              color: AppColors.inkMuted,
-            ),
-          ),
-          if (onMenu != null)
-            IconButton(
-              tooltip: context.l.recSecMenu,
-              visualDensity: VisualDensity.compact,
-              onPressed: onMenu,
-              icon: Icon(Icons.more_horiz_rounded, color: AppColors.inkMuted),
-            ),
+        ),
+        const SizedBox(width: 8),
+        if (!open && preview.isNotEmpty) ...[
+          _PhotoStack(recipes: preview),
+          const SizedBox(width: 10),
         ],
+        Text(
+          '$count',
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w800,
+            color: AppColors.inkMuted,
+          ),
+        ),
+        const SizedBox(width: 2),
+        AnimatedRotation(
+          turns: open ? 0.5 : 0,
+          duration: const Duration(milliseconds: 180),
+          child: Icon(
+            Icons.expand_more_rounded,
+            color: AppColors.inkMuted,
+            size: 22,
+          ),
+        ),
+        if (onMenu != null)
+          IconButton(
+            tooltip: context.l.recSecMenu,
+            visualDensity: VisualDensity.compact,
+            onPressed: onMenu,
+            icon: Icon(Icons.more_horiz_rounded, color: AppColors.inkMuted),
+          )
+        else
+          const SizedBox(width: 8),
+      ],
+    );
+    return Semantics(
+      button: true,
+      expanded: open,
+      label: title,
+      child: Padding(
+        padding: open
+            ? const EdgeInsets.fromLTRB(16, 14, 4, 6)
+            : const EdgeInsets.fromLTRB(16, 8, 16, 0),
+        child: open
+            ? InkWell(
+                onTap: onToggle,
+                borderRadius: BorderRadius.circular(14),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 4),
+                  child: row,
+                ),
+              )
+            : Material(
+                color: AppColors.card,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  side: BorderSide(color: AppColors.cardEdge),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: onToggle,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 6, 0, 6),
+                    child: row,
+                  ),
+                ),
+              ),
+      ),
+    );
+  }
+}
+
+/// Fotos pequeñas superpuestas de las primeras recetas de una sección.
+class _PhotoStack extends StatelessWidget {
+  const _PhotoStack({required this.recipes});
+  final List<Recipe> recipes;
+
+  @override
+  Widget build(BuildContext context) {
+    const size = 30.0, step = 20.0;
+    return ExcludeSemantics(
+      child: SizedBox(
+        width: size + step * (recipes.length - 1),
+        height: size,
+        child: Stack(
+          children: [
+            for (final (i, r) in recipes.indexed)
+              Positioned(
+                left: step * i,
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: AppColors.card, width: 2),
+                  ),
+                  child: RecipeImage(
+                    recipe: r,
+                    width: size - 4,
+                    height: size - 4,
+                    radius: 8,
+                    cacheWidth: 96,
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -1426,20 +1688,63 @@ class _SuggestionCard extends StatelessWidget {
   }
 }
 
-/// "TU RECETARIO · Organizar": encima de las secciones.
+/// "TU RECETARIO · Lista | Fotos · Organizar": encima de las secciones.
 class _BookBar extends StatelessWidget {
-  const _BookBar({required this.onOrganize});
+  const _BookBar({
+    required this.onOrganize,
+    required this.photos,
+    required this.onPhotos,
+  });
   final VoidCallback onOrganize;
+  final bool photos;
+  final ValueChanged<bool> onPhotos;
 
   @override
   Widget build(BuildContext context) {
+    Widget option(String label, bool value) {
+      final on = photos == value;
+      return Semantics(
+        button: true,
+        selected: on,
+        child: GestureDetector(
+          onTap: () {
+            if (!on) {
+              HapticFeedback.selectionClick();
+              onPhotos(value);
+            }
+          },
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            constraints: const BoxConstraints(minHeight: 32),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              color: on ? AppColors.card : Colors.transparent,
+              borderRadius: BorderRadius.circular(9),
+              boxShadow: on ? AppElevation.level1 : null,
+            ),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                color: on ? AppColors.ink : AppColors.inkMuted,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 10, 8, 0),
+      padding: const EdgeInsets.fromLTRB(20, 12, 8, 0),
       child: Row(
         children: [
           Expanded(
             child: Text(
               context.l.recYourBook.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
@@ -1448,14 +1753,27 @@ class _BookBar extends StatelessWidget {
               ),
             ),
           ),
-          TextButton.icon(
+          Container(
+            padding: const EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              color: AppColors.cardEdge.withValues(alpha: 0.6),
+              borderRadius: BorderRadius.circular(11),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                option(context.l.recViewList, false),
+                option(context.l.recViewPhotos, true),
+              ],
+            ),
+          ),
+          TextButton(
             onPressed: onOrganize,
             style: TextButton.styleFrom(
               foregroundColor: AppColors.terracottaText,
               textStyle: const TextStyle(fontWeight: FontWeight.w800),
             ),
-            icon: const Icon(Icons.swap_vert_rounded, size: 18),
-            label: Text(context.l.recOrganize),
+            child: Text(context.l.recOrganize),
           ),
         ],
       ),
@@ -1463,58 +1781,358 @@ class _BookBar extends StatelessWidget {
   }
 }
 
-/// Pastilla rápida combinable para filtrar por recetas listas con lo de casa.
-class _ReadyFilterPill extends StatelessWidget {
-  const _ReadyFilterPill({
-    required this.count,
-    required this.selected,
-    required this.onTap,
+/// Fila de filtros rápidos bajo el buscador: "Con lo que tengo", Favoritas
+/// y "Más" (el resto de categorías en una hoja). Botones pequeños en fila,
+/// sin deslizar, para que la parte de arriba ocupe poco.
+class _QuickFilters extends StatelessWidget {
+  const _QuickFilters({
+    required this.recipes,
+    required this.readyCount,
+    required this.onlyReady,
+    required this.filters,
+    required this.onReady,
+    required this.onToggle,
+    required this.onMore,
   });
 
-  final int count;
-  final bool selected;
-  final VoidCallback onTap;
+  final List<Recipe> recipes;
+  final int readyCount;
+  final bool onlyReady;
+  final Set<String> filters;
+  final VoidCallback onReady;
+  final ValueChanged<String> onToggle;
+  final VoidCallback onMore;
 
   @override
   Widget build(BuildContext context) {
-    final label = '${context.l.recFilterReady} ($count)';
-    return Semantics(
+    final hasFavorites = recipes.any((r) => r.isFavorite);
+    final others = filters.where((f) => f != 'favorites').toList();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 2),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          _FilterPill(
+            image: 'assets/images/cat_comida.png',
+            label: context.l.recFilterReady,
+            count: readyCount > 0 ? readyCount : null,
+            selected: onlyReady,
+            green: true,
+            onTap: onReady,
+          ),
+          if (hasFavorites || filters.contains('favorites'))
+            _FilterPill(
+              image: recipeCategoryImage('favorites'),
+              label: context.l.recFavorites,
+              selected: filters.contains('favorites'),
+              onTap: () {
+                HapticFeedback.selectionClick();
+                onToggle('favorites');
+              },
+            ),
+          for (final f in others)
+            _FilterPill(
+              image: recipeCategoryImage(f),
+              label: recipeCategoryLabel(context, f),
+              selected: true,
+              onTap: () {
+                HapticFeedback.selectionClick();
+                onToggle(f);
+              },
+            ),
+          _FilterPill(
+            label: context.l.recMore,
+            icon: Icons.tune_rounded,
+            selected: false,
+            onTap: onMore,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FilterPill extends StatelessWidget {
+  const _FilterPill({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.image,
+    this.count,
+    this.icon,
+    this.green = false,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final String? image;
+  final int? count;
+
+  /// Solo icono (con [label] para lectores de pantalla y tooltip).
+  final IconData? icon;
+  final bool green;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = selected
+        ? AppColors.onTerracotta
+        : green
+        ? AppColors.sage
+        : AppColors.ink;
+    final bg = selected
+        ? (green ? AppColors.sage : AppColors.ink)
+        : green
+        ? AppColors.sageBg
+        : AppColors.card;
+    final pill = Semantics(
       button: true,
       selected: selected,
-      label: label,
+      label: count == null ? label : '$label, $count',
+      excludeSemantics: true,
       child: Material(
-        color: selected ? AppColors.sage : AppColors.sageBg,
+        color: bg,
         shape: StadiumBorder(
           side: BorderSide(
             color: selected
-                ? AppColors.sage
-                : AppColors.sage.withValues(alpha: 0.3),
+                ? bg
+                : green
+                ? AppColors.sage.withValues(alpha: 0.3)
+                : AppColors.cardEdge,
           ),
         ),
         child: InkWell(
           onTap: onTap,
           customBorder: const StadiumBorder(),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  selected ? Icons.check_rounded : Icons.kitchen_rounded,
-                  size: 16,
-                  color: selected ? AppColors.onTerracotta : AppColors.sage,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: selected ? AppColors.onTerracotta : AppColors.sage,
-                  ),
-                ),
-              ],
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 40),
+            child: Padding(
+              padding: icon != null
+                  ? const EdgeInsets.symmetric(horizontal: 10)
+                  : EdgeInsets.fromLTRB(image == null ? 14 : 4, 4, 11, 4),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) Icon(icon, size: 20, color: fg),
+                  if (image != null) ...[
+                    Container(
+                      width: 26,
+                      height: 26,
+                      padding: const EdgeInsets.all(3),
+                      decoration: BoxDecoration(
+                        color: AppColors.cream,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Image.asset(image!, cacheWidth: 84),
+                    ),
+                    const SizedBox(width: 7),
+                  ],
+                  if (icon == null)
+                    Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: fg,
+                      ),
+                    ),
+                  if (count != null) ...[
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? AppColors.onTerracotta
+                            : AppColors.sage,
+                        borderRadius: AppRadius.pillRadius,
+                      ),
+                      child: Text(
+                        '$count',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: selected
+                              ? AppColors.sage
+                              : AppColors.onTerracotta,
+                        ),
+                      ),
+                    ),
+                  ],
+                  if (selected && image != null && !green) ...[
+                    const SizedBox(width: 4),
+                    Icon(Icons.close_rounded, size: 16, color: fg),
+                  ],
+                ],
+              ),
             ),
+          ),
+        ),
+      ),
+    );
+    return icon == null ? pill : Tooltip(message: label, child: pill);
+  }
+}
+
+/// "Ver las N ›" al pie de una sección: abre la sección entera.
+class _SeeAllButton extends StatelessWidget {
+  const _SeeAllButton({required this.count, required this.onTap});
+  final int count;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              context.l.recSeeAll(count),
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 14,
+                color: AppColors.terracottaText,
+              ),
+            ),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 20,
+              color: AppColors.terracottaText,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Receta en una fila: foto pequeña, nombre, tiempo y kcal, aviso de
+/// despensa y favorita. Pulsación larga = menú rápido.
+class _RecipeRow extends StatelessWidget {
+  const _RecipeRow({
+    required this.recipe,
+    required this.onTap,
+    required this.onLongPress,
+    required this.onToggleFavorite,
+    this.missing,
+  });
+
+  final Recipe recipe;
+  final int? missing;
+  final VoidCallback onTap;
+  final VoidCallback onLongPress;
+  final VoidCallback onToggleFavorite;
+
+  @override
+  Widget build(BuildContext context) {
+    final meta = [
+      if (recipe.totalTimeMinutes != null) '${recipe.totalTimeMinutes} min',
+      if (recipe.calories != null) '${recipe.calories} kcal',
+    ].join(' · ');
+    return Semantics(
+      button: true,
+      label: recipe.title,
+      child: InkWell(
+        onTap: onTap,
+        onLongPress: onLongPress,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
+          child: Row(
+            children: [
+              RecipeImage(
+                recipe: recipe,
+                width: 54,
+                height: 54,
+                radius: 12,
+                cacheWidth: 162,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      shoppingCleanName(recipe.title),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.titleSmall.copyWith(
+                        fontSize: 15,
+                        height: 1.2,
+                      ),
+                    ),
+                    if (meta.isNotEmpty || missing == 0 || recipe.freezesWell)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 3),
+                        child: Row(
+                          children: [
+                            if (meta.isNotEmpty)
+                              Flexible(
+                                child: Text(
+                                  meta,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.numeric(
+                                    AppTextStyles.labelMuted,
+                                  ),
+                                ),
+                              ),
+                            if (missing == 0) ...[
+                              const SizedBox(width: 8),
+                              Icon(
+                                Icons.check_circle_rounded,
+                                size: 14,
+                                color: AppColors.sage,
+                              ),
+                              const SizedBox(width: 3),
+                              Text(
+                                context.l.recHaveAll,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.sage,
+                                ),
+                              ),
+                            ],
+                            if (recipe.freezesWell) ...[
+                              const SizedBox(width: 8),
+                              Tooltip(
+                                message: context.l.rdFreezable,
+                                child: Icon(
+                                  Icons.ac_unit_rounded,
+                                  size: 14,
+                                  color: AppColors.frost,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: recipe.isFavorite
+                    ? context.l.recUnfavorite
+                    : context.l.recFavorite,
+                onPressed: onToggleFavorite,
+                icon: Icon(
+                  recipe.isFavorite
+                      ? Icons.favorite_rounded
+                      : Icons.favorite_border_rounded,
+                  size: 22,
+                  color: recipe.isFavorite
+                      ? AppColors.terracotta
+                      : AppColors.inkMuted,
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -1522,89 +2140,135 @@ class _ReadyFilterPill extends StatelessWidget {
   }
 }
 
-/// Acceso a "¿Qué cocino con lo que tengo?" sobre la rejilla.
-class _PantryBanner extends StatelessWidget {
-  const _PantryBanner({required this.onTap, this.readyCount = 0});
+/// Una sección del recetario entera, en su propia página: cuadrícula de 3
+/// columnas y orden. Se actualiza sola cuando el recetario se recarga.
+class _RecipeSectionPage extends StatefulWidget {
+  const _RecipeSectionPage({
+    required this.title,
+    required this.data,
+    required this.resolve,
+    required this.card,
+  });
 
-  final VoidCallback onTap;
-  final int readyCount;
+  final String title;
+  final ValueListenable<_RecipesData?> data;
+  final List<Recipe> Function(_RecipesData) resolve;
+  final Widget Function(Recipe recipe, String heroTag) card;
+
+  @override
+  State<_RecipeSectionPage> createState() => _RecipeSectionPageState();
+}
+
+class _RecipeSectionPageState extends State<_RecipeSectionPage> {
+  // null = el orden del recetario (favoritas y las que más hacéis primero).
+  RecipeSort? _sort;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppColors.sageBg, AppColors.card],
-          ),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppColors.sage.withValues(alpha: 0.25)),
-          boxShadow: AppElevation.level1,
-        ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(22),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: 22,
-                    backgroundColor: AppColors.sage,
-                    child: Icon(
-                      Icons.kitchen_rounded,
-                      color: AppColors.onTerracotta,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          context.l.recWhatToCook,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w800,
-                            fontSize: 16,
-                            color: AppColors.ink,
+    String label(RecipeSort? s) => switch (s) {
+      null => context.l.recSortUsual,
+      RecipeSort.recent => context.l.recSortRecent,
+      RecipeSort.az => context.l.recSortAz,
+      RecipeSort.fastest => context.l.recSortFastest,
+      RecipeSort.lightest => context.l.recSortLightest,
+    };
+    return Scaffold(
+      backgroundColor: AppColors.cream,
+      appBar: AppBar(
+        backgroundColor: AppColors.cream,
+        elevation: 0,
+        title: Text(widget.title),
+      ),
+      body: ValueListenableBuilder<_RecipesData?>(
+        valueListenable: widget.data,
+        builder: (context, data, _) {
+          final base = data == null ? const <Recipe>[] : widget.resolve(data);
+          // Más nuevas = orden de carga (created_at desc).
+          final order = {
+            for (final (i, r) in (data?.recipes ?? const <Recipe>[]).indexed)
+              r.id: i,
+          };
+          final recipes = switch (_sort) {
+            null => base,
+            RecipeSort.recent => [
+              ...base,
+            ]..sort((a, b) => (order[a.id] ?? 0).compareTo(order[b.id] ?? 0)),
+            final s => browseRecipes(base, sort: s),
+          };
+          return CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 8, 4),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          context.l.recCount(recipes.length),
+                          style: AppTextStyles.labelMuted,
+                        ),
+                      ),
+                      PopupMenuButton<RecipeSort?>(
+                        tooltip: context.l.recSort,
+                        initialValue: _sort,
+                        onSelected: (s) => setState(() => _sort = s),
+                        color: AppColors.cream,
+                        itemBuilder: (_) => [
+                          for (final s in <RecipeSort?>[
+                            null,
+                            ...RecipeSort.values,
+                          ])
+                            PopupMenuItem(value: s, child: Text(label(s))),
+                        ],
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 10,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.swap_vert_rounded,
+                                color: AppColors.woodDark,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                label(_sort),
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.woodDark,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          readyCount > 0
-                              ? context.l.recPantryReadySubtitle(readyCount)
-                              : context.l.recPantryIdeas,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: AppColors.inkMuted,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                  Container(
-                    width: 30,
-                    height: 30,
-                    decoration: BoxDecoration(
-                      color: AppColors.sageBg,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.chevron_right_rounded,
-                      color: AppColors.sage,
-                      size: 20,
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ),
-        ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(14, 4, 14, 32),
+                sliver: SliverGrid(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
+                    childAspectRatio: 0.64,
+                  ),
+                  delegate: SliverChildBuilderDelegate(
+                    (context, i) => widget.card(
+                      recipes[i],
+                      'recipe-photo-section-${recipes[i].id}',
+                    ),
+                    childCount: recipes.length,
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -1643,8 +2307,12 @@ class _RecipeCard extends StatelessWidget {
   /// Ingredientes que faltan en casa (null = no se sabe).
   final int? missing;
 
+  /// Más pequeña, para la cuadrícula de 3 de una sección entera.
+  final bool compact;
+
   const _RecipeCard({
     required this.recipe,
+    this.compact = false,
     this.caloriesPerMeal,
     this.missing,
     this.heroTag,
@@ -1657,7 +2325,7 @@ class _RecipeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final meta = [
       if (recipe.totalTimeMinutes != null) '${recipe.totalTimeMinutes} min',
-      if (recipe.calories != null) '${recipe.calories} kcal',
+      if (recipe.calories != null && !compact) '${recipe.calories} kcal',
     ].join(' · ');
 
     final photo = RecipeImage(
@@ -1752,8 +2420,8 @@ class _RecipeCard extends StatelessWidget {
                                 customBorder: const CircleBorder(),
                                 onTap: onToggleFavorite,
                                 child: SizedBox(
-                                  width: 34,
-                                  height: 34,
+                                  width: compact ? 30 : 34,
+                                  height: compact ? 30 : 34,
                                   child: Icon(
                                     recipe.isFavorite
                                         ? Icons.favorite_rounded
@@ -1761,7 +2429,7 @@ class _RecipeCard extends StatelessWidget {
                                     color: recipe.isFavorite
                                         ? AppColors.terracotta
                                         : AppColors.ink,
-                                    size: 18,
+                                    size: compact ? 16 : 18,
                                   ),
                                 ),
                               ),
@@ -1773,7 +2441,9 @@ class _RecipeCard extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                  padding: compact
+                      ? const EdgeInsets.fromLTRB(9, 8, 9, 9)
+                      : const EdgeInsets.fromLTRB(12, 10, 12, 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -1783,12 +2453,12 @@ class _RecipeCard extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.titleSmall.copyWith(
-                          fontSize: 14.5,
+                          fontSize: compact ? 13 : 14.5,
                           height: 1.2,
                         ),
                       ),
                       if (meta.isNotEmpty) ...[
-                        const SizedBox(height: 6),
+                        SizedBox(height: compact ? 4 : 6),
                         Row(
                           children: [
                             Icon(

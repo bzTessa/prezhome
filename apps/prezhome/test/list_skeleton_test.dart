@@ -49,9 +49,10 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_app(const RecipesSkeleton()));
     final photos = find.byWidgetPredicate(
-      (w) => w is Bone && w.width == 64 && w.height == 64,
+      (w) => w is Bone && w.width == 54 && w.height == 54,
     );
-    expect(photos, findsNWidgets(6));
+    // La primera sección abierta (3 filas); el resto, plegadas.
+    expect(photos, findsNWidgets(3));
     expect(
       tester.getRect(photos.at(0)).left,
       tester.getRect(photos.at(1)).left,

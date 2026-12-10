@@ -75,7 +75,11 @@ class RecipeCategoryChips extends StatefulWidget {
     this.onSelected,
     this.selectedSet,
     this.onToggle,
+    this.showAll = false,
   });
+
+  /// Todas las categorías a la vista, sin el botón "Más".
+  final bool showAll;
 
   final List<Recipe> recipes;
   final String? selected;
@@ -96,7 +100,7 @@ class _RecipeCategoryChipsState extends State<RecipeCategoryChips> {
     final keys = _displayOrder.where(counts.containsKey).toList();
     final activeSet =
         widget.selectedSet ?? {if (widget.selected != null) widget.selected!};
-    final hasMore = keys.length > 5;
+    final hasMore = !widget.showAll && keys.length > 5;
     final open = _more || (hasMore && keys.skip(4).any(activeSet.contains));
     final shown = !hasMore || open ? keys : keys.take(4).toList();
 
