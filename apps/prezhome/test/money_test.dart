@@ -45,4 +45,10 @@ void main() {
     expect(Supermarket.labelFor('bingo'), 'Bingo');
     expect(Supermarket.labelFor('lidl_fr'), 'Lidl');
   });
+
+  test('cucharadas de aceite o especia cuestan céntimos, no un bote', () {
+    HomeCountry.current.value = Country.of('ES');
+    expect(ApproxPrice.estimate('Aceite de oliva', 2, 'cda')!, lessThan(0.5));
+    expect(ApproxPrice.estimate('Pimentón dulce', 1, 'cdta')!, lessThan(0.3));
+  });
 }

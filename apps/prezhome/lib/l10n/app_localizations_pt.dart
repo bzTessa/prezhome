@@ -10365,4 +10365,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count no carrinho';
   }
+
+  @override
+  String get tskStartTypical => 'Começar com as habituais';
 }

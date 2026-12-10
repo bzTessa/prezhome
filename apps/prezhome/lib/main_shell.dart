@@ -378,6 +378,7 @@ class MainShellState extends State<MainShell> {
       ),
     ];
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    FirstSteps.paused = true;
     setState(() {
       _tour = stops;
       _tourAt = 0;
@@ -424,6 +425,7 @@ class MainShellState extends State<MainShell> {
     });
     _compraInitialSubTab = 0;
     _compraKey.currentState?.showSubTab(0);
+    FirstSteps.paused = false;
     AppTour.markSeen();
     for (final tab in {for (final t in tour) t.tab}) {
       FirstSteps.takeHint(tab.name);

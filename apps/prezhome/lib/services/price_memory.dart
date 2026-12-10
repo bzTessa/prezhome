@@ -336,8 +336,16 @@ class PriceMemory {
       // El ticket guarda el precio del paquete (la docena de huevos): "12 ud"
       // no son 12 paquetes. Si multiplicar sale muy por encima de lo normal,
       // ese precio ya era el del total.
-      if (real != null && countable && approx != null && cost! > approx * 4) {
+      // Igual con bandejas y packs (4 muslos, 3 latas): el doble de lo normal
+      // ya delata el precio de la bandeja entera.
+      if (real != null && countable && approx != null && cost! > approx * 2) {
         cost = real;
+      }
+      // En peso o filetes el precio guardado es de un envase: si es muchísimo
+      // más que lo normal (una merluza entera para 2 filetes), mejor la
+      // estimación.
+      if (real != null && !countable && approx != null && cost! > approx * 4) {
+        cost = approx;
       }
       // shortcut: tope fijo por línea contra precios mal aprendidos; afinar si
       // aparecen compras legítimas más caras.

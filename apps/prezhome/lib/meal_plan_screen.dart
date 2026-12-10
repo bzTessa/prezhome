@@ -7,6 +7,7 @@ import 'package:device_calendar_plus/device_calendar_plus.dart' show Calendar;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'discover_recipes_screen.dart';
+import 'recipe_detail_screen.dart';
 import 'widgets/animations/celebrate.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -1352,6 +1353,15 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                 style: AppTextStyles.sheetTitle,
               ),
             ),
+            if (recipe != null)
+              ListTile(
+                leading: Icon(
+                  Icons.menu_book_rounded,
+                  color: AppColors.woodDark,
+                ),
+                title: Text(context.l.kindSeeRecipe),
+                onTap: () => Navigator.of(ctx).pop('open'),
+              ),
             ListTile(
               leading: Icon(
                 Icons.swap_horiz_rounded,
@@ -1417,6 +1427,14 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
     );
     if (!mounted || action == null) return;
     switch (action) {
+      case 'open':
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => RecipeDetailScreen(recipe: recipe!),
+          ),
+        );
+        _reload();
+        break;
       case 'change':
         await _changeRecipe(data, e);
         break;

@@ -121,8 +121,11 @@ String unitName(String unit) {
 /// variantes; solo cambia la forma mostrada (p. ej. 'unidad' -> 'ud').
 String _shortUnit(String unit, num quantity) {
   final key = _unitKey(unit);
-  if (key == null) return unit.trim();
   final plural = quantity != 1;
+  if (key == null) {
+    final u = unit.trim();
+    return plural ? (_otherPlurals[u.toLowerCase()] ?? u) : u;
+  }
   switch (key) {
     case 'unidad' || 'cucharada' || 'cucharadita':
       return appL10n.unitShort(key);
@@ -133,6 +136,24 @@ String _shortUnit(String unit, num quantity) {
       return _unitWord(key, plural);
   }
 }
+
+/// Plural de otras unidades que llegan de las recetas ("2 filetes").
+const Map<String, String> _otherPlurals = {
+  'filete': 'filetes',
+  'lomo': 'lomos',
+  'rodaja': 'rodajas',
+  'rama': 'ramas',
+  'hoja': 'hojas',
+  'trozo': 'trozos',
+  'pieza': 'piezas',
+  'sobre': 'sobres',
+  'paquete': 'paquetes',
+  'tarrina': 'tarrinas',
+  'bandeja': 'bandejas',
+  'manojo': 'manojos',
+  'malla': 'mallas',
+  'rebanada': 'rebanadas',
+};
 
 /// Formatea un número sin decimales si es entero (3.0 -> "3", 1.5 -> "1,5").
 String _fmtNum(num n) {

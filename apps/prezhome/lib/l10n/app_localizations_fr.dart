@@ -10402,4 +10402,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count dans le panier';
   }
+
+  @override
+  String get tskStartTypical => 'Commencer avec les habituelles';
 }

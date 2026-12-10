@@ -10301,4 +10301,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count u korpi';
   }
+
+  @override
+  String get tskStartTypical => 'Počni s uobičajenim';
 }

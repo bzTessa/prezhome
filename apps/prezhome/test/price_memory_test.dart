@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:prezhome/models/country.dart';
+import 'package:prezhome/services/home_country.dart';
 import 'package:prezhome/services/price_memory.dart';
 import 'package:prezhome/utils/approx_price.dart';
 
@@ -61,6 +63,32 @@ void main() {
       expect(est.total, 0);
       expect(est.priced, 0);
       expect(est.isReliable, isFalse);
+    });
+
+    test('bandeja de muslos y merluza entera no se disparan', () {
+      HomeCountry.current.value = Country.of('ES');
+      final est = PriceMemory.estimateCost(
+        [(name: 'Muslos de pollo', quantity: 4, unit: 'ud')],
+        {
+          PriceMemory.keyFor('Muslos de pollo'): const ProductPrice(
+            nameNormalized: 'muslos de pollo',
+            lastUnitPrice: 2.93,
+            samples: 1,
+          ),
+        },
+      );
+      expect(est.total, closeTo(2.93, 0.01));
+      final fish = PriceMemory.estimateCost(
+        [(name: 'Merluza', quantity: 2, unit: 'filete')],
+        {
+          PriceMemory.keyFor('Merluza'): const ProductPrice(
+            nameNormalized: 'merluza',
+            lastUnitPrice: 15.93,
+            samples: 1,
+          ),
+        },
+      );
+      expect(fish.total, lessThan(6));
     });
 
     test('12 huevos con precio de docena: no multiplica por 12', () {

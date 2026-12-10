@@ -2405,60 +2405,171 @@
   "ptBlurb": "{theme, select, balanced{Pulses, fish and veg well spread} cheap{Seasonal, nothing left over} quick{Everything in 30 minutes or less} protein{30 g or more per plate} veggie{No meat or fish} light{Fewer calories, light dinners} noOven{Pan, pot or microwave} lunchbox{Meals that travel well} kids{Dishes kids enjoy} pantry{Use what you have, buy little} other{}}",
   "ptWorking": "Preparing the «{name}» week… it can take up to a minute.",
   "roomName": "{zone, select, kitchen{Kitchen} bathroom{Bathroom} bedroom{Bedroom} living{Living room} laundry{Laundry} outside{Outside} other{Whole home}}",
-  "@roomName": {"placeholders": {"zone": {"type": "String"}}},
+  "@roomName": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
   "roomSection": "By room",
   "roomOther": "Another room",
   "roomPick": "Which room?",
   "roomDueToday": "{count, plural, =1{1 for today} other{{count} for today}}",
-  "@roomDueToday": {"placeholders": {"count": {"type": "int"}}},
+  "@roomDueToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roomDoneOf": "{done} of {total} today",
-  "@roomDoneOf": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@roomDoneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "roomUpToDate": "All done",
   "roomOverdue": "{count, plural, =1{1 overdue} other{{count} overdue}}",
-  "@roomOverdue": {"placeholders": {"count": {"type": "int"}}},
+  "@roomOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roomTasks": "Tasks",
   "roomNoTasks": "No tasks here yet.",
   "roomNewTask": "New task here",
   "repasoTitle": "{zone, select, kitchen{Kitchen reset} bathroom{Bathroom reset} bedroom{Bedroom reset} living{Living room reset} laundry{Laundry reset} outside{Outside reset} other{Home reset}}",
-  "@repasoTitle": {"placeholders": {"zone": {"type": "String"}}},
+  "@repasoTitle": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
   "repasoSteps": "{zone, select, kitchen{Clear the counter: dishes in the dishwasher, things put away|Wipe the hob|Wipe the counter and table|Empty and dry the sink|Take out the trash if full|Sweep the floor} bathroom{Open the window|Tidy up: towels hung, clothes in the basket|Sink and tap|Mirror|Toilet|Shower or bath: squeegee|Sweep and mop the floor} bedroom{Open curtains and air the room|Make the bed|Nightstands: glasses to the kitchen, papers in the bin, surface wiped|Clothes away: dirty ones in the basket|Dresser: clear and wipe|Dust} living{Open the window|Tidy up: things put away|Cushions and throws in place|Table: clear and wipe|Dust|Vacuum} laundry{Start or hang the laundry|Fold and put away dry clothes|Clean the dryer filter|Tidy the products} outside{Tidy up|Water the plants|Wipe the table and chairs|Sweep} other{Open the windows|Tidy up|Dust|Vacuum}}",
-  "@repasoSteps": {"placeholders": {"zone": {"type": "String"}}},
+  "@repasoSteps": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
   "repasoInfo": "{steps} steps · about {minutes} min",
-  "@repasoInfo": {"placeholders": {"steps": {"type": "int"}, "minutes": {"type": "int"}}},
+  "@repasoInfo": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "repasoStart": "Start reset",
   "repasoAdd": "Add reset",
   "repasoAddHint": "A short list to get it back in order in a few minutes. You can change the steps.",
   "repasoAgo": "{days, plural, =0{Reset done today} =1{Reset done yesterday} other{Reset {days} days ago}}",
-  "@repasoAgo": {"placeholders": {"days": {"type": "int"}}},
+  "@repasoAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "repasoNever": "Not reset yet",
   "repasoLeft": "{count, plural, =0{All done} =1{1 left} other{{count} left}}",
-  "@repasoLeft": {"placeholders": {"count": {"type": "int"}}},
+  "@repasoLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "repasoFinish": "Finish reset",
   "repasoFinishEarly": "Finish anyway",
   "tskWhere": "Where?",
   "tskSteps": "Reset steps",
   "tskStepsHint": "One per line. \"Nightstand: glasses to the kitchen\" adds detail.",
   "tskStepsCount": "{count, plural, =1{1 step} other{{count} steps}}",
-  "@tskStepsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@tskStepsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hiDocuments": "Documents",
   "hiFieldDocument": "Document",
   "hiFieldLocation": "Where the original is",
   "hiFieldBackup": "Where the copy is",
   "hiFieldExpiry": "Expiry date",
   "hiExpires": "Expires {date}",
-  "@hiExpires": {"placeholders": {"date": {"type": "String"}}},
+  "@hiExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "hiExpired": "Expired {date}",
-  "@hiExpired": {"placeholders": {"date": {"type": "String"}}},
+  "@hiExpired": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "hiCopyAt": "Copy: {where}",
-  "@hiCopyAt": {"placeholders": {"where": {"type": "String"}}},
+  "@hiCopyAt": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
   "hiDocGroup": "{group, select, identity{Identity} health{Health} money{Money and insurance} home{Home and car} other{Other}}",
-  "@hiDocGroup": {"placeholders": {"group": {"type": "String"}}},
+  "@hiDocGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "hiDocPreset": "{doc, select, dni{ID card} passport{Passport} license{Driving licence} health{Health card} family{Family book} deeds{House deeds} car{Car registration} other{Document}}",
-  "@hiDocPreset": {"placeholders": {"doc": {"type": "String"}}},
+  "@hiDocPreset": {
+    "placeholders": {
+      "doc": {
+        "type": "String"
+      }
+    }
+  },
   "docDueText": "{title} expires",
-  "@docDueText": {"placeholders": {"title": {"type": "String"}}},
+  "@docDueText": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "remDoc": "{title} expires on {date}",
-  "@remDoc": {"placeholders": {"title": {"type": "String"}, "date": {"type": "String"}}},
+  "@remDoc": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "remDocBody": "Book the renewal in good time.",
   "kidSnackProduct": "{key, select, bocadillo{Baguette rolls} sandwich{Sliced bread} fruta{Fruit} yogur{Drinking yogurt} galletas{Biscuits} york{Cooked ham} pavo{Turkey breast} queso{Sliced cheese} serrano{Cured ham} tortilla{Eggs} other{Chorizo}}",
   "kidSnackItem": "{item, select, bocadillo{Baguette} sandwich{Sandwich} fruta{Fruit} yogur{Yogurt} other{Biscuits}}",
@@ -2516,5 +2627,6 @@
   "kidHolidaysTitle": "Holidays",
   "kidSchoolOn": "School is on",
   "kidHolidaysTap": "Tap if they are on holiday",
-  "shopCartCount": "{count} in the cart"
+  "shopCartCount": "{count} in the cart",
+  "tskStartTypical": "Start with the usual ones"
 }

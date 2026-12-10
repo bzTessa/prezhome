@@ -10369,4 +10369,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count al carro';
   }
+
+  @override
+  String get tskStartTypical => 'Comença amb les de sempre';
 }
