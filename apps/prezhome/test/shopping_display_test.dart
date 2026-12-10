@@ -144,4 +144,9 @@ void main() {
       expect(pantryQtyLabel(2, 'ud', byLevel: true), '2 ud');
     });
   });
+
+  test('filetes en plural', () {
+    expect(shoppingQtyLabel(2, 'filete'), '2 filetes');
+    expect(shoppingQtyLabel(1, 'filete'), '1 filete');
+  });
 }

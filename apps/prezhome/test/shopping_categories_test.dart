@@ -38,6 +38,8 @@ void main() {
 
     test('carnes y pescados', () {
       expect(defaultCategoryFor('Pechuga de pollo'), 'Carnes y Pescados');
+      expect(defaultCategoryFor('Atún en lata'), 'Conservas');
+      expect(defaultCategoryFor('Merluza'), 'Carnes y Pescados');
       expect(defaultCategoryFor('Salmón'), 'Carnes y Pescados');
     });
 
@@ -88,5 +90,7 @@ void main() {
     expect(defaultCategoryFor('Huevos camperos'), 'Lácteos');
     expect(defaultCategoryFor('Docena de huevos L'), 'Lácteos');
     expect(defaultCategoryFor('Pechuga de pollo'), 'Carnes y Pescados');
+    expect(defaultCategoryFor('Atún en lata'), 'Conservas');
+    expect(defaultCategoryFor('Merluza'), 'Carnes y Pescados');
   });
 }

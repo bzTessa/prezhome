@@ -38,6 +38,13 @@ const Map<String, String> _pluralByUnit = {
   'bolsa': 'bolsas',
   'punado': 'puñados',
   'chorro': 'chorros',
+  'filete': 'filetes',
+  'lomo': 'lomos',
+  'rama': 'ramas',
+  'hoja': 'hojas',
+  'trozo': 'trozos',
+  'pieza': 'piezas',
+  'muslo': 'muslos',
 };
 
 /// Unidades invariables: nunca se pluralizan (ya son abreviaturas de
