@@ -163,51 +163,59 @@ Future<InMemoryLocalStore> _open(
 
 void main() {
   testWidgets('lista: añadir, marcar, carro y Guardar en casa', (tester) async {
-    final store = await _open(tester);
+    try {
+      final store = await _open(tester);
 
-    // Añadir: la fila aparece al momento.
-    await tester.enterText(find.byType(TextField).first, 'Yogur natural');
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Yogur natural'), findsOneWidget);
-    FocusManager.instance.primaryFocus?.unfocus();
-    await tester.pump(const Duration(milliseconds: 300));
-
-    // Marcar tres: se tachan en su sitio y aparece el carro.
-    for (final n in ['Tomate pera', 'Leche entera', 'Pechuga de pollo']) {
-      await tester.ensureVisible(find.text(n));
+      // Añadir: la fila aparece al momento.
+      await tester.enterText(find.byType(TextField).first, 'Yogur natural');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
-      final y = tester.getTopLeft(find.text(n)).dy;
-      await tester.tap(find.text(n));
-      await tester.pump(const Duration(milliseconds: 400));
-      expect(tester.getTopLeft(find.text(n)).dy, y, reason: n);
-    }
-    await _settle(tester);
-    expect(find.text('3 en el carro'), findsOneWidget);
-    await _shot('compra-lista');
+      expect(find.text('Yogur natural'), findsOneWidget);
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pump(const Duration(milliseconds: 300));
 
-    // Guardar en casa: lo marcado sale de la lista y entra en la despensa.
-    await tester.tap(find.text('Guardar en casa'));
-    await _settle(tester);
-    expect(find.text('Tomate pera'), findsNothing);
-    expect(find.text('Manzana golden'), findsOneWidget);
-    final pantry = await store.read('cache:inventory_items:$_home') ?? '';
-    expect(pantry, contains('Leche entera'));
-    await tester.pump(const Duration(seconds: 8));
+      // Marcar tres: se tachan en su sitio y aparece el carro.
+      for (final n in ['Tomate pera', 'Leche entera', 'Pechuga de pollo']) {
+        await tester.ensureVisible(find.text(n));
+        await tester.pump(const Duration(milliseconds: 300));
+        final y = tester.getTopLeft(find.text(n)).dy;
+        await tester.tap(find.text(n));
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(tester.getTopLeft(find.text(n)).dy, y, reason: n);
+      }
+      await _settle(tester);
+      expect(find.text('3 en el carro'), findsOneWidget);
+      await _shot('compra-lista');
+
+      // Guardar en casa: lo marcado sale de la lista y entra en la despensa.
+      await tester.tap(find.text('Guardar en casa'));
+      await _settle(tester);
+      expect(find.text('Tomate pera'), findsNothing);
+      expect(find.text('Manzana golden'), findsOneWidget);
+      final pantry = await store.read('cache:inventory_items:$_home') ?? '';
+      expect(pantry, contains('Leche entera'));
+      await tester.pump(const Duration(seconds: 8));
+    } finally {
+      painting.debugNetworkImageHttpClientProvider = null;
+    }
   });
 
   testWidgets('cuadrícula: marcar apaga la ficha en su sitio', (tester) async {
-    await _open(tester, grid: true);
-    for (final n in ['Tomate pera', 'Leche entera', 'Pechuga de pollo']) {
-      await tester.ensureVisible(find.text(n));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.text(n));
-      await tester.pump(const Duration(milliseconds: 400));
+    try {
+      await _open(tester, grid: true);
+      for (final n in ['Tomate pera', 'Leche entera', 'Pechuga de pollo']) {
+        await tester.ensureVisible(find.text(n));
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.tap(find.text(n));
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+      await _settle(tester);
+      await _shot('compra-cuadricula');
+      await tester.pump(const Duration(seconds: 8));
+    } finally {
+      painting.debugNetworkImageHttpClientProvider = null;
     }
-    await _settle(tester);
-    await _shot('compra-cuadricula');
-    await tester.pump(const Duration(seconds: 8));
   });
 }
 

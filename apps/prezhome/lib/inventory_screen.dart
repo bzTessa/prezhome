@@ -1066,10 +1066,10 @@ class _InventoryScreenState extends State<InventoryScreen> {
     textInputAction: TextInputAction.search,
     decoration: InputDecoration(
       hintText: context.l.panSearchHint,
-      prefixIcon: Icon(Icons.search_rounded, color: AppColors.woodDark),
+      prefixIcon: Icon(Icons.search_rounded, color: AppColors.inkMuted),
       suffixIcon: IconButton(
         tooltip: context.l.clear,
-        icon: Icon(Icons.close_rounded, color: AppColors.woodDark),
+        icon: Icon(Icons.close_rounded, color: AppColors.inkMuted),
         onPressed: () {
           _searchCtrl.clear();
           setState(() {
@@ -1087,7 +1087,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
       ),
       focusedBorder: SoftInputBorder(
         borderRadius: BorderRadius.circular(AppRadius.md),
-        borderSide: BorderSide(color: AppColors.woodDark, width: 1.4),
+        borderSide: BorderSide(color: AppColors.terracotta, width: 1.4),
       ),
     ),
   );

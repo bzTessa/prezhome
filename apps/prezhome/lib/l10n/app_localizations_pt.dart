@@ -1787,11 +1787,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get rdGallery => 'Escolher da galeria';
 
   @override
-  String get rdAiPhoto => 'Gerar foto com IA';
+  String get rdAiPhoto => 'Criar foto do prato';
 
   @override
   String get rdAiPhotoHint =>
-      'Cria uma foto do prato. Gasta 1 foto de IA do mês';
+      'Cria uma foto nova do prato. Gasta 1 foto do mês';
 
   @override
   String get rdAiPhotoWorking => 'A criar a foto do prato…';
@@ -5109,7 +5109,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get captureToShopping => 'Compras';
 
   @override
-  String get captureToPantry => 'Despensa';
+  String get captureToPantry => 'Em casa';
 
   @override
   String get captureToTask => 'Tarefa';
@@ -7518,14 +7518,14 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get bwMenu => 'Semana equilibrada com IA';
+  String get bwMenu => 'Semana equilibrada à medida';
 
   @override
   String get bwTitle => 'Semana equilibrada';
 
   @override
   String get bwExplain =>
-      'Preparo esta semana com receitas novas pensadas para quem vive em casa: idade, objetivo, calorias, alergias e o que não gostam. Leguminosas, peixe e ovo distribuídos e legumes todos os dias.\n\nSubstitui as refeições desta semana (as que se repetem ficam) e refaz a lista de compras. Gasta 1 uso de IA do mês.';
+      'Preparo esta semana com receitas novas pensadas para quem vive em casa: idade, objetivo, calorias, alergias e o que não gostam. Leguminosas, peixe e ovo distribuídos e legumes todos os dias.\n\nSubstitui as refeições desta semana (as que se repetem ficam) e refaz a lista de compras. Gasta 1 semana à medida do mês.';
 
   @override
   String get bwGo => 'Preparar';
@@ -10365,6 +10365,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count no carrinho';
   }
+
+  @override
+  String get shopCompareShort => 'Comparar';
 
   @override
   String get tskStartTypical => 'Começar com as habituais';

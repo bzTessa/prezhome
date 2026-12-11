@@ -1784,11 +1784,11 @@ class AppLocalizationsCa extends AppLocalizations {
   String get rdGallery => 'Tria de la galeria';
 
   @override
-  String get rdAiPhoto => 'Genera la foto amb IA';
+  String get rdAiPhoto => 'Crear foto del plat';
 
   @override
   String get rdAiPhotoHint =>
-      'Crea una foto del plat. Gasta 1 foto d\'IA del mes';
+      'Crea una foto nova del plat. Gasta 1 foto del mes';
 
   @override
   String get rdAiPhotoWorking => 'Creant la foto del plat…';
@@ -5111,7 +5111,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get captureToShopping => 'Compra';
 
   @override
-  String get captureToPantry => 'Rebost';
+  String get captureToPantry => 'A casa';
 
   @override
   String get captureToTask => 'Tasca';
@@ -7517,14 +7517,14 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get bwMenu => 'Setmana equilibrada amb IA';
+  String get bwMenu => 'Setmana equilibrada a mida';
 
   @override
   String get bwTitle => 'Setmana equilibrada';
 
   @override
   String get bwExplain =>
-      'Et preparo aquesta setmana amb receptes noves, pensades per a qui viu a casa: edat, objectiu, calories, al·lèrgies i el que no us agrada. Llegums, peix i ou repartits i verdura cada dia.\n\nSubstitueix els àpats d\'aquesta setmana (els que es repeteixen es queden) i refà la compra. Gasta 1 ús d\'IA del mes.';
+      'Et preparo aquesta setmana amb receptes noves, pensades per a qui viu a casa: edat, objectiu, calories, al·lèrgies i el que no us agrada. Llegums, peix i ou repartits i verdura cada dia.\n\nSubstitueix els àpats d\'aquesta setmana (els que es repeteixen es queden) i refà la compra. Gasta 1 setmana a mida del mes.';
 
   @override
   String get bwGo => 'Prepara-la';
@@ -10369,6 +10369,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count al carro';
   }
+
+  @override
+  String get shopCompareShort => 'Comparar';
 
   @override
   String get tskStartTypical => 'Comença amb les de sempre';

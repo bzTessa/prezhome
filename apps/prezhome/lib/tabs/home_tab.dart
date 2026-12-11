@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../add_inventory_item_screen.dart';
 import '../add_recipe_chooser.dart';
 import '../discover_recipes_screen.dart';
+import '../economy_screen.dart';
 import '../food_diary_screen.dart';
 import '../global_search_screen.dart';
 import '../household_screen.dart';
@@ -19,6 +20,7 @@ import '../meal_plan_screen.dart';
 import '../profile_wizard_screen.dart';
 import '../recipe_detail_screen.dart';
 import '../scan_ticket_screen.dart';
+import '../shared_expenses_screen.dart';
 import '../shopping_list_screen.dart';
 import '../models/home_person.dart';
 import '../models/kid_school.dart';
@@ -147,6 +149,7 @@ class HomeTabState extends State<HomeTab> {
   /// facturas…), solo si el hogar los tiene encendidos.
   List<HouseDue> _house = const [];
   String? _houseHomeId;
+  int _homePeopleCount = 1;
 
   /// Viaje del modo «nos vamos» (si la casa lo usa y hay uno cerca).
   AwayTrip? _trip;
@@ -1109,7 +1112,7 @@ class HomeTabState extends State<HomeTab> {
       body: SafeArea(
         bottom: false,
         child: RefreshIndicator(
-          color: AppColors.woodDark,
+          color: AppColors.terracotta,
           onRefresh: _loadDashboard,
           child: ListView(
             padding: const EdgeInsets.fromLTRB(
@@ -1170,9 +1173,14 @@ class HomeTabState extends State<HomeTab> {
                 // la compra, lo caducado y las tareas van en las fichas.
                 if (restLines.isNotEmpty ||
                     (next == null && !warm) ||
-                    _todayItems.isNotEmpty ||
+                    (warmMeal == null && _todayItems.isNotEmpty) ||
+                    _todayItems.where((i) => !i.skipped).length >
+                        (warmMeal != null ? 1 : 0) ||
                     _doneTodayTasks.isNotEmpty) ...[
-                  StaggeredEntrance(index: 1, child: _dayCard(restLines)),
+                  StaggeredEntrance(
+                    index: 1,
+                    child: _dayCard(restLines, excludeMeal: warmMeal),
+                  ),
                   SizedBox(height: warm ? AppSpacing.md : AppSpacing.lg),
                 ],
                 // Lo apuntado con el "+" sin ordenar todavía.
@@ -1655,11 +1663,8 @@ class HomeTabState extends State<HomeTab> {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 6),
-                          // Lo primero que toca hoy, para que el saludo diga algo.
-                          // La etiqueta en una línea y la tarea debajo: así no se
-                          // parte a media frase.
-                          if (_pendingTasks.isEmpty)
+                          if (_pendingTasks.isEmpty && _expired == 0) ...[
+                            const SizedBox(height: 6),
                             Text(
                               context.l.homeAllDoneSub,
                               maxLines: 2,
@@ -1669,27 +1674,21 @@ class HomeTabState extends State<HomeTab> {
                                 height: 1.3,
                                 color: AppColors.inkMuted,
                               ),
-                            )
-                          else ...[
-                            Text(
-                              context.l.homeNextUp.toUpperCase(),
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 0.8,
-                                color: AppColors.inkMuted,
-                              ),
                             ),
-                            const SizedBox(height: 2),
+                          ] else if (_todayTasks.isNotEmpty ||
+                              _doneTodayTasks.isNotEmpty) ...[
+                            const SizedBox(height: 6),
                             Text(
-                              _pendingTasks.first.title,
-                              maxLines: 2,
+                              context.l.homeDoneOf(
+                                _doneTodayTasks.length,
+                                _doneTodayTasks.length + _todayTasks.length,
+                              ),
+                              maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 15,
-                                height: 1.3,
+                                fontSize: 13.5,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.ink,
+                                color: AppColors.inkMuted,
                               ),
                             ),
                           ],
@@ -1756,7 +1755,7 @@ class HomeTabState extends State<HomeTab> {
               child: Icon(
                 allDone ? Icons.done_all_rounded : Icons.flag_outlined,
                 size: 22,
-                color: allDone ? AppColors.sage : AppColors.woodDark,
+                color: allDone ? AppColors.sage : AppColors.terracottaText,
               ),
             ),
             const SizedBox(width: 14),
@@ -1936,8 +1935,10 @@ class HomeTabState extends State<HomeTab> {
     if (mounted) _loadDashboard();
   }
 
-  /// Mi hogar y Ajustes, desde tu inicial.
+  /// Accesos rápidos a Gastos, Datos, Cuentas, Mi hogar y Ajustes desde tu
+  /// inicial.
   Future<void> _openMeMenu() async {
+    final homeId = _houseHomeId;
     final pick = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
@@ -1945,6 +1946,26 @@ class HomeTabState extends State<HomeTab> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            ListTile(
+              leading: const Icon(Icons.receipt_long_outlined),
+              title: Text(context.l.hhExpenses),
+              subtitle: Text(context.l.hhExpensesSub),
+              onTap: () => Navigator.pop(ctx, 'expenses'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.bar_chart_rounded),
+              title: Text(context.l.hhYourData),
+              subtitle: Text(context.l.hhYourDataSub),
+              onTap: () => Navigator.pop(ctx, 'stats'),
+            ),
+            if (_homePeopleCount > 1 && homeId != null)
+              ListTile(
+                leading: const Icon(Icons.handshake_outlined),
+                title: Text(context.l.sxTile),
+                subtitle: Text(context.l.sxTileSub),
+                onTap: () => Navigator.pop(ctx, 'shared'),
+              ),
+            const Divider(height: 1),
             ListTile(
               leading: const Icon(Icons.home_outlined),
               title: Text(context.l.homeYourHome),
@@ -1961,8 +1982,27 @@ class HomeTabState extends State<HomeTab> {
       ),
     );
     if (!mounted) return;
-    if (pick == 'home') await _openHousehold();
-    if (pick == 'settings') await _openSettings();
+    if (pick == 'expenses') {
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => EconomyScreen(
+            showPoints: _prefs.isModuleEnabled(HomeModule.points),
+          ),
+        ),
+      );
+      if (mounted) _loadDashboard();
+    } else if (pick == 'stats') {
+      await _openStats();
+    } else if (pick == 'shared' && homeId != null) {
+      await Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => SharedExpensesScreen(homeId: homeId)),
+      );
+      if (mounted) _loadDashboard();
+    } else if (pick == 'home') {
+      await _openHousehold();
+    } else if (pick == 'settings') {
+      await _openSettings();
+    }
   }
 
   Future<void> _loadHouse() async {
@@ -1974,6 +2014,15 @@ class HomeTabState extends State<HomeTab> {
       final trip = HomeExtras.current.value.contains(HomeExtra.trips)
           ? await svc.trip(homeId)
           : null;
+      var peopleCount = 1;
+      try {
+        final members = await _client
+            .from('home_members')
+            .select('user_id')
+            .eq('home_id', homeId);
+        final guests = await HomePeople(_client).loadPeople(homeId);
+        peopleCount = (members as List).length + guests.length;
+      } catch (_) {}
       if (!mounted) return;
       setState(() {
         _trip = trip != null && trip.daysToGo(DateTime.now()) <= 7
@@ -1981,6 +2030,7 @@ class HomeTabState extends State<HomeTab> {
             : null;
         _house = due;
         _houseHomeId = homeId;
+        _homePeopleCount = peopleCount;
       });
     } catch (e) {
       debugPrint('HomeTab._loadHouse error: $e');
@@ -2821,7 +2871,7 @@ class HomeTabState extends State<HomeTab> {
     return candidates[_nextSkips % candidates.length];
   }
 
-  Widget _dayCard(List<DayLine> lines) {
+  Widget _dayCard(List<DayLine> lines, {_PlanItem? excludeMeal}) {
     if (lines.isEmpty && _todayItems.isEmpty && _doneTodayTasks.isEmpty) {
       return Semantics(
         label: '${context.l.homeAllDone}. ${context.l.homeAllDoneSub}',
@@ -2858,7 +2908,13 @@ class HomeTabState extends State<HomeTab> {
         ),
       );
     }
-    final meals = _todayMeals();
+    final meals = [
+      for (final m in _todayMeals())
+        if (excludeMeal == null ||
+            m.item.mealType != excludeMeal.mealType ||
+            m.item.title != excludeMeal.title)
+          m,
+    ];
     final mealsDone = meals.where((m) => m.done).length;
     final done = mealsDone + _doneTodayTasks.length;
     // Solo lo que se ve y se puede marcar en la tarjeta: las tareas que no
@@ -3447,7 +3503,7 @@ class HomeTabState extends State<HomeTab> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(action.icon, size: 18, color: AppColors.woodDark),
+            Icon(action.icon, size: 18, color: AppColors.terracottaText),
             const SizedBox(width: 6),
             Text(
               context.l.quickAction(action.id),
@@ -3543,7 +3599,7 @@ class HomeTabState extends State<HomeTab> {
               child: Text(
                 context.l.homeSeeAll,
                 style: AppTextStyles.label.copyWith(
-                  color: AppColors.woodDark,
+                  color: AppColors.terracottaText,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -3593,7 +3649,7 @@ class HomeTabState extends State<HomeTab> {
             style: AppTextStyles.label.copyWith(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: AppColors.woodDark,
+              color: AppColors.inkMuted,
             ),
           ),
         ],
@@ -4009,7 +4065,7 @@ class _CustomizeDashboardScreenState extends State<_CustomizeDashboardScreen> {
             child: Text(
               context.l.save,
               style: TextStyle(
-                color: AppColors.woodDark,
+                color: AppColors.terracottaText,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -4043,7 +4099,7 @@ class _CustomizeDashboardScreenState extends State<_CustomizeDashboardScreen> {
                     value: !_hidden.contains(card),
                     // Deja sitio al asa de arrastre, que se pinta encima a la derecha.
                     contentPadding: const EdgeInsets.only(left: 16, right: 44),
-                    secondary: Icon(card.icon, color: AppColors.woodDark),
+                    secondary: Icon(card.icon, color: AppColors.inkMuted),
                     title: Text(
                       context.l.dashCard(card.id),
                       style: const TextStyle(fontWeight: FontWeight.w600),
@@ -4074,7 +4130,7 @@ class _CustomizeDashboardScreenState extends State<_CustomizeDashboardScreen> {
                 avatar: Icon(
                   q.icon,
                   size: 18,
-                  color: sel ? AppColors.ink : AppColors.woodDark,
+                  color: sel ? AppColors.ink : AppColors.inkMuted,
                 ),
                 selected: sel,
                 onSelected: (v) => setState(() {

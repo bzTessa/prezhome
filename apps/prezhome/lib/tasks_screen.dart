@@ -52,10 +52,10 @@ class TasksScreen extends StatefulWidget {
   final bool tasksEnabled;
 
   @override
-  State<TasksScreen> createState() => _TasksScreenState();
+  State<TasksScreen> createState() => TasksScreenState();
 }
 
-class _TasksScreenState extends State<TasksScreen> {
+class TasksScreenState extends State<TasksScreen> {
   final SupabaseClient _client = Supabase.instance.client;
   late Future<_TasksData> _future;
 
@@ -361,6 +361,9 @@ class _TasksScreenState extends State<TasksScreen> {
       );
     }
   }
+
+  /// Recarga tareas y secciones de la casa (p. ej. tras crear desde el "+").
+  void refresh() => _reload();
 
   void _reload() {
     final future = _load();
@@ -2587,32 +2590,43 @@ class _MaintenanceSection extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
-          // Rejilla de 4 por fila, sin deslizar.
-          LayoutBuilder(
-            builder: (context, c) {
-              final w = (c.maxWidth - AppSpacing.sm * 3) / 4;
-              return Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  for (final p in suggestions)
-                    SizedBox(
-                      width: w,
-                      child: _PresetTile(
-                        title: context.l.maintPreset(p.key),
-                        selected: false,
-                        icon: p.icon,
-                        image: maintenanceImage(p.key),
-                        kind: TaskKind.mantenimiento,
-                        onTap: () {
-                          HapticFeedback.selectionClick();
-                          onAdd(p);
-                        },
-                      ),
-                    ),
-                ],
-              );
-            },
+          // Rejilla de 3 por fila con altura uniforme: evita cortes de título y
+          // filas desiguales.
+          Column(
+            children: [
+              for (var i = 0; i < suggestions.length; i += 3) ...[
+                if (i > 0) const SizedBox(height: AppSpacing.sm),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var col = 0; col < 3; col++) ...[
+                        if (col > 0) const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: i + col < suggestions.length
+                              ? _PresetTile(
+                                  title: context.l.maintPreset(
+                                    suggestions[i + col].key,
+                                  ),
+                                  selected: false,
+                                  icon: suggestions[i + col].icon,
+                                  image: maintenanceImage(
+                                    suggestions[i + col].key,
+                                  ),
+                                  kind: TaskKind.mantenimiento,
+                                  onTap: () {
+                                    HapticFeedback.selectionClick();
+                                    onAdd(suggestions[i + col]);
+                                  },
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ],
           ),
         ],
       ],

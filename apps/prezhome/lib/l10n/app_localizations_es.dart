@@ -1784,11 +1784,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rdGallery => 'Elegir de la galería';
 
   @override
-  String get rdAiPhoto => 'Generar foto con IA';
+  String get rdAiPhoto => 'Crear foto del plato';
 
   @override
   String get rdAiPhotoHint =>
-      'Crea una foto del plato. Gasta 1 foto de IA del mes';
+      'Genera una foto nueva del plato. Usa 1 foto del mes';
 
   @override
   String get rdAiPhotoWorking => 'Creando la foto del plato…';
@@ -5109,7 +5109,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get captureToShopping => 'Compra';
 
   @override
-  String get captureToPantry => 'Despensa';
+  String get captureToPantry => 'En casa';
 
   @override
   String get captureToTask => 'Tarea';
@@ -7522,14 +7522,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get bwMenu => 'Semana equilibrada con IA';
+  String get bwMenu => 'Semana equilibrada a medida';
 
   @override
   String get bwTitle => 'Semana equilibrada';
 
   @override
   String get bwExplain =>
-      'Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso de IA del mes.';
+      'Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Usa 1 semana a medida del mes.';
 
   @override
   String get bwGo => 'Prepárala';
@@ -10372,6 +10372,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count en el carro';
   }
+
+  @override
+  String get shopCompareShort => 'Comparar';
 
   @override
   String get tskStartTypical => 'Empezar con las de siempre';

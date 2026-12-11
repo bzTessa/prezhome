@@ -1791,11 +1791,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rdGallery => 'Choisir dans la galerie';
 
   @override
-  String get rdAiPhoto => 'Générer la photo avec l\'IA';
+  String get rdAiPhoto => 'Créer photo du plat';
 
   @override
   String get rdAiPhotoHint =>
-      'Crée une photo du plat. Utilise 1 photo IA du mois';
+      'Crée une nouvelle photo du plat. Utilise 1 photo du mois';
 
   @override
   String get rdAiPhotoWorking => 'Création de la photo du plat…';
@@ -5130,7 +5130,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get captureToShopping => 'Courses';
 
   @override
-  String get captureToPantry => 'Garde-manger';
+  String get captureToPantry => 'À la maison';
 
   @override
   String get captureToTask => 'Tâche';
@@ -7545,14 +7545,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bwMenu => 'Semaine équilibrée avec l\'IA';
+  String get bwMenu => 'Semaine équilibrée sur mesure';
 
   @override
   String get bwTitle => 'Semaine équilibrée';
 
   @override
   String get bwExplain =>
-      'Je prépare cette semaine avec de nouvelles recettes pensées pour ceux qui vivent à la maison : âge, objectif, calories, allergies et ce que vous n\'aimez pas. Légumineuses, poisson et œufs répartis, et des légumes chaque jour.\n\nRemplace les repas de cette semaine (les répétés restent) et refait la liste de courses. Utilise 1 crédit d\'IA du mois.';
+      'Je prépare cette semaine avec de nouvelles recettes pensées pour ceux qui vivent à la maison : âge, objectif, calories, allergies et ce que vous n\'aimez pas. Légumineuses, poisson et œufs répartis, et des légumes chaque jour.\n\nRemplace les repas de cette semaine (les répétés restent) et refait la liste de courses. Utilise 1 semaine sur mesure du mois.';
 
   @override
   String get bwGo => 'Préparer';
@@ -10402,6 +10402,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count dans le panier';
   }
+
+  @override
+  String get shopCompareShort => 'Comparer';
 
   @override
   String get tskStartTypical => 'Commencer avec les habituelles';

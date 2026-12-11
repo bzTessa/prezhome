@@ -37,6 +37,7 @@ Future<bool> showQuickCapture(
   BuildContext context, {
   CaptureTarget initialTarget = CaptureTarget.shopping,
   bool allowTasks = true,
+  QuickCaptureShortcut? preferredShortcut,
 }) async {
   final result = await showModalBottomSheet<_QuickCaptureResult>(
     context: context,
@@ -51,6 +52,7 @@ Future<bool> showQuickCapture(
           ? CaptureTarget.shopping
           : initialTarget,
       allowTasks: allowTasks,
+      preferredShortcut: preferredShortcut,
     ),
   );
   if (!context.mounted || result == null) return false;
@@ -116,12 +118,16 @@ class _QuickCaptureSheet extends StatefulWidget {
   const _QuickCaptureSheet({
     required this.initialTarget,
     this.allowTasks = true,
+    this.preferredShortcut,
   });
 
   final CaptureTarget initialTarget;
 
   /// Sin el módulo de tareas no se ofrece "a Tareas".
   final bool allowTasks;
+
+  /// Atajo contextual que aparece primero y resaltado.
+  final QuickCaptureShortcut? preferredShortcut;
 
   @override
   State<_QuickCaptureSheet> createState() => _QuickCaptureSheetState();
@@ -349,32 +355,7 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
             Wrap(
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.sm,
-              children: [
-                _quickChip(
-                  icon: Icons.restaurant_rounded,
-                  label: context.l.captureMeal,
-                  onTap: () => Navigator.pop(context, _QuickCaptureResult.meal),
-                ),
-                _quickChip(
-                  icon: Icons.document_scanner_outlined,
-                  label: context.l.captureTicket,
-                  onTap: () =>
-                      Navigator.pop(context, _QuickCaptureResult.ticket),
-                ),
-                if (!kIsWeb)
-                  _quickChip(
-                    icon: Icons.qr_code_scanner_rounded,
-                    label: context.l.captureBarcode,
-                    onTap: () =>
-                        Navigator.pop(context, _QuickCaptureResult.barcode),
-                  ),
-                _quickChip(
-                  icon: Icons.restaurant_menu_rounded,
-                  label: context.l.captureRecipe,
-                  onTap: () =>
-                      Navigator.pop(context, _QuickCaptureResult.recipe),
-                ),
-              ],
+              children: _buildShortcutChips(context),
             ),
           ],
         ),
@@ -382,10 +363,53 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
     );
   }
 
+  List<Widget> _buildShortcutChips(BuildContext context) {
+    final defs = <QuickCaptureShortcut>[
+      QuickCaptureShortcut.meal,
+      QuickCaptureShortcut.ticket,
+      if (!kIsWeb) QuickCaptureShortcut.barcode,
+      QuickCaptureShortcut.recipe,
+    ];
+    final pref = widget.preferredShortcut;
+    if (pref != null && defs.remove(pref)) {
+      defs.insert(0, pref);
+    }
+    return [
+      for (final s in defs)
+        switch (s) {
+          QuickCaptureShortcut.meal => _quickChip(
+            icon: Icons.restaurant_rounded,
+            label: context.l.captureMeal,
+            highlighted: s == pref,
+            onTap: () => Navigator.pop(context, _QuickCaptureResult.meal),
+          ),
+          QuickCaptureShortcut.ticket => _quickChip(
+            icon: Icons.document_scanner_outlined,
+            label: context.l.captureTicket,
+            highlighted: s == pref,
+            onTap: () => Navigator.pop(context, _QuickCaptureResult.ticket),
+          ),
+          QuickCaptureShortcut.barcode => _quickChip(
+            icon: Icons.qr_code_scanner_rounded,
+            label: context.l.captureBarcode,
+            highlighted: s == pref,
+            onTap: () => Navigator.pop(context, _QuickCaptureResult.barcode),
+          ),
+          QuickCaptureShortcut.recipe => _quickChip(
+            icon: Icons.restaurant_menu_rounded,
+            label: context.l.captureRecipe,
+            highlighted: s == pref,
+            onTap: () => Navigator.pop(context, _QuickCaptureResult.recipe),
+          ),
+        },
+    ];
+  }
+
   Widget _quickChip({
     required IconData icon,
     required String label,
     required VoidCallback onTap,
+    bool highlighted = false,
   }) {
     return OutlinedButton.icon(
       onPressed: onTap,
@@ -394,8 +418,12 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(0, 40),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        side: BorderSide(color: AppColors.cardEdge),
-        backgroundColor: AppColors.card,
+        side: BorderSide(
+          color: highlighted
+              ? AppColors.terracotta.withValues(alpha: 0.45)
+              : AppColors.cardEdge,
+        ),
+        backgroundColor: highlighted ? AppColors.terracottaBg : AppColors.card,
         foregroundColor: AppColors.ink,
         textStyle: AppTextStyles.label.copyWith(fontWeight: FontWeight.w700),
       ),

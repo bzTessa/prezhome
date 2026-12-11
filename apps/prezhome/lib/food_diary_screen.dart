@@ -33,10 +33,10 @@ class FoodDiaryScreen extends StatefulWidget {
   const FoodDiaryScreen({super.key, this.initialDate, this.embedded = false});
 
   @override
-  State<FoodDiaryScreen> createState() => _FoodDiaryScreenState();
+  State<FoodDiaryScreen> createState() => FoodDiaryScreenState();
 }
 
-class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
+class FoodDiaryScreenState extends State<FoodDiaryScreen> {
   final SupabaseClient _client = Supabase.instance.client;
   late Future<_DiaryData> _future;
 
@@ -59,6 +59,9 @@ class _FoodDiaryScreenState extends State<FoodDiaryScreen> {
     _viewDay = DateTime(base.year, base.month, base.day);
     _future = _load();
   }
+
+  /// Recarga el diario (p. ej. tras apuntar comida desde el "+" global).
+  void refresh() => _reload();
 
   void _reload() {
     final future = _load();

@@ -2118,6 +2118,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                   inStore: _inStore,
                   onToggleStore: _toggleStore,
                   onCompare: _inStore ? null : () => _compareStores(porComprar),
+                  onScanTicket: _inStore ? null : _openScanTicket,
                 ),
               ),
               const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.md)),
@@ -2162,7 +2163,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                       ScrollViewKeyboardDismissBehavior.onDrag,
                   slivers: [
                     SliverPadding(
-                      padding: EdgeInsets.fromLTRB(16, 16, 16, 124),
+                      padding: EdgeInsets.fromLTRB(16, 8, 16, 124),
                       sliver: SliverMainAxisGroup(slivers: slivers),
                     ),
                   ],
@@ -2811,10 +2812,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     required bool visible,
   }) {
     final reduce = AppMotion.reduceMotionOf(context);
-    final sec = SectionColors.of(AppSection.compra);
     final total = _estimate(comprados)?.total;
-    final onDark = AppColors.dark ? AppColors.ink : AppColors.card;
-    final bg = AppColors.dark ? AppColors.card : AppColors.ink;
     return IgnorePointer(
       ignoring: !visible,
       child: AnimatedSlide(
@@ -2833,11 +2831,9 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           child: Container(
             padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
             decoration: BoxDecoration(
-              color: bg,
+              color: AppColors.card,
               borderRadius: BorderRadius.circular(24),
-              border: AppColors.dark
-                  ? Border.all(color: AppColors.cardEdge)
-                  : null,
+              border: Border.all(color: AppColors.cardEdge),
               boxShadow: AppElevation.level2,
             ),
             child: Row(
@@ -2855,7 +2851,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                         height: 44,
                         child: Icon(
                           Icons.document_scanner_outlined,
-                          color: onDark,
+                          color: AppColors.ink,
                           size: 21,
                         ),
                       ),
@@ -2873,7 +2869,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: onDark,
+                          color: AppColors.ink,
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
                         ),
@@ -2885,7 +2881,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                           softWrap: false,
                           overflow: TextOverflow.fade,
                           style: TextStyle(
-                            color: onDark.withValues(alpha: 0.72),
+                            color: AppColors.inkMuted,
                             fontSize: 12.5,
                             fontFeatures: const [FontFeature.tabularFigures()],
                           ),
@@ -2899,8 +2895,8 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                       ? null
                       : () => _finishShopping(comprados),
                   style: FilledButton.styleFrom(
-                    backgroundColor: sec.navFill,
-                    foregroundColor: sec.onNavFill,
+                    backgroundColor: AppColors.terracotta,
+                    foregroundColor: AppColors.onTerracotta,
                     minimumSize: const Size(0, 46),
                     padding: const EdgeInsets.symmetric(horizontal: 14),
                     shape: RoundedRectangleBorder(

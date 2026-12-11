@@ -84,7 +84,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -92,7 +93,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2810,13 +2813,13 @@ abstract class AppLocalizations {
   /// No description provided for @rdAiPhoto.
   ///
   /// In es, this message translates to:
-  /// **'Generar foto con IA'**
+  /// **'Crear foto del plato'**
   String get rdAiPhoto;
 
   /// No description provided for @rdAiPhotoHint.
   ///
   /// In es, this message translates to:
-  /// **'Crea una foto del plato. Gasta 1 foto de IA del mes'**
+  /// **'Genera una foto nueva del plato. Usa 1 foto del mes'**
   String get rdAiPhotoHint;
 
   /// No description provided for @rdAiPhotoWorking.
@@ -7837,7 +7840,7 @@ abstract class AppLocalizations {
   /// No description provided for @captureToPantry.
   ///
   /// In es, this message translates to:
-  /// **'Despensa'**
+  /// **'En casa'**
   String get captureToPantry;
 
   /// No description provided for @captureToTask.
@@ -11466,7 +11469,7 @@ abstract class AppLocalizations {
   /// No description provided for @bwMenu.
   ///
   /// In es, this message translates to:
-  /// **'Semana equilibrada con IA'**
+  /// **'Semana equilibrada a medida'**
   String get bwMenu;
 
   /// No description provided for @bwTitle.
@@ -11478,7 +11481,7 @@ abstract class AppLocalizations {
   /// No description provided for @bwExplain.
   ///
   /// In es, this message translates to:
-  /// **'Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso de IA del mes.'**
+  /// **'Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Usa 1 semana a medida del mes.'**
   String get bwExplain;
 
   /// No description provided for @bwGo.
@@ -15116,6 +15119,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count} en el carro'**
   String shopCartCount(int count);
+
+  /// No description provided for @shopCompareShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparar'**
+  String get shopCompareShort;
 
   /// No description provided for @tskStartTypical.
   ///

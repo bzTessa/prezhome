@@ -1788,11 +1788,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get rdGallery => 'Aus der Galerie wählen';
 
   @override
-  String get rdAiPhoto => 'Foto mit KI erstellen';
+  String get rdAiPhoto => 'Gerichtfoto erstellen';
 
   @override
   String get rdAiPhotoHint =>
-      'Erstellt ein Foto des Gerichts. Verbraucht 1 KI-Foto dieses Monats';
+      'Erstellt ein neues Foto des Gerichts. Verbraucht 1 Foto dieses Monats';
 
   @override
   String get rdAiPhotoWorking => 'Foto des Gerichts wird erstellt…';
@@ -5111,7 +5111,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get captureToShopping => 'Einkauf';
 
   @override
-  String get captureToPantry => 'Vorrat';
+  String get captureToPantry => 'Zuhause';
 
   @override
   String get captureToTask => 'Aufgabe';
@@ -7515,14 +7515,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get bwMenu => 'Ausgewogene Woche mit KI';
+  String get bwMenu => 'Ausgewogene Woche nach Maß';
 
   @override
   String get bwTitle => 'Ausgewogene Woche';
 
   @override
   String get bwExplain =>
-      'Ich plane diese Woche mit neuen Rezepten für die Menschen im Haushalt: Alter, Ziel, Kalorien, Allergien und Abneigungen. Hülsenfrüchte, Fisch und Eier verteilt, jeden Tag Gemüse.\n\nErsetzt die Mahlzeiten dieser Woche (wiederkehrende bleiben) und erstellt die Einkaufsliste neu. Verbraucht 1 KI-Nutzung dieses Monats.';
+      'Ich plane diese Woche mit neuen Rezepten für die Menschen im Haushalt: Alter, Ziel, Kalorien, Allergien und Abneigungen. Hülsenfrüchte, Fisch und Eier verteilt, jeden Tag Gemüse.\n\nErsetzt die Mahlzeiten dieser Woche (wiederkehrende bleiben) und erstellt die Einkaufsliste neu. Verbraucht 1 Woche nach Maß dieses Monats.';
 
   @override
   String get bwGo => 'Planen';
@@ -10374,6 +10374,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count im Wagen';
   }
+
+  @override
+  String get shopCompareShort => 'Vergleichen';
 
   @override
   String get tskStartTypical => 'Mit den üblichen starten';

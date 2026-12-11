@@ -1786,11 +1786,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rdGallery => 'Choose from gallery';
 
   @override
-  String get rdAiPhoto => 'Generate photo with AI';
+  String get rdAiPhoto => 'Create dish photo';
 
   @override
   String get rdAiPhotoHint =>
-      'Creates a photo of the dish. Uses 1 AI photo this month';
+      'Creates a new photo of the dish. Uses 1 created photo this month';
 
   @override
   String get rdAiPhotoWorking => 'Creating the photo of the dish…';
@@ -5099,7 +5099,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureToShopping => 'Shopping';
 
   @override
-  String get captureToPantry => 'Pantry';
+  String get captureToPantry => 'At home';
 
   @override
   String get captureToTask => 'Task';
@@ -7495,14 +7495,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bwMenu => 'Balanced week with AI';
+  String get bwMenu => 'Tailored balanced week';
 
   @override
   String get bwTitle => 'Balanced week';
 
   @override
   String get bwExplain =>
-      'I\'ll plan this week with new recipes made for the people at home: age, goal, calories, allergies and dislikes. Legumes, fish and eggs spread out, and vegetables every day.\n\nIt replaces this week\'s meals (repeating ones stay) and redoes the shopping list. Uses 1 AI credit this month.';
+      'I\'ll plan this week with new recipes made for the people at home: age, goal, calories, allergies and dislikes. Legumes, fish and eggs spread out, and vegetables every day.\n\nIt replaces this week\'s meals (repeating ones stay) and redoes the shopping list. Uses 1 tailored week this month.';
 
   @override
   String get bwGo => 'Plan it';
@@ -10342,6 +10342,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count in the cart';
   }
+
+  @override
+  String get shopCompareShort => 'Compare';
 
   @override
   String get tskStartTypical => 'Start with the usual ones';

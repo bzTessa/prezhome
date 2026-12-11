@@ -1783,11 +1783,11 @@ class AppLocalizationsBs extends AppLocalizations {
   String get rdGallery => 'Izaberi iz galerije';
 
   @override
-  String get rdAiPhoto => 'Napravi fotografiju pomoću AI';
+  String get rdAiPhoto => 'Napravi fotografiju jela';
 
   @override
   String get rdAiPhotoHint =>
-      'Pravi fotografiju jela. Troši 1 AI fotografiju ovog mjeseca';
+      'Pravi novu fotografiju jela. Troši 1 fotografiju ovog mjeseca';
 
   @override
   String get rdAiPhotoWorking => 'Pravim fotografiju jela…';
@@ -5045,7 +5045,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get captureToShopping => 'Kupovina';
 
   @override
-  String get captureToPantry => 'Ostava';
+  String get captureToPantry => 'Kod kuće';
 
   @override
   String get captureToTask => 'Zadatak';
@@ -7423,14 +7423,14 @@ class AppLocalizationsBs extends AppLocalizations {
   }
 
   @override
-  String get bwMenu => 'Uravnotežena sedmica s AI';
+  String get bwMenu => 'Uravnotežena sedmica po mjeri';
 
   @override
   String get bwTitle => 'Uravnotežena sedmica';
 
   @override
   String get bwExplain =>
-      'Pripremit ću ovu sedmicu s novim receptima za ukućane: dob, cilj, kalorije, alergije i ono što ne volite. Mahunarke, riba i jaja raspoređeni, i povrće svaki dan.\n\nZamjenjuje obroke ove sedmice (ponavljajući ostaju) i ponovo pravi listu za kupovinu. Troši 1 AI korištenje ovog mjeseca.';
+      'Pripremit ću ovu sedmicu s novim receptima za ukućane: dob, cilj, kalorije, alergije i ono što ne volite. Mahunarke, riba i jaja raspoređeni, i povrće svaki dan.\n\nZamjenjuje obroke ove sedmice (ponavljajući ostaju) i ponovo pravi listu za kupovinu. Troši 1 sedmicu po mjeri ovog mjeseca.';
 
   @override
   String get bwGo => 'Pripremi';
@@ -10301,6 +10301,9 @@ class AppLocalizationsBs extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count u korpi';
   }
+
+  @override
+  String get shopCompareShort => 'Uporedi';
 
   @override
   String get tskStartTypical => 'Počni s uobičajenim';

@@ -126,6 +126,7 @@ class MainShellState extends State<MainShell> {
   final GlobalKey<HomeTabState> _homeKey = GlobalKey<HomeTabState>();
   final GlobalKey<ComidasTabState> _comidasKey = GlobalKey<ComidasTabState>();
   final GlobalKey<CompraTabState> _compraKey = GlobalKey<CompraTabState>();
+  final GlobalKey<TasksScreenState> _tasksKey = GlobalKey<TasksScreenState>();
   int _compraInitialSubTab = 0;
 
   // Asistente Proactivo (Paso 8, motor LOCAL sin IA): sugerencias de alimentos
@@ -490,6 +491,7 @@ class MainShellState extends State<MainShell> {
         return _TabDescriptor(
           id: id,
           page: TasksScreen(
+            key: _tasksKey,
             tasksEnabled: _prefs.isModuleEnabled(HomeModule.tasks),
           ),
           icon: Icons.check_circle_outline,
@@ -588,21 +590,23 @@ class MainShellState extends State<MainShell> {
   /// Abre la hoja de captura rápida con el destino sugerido según la pestaña.
   Future<void> _openGlobalCapture() async {
     final current = _tabs[_index].id;
-    final target = switch (current) {
-      TabId.tareas => CaptureTarget.task,
-      TabId.compra when _compraKey.currentState?.currentSubTab == 1 =>
-        CaptureTarget.pantry,
-      TabId.compra => CaptureTarget.shopping,
-      // En Hoy y Comida, apuntar sin decidir todavía qué es.
-      _ => CaptureTarget.note,
+    final sub = switch (current) {
+      TabId.comidas => _comidasKey.currentState?.currentSubTab ?? 0,
+      TabId.compra => _compraKey.currentState?.currentSubTab ?? 0,
+      _ => 0,
     };
+    final target = defaultCaptureTargetFor(tabName: current.name, subTab: sub);
+    final shortcut = preferredShortcutFor(tabName: current.name, subTab: sub);
     if (await showQuickCapture(
           context,
           initialTarget: target,
           allowTasks: _prefs.isModuleEnabled(HomeModule.tasks),
+          preferredShortcut: shortcut,
         ) &&
         mounted) {
       _homeKey.currentState?.refreshActiveView();
+      _comidasKey.currentState?.refreshActive();
+      _tasksKey.currentState?.refresh();
     }
   }
 
@@ -853,7 +857,7 @@ class MainShellState extends State<MainShell> {
                 tooltip: context.l.captureTitle,
                 onPressed: _openGlobalCapture,
               ),
-              // Cocina cálida: barra oscura de tinta y "+" dorado.
+              // Cocina cálida: barra oscura de tinta, pastilla crema y "+" terracota.
               backgroundColor: darkBar ? AppColors.ink : AppColors.card,
               border: darkBar
                   ? null
@@ -863,10 +867,8 @@ class MainShellState extends State<MainShell> {
               unselectedColor: darkBar
                   ? const Color(0xFFB9AC9C)
                   : AppColors.inkMuted,
-              actionColor: darkBar ? AppColors.gold : AppColors.terracotta,
-              actionForegroundColor: darkBar
-                  ? AppColors.onBrand
-                  : AppColors.onTerracotta,
+              actionColor: AppColors.terracotta,
+              actionForegroundColor: AppColors.onTerracotta,
               shadow: darkBar ? AppElevation.level1 : AppElevation.level2,
               duration: AppMotion.slow,
               curve: AppMotion.springCurve(AppMotion.fluidDefault),

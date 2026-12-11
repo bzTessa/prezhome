@@ -1788,11 +1788,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get rdGallery => 'Scegli dalla galleria';
 
   @override
-  String get rdAiPhoto => 'Genera la foto con l\'IA';
+  String get rdAiPhoto => 'Crea foto del piatto';
 
   @override
   String get rdAiPhotoHint =>
-      'Crea una foto del piatto. Usa 1 foto IA del mese';
+      'Crea una nuova foto del piatto. Usa 1 foto del mese';
 
   @override
   String get rdAiPhotoWorking => 'Sto creando la foto del piatto…';
@@ -5110,7 +5110,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get captureToShopping => 'Spesa';
 
   @override
-  String get captureToPantry => 'Dispensa';
+  String get captureToPantry => 'In casa';
 
   @override
   String get captureToTask => 'Faccenda';
@@ -7515,14 +7515,14 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get bwMenu => 'Settimana equilibrata con l\'IA';
+  String get bwMenu => 'Settimana equilibrata su misura';
 
   @override
   String get bwTitle => 'Settimana equilibrata';
 
   @override
   String get bwExplain =>
-      'Preparo questa settimana con ricette nuove pensate per chi vive in casa: età, obiettivo, calorie, allergie e ciò che non piace. Legumi, pesce e uova distribuiti e verdura ogni giorno.\n\nSostituisce i pasti di questa settimana (quelli ripetuti restano) e rifà la lista della spesa. Usa 1 credito IA del mese.';
+      'Preparo questa settimana con ricette nuove pensate per chi vive in casa: età, obiettivo, calorie, allergie e ciò che non piace. Legumi, pesce e uova distribuiti e verdura ogni giorno.\n\nSostituisce i pasti di questa settimana (quelli ripetuti restano) e rifà la lista della spesa. Usa 1 settimana su misura del mese.';
 
   @override
   String get bwGo => 'Preparala';
@@ -10368,6 +10368,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count nel carrello';
   }
+
+  @override
+  String get shopCompareShort => 'Confronta';
 
   @override
   String get tskStartTypical => 'Inizia con quelle di sempre';

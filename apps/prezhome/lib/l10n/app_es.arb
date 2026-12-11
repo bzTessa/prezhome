@@ -1139,8 +1139,8 @@
   "rdAutoPhoto": "Buscar otra foto automática",
   "rdAutoPhotoHint": "Busca una imagen nueva por el nombre",
   "rdGallery": "Elegir de la galería",
-  "rdAiPhoto": "Generar foto con IA",
-  "rdAiPhotoHint": "Crea una foto del plato. Gasta 1 foto de IA del mes",
+  "rdAiPhoto": "Crear foto del plato",
+  "rdAiPhotoHint": "Genera una foto nueva del plato. Usa 1 foto del mes",
   "rdAiPhotoWorking": "Creando la foto del plato…",
   "rdAiPhotoError": "No se pudo crear la foto",
   "rdNoBetterPhoto": "No he encontrado otra foto mejor por ahora",
@@ -3200,7 +3200,7 @@
   "tskCaughtUp": "Listo, estás al día",
   "captureTitle": "Apuntar",
   "captureToShopping": "Compra",
-  "captureToPantry": "Despensa",
+  "captureToPantry": "En casa",
   "captureToTask": "Tarea",
   "captureHintShopping": "Leche, pan y huevos",
   "captureHintPantry": "Lo que acabas de comprar",
@@ -4775,9 +4775,9 @@
       }
     }
   },
-  "bwMenu": "Semana equilibrada con IA",
+  "bwMenu": "Semana equilibrada a medida",
   "bwTitle": "Semana equilibrada",
-  "bwExplain": "Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso de IA del mes.",
+  "bwExplain": "Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Usa 1 semana a medida del mes.",
   "bwGo": "Prepárala",
   "bwWorking": "Preparando una semana equilibrada… tarda hasta un minuto.",
   "bwDoneTitle": "{count, plural, =1{1 comida en tu semana} other{{count} comidas en tu semana}}",
@@ -6681,5 +6681,6 @@
       }
     }
   },
+  "shopCompareShort": "Comparar",
   "tskStartTypical": "Empezar con las de siempre"
 }

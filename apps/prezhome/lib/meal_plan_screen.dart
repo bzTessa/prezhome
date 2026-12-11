@@ -85,10 +85,10 @@ class MealPlanScreen extends StatefulWidget {
   );
 
   @override
-  State<MealPlanScreen> createState() => _MealPlanScreenState();
+  State<MealPlanScreen> createState() => MealPlanScreenState();
 }
 
-class _MealPlanScreenState extends State<MealPlanScreen> {
+class MealPlanScreenState extends State<MealPlanScreen> {
   final SupabaseClient _client = Supabase.instance.client;
   late Future<_PlanData> _future;
 
@@ -120,7 +120,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
     final (Color bg, Color fg) = ratio > 1.1
         ? (AppColors.terracottaBg, AppColors.terracottaText)
         : ratio < 0.7
-        ? (AppColors.goldBg, AppColors.woodDark)
+        ? (AppColors.goldBg, AppColors.ink)
         : (AppColors.sageBg, AppColors.sage);
     return Tooltip(
       message: context.l.planKcalHint,
@@ -218,6 +218,9 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
     if (!mounted || data.homeId == null) return;
     await _generatePlan(data, _weekStart, 7);
   }
+
+  /// Recarga el plan (p. ej. tras añadir algo desde el "+" global).
+  void refresh() => _reload();
 
   void _reload() {
     final f = _load();
@@ -1357,7 +1360,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               ListTile(
                 leading: Icon(
                   Icons.menu_book_rounded,
-                  color: AppColors.woodDark,
+                  color: AppColors.inkMuted,
                 ),
                 title: Text(context.l.kindSeeRecipe),
                 onTap: () => Navigator.of(ctx).pop('open'),
@@ -1365,7 +1368,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
             ListTile(
               leading: Icon(
                 Icons.swap_horiz_rounded,
-                color: AppColors.woodDark,
+                color: AppColors.inkMuted,
               ),
               title: Text(context.l.planChangeRecipe),
               onTap: () => Navigator.of(ctx).pop('change'),
@@ -1374,7 +1377,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
             // tarjeta.
             if (AppColors.warm && !e.skipped && !extra)
               ListTile(
-                leading: Icon(Icons.add_rounded, color: AppColors.woodDark),
+                leading: Icon(Icons.add_rounded, color: AppColors.inkMuted),
                 title: Text(context.l.planAddDish),
                 onTap: () => Navigator.of(ctx).pop('dish'),
               ),
@@ -1382,7 +1385,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               ListTile(
                 leading: Icon(
                   Icons.people_outline_rounded,
-                  color: AppColors.woodDark,
+                  color: AppColors.inkMuted,
                 ),
                 title: Text(context.l.planWhoEats),
                 onTap: () => Navigator.of(ctx).pop('who'),
@@ -1391,7 +1394,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               ListTile(
                 leading: Icon(
                   e.skipped ? Icons.restore : Icons.no_meals_outlined,
-                  color: AppColors.woodDark,
+                  color: AppColors.inkMuted,
                 ),
                 title: Text(
                   e.skipped ? context.l.planMarkHome : context.l.planMarkOut,
@@ -1402,7 +1405,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               ListTile(
                 leading: Icon(
                   Icons.repeat_on_rounded,
-                  color: AppColors.woodDark,
+                  color: AppColors.inkMuted,
                 ),
                 title: Text(context.l.planStopRepeat),
                 subtitle: Text(context.l.planStopRepeatHint),
@@ -1410,7 +1413,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               )
             else if (!extra && recipe != null && e.id != null)
               ListTile(
-                leading: Icon(Icons.repeat_rounded, color: AppColors.woodDark),
+                leading: Icon(Icons.repeat_rounded, color: AppColors.inkMuted),
                 title: Text(context.l.planRepeat),
                 subtitle: Text(context.l.planRepeatHint),
                 onTap: () => Navigator.of(ctx).pop('repeat'),
@@ -2619,7 +2622,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.woodDark,
+                        color: AppColors.terracottaText,
                       ),
                     ),
                     Text(
@@ -3516,7 +3519,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: compact ? 13 : 15, color: AppColors.woodDark),
+          Icon(icon, size: compact ? 13 : 15, color: AppColors.inkMuted),
           const SizedBox(width: 6),
           Expanded(child: Text(text, style: style)),
         ],
@@ -3583,7 +3586,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
       padding: const EdgeInsets.only(top: 2),
       child: Row(
         children: [
-          Icon(Icons.people_outline, size: 12, color: AppColors.woodDark),
+          Icon(Icons.people_outline, size: 12, color: AppColors.inkMuted),
           const SizedBox(width: 4),
           Expanded(
             child: Text(
@@ -3773,7 +3776,7 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                     hintText: context.l.recSearchHint,
                     prefixIcon: Icon(
                       Icons.search_rounded,
-                      color: AppColors.woodDark,
+                      color: AppColors.inkMuted,
                     ),
                     suffixIcon: _query.isEmpty
                         ? null
@@ -3781,7 +3784,7 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                             tooltip: context.l.clear,
                             icon: Icon(
                               Icons.close_rounded,
-                              color: AppColors.woodDark,
+                              color: AppColors.inkMuted,
                             ),
                             onPressed: () => setState(() {
                               _searchCtrl.clear();
@@ -3793,13 +3796,16 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                     contentPadding: const EdgeInsets.symmetric(vertical: 2),
                     enabledBorder: SoftInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: AppColors.wood, width: 1.4),
+                      borderSide: BorderSide(
+                        color: AppColors.cardEdge,
+                        width: 1,
+                      ),
                     ),
                     focusedBorder: SoftInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: BorderSide(
-                        color: AppColors.woodDark,
-                        width: 1.8,
+                        color: AppColors.terracotta,
+                        width: 1.6,
                       ),
                     ),
                   ),
@@ -3813,7 +3819,7 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                   child: ListTile(
                     leading: Icon(
                       Icons.shopping_bag_outlined,
-                      color: AppColors.woodDark,
+                      color: AppColors.inkMuted,
                     ),
                     title: Text(
                       context.l.planBoughtReady,

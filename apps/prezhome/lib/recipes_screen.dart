@@ -45,7 +45,7 @@ class RecipesScreen extends StatefulWidget {
   const RecipesScreen({super.key, this.embedded = false});
 
   @override
-  State<RecipesScreen> createState() => _RecipesScreenState();
+  State<RecipesScreen> createState() => RecipesScreenState();
 }
 
 /// Orden de las secciones del recetario. Cada receta sale UNA sola vez: en
@@ -117,7 +117,7 @@ List<MapEntry<String, List<Recipe>>> groupRecipesBySection(
   ];
 }
 
-class _RecipesScreenState extends State<RecipesScreen> {
+class RecipesScreenState extends State<RecipesScreen> {
   final SupabaseClient supabase = Supabase.instance.client;
   late Future<_RecipesData> _future;
 
@@ -328,6 +328,9 @@ class _RecipesScreenState extends State<RecipesScreen> {
     return data;
   }
 
+  /// Recarga las recetas (p. ej. tras añadir una desde el "+" global).
+  void refresh() => _reload();
+
   void _reload() {
     final future = _fetch();
     setState(() {
@@ -395,7 +398,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
             ListTile(
               leading: Icon(
                 Icons.bookmark_add_outlined,
-                color: AppColors.woodDark,
+                color: AppColors.inkMuted,
               ),
               title: Text(context.l.recSaveIn),
               onTap: () => Navigator.of(ctx).pop('collections'),
@@ -828,7 +831,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
       builder: (ctx) {
         Widget tile(String id, IconData icon, String label, {Color? color}) =>
             ListTile(
-              leading: Icon(icon, color: color ?? AppColors.woodDark),
+              leading: Icon(icon, color: color ?? AppColors.inkMuted),
               title: Text(label, style: TextStyle(color: color)),
               onTap: () => Navigator.of(ctx).pop(id),
             );
@@ -1053,7 +1056,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
   static IconData _sectionIcon(RecipeSection? s) => switch (s?.kind) {
     null => Icons.kitchen_rounded,
     RecipeSectionKind.own => Icons.bookmark_rounded,
-    RecipeSectionKind.auto => Icons.auto_awesome_rounded,
+    RecipeSectionKind.auto => Icons.category_outlined,
     RecipeSectionKind.usual => Icons.repeat_rounded,
     RecipeSectionKind.meal =>
       s!.id == 'other'
@@ -1259,10 +1262,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
                               fontWeight: FontWeight.w800,
                             ),
                           ),
-                          icon: const Icon(
-                            Icons.auto_awesome_rounded,
-                            size: 18,
-                          ),
+                          icon: const Icon(Icons.restaurant_rounded, size: 18),
                           label: Text(context.l.recWhatToCook),
                         ),
                       ),
@@ -1373,13 +1373,13 @@ class _ResultsBar extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.swap_vert_rounded, color: AppColors.woodDark),
+                  Icon(Icons.swap_vert_rounded, color: AppColors.inkMuted),
                   const SizedBox(width: 4),
                   Text(
                     label(sort),
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.woodDark,
+                      color: AppColors.inkMuted,
                     ),
                   ),
                 ],
@@ -1389,7 +1389,7 @@ class _ResultsBar extends StatelessWidget {
           IconButton(
             onPressed: onClear,
             tooltip: context.l.recClearFilters,
-            icon: Icon(Icons.close_rounded, color: AppColors.woodDark),
+            icon: Icon(Icons.close_rounded, color: AppColors.inkMuted),
           ),
         ],
       ),
@@ -1426,7 +1426,7 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final row = Row(
       children: [
-        Icon(icon, size: 20, color: AppColors.woodDark),
+        Icon(icon, size: 20, color: AppColors.inkMuted),
         const SizedBox(width: 8),
         Expanded(
           child: Row(
@@ -1671,7 +1671,7 @@ class _SuggestionCard extends StatelessWidget {
                       TextButton(
                         onPressed: onLater,
                         style: TextButton.styleFrom(
-                          foregroundColor: AppColors.woodDark,
+                          foregroundColor: AppColors.inkMuted,
                           visualDensity: VisualDensity.compact,
                         ),
                         child: Text(context.l.recSuggestLater),
@@ -2230,14 +2230,14 @@ class _RecipeSectionPageState extends State<_RecipeSectionPage> {
                             children: [
                               Icon(
                                 Icons.swap_vert_rounded,
-                                color: AppColors.woodDark,
+                                color: AppColors.inkMuted,
                               ),
                               const SizedBox(width: 4),
                               Text(
                                 label(_sort),
                                 style: TextStyle(
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.woodDark,
+                                  color: AppColors.inkMuted,
                                 ),
                               ),
                             ],
@@ -2523,8 +2523,8 @@ class _ErrorState extends StatelessWidget {
               icon: const Icon(Icons.refresh_rounded),
               label: Text(context.l.retry),
               style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.woodDark,
-                side: BorderSide(color: AppColors.wood, width: 1.4),
+                foregroundColor: AppColors.ink,
+                side: BorderSide(color: AppColors.cardEdge, width: 1.4),
               ),
             ),
           ],
@@ -2564,11 +2564,11 @@ class _SearchBar extends StatelessWidget {
         decoration: InputDecoration(
           hintText: context.l.recSearchHint,
           hintStyle: TextStyle(color: AppColors.ink.withValues(alpha: 0.45)),
-          prefixIcon: Icon(Icons.search_rounded, color: AppColors.woodDark),
+          prefixIcon: Icon(Icons.search_rounded, color: AppColors.inkMuted),
           suffixIcon: controller.text.isEmpty
               ? null
               : IconButton(
-                  icon: Icon(Icons.close_rounded, color: AppColors.woodDark),
+                  icon: Icon(Icons.close_rounded, color: AppColors.inkMuted),
                   onPressed: onClear,
                   tooltip: context.l.clear,
                 ),
@@ -2597,12 +2597,10 @@ class _SearchBar extends StatelessWidget {
             Tooltip(
               message: context.l.recNew,
               child: Material(
-                color: AppColors.terracottaBg,
+                color: AppColors.card,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
-                  side: BorderSide(
-                    color: AppColors.terracotta.withValues(alpha: 0.22),
-                  ),
+                  side: BorderSide(color: AppColors.cardEdge),
                 ),
                 child: InkWell(
                   onTap: () {
@@ -2615,8 +2613,8 @@ class _SearchBar extends StatelessWidget {
                     height: 48,
                     child: Icon(
                       Icons.add_rounded,
-                      color: AppColors.terracottaText,
-                      size: 26,
+                      color: AppColors.ink,
+                      size: 24,
                     ),
                   ),
                 ),
