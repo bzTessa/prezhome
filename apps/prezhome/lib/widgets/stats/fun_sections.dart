@@ -202,6 +202,9 @@ class FunSections {
     );
   }
 
+  String _price(double amount, String? unit) =>
+      unit == null ? money(amount) : '${money(amount)}/$unit';
+
   Widget? prices() {
     final rows = [...s.priceUps, ...s.priceDowns];
     if (rows.isEmpty) return null;
@@ -216,8 +219,8 @@ class FunSections {
             StatRow(
               title: c.name,
               subtitle: l.fsPriceSince(
-                money(c.before),
-                money(c.now),
+                _price(c.before, c.unit),
+                _price(c.now, c.unit),
                 DateFormat.MMMd().format(c.since),
               ),
               trailing: '${c.pct > 0 ? '+' : '−'}${c.pct.abs().round()} %',
@@ -242,11 +245,11 @@ class FunSections {
               title: c.name,
               subtitle: l.fsCheaperRow(
                 c.cheapStore,
-                money(c.cheap),
+                _price(c.cheap, c.unit),
                 c.dearStore,
-                money(c.dear),
+                _price(c.dear, c.unit),
               ),
-              trailing: '−${money(c.saving)}',
+              trailing: '−${_price(c.saving, c.unit)}',
               trailingColor: AppColors.fresh,
             ),
         ],

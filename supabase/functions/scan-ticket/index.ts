@@ -88,8 +88,9 @@ Devuelve SOLO un objeto JSON válido (sin markdown) con esta forma:
       "name": string,        // nombre legible y corregido en ${language}
       "category": string,    // una de: verdura, fruta, carne, pescado, lacteos, preparados, panaderia, cereales, conservas, congelados, dulces, bebidas, especias, higiene, limpieza, hogar, otros
       "quantity": number,
+      "pack_size": string,   // tamaño o peso impreso ("500 g", "1,5 L"), si no ""
       "units_per_pack": number, // unidades dentro de cada paquete (ver abajo)
-      "unit_price": number,  // precio por unidad si se puede deducir, si no el total de la linea
+      "unit_price": number,  // precio por unidad o €/kg si se pesa, si no el total de la linea
       "total_price": number  // precio total de esa linea
     }
   ]
@@ -115,7 +116,11 @@ POMA = manzana, PRÉSSEC = melocotón, MADUIXA = fresa, TARONJA = naranja,
 PLÀTAN = plátano, PA = pan, FARINA = harina, SUCRE = azúcar, OLI = aceite,
 AIGUA = agua, VI = vino, SABÓ = jabón, RENTAPLATS = lavavajillas.
 
-"quantity" es lo que dice el ticket (paquetes o kilos). "units_per_pack" es
+"quantity" es lo que dice el ticket (paquetes o kilos). Si el ticket muestra
+un producto pesado (por ejemplo "0,582 kg x 6,95 €/kg = 4,04"), pon
+"quantity": 0.582, "unit_price": 6.95, "total_price": 4.04 y "pack_size": "".
+Si el ticket dice el peso o volumen del envase ("500 g", "1,5 L") con
+"quantity" entera (1, 2…), ponlo en "pack_size". "units_per_pack" es
 cuántas piezas iguales trae cada paquete: 2 si es una caja de 2 coulants, 4
 para un pack de 4 yogures, 12 para una docena de huevos. Ponlo solo si lo dice
 el ticket ("2U", "PACK 6", "4X125G") o si ese producto en esa tienda se vende

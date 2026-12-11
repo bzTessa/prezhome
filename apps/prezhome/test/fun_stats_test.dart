@@ -324,4 +324,40 @@ void main() {
       expect(find.byType(TrendLine), findsWidgets);
     });
   }
+
+  testWidgets('FunSections.cheaper muestra el sufijo €/kg cuando hay unidad', (
+    tester,
+  ) async {
+    await initializeDateFormatting('es');
+    Intl.defaultLocale = 'es';
+    addTearDown(() => Intl.defaultLocale = null);
+    const s = FunStats(
+      cheaperAt: [
+        CheaperAt(
+          'Pechuga de pollo',
+          'Mercadona',
+          7.46,
+          'Consum',
+          8.67,
+          unit: 'kg',
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('es'),
+        home: Scaffold(
+          body: Builder(
+            builder: (ctx) => SingleChildScrollView(
+              child: FunSections(ctx, s, now: now).cheaper()!,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('/kg'), findsWidgets);
+  });
 }

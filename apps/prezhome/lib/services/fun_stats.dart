@@ -16,26 +16,30 @@ class StoreSpend {
 }
 
 /// Un producto que ha cambiado de precio entre la primera y la última compra
-/// en el mismo súper.
+/// en el mismo súper (por kg/L si se conoce su tamaño o peso).
 class PriceChange {
-  const PriceChange(this.name, this.before, this.now, this.since);
+  const PriceChange(this.name, this.before, this.now, this.since, {this.unit});
   final String name;
   final double before, now;
   final DateTime since;
+  final String? unit;
   double get pct => before <= 0 ? 0 : (now - before) / before * 100;
 }
 
-/// El mismo producto, más barato en un súper que en otro.
+/// El mismo producto, más barato en un súper que en otro (comparado por
+/// €/kg o €/L cuando se conoce el peso/volumen).
 class CheaperAt {
   const CheaperAt(
     this.name,
     this.cheapStore,
     this.cheap,
     this.dearStore,
-    this.dear,
-  );
+    this.dear, {
+    this.unit,
+  });
   final String name, cheapStore, dearStore;
   final double cheap, dear;
+  final String? unit;
   double get saving => dear - cheap;
 }
 
@@ -261,10 +265,21 @@ class FunStats {
     // --- Líneas de ticket: precios, dónde es más barato, lo comprado este mes.
     final bought = <String, double>{};
     final distinct = <String>{};
-    // Producto → compras (fecha, precio por unidad, súper).
-    final buys = <String, List<(DateTime, double, String?)>>{};
-    // Claves de [buys] con el tamaño del envase apuntado en el ticket.
-    final sizedKeys = <String>{};
+    final priceHistory =
+        <
+          String,
+          ({
+            String name,
+            String? unit,
+            bool sized,
+            List<(DateTime, double, String?)> rows,
+          })
+        >{};
+    final storeCompare =
+        <
+          String,
+          ({String name, String? unit, List<(DateTime, double, String)> rows})
+        >{};
     for (final it in ticketItems) {
       final name = _cap((it['name'] as String?) ?? '');
       if (name.isEmpty) continue;
@@ -278,26 +293,65 @@ class FunStats {
         final units = qty >= 1 && qty == qty.roundToDouble() ? qty : 1.0;
         bought[name] = (bought[name] ?? 0) + units;
       }
+      final rawName = (it['raw_name'] as String?) ?? '';
+      final category = it['category'] as String?;
+      final soldByWeight = isSoldByWeight(name, category);
       final total = (it['total_price'] as num?)?.toDouble();
-      final unit =
-          (it['unit_price'] as num?)?.toDouble() ??
-          (total != null && qty > 0 ? total / qty : null);
-      if (unit == null || unit <= 0) continue;
+      final unitRaw = (it['unit_price'] as num?)?.toDouble();
+      final cmp = comparableTicketPrice(
+        quantity: qty,
+        unitPrice: unitRaw,
+        totalPrice: total,
+        packSize: it['pack_size'] as String?,
+        name: name,
+        rawName: rawName,
+      );
+      if (cmp == null) continue;
       final store =
           storeById['${it['ticket_id']}'] ??
           (ticket == null ? '' : storeName(ticket['merchant'] as String?));
-      // Cada tamaño es otro producto: la ensaladilla de 250 g no "sube" al
-      // comprar la de 500 g.
-      final pack = ticketPackLabel(it['pack_size'] as String?);
-      final key = pack == null ? name : '$name ($pack)';
-      if (pack != null) sizedKeys.add(key);
-      (buys[key] ??= []).add((d, unit, store.isEmpty ? null : store));
+
+      // Carne, pescado, fruta o verdura sin peso no se comparan entre
+      // tickets porque cada bandeja pesa distinto.
+      if (soldByWeight && cmp.unit != 'kg') continue;
+
+      final fixedPack =
+          !soldByWeight && cmp.packLabel != null && qty == qty.roundToDouble();
+      final histKey = fixedPack
+          ? '$name (${cmp.packLabel})'
+          : '$name|${cmp.unit ?? ''}';
+      final histDisplay = fixedPack ? '$name (${cmp.packLabel})' : name;
+      final lineUnit = (unitRaw != null && unitRaw > 0)
+          ? unitRaw
+          : (total != null && qty > 0 ? total / qty : cmp.price);
+      final histEntry = priceHistory.putIfAbsent(
+        histKey,
+        () => (
+          name: histDisplay,
+          unit: fixedPack ? null : cmp.unit,
+          sized: fixedPack || cmp.unit != null,
+          rows: [],
+        ),
+      );
+      histEntry.rows.add((
+        d,
+        fixedPack ? lineUnit : cmp.price,
+        store.isEmpty ? null : store,
+      ));
+
+      if (store.isNotEmpty) {
+        final cmpKey = '$name|${cmp.unit ?? ''}';
+        final cmpEntry = storeCompare.putIfAbsent(
+          cmpKey,
+          () => (name: name, unit: cmp.unit, rows: []),
+        );
+        cmpEntry.rows.add((d, cmp.price, store));
+      }
     }
 
     final changes = <PriceChange>[];
-    final cheaper = <CheaperAt>[];
-    for (final e in buys.entries) {
-      final list = e.value..sort((a, b) => a.$1.compareTo(b.$1));
+    for (final entry in priceHistory.values) {
+      final list = entry.rows..sort((a, b) => a.$1.compareTo(b.$1));
       final byStore = <String?, List<(DateTime, double, String?)>>{};
       for (final b in list) {
         (byStore[b.$3] ??= []).add(b);
@@ -308,38 +362,58 @@ class FunStats {
         if (s.length < 2) continue;
         final first = s.first, last = s.last;
         if (last.$1.difference(first.$1).inDays < 21) continue;
-        final c = PriceChange(e.key, first.$2, last.$2, first.$1);
+        final c = PriceChange(
+          entry.name,
+          first.$2,
+          last.$2,
+          first.$1,
+          unit: entry.unit,
+        );
         // Menos de un 3 % es ruido (redondeos). Sin tamaño apuntado, un
         // salto de más del 75 % suele ser otro formato (grande y pequeño);
-        // con el mismo tamaño solo se descarta más del triple.
-        final sized = sizedKeys.contains(e.key);
-        if (c.pct.abs() < 3 || c.pct > (sized ? 200 : 75)) continue;
-        if (!sized && c.pct < -43) continue;
+        // con medida/tamaño conocido solo se descarta más del triple.
+        if (c.pct.abs() < 3 || c.pct > (entry.sized ? 200 : 75)) continue;
+        if (!entry.sized && c.pct < -43) continue;
         if (best == null || c.pct.abs() > best.pct.abs()) best = c;
       }
       if (best != null) changes.add(best);
+    }
 
-      // Precio más reciente en cada súper.
+    final cheaperByProduct = <String, CheaperAt>{};
+    for (final entry in storeCompare.values) {
+      final list = entry.rows..sort((a, b) => a.$1.compareTo(b.$1));
       final latest = <String, double>{};
       for (final b in list) {
-        if (b.$3 != null) latest[b.$3!] = b.$2;
+        latest[b.$3] = b.$2;
       }
-      if (latest.length >= 2) {
-        final sorted = latest.entries.toList()
-          ..sort((a, b) => a.value.compareTo(b.value));
-        final lo = sorted.first, hi = sorted.last;
-        // Un precio 3 veces mayor suele ser otro formato del producto.
-        final maxRatio = sizedKeys.contains(e.key) ? 3 : 1.75;
-        if (hi.value - lo.value >= 0.05 && hi.value <= lo.value * maxRatio) {
-          cheaper.add(CheaperAt(e.key, lo.key, lo.value, hi.key, hi.value));
-        }
+      if (latest.length < 2) continue;
+      final sorted = latest.entries.toList()
+        ..sort((a, b) => a.value.compareTo(b.value));
+      final lo = sorted.first, hi = sorted.last;
+      final maxRatio = entry.unit != null ? 3.0 : 1.75;
+      if (hi.value - lo.value < 0.05 || hi.value > lo.value * maxRatio) {
+        continue;
+      }
+      final candidate = CheaperAt(
+        entry.name,
+        lo.key,
+        lo.value,
+        hi.key,
+        hi.value,
+        unit: entry.unit,
+      );
+      final k = entry.name.toLowerCase();
+      final prev = cheaperByProduct[k];
+      if (prev == null || (prev.unit == null && candidate.unit != null)) {
+        cheaperByProduct[k] = candidate;
       }
     }
+    final cheaper = cheaperByProduct.values.toList()
+      ..sort((a, b) => b.saving.compareTo(a.saving));
     final ups = changes.where((c) => c.pct > 0).toList()
       ..sort((a, b) => b.pct.compareTo(a.pct));
     final downs = changes.where((c) => c.pct < 0).toList()
       ..sort((a, b) => a.pct.compareTo(b.pct));
-    cheaper.sort((a, b) => b.saving.compareTo(a.saving));
 
     // --- Lo que más se come del plan (sin las comidas fuera).
     final recipeCount = <String, double>{};
@@ -524,8 +598,9 @@ class FunStats {
           () => client
               .from('ticket_items')
               .select(
-                'ticket_id, name, quantity, unit_price, total_price, pack_size, '
-                'created_at, tickets(merchant, purchased_at)',
+                'ticket_id, name, raw_name, category, quantity, unit_price, '
+                'total_price, pack_size, created_at, '
+                'tickets(merchant, purchased_at)',
               )
               .eq('home_id', homeId)
               .gte('created_at', day(sixAgo))

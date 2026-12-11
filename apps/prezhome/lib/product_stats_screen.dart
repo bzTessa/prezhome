@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'utils/money.dart';
 
 import 'theme/app_theme.dart';
+import 'utils/ticket_pack.dart';
 import 'widgets/food_category_icon.dart';
 import 'widgets/miau_character.dart';
 import 'widgets/list_skeleton.dart';
@@ -26,10 +27,21 @@ class _ProductStat {
   int times = 0; // nº de líneas (veces comprado)
   double totalSpent = 0; // suma de total_price
   double totalQty = 0; // suma de cantidades
+  double comparableSum = 0;
+  int comparableCount = 0;
+  String? priceUnit;
   _ProductStat(this.name);
 
-  /// Precio unitario medio (gasto / cantidad), o null si no hay cantidad.
-  double? get avgUnitPrice => totalQty > 0 ? totalSpent / totalQty : null;
+  /// PrecioComparable medio (€/kg o €/L si tiene peso; si no, precio unitario).
+  double? get avgUnitPrice {
+    if (comparableCount > 0) return comparableSum / comparableCount;
+    return totalQty > 0 ? totalSpent / totalQty : null;
+  }
+
+  String formatAvgPrice() {
+    final v = avgUnitPrice!;
+    return priceUnit == null ? money(v) : '${money(v)}/$priceUnit';
+  }
 }
 
 class _ProductStatsScreenState extends State<ProductStatsScreen> {
@@ -45,7 +57,10 @@ class _ProductStatsScreenState extends State<ProductStatsScreen> {
   Future<List<_ProductStat>> _load() async {
     final res = await _client
         .from('ticket_items')
-        .select('name, quantity, total_price');
+        .select(
+          'name, raw_name, category, quantity, unit_price, total_price, '
+          'pack_size',
+        );
     final byKey = <String, _ProductStat>{};
     for (final row in (res as List)) {
       final m = row as Map<String, dynamic>;
@@ -54,8 +69,25 @@ class _ProductStatsScreenState extends State<ProductStatsScreen> {
       final key = CategoryIcons.normalize(name);
       final stat = byKey.putIfAbsent(key, () => _ProductStat(name));
       stat.times += 1;
-      stat.totalSpent += (m['total_price'] as num?)?.toDouble() ?? 0;
-      stat.totalQty += (m['quantity'] as num?)?.toDouble() ?? 0;
+      final total = (m['total_price'] as num?)?.toDouble() ?? 0;
+      final qty = (m['quantity'] as num?)?.toDouble() ?? 0;
+      stat.totalSpent += total;
+      stat.totalQty += qty;
+      final cmp = comparableTicketPrice(
+        quantity: qty,
+        unitPrice: (m['unit_price'] as num?)?.toDouble(),
+        totalPrice: total,
+        packSize: m['pack_size'] as String?,
+        name: name,
+        rawName: (m['raw_name'] ?? '').toString(),
+      );
+      if (cmp != null &&
+          cmp.unit != null &&
+          (stat.priceUnit == null || stat.priceUnit == cmp.unit)) {
+        stat.comparableSum += cmp.price;
+        stat.comparableCount += 1;
+        stat.priceUnit ??= cmp.unit;
+      }
     }
     return byKey.values.toList();
   }
@@ -118,7 +150,7 @@ class _ProductStatsScreenState extends State<ProductStatsScreen> {
                 context.l.psPriciest,
                 Icons.trending_up_rounded,
                 masCaros.take(6).toList(),
-                (s) => money(s.avgUnitPrice!),
+                (s) => s.formatAvgPrice(),
               ),
             ],
           );
