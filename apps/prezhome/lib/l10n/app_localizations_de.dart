@@ -9367,7 +9367,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get frzEmptyMsg =>
-      'Bereite pfannenfertige Beutel und Bausteine für Lunchboxen auf einmal vor. Hier siehst du, was du jeden Tag herausnimmst.';
+      'Bewahre fertige Gerichte, Marinaden zum Garen und gehackte Zutaten wie Zwiebeln oder Suppengrün an einem Ort auf.';
 
   @override
   String get frzSessionTitle => 'Vorbereitungsrunde';
@@ -9476,7 +9476,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count Portionen fertig',
       one: '1 Portion fertig',
-      zero: 'Beutel und Bausteine für die Woche vorbereiten',
+      zero: 'Gerichte, Marinaden & Zutaten',
     );
     return '$_temp0';
   }
@@ -9639,7 +9639,13 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$bags Beutel',
       one: '1 Beutel',
     );
-    return '$_temp0 à $per Portionen · roh, an einem anderen Tag kochen';
+    String _temp1 = intl.Intl.pluralLogic(
+      per,
+      locale: localeName,
+      other: '$per Portionen pro Beutel',
+      one: '1 Portion pro Beutel',
+    );
+    return '$_temp0 · $_temp1 · an einem anderen Tag kochen';
   }
 
   @override
@@ -9731,6 +9737,97 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count Stück',
       one: '1 Stück',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzGroupReady => 'Fertige Gerichte';
+
+  @override
+  String get frzGroupReadyHint => 'Aufwärmen und essen';
+
+  @override
+  String get frzGroupSemi => 'Kochfertig';
+
+  @override
+  String get frzGroupSemiHint => 'Marinaden & rohe Beutel';
+
+  @override
+  String get frzGroupIng => 'Zutaten & Basen';
+
+  @override
+  String get frzGroupIngHint => 'Gehackte Zwiebeln, Sofrito, Soßen & Basen';
+
+  @override
+  String get frzFilterAll => 'Alles';
+
+  @override
+  String get frzOthersTitle => 'Weiteres im Gefrierfach';
+
+  @override
+  String get frzOthersHint => 'Aus Zuhause · zum Sortieren tippen';
+
+  @override
+  String get frzAdd => 'Hinzufügen';
+
+  @override
+  String get frzAddTitle => 'Ins Gefrierfach legen';
+
+  @override
+  String get frzAddNameHint =>
+      'Z. B. Linsen, mariniertes Hähnchen, Zwiebeln gehackt…';
+
+  @override
+  String get frzAddSave => 'Im Gefrierfach speichern';
+
+  @override
+  String get frzAddSaved => 'In Mein Gefrierfach gespeichert';
+
+  @override
+  String get frzActionUse => '1 verbrauchen';
+
+  @override
+  String get frzActionUsed => 'Aus dem Gefrierfach abgezogen';
+
+  @override
+  String get frzActionAddOne => '1 mehr hinzufügen';
+
+  @override
+  String get frzActionMove => 'Kategorie';
+
+  @override
+  String get frzActionDelete => 'Aus dem Gefrierfach entfernen';
+
+  @override
+  String get frzIdeasTitle => 'Ideen zum Vorbereiten';
+
+  @override
+  String get frzPickMore => 'Weitere Idee hinzufügen';
+
+  @override
+  String get frzPickerTitle => 'Auswählen, was du vorbereitest';
+
+  @override
+  String get frzPreviewIngredients => 'Zutaten';
+
+  @override
+  String get frzPreviewSteps => 'Zubereitung';
+
+  @override
+  String get frzPreviewRecipeNote =>
+      'Beim Speichern wird es auch zu deinen Rezepten hinzugefügt.';
+
+  @override
+  String get frzShoppingSheetTitle => 'Fehlende Zutaten';
+
+  @override
+  String frzShoppingConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count auf die Einkaufsliste',
+      one: '1 auf die Einkaufsliste',
     );
     return '$_temp0';
   }

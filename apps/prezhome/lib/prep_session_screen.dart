@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'data/freezer_prep_recipes.dart';
 import 'l10n/l10n.dart';
+import 'models/recipe.dart';
 import 'services/calendar_sync.dart';
 import 'services/freezer_actions.dart';
 import 'services/freezer_stock.dart';
@@ -16,12 +17,12 @@ import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'utils/shopping_categories.dart';
 import 'widgets/freezer_parts.dart';
+import 'widgets/shopping/shopping_parts.dart';
 import 'widgets/tactile_button.dart';
 
-/// "Sesión de preparar": la app elige qué preparar en el tiempo que tienes
-/// (primero lo que más falta en el congelador), ordena los pasos para no
-/// repetir trabajo, apunta lo que falta en la compra y, al terminar, lo mete
-/// todo en el congelador con su fecha.
+/// "Ideas para preparar": propone combinaciones equilibradas para el congelador
+/// según tu tiempo, deja ver ingredientes/pasos y elegir o ajustar raciones, y
+/// guarda todo en el congelador (y opcionalmente los faltantes en la compra).
 class PrepSessionScreen extends StatefulWidget {
   const PrepSessionScreen({super.key, required this.data});
 
@@ -36,6 +37,8 @@ class _PrepSessionScreenState extends State<PrepSessionScreen> {
   int _minutes = 60;
   bool _processor = false;
   final Set<String> _excluded = {};
+  final Set<String> _forced = {};
+  final Map<String, int> _portions = {};
   late PrepSession _session;
   List<String> _missing = const [];
   int _missingToken = 0;
@@ -49,7 +52,19 @@ class _PrepSessionScreenState extends State<PrepSessionScreen> {
     for (final c in freezerPrepRecipes) _key(c.title): c,
   };
 
-  List<PrepCandidate> get _candidates {
+  late final Map<String, Recipe> _homeByKey = {
+    for (final r in widget.data.recipes)
+      if (r.freezerPrep != null && !r.trial) _key(r.title): r,
+  };
+
+  int _defaultCatalogServings(FreezerPrepRecipe c) {
+    if (c.role == 'chopped' || c.role == 'base' || c.role == 'sauce') {
+      return math.min(c.servings, 6);
+    }
+    return math.min(c.servings, math.max(3, widget.data.eaters * 2));
+  }
+
+  List<PrepCandidate> _allCandidates() {
     final home = [
       for (final r in widget.data.recipes)
         if (r.freezerPrep != null && !r.trial) r,
@@ -62,7 +77,7 @@ class _PrepSessionScreenState extends State<PrepSessionScreen> {
           role: r.freezerPrep!,
           prepMinutes: r.prepTimeMinutes ?? 10,
           cookMinutes: r.cookTimeMinutes ?? 0,
-          portions: math.max(1, r.servings),
+          portions: _portions[_key(r.title)] ?? math.max(1, r.servings),
           ingredients: r.ingredientNames,
           recipeId: r.id,
           favorite: r.isFavorite,
@@ -75,11 +90,11 @@ class _PrepSessionScreenState extends State<PrepSessionScreen> {
             role: c.role,
             prepMinutes: c.prepMinutes,
             cookMinutes: c.cookMinutes,
-            portions: c.servings,
+            portions: _portions[_key(c.title)] ?? _defaultCatalogServings(c),
             ingredients: [for (final (n, _, _) in c.ingredients) n],
             bagPortions: _bag,
           ),
-    ].where((c) => !_excluded.contains(_key(c.title))).toList();
+    ];
   }
 
   @override
@@ -96,12 +111,48 @@ class _PrepSessionScreenState extends State<PrepSessionScreen> {
   }
 
   void _plan() {
-    _session = FreezerStock.planSession(
-      candidates: _candidates,
-      minutes: _minutes,
-      processor: _processor,
-      stock: FreezerStock.stockByRole(widget.data.freezer),
-    );
+    final all = _allCandidates();
+    final forcedPicks = [
+      for (final c in all)
+        if (_forced.contains(_key(c.title)) &&
+            !_excluded.contains(_key(c.title)))
+          c,
+    ];
+    final autoCandidates = [
+      for (final c in all)
+        if (!_excluded.contains(_key(c.title)) &&
+            !_forced.contains(_key(c.title)))
+          c,
+    ];
+    if (forcedPicks.isEmpty) {
+      _session = FreezerStock.planSession(
+        candidates: autoCandidates,
+        minutes: _minutes,
+        processor: _processor,
+        stock: FreezerStock.stockByRole(widget.data.freezer),
+      );
+    } else {
+      final usedMinutes = FreezerStock.sessionMinutes(
+        forcedPicks,
+        processor: _processor,
+      );
+      final remaining = math.max(0, _minutes - usedMinutes);
+      final extra = forcedPicks.length >= 5
+          ? const <PrepCandidate>[]
+          : FreezerStock.planSession(
+              candidates: autoCandidates,
+              minutes: remaining,
+              processor: _processor,
+              stock: FreezerStock.stockByRole(widget.data.freezer),
+              maxPicks: 5 - forcedPicks.length,
+            ).picks;
+      final combined = [...forcedPicks, ...extra];
+      _session = PrepSession(
+        picks: combined,
+        minutes: FreezerStock.sessionMinutes(combined, processor: _processor),
+        steps: FreezerStock.steps(combined),
+      );
+    }
     unawaited(_loadMissing());
   }
 
@@ -125,19 +176,349 @@ class _PrepSessionScreenState extends State<PrepSessionScreen> {
     });
   }
 
-  Future<void> _toShopping() async {
+  String _groupLabel(AppLocalizations l, FreezerGroup g) => switch (g) {
+    FreezerGroup.ready => l.frzGroupReady,
+    FreezerGroup.semi => l.frzGroupSemi,
+    FreezerGroup.ingredients => l.frzGroupIng,
+  };
+
+  List<String> _ingredientsFor(PrepCandidate p, int chosenPortions) {
+    final k = _key(p.title);
+    final home = _homeByKey[k];
+    if (home != null) {
+      return home.ingredientNames;
+    }
+    final cat = _catalog[k];
+    if (cat == null) return p.ingredients;
+    final ratio = cat.servings > 0 ? chosenPortions / cat.servings : 1.0;
+    return [
+      for (final (name, qty, unit) in cat.ingredients)
+        if (qty == null)
+          name
+        else
+          '${_fmtQty(qty * ratio)}${unit == null ? '' : ' $unit'} · $name',
+    ];
+  }
+
+  String _fmtQty(double q) {
+    final rounded = (q * 10).round() / 10;
+    if (rounded == rounded.roundToDouble()) return rounded.round().toString();
+    return rounded.toString().replaceAll('.', ',');
+  }
+
+  List<String> _stepsFor(PrepCandidate p) {
+    final k = _key(p.title);
+    final home = _homeByKey[k];
+    if (home?.instructions != null && home!.instructions!.trim().isNotEmpty) {
+      return home.instructions!
+          .split('\n')
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList();
+    }
+    return _catalog[k]?.steps ?? const [];
+  }
+
+  Future<void> _openPreview(PrepCandidate p) async {
+    final l = context.l;
+    final k = _key(p.title);
+    var portions = p.portions;
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.cream,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) {
+          final group = FreezerStock.groupForRole(p.role);
+          final ings = _ingredientsFor(p, portions);
+          final steps = _stepsFor(p);
+          return ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(ctx).height * 0.85,
+            ),
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                20,
+                0,
+                20,
+                MediaQuery.paddingOf(ctx).bottom + 24,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.iconTile,
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                    ),
+                    child: Text(
+                      _groupLabel(l, group),
+                      style: AppTextStyles.labelMuted.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(p.title, style: AppTextStyles.sheetTitle),
+                  const SizedBox(height: 4),
+                  Text(
+                    [
+                      if (p.prepMinutes > 0) '${p.prepMinutes} min',
+                      if (p.cookMinutes > 0) l.frzCookMinutes(p.cookMinutes),
+                    ].join(' · '),
+                    style: AppTextStyles.bodyMuted,
+                  ),
+                  const SizedBox(height: 14),
+                  QuantityStepper(
+                    label: l.frzPortions(portions),
+                    onMinus: portions <= 1
+                        ? null
+                        : () {
+                            setSheet(() => portions -= 1);
+                            _replan(() => _portions[k] = portions);
+                          },
+                    onPlus: () {
+                      if (portions >= 12) return;
+                      setSheet(() => portions += 1);
+                      _replan(() => _portions[k] = portions);
+                    },
+                  ),
+                  if (ings.isNotEmpty) ...[
+                    const SizedBox(height: 18),
+                    Text(
+                      l.frzPreviewIngredients,
+                      style: AppTextStyles.titleSmall,
+                    ),
+                    const SizedBox(height: 8),
+                    for (final item in ings)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 3),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('·  ', style: AppTextStyles.bodyStrong),
+                            Expanded(
+                              child: Text(item, style: AppTextStyles.body),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                  if (steps.isNotEmpty) ...[
+                    const SizedBox(height: 18),
+                    Text(l.frzPreviewSteps, style: AppTextStyles.titleSmall),
+                    const SizedBox(height: 8),
+                    for (final (idx, st) in steps.indexed)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${idx + 1}. ',
+                              style: AppTextStyles.bodyStrong,
+                            ),
+                            Expanded(
+                              child: Text(st, style: AppTextStyles.body),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                  if (p.recipeId == null) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      l.frzPreviewRecipeNote,
+                      style: AppTextStyles.labelMuted,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _openPicker() async {
+    final l = context.l;
+    final all = _allCandidates();
+    final grouped = <FreezerGroup, List<PrepCandidate>>{};
+    for (final c in all) {
+      grouped.putIfAbsent(FreezerStock.groupForRole(c.role), () => []).add(c);
+    }
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.cream,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) {
+          final chosenKeys = {for (final p in _session.picks) _key(p.title)};
+          return ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(ctx).height * 0.8,
+            ),
+            child: ListView(
+              shrinkWrap: true,
+              padding: EdgeInsets.fromLTRB(
+                16,
+                0,
+                16,
+                MediaQuery.paddingOf(ctx).bottom + 24,
+              ),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                  child: Text(
+                    l.frzPickerTitle,
+                    style: AppTextStyles.sheetTitle,
+                  ),
+                ),
+                for (final g in FreezerGroup.values)
+                  if (grouped[g] case final list? when list.isNotEmpty) ...[
+                    FreezerSectionTitle(_groupLabel(l, g)),
+                    FreezerCard(
+                      children: [
+                        for (final c in list)
+                          ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(
+                              c.title,
+                              style: AppTextStyles.bodyStrong,
+                            ),
+                            subtitle: Text(
+                              l.frzPortions(c.portions),
+                              style: AppTextStyles.labelMuted,
+                            ),
+                            trailing: Icon(
+                              chosenKeys.contains(_key(c.title))
+                                  ? Icons.check_circle_rounded
+                                  : Icons.add_circle_outline_rounded,
+                              color: chosenKeys.contains(_key(c.title))
+                                  ? AppColors.sage
+                                  : AppColors.inkMuted,
+                            ),
+                            onTap: () {
+                              final ck = _key(c.title);
+                              final selected = chosenKeys.contains(ck);
+                              _replan(() {
+                                if (selected) {
+                                  _forced.remove(ck);
+                                  _excluded.add(ck);
+                                } else {
+                                  _excluded.remove(ck);
+                                  _forced.add(ck);
+                                }
+                              });
+                              setSheet(() {});
+                            },
+                          ),
+                      ],
+                    ),
+                  ],
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _confirmShopping() async {
+    if (_missing.isEmpty) return;
     final l = context.l;
     final messenger = ScaffoldMessenger.of(context);
-    final names = _missing;
+    final selected = {..._missing};
+    final ok = await showModalBottomSheet<bool>(
+      context: context,
+      backgroundColor: AppColors.cream,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) => ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(ctx).height * 0.78,
+          ),
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              16,
+              0,
+              16,
+              MediaQuery.paddingOf(ctx).bottom + 20,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                  child: Text(
+                    l.frzShoppingSheetTitle,
+                    style: AppTextStyles.sheetTitle,
+                  ),
+                ),
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: [
+                      for (final name in _missing)
+                        CheckboxListTile(
+                          value: selected.contains(name),
+                          dense: true,
+                          title: Text(name, style: AppTextStyles.body),
+                          onChanged: (v) => setSheet(() {
+                            if (v == true) {
+                              selected.add(name);
+                            } else {
+                              selected.remove(name);
+                            }
+                          }),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TactileButton(
+                  label: l.frzShoppingConfirm(selected.length),
+                  icon: Icons.shopping_basket_outlined,
+                  onPressed: selected.isEmpty
+                      ? null
+                      : () => Navigator.of(ctx).pop(true),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (ok != true || selected.isEmpty || !mounted) return;
     try {
-      await _actions.toShopping(widget.data.homeId, names);
+      final list = selected.toList();
+      await _actions.toShopping(widget.data.homeId, list);
       HapticFeedback.selectionClick();
       if (!mounted) return;
-      setState(() => _missing = const []);
+      setState(
+        () => _missing = [
+          for (final m in _missing)
+            if (!selected.contains(m)) m,
+        ],
+      );
       messenger.showSnackBar(
-        SnackBar(content: Text(l.frzShoppingDone(names.length))),
+        SnackBar(content: Text(l.frzShoppingDone(list.length))),
       );
     } catch (e) {
+      if (!mounted) return;
       messenger.showSnackBar(
         SnackBar(content: Text(friendlyError(e, l.couldNotAdd))),
       );
@@ -240,18 +621,19 @@ class _PrepSessionScreenState extends State<PrepSessionScreen> {
     final best = _bestDay;
     final saved = _mealsSaved;
     final s = _session;
+    final bottomPad = MediaQuery.paddingOf(context).bottom + 32;
     return Scaffold(
       backgroundColor: AppColors.cream,
-      appBar: AppBar(title: Text(l.frzSessionTitle)),
+      appBar: AppBar(title: Text(l.frzIdeasTitle)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
+        padding: EdgeInsets.fromLTRB(16, 4, 16, bottomPad),
         children: [
           if (!AppColors.sober)
             Center(
               child: Image.asset(
                 'assets/images/frz_sesion.png',
-                height: 120,
-                cacheWidth: 360,
+                height: 110,
+                cacheWidth: 330,
               ),
             ),
           if (!s.isEmpty)
@@ -306,45 +688,41 @@ class _PrepSessionScreenState extends State<PrepSessionScreen> {
                 for (final p in s.picks)
                   FreezerRow(
                     name: p.title,
+                    onTap: () => _openPreview(p),
                     subtitle: p.isKit
                         ? l.frzOutKit(p.bags, p.bagPortions)
                         : p.isWrapped
                         ? '${l.frzUnits(p.portions)} · ${l.frzNoThaw}'
-                        : '${l.frzRole(p.role)} · '
+                        : '${_groupLabel(l, FreezerStock.groupForRole(p.role))} · '
                               '${l.frzPortions(p.portions)}',
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (p.recipeId == null)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.goldBg,
-                              borderRadius: BorderRadius.circular(
-                                AppRadius.pill,
-                              ),
-                            ),
-                            child: Text(
-                              l.frzNew,
-                              style: AppTextStyles.labelMuted.copyWith(
-                                color: AppColors.ink,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
                         IconButton(
                           tooltip: l.frzRemove,
                           icon: const Icon(Icons.close_rounded, size: 20),
-                          onPressed: () =>
-                              _replan(() => _excluded.add(_key(p.title))),
+                          onPressed: () {
+                            final pk = _key(p.title);
+                            _replan(() {
+                              _forced.remove(pk);
+                              _excluded.add(pk);
+                            });
+                          },
+                        ),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          color: AppColors.inkMuted,
                         ),
                       ],
                     ),
                   ),
               ],
+            ),
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: _openPicker,
+              icon: const Icon(Icons.add_rounded),
+              label: Text(l.frzPickMore),
             ),
             FreezerSectionTitle(l.frzOrder),
             FreezerCard(
@@ -391,7 +769,7 @@ class _PrepSessionScreenState extends State<PrepSessionScreen> {
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
-              onPressed: _missing.isEmpty ? null : _toShopping,
+              onPressed: _missing.isEmpty ? null : _confirmShopping,
               icon: const Icon(Icons.shopping_basket_outlined),
               label: Text(l.frzShopping(_missing.length)),
             ),

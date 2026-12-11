@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../global_search_screen.dart';
 import '../l10n/l10n.dart';
+import '../theme/app_section.dart';
 import '../theme/app_theme.dart';
 
 /// Cabecera de pestaña del estilo «Cocina cálida»: título grande en serif sobre
@@ -49,6 +50,7 @@ class WarmTabHeader extends StatelessWidget {
         child: Padding(padding: _bottomPadding, child: bottom),
       );
     }
+    final sec = SectionScope.colorsOf(context);
     return ColoredBox(
       color: AppColors.cream,
       child: SafeArea(
@@ -65,6 +67,17 @@ class WarmTabHeader extends StatelessWidget {
               ),
               child: Row(
                 children: [
+                  if (sec != null) ...[
+                    Container(
+                      width: 4,
+                      height: 24,
+                      decoration: BoxDecoration(
+                        color: sec.color,
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                  ],
                   Expanded(
                     child: Semantics(
                       header: true,

@@ -9396,7 +9396,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get frzEmptyMsg =>
-      'Préparez des sachets prêts à cuire et des éléments pour composer vos boîtes en une fois. Ici, vous verrez quoi sortir chaque jour.';
+      'Gardez vos plats cuisinés, marinades prêtes à cuire et ingrédients hachés comme l’oignon ou le sofrito au même endroit.';
 
   @override
   String get frzSessionTitle => 'Séance de préparation';
@@ -9505,7 +9505,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count portions prêtes',
       one: '1 portion prête',
-      zero: 'Préparez sachets et éléments pour la semaine',
+      zero: 'Plats, marinades et ingrédients',
     );
     return '$_temp0';
   }
@@ -9668,7 +9668,13 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$bags sachets',
       one: '1 sachet',
     );
-    return '$_temp0 de $per portions · cru, à cuire un autre jour';
+    String _temp1 = intl.Intl.pluralLogic(
+      per,
+      locale: localeName,
+      other: '$per portions par sachet',
+      one: '1 portion par sachet',
+    );
+    return '$_temp0 · $_temp1 · à cuire un autre jour';
   }
 
   @override
@@ -9759,6 +9765,96 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count pièces',
       one: '1 pièce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzGroupReady => 'Plats préparés';
+
+  @override
+  String get frzGroupReadyHint => 'Réchauffer et servir';
+
+  @override
+  String get frzGroupSemi => 'Prêt à cuire';
+
+  @override
+  String get frzGroupSemiHint => 'Marinades et sachets crus';
+
+  @override
+  String get frzGroupIng => 'Ingrédients et bases';
+
+  @override
+  String get frzGroupIngHint => 'Oignon haché, sofrito, sauces et bases';
+
+  @override
+  String get frzFilterAll => 'Tout';
+
+  @override
+  String get frzOthersTitle => 'Autres dans le congélateur';
+
+  @override
+  String get frzOthersHint => 'Depuis À la maison · touchez pour classer';
+
+  @override
+  String get frzAdd => 'Ajouter';
+
+  @override
+  String get frzAddTitle => 'Ajouter au congélateur';
+
+  @override
+  String get frzAddNameHint => 'Ex. Lentilles, poulet mariné, oignon haché…';
+
+  @override
+  String get frzAddSave => 'Mettre au congélateur';
+
+  @override
+  String get frzAddSaved => 'Enregistré dans Mon congélateur';
+
+  @override
+  String get frzActionUse => 'Utiliser 1';
+
+  @override
+  String get frzActionUsed => 'Déduit du congélateur';
+
+  @override
+  String get frzActionAddOne => 'Ajouter 1 de plus';
+
+  @override
+  String get frzActionMove => 'Catégorie';
+
+  @override
+  String get frzActionDelete => 'Retirer du congélateur';
+
+  @override
+  String get frzIdeasTitle => 'Idées à préparer';
+
+  @override
+  String get frzPickMore => 'Ajouter une autre idée';
+
+  @override
+  String get frzPickerTitle => 'Choisir quoi préparer';
+
+  @override
+  String get frzPreviewIngredients => 'Ingrédients';
+
+  @override
+  String get frzPreviewSteps => 'Comment préparer';
+
+  @override
+  String get frzPreviewRecipeNote =>
+      'En l’enregistrant, elle sera aussi ajoutée à vos recettes.';
+
+  @override
+  String get frzShoppingSheetTitle => 'Ingrédients manquants';
+
+  @override
+  String frzShoppingConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ajouter $count à la liste',
+      one: 'Ajouter 1 à la liste',
     );
     return '$_temp0';
   }

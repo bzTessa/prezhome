@@ -1,9 +1,36 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prezhome/data/freezer_prep_recipes.dart';
+import 'package:prezhome/freezer_screen.dart';
+import 'package:prezhome/l10n/app_localizations.dart';
 import 'package:prezhome/models/inventory_item.dart';
 import 'package:prezhome/models/recipe.dart';
+import 'package:prezhome/prep_session_screen.dart';
 import 'package:prezhome/services/freezer_actions.dart';
 import 'package:prezhome/services/freezer_stock.dart';
+import 'package:prezhome/services/local_store.dart';
+import 'package:prezhome/services/offline_provider.dart';
+import 'package:prezhome/services/offline_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+class _Offline implements RemoteSender {
+  @override
+  Future<void> sendInsert(String t, Map<String, dynamic> p) async {}
+  @override
+  Future<void> sendUpdate(String t, Map<String, dynamic> p, String id) async {}
+  @override
+  Future<void> sendDelete(String t, String id) async {}
+  @override
+  Future<List<Map<String, dynamic>>> fetch(String t) async => [];
+}
+
+Widget _app(Widget child) => MaterialApp(
+  locale: const Locale('es'),
+  supportedLocales: AppLocalizations.supportedLocales,
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  home: child,
+);
 
 InventoryItem item(
   String name, {
@@ -287,6 +314,177 @@ void main() {
         freezerPrep: 'kit',
       ).isFreezerPiece,
       isFalse,
+    );
+  });
+
+  group('FreezerGroup y clasificación real', () {
+    test('separa comidas preparadas, listo para cocinar e ingredientes', () {
+      expect(FreezerStock.guessRole('Pollo marinado al ajillo'), 'kit');
+      expect(FreezerStock.guessRole('Cebolla picada'), 'chopped');
+
+      expect(FreezerStock.groupForRole('dish'), FreezerGroup.ready);
+      expect(FreezerStock.groupForRole('wrapped'), FreezerGroup.ready);
+      expect(FreezerStock.groupForRole('kit'), FreezerGroup.semi);
+      expect(FreezerStock.groupForRole('chopped'), FreezerGroup.ingredients);
+      expect(FreezerStock.groupForRole('base'), FreezerGroup.ingredients);
+      expect(FreezerStock.groupForRole('protein'), FreezerGroup.ingredients);
+      expect(FreezerStock.groupForRole('sauce'), FreezerGroup.ingredients);
+      expect(FreezerStock.groupForRole('veg'), FreezerGroup.ingredients);
+
+      expect(
+        FreezerStock.groupOf(item('Lentejas caseras', kind: 'dish')),
+        FreezerGroup.ready,
+      );
+      expect(
+        FreezerStock.groupOf(item('Pollo marinado', role: 'kit')),
+        FreezerGroup.semi,
+      );
+      expect(
+        FreezerStock.groupOf(item('Cebolla picada', role: 'chopped')),
+        FreezerGroup.ingredients,
+      );
+      expect(
+        FreezerStock.groupOf(item('Helado de vainilla', kind: 'ingredient')),
+        isNull,
+      );
+    });
+
+    test('manualItem crea artículos de congelador por grupo y raciones', () {
+      final kit = FreezerActions.manualItem(
+        homeId: 'h',
+        name: 'Fajitas marinadas',
+        group: FreezerGroup.semi,
+        quantity: 3,
+        bagPortions: 2,
+      );
+      expect(kit.freezerRole, 'kit');
+      expect(kit.kind, 'prep');
+      expect(kit.quantity, 3);
+      expect(kit.servings, 6);
+
+      final chopped = FreezerActions.manualItem(
+        homeId: 'h',
+        name: 'Cebolla picada',
+        group: FreezerGroup.ingredients,
+        quantity: 4,
+      );
+      expect(chopped.freezerRole, 'chopped');
+      expect(chopped.category, 'Congelador');
+    });
+  });
+
+  group('Pantallas de Mi congelador', () {
+    Future<void> initOffline(WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await tester.runAsync(
+        () => Supabase.initialize(
+          url: 'http://127.0.0.1:9',
+          publishableKey: 'k',
+          authOptions: const FlutterAuthClientOptions(
+            detectSessionInUri: false,
+          ),
+        ),
+      );
+      OfflineProvider.instance.configureForTest(
+        store: InMemoryLocalStore(),
+        sender: _Offline(),
+        homeId: 'h',
+      );
+    }
+
+    testWidgets('FreezerScreen muestra los 3 bloques, filtra y abre Añadir', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1080, 2340);
+      tester.view.devicePixelRatio = 2.625;
+      addTearDown(tester.view.reset);
+      await initOffline(tester);
+      final data = FreezerData(
+        homeId: 'h',
+        items: [
+          item('Lentejas estofadas', kind: 'dish', quantity: 2),
+          item('Pollo marinado al ajillo', role: 'kit', quantity: 3),
+          item('Cebolla picada', role: 'chopped', quantity: 4),
+        ],
+        recipes: const [],
+        week: const [],
+        eaters: 1,
+      );
+
+      await tester.pumpWidget(
+        _app(
+          FreezerScreen(
+            loader: () async => data,
+            actions: FreezerActions(Supabase.instance.client),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Comidas preparadas'), findsWidgets);
+      expect(find.text('Listo para cocinar'), findsWidgets);
+      expect(find.text('Ingredientes y bases'), findsWidgets);
+      expect(find.text('Lentejas estofadas'), findsOneWidget);
+      expect(find.text('Pollo marinado al ajillo'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Cebolla picada'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Cebolla picada'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Todo'),
+        -200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final semiChip = find.widgetWithText(ChoiceChip, 'Listo para cocinar');
+      await tester.ensureVisible(semiChip);
+      await tester.tap(semiChip);
+      await tester.pumpAndSettle();
+      expect(find.text('Pollo marinado al ajillo'), findsOneWidget);
+      expect(find.text('Lentejas estofadas'), findsNothing);
+
+      final allChip = find.widgetWithText(ChoiceChip, 'Todo');
+      await tester.ensureVisible(allChip);
+      await tester.tap(allChip);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Añadir').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Añadir al congelador'), findsOneWidget);
+    });
+
+    testWidgets(
+      'PrepSessionScreen abre detalle escalado, sin "1 raciones", y muestra más ideas',
+      (tester) async {
+        await initOffline(tester);
+        final data = FreezerData(
+          homeId: 'h',
+          items: const [],
+          recipes: const [],
+          week: const [],
+          eaters: 1,
+        );
+
+        await tester.pumpWidget(_app(PrepSessionScreen(data: data)));
+        await tester.pumpAndSettle();
+
+        expect(find.textContaining('1 raciones'), findsNothing);
+
+        await tester.tap(find.text('Butter chicken en bolsa'));
+        await tester.pumpAndSettle();
+        expect(find.text('Ingredientes'), findsOneWidget);
+        expect(find.text('Cómo prepararlo'), findsOneWidget);
+
+        Navigator.of(tester.element(find.text('Ingredientes'))).pop();
+        await tester.pumpAndSettle();
+
+        final addMore = find.text('Añadir otra idea');
+        await tester.ensureVisible(addMore);
+        await tester.tap(addMore);
+        await tester.pumpAndSettle();
+        expect(find.text('Elegir qué preparar'), findsOneWidget);
+      },
     );
   });
 }

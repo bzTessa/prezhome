@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
@@ -29,8 +31,8 @@ String daySceneAsset(DateTime now) {
   return 'assets/images/hoy_$name.png';
 }
 
-/// Hoy en el estilo "Cocina cálida": la comida que toca en grande, en
-/// terracota, con el plato a la derecha y un botón para ponerse a cocinar.
+/// Hoy en el estilo "Cocina cálida": la comida que toca en tarjeta clara de
+/// papel (foto limpia + acento verde de Comida en el botón principal).
 class WarmMealHero extends StatelessWidget {
   const WarmMealHero({
     super.key,
@@ -55,20 +57,18 @@ class WarmMealHero extends StatelessWidget {
   /// "Hoy no me apetece": cambia la comida por algo ya hecho.
   final VoidCallback? onNotCooking;
 
-  static const _photoH = 176.0;
+  static const _photoH = 158.0;
 
   @override
   Widget build(BuildContext context) {
-    final onT = AppColors.onTerracotta;
-    // En oscuro el terracota de marca es claro y chillón: la tarjeta grande
-    // va en un óxido profundo para que el texto crema se lea bien.
-    final bg = AppColors.dark ? const Color(0xFF8A3518) : AppColors.terracotta;
+    final comida = SectionColors.of(AppSection.comida);
     final r = recipe;
-    // Foto entera arriba (sin recortes raros) y el texto debajo, en
-    // terracota: nada se monta encima de nada.
     return Material(
-      color: bg,
-      borderRadius: BorderRadius.circular(28),
+      color: AppColors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: AppColors.cardEdge),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onOpen,
@@ -90,40 +90,22 @@ class WarmMealHero extends StatelessWidget {
                           )
                         : DishIllustration(title: title, mealTypes: [mealType]),
                   ),
-                  // Funde la foto con el terracota de abajo.
                   Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    height: 56,
-                    child: IgnorePointer(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [bg.withValues(alpha: 0), bg],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    left: 16,
-                    top: 16,
+                    left: 14,
+                    top: 14,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
+                        horizontal: 11,
+                        vertical: 5,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF241C15).withValues(alpha: 0.72),
+                        color: const Color(0xFF241C15).withValues(alpha: 0.76),
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
                         tag,
                         style: const TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 11,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.8,
                           color: Color(0xFFFFF8EE),
@@ -135,7 +117,7 @@ class WarmMealHero extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(22, 4, 22, 20),
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -144,31 +126,45 @@ class WarmMealHero extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppFonts.serif(
-                      fontSize: title.length > 30 ? 24 : 28,
-                      height: 1.08,
-                      color: onT,
+                      fontSize: title.length > 30 ? 21 : 24,
+                      height: 1.12,
+                      color: AppColors.ink,
                     ),
                   ),
                   if (subtitle.isNotEmpty) ...[
                     const SizedBox(height: 6),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: onT.withValues(alpha: 0.9),
-                      ),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.restaurant_rounded,
+                          size: 14,
+                          color: comida.text,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              color: AppColors.inkMuted,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   Row(
                     children: [
                       Expanded(
                         child: FilledButton(
                           onPressed: onOpen,
                           style: FilledButton.styleFrom(
-                            backgroundColor: onT,
-                            foregroundColor: const Color(0xFF241C15),
-                            minimumSize: const Size(0, 48),
+                            backgroundColor: comida.color,
+                            foregroundColor: comida.onColor,
+                            minimumSize: const Size(0, 44),
                           ),
                           child: Text(
                             actionLabel,
@@ -183,11 +179,9 @@ class WarmMealHero extends StatelessWidget {
                           child: OutlinedButton(
                             onPressed: onNotCooking,
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: onT,
-                              side: BorderSide(
-                                color: onT.withValues(alpha: 0.6),
-                              ),
-                              minimumSize: const Size(0, 48),
+                              foregroundColor: AppColors.ink,
+                              side: BorderSide(color: AppColors.cardEdge),
+                              minimumSize: const Size(0, 44),
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 10,
                               ),
@@ -266,18 +260,219 @@ class WarmTileData {
   final bool alert;
 }
 
-/// Resumen del día en una lista de papel.
+/// Resumen del día: cuadrícula 2×2 con código de colores ([grid] true) y/o
+/// lista en tarjeta de papel con cifras centradas.
 class WarmTiles extends StatelessWidget {
-  const WarmTiles({super.key, required this.tiles});
+  const WarmTiles({super.key, required this.tiles, this.grid = false});
+
+  final List<WarmTileData> tiles;
+  final bool grid;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!grid || tiles.length < 2) return _TileList(tiles);
+    final top = tiles.take(4).toList();
+    final rest = tiles.skip(4).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _TileGrid(top),
+        if (rest.isNotEmpty) ...[const SizedBox(height: 10), _TileList(rest)],
+      ],
+    );
+  }
+}
+
+(Color bg, Color accent) _tileColors(WarmTileTone tone) {
+  (Color, Color) sec(AppSection s) {
+    final c = SectionColors.of(s);
+    return (c.tint, c.text);
+  }
+
+  return switch (tone) {
+    WarmTileTone.terracotta => (
+      AppColors.terracottaBg,
+      AppColors.terracottaText,
+    ),
+    WarmTileTone.sage => (AppColors.sageBg, AppColors.sage),
+    WarmTileTone.peach => (AppColors.peachBg, AppColors.peach),
+    WarmTileTone.frost => (AppColors.frostBg, AppColors.frost),
+    WarmTileTone.plain => (AppColors.line, AppColors.inkMuted),
+    WarmTileTone.hoy => sec(AppSection.hoy),
+    WarmTileTone.comida => sec(AppSection.comida),
+    WarmTileTone.compra => sec(AppSection.compra),
+    WarmTileTone.casa => sec(AppSection.casa),
+  };
+}
+
+Widget _tileCountPill(String value, TextStyle style) {
+  final n = int.tryParse(value);
+  if (n == null) {
+    return Text(value, textAlign: TextAlign.center, style: style);
+  }
+  return AnimatedCounter(
+    value: n.toDouble(),
+    formatter: (v) => v.round().toString(),
+    style: style,
+    duration: const Duration(milliseconds: 600),
+  );
+}
+
+class _TileGrid extends StatelessWidget {
+  const _TileGrid(this.tiles);
 
   final List<WarmTileData> tiles;
 
   @override
-  Widget build(BuildContext context) => _TileList(tiles);
+  Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1.0);
+    final h = 114.0 + 22.0 * math.max(0.0, scale - 1.0);
+    return Column(
+      children: [
+        for (var i = 0; i < tiles.length; i += 2) ...[
+          if (i > 0) const SizedBox(height: 10),
+          Row(
+            children: [
+              for (var col = 0; col < 2; col++) ...[
+                if (col > 0) const SizedBox(width: 10),
+                Expanded(
+                  child: i + col < tiles.length
+                      ? SizedBox(height: h, child: _gridCard(tiles[i + col]))
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _gridCard(WarmTileData d) {
+    final (bg, accent) = _tileColors(d.tone);
+    final sub = d.number ? d.sub?.replaceAll('\n', ' · ') : d.value;
+    final zero = d.number && d.value == '0';
+    final isAlert = d.alert && !zero;
+    final badgeBg = isAlert
+        ? AppColors.expiredBg
+        : (zero ? AppColors.line : bg);
+    final badgeFg = isAlert
+        ? AppColors.expired
+        : (zero ? AppColors.inkMuted : accent);
+    return Material(
+      color: AppColors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(
+          color: isAlert
+              ? AppColors.expired.withValues(alpha: 0.35)
+              : AppColors.cardEdge,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: d.onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 38,
+                    height: 38,
+                    decoration: BoxDecoration(
+                      color: bg,
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    alignment: Alignment.center,
+                    child: d.image != null && !AppColors.sober
+                        ? ExcludeSemantics(
+                            child: CatGlow(
+                              child: Image.asset(
+                                d.image!,
+                                width: 30,
+                                height: 30,
+                                fit: BoxFit.contain,
+                                cacheWidth: 96,
+                              ),
+                            ),
+                          )
+                        : Icon(
+                            d.icon ?? Icons.circle_outlined,
+                            size: 20,
+                            color: accent,
+                          ),
+                  ),
+                  const Spacer(),
+                  if (d.number)
+                    Container(
+                      constraints: const BoxConstraints(
+                        minWidth: 34,
+                        minHeight: 28,
+                      ),
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: badgeBg,
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                      child: _tileCountPill(
+                        d.value,
+                        AppTextStyles.numeric(
+                          TextStyle(
+                            fontSize: 14,
+                            height: 1.15,
+                            fontWeight: FontWeight.w800,
+                            color: badgeFg,
+                          ),
+                        ),
+                      ),
+                    )
+                  else
+                    Icon(Icons.chevron_right_rounded, size: 20, color: accent),
+                ],
+              ),
+              const Spacer(),
+              Text(
+                d.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 14.5,
+                  height: 1.2,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.ink,
+                ),
+              ),
+              if (sub != null && sub.isNotEmpty) ...[
+                const SizedBox(height: 2),
+                Text(
+                  sub,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    height: 1.2,
+                    color: isAlert ? AppColors.expired : AppColors.inkMuted,
+                    fontWeight: isAlert ? FontWeight.w600 : null,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Una sola tarjeta de papel con una fila por dato: dibujo, nombre, línea de
-/// apoyo y la cifra a la derecha.
+/// apoyo y la cifra centrada a la derecha.
 class _TileList extends StatelessWidget {
   const _TileList(this.tiles);
 
@@ -309,41 +504,9 @@ class _TileList extends StatelessWidget {
     );
   }
 
-  /// La cifra de la pastilla: sube contando cuando es un número entero.
-  Widget _pillNumber(String value, TextStyle style) {
-    final n = int.tryParse(value);
-    if (n == null) {
-      return Text(value, textAlign: TextAlign.center, style: style);
-    }
-    return AnimatedCounter(
-      value: n.toDouble(),
-      formatter: (v) => v.round().toString(),
-      style: style,
-      duration: const Duration(milliseconds: 600),
-    );
-  }
-
-  (Color, Color) _section(AppSection s) {
-    final c = SectionColors.of(s);
-    return (c.tint, c.text);
-  }
-
   Widget _row(WarmTileData d) {
     final dk = AppColors.dark;
-    final (Color bg, Color accent) = switch (d.tone) {
-      WarmTileTone.terracotta => (
-        AppColors.terracottaBg,
-        AppColors.terracottaText,
-      ),
-      WarmTileTone.sage => (AppColors.sageBg, AppColors.sage),
-      WarmTileTone.peach => (AppColors.peachBg, AppColors.peach),
-      WarmTileTone.frost => (AppColors.frostBg, AppColors.frost),
-      WarmTileTone.plain => (AppColors.line, AppColors.inkMuted),
-      WarmTileTone.hoy => _section(AppSection.hoy),
-      WarmTileTone.comida => _section(AppSection.comida),
-      WarmTileTone.compra => _section(AppSection.compra),
-      WarmTileTone.casa => _section(AppSection.casa),
-    };
+    final (bg, accent) = _tileColors(d.tone);
     // Sin cifra (Mañana), el texto va en la línea de abajo.
     final sub = d.number ? d.sub?.replaceAll('\n', ' · ') : d.value;
     final zero = d.number && d.value == '0';
@@ -423,7 +586,8 @@ class _TileList extends StatelessWidget {
             ] else if (d.number) ...[
               const SizedBox(width: 10),
               Container(
-                constraints: const BoxConstraints(minWidth: 34),
+                constraints: const BoxConstraints(minWidth: 36, minHeight: 28),
+                alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
                   vertical: 4,
@@ -432,7 +596,7 @@ class _TileList extends StatelessWidget {
                   color: zero ? AppColors.line : bg,
                   borderRadius: BorderRadius.circular(99),
                 ),
-                child: _pillNumber(
+                child: _tileCountPill(
                   d.value,
                   AppTextStyles.numeric(
                     TextStyle(

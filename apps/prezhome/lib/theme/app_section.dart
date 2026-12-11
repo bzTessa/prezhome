@@ -6,8 +6,8 @@ import 'app_theme.dart';
 /// para evitar saltos de color entre secciones manteniendo la misma API.
 enum AppSection { hoy, comida, compra, casa }
 
-/// Colores de una sección, unificados en la paleta cálida editorial (contraste
-/// AA en claro y en oscuro):
+/// Colores de una sección, en paleta mediterránea curada sobre crema cálida
+/// (contraste AA en claro y en oscuro):
 /// [color] para rellenos de controles activos e iconos, [tint] para fondos
 /// suaves de pastillas, [text] para letra sobre la tarjeta o [tint],
 /// [onColor] para letra encima de [color], y [navFill]/[onNavFill] para la
@@ -31,23 +31,80 @@ class SectionColors {
 
   static SectionColors of(AppSection s) {
     final d = AppColors.dark;
-    return d
-        ? SectionColors._(
-            AppColors.terracotta,
-            AppColors.iconTile,
-            AppColors.ink,
-            AppColors.onTerracotta,
-            AppColors.ink,
-            AppColors.cream,
-          )
-        : SectionColors._(
-            AppColors.ink,
-            AppColors.iconTile,
-            AppColors.ink,
-            AppColors.cream,
-            AppColors.cream,
-            AppColors.ink,
-          );
+    return switch (s) {
+      AppSection.hoy =>
+        d
+            ? const SectionColors._(
+                Color(0xFFE07A52),
+                Color(0xFF33211B),
+                Color(0xFFF2A180),
+                Color(0xFF1C1410),
+                Color(0xFF33211B),
+                Color(0xFFF2A180),
+              )
+            : const SectionColors._(
+                Color(0xFFC4552D),
+                Color(0xFFFAEDE6),
+                Color(0xFF9E3D1B),
+                Color(0xFFFFFDF9),
+                Color(0xFFFAEDE6),
+                Color(0xFF9E3D1B),
+              ),
+      AppSection.comida =>
+        d
+            ? const SectionColors._(
+                Color(0xFF63A882),
+                Color(0xFF1B2D23),
+                Color(0xFF8AD0AA),
+                Color(0xFF121D17),
+                Color(0xFF1B2D23),
+                Color(0xFF8AD0AA),
+              )
+            : const SectionColors._(
+                Color(0xFF2F6E4E),
+                Color(0xFFE8F3EC),
+                Color(0xFF22543B),
+                Color(0xFFFFFDF9),
+                Color(0xFFE8F3EC),
+                Color(0xFF22543B),
+              ),
+      AppSection.compra =>
+        d
+            ? const SectionColors._(
+                Color(0xFF65A7C7),
+                Color(0xFF192A33),
+                Color(0xFF8CC6E2),
+                Color(0xFF101B21),
+                Color(0xFF192A33),
+                Color(0xFF8CC6E2),
+              )
+            : const SectionColors._(
+                Color(0xFF266482),
+                Color(0xFFE6F1F6),
+                Color(0xFF1C4D66),
+                Color(0xFFFFFDF9),
+                Color(0xFFE6F1F6),
+                Color(0xFF1C4D66),
+              ),
+      AppSection.casa =>
+        d
+            ? const SectionColors._(
+                Color(0xFFA589C2),
+                Color(0xFF282030),
+                Color(0xFFC3ACE0),
+                Color(0xFF18131D),
+                Color(0xFF282030),
+                Color(0xFFC3ACE0),
+              )
+            : const SectionColors._(
+                Color(0xFF6B4E84),
+                Color(0xFFF1ECF6),
+                Color(0xFF523A68),
+                Color(0xFFFFFDF9),
+                Color(0xFFF1ECF6),
+                Color(0xFF523A68),
+              ),
+    };
   }
 }
 
@@ -93,7 +150,7 @@ class SectionScope extends InheritedWidget {
             style: buttonStyle.merge(theme.filledButtonTheme.style),
           ),
           progressIndicatorTheme: theme.progressIndicatorTheme.copyWith(
-            color: AppColors.terracotta,
+            color: c.color,
           ),
         ),
         child: child,

@@ -9369,7 +9369,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get frzEmptyMsg =>
-      'Prepara bolsas para la sartén y piezas para montar tápers en un rato. Aquí verás qué sacar cada día.';
+      'Guarda tus comidas preparadas, marinados listos para cocinar e ingredientes picados para tener siempre algo a mano.';
 
   @override
   String get frzSessionTitle => 'Sesión de preparar';
@@ -9478,7 +9478,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: '$count raciones listas',
       one: '1 ración lista',
-      zero: 'Prepara bolsas y piezas para la semana',
+      zero: 'Comidas, marinados e ingredientes',
     );
     return '$_temp0';
   }
@@ -9640,7 +9640,13 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$bags bolsas',
       one: '1 bolsa',
     );
-    return '$_temp0 de $per raciones · crudo, se cocina otro día';
+    String _temp1 = intl.Intl.pluralLogic(
+      per,
+      locale: localeName,
+      other: '$per raciones por bolsa',
+      one: '1 ración por bolsa',
+    );
+    return '$_temp0 · $_temp1 · se cocina otro día';
   }
 
   @override
@@ -9731,6 +9737,96 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: '$count unidades',
       one: '1 unidad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzGroupReady => 'Comidas preparadas';
+
+  @override
+  String get frzGroupReadyHint => 'Calentar y comer';
+
+  @override
+  String get frzGroupSemi => 'Listo para cocinar';
+
+  @override
+  String get frzGroupSemiHint => 'Marinados y bolsas en crudo';
+
+  @override
+  String get frzGroupIng => 'Ingredientes y bases';
+
+  @override
+  String get frzGroupIngHint => 'Cebolla picada, sofrito, salsas y bases';
+
+  @override
+  String get frzFilterAll => 'Todo';
+
+  @override
+  String get frzOthersTitle => 'Otros en el congelador';
+
+  @override
+  String get frzOthersHint => 'De En casa · toca para organizar';
+
+  @override
+  String get frzAdd => 'Añadir';
+
+  @override
+  String get frzAddTitle => 'Añadir al congelador';
+
+  @override
+  String get frzAddNameHint => 'Ej. Lentejas, pollo marinado, cebolla picada…';
+
+  @override
+  String get frzAddSave => 'Guardar en el congelador';
+
+  @override
+  String get frzAddSaved => 'Guardado en Mi congelador';
+
+  @override
+  String get frzActionUse => 'Usar 1';
+
+  @override
+  String get frzActionUsed => 'Descontado del congelador';
+
+  @override
+  String get frzActionAddOne => 'Añadir 1 más';
+
+  @override
+  String get frzActionMove => 'Tipo en el congelador';
+
+  @override
+  String get frzActionDelete => 'Quitar del congelador';
+
+  @override
+  String get frzIdeasTitle => 'Ideas para preparar';
+
+  @override
+  String get frzPickMore => 'Añadir otra idea';
+
+  @override
+  String get frzPickerTitle => 'Elegir qué preparar';
+
+  @override
+  String get frzPreviewIngredients => 'Ingredientes';
+
+  @override
+  String get frzPreviewSteps => 'Cómo prepararlo';
+
+  @override
+  String get frzPreviewRecipeNote =>
+      'Al guardar en el congelador se añadirá también a tus recetas.';
+
+  @override
+  String get frzShoppingSheetTitle => 'Ingredientes que te faltan';
+
+  @override
+  String frzShoppingConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Añadir $count a la compra',
+      one: 'Añadir 1 a la compra',
     );
     return '$_temp0';
   }

@@ -689,43 +689,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
       ).showSnackBar(SnackBar(content: Text(context.l.panSaveRecipeFirst)));
       return;
     }
-    final recipe = await showModalBottomSheet<Recipe>(
-      context: context,
-      backgroundColor: AppColors.cream,
-      showDragHandle: true,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (ctx) => SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(ctx).size.height * 0.7,
-          ),
-          child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: recipes.length + 1,
-            itemBuilder: (_, index) {
-              if (index == 0) {
-                return Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                  child: Text(
-                    context.l.panWhichDish,
-                    style: AppTextStyles.sheetTitle,
-                  ),
-                );
-              }
-              final r = recipes[index - 1];
-              return ListTile(
-                title: Text(r.title),
-                trailing: r.freezesWell
-                    ? Icon(Icons.ac_unit, size: 18, color: AppColors.sage)
-                    : null,
-                onTap: () => Navigator.of(ctx).pop(r),
-              );
-            },
-          ),
-        ),
-      ),
-    );
+    final recipe = await pickDishToFreeze(context, recipes);
     if (recipe == null || !mounted) return;
     final servings = await askFreezeServings(
       context,

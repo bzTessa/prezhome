@@ -65,25 +65,36 @@ class FreezerActions {
   static String _day(DateTime d) => d.toIso8601String().split('T').first;
 
   Future<String?> homeId() async {
-    final user = client.auth.currentUser;
-    if (user == null) return null;
-    final row = await client
-        .from('profiles')
-        .select('home_id')
-        .eq('id', user.id)
-        .maybeSingle();
-    return row?['home_id'] as String?;
+    final local = OfflineProvider.instance.inventory.homeId;
+    try {
+      final user = client.auth.currentUser;
+      if (user == null) {
+        return local == kDefaultLocalHome ? null : local;
+      }
+      final row = await client
+          .from('profiles')
+          .select('home_id')
+          .eq('id', user.id)
+          .maybeSingle()
+          .timeout(const Duration(seconds: 6));
+      final id = row?['home_id'] as String?;
+      if (id != null && id.isNotEmpty) return id;
+    } catch (_) {
+      // Sin red o servidor lento: usamos el hogar cacheado localmente.
+    }
+    return local == kDefaultLocalHome ? null : local;
   }
 
   Future<FreezerData?> load() async {
+    final repo = OfflineProvider.instance.inventory;
+    final rowsFuture = repo.readCached();
     final home = await homeId();
     if (home == null) return null;
-    final repo = OfflineProvider.instance.inventory;
-    var rows = await repo.readCached();
+    var rows = await rowsFuture;
     try {
-      rows = await repo.refreshFromRemote();
+      rows = await repo.refreshFromRemote().timeout(const Duration(seconds: 6));
     } catch (_) {
-      // Sin conexión, lo guardado.
+      // Sin conexión, lo guardado en caché.
     }
     final items = [
       for (final r in rows)
@@ -91,38 +102,145 @@ class FreezerActions {
           InventoryItem.fromMap(r),
     ];
     final today = DateTime.now();
-    final (recRes, planRes, profRes) = await (
-      client
-          .from('recipes')
-          .select('*, recipe_ingredients(name)')
-          .eq('home_id', home),
-      client
-          .from('meal_plan_entries')
-          .select()
-          .eq('home_id', home)
-          .eq('from_freezer', true)
-          .gte('plan_date', _day(today))
-          .lt('plan_date', _day(today.add(const Duration(days: 7))))
-          .order('plan_date'),
-      client.from('profiles').select('id').eq('home_id', home),
-    ).wait;
-    var eaters = (profRes as List).length;
+    var recipes = const <Recipe>[];
+    var week = const <MealPlanEntry>[];
+    var eaters = 1;
     try {
-      eaters += (await HomePeople(client).loadPeople(home)).length;
-    } catch (_) {}
+      final (recRes, planRes, profRes) = await (
+        client
+            .from('recipes')
+            .select('*, recipe_ingredients(name)')
+            .eq('home_id', home),
+        client
+            .from('meal_plan_entries')
+            .select()
+            .eq('home_id', home)
+            .eq('from_freezer', true)
+            .gte('plan_date', _day(today))
+            .lt('plan_date', _day(today.add(const Duration(days: 7))))
+            .order('plan_date'),
+        client.from('profiles').select('id').eq('home_id', home),
+      ).wait.timeout(const Duration(seconds: 6));
+      recipes = [
+        for (final r in recRes as List)
+          Recipe.fromMap(Map<String, dynamic>.from(r)),
+      ];
+      week = [
+        for (final r in planRes as List)
+          MealPlanEntry.fromMap(Map<String, dynamic>.from(r)),
+      ];
+      eaters = (profRes as List).length;
+      try {
+        eaters += (await HomePeople(client).loadPeople(home)).length;
+      } catch (_) {}
+    } catch (_) {
+      // Offline: mostramos el stock local del congelador y el catálogo base.
+    }
     return FreezerData(
       homeId: home,
       items: items,
-      recipes: [
-        for (final r in recRes as List)
-          Recipe.fromMap(Map<String, dynamic>.from(r)),
-      ],
-      week: [
-        for (final r in planRes as List)
-          MealPlanEntry.fromMap(Map<String, dynamic>.from(r)),
-      ],
+      recipes: recipes,
+      week: week,
       eaters: eaters.clamp(1, 8),
     );
+  }
+
+  /// Crea un producto para el congelador desde la pantalla rápida (+), en
+  /// uno de los 3 grupos claros (preparada, semi-preparada o ingrediente).
+  static InventoryItem manualItem({
+    required String homeId,
+    required String name,
+    required FreezerGroup group,
+    required int quantity,
+    int bagPortions = 1,
+    DateTime? now,
+  }) {
+    final today = now ?? DateTime.now();
+    final role = FreezerStock.defaultRoleForGroup(group, name: name);
+    final days = FreezerStock.defaultDays(role);
+    final qty = quantity < 1 ? 1 : quantity;
+    final perBag = bagPortions < 1 ? 1 : bagPortions;
+    final unit = switch (group) {
+      FreezerGroup.semi => 'bolsas',
+      FreezerGroup.ready => role == 'wrapped' ? 'unidades' : 'raciones',
+      FreezerGroup.ingredients => role == 'chopped' ? 'bolsas' : 'raciones',
+    };
+    final servings = group == FreezerGroup.semi
+        ? (qty * perBag).toDouble()
+        : qty.toDouble();
+    return InventoryItem(
+      id: '',
+      homeId: homeId,
+      name: name.trim(),
+      category: 'Congelador',
+      quantity: qty.toDouble(),
+      unit: unit,
+      kind: group == FreezerGroup.ready ? 'dish' : 'prep',
+      freezerRole: role,
+      servings: servings,
+      frozenOn: today,
+      bestBefore: DateTime(today.year, today.month, today.day + days),
+    );
+  }
+
+  /// Cambia el tipo de un producto del congelador entre los 3 grupos visibles.
+  Future<void> setGroup(InventoryItem item, FreezerGroup group) async {
+    final repo = OfflineProvider.instance.inventory;
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    final role = FreezerStock.defaultRoleForGroup(group, name: item.name);
+    await repo.applyLocalWrite(
+      buildUpdateOp(
+        table: kInventoryTable,
+        id: item.id,
+        changes: {
+          'freezer_role': role,
+          'kind': group == FreezerGroup.ready ? 'dish' : 'prep',
+        },
+        nowMillis: nowMs,
+        seq: 0,
+      ),
+    );
+    unawaited(repo.tryDrain());
+  }
+
+  /// Suma [delta] unidades/bolsas/raciones a un producto ya guardado.
+  Future<void> addMore(InventoryItem item, int delta) async {
+    if (delta <= 0) return;
+    final repo = OfflineProvider.instance.inventory;
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    final nextQty = item.quantity + delta;
+    final double? nextServings = item.servings != null && item.servings! > 0
+        ? (item.quantity > 0
+              ? item.servings! * (nextQty / item.quantity)
+              : item.servings! + delta)
+        : null;
+    await repo.applyLocalWrite(
+      buildUpdateOp(
+        table: kInventoryTable,
+        id: item.id,
+        changes: {
+          'quantity': nextQty,
+          if (nextServings != null) 'servings': nextServings.roundToDouble(),
+        },
+        nowMillis: nowMs,
+        seq: 0,
+      ),
+    );
+    unawaited(repo.tryDrain());
+  }
+
+  /// Quita por completo un producto del congelador.
+  Future<void> removeItem(InventoryItem item) async {
+    final repo = OfflineProvider.instance.inventory;
+    await repo.applyLocalWrite(
+      buildDeleteOp(
+        table: kInventoryTable,
+        id: item.id,
+        nowMillis: DateTime.now().millisecondsSinceEpoch,
+        seq: 0,
+      ),
+    );
+    unawaited(repo.tryDrain());
   }
 
   /// Lo que sale de preparar [recipe]: en un kit, bolsas de [bagPortions]

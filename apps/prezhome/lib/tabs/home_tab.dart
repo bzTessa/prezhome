@@ -53,6 +53,7 @@ import '../utils/meal_states.dart';
 import '../services/shopping_checkout.dart';
 import '../services/task_scheduler.dart';
 import '../theme/app_motion.dart';
+import '../theme/app_section.dart';
 import '../theme/app_theme.dart';
 import '../widgets/tactile_button.dart';
 import '../widgets/streak_card.dart';
@@ -1101,7 +1102,14 @@ class HomeTabState extends State<HomeTab> {
     if (_loaded) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _syncHomeWidget());
     }
-    final next = _nextLine(allLines);
+    final candidateNext = _nextLine(allLines);
+    final next =
+        warm &&
+            candidateNext != null &&
+            candidateNext.kind != DayLineKind.defrost &&
+            candidateNext.kind != DayLineKind.defrostTomorrow
+        ? null
+        : candidateNext;
     final prompt = _planPrompt();
     final restLines = [
       for (final l in allLines)
@@ -1400,6 +1408,7 @@ class HomeTabState extends State<HomeTab> {
             ?.count ??
         0;
     return WarmTiles(
+      grid: true,
       tiles: [
         WarmTileData(
           label: context.l.warmToBuy,
@@ -1422,7 +1431,7 @@ class HomeTabState extends State<HomeTab> {
                   if (_expired > 0) context.l.homeExpiredShort(_expired),
                 ].join('\n'),
           image: 'assets/images/zona_nevera.png',
-          tone: WarmTileTone.compra,
+          tone: _expired > 0 ? WarmTileTone.terracotta : WarmTileTone.compra,
           alert: _expired > 0,
           onTap: widget.onNavigateToDespensa,
         ),
@@ -1441,6 +1450,18 @@ class HomeTabState extends State<HomeTab> {
             // Atrasadas en el tono de aviso, como lo caducado.
             alert: overdue > 0,
             onTap: widget.onNavigateToTasks,
+          ),
+        // Una sola invitación a planificar: sin plan hoy ya está la tarjeta
+        // grande «¿Qué comemos hoy?», así que Mañana espera.
+        if (prompt != PlanPrompt.today)
+          WarmTileData(
+            label: context.l.homeTomorrow,
+            value: tomorrow?.title ?? context.l.warmNothingPlanned,
+            icon: Icons.wb_twilight_rounded,
+            number: false,
+            image: 'assets/images/ilust_plan_semana.png',
+            tone: WarmTileTone.comida,
+            onTap: _openMealPlan,
           ),
         // Lo casero de cada día, con su "Hecho".
         for (final d in _daily)
@@ -1469,18 +1490,6 @@ class HomeTabState extends State<HomeTab> {
           ),
         if (_trip != null) _tripTile(),
         if (_house.isNotEmpty) _houseTile(),
-        // Una sola invitación a planificar: sin plan hoy ya está la tarjeta
-        // grande «¿Qué comemos hoy?», así que Mañana espera.
-        if (prompt != PlanPrompt.today)
-          WarmTileData(
-            label: context.l.homeTomorrow,
-            value: tomorrow?.title ?? context.l.warmNothingPlanned,
-            icon: Icons.wb_twilight_rounded,
-            number: false,
-            image: 'assets/images/ilust_plan_semana.png',
-            tone: WarmTileTone.comida,
-            onTap: _openMealPlan,
-          ),
         if (prompt == PlanPrompt.nextWeek &&
             _prefs.activeCards.contains(DashboardCard.meals))
           WarmTileData(
@@ -1641,8 +1650,8 @@ class HomeTabState extends State<HomeTab> {
           ),
           clipBehavior: Clip.antiAlias,
           padding: AppColors.sober
-              ? const EdgeInsets.fromLTRB(20, 18, 16, 16)
-              : const EdgeInsets.fromLTRB(20, 12, 12, 12),
+              ? const EdgeInsets.fromLTRB(20, 16, 16, 14)
+              : const EdgeInsets.fromLTRB(18, 10, 12, 10),
           child: AppColors.sober
               ? _soberGreeting()
               : Row(
@@ -1664,7 +1673,7 @@ class HomeTabState extends State<HomeTab> {
                             ),
                           ),
                           if (_pendingTasks.isEmpty && _expired == 0) ...[
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 4),
                             Text(
                               context.l.homeAllDoneSub,
                               maxLines: 2,
@@ -1672,22 +1681,6 @@ class HomeTabState extends State<HomeTab> {
                               style: TextStyle(
                                 fontSize: 13.5,
                                 height: 1.3,
-                                color: AppColors.inkMuted,
-                              ),
-                            ),
-                          ] else if (_todayTasks.isNotEmpty ||
-                              _doneTodayTasks.isNotEmpty) ...[
-                            const SizedBox(height: 6),
-                            Text(
-                              context.l.homeDoneOf(
-                                _doneTodayTasks.length,
-                                _doneTodayTasks.length + _todayTasks.length,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w600,
                                 color: AppColors.inkMuted,
                               ),
                             ),
@@ -1701,9 +1694,9 @@ class HomeTabState extends State<HomeTab> {
                         child: CatGlow(
                           child: Image.asset(
                             daySceneAsset(DateTime.now()),
-                            height: 104,
-                            width: 140,
-                            cacheWidth: 420,
+                            height: 76,
+                            width: 108,
+                            cacheWidth: 324,
                             fit: BoxFit.contain,
                             alignment: Alignment.bottomRight,
                           ),
@@ -2996,6 +2989,7 @@ class HomeTabState extends State<HomeTab> {
   }
 
   Widget _mealDayRow(({_PlanItem item, String? time, bool done, bool next}) m) {
+    final comida = SectionColors.of(AppSection.comida);
     return InkWell(
       onTap: _openMealPlan,
       borderRadius: AppRadius.smRadius,
@@ -3003,7 +2997,7 @@ class HomeTabState extends State<HomeTab> {
         constraints: const BoxConstraints(minHeight: 44),
         child: Row(
           children: [
-            _dayCheck(done: m.done, highlight: m.next),
+            _dayCheck(done: m.done, highlight: m.next, ringColor: comida.color),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Text(
@@ -3016,14 +3010,12 @@ class HomeTabState extends State<HomeTab> {
                 ),
               ),
             ),
-            // La siguiente comida lleva el círculo en terracota; el texto dice
-            // por qué ("Toca cocinar"), si no el color no se entiende.
             if (m.next && !m.done) ...[
               const SizedBox(width: AppSpacing.sm),
               Text(
                 m.item.cooks ? context.l.planCookNow : context.l.kindNow,
                 style: AppTextStyles.labelMuted.copyWith(
-                  color: AppColors.terracottaText,
+                  color: comida.text,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -3060,8 +3052,14 @@ class HomeTabState extends State<HomeTab> {
     );
   }
 
-  /// Círculo de "Tu día": vacío, hecho (verde con ✓) o lo que toca ahora.
-  Widget _dayCheck({required bool done, bool highlight = false}) {
+  /// Círculo de "Tu día": vacío, hecho (verde con ✓) o con el color de su
+  /// sección (Comida verde / Casa ciruela).
+  Widget _dayCheck({
+    required bool done,
+    bool highlight = false,
+    Color? ringColor,
+  }) {
+    final ring = ringColor ?? AppColors.terracotta;
     return Container(
       width: 26,
       height: 26,
@@ -3071,7 +3069,7 @@ class HomeTabState extends State<HomeTab> {
         border: done
             ? null
             : Border.all(
-                color: highlight ? AppColors.terracotta : AppColors.inkMuted,
+                color: highlight ? ring : ring.withValues(alpha: 0.72),
                 width: 2,
               ),
       ),
@@ -3624,7 +3622,12 @@ class HomeTabState extends State<HomeTab> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.transparent,
-                border: Border.all(color: AppColors.inkMuted, width: 2),
+                border: Border.all(
+                  color: SectionColors.of(
+                    AppSection.casa,
+                  ).color.withValues(alpha: 0.72),
+                  width: 2,
+                ),
               ),
             ),
           ),

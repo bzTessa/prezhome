@@ -5975,7 +5975,7 @@
     }
   },
   "frzEmptyTitle": "Tu congelador, a tu favor",
-  "frzEmptyMsg": "Prepara bolsas para la sartén y piezas para montar tápers en un rato. Aquí verás qué sacar cada día.",
+  "frzEmptyMsg": "Guarda tus comidas preparadas, marinados listos para cocinar e ingredientes picados para tener siempre algo a mano.",
   "frzSessionTitle": "Sesión de preparar",
   "frzSessionHint": "La app la arma con tu tiempo y lo que falta",
   "frzWeek": "Esta semana sacas",
@@ -6039,7 +6039,7 @@
       }
     }
   },
-  "frzEntrySub": "{count, plural, =0{Prepara bolsas y piezas para la semana} =1{1 ración lista} other{{count} raciones listas}}",
+  "frzEntrySub": "{count, plural, =0{Comidas, marinados e ingredientes} =1{1 ración lista} other{{count} raciones listas}}",
   "@frzEntrySub": {
     "placeholders": {
       "count": {
@@ -6164,7 +6164,7 @@
     }
   },
   "frzSessionEmpty": "En ese tiempo no cabe nada. Prueba con más.",
-  "frzOutKit": "{bags, plural, =1{1 bolsa} other{{bags} bolsas}} de {per} raciones · crudo, se cocina otro día",
+  "frzOutKit": "{bags, plural, =1{1 bolsa} other{{bags} bolsas}} · {per, plural, =1{1 ración por bolsa} other{{per} raciones por bolsa}} · se cocina otro día",
   "@frzOutKit": {
     "placeholders": {
       "bags": {
@@ -6230,6 +6230,40 @@
   "frzWrappedHint": "Uno por persona; se calienta sin descongelar",
   "frzUnits": "{count, plural, =1{1 unidad} other{{count} unidades}}",
   "@frzUnits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "frzGroupReady": "Comidas preparadas",
+  "frzGroupReadyHint": "Calentar y comer",
+  "frzGroupSemi": "Listo para cocinar",
+  "frzGroupSemiHint": "Marinados y bolsas en crudo",
+  "frzGroupIng": "Ingredientes y bases",
+  "frzGroupIngHint": "Cebolla picada, sofrito, salsas y bases",
+  "frzFilterAll": "Todo",
+  "frzOthersTitle": "Otros en el congelador",
+  "frzOthersHint": "De En casa · toca para organizar",
+  "frzAdd": "Añadir",
+  "frzAddTitle": "Añadir al congelador",
+  "frzAddNameHint": "Ej. Lentejas, pollo marinado, cebolla picada…",
+  "frzAddSave": "Guardar en el congelador",
+  "frzAddSaved": "Guardado en Mi congelador",
+  "frzActionUse": "Usar 1",
+  "frzActionUsed": "Descontado del congelador",
+  "frzActionAddOne": "Añadir 1 más",
+  "frzActionMove": "Tipo en el congelador",
+  "frzActionDelete": "Quitar del congelador",
+  "frzIdeasTitle": "Ideas para preparar",
+  "frzPickMore": "Añadir otra idea",
+  "frzPickerTitle": "Elegir qué preparar",
+  "frzPreviewIngredients": "Ingredientes",
+  "frzPreviewSteps": "Cómo prepararlo",
+  "frzPreviewRecipeNote": "Al guardar en el congelador se añadirá también a tus recetas.",
+  "frzShoppingSheetTitle": "Ingredientes que te faltan",
+  "frzShoppingConfirm": "{count, plural, =1{Añadir 1 a la compra} other{Añadir {count} a la compra}}",
+  "@frzShoppingConfirm": {
     "placeholders": {
       "count": {
         "type": "int"
