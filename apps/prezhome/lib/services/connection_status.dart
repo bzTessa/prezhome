@@ -104,16 +104,26 @@ class ConnectionStatus {
   }
 
   Future<bool> _pingServer() async {
-    try {
-      await Supabase.instance.client
-          .from('homes')
-          .select('id')
-          .limit(1)
-          .timeout(const Duration(seconds: 8));
-      return true;
-    } catch (e) {
-      return serverReachable(e);
+    for (var attempt = 0; attempt < 2; attempt++) {
+      try {
+        await Supabase.instance.client
+            .from('homes')
+            .select('id')
+            .limit(1)
+            .timeout(const Duration(seconds: 8));
+        return true;
+      } catch (e) {
+        if (serverReachable(e)) return true;
+        // Tras volver de segundo plano Android destruye sockets inactivos:
+        // reintentamos una vez antes de declarar que no hay conexión.
+        if (attempt == 0) {
+          await Future<void>.delayed(const Duration(milliseconds: 800));
+          continue;
+        }
+        return false;
+      }
     }
+    return false;
   }
 
   Future<String?> _fetchNotice() async {

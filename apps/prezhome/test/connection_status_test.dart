@@ -80,5 +80,15 @@ void main() {
       expect(find.text('Mantenimiento esta noche.'), findsOneWidget);
       expect(find.textContaining('siguen funcionando'), findsNothing);
     });
+
+    testWidgets('tocar el aviso sin conexión lanza onTap', (tester) async {
+      var tapped = false;
+      await pump(
+        tester,
+        OfflineBanner(online: false, onTap: () => tapped = true),
+      );
+      await tester.tap(find.byType(OfflineBanner));
+      expect(tapped, isTrue);
+    });
   });
 }

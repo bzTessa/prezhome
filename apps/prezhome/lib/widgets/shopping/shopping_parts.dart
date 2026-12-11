@@ -637,105 +637,102 @@ class ShoppingAisleHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedOpacity(
-      opacity: complete ? 0.55 : 1,
-      duration: AppMotion.fast,
-      child: InkWell(
-        onTap: onToggle,
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.xs,
-            vertical: AppSpacing.sm,
-          ),
-          child: Row(
-            children: [
-              if (AppColors.warm &&
-                  !AppColors.sober &&
-                  !complete &&
-                  aisleImage(title) != null) ...[
-                ExcludeSemantics(
-                  child: SizedBox.square(
-                    dimension: 36,
-                    child: CatGlow(
-                      child: Image.asset(
-                        aisleImage(title)!,
-                        fit: BoxFit.contain,
-                        cacheWidth: 108,
-                      ),
+    final titleColor = complete ? AppColors.inkMuted : AppColors.ink;
+    return InkWell(
+      onTap: onToggle,
+      borderRadius: BorderRadius.circular(AppRadius.sm),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.xs,
+          vertical: AppSpacing.sm,
+        ),
+        child: Row(
+          children: [
+            if (AppColors.warm &&
+                !AppColors.sober &&
+                !complete &&
+                aisleImage(title) != null) ...[
+              ExcludeSemantics(
+                child: SizedBox.square(
+                  dimension: 36,
+                  child: CatGlow(
+                    child: Image.asset(
+                      aisleImage(title)!,
+                      fit: BoxFit.contain,
+                      cacheWidth: 108,
                     ),
                   ),
                 ),
-                const SizedBox(width: AppSpacing.sm),
-              ] else if (complete || icon != null) ...[
-                Container(
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    color: complete
-                        ? AppColors.done
-                        : iconBackground ?? AppColors.peachBg,
-                    shape: BoxShape.circle,
-                    border: complete
-                        ? null
-                        : Border.all(
-                            color: (iconColor ?? AppColors.peach).withValues(
-                              alpha: 0.25,
-                            ),
-                            width: 1,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+            ] else if (complete || icon != null) ...[
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: complete
+                      ? AppColors.done
+                      : iconBackground ?? AppColors.peachBg,
+                  shape: BoxShape.circle,
+                  border: complete
+                      ? null
+                      : Border.all(
+                          color: (iconColor ?? AppColors.peach).withValues(
+                            alpha: 0.25,
                           ),
-                  ),
-                  child: Icon(
-                    complete ? Icons.check_rounded : icon,
-                    size: 15,
-                    color: complete
-                        ? AppColors.onTerracotta
-                        : iconColor ?? AppColors.peach,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-              ],
-              Expanded(
-                child: Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        aisleLabel(context, title),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: complete
-                              ? FontWeight.w600
-                              : FontWeight.w800,
-                          color: AppColors.ink,
+                          width: 1,
                         ),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Text(
-                      '$count',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.inkMuted,
-                      ),
-                    ),
-                  ],
                 ),
-              ),
-              ?trailing,
-              AnimatedRotation(
-                turns: expanded ? 0 : -0.25,
-                duration: AppMotion.fast,
                 child: Icon(
-                  Icons.expand_more_rounded,
-                  size: 22,
-                  color: AppColors.inkMuted,
+                  complete ? Icons.check_rounded : icon,
+                  size: 15,
+                  color: complete
+                      ? AppColors.onTerracotta
+                      : iconColor ?? AppColors.peach,
                 ),
               ),
+              const SizedBox(width: AppSpacing.sm),
             ],
-          ),
+            Expanded(
+              child: Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      aisleLabel(context, title),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: complete
+                            ? FontWeight.w600
+                            : FontWeight.w800,
+                        color: titleColor,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Text(
+                    '$count',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            ?trailing,
+            AnimatedRotation(
+              turns: expanded ? 0 : -0.25,
+              duration: AppMotion.fast,
+              child: Icon(
+                Icons.expand_more_rounded,
+                size: 22,
+                color: AppColors.inkMuted,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -904,62 +901,62 @@ class ShoppingItemTile extends StatelessWidget {
                 _CheckCircle(checked: checked),
                 const SizedBox(width: AppSpacing.md),
                 if (leading != null) ...[
-                  AnimatedOpacity(
-                    opacity: checked ? 0.55 : 1,
-                    duration: AppMotion.fast,
-                    child: Container(
-                      width: 42,
-                      height: 42,
-                      decoration: BoxDecoration(
-                        color: AppColors.iconTile,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      alignment: Alignment.center,
-                      child: leading,
+                  Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: AppColors.iconTile,
+                      borderRadius: BorderRadius.circular(10),
                     ),
+                    foregroundDecoration: BoxDecoration(
+                      color: checked
+                          ? AppColors.card.withValues(alpha: 0.45)
+                          : null,
+                      borderRadius: checked ? BorderRadius.circular(10) : null,
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    alignment: Alignment.center,
+                    child: leading,
                   ),
                   const SizedBox(width: AppSpacing.md),
                 ],
                 Expanded(
-                  child: AnimatedOpacity(
-                    opacity: checked ? 0.55 : 1,
-                    duration: AppMotion.fast,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          name,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            height: 1.2,
-                            color: AppColors.ink,
-                            decoration: checked
-                                ? TextDecoration.lineThrough
-                                : null,
-                            decorationThickness: 2,
-                            decorationColor: AppColors.ink,
-                          ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          height: 1.2,
+                          color: checked ? AppColors.inkMuted : AppColors.ink,
+                          decoration: checked
+                              ? TextDecoration.lineThrough
+                              : null,
+                          decorationThickness: 2,
+                          decorationColor: AppColors.inkMuted,
                         ),
-                        if (subtitle != null)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 2),
-                            child: Text(
-                              subtitle!,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: AppColors.inkMuted,
-                              ),
+                      ),
+                      if (subtitle != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: Text(
+                            subtitle!,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: checked
+                                  ? AppColors.inkMuted.withValues(alpha: 0.72)
+                                  : AppColors.inkMuted,
                             ),
                           ),
-                      ],
-                    ),
+                        ),
+                    ],
                   ),
                 ),
                 if (showStepper) ...[

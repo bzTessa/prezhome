@@ -741,7 +741,11 @@ class MainShellState extends State<MainShell> {
                 child: Column(
                   children: [
                     if (showStatus)
-                      OfflineBanner(online: online, notice: notice),
+                      OfflineBanner(
+                        online: online,
+                        notice: notice,
+                        onTap: online ? null : ConnectionStatus.instance.check,
+                      ),
                     if (showBanner)
                       ProactiveSuggestionsBanner(
                         suggestions: _suggestions,

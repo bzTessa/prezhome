@@ -58,13 +58,6 @@ class CompraTabState extends State<CompraTab> {
   void initState() {
     super.initState();
     unawaited(_loadMemberCount());
-    // Montar "En casa" por primera vez costaba ~110 ms al tocarlo (un tirón
-    // visible). Se prepara oculto un par de segundos después de abrir Compra,
-    // cuando nadie está tocando nada, y al cambiar ya está listo.
-    Future.delayed(const Duration(seconds: 2), () {
-      if (!mounted || _opened.containsAll(const {0, 1})) return;
-      setState(() => _opened.addAll(const {0, 1}));
-    });
   }
 
   /// El botón "Voy al súper" solo tiene sentido si hay más gente con cuenta

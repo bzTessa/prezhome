@@ -79,6 +79,7 @@ class TasksScreenState extends State<TasksScreen> {
   // cerrar en dispose, nunca dejar canales colgando.
   RealtimeChannel? _channel;
   Timer? _realtimeDebounce;
+  Timer? _realtimeDownTimer;
 
   // Último estado cargado: la pantalla de una habitación lo escucha para
   // estar al día y usa las mismas acciones que la lista.
@@ -274,6 +275,8 @@ class TasksScreenState extends State<TasksScreen> {
     switch (status) {
       case RealtimeSubscribeStatus.subscribed:
         state = RealtimeChannelState.subscribed;
+        _realtimeDownTimer?.cancel();
+        _realtimeDownTimer = null;
         break;
       case RealtimeSubscribeStatus.channelError:
         state = RealtimeChannelState.error;
@@ -286,7 +289,10 @@ class TasksScreenState extends State<TasksScreen> {
         break;
     }
     if (_noticeGate.registerStatus(state)) {
-      _showRealtimeDownNotice();
+      _realtimeDownTimer?.cancel();
+      _realtimeDownTimer = Timer(const Duration(seconds: 4), () {
+        if (mounted) _showRealtimeDownNotice();
+      });
     }
   }
 
@@ -315,6 +321,7 @@ class TasksScreenState extends State<TasksScreen> {
   void dispose() {
     _tasksVN.dispose();
     _realtimeDebounce?.cancel();
+    _realtimeDownTimer?.cancel();
     final channel = _channel;
     if (channel != null) {
       _client.removeChannel(channel);
@@ -2591,42 +2598,48 @@ class _MaintenanceSection extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xs),
           // Rejilla de 3 por fila con altura uniforme: evita cortes de título y
-          // filas desiguales.
-          Column(
-            children: [
-              for (var i = 0; i < suggestions.length; i += 3) ...[
-                if (i > 0) const SizedBox(height: AppSpacing.sm),
-                IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (var col = 0; col < 3; col++) ...[
-                        if (col > 0) const SizedBox(width: AppSpacing.sm),
-                        Expanded(
-                          child: i + col < suggestions.length
-                              ? _PresetTile(
-                                  title: context.l.maintPreset(
-                                    suggestions[i + col].key,
-                                  ),
-                                  selected: false,
-                                  icon: suggestions[i + col].icon,
-                                  image: maintenanceImage(
-                                    suggestions[i + col].key,
-                                  ),
-                                  kind: TaskKind.mantenimiento,
-                                  onTap: () {
-                                    HapticFeedback.selectionClick();
-                                    onAdd(suggestions[i + col]);
-                                  },
-                                )
-                              : const SizedBox.shrink(),
-                        ),
+          // doble pasada de layout.
+          Builder(
+            builder: (context) {
+              final tileHeight =
+                  80 + 34 * MediaQuery.textScalerOf(context).scale(1.0);
+              return Column(
+                children: [
+                  for (var i = 0; i < suggestions.length; i += 3) ...[
+                    if (i > 0) const SizedBox(height: AppSpacing.sm),
+                    Row(
+                      children: [
+                        for (var col = 0; col < 3; col++) ...[
+                          if (col > 0) const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: i + col < suggestions.length
+                                ? SizedBox(
+                                    height: tileHeight,
+                                    child: _PresetTile(
+                                      title: context.l.maintPreset(
+                                        suggestions[i + col].key,
+                                      ),
+                                      selected: false,
+                                      icon: suggestions[i + col].icon,
+                                      image: maintenanceImage(
+                                        suggestions[i + col].key,
+                                      ),
+                                      kind: TaskKind.mantenimiento,
+                                      onTap: () {
+                                        HapticFeedback.selectionClick();
+                                        onAdd(suggestions[i + col]);
+                                      },
+                                    ),
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
                       ],
-                    ],
-                  ),
-                ),
-              ],
-            ],
+                    ),
+                  ],
+                ],
+              );
+            },
           ),
         ],
       ],
