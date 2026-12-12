@@ -516,8 +516,9 @@ List<String> _words(String s) {
             w.length > 1 &&
             !_filler.contains(w) &&
             // Números y tamaños ("30l", "33cl", "500g", "16oz") no cuentan como palabra.
-            !RegExp(r'^\d+(?:l|ml|cl|g|gr|kg|oz|lb|lbs|gal|qt|pt)?$')
-                .hasMatch(w),
+            !RegExp(
+              r'^\d+(?:l|ml|cl|g|gr|kg|oz|lb|lbs|gal|qt|pt)?$',
+            ).hasMatch(w),
       )
       .toList();
 }
@@ -546,8 +547,9 @@ int? productMatchScore(String query, SupermarketProduct product) {
     return null;
   }
   // "Arroz con leche", "Atún con tomate": otro plato, no el ingrediente.
-  final withWhat = RegExp(r'\bcon ([a-z]+)')
-      .allMatches(_plainName(product.name));
+  final withWhat = RegExp(
+    r'\bcon ([a-z]+)',
+  ).allMatches(_plainName(product.name));
   for (final m in withWhat) {
     final w = m.group(1)!;
     if (_dishWith.contains(w) && !q.any((x) => _sameWord(x, w))) return null;
@@ -676,8 +678,9 @@ String? confidentProductPhoto(String query, List<SupermarketProduct> products) {
   if (raw == null) return null;
   final lower = raw.toLowerCase();
   const unitGroup = r'(fl\.?\s*oz|kg|gr?|ml|cl|litros?|lbs?|oz|gal|qt|pt|l)\b';
-  final multi = RegExp(r'(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*' + unitGroup)
-      .firstMatch(lower);
+  final multi = RegExp(
+    r'(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*' + unitGroup,
+  ).firstMatch(lower);
   if (multi != null) {
     final count = int.tryParse(multi.group(1)!);
     final perItem = double.tryParse(multi.group(2)!.replaceAll(',', '.'));
@@ -934,11 +937,12 @@ Future<SupermarketProduct?> catalogProductByEan(String ean) async {
   }
 }
 
-typedef CatalogSearch = Future<List<SupermarketProduct>> Function(
-  String query,
-  String store, {
-  bool freshOnly,
-});
+typedef CatalogSearch =
+    Future<List<SupermarketProduct>> Function(
+      String query,
+      String store, {
+      bool freshOnly,
+    });
 
 /// Busca [query] en el catálogo de [store]: cada palabra (sin plural) tiene
 /// que estar en el nombre. Con [freshOnly], solo en [freshCategories].

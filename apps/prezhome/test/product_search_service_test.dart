@@ -287,7 +287,8 @@ void main() {
           SupermarketProduct(
             code: 'off:9',
             name: 'Leche',
-            imageUrl: 'https://images.openfoodfacts.org/images/products/111/front_es.3.200.jpg',
+            imageUrl:
+                'https://images.openfoodfacts.org/images/products/111/front_es.3.200.jpg',
           ),
         ];
         // El top por tie-break es el que tiene precio (sin foto).
@@ -312,7 +313,8 @@ void main() {
         SupermarketProduct(
           code: 'off:9',
           name: 'Leche',
-          imageUrl: 'https://images.openfoodfacts.org/images/products/111/front_es.3.200.jpg',
+          imageUrl:
+              'https://images.openfoodfacts.org/images/products/111/front_es.3.200.jpg',
         ),
       ];
       expect(
@@ -343,8 +345,9 @@ void main() {
           200,
         );
       });
-      final r = await ProductSearchService(client: client)
-          .search('kéfir', supermarketKey: 'lidl');
+      final r = await ProductSearchService(
+        client: client,
+      ).search('kéfir', supermarketKey: 'lidl');
       expect(calls, hasLength(2));
       expect(r.filteredByStore, isFalse);
       expect(r.products.single.name, 'Kéfir');
