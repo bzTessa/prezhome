@@ -179,12 +179,16 @@ def plan(rows: list[dict], official: list[dict]) -> tuple[list[dict], list[tuple
     """(filas nuevas de OFF, arreglos de fichas oficiales). Un producto que ya
     tiene ficha oficial no se repite: solo se le completa formato o foto."""
     by_ean = {o["ean"]: o for o in official if o.get("ean")}
+    # El mismo producto sale en OFF con varios códigos (cambios de envase):
+    # uno por nombre, mejor el que trae formato.
     new: dict[str, dict] = {}
     fixes: dict[str, dict] = {}
     for r in rows:
         o = by_ean.get(r["ean"])
         if o is None:
-            new[r["product_id"]] = r
+            key = r["name_normalized"]
+            if key not in new or (r["size"] and not new[key]["size"]):
+                new[key] = r
             continue
         patch: dict = {}
         if not o.get("size") and r["size"]:
@@ -237,8 +241,9 @@ def _self_check() -> None:
                  "price": 1.0, "image_url": "x"}]
     other = dict(row, product_id="off:20099763", ean="20099763")
     third = dict(row, product_id="off:8480000000000", ean="8480000000000")
-    new, fixes = plan([row, other, third, third], official)
-    assert new == [third]
+    twin = dict(third, product_id="off:8480000000001", ean="8480000000001", size=None)
+    new, fixes = plan([twin, row, other, third, third], official)
+    assert new == [third], new
     assert fixes == [("11000881", {"size": "4 x 125 g", "unit_price": 4.0, "unit": "kg"})], fixes
     assert 'stores:"lidl"' in query() and 'brands:"xx:milbona"' in query()
 
