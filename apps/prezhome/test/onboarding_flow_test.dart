@@ -75,12 +75,13 @@ void main() {
     expect(find.text('Tu perfil de hogar'), findsOneWidget);
     expect(find.text('La familia'), findsOneWidget);
     expect(find.text('Carga mental hoy'), findsOneWidget);
+    // Solo las dos barras: sin porcentaje inventado (Tessa, 2026-12-12).
     expect(find.text('Con PrezHome'), findsOneWidget);
     expect(
       find.byWidgetPredicate(
         (w) => w is Text && RegExp(r'^-\d+%$').hasMatch(w.data ?? ''),
       ),
-      findsOneWidget,
+      findsNothing,
     );
     expect(find.text('Así queda tu casa'), findsOneWidget);
     expect(find.text('2 personas'), findsOneWidget);
