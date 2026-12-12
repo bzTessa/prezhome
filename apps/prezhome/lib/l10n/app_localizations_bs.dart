@@ -4947,7 +4947,7 @@ class AppLocalizationsBs extends AppLocalizations {
   }
 
   @override
-  String get shopCompareNotHere => 'Nemaju';
+  String get shopCompareNotHere => 'Nema podataka';
 
   @override
   String get shopCompareNotCounted => 'van ukupnog';

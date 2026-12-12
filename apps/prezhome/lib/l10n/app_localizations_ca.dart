@@ -5013,7 +5013,7 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get shopCompareNotHere => 'No el tenen';
+  String get shopCompareNotHere => 'Sense dades';
 
   @override
   String get shopCompareNotCounted => 'fora del total';

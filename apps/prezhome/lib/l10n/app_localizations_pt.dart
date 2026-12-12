@@ -5011,7 +5011,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get shopCompareNotHere => 'Não têm';
+  String get shopCompareNotHere => 'Sem dados';
 
   @override
   String get shopCompareNotCounted => 'fora do total';
