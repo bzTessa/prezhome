@@ -598,7 +598,7 @@ void main() {
     expect(isProductFor('Bolsa de plástico', box), isFalse);
   });
 
-  test('las filas de Open Food Facts del catálogo se reconocen y son de su súper', () {
+  test('filas del catálogo que vienen de OFF', () {
     expect(isOffCatalogId('off:4056489123456'), isTrue);
     expect(isOffCatalogId('11000881'), isFalse);
     expect(isOffCatalogId(null), isFalse);
