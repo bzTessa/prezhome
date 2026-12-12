@@ -948,7 +948,10 @@ Future<List<SupermarketProduct>> searchCatalog(
       q = q.ilike('name_normalized', '%$w%');
     }
     if (prefix) q = q.ilike('name_normalized', '${words.first}%');
-    return q.limit(40);
+    // Por product_id: las fichas oficiales (códigos con cifras) van antes que
+    // las de Open Food Facts ("off:…", ver scripts/lidl_off_sync.py), así el
+    // límite no deja fuera las que tienen precio.
+    return q.order('product_id').limit(40);
   }
 
   // Sin orden, los 40 primeros de "leche" eran chocolates con leche y la
@@ -959,8 +962,18 @@ Future<List<SupermarketProduct>> searchCatalog(
     for (final r in [...both[0], ...both[1]])
       if (seen.add(r['product_id'])) r,
   ];
+  // Las de Open Food Facts (sin precio) detrás de las oficiales.
+  rows.sort(
+    (a, b) => (isOffCatalogId(a['product_id']) ? 1 : 0).compareTo(
+      isOffCatalogId(b['product_id']) ? 1 : 0,
+    ),
+  );
   return [for (final r in rows) catalogProductFromRow(store, r)];
 }
+
+/// Fila de catálogo que viene de Open Food Facts (scripts/lidl_off_sync.py).
+bool isOffCatalogId(Object? productId) =>
+    productId is String && productId.startsWith('off:');
 
 /// Busca productos de súper: primero en los catálogos oficiales y luego en
 /// Open Food Facts (gratis, sin clave).
