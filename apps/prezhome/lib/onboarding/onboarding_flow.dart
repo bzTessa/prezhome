@@ -985,13 +985,6 @@ class _ResultPage extends StatelessWidget {
                     const SizedBox(height: 16),
                     Builder(
                       builder: (context) {
-                        final reductionPct = profile.loadToday > 0
-                            ? ((profile.loadToday - profile.loadWithApp) /
-                                      profile.loadToday *
-                                      100)
-                                  .round()
-                                  .clamp(15, 75)
-                            : 50;
                         return Container(
                           padding: const EdgeInsets.all(18),
                           decoration: AppTheme.surfaceDecoration(
@@ -1006,44 +999,6 @@ class _ResultPage extends StatelessWidget {
                                 style: AppTextStyles.body,
                               ),
                               Divider(height: 24, color: AppColors.line),
-                              Center(
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 6,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.sageBg,
-                                    borderRadius: BorderRadius.circular(999),
-                                    border: Border.all(
-                                      color: AppColors.sage.withValues(
-                                        alpha: 0.25,
-                                      ),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(
-                                        Icons.trending_down_rounded,
-                                        size: 18,
-                                        color: AppColors.sage,
-                                      ),
-                                      const SizedBox(width: 6),
-                                      Text(
-                                        '-$reductionPct%',
-                                        style: AppTextStyles.numeric(
-                                          AppTextStyles.title.copyWith(
-                                            color: AppColors.sage,
-                                            fontWeight: FontWeight.w800,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 12),
                               _LoadBar(
                                 label: context.l.onbLoadToday,
                                 badge: context.l.onbLoad(
