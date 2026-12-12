@@ -109,7 +109,11 @@ class FirstSteps {
   static Future<void> start({required bool withInvite, bool withPlan = true}) =>
       _save(FirstStepsState(withInvite: withInvite, withPlan: withPlan));
 
+  /// Mientras dura el minitour: pasar por una pestaña no es haberla visto.
+  static bool paused = false;
+
   static Future<void> mark(FirstStep step) async {
+    if (paused) return;
     final s = state.value;
     if (s == null || s.done.contains(step)) return;
     await _save(s.copyWith(done: {...s.done, step}));

@@ -10303,6 +10303,9 @@ class AppLocalizationsBs extends AppLocalizations {
   }
 
   @override
+  String get tskStartTypical => 'Počni s uobičajenim';
+
+  @override
   String get savedSharesTitle => 'Sačuvani recepti';
 
   @override

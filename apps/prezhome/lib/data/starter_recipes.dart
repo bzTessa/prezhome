@@ -314,3 +314,23 @@ const starterRecipes = <StarterRecipe>[
     ],
   ),
 ];
+
+/// Nutrición aproximada por ración (kcal, proteína, hidratos, grasa en g)
+/// de las recetas de arriba, para que el diario y el objetivo de calorías
+/// funcionen desde el primer día.
+const starterNutrition = <String, (int, int, int, int)>{
+  'Lentejas con verduras': (420, 22, 62, 10),
+  'Tortilla de patatas': (450, 16, 35, 27),
+  'Pollo al horno con patatas': (520, 38, 40, 22),
+  'Macarrones con tomate y atún': (560, 28, 80, 14),
+  'Crema de calabacín': (180, 5, 15, 11),
+  'Merluza al horno con limón': (300, 30, 20, 11),
+  'Arroz con pollo': (580, 35, 75, 14),
+  'Garbanzos con espinacas': (400, 18, 48, 14),
+  'Ensalada de pasta': (480, 20, 65, 16),
+  'Revuelto de champiñones': (260, 17, 5, 19),
+  'Albóndigas en salsa de tomate': (520, 30, 25, 33),
+  'Salmón a la plancha con verduras': (450, 32, 12, 30),
+  'Sopa de fideos': (220, 10, 35, 4),
+  'Pisto con huevo': (330, 14, 22, 21),
+};

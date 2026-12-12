@@ -70,9 +70,18 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 
   static const int _questions = 5;
 
+  /// Se entró en una pregunta desde el resumen: al continuar se vuelve a
+  /// él en vez de repetir las preguntas que faltan.
+  bool _editing = false;
+
   void _next() => setState(() {
     _goingForward = true;
-    _page++;
+    if (_editing) {
+      _editing = false;
+      _page = _questions + 1;
+    } else {
+      _page++;
+    }
   });
 
   void _back() {
@@ -83,12 +92,18 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     }
     setState(() {
       _goingForward = false;
-      _page = (_page - 1).clamp(_firstPage, _page);
+      if (_editing) {
+        _editing = false;
+        _page = _questions + 1;
+      } else {
+        _page = (_page - 1).clamp(_firstPage, _page);
+      }
     });
   }
 
   void _jump(int page) => setState(() {
     _goingForward = false;
+    _editing = true;
     _page = page;
   });
 

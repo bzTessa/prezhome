@@ -10374,6 +10374,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get tskStartTypical => 'Empezar con las de siempre';
+
+  @override
   String get savedSharesTitle => 'Recetas que guardaste';
 
   @override

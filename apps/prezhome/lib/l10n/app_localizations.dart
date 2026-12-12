@@ -15117,6 +15117,12 @@ abstract class AppLocalizations {
   /// **'{count} en el carro'**
   String shopCartCount(int count);
 
+  /// No description provided for @tskStartTypical.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar con las de siempre'**
+  String get tskStartTypical;
+
   /// No description provided for @savedSharesTitle.
   ///
   /// In es, this message translates to:

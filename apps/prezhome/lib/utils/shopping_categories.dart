@@ -100,6 +100,15 @@ String defaultCategoryFor(String productName, {String? itemType}) {
   // Los huevos cuentan como proteína (carne) para iconos y despensa, pero en
   // el súper están junto a la leche, no en la carnicería.
   if (cat == FoodCategory.carne && _isEggs(productName)) return 'Lácteos';
+  // "Atún en lata", "Pimientos en conserva": pasillo de conservas.
+  if ((cat == FoodCategory.pescado ||
+          cat == FoodCategory.carne ||
+          cat == FoodCategory.verdura) &&
+      RegExp(
+        r'\b(lata|latas|conserva|en aceite|escabeche)\b',
+      ).hasMatch(normalizeCategoryText(productName))) {
+    return 'Conservas';
+  }
   return _aisleOf[cat] ?? kUncategorizedName;
 }
 
