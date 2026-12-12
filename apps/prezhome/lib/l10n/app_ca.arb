@@ -2528,5 +2528,8 @@
   "kidHolidaysTap": "Toca si és de vacances",
   "shopCartCount": "{count} al carro",
   "shopCompareShort": "Comparar",
-  "tskStartTypical": "Comença amb les de sempre"
+  "tskStartTypical": "Comença amb les de sempre",
+  "savedSharesTitle": "Receptes que vas desar",
+  "savedSharesHint": "Les vas desar des de Compartir sense sortir de l'app. Importa-les quan vulguis.",
+  "savedSharesLater": "Després"
 }

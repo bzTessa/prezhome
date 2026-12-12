@@ -2528,5 +2528,8 @@
   "kidHolidaysTap": "Touche si c'est les vacances",
   "shopCartCount": "{count} dans le panier",
   "shopCompareShort": "Comparer",
-  "tskStartTypical": "Commencer avec les habituelles"
+  "tskStartTypical": "Commencer avec les habituelles",
+  "savedSharesTitle": "Recettes enregistrées",
+  "savedSharesHint": "Tu les as enregistrées depuis Partager sans quitter l'app. Importe-les quand tu veux.",
+  "savedSharesLater": "Plus tard"
 }

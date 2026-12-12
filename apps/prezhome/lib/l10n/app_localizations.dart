@@ -15293,6 +15293,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Empezar con las de siempre'**
   String get tskStartTypical;
+
+  /// No description provided for @savedSharesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Recetas que guardaste'**
+  String get savedSharesTitle;
+
+  /// No description provided for @savedSharesHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Las guardaste desde Compartir sin salir de la app. Impórtalas cuando quieras.'**
+  String get savedSharesHint;
+
+  /// No description provided for @savedSharesLater.
+  ///
+  /// In es, this message translates to:
+  /// **'Luego'**
+  String get savedSharesLater;
 }
 
 class _AppLocalizationsDelegate

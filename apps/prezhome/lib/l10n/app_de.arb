@@ -2528,5 +2528,8 @@
   "kidHolidaysTap": "Tippen, wenn Ferien sind",
   "shopCartCount": "{count} im Wagen",
   "shopCompareShort": "Vergleichen",
-  "tskStartTypical": "Mit den üblichen starten"
+  "tskStartTypical": "Mit den üblichen starten",
+  "savedSharesTitle": "Gespeicherte Rezepte",
+  "savedSharesHint": "Du hast sie über Teilen gespeichert, ohne die App zu verlassen. Importiere sie, wann du willst.",
+  "savedSharesLater": "Später"
 }

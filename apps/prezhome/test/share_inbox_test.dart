@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prezhome/services/share_inbox.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   test('lee el texto que manda la extensión de iOS', () {
@@ -23,5 +24,32 @@ void main() {
       sharedTextFromLink(Uri.parse('com.prezhome.app://share?text=%20')),
       isNull,
     );
+  });
+
+  test('nombra la app de origen de lo guardado', () {
+    expect(
+      shareSourceLabel('Mira este vídeo https://vm.tiktok.com/ZNabc/'),
+      'TikTok',
+    );
+    expect(shareSourceLabel('https://www.instagram.com/reel/X/'), 'Instagram');
+    expect(shareSourceLabel('https://youtu.be/abc'), 'YouTube');
+    expect(
+      shareSourceLabel('https://www.recetasderechupete.com/x'),
+      'recetasderechupete.com',
+    );
+    expect(shareSourceLabel('solo texto'), '');
+  });
+
+  test('guarda y quita recetas pendientes sin repetir', () async {
+    SharedPreferences.setMockInitialValues({});
+    await addPendingShare('https://vm.tiktok.com/A/');
+    await addPendingShare('https://vm.tiktok.com/A/');
+    await addPendingShare('https://youtu.be/B');
+    expect(await pendingShares(), [
+      'https://vm.tiktok.com/A/',
+      'https://youtu.be/B',
+    ]);
+    await removePendingShare('https://vm.tiktok.com/A/');
+    expect(await pendingShares(), ['https://youtu.be/B']);
   });
 }

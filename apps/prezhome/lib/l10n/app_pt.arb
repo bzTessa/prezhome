@@ -2528,5 +2528,8 @@
   "kidHolidaysTap": "Toca se estiver de férias",
   "shopCartCount": "{count} no carrinho",
   "shopCompareShort": "Comparar",
-  "tskStartTypical": "Começar com as habituais"
+  "tskStartTypical": "Começar com as habituais",
+  "savedSharesTitle": "Receitas que guardaste",
+  "savedSharesHint": "Guardaste-as a partir de Partilhar sem sair da app. Importa-as quando quiseres.",
+  "savedSharesLater": "Depois"
 }

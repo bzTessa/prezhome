@@ -10477,4 +10477,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tskStartTypical => 'Mit den üblichen starten';
+
+  @override
+  String get savedSharesTitle => 'Gespeicherte Rezepte';
+
+  @override
+  String get savedSharesHint =>
+      'Du hast sie über Teilen gespeichert, ohne die App zu verlassen. Importiere sie, wann du willst.';
+
+  @override
+  String get savedSharesLater => 'Später';
 }

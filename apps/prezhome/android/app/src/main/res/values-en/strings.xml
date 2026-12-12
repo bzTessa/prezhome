@@ -9,4 +9,6 @@
     <string name="label_shopping_widget">PrezHome · Shopping</string>
     <string name="label_week_widget">PrezHome · Week</string>
     <string name="label_capture_widget">PrezHome · Jot down</string>
+    <string name="share_save_label">Save to PrezHome</string>
+    <string name="share_saved_toast">Saved to PrezHome. It will be ready when you open the app.</string>
 </resources>

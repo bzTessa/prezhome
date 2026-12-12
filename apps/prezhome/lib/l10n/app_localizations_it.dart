@@ -10471,4 +10471,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tskStartTypical => 'Inizia con quelle di sempre';
+
+  @override
+  String get savedSharesTitle => 'Ricette che hai salvato';
+
+  @override
+  String get savedSharesHint =>
+      'Le hai salvate da Condividi senza uscire dall\'app. Importale quando vuoi.';
+
+  @override
+  String get savedSharesLater => 'Più tardi';
 }
