@@ -16,11 +16,10 @@ jobs:
       - name: sondear
         run: |
           UA='PrezHome/1.0 (catalog sync; openfoodfacts)'
-          for q in 'countries_tags:"en:spain" stores_tags:"lidl"' 'countries_tags:"en:spain" AND stores_tags:"lidl"' 'countries_tags:"en:spain" AND (stores_tags:"lidl" OR brands_tags:"milbona")'; do
-            for ps in 24 100; do
-              echo "== $q ps=$ps"
-              curl -s -G -A "$UA" https://search.openfoodfacts.org/search --data-urlencode "q=$q" --data-urlencode "page_size=$ps" --data-urlencode "langs=es" --data-urlencode "fields=code,product_name_es,brands,quantity,image_front_small_url,last_modified_t" | head -c 700; echo
-            done
+          curl -s -G -A "$UA" https://search.openfoodfacts.org/search --data-urlencode "q=milbona" --data-urlencode "page_size=1" | python3 -c "import json,sys; d=json.load(sys.stdin); print('KEYS', sorted(d['hits'][0].keys()) if d.get('hits') else d)"
+          for q in 'countries:"en:spain"' 'stores:"lidl"' 'brands:"milbona"' 'countries_tags:en\:spain' 'stores:lidl countries:"en:spain"' 'countries:"en:spain" AND (stores:"lidl" OR brands:"milbona")'; do
+            echo "== $q"
+            curl -s -G -A "$UA" https://search.openfoodfacts.org/search --data-urlencode "q=$q" --data-urlencode "page_size=100" --data-urlencode "langs=es" --data-urlencode "fields=code,product_name_es,brands,quantity,image_front_small_url,last_modified_t,stores,countries_tags" | python3 -c "import json,sys; d=json.load(sys.stdin); print('COUNT', d.get('count'), d.get('page_count'), d.get('errors'), json.dumps(d.get('hits',[])[:2],ensure_ascii=False)[:600])"
           done
       - env:
           SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
