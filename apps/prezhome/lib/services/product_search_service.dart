@@ -194,7 +194,9 @@ Uri buildProductSearchUri(String query, {String? storeTag}) {
   final country = HomeCountry.current.value;
   // Fuera la sintaxis de búsqueda (comillas, dos puntos…): solo palabras.
   final words = query.replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), ' ');
-  final q = StringBuffer('${words.trim()} countries_tags:"en:${country.off}"');
+  // El índice llama a los campos countries/stores/brands: countries_tags da
+  // 400 (y la búsqueda de OFF entera fallaba).
+  final q = StringBuffer('${words.trim()} countries:"en:${country.off}"');
   if (storeTag != null) q.write(' stores:"$storeTag"');
   final fields = [
     'code',
@@ -242,10 +244,12 @@ List<SupermarketProduct> parseProductSearch(
     if (name == null) continue;
     // OFF da las marcas en lista o separadas por comas: la primera.
     final brands = p['brands'];
-    final brand = clean(
-      brands is List
-          ? (brands.isEmpty ? null : brands.first)
-          : brands?.toString().split(',').first,
+    final brand = offBrandLabel(
+      clean(
+        brands is List
+            ? (brands.isEmpty ? null : brands.first)
+            : brands?.toString().split(',').first,
+      ),
     );
     final key = '${name.toLowerCase()}|${brand?.toLowerCase()}';
     if (!seen.add(key)) continue;
@@ -261,6 +265,17 @@ List<SupermarketProduct> parseProductSearch(
     );
   }
   return out;
+}
+
+/// La búsqueda de OFF da las marcas como etiqueta ("xx:chef-select"): se
+/// enseña "Chef Select". Una marca escrita normal se deja tal cual.
+String? offBrandLabel(String? brand) {
+  if (brand == null || !brand.startsWith('xx:')) return brand;
+  final words = brand.substring(3).split('-').where((w) => w.isNotEmpty);
+  final label = words
+      .map((w) => '${w[0].toUpperCase()}${w.substring(1)}')
+      .join(' ');
+  return label.isEmpty ? null : label;
 }
 
 // Palabras que no dicen qué producto es ("de", "pack"…).

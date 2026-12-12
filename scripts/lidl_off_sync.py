@@ -47,7 +47,7 @@ PAUSE = 1.0  # segundos entre páginas: OFF pide no machacar su API
 MIN_PRODUCTS = 50
 # Producto que nadie ha tocado en tantos años seguramente ya no se vende.
 MAX_AGE_YEARS = 5
-# Marcas propias de Lidl (brands_tags de OFF). Con el filtro de país, una de
+# Marcas propias de Lidl (etiquetas de marca de OFF, "xx:<marca>"). Con el filtro de país, una de
 # estas marcas basta aunque nadie haya puesto la tienda.
 LIDL_BRANDS = [
     "milbona", "snack-day", "deluxe", "freshona", "realvalle", "chef-select",
@@ -59,14 +59,16 @@ LIDL_BRANDS = [
     "bon-gelati", "tastino", "kania",
 ]
 FIELDS = ",".join([
-    "code", "product_name_es", "product_name", "brands", "quantity",
+    "code", "product_name_es", "product_name", "lang", "brands", "quantity",
     "image_front_small_url", "image_front_url", "last_modified_t",
 ])
 
 
 def query() -> str:
-    brands = " OR ".join(f'brands_tags:"{b}"' for b in LIDL_BRANDS)
-    return f'countries_tags:"en:spain" AND (stores_tags:"lidl" OR {brands})'
+    # Campos del índice de search-a-licious: countries, stores, brands
+    # (los *_tags de la API antigua dan 400).
+    brands = " OR ".join(f'brands:"xx:{b}"' for b in LIDL_BRANDS)
+    return f'countries:"en:spain" AND (stores:"lidl" OR {brands})'
 
 
 def _get_json(url: str) -> dict:
@@ -102,6 +104,8 @@ def _first_brand(brands) -> str | None:
     elif isinstance(brands, str):
         brands = brands.split(",")[0]
     b = _text(brands)
+    if b and b.startswith("xx:"):  # etiqueta: "xx:chef-select" -> "Chef Select"
+        b = b[3:].replace("-", " ")
     return b.title() if b and (b.isupper() or b.islower()) else b
 
 
@@ -115,7 +119,9 @@ def to_row(hit: dict, now: str, oldest: float) -> dict | None:
     """Fila de supermarket_products para un producto de OFF, o None si no
     sirve (sin código, nombre o foto, o sin tocar en años)."""
     ean = clean_ean(hit.get("code"))
-    name = _text(hit.get("product_name_es")) or _text(hit.get("product_name"))
+    # Solo nombres en español: uno en alemán no lo encuentra nadie al buscar.
+    name = _text(hit.get("product_name_es")) or (
+        _text(hit.get("product_name")) if hit.get("lang") == "es" else None)
     image = _text(hit.get("image_front_small_url")) or _text(hit.get("image_front_url"))
     if not (ean and name and image):
         return None
@@ -207,7 +213,7 @@ def save(rows: list[dict], fixes: list[tuple[str, dict]], now: str) -> None:
 def _self_check() -> None:
     hit = {
         "code": "4056489123456", "product_name_es": "YOGUR GRIEGO NATURAL",
-        "brands": "MILBONA,Lidl", "quantity": "4 x 125 g",
+        "brands": ["xx:milbona", "xx:lidl"], "quantity": "4 x 125 g",
         "image_front_small_url": "https://images.openfoodfacts.org/images/products/405/648/912/3456/front_es.3.200.jpg",
         "last_modified_t": 2_000_000_000,
     }
@@ -218,6 +224,9 @@ def _self_check() -> None:
     assert row["name_normalized"] == "yogur griego natural milbona 4 x 125 g"
     assert to_row(dict(hit, image_front_small_url=None), "t", 0) is None
     assert to_row(dict(hit, code="2269780000000"), "t", 0) is None  # peso variable
+    assert to_row(dict(hit, product_name_es="", product_name="Joghurt"), "t", 0) is None
+    assert to_row(dict(hit, product_name_es="", product_name="Yogur", lang="es"), "t", 0)
+    assert _first_brand(["xx:chef-select"]) == "Chef Select" and _first_brand("MILBONA,Lidl") == "Milbona"
     assert to_row(dict(hit, last_modified_t=10), "t", 100) is None
     # La marca o el formato ya en el nombre no se repiten.
     row2 = to_row(dict(hit, product_name_es="Milbona yogur 500g", quantity="500 g"), "t", 0)
@@ -231,7 +240,7 @@ def _self_check() -> None:
     new, fixes = plan([row, other, third, third], official)
     assert new == [third]
     assert fixes == [("11000881", {"size": "4 x 125 g", "unit_price": 4.0, "unit": "kg"})], fixes
-    assert 'stores_tags:"lidl"' in query() and 'brands_tags:"milbona"' in query()
+    assert 'stores:"lidl"' in query() and 'brands:"xx:milbona"' in query()
 
 
 def main() -> None:

@@ -21,7 +21,7 @@ void main() {
       expect(uri.host, 'search.openfoodfacts.org');
       expect(
         uri.queryParameters['q'],
-        'leche countries_tags:"en:spain" stores:"mercadona"',
+        'leche countries:"en:spain" stores:"mercadona"',
       );
       expect(uri.queryParameters['langs'], 'es');
     });
@@ -30,7 +30,7 @@ void main() {
       final uri = buildProductSearchUri('jamón: "serrano"');
       expect(
         uri.queryParameters['q'],
-        'jamón serrano countries_tags:"en:spain"',
+        'jamón serrano countries:"en:spain"',
       );
     });
   });
@@ -129,7 +129,7 @@ void main() {
       );
       expect(
         uriDe.queryParameters['q'],
-        'milch countries_tags:"en:germany" stores:"rewe"',
+        'milch countries:"en:germany" stores:"rewe"',
       );
       expect(uriDe.queryParameters['langs'], 'de');
       expect(uriDe.queryParameters['fields'], contains('product_name_de'));
@@ -152,7 +152,7 @@ void main() {
       );
       expect(
         uriGb.queryParameters['q'],
-        'milk countries_tags:"en:united-kingdom" stores:"tesco"',
+        'milk countries:"en:united-kingdom" stores:"tesco"',
       );
       expect(uriGb.queryParameters['langs'], 'en');
       final parsedGb = parseProductSearch(
@@ -608,5 +608,21 @@ void main() {
     });
     expect(p.store, 'lidl');
     expect(p.price, isNull);
+  });
+
+  test('las marcas de OFF en etiqueta se enseñan bonitas', () {
+    expect(offBrandLabel('xx:chef-select'), 'Chef Select');
+    expect(offBrandLabel('Milbona'), 'Milbona');
+    expect(offBrandLabel(null), isNull);
+    final products = parseProductSearch({
+      'hits': [
+        {
+          'code': '00239851',
+          'product_name_es': 'Crema fresca de verduras',
+          'brands': ['xx:chef-select'],
+        },
+      ],
+    }, lang: 'es');
+    expect(products.single.brand, 'Chef Select');
   });
 }
