@@ -13,14 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: sondear
-        run: |
-          UA='PrezHome/1.0 (catalog sync; openfoodfacts)'
-          for q in 'brands:"xx:milbona"' 'countries:"en:spain" AND brands:"xx:milbona"' 'countries:"en:spain" AND brands:"xx:hacendado"'; do
-            echo "== $q"
-            curl -s -G -A "$UA" https://search.openfoodfacts.org/search --data-urlencode "q=$q" --data-urlencode "page_size=2" --data-urlencode "fields=code,brands,lang,product_name,product_name_es" | python3 -c "import json,sys; d=json.load(sys.stdin); print('COUNT', d.get('count'), d.get('errors'), json.dumps(d.get('hits',[])[:2],ensure_ascii=False)[:400])"
-          done
       - env:
           SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python scripts/lidl_off_sync.py --dry-run
+        run: python scripts/lidl_off_sync.py
