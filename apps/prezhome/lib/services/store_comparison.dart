@@ -1182,6 +1182,32 @@ bool isTicketPrice(SupermarketProduct p) => p.code.contains(':ticket:');
 /// pase con consultas relajadas si algún ítem no obtuvo candidatos, y
 /// completando `unit_price`/`unit`/`ean` si la migración SQL v2 aún no está
 /// desplegada.
+/// Clave de una línea de la lista en un súper, para recordar su coste.
+String storeCostKey(String store, BasketItem item) =>
+    '$store|${item.name.trim().toLowerCase()}|${item.quantity ?? ''}|'
+    '${(item.unit ?? '').trim().toLowerCase()}';
+
+/// Coste en caja (envases enteros) de cada línea de [items] en [store], tal
+/// como lo cuenta "Comparar súpers". Las líneas que ese súper no tiene, o sin
+/// precio, no salen: la lista usa para ellas su estimación de siempre.
+Map<String, double> storeLineCosts(
+  String store,
+  List<BasketItem> items,
+  BasketComparison res,
+) {
+  final key = homeKeyForCatalog(store);
+  StoreBasket? basket;
+  for (final b in [...res.ranked, ...res.partial]) {
+    if (homeKeyForCatalog(b.store) == key) basket = b;
+  }
+  if (basket == null) return const {};
+  return {
+    for (final e in basket.lines.entries)
+      if (e.key >= 0 && e.key < items.length && e.value.checkoutCost > 0)
+        storeCostKey(store, items[e.key]): e.value.checkoutCost,
+  };
+}
+
 class StoreComparisonService {
   StoreComparisonService(this._client);
   final SupabaseClient _client;
