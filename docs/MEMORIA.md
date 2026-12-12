@@ -357,7 +357,11 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   `price_starts_at`); sin precio se conserva el último conocido. El buscador de
   productos enseña "con Lidl Plus" y "desde el…"; el escáner busca por `ean` en
   los catálogos si OFF no conoce el código. Foto: la "small" (380 px) de
-  `media.imageMap`. `consum_sync.py` importa Consum (foto buena de `media`,
+  `media.imageMap`. `lidl_off_sync.py` completa Lidl España con productos de
+  Open Food Facts (tienda Lidl o marcas propias, vendidos en España): filas
+  `product_id` `off:<EAN>` sin precio, que `lidl_sync.py` no borra; si el EAN
+  ya tiene ficha oficial, solo le pone el formato que falte. En el buscador
+  van detrás de las fichas oficiales. `consum_sync.py` importa Consum (foto buena de `media`,
   `OFFER_PRICE` y `100 ml`/`100 Gr`/`1 Dc` normalizados) y BM Supermercados
   (`bm`), `jsonld_sync.py` importa Ahorramás, Aldi España (`aldi`), Pingo Doce y
   Auchan PT, Carrefour Italia (`carrefour_it`), EasyCoop Italia (`coop_it`) y

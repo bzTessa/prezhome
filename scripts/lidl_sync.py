@@ -255,9 +255,11 @@ def upsert_batches(rows: list[dict]) -> list[list[dict]]:
 def save(rows: list[dict], now: str, store: str) -> None:
     for batch in upsert_batches(rows):
         _rest("POST", "supermarket_products?on_conflict=store,product_id", batch)
-    # Lo que ya no tiene ficha no se vende.
+    # Lo que ya no tiene ficha no se vende. Las filas "off:" las pone y las
+    # borra lidl_off_sync.py (productos de Open Food Facts).
     stamp = now.replace("+", "%2B")
-    _rest("DELETE", f"supermarket_products?store=eq.{store}&updated_at=lt.{stamp}")
+    _rest("DELETE", f"supermarket_products?store=eq.{store}"
+          f"&product_id=not.like.off:*&updated_at=lt.{stamp}")
 
 
 def _self_check() -> None:

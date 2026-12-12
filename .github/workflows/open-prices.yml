@@ -96,6 +96,13 @@ jobs:
           fail=0
           for c in es fr it de pt; do python scripts/lidl_sync.py $c || fail=1; done
           exit $fail
+      - name: Completar Lidl España con Open Food Facts
+        # Después de Lidl: no repite lo que ya tiene ficha oficial.
+        if: ${{ !cancelled() }}
+        env:
+          SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python scripts/lidl_off_sync.py
 
   # Fichas de producto una a una: cada súper en su propio trabajo, en paralelo,
   # porque los grandes tardan más de una hora.
