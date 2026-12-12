@@ -55,9 +55,13 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   circular `+` global (`quick_capture_sheet.dart` con gato por contexto, voz y
   accesos a ticket/código/receta). Pestañas en `tabs/` (`compra_tab.dart`;
   borrado `despensa_tab.dart`).
-- Diseño: `theme/` (`AppColors`, `AppTextStyles` Plus Jakarta Sans,
-  `AppRadius`, `AppSpacing`, `AppMotion`). Modo oscuro: `AppColors` son
-  getters claro/oscuro según `AppColors.dark`, que fija `main.dart` según
+- Diseño: `theme/` (`AppColors`, `AppSection`, `AppTextStyles` Plus Jakarta Sans,
+  `AppRadius`, `AppSpacing`, `AppMotion`). Paleta cálida editorial unificada en
+  todas las pestañas (`SectionColors` comparte crema/tinta/terracota; sin bandas
+  de color por pestaña ni restos visibles de `woodDark`; `+` global de la barra
+  inferior en terracota). `WarmTabHeader` oculta la lupa global en Recetas y En
+  casa (ya tienen buscador propio). Modo oscuro: `AppColors` son getters
+  claro/oscuro según `AppColors.dark`, que fija `main.dart` según
   `theme/theme_preference.dart` (claro por defecto; Claro/Oscuro/Sistema en
   Hogar y ajustes; sin sesión, siempre claro) (no usar `const` con `AppColors`; nada de `Colors.white`
   para superficies: `AppColors.card`). Widgets comunes: `widgets/empty_state.dart`,
@@ -127,7 +131,11 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   compra, hacer tarea si hay módulo, "Avisarme…" con `remind_at` que programa
   `Reminders` como tipo `notes`, borrar con Deshacer) y tarjeta "Para
   ordenar" en Hoy. `saveCapture` (en `quick_capture_sheet.dart`) guarda en
-  compra, En casa, tareas o bandeja. En Hoy y Comida el `+` abre en Nota.
+  compra, En casa, tareas o bandeja. El `+` global (`main_shell.dart`) abre en
+  `Compra` en Hoy/Comida/Lista, `En casa` en En casa y `Tarea` en Casa, destaca
+  el atajo contextual y refresca `Hoy`, `Comida` y `Casa` al guardar. En el menú
+  del perfil de `Hoy` viven también accesos directos a Gastos y tickets, Tus
+  datos y Cuentas compartidas.
 - Mantenimiento de la casa: tareas `custom_interval` con `interval_unit`
   'month'/'year' (migración 0094; meses por calendario con `addMonths`).
   `HomeTask.isMaintenance` (mes o más) las saca de "Próximos días" a su
@@ -157,7 +165,7 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
 - Fotos de recetas: función `recipe-photo` mira primero la caché compartida de
   fotos hechas con IA (`recipe_photo_cache` + bucket `recipe-photos`, mismo
   plato según `recipe-photo/cache_match.ts`), luego Unsplash/Pexels con Gemini
-  que mira las fotos. «Generar foto con IA» en el detalle (`generate_ai`, cupo
+  que mira las fotos. «Crear foto del plato» en el detalle (`generate_ai`, cupo
   `meal_photo`) crea una y la deja en la caché. `RecipePhotoAudit` solo revisa
   fotos de Unsplash/Pexels. Pre-generar platos típicos: Action «Pre-generar
   fotos de platos» (`scripts/recipe_photos/`).
@@ -172,7 +180,7 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   de barras (`photoMatches`, `productByCode`) y, si no es ese producto, se
   cambia o se quita. La búsqueda quita resultados sin relación (`rankProducts`).
 - Chips: el seleccionado va en `AppColors.wood` con texto en tinta (tema).
-- **Lista de la compra y UX móvil**: `shopping_list_screen.dart` virtualizada con `SliverList.builder` (filas `_ShopRow` agrupadas en tarjetas por pasillo con bordes continuos, sin `CollapseOut`/`SpringValue` por fila ni `jsonEncode` en comparaciones); `ShoppingSummaryHeader` limpio (`Lidl` + `Estoy en la tienda` arriba, `Desde el plan` / `Comparar súpers` en píldoras); `"Te toca"` colapsado por defecto en píldora desplegable; filas con píldora compacta de cantidad (`1 ud`) expandible inline a `− / +` al tocarla; barra unificada `"Guardar en casa (N)"` + escáner de ticket. `ApproxPrice` corrige sub-unidades (`dientes` a ~5 g y `lonchas` a ~25 g) y `plan_shopping.dart` normaliza unidades y evita duplicados contra artículos manuales.
+- **Lista de la compra y UX móvil**: `shopping_list_screen.dart` virtualizada con `SliverList.builder` (filas `_ShopRow` agrupadas en tarjetas por pasillo con bordes continuos, sin `CollapseOut`/`SpringValue` por fila ni `jsonEncode` en comparaciones); `ShoppingSummaryHeader` compacto en 3 filas (lista + conteo, súper + `Estoy en la tienda`, chips `Ticket` y `Comparar` + iconos de sincronizar/compartir/opciones; `Ticket` siempre visible sin tachar antes y megáfono "Voy al súper" solo con >1 miembro); `"Te toca"` colapsado por defecto en píldora desplegable; filas con píldora compacta de cantidad (`1 ud`) expandible inline a `− / +` al tocarla; barra clara elevada `"Guardar en casa"` (`_checkoutBar` con botón terracota sobre la `FloatingNavBar` oscura) + escáner de ticket. `ApproxPrice` corrige sub-unidades (`dientes` a ~5 g y `lonchas` a ~25 g) y `plan_shopping.dart` normaliza unidades y evita duplicados contra artículos manuales.
 - **Hoy sin tirones y Miau limpio**: `StreakCard` mantiene caché en sesión y método `refresh()` con `GlobalKey<StreakCardState>` estable en `HomeTab` (sin recrear `UniqueKey` al cambiar de pestaña). `MiauCharacter` prescinde del pintor de partículas y bucle continuo por fotogramas, manteniendo transición suave entre poses y respuesta táctil al tocar.
 - **Hojas de producto y fotos del súper**: Hojas de pulsación larga en `ShoppingListScreen` y `InventoryScreen` con cabecera visual (foto + nombre + zona/pasillo), `SegmentedPill` para conteo y tarjetas directas para fotos (`Del súper`, `Cámara`, `Galería`); `ProductSearchSheet` añade chips filtrables de supermercado y `pickPhotoMode: true` (descarta resultados sin foto o con URL rota como las antiguas de `cdn-consum.` sin `_001` y muestra `Cerrar`). `FoodImage` descarta `isBrokenPhoto`, quita el mini-spinner y evita `LayoutBuilder` redundantes en miniaturas fijas. `QuickCaptureSheet` y `ScanTicketScreen` alineados con CTA terracota editorial.
 - **Estilo táctil editorial**: `AppTheme.tactileDecoration`, `TactileButton`, `SegmentedPill` (pista `iconTile` + deslizador elevado `card` usado en todas las sub-pestañas y detalle de receta). Muelles en `AppMotion` (`fluidDefault`/`fluidBouncy`/`miauSpring`) vía `SpringValue`; deslizar con `SwipeAction` (rubber-band). Miau sin animación por fotogramas ni partículas superpuestas.

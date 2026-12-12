@@ -693,7 +693,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                           icon: Icon(
                             Icons.edit,
                             size: 20,
-                            color: AppColors.woodDark,
+                            color: AppColors.inkMuted,
                           ),
                           tooltip: context.l.hhRename,
                           onPressed: () =>
@@ -744,7 +744,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.wood,
+                            color: AppColors.iconTile,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
@@ -836,7 +836,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             ),
           ),
           SettingsRow(
-            icon: Icons.auto_awesome_outlined,
+            icon: Icons.tune_rounded,
             title: context.l.hhLearned,
             image: 'assets/images/ilust_envases.png',
             subtitle: context.l.hhLearnedShort,
@@ -1147,7 +1147,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               image: 'assets/images/miau_celebrando.png',
               subtitle: context.l.hhYourPlanSub,
               iconBg: AppColors.goldBg,
-              iconFg: AppColors.woodDark,
+              iconFg: AppColors.terracottaText,
               onTap: () => push(PlanUsageScreen(homeId: homeId)),
             ),
             SettingsRow(
@@ -1328,7 +1328,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                 ),
                 IconButton(
                   tooltip: context.l.hhCopy,
-                  icon: Icon(Icons.copy_rounded, color: AppColors.woodDark),
+                  icon: Icon(Icons.copy_rounded, color: AppColors.inkMuted),
                   onPressed: () {
                     Clipboard.setData(
                       ClipboardData(text: formatInviteCode(invite.code)),
@@ -1456,7 +1456,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           trailing: Text(
             keys.isEmpty ? context.l.hhChoose : context.l.edit,
             style: TextStyle(
-              color: AppColors.woodDark,
+              color: AppColors.terracottaText,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -1508,7 +1508,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                 leading: Text(c.flag, style: const TextStyle(fontSize: 24)),
                 title: Text(aisleLabel(context, c.name)),
                 trailing: c == HomeCountry.current.value
-                    ? Icon(Icons.check_rounded, color: AppColors.woodDark)
+                    ? Icon(Icons.check_rounded, color: AppColors.terracottaText)
                     : null,
                 onTap: () => Navigator.pop(ctx, c),
               ),
@@ -1753,7 +1753,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                           for (final k in ownKeys)
                             CheckboxListTile(
                               value: selected.contains(k),
-                              activeColor: AppColors.woodDark,
+                              activeColor: AppColors.terracotta,
                               contentPadding: EdgeInsets.zero,
                               secondary: Icon(
                                 Icons.storefront_outlined,
@@ -1809,7 +1809,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                             final isSel = selected.contains(s.key);
                             return CheckboxListTile(
                               value: isSel,
-                              activeColor: AppColors.woodDark,
+                              activeColor: AppColors.terracotta,
                               contentPadding: EdgeInsets.zero,
                               title: Text(s.label),
                               onChanged: (v) => setSheet(() {

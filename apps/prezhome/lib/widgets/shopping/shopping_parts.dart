@@ -37,6 +37,7 @@ class ShoppingSummaryHeader extends StatelessWidget {
     this.onToggleStore,
     this.onShare,
     this.onCompare,
+    this.onScanTicket,
   });
 
   /// Mandar lo que falta por WhatsApp u otra app (null = nada que mandar).
@@ -69,6 +70,9 @@ class ShoppingSummaryHeader extends StatelessWidget {
   /// Abre "¿Dónde sale más barata?" (comparar la lista entre súpers).
   final VoidCallback? onCompare;
 
+  /// Acceso directo a escanear ticket sin tener que tachar productos antes.
+  final VoidCallback? onScanTicket;
+
   @override
   Widget build(BuildContext context) {
     final total = pending + done;
@@ -83,84 +87,7 @@ class ShoppingSummaryHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            if (onTapStore != null)
-              Expanded(
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: InkWell(
-                    onTap: onTapStore,
-                    borderRadius: AppRadius.pillRadius,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.terracottaBg,
-                        borderRadius: AppRadius.pillRadius,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.storefront_rounded,
-                            size: 14,
-                            color: AppColors.terracottaText,
-                          ),
-                          const SizedBox(width: 5),
-                          Flexible(
-                            child: Text(
-                              (storeLabel ?? context.l.shopPickStore),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.label.copyWith(
-                                color: AppColors.terracottaText,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 2),
-                          Icon(
-                            Icons.expand_more_rounded,
-                            size: 16,
-                            color: AppColors.terracottaText,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              )
-            else
-              const Spacer(),
-            const SizedBox(width: AppSpacing.sm),
-            if (onToggleStore != null && total > 0)
-              // Contorno: al lado del súper en terracota, un segundo botón
-              // relleno competía con él y con el título de la lista.
-              OutlinedButton.icon(
-                onPressed: onToggleStore,
-                icon: const Icon(Icons.shopping_bag_outlined, size: 16),
-                label: Text(context.l.shopStoreModeOn),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.ink,
-                  backgroundColor: AppColors.card,
-                  side: BorderSide(color: AppColors.cardEdge, width: 1.5),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  minimumSize: const Size(0, 34),
-                  textStyle: const TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.sm),
+        // Fila 1: lista activa + progreso numérico y coste.
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
@@ -178,7 +105,7 @@ class ShoppingSummaryHeader extends StatelessWidget {
                           listName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.display,
+                          style: AppTextStyles.headline.copyWith(fontSize: 22),
                         ),
                       ),
                       const SizedBox(width: 4),
@@ -198,7 +125,9 @@ class ShoppingSummaryHeader extends StatelessWidget {
                 children: [
                   Text(
                     '$done/$total',
-                    style: AppTextStyles.numeric(AppTextStyles.headline),
+                    style: AppTextStyles.numeric(
+                      AppTextStyles.title.copyWith(fontWeight: FontWeight.w800),
+                    ),
                   ),
                   if (estimate != null)
                     AnimatedCounter(
@@ -217,43 +146,140 @@ class ShoppingSummaryHeader extends StatelessWidget {
           ],
         ),
         if (total > 0) ...[
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.xs),
           CartProgressBar(progress: progress),
         ],
         const SizedBox(height: AppSpacing.sm),
+        // Fila 2: súper activo + modo tienda.
+        if (onTapStore != null || (onToggleStore != null && total > 0)) ...[
+          Row(
+            children: [
+              if (onTapStore != null)
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: InkWell(
+                      onTap: onTapStore,
+                      borderRadius: AppRadius.pillRadius,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 11,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.iconTile,
+                          borderRadius: AppRadius.pillRadius,
+                          border: Border.all(color: AppColors.cardEdge),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.storefront_rounded,
+                              size: 14,
+                              color: AppColors.terracottaText,
+                            ),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                (storeLabel ?? context.l.shopPickStore),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTextStyles.label.copyWith(
+                                  color: AppColors.ink,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 2),
+                            Icon(
+                              Icons.expand_more_rounded,
+                              size: 16,
+                              color: AppColors.inkMuted,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              else
+                const Spacer(),
+              if (onToggleStore != null && total > 0) ...[
+                const SizedBox(width: AppSpacing.sm),
+                OutlinedButton.icon(
+                  onPressed: onToggleStore,
+                  icon: const Icon(Icons.shopping_bag_outlined, size: 16),
+                  label: Text(context.l.shopStoreModeOn),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.ink,
+                    backgroundColor: AppColors.card,
+                    side: BorderSide(color: AppColors.cardEdge, width: 1.2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    minimumSize: const Size(0, 34),
+                    textStyle: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+        // Fila 3: acciones principales (Ticket siempre visible, Comparar sin
+        // truncar) + iconos compactos (actualizar del plan, mandar, opciones).
         Row(
           children: [
             Expanded(
               child: Row(
                 children: [
-                  Flexible(
-                    child: _HeaderActionChip(
-                      // La lista ya se rellena sola al hacer el plan: con productos,
-                      // el botón solo la pone al día si el plan ha cambiado.
-                      icon: total > 0
-                          ? Icons.sync_rounded
-                          : Icons.event_note_rounded,
-                      label: total > 0
-                          ? context.l.shopSyncPlan
-                          : context.l.shopFromPlanAction,
-                      loading: generating,
-                      onTap: generating ? null : onGenerate,
+                  if (onScanTicket != null) ...[
+                    _HeaderActionChip(
+                      icon: Icons.document_scanner_outlined,
+                      label: context.l.captureTicket,
+                      onTap: onScanTicket,
                     ),
-                  ),
-                  if (onCompare != null && pending > 0) ...[
-                    const SizedBox(width: AppSpacing.sm),
+                    const SizedBox(width: AppSpacing.xs),
+                  ],
+                  if (total == 0)
+                    Flexible(
+                      child: _HeaderActionChip(
+                        icon: Icons.event_note_rounded,
+                        label: context.l.shopFromPlanAction,
+                        loading: generating,
+                        onTap: generating ? null : onGenerate,
+                      ),
+                    )
+                  else if (onCompare != null && pending > 0)
                     Flexible(
                       child: _HeaderActionChip(
                         icon: Icons.compare_arrows_rounded,
-                        label: context.l.shopCompare,
+                        label: context.l.shopCompareShort,
                         onTap: onCompare,
                       ),
                     ),
-                  ],
                 ],
               ),
             ),
-            const SizedBox(width: AppSpacing.sm),
+            if (total > 0) ...[
+              IconButton(
+                tooltip: context.l.shopSyncPlan,
+                onPressed: generating ? null : onGenerate,
+                style: iconStyle,
+                icon: generating
+                    ? const SizedBox.square(
+                        dimension: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.sync_rounded, size: 18),
+              ),
+              const SizedBox(width: AppSpacing.xs),
+            ],
             if (onShare != null) ...[
               IconButton(
                 tooltip: context.l.shopShareList,
@@ -340,7 +366,7 @@ extension on ShoppingSummaryHeader {
         children: [
           Row(
             children: [
-              Icon(Icons.place_outlined, size: 16, color: AppColors.woodDark),
+              Icon(Icons.place_outlined, size: 16, color: AppColors.inkMuted),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
@@ -611,105 +637,102 @@ class ShoppingAisleHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedOpacity(
-      opacity: complete ? 0.55 : 1,
-      duration: AppMotion.fast,
-      child: InkWell(
-        onTap: onToggle,
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.xs,
-            vertical: AppSpacing.sm,
-          ),
-          child: Row(
-            children: [
-              if (AppColors.warm &&
-                  !AppColors.sober &&
-                  !complete &&
-                  aisleImage(title) != null) ...[
-                ExcludeSemantics(
-                  child: SizedBox.square(
-                    dimension: 36,
-                    child: CatGlow(
-                      child: Image.asset(
-                        aisleImage(title)!,
-                        fit: BoxFit.contain,
-                        cacheWidth: 108,
-                      ),
+    final titleColor = complete ? AppColors.inkMuted : AppColors.ink;
+    return InkWell(
+      onTap: onToggle,
+      borderRadius: BorderRadius.circular(AppRadius.sm),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.xs,
+          vertical: AppSpacing.sm,
+        ),
+        child: Row(
+          children: [
+            if (AppColors.warm &&
+                !AppColors.sober &&
+                !complete &&
+                aisleImage(title) != null) ...[
+              ExcludeSemantics(
+                child: SizedBox.square(
+                  dimension: 36,
+                  child: CatGlow(
+                    child: Image.asset(
+                      aisleImage(title)!,
+                      fit: BoxFit.contain,
+                      cacheWidth: 108,
                     ),
                   ),
                 ),
-                const SizedBox(width: AppSpacing.sm),
-              ] else if (complete || icon != null) ...[
-                Container(
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    color: complete
-                        ? AppColors.done
-                        : iconBackground ?? AppColors.peachBg,
-                    shape: BoxShape.circle,
-                    border: complete
-                        ? null
-                        : Border.all(
-                            color: (iconColor ?? AppColors.peach).withValues(
-                              alpha: 0.25,
-                            ),
-                            width: 1,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+            ] else if (complete || icon != null) ...[
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: complete
+                      ? AppColors.done
+                      : iconBackground ?? AppColors.peachBg,
+                  shape: BoxShape.circle,
+                  border: complete
+                      ? null
+                      : Border.all(
+                          color: (iconColor ?? AppColors.peach).withValues(
+                            alpha: 0.25,
                           ),
-                  ),
-                  child: Icon(
-                    complete ? Icons.check_rounded : icon,
-                    size: 15,
-                    color: complete
-                        ? AppColors.onTerracotta
-                        : iconColor ?? AppColors.peach,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-              ],
-              Expanded(
-                child: Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        aisleLabel(context, title),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: complete
-                              ? FontWeight.w600
-                              : FontWeight.w800,
-                          color: AppColors.ink,
+                          width: 1,
                         ),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Text(
-                      '$count',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.inkMuted,
-                      ),
-                    ),
-                  ],
                 ),
-              ),
-              ?trailing,
-              AnimatedRotation(
-                turns: expanded ? 0 : -0.25,
-                duration: AppMotion.fast,
                 child: Icon(
-                  Icons.expand_more_rounded,
-                  size: 22,
-                  color: AppColors.inkMuted,
+                  complete ? Icons.check_rounded : icon,
+                  size: 15,
+                  color: complete
+                      ? AppColors.onTerracotta
+                      : iconColor ?? AppColors.peach,
                 ),
               ),
+              const SizedBox(width: AppSpacing.sm),
             ],
-          ),
+            Expanded(
+              child: Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      aisleLabel(context, title),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: complete
+                            ? FontWeight.w600
+                            : FontWeight.w800,
+                        color: titleColor,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Text(
+                    '$count',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            ?trailing,
+            AnimatedRotation(
+              turns: expanded ? 0 : -0.25,
+              duration: AppMotion.fast,
+              child: Icon(
+                Icons.expand_more_rounded,
+                size: 22,
+                color: AppColors.inkMuted,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -878,62 +901,62 @@ class ShoppingItemTile extends StatelessWidget {
                 _CheckCircle(checked: checked),
                 const SizedBox(width: AppSpacing.md),
                 if (leading != null) ...[
-                  AnimatedOpacity(
-                    opacity: checked ? 0.55 : 1,
-                    duration: AppMotion.fast,
-                    child: Container(
-                      width: 42,
-                      height: 42,
-                      decoration: BoxDecoration(
-                        color: AppColors.iconTile,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      alignment: Alignment.center,
-                      child: leading,
+                  Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: AppColors.iconTile,
+                      borderRadius: BorderRadius.circular(10),
                     ),
+                    foregroundDecoration: BoxDecoration(
+                      color: checked
+                          ? AppColors.card.withValues(alpha: 0.45)
+                          : null,
+                      borderRadius: checked ? BorderRadius.circular(10) : null,
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    alignment: Alignment.center,
+                    child: leading,
                   ),
                   const SizedBox(width: AppSpacing.md),
                 ],
                 Expanded(
-                  child: AnimatedOpacity(
-                    opacity: checked ? 0.55 : 1,
-                    duration: AppMotion.fast,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          name,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            height: 1.2,
-                            color: AppColors.ink,
-                            decoration: checked
-                                ? TextDecoration.lineThrough
-                                : null,
-                            decorationThickness: 2,
-                            decorationColor: AppColors.ink,
-                          ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          height: 1.2,
+                          color: checked ? AppColors.inkMuted : AppColors.ink,
+                          decoration: checked
+                              ? TextDecoration.lineThrough
+                              : null,
+                          decorationThickness: 2,
+                          decorationColor: AppColors.inkMuted,
                         ),
-                        if (subtitle != null)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 2),
-                            child: Text(
-                              subtitle!,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: AppColors.inkMuted,
-                              ),
+                      ),
+                      if (subtitle != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: Text(
+                            subtitle!,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: checked
+                                  ? AppColors.inkMuted.withValues(alpha: 0.72)
+                                  : AppColors.inkMuted,
                             ),
                           ),
-                      ],
-                    ),
+                        ),
+                    ],
                   ),
                 ),
                 if (showStepper) ...[

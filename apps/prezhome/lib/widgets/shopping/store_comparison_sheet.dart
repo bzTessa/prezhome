@@ -307,7 +307,12 @@ class _StoreComparisonSheetState extends State<StoreComparisonSheet> {
         if (waitingNearby) {
           return ListView(
             controller: scroll,
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              0,
+              20,
+              MediaQuery.paddingOf(context).bottom + 40,
+            ),
             children: [
               Text(l.shopCompareTitle, style: AppTextStyles.headline),
               if (showScopes) ...[
@@ -395,9 +400,15 @@ class _StoreComparisonSheetState extends State<StoreComparisonSheet> {
             ];
             if (snap.connectionState != ConnectionState.done) {
               children.add(
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 48),
-                  child: Center(child: CircularProgressIndicator()),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 48),
+                  child: Column(
+                    children: [
+                      const CircularProgressIndicator(),
+                      const SizedBox(height: AppSpacing.md),
+                      Text('${l.loading}…', style: AppTextStyles.bodyMuted),
+                    ],
+                  ),
                 ),
               );
             } else if (snap.hasError) {
@@ -439,7 +450,12 @@ class _StoreComparisonSheetState extends State<StoreComparisonSheet> {
             }
             return ListView(
               controller: scroll,
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+              padding: EdgeInsets.fromLTRB(
+                20,
+                0,
+                20,
+                MediaQuery.paddingOf(context).bottom + 40,
+              ),
               children: children,
             );
           },

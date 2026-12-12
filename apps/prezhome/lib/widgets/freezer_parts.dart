@@ -84,14 +84,21 @@ class FreezerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-      child: Column(
-        children: [
-          for (final (i, c) in children.indexed) ...[
-            if (i > 0) Divider(height: 1, color: AppColors.line),
-            c,
-          ],
-        ],
+      child: Material(
+        type: MaterialType.transparency,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+          child: Column(
+            children: [
+              for (final (i, c) in children.indexed) ...[
+                if (i > 0) Divider(height: 1, color: AppColors.line),
+                c,
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -49,8 +49,21 @@ class ComidasTabState extends State<ComidasTab> {
     showDiary: widget.showDiary,
   );
   final Set<int> _opened = {};
+  final GlobalKey<MealPlanScreenState> _planKey =
+      GlobalKey<MealPlanScreenState>();
+  final GlobalKey<RecipesScreenState> _recipesKey =
+      GlobalKey<RecipesScreenState>();
+  final GlobalKey<FoodDiaryScreenState> _diaryKey =
+      GlobalKey<FoodDiaryScreenState>();
 
   int get currentSubTab => _subTab;
+
+  /// Refresca las sub-pestañas ya montadas tras añadir recetas o comidas.
+  void refreshActive() {
+    _planKey.currentState?.refresh();
+    _recipesKey.currentState?.refresh();
+    _diaryKey.currentState?.refresh();
+  }
 
   @override
   void didUpdateWidget(ComidasTab oldWidget) {
@@ -79,9 +92,9 @@ class ComidasTabState extends State<ComidasTab> {
   Widget _buildChild(BuildContext context, int index) {
     if (widget.tabBuilder != null) return widget.tabBuilder!(context, index);
     return switch (index) {
-      0 => const MealPlanScreen(embedded: true),
-      1 => const RecipesScreen(embedded: true),
-      _ => const FoodDiaryScreen(embedded: true),
+      0 => MealPlanScreen(key: _planKey, embedded: true),
+      1 => RecipesScreen(key: _recipesKey, embedded: true),
+      _ => FoodDiaryScreen(key: _diaryKey, embedded: true),
     };
   }
 
@@ -98,6 +111,8 @@ class ComidasTabState extends State<ComidasTab> {
           WarmTabHeader(
             title: context.l.tabLabel('comidas'),
             icon: Icons.restaurant_menu_rounded,
+            // En Recetas ya hay buscador visible: ocultamos la lupa global.
+            showSearch: safeIndex != 1,
             bottom: SegmentedPill(
               labels: [for (final k in keys) context.l.comidasTab(k)],
               selected: safeIndex,

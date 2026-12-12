@@ -1139,8 +1139,8 @@
   "rdAutoPhoto": "Buscar otra foto automática",
   "rdAutoPhotoHint": "Busca una imagen nueva por el nombre",
   "rdGallery": "Elegir de la galería",
-  "rdAiPhoto": "Generar foto con IA",
-  "rdAiPhotoHint": "Crea una foto del plato. Gasta 1 foto de IA del mes",
+  "rdAiPhoto": "Crear foto del plato",
+  "rdAiPhotoHint": "Genera una foto nueva del plato. Usa 1 foto del mes",
   "rdAiPhotoWorking": "Creando la foto del plato…",
   "rdAiPhotoError": "No se pudo crear la foto",
   "rdNoBetterPhoto": "No he encontrado otra foto mejor por ahora",
@@ -3200,7 +3200,7 @@
   "tskCaughtUp": "Listo, estás al día",
   "captureTitle": "Apuntar",
   "captureToShopping": "Compra",
-  "captureToPantry": "Despensa",
+  "captureToPantry": "En casa",
   "captureToTask": "Tarea",
   "captureHintShopping": "Leche, pan y huevos",
   "captureHintPantry": "Lo que acabas de comprar",
@@ -4775,9 +4775,9 @@
       }
     }
   },
-  "bwMenu": "Semana equilibrada con IA",
+  "bwMenu": "Semana equilibrada a medida",
   "bwTitle": "Semana equilibrada",
-  "bwExplain": "Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso de IA del mes.",
+  "bwExplain": "Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Usa 1 semana a medida del mes.",
   "bwGo": "Prepárala",
   "bwWorking": "Preparando una semana equilibrada… tarda hasta un minuto.",
   "bwDoneTitle": "{count, plural, =1{1 comida en tu semana} other{{count} comidas en tu semana}}",
@@ -5975,7 +5975,7 @@
     }
   },
   "frzEmptyTitle": "Tu congelador, a tu favor",
-  "frzEmptyMsg": "Prepara bolsas para la sartén y piezas para montar tápers en un rato. Aquí verás qué sacar cada día.",
+  "frzEmptyMsg": "Guarda tus comidas preparadas, marinados listos para cocinar e ingredientes picados para tener siempre algo a mano.",
   "frzSessionTitle": "Sesión de preparar",
   "frzSessionHint": "La app la arma con tu tiempo y lo que falta",
   "frzWeek": "Esta semana sacas",
@@ -6039,7 +6039,7 @@
       }
     }
   },
-  "frzEntrySub": "{count, plural, =0{Prepara bolsas y piezas para la semana} =1{1 ración lista} other{{count} raciones listas}}",
+  "frzEntrySub": "{count, plural, =0{Comidas, marinados e ingredientes} =1{1 ración lista} other{{count} raciones listas}}",
   "@frzEntrySub": {
     "placeholders": {
       "count": {
@@ -6164,7 +6164,7 @@
     }
   },
   "frzSessionEmpty": "En ese tiempo no cabe nada. Prueba con más.",
-  "frzOutKit": "{bags, plural, =1{1 bolsa} other{{bags} bolsas}} de {per} raciones · crudo, se cocina otro día",
+  "frzOutKit": "{bags, plural, =1{1 bolsa} other{{bags} bolsas}} · {per, plural, =1{1 ración por bolsa} other{{per} raciones por bolsa}} · se cocina otro día",
   "@frzOutKit": {
     "placeholders": {
       "bags": {
@@ -6230,6 +6230,40 @@
   "frzWrappedHint": "Uno por persona; se calienta sin descongelar",
   "frzUnits": "{count, plural, =1{1 unidad} other{{count} unidades}}",
   "@frzUnits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "frzGroupReady": "Comidas preparadas",
+  "frzGroupReadyHint": "Calentar y comer",
+  "frzGroupSemi": "Listo para cocinar",
+  "frzGroupSemiHint": "Marinados y bolsas en crudo",
+  "frzGroupIng": "Ingredientes y bases",
+  "frzGroupIngHint": "Cebolla picada, sofrito, salsas y bases",
+  "frzFilterAll": "Todo",
+  "frzOthersTitle": "Otros en el congelador",
+  "frzOthersHint": "De En casa · toca para organizar",
+  "frzAdd": "Añadir",
+  "frzAddTitle": "Añadir al congelador",
+  "frzAddNameHint": "Ej. Lentejas, pollo marinado, cebolla picada…",
+  "frzAddSave": "Guardar en el congelador",
+  "frzAddSaved": "Guardado en Mi congelador",
+  "frzActionUse": "Usar 1",
+  "frzActionUsed": "Descontado del congelador",
+  "frzActionAddOne": "Añadir 1 más",
+  "frzActionMove": "Tipo en el congelador",
+  "frzActionDelete": "Quitar del congelador",
+  "frzIdeasTitle": "Ideas para preparar",
+  "frzPickMore": "Añadir otra idea",
+  "frzPickerTitle": "Elegir qué preparar",
+  "frzPreviewIngredients": "Ingredientes",
+  "frzPreviewSteps": "Cómo prepararlo",
+  "frzPreviewRecipeNote": "Al guardar en el congelador se añadirá también a tus recetas.",
+  "frzShoppingSheetTitle": "Ingredientes que te faltan",
+  "frzShoppingConfirm": "{count, plural, =1{Añadir 1 a la compra} other{Añadir {count} a la compra}}",
+  "@frzShoppingConfirm": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -6681,6 +6715,7 @@
       }
     }
   },
+  "shopCompareShort": "Comparar",
   "tskStartTypical": "Empezar con las de siempre",
   "savedSharesTitle": "Recetas que guardaste",
   "savedSharesHint": "Las guardaste desde Compartir sin salir de la app. Impórtalas cuando quieras.",

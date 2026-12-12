@@ -1783,11 +1783,11 @@ class AppLocalizationsBs extends AppLocalizations {
   String get rdGallery => 'Izaberi iz galerije';
 
   @override
-  String get rdAiPhoto => 'Napravi fotografiju pomoću AI';
+  String get rdAiPhoto => 'Napravi fotografiju jela';
 
   @override
   String get rdAiPhotoHint =>
-      'Pravi fotografiju jela. Troši 1 AI fotografiju ovog mjeseca';
+      'Pravi novu fotografiju jela. Troši 1 fotografiju ovog mjeseca';
 
   @override
   String get rdAiPhotoWorking => 'Pravim fotografiju jela…';
@@ -5045,7 +5045,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get captureToShopping => 'Kupovina';
 
   @override
-  String get captureToPantry => 'Ostava';
+  String get captureToPantry => 'Kod kuće';
 
   @override
   String get captureToTask => 'Zadatak';
@@ -7423,14 +7423,14 @@ class AppLocalizationsBs extends AppLocalizations {
   }
 
   @override
-  String get bwMenu => 'Uravnotežena sedmica s AI';
+  String get bwMenu => 'Uravnotežena sedmica po mjeri';
 
   @override
   String get bwTitle => 'Uravnotežena sedmica';
 
   @override
   String get bwExplain =>
-      'Pripremit ću ovu sedmicu s novim receptima za ukućane: dob, cilj, kalorije, alergije i ono što ne volite. Mahunarke, riba i jaja raspoređeni, i povrće svaki dan.\n\nZamjenjuje obroke ove sedmice (ponavljajući ostaju) i ponovo pravi listu za kupovinu. Troši 1 AI korištenje ovog mjeseca.';
+      'Pripremit ću ovu sedmicu s novim receptima za ukućane: dob, cilj, kalorije, alergije i ono što ne volite. Mahunarke, riba i jaja raspoređeni, i povrće svaki dan.\n\nZamjenjuje obroke ove sedmice (ponavljajući ostaju) i ponovo pravi listu za kupovinu. Troši 1 sedmicu po mjeri ovog mjeseca.';
 
   @override
   String get bwGo => 'Pripremi';
@@ -9291,7 +9291,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get frzEmptyMsg =>
-      'Pripremi kese spremne za tavu i dijelove za slaganje obroka odjednom. Ovdje vidiš šta da izvadiš svaki dan.';
+      'Čuvaj gotova jela, marinirano meso spremno za tavu i sjeckane sastojke poput luka na jednom mjestu.';
 
   @override
   String get frzSessionTitle => 'Sesija pripreme';
@@ -9400,7 +9400,7 @@ class AppLocalizationsBs extends AppLocalizations {
       locale: localeName,
       other: '$count porcija spremno',
       one: '1 porcija spremna',
-      zero: 'Pripremi kese i dijelove za sedmicu',
+      zero: 'Jela, marinade i sastojci',
     );
     return '$_temp0';
   }
@@ -9562,7 +9562,13 @@ class AppLocalizationsBs extends AppLocalizations {
       other: '$bags kese',
       one: '1 kesa',
     );
-    return '$_temp0 po $per porcije · sirovo, kuha se drugi dan';
+    String _temp1 = intl.Intl.pluralLogic(
+      per,
+      locale: localeName,
+      other: '$per porcije po kesi',
+      one: '1 porcija po kesi',
+    );
+    return '$_temp0 · $_temp1 · kuha se drugi dan';
   }
 
   @override
@@ -9653,6 +9659,96 @@ class AppLocalizationsBs extends AppLocalizations {
       locale: localeName,
       other: '$count komada',
       one: '1 komad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzGroupReady => 'Gotova jela';
+
+  @override
+  String get frzGroupReadyHint => 'Podgrij i jedi';
+
+  @override
+  String get frzGroupSemi => 'Spremno za kuhanje';
+
+  @override
+  String get frzGroupSemiHint => 'Marinade i sirove kese';
+
+  @override
+  String get frzGroupIng => 'Sastojci i baze';
+
+  @override
+  String get frzGroupIngHint => 'Sjeckani luk, baza, sosevi i prilozi';
+
+  @override
+  String get frzFilterAll => 'Sve';
+
+  @override
+  String get frzOthersTitle => 'Ostalo u zamrzivaču';
+
+  @override
+  String get frzOthersHint => 'Iz Kod kuće · dodirni za razvrstavanje';
+
+  @override
+  String get frzAdd => 'Dodaj';
+
+  @override
+  String get frzAddTitle => 'Dodaj u zamrzivač';
+
+  @override
+  String get frzAddNameHint => 'Npr. Grah, marinirana piletina, sjeckani luk…';
+
+  @override
+  String get frzAddSave => 'Sačuvaj u zamrzivač';
+
+  @override
+  String get frzAddSaved => 'Sačuvano u Moj zamrzivač';
+
+  @override
+  String get frzActionUse => 'Iskoristi 1';
+
+  @override
+  String get frzActionUsed => 'Skinuto iz zamrzivača';
+
+  @override
+  String get frzActionAddOne => 'Dodaj još 1';
+
+  @override
+  String get frzActionMove => 'Vrsta u zamrzivaču';
+
+  @override
+  String get frzActionDelete => 'Ukloni iz zamrzivača';
+
+  @override
+  String get frzIdeasTitle => 'Ideje za pripremu';
+
+  @override
+  String get frzPickMore => 'Dodaj drugu ideju';
+
+  @override
+  String get frzPickerTitle => 'Izaberi šta pripremaš';
+
+  @override
+  String get frzPreviewIngredients => 'Sastojci';
+
+  @override
+  String get frzPreviewSteps => 'Kako pripremiti';
+
+  @override
+  String get frzPreviewRecipeNote =>
+      'Kad sačuvaš u zamrzivač, bit će dodano i u tvoje recepte.';
+
+  @override
+  String get frzShoppingSheetTitle => 'Sastojci koji fale';
+
+  @override
+  String frzShoppingConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dodaj $count na kupovinu',
+      one: 'Dodaj 1 na kupovinu',
     );
     return '$_temp0';
   }
@@ -10301,6 +10397,9 @@ class AppLocalizationsBs extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count u korpi';
   }
+
+  @override
+  String get shopCompareShort => 'Uporedi';
 
   @override
   String get tskStartTypical => 'Počni s uobičajenim';

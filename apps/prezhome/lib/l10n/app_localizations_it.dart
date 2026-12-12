@@ -1788,11 +1788,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get rdGallery => 'Scegli dalla galleria';
 
   @override
-  String get rdAiPhoto => 'Genera la foto con l\'IA';
+  String get rdAiPhoto => 'Crea foto del piatto';
 
   @override
   String get rdAiPhotoHint =>
-      'Crea una foto del piatto. Usa 1 foto IA del mese';
+      'Crea una nuova foto del piatto. Usa 1 foto del mese';
 
   @override
   String get rdAiPhotoWorking => 'Sto creando la foto del piatto…';
@@ -5110,7 +5110,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get captureToShopping => 'Spesa';
 
   @override
-  String get captureToPantry => 'Dispensa';
+  String get captureToPantry => 'In casa';
 
   @override
   String get captureToTask => 'Faccenda';
@@ -7515,14 +7515,14 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get bwMenu => 'Settimana equilibrata con l\'IA';
+  String get bwMenu => 'Settimana equilibrata su misura';
 
   @override
   String get bwTitle => 'Settimana equilibrata';
 
   @override
   String get bwExplain =>
-      'Preparo questa settimana con ricette nuove pensate per chi vive in casa: età, obiettivo, calorie, allergie e ciò che non piace. Legumi, pesce e uova distribuiti e verdura ogni giorno.\n\nSostituisce i pasti di questa settimana (quelli ripetuti restano) e rifà la lista della spesa. Usa 1 credito IA del mese.';
+      'Preparo questa settimana con ricette nuove pensate per chi vive in casa: età, obiettivo, calorie, allergie e ciò che non piace. Legumi, pesce e uova distribuiti e verdura ogni giorno.\n\nSostituisce i pasti di questa settimana (quelli ripetuti restano) e rifà la lista della spesa. Usa 1 settimana su misura del mese.';
 
   @override
   String get bwGo => 'Preparala';
@@ -9363,7 +9363,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get frzEmptyMsg =>
-      'Prepara buste pronte per la padella e pezzi per comporre le schiscette in una volta. Qui vedrai cosa tirare fuori ogni giorno.';
+      'Tieni in ordine piatti pronti, marinature da cuocere e ingredienti tritati come cipolla o soffritto.';
 
   @override
   String get frzSessionTitle => 'Sessione di preparazione';
@@ -9472,7 +9472,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: '$count porzioni pronte',
       one: '1 porzione pronta',
-      zero: 'Prepara buste e pezzi per la settimana',
+      zero: 'Piatti, marinature e ingredienti',
     );
     return '$_temp0';
   }
@@ -9636,7 +9636,13 @@ class AppLocalizationsIt extends AppLocalizations {
       other: '$bags buste',
       one: '1 busta',
     );
-    return '$_temp0 da $per porzioni · crudo, si cucina un altro giorno';
+    String _temp1 = intl.Intl.pluralLogic(
+      per,
+      locale: localeName,
+      other: '$per porzioni per busta',
+      one: '1 porzione per busta',
+    );
+    return '$_temp0 · $_temp1 · da cuocere un altro giorno';
   }
 
   @override
@@ -9727,6 +9733,97 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: '$count pezzi',
       one: '1 pezzo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzGroupReady => 'Piatti pronti';
+
+  @override
+  String get frzGroupReadyHint => 'Scalda e mangia';
+
+  @override
+  String get frzGroupSemi => 'Pronti da cuocere';
+
+  @override
+  String get frzGroupSemiHint => 'Marinature e buste a crudo';
+
+  @override
+  String get frzGroupIng => 'Ingredienti e basi';
+
+  @override
+  String get frzGroupIngHint => 'Cipolla tritata, soffritto, salse e basi';
+
+  @override
+  String get frzFilterAll => 'Tutto';
+
+  @override
+  String get frzOthersTitle => 'Altro nel freezer';
+
+  @override
+  String get frzOthersHint => 'Da In casa · tocca per ordinare';
+
+  @override
+  String get frzAdd => 'Aggiungi';
+
+  @override
+  String get frzAddTitle => 'Aggiungi al freezer';
+
+  @override
+  String get frzAddNameHint =>
+      'Es. Lenticchie, pollo marinato, cipolla tritata…';
+
+  @override
+  String get frzAddSave => 'Salva nel freezer';
+
+  @override
+  String get frzAddSaved => 'Salvato ne Il mio freezer';
+
+  @override
+  String get frzActionUse => 'Usa 1';
+
+  @override
+  String get frzActionUsed => 'Scalato dal freezer';
+
+  @override
+  String get frzActionAddOne => 'Aggiungi 1 in più';
+
+  @override
+  String get frzActionMove => 'Tipo nel freezer';
+
+  @override
+  String get frzActionDelete => 'Rimuovi dal freezer';
+
+  @override
+  String get frzIdeasTitle => 'Idee da preparare';
+
+  @override
+  String get frzPickMore => 'Aggiungi un’altra idea';
+
+  @override
+  String get frzPickerTitle => 'Scegli cosa preparare';
+
+  @override
+  String get frzPreviewIngredients => 'Ingredienti';
+
+  @override
+  String get frzPreviewSteps => 'Come prepararlo';
+
+  @override
+  String get frzPreviewRecipeNote =>
+      'Salvandola nel freezer verrà aggiunta anche alle tue ricette.';
+
+  @override
+  String get frzShoppingSheetTitle => 'Ingredienti mancanti';
+
+  @override
+  String frzShoppingConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aggiungi $count alla spesa',
+      one: 'Aggiungi 1 alla spesa',
     );
     return '$_temp0';
   }
@@ -10368,6 +10465,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count nel carrello';
   }
+
+  @override
+  String get shopCompareShort => 'Confronta';
 
   @override
   String get tskStartTypical => 'Inizia con quelle di sempre';

@@ -1786,11 +1786,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rdGallery => 'Choose from gallery';
 
   @override
-  String get rdAiPhoto => 'Generate photo with AI';
+  String get rdAiPhoto => 'Create dish photo';
 
   @override
   String get rdAiPhotoHint =>
-      'Creates a photo of the dish. Uses 1 AI photo this month';
+      'Creates a new photo of the dish. Uses 1 created photo this month';
 
   @override
   String get rdAiPhotoWorking => 'Creating the photo of the dish…';
@@ -5099,7 +5099,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureToShopping => 'Shopping';
 
   @override
-  String get captureToPantry => 'Pantry';
+  String get captureToPantry => 'At home';
 
   @override
   String get captureToTask => 'Task';
@@ -7495,14 +7495,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bwMenu => 'Balanced week with AI';
+  String get bwMenu => 'Tailored balanced week';
 
   @override
   String get bwTitle => 'Balanced week';
 
   @override
   String get bwExplain =>
-      'I\'ll plan this week with new recipes made for the people at home: age, goal, calories, allergies and dislikes. Legumes, fish and eggs spread out, and vegetables every day.\n\nIt replaces this week\'s meals (repeating ones stay) and redoes the shopping list. Uses 1 AI credit this month.';
+      'I\'ll plan this week with new recipes made for the people at home: age, goal, calories, allergies and dislikes. Legumes, fish and eggs spread out, and vegetables every day.\n\nIt replaces this week\'s meals (repeating ones stay) and redoes the shopping list. Uses 1 tailored week this month.';
 
   @override
   String get bwGo => 'Plan it';
@@ -9339,7 +9339,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get frzEmptyMsg =>
-      'Prep pan-ready bags and pieces to build lunchboxes in one go. Here you will see what to take out each day.';
+      'Keep ready-to-heat meals, marinades and pan-ready bags, and chopped ingredients like onion or sofrito in one place.';
 
   @override
   String get frzSessionTitle => 'Prep session';
@@ -9448,7 +9448,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count servings ready',
       one: '1 serving ready',
-      zero: 'Prep bags and pieces for the week',
+      zero: 'Meals, marinades & chopped basics',
     );
     return '$_temp0';
   }
@@ -9610,7 +9610,13 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$bags bags',
       one: '1 bag',
     );
-    return '$_temp0 of $per servings · raw, cooked another day';
+    String _temp1 = intl.Intl.pluralLogic(
+      per,
+      locale: localeName,
+      other: '$per servings per bag',
+      one: '1 serving per bag',
+    );
+    return '$_temp0 · $_temp1 · cook another day';
   }
 
   @override
@@ -9701,6 +9707,97 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count pieces',
       one: '1 piece',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzGroupReady => 'Prepared meals';
+
+  @override
+  String get frzGroupReadyHint => 'Heat and eat';
+
+  @override
+  String get frzGroupSemi => 'Ready to cook';
+
+  @override
+  String get frzGroupSemiHint => 'Marinades & raw bags';
+
+  @override
+  String get frzGroupIng => 'Ingredients & bases';
+
+  @override
+  String get frzGroupIngHint => 'Chopped onion, sofrito, sauces & bases';
+
+  @override
+  String get frzFilterAll => 'All';
+
+  @override
+  String get frzOthersTitle => 'Other freezer items';
+
+  @override
+  String get frzOthersHint => 'From At home · tap to sort';
+
+  @override
+  String get frzAdd => 'Add';
+
+  @override
+  String get frzAddTitle => 'Add to freezer';
+
+  @override
+  String get frzAddNameHint =>
+      'E.g. Lentils, marinated chicken, chopped onion…';
+
+  @override
+  String get frzAddSave => 'Save to freezer';
+
+  @override
+  String get frzAddSaved => 'Saved to My freezer';
+
+  @override
+  String get frzActionUse => 'Use 1';
+
+  @override
+  String get frzActionUsed => 'Removed 1 from freezer';
+
+  @override
+  String get frzActionAddOne => 'Add 1 more';
+
+  @override
+  String get frzActionMove => 'Freezer category';
+
+  @override
+  String get frzActionDelete => 'Remove from freezer';
+
+  @override
+  String get frzIdeasTitle => 'Prep ideas';
+
+  @override
+  String get frzPickMore => 'Add another idea';
+
+  @override
+  String get frzPickerTitle => 'Choose what to prep';
+
+  @override
+  String get frzPreviewIngredients => 'Ingredients';
+
+  @override
+  String get frzPreviewSteps => 'How to prep it';
+
+  @override
+  String get frzPreviewRecipeNote =>
+      'Saving to the freezer will also add it to your recipes.';
+
+  @override
+  String get frzShoppingSheetTitle => 'Missing ingredients';
+
+  @override
+  String frzShoppingConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count to shopping list',
+      one: 'Add 1 to shopping list',
     );
     return '$_temp0';
   }
@@ -10342,6 +10439,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count in the cart';
   }
+
+  @override
+  String get shopCompareShort => 'Compare';
 
   @override
   String get tskStartTypical => 'Start with the usual ones';

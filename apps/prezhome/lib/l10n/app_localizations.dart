@@ -84,7 +84,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -92,7 +93,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2810,13 +2813,13 @@ abstract class AppLocalizations {
   /// No description provided for @rdAiPhoto.
   ///
   /// In es, this message translates to:
-  /// **'Generar foto con IA'**
+  /// **'Crear foto del plato'**
   String get rdAiPhoto;
 
   /// No description provided for @rdAiPhotoHint.
   ///
   /// In es, this message translates to:
-  /// **'Crea una foto del plato. Gasta 1 foto de IA del mes'**
+  /// **'Genera una foto nueva del plato. Usa 1 foto del mes'**
   String get rdAiPhotoHint;
 
   /// No description provided for @rdAiPhotoWorking.
@@ -7837,7 +7840,7 @@ abstract class AppLocalizations {
   /// No description provided for @captureToPantry.
   ///
   /// In es, this message translates to:
-  /// **'Despensa'**
+  /// **'En casa'**
   String get captureToPantry;
 
   /// No description provided for @captureToTask.
@@ -11466,7 +11469,7 @@ abstract class AppLocalizations {
   /// No description provided for @bwMenu.
   ///
   /// In es, this message translates to:
-  /// **'Semana equilibrada con IA'**
+  /// **'Semana equilibrada a medida'**
   String get bwMenu;
 
   /// No description provided for @bwTitle.
@@ -11478,7 +11481,7 @@ abstract class AppLocalizations {
   /// No description provided for @bwExplain.
   ///
   /// In es, this message translates to:
-  /// **'Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Gasta 1 uso de IA del mes.'**
+  /// **'Te preparo esta semana con recetas nuevas, pensadas para quien vive en casa: edad, objetivo, calorías, alergias y lo que no os gusta. Legumbre, pescado y huevo repartidos y verdura cada día.\n\nSustituye las comidas de esta semana (las que se repiten se quedan) y rehace la compra. Usa 1 semana a medida del mes.'**
   String get bwExplain;
 
   /// No description provided for @bwGo.
@@ -13950,7 +13953,7 @@ abstract class AppLocalizations {
   /// No description provided for @frzEmptyMsg.
   ///
   /// In es, this message translates to:
-  /// **'Prepara bolsas para la sartén y piezas para montar tápers en un rato. Aquí verás qué sacar cada día.'**
+  /// **'Guarda tus comidas preparadas, marinados listos para cocinar e ingredientes picados para tener siempre algo a mano.'**
   String get frzEmptyMsg;
 
   /// No description provided for @frzSessionTitle.
@@ -14064,7 +14067,7 @@ abstract class AppLocalizations {
   /// No description provided for @frzEntrySub.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =0{Prepara bolsas y piezas para la semana} =1{1 ración lista} other{{count} raciones listas}}'**
+  /// **'{count, plural, =0{Comidas, marinados e ingredientes} =1{1 ración lista} other{{count} raciones listas}}'**
   String frzEntrySub(int count);
 
   /// No description provided for @frzComboSub.
@@ -14256,7 +14259,7 @@ abstract class AppLocalizations {
   /// No description provided for @frzOutKit.
   ///
   /// In es, this message translates to:
-  /// **'{bags, plural, =1{1 bolsa} other{{bags} bolsas}} de {per} raciones · crudo, se cocina otro día'**
+  /// **'{bags, plural, =1{1 bolsa} other{{bags} bolsas}} · {per, plural, =1{1 ración por bolsa} other{{per} raciones por bolsa}} · se cocina otro día'**
   String frzOutKit(int bags, int per);
 
   /// No description provided for @frzRemove.
@@ -14396,6 +14399,168 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{1 unidad} other{{count} unidades}}'**
   String frzUnits(int count);
+
+  /// No description provided for @frzGroupReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Comidas preparadas'**
+  String get frzGroupReady;
+
+  /// No description provided for @frzGroupReadyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Calentar y comer'**
+  String get frzGroupReadyHint;
+
+  /// No description provided for @frzGroupSemi.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo para cocinar'**
+  String get frzGroupSemi;
+
+  /// No description provided for @frzGroupSemiHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Marinados y bolsas en crudo'**
+  String get frzGroupSemiHint;
+
+  /// No description provided for @frzGroupIng.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingredientes y bases'**
+  String get frzGroupIng;
+
+  /// No description provided for @frzGroupIngHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cebolla picada, sofrito, salsas y bases'**
+  String get frzGroupIngHint;
+
+  /// No description provided for @frzFilterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo'**
+  String get frzFilterAll;
+
+  /// No description provided for @frzOthersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Otros en el congelador'**
+  String get frzOthersTitle;
+
+  /// No description provided for @frzOthersHint.
+  ///
+  /// In es, this message translates to:
+  /// **'De En casa · toca para organizar'**
+  String get frzOthersHint;
+
+  /// No description provided for @frzAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir'**
+  String get frzAdd;
+
+  /// No description provided for @frzAddTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir al congelador'**
+  String get frzAddTitle;
+
+  /// No description provided for @frzAddNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. Lentejas, pollo marinado, cebolla picada…'**
+  String get frzAddNameHint;
+
+  /// No description provided for @frzAddSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar en el congelador'**
+  String get frzAddSave;
+
+  /// No description provided for @frzAddSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardado en Mi congelador'**
+  String get frzAddSaved;
+
+  /// No description provided for @frzActionUse.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar 1'**
+  String get frzActionUse;
+
+  /// No description provided for @frzActionUsed.
+  ///
+  /// In es, this message translates to:
+  /// **'Descontado del congelador'**
+  String get frzActionUsed;
+
+  /// No description provided for @frzActionAddOne.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir 1 más'**
+  String get frzActionAddOne;
+
+  /// No description provided for @frzActionMove.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo en el congelador'**
+  String get frzActionMove;
+
+  /// No description provided for @frzActionDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar del congelador'**
+  String get frzActionDelete;
+
+  /// No description provided for @frzIdeasTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ideas para preparar'**
+  String get frzIdeasTitle;
+
+  /// No description provided for @frzPickMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir otra idea'**
+  String get frzPickMore;
+
+  /// No description provided for @frzPickerTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir qué preparar'**
+  String get frzPickerTitle;
+
+  /// No description provided for @frzPreviewIngredients.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingredientes'**
+  String get frzPreviewIngredients;
+
+  /// No description provided for @frzPreviewSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo prepararlo'**
+  String get frzPreviewSteps;
+
+  /// No description provided for @frzPreviewRecipeNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Al guardar en el congelador se añadirá también a tus recetas.'**
+  String get frzPreviewRecipeNote;
+
+  /// No description provided for @frzShoppingSheetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingredientes que te faltan'**
+  String get frzShoppingSheetTitle;
+
+  /// No description provided for @frzShoppingConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Añadir 1 a la compra} other{Añadir {count} a la compra}}'**
+  String frzShoppingConfirm(int count);
 
   /// No description provided for @adTitle.
   ///
@@ -15116,6 +15281,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count} en el carro'**
   String shopCartCount(int count);
+
+  /// No description provided for @shopCompareShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparar'**
+  String get shopCompareShort;
 
   /// No description provided for @tskStartTypical.
   ///

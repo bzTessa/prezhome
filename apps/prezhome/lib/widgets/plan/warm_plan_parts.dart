@@ -194,7 +194,7 @@ class WarmMealSlotCard extends StatelessWidget {
                             _note(
                               Icons.replay_rounded,
                               context.l.planLeftover,
-                              AppColors.woodDark,
+                              AppColors.inkMuted,
                             ),
                           if (c.fromFreezer)
                             _note(

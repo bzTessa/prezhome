@@ -16,6 +16,12 @@ import '../utils/shopping_categories.dart';
 const kFreezerPieceRoles = ['base', 'protein', 'sauce', 'veg'];
 const kFreezerRoles = ['kit', 'wrapped', ...kFreezerPieceRoles, 'chopped'];
 
+/// Los tres grupos claros con los que se organiza el congelador en pantalla:
+/// - [ready]: comidas preparadas (platos listos y envueltos para calentar).
+/// - [semi]: listo para cocinar (marinados, adobos y bolsas en crudo).
+/// - [ingredients]: ingredientes y bases (cebolla picada, sofrito, caldos, bases).
+enum FreezerGroup { ready, semi, ingredients }
+
 /// Una combinación de piezas para un táper: base + proteína (+ salsa,
 /// + verdura). [portions] = cuántos tápers iguales salen.
 class FreezerCombo {
@@ -158,6 +164,20 @@ class FreezerStock {
     'verdura triturada',
     'cebolla picada',
     'base de verdura',
+    ' picad',
+    ' trocead',
+    ' rallad',
+    ' en dados',
+    ' en juliana',
+    ' en rodajas',
+  ];
+  static const _kit = [
+    ' marinad',
+    ' adobad',
+    ' macerad',
+    ' en bolsa',
+    ' para hornear',
+    ' para la sarten',
   ];
   static const _meatSauce = [' bolonesa', ' albondiga'];
   static const _wrapped = [
@@ -234,9 +254,11 @@ class FreezerStock {
   ];
 
   /// Adivina el tipo por el nombre; null si no lo parece. El orden importa:
-  /// "salsa boloñesa" es proteína (lleva carne) y "sofrito" es troceado.
+  /// "cebolla picada" es picado, "pollo marinado" es semi-preparado y
+  /// "salsa boloñesa" es proteína (lleva carne).
   static String? guessRole(String name) {
     if (_hasAny(name, _chopped)) return 'chopped';
+    if (_hasAny(name, _kit)) return 'kit';
     if (_hasAny(name, _wrapped)) return 'wrapped';
     if (_hasAny(name, _meatSauce)) return 'protein';
     if (_hasAny(name, _sauce)) return 'sauce';
@@ -252,12 +274,45 @@ class FreezerStock {
   static String? roleOf(InventoryItem i) {
     if (i.category != 'Congelador' || i.quantity <= 0) return null;
     final set = i.freezerRole;
-    if (set != null && kFreezerRoles.contains(set)) return set;
+    if (set != null && (kFreezerRoles.contains(set) || set == 'dish')) {
+      return set;
+    }
     if (i.kind == 'dish') return 'dish';
     final guess = guessRole(i.name);
     if (i.kind == 'prep') return guess ?? 'base';
-    return guess == 'veg' ? 'veg' : null;
+    if (guess == 'veg' || guess == 'chopped' || guess == 'kit') return guess;
+    return null;
   }
+
+  /// Grupo visible para un rol interno.
+  static FreezerGroup groupForRole(String role) => switch (role) {
+    'dish' || 'wrapped' => FreezerGroup.ready,
+    'kit' => FreezerGroup.semi,
+    _ => FreezerGroup.ingredients,
+  };
+
+  /// Grupo visible de [i], o `null` si es un comprado sin clasificar.
+  static FreezerGroup? groupOf(InventoryItem i) {
+    final r = roleOf(i);
+    return r == null ? null : groupForRole(r);
+  }
+
+  /// Rol interno al guardar o mover un producto a [group].
+  static String defaultRoleForGroup(FreezerGroup group, {String name = ''}) =>
+      switch (group) {
+        FreezerGroup.ready => guessRole(name) == 'wrapped' ? 'wrapped' : 'dish',
+        FreezerGroup.semi => 'kit',
+        FreezerGroup.ingredients => switch (guessRole(name)) {
+          final g?
+              when g == 'chopped' ||
+                  g == 'base' ||
+                  g == 'protein' ||
+                  g == 'sauce' ||
+                  g == 'veg' =>
+            g,
+          _ => 'chopped',
+        },
+      };
 
   /// Raciones que da un producto del congelador.
   static int portionsOf(InventoryItem i) {

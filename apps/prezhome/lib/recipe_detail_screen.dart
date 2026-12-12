@@ -132,7 +132,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     ),
     child: Row(
       children: [
-        Icon(Icons.auto_awesome_rounded, color: AppColors.terracottaText),
+        Icon(Icons.bookmark_add_outlined, color: AppColors.terracottaText),
         const SizedBox(width: 10),
         Expanded(child: Text(context.l.bwTrialHint)),
         const SizedBox(width: 8),
@@ -367,13 +367,16 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               child: Text(context.l.rdPhoto, style: AppTextStyles.sheetTitle),
             ),
             ListTile(
-              leading: Icon(Icons.image_search, color: AppColors.woodDark),
+              leading: Icon(Icons.image_search, color: AppColors.inkMuted),
               title: Text(context.l.rdAutoPhoto),
               subtitle: Text(context.l.rdAutoPhotoHint),
               onTap: () => Navigator.of(ctx).pop('regenerate'),
             ),
             ListTile(
-              leading: Icon(Icons.auto_awesome, color: AppColors.woodDark),
+              leading: Icon(
+                Icons.add_a_photo_outlined,
+                color: AppColors.inkMuted,
+              ),
               title: Text(context.l.rdAiPhoto),
               subtitle: Text(context.l.rdAiPhotoHint),
               onTap: () => Navigator.of(ctx).pop('ai'),
@@ -381,7 +384,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
             ListTile(
               leading: Icon(
                 Icons.photo_library_outlined,
-                color: AppColors.woodDark,
+                color: AppColors.inkMuted,
               ),
               title: Text(context.l.rdGallery),
               onTap: () => Navigator.of(ctx).pop('gallery'),
@@ -390,7 +393,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               ListTile(
                 leading: Icon(
                   Icons.hide_image_outlined,
-                  color: AppColors.woodDark,
+                  color: AppColors.inkMuted,
                 ),
                 title: Text(context.l.rdRemovePhoto),
                 subtitle: Text(context.l.rdRemovePhotoHint),
@@ -1954,7 +1957,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                               Icon(
                                 Icons.timer_outlined,
                                 size: 15,
-                                color: AppColors.woodDark,
+                                color: AppColors.inkMuted,
                               ),
                               const SizedBox(width: 4),
                               Text(
@@ -1962,7 +1965,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.woodDark,
+                                  color: AppColors.inkMuted,
                                 ),
                               ),
                             ],
@@ -2410,7 +2413,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     '${grams.toStringAsFixed(0)} g · $kcal kcal',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: AppColors.woodDark,
+                      color: AppColors.inkMuted,
                     ),
                   ),
                 ],

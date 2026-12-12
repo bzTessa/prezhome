@@ -135,6 +135,9 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   // Los avisos en vivo llegan a ráfagas (p. ej. al poner fotos): se agrupan
   // en un solo refresco, y nunca se solapan dos refrescos.
   Timer? _realtimeDebounce;
+  Timer? _realtimeDownTimer;
+  DateTime? _pricesLoadedAt;
+  DateTime? _suggestionsLoadedAt;
 
   // Convergencia tras ráfagas de +/- (o toggles): el cambio se ve y se
   // persiste al instante; el reload/refresco de fondo se agrupa en una sola
@@ -368,50 +371,74 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     if (todo.isEmpty) return;
     _photosUpgraded = true;
     () async {
-      final homeId = await _homeId();
-      // Las listas hacen falta para saber de qué súper es cada una.
-      if (todo.any(
-        (i) => i.listId != null && !_lists.any((l) => l.id == i.listId),
-      )) {
-        await _loadListsAndCategories();
+      Timer? photoRefresh;
+      try {
+        final homeId = await _homeId();
+        // Las listas hacen falta para saber de qué súper es cada una.
+        if (todo.any(
+          (i) => i.listId != null && !_lists.any((l) => l.id == i.listId),
+        )) {
+          await _loadListsAndCategories();
+        }
+        final byStore = <String?, List<ShoppingListItem>>{};
+        for (final i in todo) {
+          (byStore[_storeForList(i.listId)] ??= []).add(i);
+        }
+        var n = 0;
+        for (final e in byStore.entries) {
+          n += await PlanShoppingService(_client).fillMissingPhotos(
+            homeId,
+            e.value,
+            supermarketKey: e.key,
+            preferStore: true,
+            onFound: () {
+              photoRefresh?.cancel();
+              photoRefresh = Timer(const Duration(milliseconds: 1500), () {
+                if (mounted) _refreshFromRemote();
+              });
+            },
+          );
+        }
+        // Los precios del catálogo recordados al buscar las fotos.
+        if (mounted && n > 0) {
+          await _loadPrices(force: true);
+          if (mounted) _reload();
+        }
+      } finally {
+        photoRefresh?.cancel();
       }
-      final byStore = <String?, List<ShoppingListItem>>{};
-      for (final i in todo) {
-        (byStore[_storeForList(i.listId)] ??= []).add(i);
-      }
-      var n = 0;
-      for (final e in byStore.entries) {
-        n += await PlanShoppingService(_client).fillMissingPhotos(
-          homeId,
-          e.value,
-          supermarketKey: e.key,
-          preferStore: true,
-          onFound: () {
-            if (mounted) _refreshFromRemote();
-          },
-        );
-      }
-      // Los precios del catálogo recordados al buscar las fotos.
-      if (mounted) await _loadPrices();
-      if (n > 0 && mounted) _reload();
     }().catchError((_) {});
   }
 
   /// Carga best-effort de los precios conocidos del hogar para estimar coste.
-  Future<void> _loadPrices() async {
-    try {
-      final homeId = await _homeId();
-      _prices = await PriceMemory(_client).loadAll(homeId);
-      _countModes = await CountPrefs(_client).load(homeId);
-    } catch (_) {
-      _prices = {};
+  Future<void> _loadPrices({bool force = false}) async {
+    final now = DateTime.now();
+    final stale =
+        force ||
+        _pricesLoadedAt == null ||
+        now.difference(_pricesLoadedAt!) > const Duration(minutes: 2);
+    if (stale) {
+      try {
+        final homeId = await _homeId();
+        _prices = await PriceMemory(_client).loadAll(homeId);
+        _countModes = await CountPrefs(_client).load(homeId);
+        _pricesLoadedAt = now;
+      } catch (_) {
+        if (_pricesLoadedAt == null) _prices = {};
+      }
     }
-    await _loadSuggestions();
+    await _loadSuggestions(force: force);
   }
 
   /// Datos de las sugerencias: fechas de compra de los tickets (6 meses),
   /// lo agotado en la despensa y las fotos guardadas. Best-effort.
-  Future<void> _loadSuggestions() async {
+  Future<void> _loadSuggestions({bool force = false}) async {
+    final now = DateTime.now();
+    final stale =
+        force ||
+        _suggestionsLoadedAt == null ||
+        now.difference(_suggestionsLoadedAt!) > const Duration(minutes: 5);
+    if (!stale) return;
     try {
       final homeId = await _homeId();
       final since = DateTime.now().subtract(const Duration(days: 180));
@@ -449,6 +476,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           if (!isStockPhoto(r['url']?.toString()))
             r['name_normalized'].toString(): r['url'].toString(),
       };
+      _suggestionsLoadedAt = now;
     } catch (_) {
       // Sin red o sin permisos: se queda lo que hubiera.
     }
@@ -644,6 +672,8 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     switch (status) {
       case RealtimeSubscribeStatus.subscribed:
         state = RealtimeChannelState.subscribed;
+        _realtimeDownTimer?.cancel();
+        _realtimeDownTimer = null;
         // Al (re)conectar el canal, la red responde: intentamos vaciar la cola
         // de cambios pendientes en segundo plano.
         _drainOnReconnect();
@@ -659,7 +689,12 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         break;
     }
     if (_noticeGate.registerStatus(state)) {
-      _showRealtimeDownNotice();
+      _realtimeDownTimer?.cancel();
+      // Margen breve: Android cierra sockets inactivos al pasar a segundo
+      // plano y el cliente los reabre solo al volver sin perder sincronía.
+      _realtimeDownTimer = Timer(const Duration(seconds: 4), () {
+        if (mounted) _showRealtimeDownNotice();
+      });
     }
   }
 
@@ -708,6 +743,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   void dispose() {
     if (_inStore) WakelockPlus.disable().catchError((_) {});
     _realtimeDebounce?.cancel();
+    _realtimeDownTimer?.cancel();
     _converge.cancel();
     final channel = _channel;
     if (channel != null) {
@@ -958,6 +994,8 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       ),
     );
     if (saved == true && mounted) {
+      await _loadPrices(force: true);
+      if (!mounted) return;
       await _reload();
       unawaited(_inventoryRepo.refreshFromRemote());
     }
@@ -2118,6 +2156,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                   inStore: _inStore,
                   onToggleStore: _toggleStore,
                   onCompare: _inStore ? null : () => _compareStores(porComprar),
+                  onScanTicket: _inStore ? null : _openScanTicket,
                 ),
               ),
               const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.md)),
@@ -2162,7 +2201,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                       ScrollViewKeyboardDismissBehavior.onDrag,
                   slivers: [
                     SliverPadding(
-                      padding: EdgeInsets.fromLTRB(16, 16, 16, 124),
+                      padding: EdgeInsets.fromLTRB(16, 8, 16, 124),
                       sliver: SliverMainAxisGroup(slivers: slivers),
                     ),
                   ],
@@ -2811,10 +2850,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     required bool visible,
   }) {
     final reduce = AppMotion.reduceMotionOf(context);
-    final sec = SectionColors.of(AppSection.compra);
     final total = _estimate(comprados)?.total;
-    final onDark = AppColors.dark ? AppColors.ink : AppColors.card;
-    final bg = AppColors.dark ? AppColors.card : AppColors.ink;
     return IgnorePointer(
       ignoring: !visible,
       child: AnimatedSlide(
@@ -2833,11 +2869,9 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           child: Container(
             padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
             decoration: BoxDecoration(
-              color: bg,
+              color: AppColors.card,
               borderRadius: BorderRadius.circular(24),
-              border: AppColors.dark
-                  ? Border.all(color: AppColors.cardEdge)
-                  : null,
+              border: Border.all(color: AppColors.cardEdge),
               boxShadow: AppElevation.level2,
             ),
             child: Row(
@@ -2855,7 +2889,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                         height: 44,
                         child: Icon(
                           Icons.document_scanner_outlined,
-                          color: onDark,
+                          color: AppColors.ink,
                           size: 21,
                         ),
                       ),
@@ -2873,7 +2907,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: onDark,
+                          color: AppColors.ink,
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
                         ),
@@ -2885,7 +2919,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                           softWrap: false,
                           overflow: TextOverflow.fade,
                           style: TextStyle(
-                            color: onDark.withValues(alpha: 0.72),
+                            color: AppColors.inkMuted,
                             fontSize: 12.5,
                             fontFeatures: const [FontFeature.tabularFigures()],
                           ),
@@ -2899,8 +2933,10 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                       ? null
                       : () => _finishShopping(comprados),
                   style: FilledButton.styleFrom(
-                    backgroundColor: sec.navFill,
-                    foregroundColor: sec.onNavFill,
+                    backgroundColor: SectionColors.of(AppSection.compra).color,
+                    foregroundColor: SectionColors.of(
+                      AppSection.compra,
+                    ).onColor,
                     minimumSize: const Size(0, 46),
                     padding: const EdgeInsets.symmetric(horizontal: 14),
                     shape: RoundedRectangleBorder(
@@ -3103,6 +3139,8 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     }
 
     if (rows.isEmpty) return const [];
+    final packOf = _packsIn(pendientes);
+    final boxesOf = _boxesIn(pendientes);
     // Cada fila lleva la clave de su producto y la lista la busca por clave:
     // si cambia algo arriba, las de debajo conservan su widget y su foto en
     // vez de reconstruirse (eso eran los cortes al marcar).
@@ -3114,7 +3152,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         delegate: SliverChildBuilderDelegate(
           (context, index) => KeyedSubtree(
             key: rows[index].key,
-            child: _buildShopRow(rows[index]),
+            child: _buildShopRow(rows[index], packOf: packOf, boxesOf: boxesOf),
           ),
           childCount: rows.length,
           findChildIndexCallback: (key) => indexByKey[key],
@@ -3123,7 +3161,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     ];
   }
 
-  Widget _buildShopRow(_ShopRow row) {
+  Widget _buildShopRow(
+    _ShopRow row, {
+    required PackMeasure? Function(String) packOf,
+    required int? Function(String) boxesOf,
+  }) {
     switch (row) {
       case _ShopHeaderRow():
         if (row.isCart && !row.expanded) {
@@ -3166,6 +3208,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           onToggle: row.onToggle,
         );
       case _ShopItemRow():
+        final rounded = row.isFirst || row.isLast;
         final r = row.isFirst && row.isLast
             ? BorderRadius.circular(AppRadius.lg)
             : row.isFirst
@@ -3179,11 +3222,23 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             ? const BorderRadius.vertical(
                 top: Radius.circular(AppRadius.lg - 1),
               )
-            : row.isLast
-            ? const BorderRadius.vertical(
-                bottom: Radius.circular(AppRadius.lg - 1),
-              )
-            : BorderRadius.zero;
+            : BorderRadius.vertical(bottom: Radius.circular(AppRadius.lg - 1));
+        final content = Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (!row.isFirst)
+              ColoredBox(
+                color: AppColors.card,
+                child: Divider(
+                  height: 1,
+                  indent: 56,
+                  endIndent: 16,
+                  color: AppColors.line,
+                ),
+              ),
+            _buildRow(row.item, packOf: packOf, boxesOf: boxesOf),
+          ],
+        );
         return Padding(
           padding: EdgeInsets.only(bottom: row.isLast ? AppSpacing.lg : 0),
           child: DecoratedBox(
@@ -3198,25 +3253,9 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                 1,
                 row.isLast ? 1 : 0,
               ),
-              child: ClipRRect(
-                borderRadius: innerR,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (!row.isFirst)
-                      ColoredBox(
-                        color: AppColors.card,
-                        child: Divider(
-                          height: 1,
-                          indent: 56,
-                          endIndent: 16,
-                          color: AppColors.line,
-                        ),
-                      ),
-                    _buildRow(row.item),
-                  ],
-                ),
-              ),
+              child: rounded
+                  ? ClipRRect(borderRadius: innerR, child: content)
+                  : content,
             ),
           ),
         );
@@ -3232,7 +3271,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             item.unit,
             packSize: item.packSize,
           ),
-          price: _linePrice(item),
+          price: _linePrice(item, packOf: packOf, boxesOf: boxesOf),
           photo: row.hasPhoto
               ? _photo(item, width: compact ? 64 : double.infinity)
               : null,
@@ -3626,13 +3665,17 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   }
 
   /// Precio estimado de la línea (tickets o aproximado), si se conoce.
-  String? _linePrice(ShoppingListItem item) {
+  String? _linePrice(
+    ShoppingListItem item, {
+    PackMeasure? Function(String)? packOf,
+    int? Function(String)? boxesOf,
+  }) {
     if (!_view.showPrices) return null;
     final est = PriceMemory.estimateCost(
       [(name: item.name, quantity: item.boughtQuantity, unit: item.unit)],
       _prices,
-      packOf: _packsIn([item]),
-      boxesOf: _boxesIn([item]),
+      packOf: packOf ?? _packsIn([item]),
+      boxesOf: boxesOf ?? _boxesIn([item]),
     );
     return est.priced == 0 ? null : '≈ ${money(est.total)}';
   }
@@ -3653,7 +3696,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     radius: 10,
   );
 
-  Widget _buildRow(ShoppingListItem item) {
+  Widget _buildRow(
+    ShoppingListItem item, {
+    PackMeasure? Function(String)? packOf,
+    int? Function(String)? boxesOf,
+  }) {
     final done = item.checked;
     final photo = _photo(item);
     // Con envases, se dice para cuánto hacen falta si no es justo ("para
@@ -3663,7 +3710,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         : null;
     final subtitle = [
       // Sin cortes dentro del precio: "≈ 0,25 €" no se parte en dos líneas.
-      ?_linePrice(item)?.replaceAll(' ', '\u00A0'),
+      ?_linePrice(
+        item,
+        packOf: packOf,
+        boxesOf: boxesOf,
+      )?.replaceAll(' ', '\u00A0'),
       ?need,
       if (item.source == 'auto') context.l.shopFromPlan,
     ].join(' · ');

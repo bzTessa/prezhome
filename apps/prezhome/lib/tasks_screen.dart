@@ -52,10 +52,10 @@ class TasksScreen extends StatefulWidget {
   final bool tasksEnabled;
 
   @override
-  State<TasksScreen> createState() => _TasksScreenState();
+  State<TasksScreen> createState() => TasksScreenState();
 }
 
-class _TasksScreenState extends State<TasksScreen> {
+class TasksScreenState extends State<TasksScreen> {
   final SupabaseClient _client = Supabase.instance.client;
   late Future<_TasksData> _future;
 
@@ -79,6 +79,7 @@ class _TasksScreenState extends State<TasksScreen> {
   // cerrar en dispose, nunca dejar canales colgando.
   RealtimeChannel? _channel;
   Timer? _realtimeDebounce;
+  Timer? _realtimeDownTimer;
 
   // Último estado cargado: la pantalla de una habitación lo escucha para
   // estar al día y usa las mismas acciones que la lista.
@@ -274,6 +275,8 @@ class _TasksScreenState extends State<TasksScreen> {
     switch (status) {
       case RealtimeSubscribeStatus.subscribed:
         state = RealtimeChannelState.subscribed;
+        _realtimeDownTimer?.cancel();
+        _realtimeDownTimer = null;
         break;
       case RealtimeSubscribeStatus.channelError:
         state = RealtimeChannelState.error;
@@ -286,7 +289,10 @@ class _TasksScreenState extends State<TasksScreen> {
         break;
     }
     if (_noticeGate.registerStatus(state)) {
-      _showRealtimeDownNotice();
+      _realtimeDownTimer?.cancel();
+      _realtimeDownTimer = Timer(const Duration(seconds: 4), () {
+        if (mounted) _showRealtimeDownNotice();
+      });
     }
   }
 
@@ -315,6 +321,7 @@ class _TasksScreenState extends State<TasksScreen> {
   void dispose() {
     _tasksVN.dispose();
     _realtimeDebounce?.cancel();
+    _realtimeDownTimer?.cancel();
     final channel = _channel;
     if (channel != null) {
       _client.removeChannel(channel);
@@ -361,6 +368,9 @@ class _TasksScreenState extends State<TasksScreen> {
       );
     }
   }
+
+  /// Recarga tareas y secciones de la casa (p. ej. tras crear desde el "+").
+  void refresh() => _reload();
 
   void _reload() {
     final future = _load();
@@ -2587,29 +2597,46 @@ class _MaintenanceSection extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
-          // Rejilla de 4 por fila, sin deslizar.
-          LayoutBuilder(
-            builder: (context, c) {
-              final w = (c.maxWidth - AppSpacing.sm * 3) / 4;
-              return Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
+          // Rejilla de 3 por fila con altura uniforme: evita cortes de título y
+          // doble pasada de layout.
+          Builder(
+            builder: (context) {
+              final tileHeight =
+                  80 + 34 * MediaQuery.textScalerOf(context).scale(1.0);
+              return Column(
                 children: [
-                  for (final p in suggestions)
-                    SizedBox(
-                      width: w,
-                      child: _PresetTile(
-                        title: context.l.maintPreset(p.key),
-                        selected: false,
-                        icon: p.icon,
-                        image: maintenanceImage(p.key),
-                        kind: TaskKind.mantenimiento,
-                        onTap: () {
-                          HapticFeedback.selectionClick();
-                          onAdd(p);
-                        },
-                      ),
+                  for (var i = 0; i < suggestions.length; i += 3) ...[
+                    if (i > 0) const SizedBox(height: AppSpacing.sm),
+                    Row(
+                      children: [
+                        for (var col = 0; col < 3; col++) ...[
+                          if (col > 0) const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: i + col < suggestions.length
+                                ? SizedBox(
+                                    height: tileHeight,
+                                    child: _PresetTile(
+                                      title: context.l.maintPreset(
+                                        suggestions[i + col].key,
+                                      ),
+                                      selected: false,
+                                      icon: suggestions[i + col].icon,
+                                      image: maintenanceImage(
+                                        suggestions[i + col].key,
+                                      ),
+                                      kind: TaskKind.mantenimiento,
+                                      onTap: () {
+                                        HapticFeedback.selectionClick();
+                                        onAdd(suggestions[i + col]);
+                                      },
+                                    ),
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
+                      ],
                     ),
+                  ],
                 ],
               );
             },

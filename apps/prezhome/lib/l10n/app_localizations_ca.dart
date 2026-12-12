@@ -1784,11 +1784,11 @@ class AppLocalizationsCa extends AppLocalizations {
   String get rdGallery => 'Tria de la galeria';
 
   @override
-  String get rdAiPhoto => 'Genera la foto amb IA';
+  String get rdAiPhoto => 'Crear foto del plat';
 
   @override
   String get rdAiPhotoHint =>
-      'Crea una foto del plat. Gasta 1 foto d\'IA del mes';
+      'Crea una foto nova del plat. Gasta 1 foto del mes';
 
   @override
   String get rdAiPhotoWorking => 'Creant la foto del plat…';
@@ -5111,7 +5111,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get captureToShopping => 'Compra';
 
   @override
-  String get captureToPantry => 'Rebost';
+  String get captureToPantry => 'A casa';
 
   @override
   String get captureToTask => 'Tasca';
@@ -7517,14 +7517,14 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get bwMenu => 'Setmana equilibrada amb IA';
+  String get bwMenu => 'Setmana equilibrada a mida';
 
   @override
   String get bwTitle => 'Setmana equilibrada';
 
   @override
   String get bwExplain =>
-      'Et preparo aquesta setmana amb receptes noves, pensades per a qui viu a casa: edat, objectiu, calories, al·lèrgies i el que no us agrada. Llegums, peix i ou repartits i verdura cada dia.\n\nSubstitueix els àpats d\'aquesta setmana (els que es repeteixen es queden) i refà la compra. Gasta 1 ús d\'IA del mes.';
+      'Et preparo aquesta setmana amb receptes noves, pensades per a qui viu a casa: edat, objectiu, calories, al·lèrgies i el que no us agrada. Llegums, peix i ou repartits i verdura cada dia.\n\nSubstitueix els àpats d\'aquesta setmana (els que es repeteixen es queden) i refà la compra. Gasta 1 setmana a mida del mes.';
 
   @override
   String get bwGo => 'Prepara-la';
@@ -9365,7 +9365,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get frzEmptyMsg =>
-      'Prepara bosses per a la paella i peces per muntar carmanyoles en una estona. Aquí veuràs què treure cada dia.';
+      'Guarda els plats preparats, marinats a punt per cuinar i ingredients picats com ceba o sofregit per tenir-ho tot a mà.';
 
   @override
   String get frzSessionTitle => 'Sessió de preparar';
@@ -9475,7 +9475,7 @@ class AppLocalizationsCa extends AppLocalizations {
       locale: localeName,
       other: '$count racions llestes',
       one: '1 ració llesta',
-      zero: 'Prepara bosses i peces per a la setmana',
+      zero: 'Plats, marinats i ingredients',
     );
     return '$_temp0';
   }
@@ -9637,7 +9637,13 @@ class AppLocalizationsCa extends AppLocalizations {
       other: '$bags bosses',
       one: '1 bossa',
     );
-    return '$_temp0 de $per racions · cru, es cuina un altre dia';
+    String _temp1 = intl.Intl.pluralLogic(
+      per,
+      locale: localeName,
+      other: '$per racions per bossa',
+      one: '1 ració per bossa',
+    );
+    return '$_temp0 · $_temp1 · es cuina un altre dia';
   }
 
   @override
@@ -9728,6 +9734,96 @@ class AppLocalizationsCa extends AppLocalizations {
       locale: localeName,
       other: '$count unitats',
       one: '1 unitat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get frzGroupReady => 'Plats preparats';
+
+  @override
+  String get frzGroupReadyHint => 'Escalfar i menjar';
+
+  @override
+  String get frzGroupSemi => 'A punt per cuinar';
+
+  @override
+  String get frzGroupSemiHint => 'Marinats i bosses en cru';
+
+  @override
+  String get frzGroupIng => 'Ingredients i bases';
+
+  @override
+  String get frzGroupIngHint => 'Ceba picada, sofregit, salses i bases';
+
+  @override
+  String get frzFilterAll => 'Tot';
+
+  @override
+  String get frzOthersTitle => 'Altres al congelador';
+
+  @override
+  String get frzOthersHint => 'D’A casa · toca per ordenar';
+
+  @override
+  String get frzAdd => 'Afegir';
+
+  @override
+  String get frzAddTitle => 'Afegir al congelador';
+
+  @override
+  String get frzAddNameHint => 'Ex. Llenties, pollastre marinat, ceba picada…';
+
+  @override
+  String get frzAddSave => 'Desa al congelador';
+
+  @override
+  String get frzAddSaved => 'Desat a El meu congelador';
+
+  @override
+  String get frzActionUse => 'Fer-ne servir 1';
+
+  @override
+  String get frzActionUsed => 'Descomptat del congelador';
+
+  @override
+  String get frzActionAddOne => 'Afegir-ne 1 més';
+
+  @override
+  String get frzActionMove => 'Tipus al congelador';
+
+  @override
+  String get frzActionDelete => 'Treure del congelador';
+
+  @override
+  String get frzIdeasTitle => 'Idees per preparar';
+
+  @override
+  String get frzPickMore => 'Afegir una altra idea';
+
+  @override
+  String get frzPickerTitle => 'Tria què vols preparar';
+
+  @override
+  String get frzPreviewIngredients => 'Ingredients';
+
+  @override
+  String get frzPreviewSteps => 'Com preparar-ho';
+
+  @override
+  String get frzPreviewRecipeNote =>
+      'En desar-ho al congelador s’afegirà també a les teves receptes.';
+
+  @override
+  String get frzShoppingSheetTitle => 'Ingredients que et falten';
+
+  @override
+  String frzShoppingConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Afegir $count a la compra',
+      one: 'Afegir 1 a la compra',
     );
     return '$_temp0';
   }
@@ -10369,6 +10465,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String shopCartCount(int count) {
     return '$count al carro';
   }
+
+  @override
+  String get shopCompareShort => 'Comparar';
 
   @override
   String get tskStartTypical => 'Comença amb les de sempre';

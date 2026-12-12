@@ -10,11 +10,13 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'utils/money.dart';
 
 import 'models/shopping_list_item.dart';
+import 'models/supermarket.dart';
 import 'services/count_prefs.dart';
 import 'services/home_country.dart';
 import 'services/offline_provider.dart';
 import 'services/price_memory.dart';
 import 'services/product_photo_resolver.dart';
+import 'services/product_search_service.dart';
 import 'services/shopping_checkout.dart';
 import 'theme/app_theme.dart';
 import 'widgets/animations/celebrate.dart';
@@ -177,14 +179,17 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
     for (final it in _items) {
       final name = it.name.text.trim();
       if (name.isEmpty) continue;
+      final qty = _num(it.quantity.text);
+      final total = _num(it.totalPrice.text);
       rows.add({
         'ticket_id': ticketId,
         'home_id': homeId,
         'raw_name': it.rawName,
         'name': name,
         'category': it.category.label,
-        'quantity': _num(it.quantity.text),
-        'total_price': _num(it.totalPrice.text),
+        'quantity': qty,
+        if (qty > 0 && total > 0) 'unit_price': total / qty,
+        'total_price': total,
         'pack_size': _packOf(it),
         'position': pos++,
       });
@@ -267,15 +272,44 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
     if (rawItems is List) {
       for (final raw in rawItems) {
         final m = raw is Map ? raw : {};
+        final rawName = s(m['raw_name']);
+        final name = s(m['name']);
+        final category = s(m['category']);
+        final qtyStr = s(m['quantity']);
+        final totalStr = s(m['total_price']);
+        var pack =
+            ticketPackLabel(s(m['pack_size'])) ??
+            guessTicketPack(rawName, name) ??
+            '';
+        var fromUnitPrice = false;
+        final qtyVal = _num(qtyStr);
+        final unitVal = _num(m['unit_price'] == null ? '' : s(m['unit_price']));
+        final totalVal = _num(totalStr);
+        if (pack.isEmpty && qtyVal > 0 && qtyVal != qtyVal.roundToDouble()) {
+          pack = ticketPackLabel('${(qtyVal * 1000).round()} g') ?? '';
+          fromUnitPrice = pack.isNotEmpty;
+        } else if (pack.isEmpty &&
+            isSoldByWeight(name, category) &&
+            (qtyVal == 0 || qtyVal == 1) &&
+            unitVal > 0 &&
+            totalVal > 0 &&
+            (unitVal - totalVal).abs() > 0.05) {
+          final kg = totalVal / unitVal;
+          if (kg >= 0.04 && kg <= 15.0) {
+            pack = ticketPackLabel('${(kg * 1000).round()} g') ?? '';
+            fromUnitPrice = pack.isNotEmpty;
+          }
+        }
         items.add(
           _ItemRow(
-            rawName: s(m['raw_name']),
-            name: s(m['name']),
-            category: s(m['category']),
-            quantity: s(m['quantity']),
-            totalPrice: s(m['total_price']),
+            rawName: rawName,
+            name: name,
+            category: category,
+            quantity: qtyStr,
+            totalPrice: totalStr,
             unitsPerPack: ticketUnitsPerPack(m['units_per_pack']),
-            pack: guessTicketPack(s(m['raw_name']), s(m['name'])) ?? '',
+            pack: pack,
+            packFromUnitPrice: fromUnitPrice,
           ),
         );
       }
@@ -294,36 +328,100 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
     });
     _reconcileFuture = _reconcileLoadedItems();
     unawaited(_reconcileFuture);
-    unawaited(_fillRememberedPacks());
+    unawaited(_enrichTicketPacks());
   }
 
-  /// Tamaño puesto a mano otra vez para el mismo texto del ticket: la
-  /// ensaladilla de 500 g se reconoce sola la próxima vez.
-  Future<void> _fillRememberedPacks() async {
+  /// Rellena tamaños desde `product_aliases` y deduce peso/tamaño desde el
+  /// `€/kg` o `€/L` del catálogo de la tienda cuando el ticket no lo indica.
+  Future<void> _enrichTicketPacks() async {
     try {
       final raws = {
         for (final it in _items)
-          if (it.rawName.trim().isNotEmpty) it.rawName.trim(),
+          if (it.rawName.trim().isNotEmpty &&
+              it.pack.text.trim().isEmpty &&
+              !isSoldByWeight(it.name.text, it.category.label))
+            it.rawName.trim(),
       };
-      if (raws.isEmpty) return;
-      final rows = await _client
-          .from('product_aliases')
-          .select('raw_name, pack_size')
-          .inFilter('raw_name', raws.toList())
-          .not('pack_size', 'is', null);
-      final byRaw = {
-        for (final r in rows as List) '${r['raw_name']}': '${r['pack_size']}',
-      };
-      if (byRaw.isEmpty || !mounted) return;
-      setState(() {
-        for (final it in _items) {
-          final size = byRaw[it.rawName.trim()];
-          if (size != null) it.pack.text = size;
+      if (raws.isNotEmpty) {
+        final rows = await _client
+            .from('product_aliases')
+            .select('raw_name, pack_size')
+            .inFilter('raw_name', raws.toList())
+            .not('pack_size', 'is', null);
+        final byRaw = {
+          for (final r in rows as List) '${r['raw_name']}': '${r['pack_size']}',
+        };
+        if (byRaw.isNotEmpty && mounted) {
+          setState(() {
+            for (final it in _items) {
+              if (it.pack.text.trim().isNotEmpty) continue;
+              if (isSoldByWeight(it.name.text, it.category.label)) continue;
+              final size = byRaw[it.rawName.trim()];
+              if (size != null) it.pack.text = size;
+            }
+          });
         }
-      });
+      }
     } catch (_) {
-      // Sin memoria sigue con lo que diga el ticket.
+      // Sin memoria sigue con lo que diga el ticket o el catálogo.
     }
+
+    final store = Supermarket.fromMerchant(_merchantController.text);
+    final catalogStore = catalogKeyFor(store?.key);
+    if (catalogStore == null || !mounted) return;
+
+    final pending = <_ItemRow>[
+      for (final it in _items)
+        if (it.pack.text.trim().isEmpty &&
+            it.name.text.trim().isNotEmpty &&
+            _num(it.totalPrice.text) > 0 &&
+            (_num(it.quantity.text) <= 0 ||
+                _num(it.quantity.text) ==
+                    _num(it.quantity.text).roundToDouble()))
+          it,
+    ];
+    if (pending.isEmpty) return;
+
+    final found = <(_ItemRow, CatalogTicketPack)>[];
+    for (var i = 0; i < pending.length; i += 5) {
+      final batch = pending.skip(i).take(5);
+      final batchRes = await Future.wait([
+        for (final it in batch)
+          () async {
+            try {
+              final name = it.name.text.trim();
+              final qtyRaw = _num(it.quantity.text);
+              final qty = qtyRaw > 0 ? qtyRaw : 1.0;
+              final total = _num(it.totalPrice.text);
+              final products = await searchCatalog(
+                name,
+                catalogStore,
+              ).timeout(const Duration(seconds: 6));
+              final match = inferTicketPackFromCatalog(
+                name: name,
+                quantity: qty,
+                totalPrice: total,
+                catalog: products,
+                variableWeight: isSoldByWeight(name, it.category.label),
+              );
+              if (match != null) return (it, match);
+            } catch (_) {}
+            return null;
+          }(),
+      ]);
+      for (final entry in batchRes) {
+        if (entry != null) found.add(entry);
+      }
+    }
+    if (found.isEmpty || !mounted) return;
+    setState(() {
+      for (final (it, match) in found) {
+        if (it.pack.text.trim().isNotEmpty) continue;
+        it.pack.text = match.packLabel;
+        it.packFromUnitPrice = match.fromUnitPrice;
+        it.catalogStoreLabel = store?.label;
+      }
+    });
   }
 
   /// Tamaño normalizado de la línea ("500 g") o null si está vacío o no se
@@ -442,9 +540,13 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
         final raw = it.rawName.trim();
         final name = it.name.text.trim();
         final pack = _packOf(it);
-        // El tamaño se recuerda aunque el nombre ya fuera bueno, salvo si
-        // el propio ticket lo dice (ya saldrá solo).
-        final learnPack = pack != null && pack != guessTicketPack(raw, name);
+        // El tamaño se recuerda para formatos fijos, nunca para peso variable
+        // deducido por kg (cada bandeja pesa distinto).
+        final learnPack =
+            pack != null &&
+            !it.packFromUnitPrice &&
+            !isSoldByWeight(name, it.category.label) &&
+            pack != guessTicketPack(raw, name);
         if (raw.isNotEmpty && name.isNotEmpty && (raw != name || learnPack)) {
           aliasByRaw[raw] = {
             'home_id': homeId,
@@ -1035,6 +1137,18 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
   ];
 
   Widget _itemCard(int index, _ItemRow it) {
+    final cmp = comparableTicketPrice(
+      quantity: _num(it.quantity.text),
+      totalPrice: _num(it.totalPrice.text),
+      packSize: it.pack.text,
+      name: it.name.text,
+      rawName: it.rawName,
+    );
+    final unitHelper = cmp != null && cmp.unit != null
+        ? (it.catalogStoreLabel != null
+              ? '${money(cmp.price)}/${cmp.unit} · ${it.catalogStoreLabel}'
+              : '${money(cmp.price)}/${cmp.unit}')
+        : null;
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
@@ -1073,9 +1187,14 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
           const SizedBox(height: 8),
           TextField(
             controller: it.pack,
-            decoration: _dec(
-              context.l.stkPackSize,
-            ).copyWith(hintText: context.l.stkPackSizeHint),
+            onChanged: (_) => setState(() {
+              it.catalogStoreLabel = null;
+              it.packFromUnitPrice = false;
+            }),
+            decoration: _dec(context.l.stkPackSize).copyWith(
+              hintText: context.l.stkPackSizeHint,
+              helperText: unitHelper,
+            ),
           ),
           const SizedBox(height: 8),
           Row(
@@ -1103,6 +1222,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                 width: 70,
                 child: TextField(
                   controller: it.quantity,
+                  onChanged: (_) => setState(() {}),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
@@ -1114,6 +1234,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                 width: 90,
                 child: TextField(
                   controller: it.totalPrice,
+                  onChanged: (_) => setState(() {}),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
@@ -1219,6 +1340,12 @@ class _ItemRow {
   /// producto parecen una subida de precio.
   final TextEditingController pack;
 
+  /// `true` cuando el peso se dedujo a partir del `€/kg` (no se memoriza en aliases).
+  bool packFromUnitPrice;
+
+  /// Nombre del súper cuyo catálogo sirvió para estimar el peso/tamaño.
+  String? catalogStoreLabel;
+
   _ItemRow({
     this.rawName = '',
     this.unitsPerPack = 1,
@@ -1227,6 +1354,7 @@ class _ItemRow {
     String quantity = '1',
     String totalPrice = '',
     String pack = '',
+    this.packFromUnitPrice = false,
   }) : name = TextEditingController(text: name),
        pack = TextEditingController(text: pack),
        category = guessTicketCategory(category, name, rawName),
