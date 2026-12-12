@@ -345,6 +345,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       }
       _upgradePhotosOnce(items);
       _fillPacks();
+      unawaited(_refreshStoreCosts(items));
     } catch (_) {
       // Sin conexión: nos quedamos con lo que ya pintamos desde la caché.
     } finally {
@@ -408,6 +409,48 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         photoRefresh?.cancel();
       }
     }().catchError((_) {});
+  }
+
+  /// Coste en caja de cada línea pendiente en el súper de su lista, calculado
+  /// igual que "Comparar súpers" (mismo producto, envases enteros según el
+  /// formato: €/kg, €/L o €/ud). Clave: [storeCostKey].
+  Map<String, double> _storeCosts = {};
+
+  /// Líneas ya preguntadas al catálogo (con o sin precio): marcar o desmarcar
+  /// no vuelve a pedir nada; solo lo nuevo o lo que cambia de cantidad.
+  final Set<String> _storeCostsAsked = {};
+
+  Future<void> _refreshStoreCosts(List<ShoppingListItem> items) async {
+    final byStore = <String, List<BasketItem>>{};
+    for (final i in items) {
+      if (i.checked) continue;
+      final store = _storeForList(i.listId);
+      if (store == null || catalogKeyFor(store) == null) continue;
+      final item = (name: i.name, quantity: i.quantity, unit: i.unit);
+      if (!_storeCostsAsked.add(storeCostKey(store, item))) continue;
+      (byStore[store] ??= []).add(item);
+    }
+    if (byStore.isEmpty) return;
+    final out = <String, double>{};
+    final service = StoreComparisonService(_client);
+    for (final e in byStore.entries) {
+      final list = e.value.take(StoreComparisonService.maxItems).toList();
+      try {
+        final res = await service.compare(
+          list,
+          [catalogKeyFor(e.key)!],
+          allowedHomeStores: {e.key},
+        );
+        out.addAll(storeLineCosts(e.key, list, res));
+      } catch (_) {
+        // Sin red: se puede volver a intentar en la próxima carga.
+        for (final b in list) {
+          _storeCostsAsked.remove(storeCostKey(e.key, b));
+        }
+      }
+    }
+    if (!mounted || out.isEmpty) return;
+    setState(() => _storeCosts = {..._storeCosts, ...out});
   }
 
   /// Carga best-effort de los precios conocidos del hogar para estimar coste.
@@ -2830,16 +2873,45 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   /// conocemos ningún precio.
   CostEstimate? _estimate(List<ShoppingListItem> pendientes) {
     if (pendientes.isEmpty) return null;
+    // Lo que el súper de la lista tiene, a precio de caja como el comparador.
+    var fromStore = 0.0;
+    var storePriced = 0;
+    final rest = <ShoppingListItem>[];
+    for (final i in pendientes) {
+      final c = _storeCostOf(i);
+      if (c != null) {
+        fromStore += c;
+        storePriced++;
+      } else {
+        rest.add(i);
+      }
+    }
     final est = PriceMemory.estimateCost(
       [
-        for (final i in pendientes)
+        for (final i in rest)
           (name: i.name, quantity: i.boughtQuantity, unit: i.unit),
       ],
       _prices,
-      packOf: _packsIn(pendientes),
-      boxesOf: _boxesIn(pendientes),
+      packOf: _packsIn(rest),
+      boxesOf: _boxesIn(rest),
     );
-    return est.priced == 0 ? null : est;
+    final priced = est.priced + storePriced;
+    if (priced == 0) return null;
+    return CostEstimate(
+      total: est.total + fromStore,
+      priced: priced,
+      totalItems: pendientes.length,
+    );
+  }
+
+  double? _storeCostOf(ShoppingListItem i) {
+    final store = _storeForList(i.listId);
+    if (store == null) return null;
+    return _storeCosts[storeCostKey(store, (
+      name: i.name,
+      quantity: i.quantity,
+      unit: i.unit,
+    ))];
   }
 
   /// Carro de abajo: cuánto llevas y "Guardar en casa". Aparece con lo
@@ -3671,6 +3743,8 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     int? Function(String)? boxesOf,
   }) {
     if (!_view.showPrices) return null;
+    final fromStore = item.checked ? null : _storeCostOf(item);
+    if (fromStore != null) return '≈ ${money(fromStore)}';
     final est = PriceMemory.estimateCost(
       [(name: item.name, quantity: item.boughtQuantity, unit: item.unit)],
       _prices,
