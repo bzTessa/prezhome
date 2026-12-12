@@ -2628,5 +2628,8 @@
   "kidSchoolOn": "School is on",
   "kidHolidaysTap": "Tap if they are on holiday",
   "shopCartCount": "{count} in the cart",
-  "tskStartTypical": "Start with the usual ones"
+  "tskStartTypical": "Start with the usual ones",
+  "savedSharesTitle": "Recipes you saved",
+  "savedSharesHint": "You saved these from Share without leaving the app. Import them whenever you like.",
+  "savedSharesLater": "Later"
 }

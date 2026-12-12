@@ -10405,4 +10405,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tskStartTypical => 'Commencer avec les habituelles';
+
+  @override
+  String get savedSharesTitle => 'Recettes enregistrées';
+
+  @override
+  String get savedSharesHint =>
+      'Tu les as enregistrées depuis Partager sans quitter l\'app. Importe-les quand tu veux.';
+
+  @override
+  String get savedSharesLater => 'Plus tard';
 }

@@ -6681,5 +6681,8 @@
       }
     }
   },
-  "tskStartTypical": "Empezar con las de siempre"
+  "tskStartTypical": "Empezar con las de siempre",
+  "savedSharesTitle": "Recetas que guardaste",
+  "savedSharesHint": "Las guardaste desde Compartir sin salir de la app. Impórtalas cuando quieras.",
+  "savedSharesLater": "Luego"
 }

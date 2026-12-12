@@ -59,6 +59,23 @@
                 <data android:scheme="com.prezhome.app" android:host="login-callback"/>
             </intent-filter>
         </activity>
+        <!-- "Compartir → Guardar en PrezHome": guarda el enlace sin salir de
+             TikTok/Instagram/YouTube; se importa al abrir la app. -->
+        <activity
+            android:name=".SaveShareActivity"
+            android:exported="true"
+            android:label="@string/share_save_label"
+            android:icon="@mipmap/ic_launcher"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+        </activity>
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
             <intent-filter>

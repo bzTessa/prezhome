@@ -2500,5 +2500,8 @@
   "kidSchoolOn": "C'è scuola",
   "kidHolidaysTap": "Tocca se è in vacanza",
   "shopCartCount": "{count} nel carrello",
-  "tskStartTypical": "Inizia con quelle di sempre"
+  "tskStartTypical": "Inizia con quelle di sempre",
+  "savedSharesTitle": "Ricette che hai salvato",
+  "savedSharesHint": "Le hai salvate da Condividi senza uscire dall'app. Importale quando vuoi.",
+  "savedSharesLater": "Più tardi"
 }

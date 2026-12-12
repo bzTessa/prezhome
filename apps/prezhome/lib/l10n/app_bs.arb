@@ -2500,5 +2500,8 @@
   "kidSchoolOn": "Ima škole",
   "kidHolidaysTap": "Dodirni ako je na raspustu",
   "shopCartCount": "{count} u korpi",
-  "tskStartTypical": "Počni s uobičajenim"
+  "tskStartTypical": "Počni s uobičajenim",
+  "savedSharesTitle": "Sačuvani recepti",
+  "savedSharesHint": "Sačuvani su preko Dijeli bez napuštanja aplikacije. Uvezi ih kad želiš.",
+  "savedSharesLater": "Kasnije"
 }

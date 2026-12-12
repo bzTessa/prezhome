@@ -10304,4 +10304,14 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get tskStartTypical => 'Počni s uobičajenim';
+
+  @override
+  String get savedSharesTitle => 'Sačuvani recepti';
+
+  @override
+  String get savedSharesHint =>
+      'Sačuvani su preko Dijeli bez napuštanja aplikacije. Uvezi ih kad želiš.';
+
+  @override
+  String get savedSharesLater => 'Kasnije';
 }

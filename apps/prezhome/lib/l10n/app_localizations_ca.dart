@@ -10372,4 +10372,14 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get tskStartTypical => 'Comença amb les de sempre';
+
+  @override
+  String get savedSharesTitle => 'Receptes que vas desar';
+
+  @override
+  String get savedSharesHint =>
+      'Les vas desar des de Compartir sense sortir de l\'app. Importa-les quan vulguis.';
+
+  @override
+  String get savedSharesLater => 'Després';
 }
