@@ -1261,7 +1261,7 @@
   "shopCompareSplitOnlyHere": "Samo ovdje",
   "shopCompareMissingOne": "nema {name}",
   "shopCompareMissingMany": "nedostaje {count}",
-  "shopCompareNotHere": "Nemaju",
+  "shopCompareNotHere": "Nema podataka",
   "shopCompareNotCounted": "van ukupnog",
   "shopCompareSplitMissing": "Ostaju na ovoj listi: {names}",
   "shopCompareSplitBtn": "Podijeli u 2 liste",

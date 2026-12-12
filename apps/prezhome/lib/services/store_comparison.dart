@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../utils/catalan_catalog.dart';
 import '../utils/practical_quantity.dart';
 import '../utils/shopping_display.dart';
 import '../models/supermarket.dart';
@@ -418,7 +419,7 @@ bool _oneJarIsEnough(String name) =>
 ) {
   final items = <BasketItem>[];
   final groups = <List<int>>[];
-  final byKey = <String, int>{};
+  final keys = <List<String>>[];
   ({double qty, String unit})? norm(BasketItem i) {
     final base = _itemBaseMeasure(i);
     if (base != null) return base;
@@ -427,36 +428,105 @@ bool _oneJarIsEnough(String name) =>
     return (qty: q, unit: (i.unit ?? '').trim().toLowerCase());
   }
 
+  // Suma [it] a la línea [at]; se queda el nombre de [nameFrom].
+  void join(int at, BasketItem it, {required String nameFrom}) {
+    final prev = items[at];
+    final a = norm(prev);
+    final b = norm(it);
+    if (_oneJarIsEnough(it.name) || b == null) {
+      items[at] = (name: nameFrom, quantity: prev.quantity, unit: prev.unit);
+      return;
+    }
+    if (a == null) {
+      // Uno sin cantidad y otro con ella: manda la cantidad conocida.
+      final keep = prev.quantity == null ? it : prev;
+      items[at] = (name: nameFrom, quantity: keep.quantity, unit: keep.unit);
+      return;
+    }
+    if (a.unit != b.unit) {
+      items[at] = (name: nameFrom, quantity: prev.quantity, unit: prev.unit);
+      return;
+    }
+    final base = _itemBaseMeasure(prev) != null;
+    items[at] = (
+      name: nameFrom,
+      quantity: a.qty + b.qty,
+      unit: base ? a.unit : prev.unit,
+    );
+  }
+
   for (var idx = 0; idx < input.length; idx++) {
     final it = input[idx];
-    final key = _cleanTokens(it.name).join(' ');
-    final at = key.isEmpty ? null : byKey[key];
-    if (at == null) {
-      if (key.isNotEmpty) byKey[key] = items.length;
+    final key = _mergeKey(it.name);
+    var at = -1;
+    if (key.isNotEmpty) {
+      for (var k = 0; k < keys.length; k++) {
+        if (_sameMergeKey(keys[k], key)) {
+          at = k;
+          break;
+        }
+      }
+    }
+    if (at < 0) {
+      keys.add(key);
       items.add(it);
       groups.add([idx]);
       continue;
     }
     groups[at].add(idx);
-    final prev = items[at];
-    final a = norm(prev);
-    final b = norm(it);
-    if (_oneJarIsEnough(it.name) || b == null) continue;
-    if (a == null) {
-      // Uno sin cantidad y otro con ella: manda la cantidad conocida.
-      if (prev.quantity == null) items[at] = it;
-      continue;
-    }
-    if (a.unit != b.unit) continue;
-    final base = _itemBaseMeasure(prev) != null;
-    items[at] = (
-      name: prev.name,
-      quantity: a.qty + b.qty,
-      unit: base ? a.unit : prev.unit,
-    );
+    // Se queda el nombre más concreto ("Arroz redondo" mejor que "Arroz").
+    final specific = key.length > keys[at].length ? it.name : items[at].name;
+    if (key.length > keys[at].length) keys[at] = key;
+    join(at, it, nameFrom: specific);
   }
   return (items: items, groups: groups);
 }
+
+/// Palabras que importan para saber si dos líneas son lo mismo: sin
+/// "fresco", "de bote", "lata"... ("Garbanzos cocidos de bote" = "Garbanzos
+/// cocidos").
+List<String> _mergeKey(String name) => [
+  for (final t in _cleanTokens(name))
+    if (!_optionalRelaxTokens.contains(t) &&
+        t != 'de' &&
+        t != 'del' &&
+        t != 'en')
+      t,
+];
+
+/// Mismo producto: mismas palabras, o una es la otra más un tipo corriente
+/// ("Arroz" y "Arroz redondo"). "Arroz" y "Arroz basmati" no se juntan.
+bool _sameMergeKey(List<String> a, List<String> b) {
+  bool contains(List<String> big, List<String> small) =>
+      small.every((w) => big.any((x) => _matchesToken(w, x)));
+  if (a.length == b.length) return contains(a, b) && contains(b, a);
+  final big = a.length > b.length ? a : b;
+  final small = a.length > b.length ? b : a;
+  if (small.isEmpty || !contains(big, small)) return false;
+  final extra = [
+    for (final w in big)
+      if (!small.any((x) => _matchesToken(w, x))) w,
+  ];
+  return extra.every(_plainVariety.contains);
+}
+
+/// Tipos corrientes que no hacen otro producto al comprar.
+const Set<String> _plainVariety = {
+  'redondo',
+  'largo',
+  'blanco',
+  'blanca',
+  'normal',
+  'extra',
+  'grande',
+  'grandes',
+  'mediano',
+  'mediana',
+  'seco',
+  'secos',
+  'seca',
+  'secas',
+};
 
 /// Unidades del producto si el formato las dice ("12 ud", "6 x 33 cl",
 /// "6 huevos"). Null si no.
@@ -1182,6 +1252,54 @@ bool isTicketPrice(SupermarketProduct p) => p.code.contains(':ticket:');
 /// pase con consultas relajadas si algún ítem no obtuvo candidatos, y
 /// completando `unit_price`/`unit`/`ean` si la migración SQL v2 aún no está
 /// desplegada.
+/// Vuelve a poner en las líneas el nombre real del producto (en catalán) que
+/// se tradujo solo para compararlo.
+BasketComparison withShownNames(
+  BasketComparison res,
+  Map<String, String> shownNames,
+) {
+  if (shownNames.isEmpty) return res;
+  StoreBasket fix(StoreBasket b) => StoreBasket(
+    store: b.store,
+    lines: {
+      for (final e in b.lines.entries)
+        e.key: switch (shownNames[e.value.product.code]) {
+          null => e.value,
+          final name => BasketLine(
+            index: e.value.index,
+            product: SupermarketProduct(
+              code: e.value.product.code,
+              name: name,
+              brand: e.value.product.brand,
+              quantity: e.value.product.quantity,
+              imageUrl: e.value.product.imageUrl,
+              price: e.value.product.price,
+              unitPrice: e.value.product.unitPrice,
+              unit: e.value.product.unit,
+              ean: e.value.product.ean,
+              memberPrice: e.value.product.memberPrice,
+              priceStartsAt: e.value.product.priceStartsAt,
+              updatedAt: e.value.product.updatedAt,
+            ),
+            packs: e.value.packs,
+            comparableCost: e.value.cost,
+            unitPrice: e.value.unitPrice,
+            unitLabel: e.value.unitLabel,
+            packLabel: e.value.packLabel,
+            targetLabel: e.value.targetLabel,
+            sizeAdjusted: e.value.sizeAdjusted,
+          ),
+        },
+    },
+  );
+  return BasketComparison(
+    ranked: [for (final b in res.ranked) fix(b)],
+    partial: [for (final b in res.partial) fix(b)],
+    common: res.common,
+    itemCount: res.itemCount,
+  );
+}
+
 /// Clave de una línea de la lista en un súper, para recordar su coste.
 String storeCostKey(String store, BasketItem item) =>
     '$store|${item.name.trim().toLowerCase()}|${item.quantity ?? ''}|'
@@ -1227,6 +1345,28 @@ class StoreComparisonService {
     ];
 
     final catalogFuture = _catalogRows(catalogs, queries);
+    // Bonpreu/Esclat tiene el catálogo en catalán: se busca también con la
+    // consulta traducida ("arroz" → "arros").
+    final caStores = [
+      for (final c in catalogs)
+        if (catalanCatalogs.contains(c)) c,
+    ];
+    final caQueries = <(int, String)>[
+      if (caStores.isNotEmpty)
+        for (var i = 0; i < queries.length; i++)
+          if (catalanQuery(queries[i]) case final q?) (i, q),
+    ];
+    final caFuture = caQueries.isEmpty
+        ? Future.value(const <Map<String, dynamic>>[])
+        : _catalogRows(caStores, [for (final e in caQueries) e.$2]).then(
+            (rows) => [
+              for (final r in rows)
+                if ((r['query_idx'] as num).toInt() - 1 case final li
+                    when li >= 0 && li < caQueries.length)
+                  {...r, 'query_idx': caQueries[li].$1 + 1},
+            ],
+            onError: (_) => const <Map<String, dynamic>>[],
+          );
     final ticketsFuture = !includeTickets
         ? Future<Object?>.value(const <dynamic>[])
         : _client
@@ -1235,7 +1375,10 @@ class StoreComparisonService {
 
     final results = await Future.wait([catalogFuture, ticketsFuture]);
 
-    final rawRows = results[0] as List<Map<String, dynamic>>;
+    final rawRows = [
+      ...results[0] as List<Map<String, dynamic>>,
+      ...await caFuture,
+    ];
 
     // Segundo pase con la consulta relajada, súper a súper: antes solo se
     // hacía si NINGÚN súper tenía el producto, así que "espinacas frescas"
@@ -1279,6 +1422,8 @@ class StoreComparisonService {
         : const <String, Map<String, dynamic>>{};
 
     final candidates = <String, Map<int, List<SupermarketProduct>>>{};
+    // Nombre original (en catalán) de lo que se comparó traducido.
+    final shownNames = <String, String>{};
     void add(String store, int index, SupermarketProduct p) =>
         (candidates[homeKeyForCatalog(store)] ??= {})
             .putIfAbsent(index, () => [])
@@ -1288,12 +1433,15 @@ class StoreComparisonService {
       final store = r['store'] as String;
       final pid = r['product_id'].toString();
       final meta = enriched['$store:$pid'];
+      final rawName = r['name'] as String;
+      final catalan = catalanCatalogs.contains(store);
+      if (catalan) shownNames['$store:$pid'] = rawName;
       add(
         store,
         (r['query_idx'] as num).toInt() - 1,
         SupermarketProduct(
           code: '$store:$pid',
-          name: r['name'] as String,
+          name: catalan ? spanishFromCatalan(rawName) : rawName,
           brand: r['brand'] as String?,
           quantity: r['size'] as String?,
           imageUrl: r['image_url'] as String?,
@@ -1336,7 +1484,7 @@ class StoreComparisonService {
         ),
       );
     }
-    return compareBaskets(list, candidates);
+    return withShownNames(compareBaskets(list, candidates), shownNames);
   }
 
   /// Filas de `compare_catalog_basket` para [queries] en [stores], con

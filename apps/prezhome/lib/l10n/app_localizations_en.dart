@@ -5001,7 +5001,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shopCompareNotHere => 'Not stocked';
+  String get shopCompareNotHere => 'No data';
 
   @override
   String get shopCompareNotCounted => 'not in total';

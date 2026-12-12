@@ -5032,7 +5032,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get shopCompareNotHere => 'Pas en rayon';
+  String get shopCompareNotHere => 'Pas de données';
 
   @override
   String get shopCompareNotCounted => 'hors total';

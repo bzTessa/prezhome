@@ -329,7 +329,53 @@ const _filler = {
 
 // Si el producto las lleva y la búsqueda no, es otra cosa: "arroz blanco
 // cocido" no es arroz, "vinagre de vino blanco" no es vino.
+/// Lo que detrás de "con" convierte el ingrediente en otro plato.
+const _dishWith = {
+  'leche',
+  'verduras',
+  'tomate',
+  'pollo',
+  'carne',
+  'queso',
+  'jamon',
+  'atun',
+  'setas',
+  'champinones',
+  'gambas',
+  'marisco',
+  'chorizo',
+  'fruta',
+  'frutas',
+  'fresas',
+  'nata',
+  'miel',
+  'salsa',
+  'chocolate',
+  'cacao',
+};
+
+String _plainName(String s) {
+  const from = 'áàäâéèëêíìïîóòöôúùüûñç';
+  const to = 'aaaaeeeeiiiioooouuuunc';
+  final b = StringBuffer();
+  for (final ch in s.toLowerCase().split('')) {
+    final i = from.indexOf(ch);
+    b.write(i >= 0 ? to[i] : ch);
+  }
+  return b.toString();
+}
+
 const _transformed = {
+  // Otra verdura que se llama parecido: "Cebolla Echalotte" es chalota.
+  'echalote',
+  'echalotte',
+  'chalota',
+  'chalotas',
+  'escalonia',
+  // Platos o cortes de bolsa: "Arroz 3 delicias", "Patatas gajo".
+  'delicias',
+  'gajo',
+  'gajos',
   'cocido',
   'cocida',
   'cocidos',
@@ -480,6 +526,19 @@ int? productMatchScore(String query, SupermarketProduct product) {
   }
   final extra = name.where((n) => !q.any((w) => _sameWord(w, n))).toList();
   if (extra.any(_transformed.contains)) return null;
+  // La marca también delata un elaborado: "Patatas gourmet" de Snack Day son
+  // patatas fritas de bolsa, no patatas.
+  if (brand.any((b) => _transformed.contains(b) && !q.contains(b))) {
+    return null;
+  }
+  // "Arroz con leche", "Atún con tomate": otro plato, no el ingrediente.
+  final withWhat = RegExp(
+    r'\bcon ([a-z]+)',
+  ).allMatches(_plainName(product.name));
+  for (final m in withWhat) {
+    final w = m.group(1)!;
+    if (_dishWith.contains(w) && !q.any((x) => _sameWord(x, w))) return null;
+  }
   return extra.length;
 }
 

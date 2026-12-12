@@ -3123,7 +3123,7 @@
       }
     }
   },
-  "shopCompareNotHere": "No lo tienen",
+  "shopCompareNotHere": "Sin datos",
   "shopCompareNotCounted": "fuera del total",
   "shopCompareSplitMissing": "Se quedan en esta lista: {names}",
   "@shopCompareSplitMissing": {

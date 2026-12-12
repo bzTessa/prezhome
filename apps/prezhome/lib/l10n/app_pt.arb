@@ -1261,7 +1261,7 @@
   "shopCompareSplitOnlyHere": "Só aqui",
   "shopCompareMissingOne": "falta {name}",
   "shopCompareMissingMany": "faltam {count}",
-  "shopCompareNotHere": "Não têm",
+  "shopCompareNotHere": "Sem dados",
   "shopCompareNotCounted": "fora do total",
   "shopCompareSplitMissing": "Ficam nesta lista: {names}",
   "shopCompareSplitBtn": "Separar em 2 listas",
