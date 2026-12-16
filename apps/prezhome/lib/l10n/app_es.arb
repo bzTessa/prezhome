@@ -6739,5 +6739,25 @@
   "shopRangeThree": "Los próximos 3 días",
   "shopRangeWeek": "Toda la semana",
   "avPhotoGallery": "Tu foto",
-  "avPhotoCamera": "Hacer foto"
+  "avPhotoCamera": "Hacer foto",
+  "hiFieldOwner": "¿De quién es?",
+  "hiOwnerHome": "De la casa",
+  "hiOwnerOf": "De {name}",
+  "@hiOwnerOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "billPayDay": "Día de cobro",
+  "billPayDayNone": "Sin día fijo",
+  "billPaysOn": "Se cobra el día {day}",
+  "@billPaysOn": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  }
 }

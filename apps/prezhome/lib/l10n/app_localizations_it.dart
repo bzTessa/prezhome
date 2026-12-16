@@ -10523,4 +10523,26 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get avPhotoCamera => 'Scatta foto';
+
+  @override
+  String get hiFieldOwner => 'Di chi è?';
+
+  @override
+  String get hiOwnerHome => 'Della casa';
+
+  @override
+  String hiOwnerOf(String name) {
+    return 'Di $name';
+  }
+
+  @override
+  String get billPayDay => 'Giorno di addebito';
+
+  @override
+  String get billPayDayNone => 'Nessun giorno fisso';
+
+  @override
+  String billPaysOn(int day) {
+    return 'Addebitato il giorno $day';
+  }
 }

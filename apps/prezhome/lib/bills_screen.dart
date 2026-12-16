@@ -27,7 +27,8 @@ IconData billIcon(String kind) => switch (kind) {
   'car_insurance' => Icons.directions_car_outlined,
   'health_insurance' => Icons.health_and_safety_outlined,
   'life_insurance' => Icons.favorite_border_rounded,
-  'rent' || 'mortgage' => Icons.key_outlined,
+  'rent' => Icons.key_outlined,
+  'mortgage' => Icons.account_balance_outlined,
   'subscription' => Icons.subscriptions_outlined,
   _ => Icons.receipt_long_outlined,
 };
@@ -254,6 +255,7 @@ class _BillsScreenState extends State<BillsScreen> {
       if ((b.company ?? '').isNotEmpty) b.company!,
       if (b.amount != null)
         '${formatEuros(b.amount!)} ${billPeriod(l, b.everyMonths).toLowerCase()}',
+      if (b.payDay != null) l.billPaysOn(b.payDay!),
     ];
     return ListTile(
       leading: CircleAvatar(
@@ -303,7 +305,9 @@ class _BillsScreenState extends State<BillsScreen> {
       'mobile',
       'home_insurance',
       'car_insurance',
-      'rent',
+      // Alquiler o hipoteca: con una de las dos ya no se sugiere la otra.
+      if (!have.contains('mortgage')) 'rent',
+      if (!have.contains('rent')) 'mortgage',
     ].where((k) => !have.contains(k));
     return Wrap(
       spacing: 8,
@@ -410,6 +414,7 @@ class _BillSheetState extends State<_BillSheet> {
       (_kind.endsWith('insurance') ? 12 : (_kind == 'water' ? 3 : 1));
   late DateTime? _renews = widget.bill?.renewsOn;
   late int _notice = widget.bill?.noticeDays ?? 30;
+  late int? _payDay = widget.bill?.payDay;
 
   static const _periods = [1, 2, 3, 6, 12];
   static const _notices = [7, 15, 30, 60];
@@ -451,6 +456,7 @@ class _BillSheetState extends State<_BillSheet> {
         phone: _phone.text,
         reference: _ref.text,
         notes: widget.bill?.notes,
+        payDay: _payDay,
       ),
     );
   }
@@ -512,6 +518,17 @@ class _BillSheetState extends State<_BillSheet> {
                   onSelected: (_) => setState(() => _every = p),
                 ),
             ],
+          ),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<int?>(
+            initialValue: _payDay,
+            decoration: InputDecoration(labelText: l.billPayDay),
+            items: [
+              DropdownMenuItem(value: null, child: Text(l.billPayDayNone)),
+              for (var d = 1; d <= 31; d++)
+                DropdownMenuItem(value: d, child: Text(l.billPaysOn(d))),
+            ],
+            onChanged: (d) => setState(() => _payDay = d),
           ),
           const SizedBox(height: 16),
           OutlinedButton.icon(

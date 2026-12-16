@@ -10519,4 +10519,26 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get avPhotoCamera => 'Tirar foto';
+
+  @override
+  String get hiFieldOwner => 'De quem é?';
+
+  @override
+  String get hiOwnerHome => 'Da casa';
+
+  @override
+  String hiOwnerOf(String name) {
+    return 'De $name';
+  }
+
+  @override
+  String get billPayDay => 'Dia de cobrança';
+
+  @override
+  String get billPayDayNone => 'Sem dia fixo';
+
+  @override
+  String billPaysOn(int day) {
+    return 'Cobrado no dia $day';
+  }
 }

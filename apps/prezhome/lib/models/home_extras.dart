@@ -176,12 +176,16 @@ class HomeBill {
     this.phone,
     this.reference,
     this.notes,
+    this.payDay,
   });
 
   final String? id;
   final String homeId;
   final String kind;
   final String? company;
+
+  /// Día del mes en que se cobra (1-31); null sin día fijo.
+  final int? payDay;
 
   /// Lo que se paga cada [everyMonths] meses.
   final double? amount;
@@ -222,11 +226,13 @@ class HomeBill {
     phone: m['phone'] as String?,
     reference: m['reference'] as String?,
     notes: m['notes'] as String?,
+    payDay: (m['pay_day'] as num?)?.toInt(),
   );
 
   Map<String, dynamic> toMap() => {
     'home_id': homeId,
     'kind': kind,
+    'pay_day': payDay,
     'company': _blank(company),
     'amount': amount,
     'every_months': everyMonths,

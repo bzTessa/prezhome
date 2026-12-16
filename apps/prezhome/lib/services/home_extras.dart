@@ -80,14 +80,20 @@ class HomeExtras {
     try {
       final rows = await _client
           .from('home_info')
-          .select('title, valid_until')
+          .select('title, owner, valid_until')
           .eq('home_id', homeId)
           .eq('kind', 'document')
           .not('valid_until', 'is', null);
       return [
         for (final r in rows as List)
           if (DateTime.tryParse(r['valid_until'].toString()) case final d?)
-            (title: r['title'].toString(), until: d),
+            (
+              // Con tres DNI en casa, el aviso dice de quién es.
+              title: (r['owner'] ?? '').toString().isEmpty
+                  ? r['title'].toString()
+                  : '${r['title']} (${r['owner']})',
+              until: d,
+            ),
       ];
     } catch (_) {
       return const [];

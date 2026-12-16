@@ -2544,5 +2544,11 @@
   "shopRangeThree": "Els propers 3 dies",
   "shopRangeWeek": "Tota la setmana",
   "avPhotoGallery": "La teva foto",
-  "avPhotoCamera": "Fer foto"
+  "avPhotoCamera": "Fer foto",
+  "hiFieldOwner": "De qui és?",
+  "hiOwnerHome": "De la casa",
+  "hiOwnerOf": "De {name}",
+  "billPayDay": "Dia de cobrament",
+  "billPayDayNone": "Sense dia fix",
+  "billPaysOn": "Es cobra el dia {day}"
 }

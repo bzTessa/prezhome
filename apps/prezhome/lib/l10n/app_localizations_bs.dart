@@ -10455,4 +10455,26 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get avPhotoCamera => 'Uslikaj';
+
+  @override
+  String get hiFieldOwner => 'Čije je?';
+
+  @override
+  String get hiOwnerHome => 'Od kuće';
+
+  @override
+  String hiOwnerOf(String name) {
+    return 'Od: $name';
+  }
+
+  @override
+  String get billPayDay => 'Dan naplate';
+
+  @override
+  String get billPayDayNone => 'Bez fiksnog dana';
+
+  @override
+  String billPaysOn(int day) {
+    return 'Naplaćuje se $day. u mjesecu';
+  }
 }

@@ -2544,5 +2544,11 @@
   "shopRangeThree": "Les 3 prochains jours",
   "shopRangeWeek": "Toute la semaine",
   "avPhotoGallery": "Ta photo",
-  "avPhotoCamera": "Prendre une photo"
+  "avPhotoCamera": "Prendre une photo",
+  "hiFieldOwner": "À qui est-ce ?",
+  "hiOwnerHome": "De la maison",
+  "hiOwnerOf": "À {name}",
+  "billPayDay": "Jour de prélèvement",
+  "billPayDayNone": "Pas de jour fixe",
+  "billPaysOn": "Prélevé le {day}"
 }

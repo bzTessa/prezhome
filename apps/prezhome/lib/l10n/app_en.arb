@@ -2672,5 +2672,11 @@
   "shopRangeThree": "The next 3 days",
   "shopRangeWeek": "The whole week",
   "avPhotoGallery": "Your photo",
-  "avPhotoCamera": "Take photo"
+  "avPhotoCamera": "Take photo",
+  "hiFieldOwner": "Whose is it?",
+  "hiOwnerHome": "The household",
+  "hiOwnerOf": "{name}'s",
+  "billPayDay": "Payment day",
+  "billPayDayNone": "No fixed day",
+  "billPaysOn": "Charged on day {day}"
 }

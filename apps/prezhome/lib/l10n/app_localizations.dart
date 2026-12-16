@@ -15386,6 +15386,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Hacer foto'**
   String get avPhotoCamera;
+
+  /// No description provided for @hiFieldOwner.
+  ///
+  /// In es, this message translates to:
+  /// **'¿De quién es?'**
+  String get hiFieldOwner;
+
+  /// No description provided for @hiOwnerHome.
+  ///
+  /// In es, this message translates to:
+  /// **'De la casa'**
+  String get hiOwnerHome;
+
+  /// No description provided for @hiOwnerOf.
+  ///
+  /// In es, this message translates to:
+  /// **'De {name}'**
+  String hiOwnerOf(String name);
+
+  /// No description provided for @billPayDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de cobro'**
+  String get billPayDay;
+
+  /// No description provided for @billPayDayNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin día fijo'**
+  String get billPayDayNone;
+
+  /// No description provided for @billPaysOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Se cobra el día {day}'**
+  String billPaysOn(int day);
 }
 
 class _AppLocalizationsDelegate

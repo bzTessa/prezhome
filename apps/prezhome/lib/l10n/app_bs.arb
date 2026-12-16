@@ -2544,5 +2544,11 @@
   "shopRangeThree": "Sljedeća 3 dana",
   "shopRangeWeek": "Cijela sedmica",
   "avPhotoGallery": "Tvoja fotografija",
-  "avPhotoCamera": "Uslikaj"
+  "avPhotoCamera": "Uslikaj",
+  "hiFieldOwner": "Čije je?",
+  "hiOwnerHome": "Od kuće",
+  "hiOwnerOf": "Od: {name}",
+  "billPayDay": "Dan naplate",
+  "billPayDayNone": "Bez fiksnog dana",
+  "billPaysOn": "Naplaćuje se {day}. u mjesecu"
 }
