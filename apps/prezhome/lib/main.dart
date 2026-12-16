@@ -58,6 +58,11 @@ Future<void> main() async {
     publishableKey: 'sb_publishable_9bsI8HUy7IlctmudvIljtg_zxZmKoAu',
   );
 
+  ThemePreference.saveToAccount = (data) async {
+    if (Supabase.instance.client.auth.currentUser == null) return;
+    await Supabase.instance.client.auth.updateUser(UserAttributes(data: data));
+  };
+
   DrawnIcons.fetch = (key, {again = false}) async {
     final res = await Supabase.instance.client.functions.invoke(
       'product-icon',
@@ -113,6 +118,8 @@ class _PrezHomeAppState extends State<PrezHomeApp> with WidgetsBindingObserver {
         unawaited(Reminders.clear());
       } else if (s.event == AuthChangeEvent.initialSession ||
           s.event == AuthChangeEvent.signedIn) {
+        // El estilo (con dibujos o sobrio) va con la cuenta, no con el móvil.
+        unawaited(ThemePreference.fromAccount(s.session?.user.userMetadata));
         unawaited(HomeCountry.load(Supabase.instance.client));
         unawaited(Reminders.sync(Supabase.instance.client));
         unawaited(Push.register(Supabase.instance.client));

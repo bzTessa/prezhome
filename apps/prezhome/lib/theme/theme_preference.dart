@@ -33,6 +33,45 @@ class ThemePreference {
   static final language = ValueNotifier<String?>(null);
   static const _languageKey = 'language';
 
+  /// Guarda el estilo en la cuenta (metadatos del usuario), para que al
+  /// entrar en otro móvil salga igual. Lo pone main.dart; null en los tests.
+  static Future<void> Function(Map<String, dynamic> data)? saveToAccount;
+
+  static const _accountDrawings = 'daily_drawings';
+  static const _accountLook = 'app_look';
+
+  /// Al entrar: manda lo guardado en la cuenta. Si la cuenta aún no tiene
+  /// estilo (se eligió antes de guardarlo allí), se sube el de este móvil.
+  static Future<void> fromAccount(Map<String, dynamic>? meta) async {
+    final d = meta?[_accountDrawings];
+    final l = meta?[_accountLook];
+    if (d is bool && d != drawings.value) {
+      drawings.value = d;
+      try {
+        await _store.write(_drawingsKey, d ? 'on' : 'off');
+      } catch (_) {}
+    }
+    final look2 = AppLook.values.where((x) => x.name == l).firstOrNull;
+    if (look2 != null && look2 != look.value) {
+      look.value = look2;
+      try {
+        await _store.write(_lookKey, look2.name);
+      } catch (_) {}
+    }
+    if (d is! bool || look2 == null) {
+      await _push();
+    }
+  }
+
+  static Future<void> _push() async {
+    try {
+      await saveToAccount?.call({
+        _accountDrawings: drawings.value,
+        _accountLook: look.value.name,
+      });
+    } catch (_) {}
+  }
+
   static Future<void> load() async {
     try {
       final v = await _store.read(_key);
@@ -69,6 +108,7 @@ class ThemePreference {
     try {
       await _store.write(_drawingsKey, on ? 'on' : 'off');
     } catch (_) {}
+    await _push();
   }
 
   static Future<void> setLook(AppLook l) async {
@@ -76,6 +116,7 @@ class ThemePreference {
     try {
       await _store.write(_lookKey, l.name);
     } catch (_) {}
+    await _push();
   }
 
   static Future<void> set(AppThemeMode m) async {
