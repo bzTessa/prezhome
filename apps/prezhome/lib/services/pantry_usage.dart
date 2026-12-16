@@ -147,38 +147,52 @@ List<PantryUse> pantryUsesFor(
             return da.compareTo(db);
           });
     if (candidates.isEmpty) continue;
-    final item = candidates.first;
-    final unit = unitOf[item.id] ?? item.unit;
-    var amount = convertMeasure(q * factor, ing.unit, unit);
-    // Ajo: 2 dientes de una malla gastan 2 de sus ~30 dientes, no la malla.
-    final cloves = garlicCloves(ing.name, q * factor, ing.unit);
-    final perUnit = garlicCloves(item.name, 1, unit);
-    if (amount == null && cloves != null && perUnit != null && perUnit > 0) {
-      // La fila pasa a contarse en dientes ("Malla de ajos: 28 dientes").
-      total[item.id] = (total[item.id] ?? item.quantity) * perUnit;
-      used[item.id] = (used[item.id] ?? 0) * perUnit;
-      unitOf[item.id] = 'dientes';
-      amount = cloves;
-    }
-    if (amount == null && isPackUnit(unit)) {
-      final pack = packSizes[item.id];
-      final inPack = pack == null
-          ? null
-          : convertMeasure(q * factor, ing.unit, pack.unit);
-      if (pack != null && pack.size > 0 && inPack != null) {
-        // De envases a peso: lo ya gastado también.
-        total[item.id] = item.quantity * pack.size;
-        used[item.id] = (used[item.id] ?? 0) * pack.size;
-        unitOf[item.id] = pack.unit;
-        amount = inPack;
-      } else {
-        // shortcut: sin saber lo que trae el envase, se gasta uno entero.
-        amount = 1;
+    // Se gasta del que antes caduca y, si no llega, del siguiente: el
+    // paquete abierto de 100 g y luego el de 1 kg.
+    var need = q * factor;
+    for (final item in candidates) {
+      if (need <= 1e-9) break;
+      final unit = unitOf[item.id] ?? item.unit;
+      // "3 huevos" sin unidad son 3 unidades, no un envase.
+      final ingUnit =
+          (ing.unit ?? '').trim().isEmpty && measureBase(unit) == 'ud'
+          ? 'ud'
+          : ing.unit;
+      var amount = convertMeasure(need, ingUnit, unit);
+      // Ajo: 2 dientes de una malla gastan 2 de sus ~30 dientes, no la malla.
+      final cloves = garlicCloves(ing.name, need, ing.unit);
+      final perUnit = garlicCloves(item.name, 1, unit);
+      if (amount == null && cloves != null && perUnit != null && perUnit > 0) {
+        // La fila pasa a contarse en dientes ("Malla de ajos: 28 dientes").
+        total[item.id] = (total[item.id] ?? item.quantity) * perUnit;
+        used[item.id] = (used[item.id] ?? 0) * perUnit;
+        unitOf[item.id] = 'dientes';
+        amount = cloves;
       }
+      if (amount == null && isPackUnit(unit)) {
+        final pack = packSizes[item.id];
+        final inPack = pack == null
+            ? null
+            : convertMeasure(need, ing.unit, pack.unit);
+        if (pack != null && pack.size > 0 && inPack != null) {
+          // De envases a peso: lo ya gastado también.
+          total[item.id] = item.quantity * pack.size;
+          used[item.id] = (used[item.id] ?? 0) * pack.size;
+          unitOf[item.id] = pack.unit;
+          amount = inPack;
+        } else {
+          // shortcut: sin saber lo que trae el envase, se gasta uno entero.
+          amount = 1;
+        }
+      }
+      if (amount == null) break;
+      final took = amount.clamp(0, have(item)).toDouble();
+      used[item.id] = (used[item.id] ?? 0) + took;
+      // Lo que falta solo se sabe si las medidas se pueden comparar.
+      final done = convertMeasure(took, unitOf[item.id] ?? item.unit, ingUnit);
+      if (done == null) break;
+      need -= done;
     }
-    if (amount == null) continue;
-    final left = have(item);
-    used[item.id] = (used[item.id] ?? 0) + amount.clamp(0, left);
   }
   return [
     for (final e in used.entries)

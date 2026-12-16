@@ -62,6 +62,41 @@ InventoryItem _item(
 );
 
 void main() {
+  test('si el primer paquete no llega, sigue con el siguiente', () {
+    final now = DateTime.now();
+    final uses = pantryUsesFor(
+      [Ingredient(name: 'arroz', quantity: 300, unit: 'g')],
+      [
+        _item(
+          'a',
+          'Arroz',
+          1,
+          'kg',
+          category: 'Despensa',
+          expires: now.add(const Duration(days: 300)),
+        ),
+        _item(
+          'b',
+          'Arroz',
+          100,
+          'g',
+          category: 'Despensa',
+          expires: now.add(const Duration(days: 30)),
+        ),
+      ],
+    );
+    expect(uses.firstWhere((u) => u.item.id == 'b').left, 0);
+    expect(uses.firstWhere((u) => u.item.id == 'a').left, closeTo(0.8, 1e-9));
+  });
+
+  test('3 huevos sin unidad gastan 3, no 1', () {
+    final uses = pantryUsesFor(
+      [Ingredient(name: 'huevos', quantity: 3)],
+      [_item('1', 'Huevos', 12, 'ud')],
+    );
+    expect(uses.single.left, 9);
+  });
+
   test('resta en la misma medida y convierte kg a g', () {
     final uses = pantryUsesFor(
       [
