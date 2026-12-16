@@ -2544,5 +2544,19 @@
   "shopRangeThree": "Els propers 3 dies",
   "shopRangeWeek": "Tota la setmana",
   "avPhotoGallery": "La teva foto",
-  "avPhotoCamera": "Fer foto"
+  "avPhotoCamera": "Fer foto",
+  "hiFieldOwner": "De qui és?",
+  "hiOwnerHome": "De la casa",
+  "hiOwnerOf": "De {name}",
+  "billPayDay": "Dia de cobrament",
+  "billPayDayNone": "Sense dia fix",
+  "billPaysOn": "Es cobra el dia {day}",
+  "modPetsCount": "{count, plural, =1{1 mascota} other{{count} mascotes}}",
+  "modPetsSub": "Menjar, vacunes i veterinari, a mà",
+  "modCarsCount": "{count, plural, =1{1 cotxe} other{{count} cotxes}}",
+  "modCarsSub": "ITV, assegurança i revisions sense ensurts",
+  "modGuestsCount": "{count, plural, =0{Res a la vista} =1{1 àpat amb convidats} other{{count} àpats amb convidats}}",
+  "modGuestsSub": "Menú, compra i tasques de cada àpat",
+  "modBillsCount": "{count, plural, =1{1 factura o contracte} other{{count} factures i contractes}}",
+  "modBillsSub": "El que pagues i quan es renova"
 }

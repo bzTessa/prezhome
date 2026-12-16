@@ -2544,5 +2544,19 @@
   "shopRangeThree": "Les 3 prochains jours",
   "shopRangeWeek": "Toute la semaine",
   "avPhotoGallery": "Ta photo",
-  "avPhotoCamera": "Prendre une photo"
+  "avPhotoCamera": "Prendre une photo",
+  "hiFieldOwner": "À qui est-ce ?",
+  "hiOwnerHome": "De la maison",
+  "hiOwnerOf": "À {name}",
+  "billPayDay": "Jour de prélèvement",
+  "billPayDayNone": "Pas de jour fixe",
+  "billPaysOn": "Prélevé le {day}",
+  "modPetsCount": "{count, plural, =1{1 animal} other{{count} animaux}}",
+  "modPetsSub": "Nourriture, vaccins et vétérinaire, sous la main",
+  "modCarsCount": "{count, plural, =1{1 voiture} other{{count} voitures}}",
+  "modCarsSub": "Contrôle technique, assurance et entretien sans surprise",
+  "modGuestsCount": "{count, plural, =0{Rien de prévu} =1{1 repas avec invités} other{{count} repas avec invités}}",
+  "modGuestsSub": "Menu, courses et tâches de chaque repas",
+  "modBillsCount": "{count, plural, =1{1 facture ou contrat} other{{count} factures et contrats}}",
+  "modBillsSub": "Ce que vous payez et quand ça se renouvelle"
 }

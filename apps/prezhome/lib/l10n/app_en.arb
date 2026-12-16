@@ -2672,5 +2672,19 @@
   "shopRangeThree": "The next 3 days",
   "shopRangeWeek": "The whole week",
   "avPhotoGallery": "Your photo",
-  "avPhotoCamera": "Take photo"
+  "avPhotoCamera": "Take photo",
+  "hiFieldOwner": "Whose is it?",
+  "hiOwnerHome": "The household",
+  "hiOwnerOf": "{name}'s",
+  "billPayDay": "Payment day",
+  "billPayDayNone": "No fixed day",
+  "billPaysOn": "Charged on day {day}",
+  "modPetsCount": "{count, plural, =1{1 pet} other{{count} pets}}",
+  "modPetsSub": "Food, vaccines and vet, all at hand",
+  "modCarsCount": "{count, plural, =1{1 car} other{{count} cars}}",
+  "modCarsSub": "Inspection, insurance and servicing, no surprises",
+  "modGuestsCount": "{count, plural, =0{Nothing coming up} =1{1 meal with guests} other{{count} meals with guests}}",
+  "modGuestsSub": "Menu, shopping and chores for each meal",
+  "modBillsCount": "{count, plural, =1{1 bill or contract} other{{count} bills and contracts}}",
+  "modBillsSub": "What you pay and when it renews"
 }

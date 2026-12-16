@@ -15386,6 +15386,90 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Hacer foto'**
   String get avPhotoCamera;
+
+  /// No description provided for @hiFieldOwner.
+  ///
+  /// In es, this message translates to:
+  /// **'¿De quién es?'**
+  String get hiFieldOwner;
+
+  /// No description provided for @hiOwnerHome.
+  ///
+  /// In es, this message translates to:
+  /// **'De la casa'**
+  String get hiOwnerHome;
+
+  /// No description provided for @hiOwnerOf.
+  ///
+  /// In es, this message translates to:
+  /// **'De {name}'**
+  String hiOwnerOf(String name);
+
+  /// No description provided for @billPayDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de cobro'**
+  String get billPayDay;
+
+  /// No description provided for @billPayDayNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin día fijo'**
+  String get billPayDayNone;
+
+  /// No description provided for @billPaysOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Se cobra el día {day}'**
+  String billPaysOn(int day);
+
+  /// No description provided for @modPetsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 mascota} other{{count} mascotas}}'**
+  String modPetsCount(int count);
+
+  /// No description provided for @modPetsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Comida, vacunas y veterinario, a mano'**
+  String get modPetsSub;
+
+  /// No description provided for @modCarsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 coche} other{{count} coches}}'**
+  String modCarsCount(int count);
+
+  /// No description provided for @modCarsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'ITV, seguro y revisiones sin sustos'**
+  String get modCarsSub;
+
+  /// No description provided for @modGuestsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Nada a la vista} =1{1 comida con invitados} other{{count} comidas con invitados}}'**
+  String modGuestsCount(int count);
+
+  /// No description provided for @modGuestsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Menú, compra y tareas de cada comida'**
+  String get modGuestsSub;
+
+  /// No description provided for @modBillsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 factura o contrato} other{{count} facturas y contratos}}'**
+  String modBillsCount(int count);
+
+  /// No description provided for @modBillsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que pagas y cuándo renueva'**
+  String get modBillsSub;
 }
 
 class _AppLocalizationsDelegate

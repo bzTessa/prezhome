@@ -176,12 +176,16 @@ class HomeBill {
     this.phone,
     this.reference,
     this.notes,
+    this.payDay,
   });
 
   final String? id;
   final String homeId;
   final String kind;
   final String? company;
+
+  /// Día del mes en que se cobra (1-31); null sin día fijo.
+  final int? payDay;
 
   /// Lo que se paga cada [everyMonths] meses.
   final double? amount;
@@ -222,11 +226,13 @@ class HomeBill {
     phone: m['phone'] as String?,
     reference: m['reference'] as String?,
     notes: m['notes'] as String?,
+    payDay: (m['pay_day'] as num?)?.toInt(),
   );
 
   Map<String, dynamic> toMap() => {
     'home_id': homeId,
     'kind': kind,
+    'pay_day': payDay,
     'company': _blank(company),
     'amount': amount,
     'every_months': everyMonths,
@@ -413,6 +419,27 @@ class AwayTrip {
   int daysToGo(DateTime today) => from.difference(_day(today)).inDays;
 
   int get nights => until.difference(from).inDays + 1;
+}
+
+/// Las tareas que se repiten no se acumulan durante un viaje: lo que tocaba
+/// mientras la casa estaba fuera pasa al día de vuelta. Las puntuales no se
+/// mueven. Cambia solo cómo se ve (next_due de una copia de cada fila).
+List<Map<String, dynamic>> pauseTasksForTrip(
+  List<dynamic> rows,
+  AwayTrip? trip,
+) {
+  final out = <Map<String, dynamic>>[];
+  for (final r in rows) {
+    final m = Map<String, dynamic>.from(r as Map);
+    if (trip != null && (m['recurrence'] ?? 'once') != 'once') {
+      final due = _parse(m['next_due']) ?? _parse(m['due_date']);
+      if (due != null && trip.covers(due)) {
+        m['next_due'] = _date(trip.until.add(const Duration(days: 1)));
+      }
+    }
+    out.add(m);
+  }
+  return out;
 }
 
 /// Lo que caduca mientras la casa está fuera (o antes de irse): hasta el

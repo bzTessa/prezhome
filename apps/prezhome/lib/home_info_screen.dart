@@ -8,8 +8,10 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'l10n/l10n.dart';
 import 'theme/app_motion.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
+import 'services/home_people.dart';
 
 /// Una fila de la ficha de la casa (tabla home_info).
 class HomeInfoItem {
@@ -24,6 +26,7 @@ class HomeInfoItem {
     this.location,
     this.backup,
     this.docGroup,
+    this.owner,
   });
 
   final String? id;
@@ -45,6 +48,9 @@ class HomeInfoItem {
   /// Papeles: identity, health, money o home.
   final String? docGroup;
 
+  /// Papeles: de quién es (nombre de alguien de casa); null = de la casa.
+  final String? owner;
+
   static const kinds = ['wifi', 'contact', 'document', 'appliance', 'note'];
   static const docGroups = ['identity', 'health', 'money', 'home'];
 
@@ -61,6 +67,7 @@ class HomeInfoItem {
     location: m['location'] as String?,
     backup: m['backup'] as String?,
     docGroup: m['doc_group'] as String?,
+    owner: m['owner'] as String?,
   );
 
   Map<String, dynamic> toMap() => {
@@ -75,6 +82,7 @@ class HomeInfoItem {
       'location': _blank(location),
       'backup': _blank(backup),
       'doc_group': docGroup,
+      'owner': _blank(owner),
     },
   };
 
@@ -139,6 +147,9 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
   Object? _error;
   String? _selectedKind;
 
+  /// Nombres de la gente de casa, para decir de quién es cada papel.
+  List<String> _names = const [];
+
   @override
   void initState() {
     super.initState();
@@ -152,8 +163,10 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
           .select()
           .eq('home_id', widget.homeId)
           .order('created_at');
+      final names = await _loadNames();
       if (!mounted) return;
       setState(() {
+        _names = names;
         _items = [
           for (final r in rows as List)
             HomeInfoItem.fromMap(r as Map<String, dynamic>),
@@ -168,6 +181,27 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
           _error = e;
         });
       }
+    }
+  }
+
+  Future<List<String>> _loadNames() async {
+    try {
+      final profs = await _client
+          .from('profiles')
+          .select('full_name')
+          .eq('home_id', widget.homeId);
+      final people = await HomePeople(_client).load(widget.homeId);
+      final out = <String>[];
+      for (final n in [
+        for (final p in profs as List) '${p['full_name'] ?? ''}'.trim(),
+        ...people.values,
+      ]) {
+        final first = n.split(' ').first.trim();
+        if (first.isNotEmpty && !out.contains(first)) out.add(first);
+      }
+      return out;
+    } catch (_) {
+      return const [];
     }
   }
 
@@ -197,6 +231,7 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
         kind: item?.kind ?? kind ?? 'note',
         title: title,
         group: group,
+        names: _names,
       ),
     );
     if (r == null) return;
@@ -607,6 +642,11 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
         ? ''
         : DateFormat.yMMMd(locale).format(item.validUntil!);
     final lines = <Widget>[
+      if (doc && (item.owner ?? '').isNotEmpty)
+        Text(
+          l.hiOwnerOf(item.owner!),
+          style: AppTextStyles.labelMuted.copyWith(fontWeight: FontWeight.w700),
+        ),
       if (doc && (item.location ?? '').isNotEmpty)
         Text(item.location!, style: AppTextStyles.labelMuted),
       if (doc && (item.backup ?? '').isNotEmpty)
@@ -661,32 +701,36 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(title: Text(context.l.hiTitle)),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? ErrorView(error: _error)
-          : RefreshIndicator(
-              onRefresh: _load,
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 0, 4, 16),
-                    child: Text(
-                      context.l.hiIntro,
-                      style: AppTextStyles.bodyMuted,
+    return SectionScope.wrap(
+      context,
+      section: AppSection.casa,
+      child: Scaffold(
+        backgroundColor: AppColors.cream,
+        appBar: AppBar(title: Text(context.l.hiTitle)),
+        body: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null
+            ? ErrorView(error: _error)
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 0, 4, 16),
+                      child: Text(
+                        context.l.hiIntro,
+                        style: AppTextStyles.bodyMuted,
+                      ),
                     ),
-                  ),
-                  _overviewGrid(),
-                  for (final k in HomeInfoItem.kinds)
-                    if (_selectedKind == null || _selectedKind == k)
-                      _section(k),
-                ],
+                    _overviewGrid(),
+                    for (final k in HomeInfoItem.kinds)
+                      if (_selectedKind == null || _selectedKind == k)
+                        _section(k),
+                  ],
+                ),
               ),
-            ),
+      ),
     );
   }
 }
@@ -698,8 +742,10 @@ class _EditSheet extends StatefulWidget {
     this.item,
     this.title,
     this.group,
+    this.names = const [],
   });
 
+  final List<String> names;
   final String homeId;
   final String kind;
   final HomeInfoItem? item;
@@ -722,6 +768,7 @@ class _EditSheetState extends State<_EditSheet> {
   );
   late final _backup = TextEditingController(text: widget.item?.backup ?? '');
   late String? _group = widget.item?.docGroup ?? widget.group;
+  late String? _owner = widget.item?.owner;
 
   @override
   void dispose() {
@@ -760,6 +807,7 @@ class _EditSheetState extends State<_EditSheet> {
         location: _location.text,
         backup: _backup.text,
         docGroup: _group,
+        owner: _owner,
       ),
     );
   }
@@ -800,6 +848,28 @@ class _EditSheetState extends State<_EditSheet> {
             ),
           ),
           if (widget.kind == 'document') ...[
+            if (widget.names.isNotEmpty || (_owner ?? '').isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(l.hiFieldOwner, style: AppTextStyles.labelMuted),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  ChoiceChip(
+                    label: Text(l.hiOwnerHome),
+                    selected: _owner == null,
+                    onSelected: (_) => setState(() => _owner = null),
+                  ),
+                  for (final n in {...widget.names, ?_owner})
+                    ChoiceChip(
+                      label: Text(n),
+                      selected: _owner == n,
+                      onSelected: (_) => setState(() => _owner = n),
+                    ),
+                ],
+              ),
+            ],
             const SizedBox(height: 12),
             TextField(
               controller: _location,

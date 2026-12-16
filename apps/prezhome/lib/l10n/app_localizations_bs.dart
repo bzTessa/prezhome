@@ -10455,4 +10455,83 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get avPhotoCamera => 'Uslikaj';
+
+  @override
+  String get hiFieldOwner => 'Čije je?';
+
+  @override
+  String get hiOwnerHome => 'Od kuće';
+
+  @override
+  String hiOwnerOf(String name) {
+    return 'Od: $name';
+  }
+
+  @override
+  String get billPayDay => 'Dan naplate';
+
+  @override
+  String get billPayDayNone => 'Bez fiksnog dana';
+
+  @override
+  String billPaysOn(int day) {
+    return 'Naplaćuje se $day. u mjesecu';
+  }
+
+  @override
+  String modPetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ljubimaca',
+      one: '1 ljubimac',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modPetsSub => 'Hrana, vakcine i veterinar, pri ruci';
+
+  @override
+  String modCarsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count auta',
+      one: '1 auto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modCarsSub => 'Tehnički, osiguranje i servis bez iznenađenja';
+
+  @override
+  String modGuestsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count obroka s gostima',
+      one: '1 obrok s gostima',
+      zero: 'Ništa na vidiku',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modGuestsSub => 'Meni, kupovina i zadaci za svaki obrok';
+
+  @override
+  String modBillsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count računa i ugovora',
+      one: '1 račun ili ugovor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modBillsSub => 'Šta plaćaš i kad se obnavlja';
 }

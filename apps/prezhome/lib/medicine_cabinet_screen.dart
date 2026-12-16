@@ -11,6 +11,7 @@ import 'models/medicine.dart';
 import 'services/home_country.dart';
 import 'services/medicines.dart';
 import 'services/reminders.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
 import 'utils/shopping_categories.dart' show normalizeCategoryText;
 import 'utils/friendly_error.dart';
@@ -522,74 +523,81 @@ class _MedicineCabinetScreenState extends State<MedicineCabinetScreen> {
         if (_who == null || (_who == '' ? m.forId == null : m.forId == _who)) m,
     ];
     final s = summarizeCabinet(_meds, today);
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(
-        title: Text(l.medTitle),
-        actions: [
-          if (_meds.isNotEmpty)
-            IconButton(
-              tooltip: l.medAdd,
-              icon: const Icon(Icons.add_rounded),
-              onPressed: _addOptions,
-            ),
-        ],
-      ),
-      body: _reading
-          ? _ReadingBox(photo: _photo)
-          : _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? ErrorView(error: _error)
-          : _meds.isEmpty
-          ? EmptyState(
-              image: 'assets/images/vacio_botiquin.png',
-              title: l.medEmptyTitle,
-              message: l.medEmptyMsg,
-              actionLabel: l.medAdd,
-              actionIcon: Icons.add_rounded,
-              onAction: _addOptions,
-            )
-          : RefreshIndicator(
-              onRefresh: _load,
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
-                children: [
-                  _Header(summary: s),
-                  if (showFilter) ...[
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final (id, label) in <(String?, String)>[
-                          (null, l.medAll),
-                          if (whoIds.contains(null)) ('', l.medForAll),
-                          for (final p in _people)
-                            if (whoIds.contains(p.id)) (p.id, p.name),
-                        ])
-                          ChoiceChip(
-                            label: Text(label),
-                            selected: _who == id,
-                            onSelected: (_) => setState(() => _who = id),
-                          ),
-                      ],
-                    ),
-                  ],
-                  const SizedBox(height: 12),
-                  for (final m in shown) _row(m),
-                  if (s.expired > 0) ...[
-                    const SizedBox(height: 4),
-                    _Note(
-                      icon: Icons.recycling_rounded,
-                      text: l.medExpiredNote,
-                    ),
-                  ],
-                  const SizedBox(height: 8),
-                  _Note(icon: Icons.info_outline_rounded, text: l.medNoAdvice),
-                ],
+    return SectionScope.wrap(
+      context,
+      section: AppSection.casa,
+      child: Scaffold(
+        backgroundColor: AppColors.cream,
+        appBar: AppBar(
+          title: Text(l.medTitle),
+          actions: [
+            if (_meds.isNotEmpty)
+              IconButton(
+                tooltip: l.medAdd,
+                icon: const Icon(Icons.add_rounded),
+                onPressed: _addOptions,
               ),
-            ),
+          ],
+        ),
+        body: _reading
+            ? _ReadingBox(photo: _photo)
+            : _loading
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null
+            ? ErrorView(error: _error)
+            : _meds.isEmpty
+            ? EmptyState(
+                image: 'assets/images/vacio_botiquin.png',
+                title: l.medEmptyTitle,
+                message: l.medEmptyMsg,
+                actionLabel: l.medAdd,
+                actionIcon: Icons.add_rounded,
+                onAction: _addOptions,
+              )
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
+                  children: [
+                    _Header(summary: s),
+                    if (showFilter) ...[
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final (id, label) in <(String?, String)>[
+                            (null, l.medAll),
+                            if (whoIds.contains(null)) ('', l.medForAll),
+                            for (final p in _people)
+                              if (whoIds.contains(p.id)) (p.id, p.name),
+                          ])
+                            ChoiceChip(
+                              label: Text(label),
+                              selected: _who == id,
+                              onSelected: (_) => setState(() => _who = id),
+                            ),
+                        ],
+                      ),
+                    ],
+                    const SizedBox(height: 12),
+                    for (final m in shown) _row(m),
+                    if (s.expired > 0) ...[
+                      const SizedBox(height: 4),
+                      _Note(
+                        icon: Icons.recycling_rounded,
+                        text: l.medExpiredNote,
+                      ),
+                    ],
+                    const SizedBox(height: 8),
+                    _Note(
+                      icon: Icons.info_outline_rounded,
+                      text: l.medNoAdvice,
+                    ),
+                  ],
+                ),
+              ),
+      ),
     );
   }
 }

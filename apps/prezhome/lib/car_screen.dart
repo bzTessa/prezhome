@@ -7,7 +7,9 @@ import 'l10n/l10n.dart';
 import 'models/home_extras.dart';
 import 'pets_screen.dart' show dueLabel, shortDate;
 import 'services/home_extras.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
+import 'widgets/home/module_header.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/empty_state.dart';
 import 'widgets/error_view.dart';
@@ -359,6 +361,14 @@ class _CarScreenState extends State<CarScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    return SectionScope.wrap(
+      context,
+      section: AppSection.casa,
+      child: _scaffold(l),
+    );
+  }
+
+  Widget _scaffold(AppLocalizations l) {
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
@@ -389,7 +399,15 @@ class _CarScreenState extends State<CarScreen> {
               onRefresh: _load,
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-                children: [for (final c in _cars) _carCard(c)],
+                children: [
+                  ModuleHeader(
+                    image: 'assets/images/casa_coche.png',
+                    icon: Icons.directions_car_rounded,
+                    title: l.modCarsCount(_cars.length),
+                    subtitle: l.modCarsSub,
+                  ),
+                  for (final c in _cars) _carCard(c),
+                ],
               ),
             ),
     );

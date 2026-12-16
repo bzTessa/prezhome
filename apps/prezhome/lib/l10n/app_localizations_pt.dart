@@ -10519,4 +10519,83 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get avPhotoCamera => 'Tirar foto';
+
+  @override
+  String get hiFieldOwner => 'De quem é?';
+
+  @override
+  String get hiOwnerHome => 'Da casa';
+
+  @override
+  String hiOwnerOf(String name) {
+    return 'De $name';
+  }
+
+  @override
+  String get billPayDay => 'Dia de cobrança';
+
+  @override
+  String get billPayDayNone => 'Sem dia fixo';
+
+  @override
+  String billPaysOn(int day) {
+    return 'Cobrado no dia $day';
+  }
+
+  @override
+  String modPetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count animais',
+      one: '1 animal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modPetsSub => 'Comida, vacinas e veterinário, à mão';
+
+  @override
+  String modCarsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count carros',
+      one: '1 carro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modCarsSub => 'Inspeção, seguro e revisões sem sustos';
+
+  @override
+  String modGuestsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count refeições com convidados',
+      one: '1 refeição com convidados',
+      zero: 'Nada à vista',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modGuestsSub => 'Menu, compras e tarefas de cada refeição';
+
+  @override
+  String modBillsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contas e contratos',
+      one: '1 conta ou contrato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modBillsSub => 'O que pagas e quando renova';
 }

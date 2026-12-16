@@ -7,7 +7,9 @@ import 'l10n/l10n.dart';
 import 'models/home_extras.dart';
 import 'pets_screen.dart' show shortDate;
 import 'services/home_extras.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
+import 'widgets/home/module_header.dart';
 import 'utils/friendly_error.dart';
 import 'utils/pantry_ideas.dart' show formatEuros;
 import 'widgets/empty_state.dart';
@@ -27,7 +29,8 @@ IconData billIcon(String kind) => switch (kind) {
   'car_insurance' => Icons.directions_car_outlined,
   'health_insurance' => Icons.health_and_safety_outlined,
   'life_insurance' => Icons.favorite_border_rounded,
-  'rent' || 'mortgage' => Icons.key_outlined,
+  'rent' => Icons.key_outlined,
+  'mortgage' => Icons.account_balance_outlined,
   'subscription' => Icons.subscriptions_outlined,
   _ => Icons.receipt_long_outlined,
 };
@@ -204,41 +207,19 @@ class _BillsScreenState extends State<BillsScreen> {
     );
   }
 
+  /// Cabecera: lo fijo al mes (o cuántas hay, si no tienen importe).
   Widget _summary() {
     final l = context.l;
     final month = monthlyTotal(_bills);
-    if (month <= 0) return const SizedBox.shrink();
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(16),
-      decoration: AppTheme.surfaceDecoration(radius: 18),
-      child: Row(
-        children: [
-          Image.asset(
-            'assets/images/est_pagos.png',
-            width: 56,
-            height: 56,
-            cacheWidth: 168,
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l.billMonthly, style: AppTextStyles.labelMuted),
-                Text(
-                  formatEuros(month),
-                  style: AppTextStyles.numeric(AppTextStyles.headline),
-                ),
-                Text(
-                  l.billYearly(formatEuros(month * 12)),
-                  style: AppTextStyles.labelMuted,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+    return ModuleHeader(
+      image: 'assets/images/casa_facturas.png',
+      icon: Icons.receipt_long_rounded,
+      title: month > 0
+          ? '${formatEuros(month)} · ${l.billMonthly.toLowerCase()}'
+          : l.modBillsCount(_bills.length),
+      subtitle: month > 0
+          ? l.billYearly(formatEuros(month * 12))
+          : l.modBillsSub,
     );
   }
 
@@ -254,6 +235,7 @@ class _BillsScreenState extends State<BillsScreen> {
       if ((b.company ?? '').isNotEmpty) b.company!,
       if (b.amount != null)
         '${formatEuros(b.amount!)} ${billPeriod(l, b.everyMonths).toLowerCase()}',
+      if (b.payDay != null) l.billPaysOn(b.payDay!),
     ];
     return ListTile(
       leading: CircleAvatar(
@@ -303,7 +285,9 @@ class _BillsScreenState extends State<BillsScreen> {
       'mobile',
       'home_insurance',
       'car_insurance',
-      'rent',
+      // Alquiler o hipoteca: con una de las dos ya no se sugiere la otra.
+      if (!have.contains('mortgage')) 'rent',
+      if (!have.contains('rent')) 'mortgage',
     ].where((k) => !have.contains(k));
     return Wrap(
       spacing: 8,
@@ -336,48 +320,52 @@ class _BillsScreenState extends State<BillsScreen> {
         if (y == null) return -1;
         return x.compareTo(y);
       });
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(title: Text(l.xtBills)),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? ErrorView(error: _error)
-          : _bills.isEmpty
-          ? ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-              children: [
-                EmptyState(
-                  image: 'assets/images/casa_facturas.png',
-                  title: l.billEmptyTitle,
-                  message: l.billEmptyMsg,
-                ),
-                const SizedBox(height: 8),
-                _suggestions(),
-              ],
-            )
-          : RefreshIndicator(
-              onRefresh: _load,
-              child: ListView(
+    return SectionScope.wrap(
+      context,
+      section: AppSection.casa,
+      child: Scaffold(
+        backgroundColor: AppColors.cream,
+        appBar: AppBar(title: Text(l.xtBills)),
+        body: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null
+            ? ErrorView(error: _error)
+            : _bills.isEmpty
+            ? ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
                 children: [
-                  _summary(),
-                  DecoratedBox(
-                    decoration: AppTheme.surfaceDecoration(radius: 18),
-                    child: Column(
-                      children: [
-                        for (var i = 0; i < sorted.length; i++) ...[
-                          if (i > 0) const Divider(height: 1, indent: 72),
-                          _row(sorted[i]),
-                        ],
-                      ],
-                    ),
+                  EmptyState(
+                    image: 'assets/images/casa_facturas.png',
+                    title: l.billEmptyTitle,
+                    message: l.billEmptyMsg,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 8),
                   _suggestions(),
                 ],
+              )
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+                  children: [
+                    _summary(),
+                    DecoratedBox(
+                      decoration: AppTheme.surfaceDecoration(radius: 18),
+                      child: Column(
+                        children: [
+                          for (var i = 0; i < sorted.length; i++) ...[
+                            if (i > 0) const Divider(height: 1, indent: 72),
+                            _row(sorted[i]),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    _suggestions(),
+                  ],
+                ),
               ),
-            ),
+      ),
     );
   }
 }
@@ -410,6 +398,7 @@ class _BillSheetState extends State<_BillSheet> {
       (_kind.endsWith('insurance') ? 12 : (_kind == 'water' ? 3 : 1));
   late DateTime? _renews = widget.bill?.renewsOn;
   late int _notice = widget.bill?.noticeDays ?? 30;
+  late int? _payDay = widget.bill?.payDay;
 
   static const _periods = [1, 2, 3, 6, 12];
   static const _notices = [7, 15, 30, 60];
@@ -451,6 +440,7 @@ class _BillSheetState extends State<_BillSheet> {
         phone: _phone.text,
         reference: _ref.text,
         notes: widget.bill?.notes,
+        payDay: _payDay,
       ),
     );
   }
@@ -512,6 +502,17 @@ class _BillSheetState extends State<_BillSheet> {
                   onSelected: (_) => setState(() => _every = p),
                 ),
             ],
+          ),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<int?>(
+            initialValue: _payDay,
+            decoration: InputDecoration(labelText: l.billPayDay),
+            items: [
+              DropdownMenuItem(value: null, child: Text(l.billPayDayNone)),
+              for (var d = 1; d <= 31; d++)
+                DropdownMenuItem(value: d, child: Text(l.billPaysOn(d))),
+            ],
+            onChanged: (d) => setState(() => _payDay = d),
           ),
           const SizedBox(height: 16),
           OutlinedButton.icon(

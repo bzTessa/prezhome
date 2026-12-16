@@ -9,6 +9,7 @@ import 'pets_screen.dart' show shortDate;
 import 'services/home_extras.dart';
 import 'services/offline_provider.dart';
 import 'services/shelf_life_memory.dart' show zoneMoveDates;
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'utils/offline_actions.dart';
@@ -413,52 +414,56 @@ class _AwayScreenState extends State<AwayScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     final t = _trip;
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(title: Text(l.xtTrips)),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? ErrorView(error: _error)
-          : ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-              children: t == null
-                  ? [
-                      const SizedBox(height: 24),
-                      Icon(
-                        Icons.luggage_outlined,
-                        size: 72,
-                        color: AppColors.terracotta,
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        l.awEmptyTitle,
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.headline,
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        l.awEmptyMsg,
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.bodyMuted,
-                      ),
-                      const SizedBox(height: 24),
-                      FilledButton.icon(
-                        onPressed: _pickDates,
-                        icon: const Icon(Icons.event_outlined),
-                        label: Text(l.awWhen),
-                      ),
-                    ]
-                  : [
-                      _header(t),
-                      if (t.daysToGo(DateTime.now()) >= 0) ...[
-                        _sectionTitle(l.awBeforeLeaving),
-                        _expiringList(),
+    return SectionScope.wrap(
+      context,
+      section: AppSection.casa,
+      child: Scaffold(
+        backgroundColor: AppColors.cream,
+        appBar: AppBar(title: Text(l.xtTrips)),
+        body: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null
+            ? ErrorView(error: _error)
+            : ListView(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+                children: t == null
+                    ? [
+                        const SizedBox(height: 24),
+                        Icon(
+                          Icons.luggage_outlined,
+                          size: 72,
+                          color: AppColors.terracotta,
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          l.awEmptyTitle,
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.headline,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          l.awEmptyMsg,
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.bodyMuted,
+                        ),
+                        const SizedBox(height: 24),
+                        FilledButton.icon(
+                          onPressed: _pickDates,
+                          icon: const Icon(Icons.event_outlined),
+                          label: Text(l.awWhen),
+                        ),
+                      ]
+                    : [
+                        _header(t),
+                        if (t.daysToGo(DateTime.now()) >= 0) ...[
+                          _sectionTitle(l.awBeforeLeaving),
+                          _expiringList(),
+                        ],
+                        _sectionTitle(l.awCloseHouse),
+                        _checklist(t),
                       ],
-                      _sectionTitle(l.awCloseHouse),
-                      _checklist(t),
-                    ],
-            ),
+              ),
+      ),
     );
   }
 }

@@ -743,9 +743,12 @@ class HomeTabState extends State<HomeTab> {
             .eq('home_id', homeId)
             .eq('is_done', false),
       );
-      final pending = (tasksRes as List)
-          .map((m) => HomeTask.fromMap(m))
-          .toList();
+      // Lo que tocaba durante un viaje no sale como atrasado.
+      final trip = await HomeExtras(_client).lastTrip(homeId);
+      final pending = pauseTasksForTrip(
+        tasksRes as List,
+        trip,
+      ).map(HomeTask.fromMap).toList();
 
       // Ordenar por la proxima aparicion real (next_due o, por
       // compatibilidad, due_date), igual que _todayTasks/_taskWhen; las tareas

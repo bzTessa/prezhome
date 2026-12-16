@@ -80,14 +80,20 @@ class HomeExtras {
     try {
       final rows = await _client
           .from('home_info')
-          .select('title, valid_until')
+          .select('title, owner, valid_until')
           .eq('home_id', homeId)
           .eq('kind', 'document')
           .not('valid_until', 'is', null);
       return [
         for (final r in rows as List)
           if (DateTime.tryParse(r['valid_until'].toString()) case final d?)
-            (title: r['title'].toString(), until: d),
+            (
+              // Con tres DNI en casa, el aviso dice de quién es.
+              title: (r['owner'] ?? '').toString().isEmpty
+                  ? r['title'].toString()
+                  : '${r['title']} (${r['owner']})',
+              until: d,
+            ),
       ];
     } catch (_) {
       return const [];
@@ -157,6 +163,21 @@ class HomeExtras {
         .maybeSingle();
     final t = AwayTrip.fromHome(row);
     return t == null || t.isOver(DateTime.now()) ? null : t;
+  }
+
+  /// El último viaje del hogar, aunque ya se haya vuelto (para no dar por
+  /// atrasado lo que tocaba fuera). Null si no hay o si falla.
+  Future<AwayTrip?> lastTrip(String homeId) async {
+    try {
+      final row = await _client
+          .from('homes')
+          .select('away_from, away_until, away_checklist')
+          .eq('id', homeId)
+          .maybeSingle();
+      return AwayTrip.fromHome(row);
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<void> saveTrip(String homeId, AwayTrip? t) => _client
