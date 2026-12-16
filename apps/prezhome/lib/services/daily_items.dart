@@ -1,3 +1,4 @@
+import '../utils/calendar_days.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -58,7 +59,7 @@ bool dailyDue(DailyItem item, DateTime? lastMade, DateTime day) {
   final every = item.everyDays;
   if (every == null || !item.active) return false;
   if (lastMade == null) return true;
-  return _date(day).difference(_date(lastMade)).inDays >= every;
+  return calendarDays(_date(lastMade), _date(day)) >= every;
 }
 
 /// Lógica PURA: días ya terminados (como mucho los 7 de antes de hoy) en los

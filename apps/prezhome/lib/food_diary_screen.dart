@@ -1,3 +1,4 @@
+import 'utils/calendar_days.dart';
 import 'widgets/error_view.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -172,7 +173,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
   String _dayLabel() {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final diff = _viewDay.difference(today).inDays;
+    final diff = calendarDays(today, _viewDay);
     if (diff == 0) return context.l.today;
     if (diff == -1) return context.l.yesterday;
     return DateFormat.MMMMd(

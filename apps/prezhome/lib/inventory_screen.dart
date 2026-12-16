@@ -1,3 +1,4 @@
+import 'utils/calendar_days.dart';
 import 'widgets/error_view.dart';
 import 'dart:async';
 
@@ -2282,7 +2283,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final d = DateTime(day.year, day.month, day.day);
-    final diff = today.difference(d).inDays;
+    final diff = calendarDays(d, today);
     if (diff == 0) return context.l.todayLower;
     if (diff == 1) return context.l.yesterdayLower;
     return context.l.panOnDate(d.day, d.month);

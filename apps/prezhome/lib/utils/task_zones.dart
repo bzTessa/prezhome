@@ -1,3 +1,4 @@
+import 'calendar_days.dart';
 import 'package:flutter/material.dart';
 
 import '../models/task.dart';
@@ -154,7 +155,7 @@ class RoomStatus {
     final last = repaso?.lastCompletedAt?.toLocal();
     if (last == null) return null;
     final t = DateTime(today.year, today.month, today.day);
-    return t.difference(DateTime(last.year, last.month, last.day)).inDays;
+    return calendarDays(DateTime(last.year, last.month, last.day), t);
   }
 }
 

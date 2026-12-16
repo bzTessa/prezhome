@@ -1,3 +1,5 @@
+import '../utils/calendar_days.dart';
+
 /// Estado de caducidad de un producto, pensado para que la usuaria lo entienda
 /// de un vistazo con colores cálidos (ver AppColors "Estados de caducidad").
 enum ExpiryStatus {
@@ -158,9 +160,10 @@ class InventoryItem {
   int? get daysUntilBestBefore {
     if (bestBefore == null) return null;
     final today = DateTime.now();
-    return bestBefore!
-        .difference(DateTime(today.year, today.month, today.day))
-        .inDays;
+    return calendarDays(
+      DateTime(today.year, today.month, today.day),
+      bestBefore!,
+    );
   }
 
   // --- API de caducidades ----------------------------------------------------
@@ -201,9 +204,7 @@ class InventoryItem {
     final expiry = effectiveExpiry;
     if (expiry == null) return null;
     final today = DateTime.now();
-    return expiry
-        .difference(DateTime(today.year, today.month, today.day))
-        .inDays;
+    return calendarDays(DateTime(today.year, today.month, today.day), expiry);
   }
 
   /// Estado de caducidad según umbrales cálidos y sencillos:

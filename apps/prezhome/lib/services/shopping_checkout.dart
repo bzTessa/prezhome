@@ -1,3 +1,4 @@
+import '../utils/calendar_days.dart';
 import 'dart:convert';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -522,7 +523,7 @@ class ShoppingCheckout {
       );
       if (prevExp != null &&
           expires != null &&
-          expires.difference(prevExp).inDays.abs() > sameBatchDays) {
+          calendarDays(prevExp, expires).abs() > sameBatchDays) {
         continue;
       }
       // Se suma en la medida de la despensa (1 bote + 570 g = 2 botes, no

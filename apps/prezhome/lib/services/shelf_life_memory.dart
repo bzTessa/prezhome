@@ -1,3 +1,4 @@
+import '../utils/calendar_days.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/inventory_item.dart';
@@ -180,14 +181,14 @@ int? learnedShelfDays({
   DateTime d(DateTime x) => DateTime.utc(x.year, x.month, x.day);
   // Si se sabe cuándo entró en casa, los días de vida van desde ese día.
   if (added != null && previous != null) {
-    final days = d(picked).difference(d(added)).inDays;
+    final days = calendarDays(d(added), d(picked));
     if (days >= 1) return days;
   }
   if (previous == null || estimatedDays == null) {
-    final days = d(picked).difference(d(today)).inDays;
+    final days = calendarDays(d(today), d(picked));
     return days >= 1 ? days : null;
   }
-  final days = estimatedDays + d(picked).difference(d(previous)).inDays;
+  final days = estimatedDays + calendarDays(d(previous), d(picked));
   return days >= 1 ? days : null;
 }
 

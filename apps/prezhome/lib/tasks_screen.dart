@@ -1,3 +1,4 @@
+import 'utils/calendar_days.dart';
 import 'widgets/error_view.dart';
 import 'dart:async';
 import 'dart:math';
@@ -2659,11 +2660,10 @@ class _MaintCard extends StatelessWidget {
     final now = DateTime.now();
     final days = due == null
         ? null
-        : DateTime(
-            due.year,
-            due.month,
-            due.day,
-          ).difference(DateTime(now.year, now.month, now.day)).inDays;
+        : calendarDays(
+            DateTime(now.year, now.month, now.day),
+            DateTime(due.year, due.month, due.day),
+          );
     final sub = [
       if (days != null) context.l.tskMaintInDays(max(0, days)),
       if (task.recurrence != 'once') taskRepeatLabel(context, task),

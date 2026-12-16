@@ -1,3 +1,4 @@
+import '../utils/calendar_days.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/inventory_item.dart';
@@ -56,7 +57,7 @@ class PlanHints {
         final item = InventoryItem.fromMap(m as Map<String, dynamic>);
         final exp = item.effectiveExpiry;
         if (item.isStaple || item.name.trim().isEmpty || exp == null) continue;
-        final days = exp.difference(today).inDays;
+        final days = calendarDays(today, exp);
         if (days >= 0 && days <= 4)
           expiring.add(item.name.trim().toLowerCase());
       }
@@ -86,7 +87,7 @@ class PlanHints {
         0,
         (a, t) => a + ((t['total_amount'] as num?)?.toDouble() ?? 0),
       );
-      final daysInMonth = monthEnd.difference(monthStart).inDays;
+      final daysInMonth = calendarDays(monthStart, monthEnd);
       return PlanHints(
         expiring: expiring,
         costPerServing: costs,
