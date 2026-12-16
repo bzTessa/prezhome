@@ -25,6 +25,7 @@ import '../shopping_list_screen.dart';
 import '../models/home_person.dart';
 import '../models/kid_school.dart';
 import '../services/offline_provider.dart';
+import '../services/rows_cache.dart';
 import '../services/school_sandwiches.dart';
 import '../widgets/kids/kid_school_section.dart';
 import '../models/peques_guide.dart';
@@ -332,11 +333,17 @@ class HomeTabState extends State<HomeTab> {
   /// Inicial del nombre, para el botón de Mi hogar y Ajustes.
   String? _initial;
 
-  Future<Map<String, dynamic>?> _profile() => _profileFuture ??= _client
-      .from('profiles')
-      .select()
-      .eq('id', _client.auth.currentUser!.id)
-      .maybeSingle();
+  // Sin conexión, Hoy enseña la última copia (perfil, plan y tareas) en vez
+  // de un día vacío.
+  Future<Map<String, dynamic>?> _profile() =>
+      _profileFuture ??= RowsCache.fetchOne(
+        'home_profile:${_client.auth.currentUser!.id}',
+        () => _client
+            .from('profiles')
+            .select()
+            .eq('id', _client.auth.currentUser!.id)
+            .maybeSingle(),
+      );
 
   /// Carga las preferencias del dashboard del usuario (orden/visibilidad de
   /// tarjetas y accesos rápidos). Si no hay, usa las por defecto.
@@ -398,13 +405,16 @@ class HomeTabState extends State<HomeTab> {
       String key(DateTime d) => d.toIso8601String().split('T').first;
       final todayKey = key(now);
       final tomorrowKey = key(DateTime(now.year, now.month, now.day + 1));
-      final res = await _client
-          .from('meal_plan_entries')
-          .select(
-            'id, home_id, plan_date, meal_type, recipe_id, ready_meal_id, servings, inventory_item_id, skipped, from_freezer, position, recipes(*), ready_meals(name)',
-          )
-          .eq('home_id', homeId)
-          .inFilter('plan_date', [todayKey, tomorrowKey]);
+      final res = await RowsCache.fetch(
+        'home_today_plan:$homeId:$todayKey',
+        () => _client
+            .from('meal_plan_entries')
+            .select(
+              'id, home_id, plan_date, meal_type, recipe_id, ready_meal_id, servings, inventory_item_id, skipped, from_freezer, position, recipes(*), ready_meals(name)',
+            )
+            .eq('home_id', homeId)
+            .inFilter('plan_date', [todayKey, tomorrowKey]),
+      );
 
       // Tápers de la cocina en lote para hoy y mañana: esa comida ya está
       // hecha (solo falta lo que se hace al momento) y, si estaba congelada,
@@ -725,11 +735,14 @@ class HomeTabState extends State<HomeTab> {
       final homeId = profile?['home_id'] as String?;
       if (homeId == null) return;
 
-      final tasksRes = await _client
-          .from('tasks')
-          .select()
-          .eq('home_id', homeId)
-          .eq('is_done', false);
+      final tasksRes = await RowsCache.fetch(
+        'home_tasks:$homeId',
+        () => _client
+            .from('tasks')
+            .select()
+            .eq('home_id', homeId)
+            .eq('is_done', false),
+      );
       final pending = (tasksRes as List)
           .map((m) => HomeTask.fromMap(m))
           .toList();
@@ -754,7 +767,8 @@ class HomeTabState extends State<HomeTab> {
           .from('tasks')
           .select()
           .eq('home_id', homeId)
-          .gte('last_completed_at', midnight.toIso8601String());
+          .gte('last_completed_at', midnight.toIso8601String())
+          .catchError((_) => <dynamic>[]);
       final doneToday = (doneRes as List)
           .map((m) => HomeTask.fromMap(m))
           .toList();

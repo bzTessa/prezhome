@@ -58,7 +58,7 @@ class TaskScheduler {
       return;
     }
 
-    final next = task.computeNextDue(DateTime.now());
+    final next = task.nextDueAfterDone(DateTime.now());
     if (next == null) {
       await _client
           .from('tasks')
@@ -119,7 +119,7 @@ class TaskScheduler {
       return;
     }
 
-    final next = task.computeNextDue(DateTime.now());
+    final next = task.nextDueAfterDone(DateTime.now());
     if (next == null) {
       await _client
           .from('tasks')
