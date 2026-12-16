@@ -10441,4 +10441,10 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get shopRangeWeek => 'Cijela sedmica';
+
+  @override
+  String get avPhotoGallery => 'Tvoja fotografija';
+
+  @override
+  String get avPhotoCamera => 'Uslikaj';
 }

@@ -10509,4 +10509,10 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get shopRangeWeek => 'Tota la setmana';
+
+  @override
+  String get avPhotoGallery => 'La teva foto';
+
+  @override
+  String get avPhotoCamera => 'Fer foto';
 }

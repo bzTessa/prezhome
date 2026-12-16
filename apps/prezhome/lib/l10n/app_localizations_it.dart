@@ -10509,4 +10509,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get shopRangeWeek => 'Tutta la settimana';
+
+  @override
+  String get avPhotoGallery => 'La tua foto';
+
+  @override
+  String get avPhotoCamera => 'Scatta foto';
 }

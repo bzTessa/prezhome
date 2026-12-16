@@ -2540,5 +2540,7 @@
   "shopRangeHint": "A lista traz o que pedem as refeições do plano nesses dias.",
   "shopRangeTwo": "Hoje e amanhã",
   "shopRangeThree": "Os próximos 3 dias",
-  "shopRangeWeek": "A semana toda"
+  "shopRangeWeek": "A semana toda",
+  "avPhotoGallery": "A tua foto",
+  "avPhotoCamera": "Tirar foto"
 }

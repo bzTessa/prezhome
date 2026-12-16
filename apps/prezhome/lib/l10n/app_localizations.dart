@@ -15362,6 +15362,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Toda la semana'**
   String get shopRangeWeek;
+
+  /// No description provided for @avPhotoGallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu foto'**
+  String get avPhotoGallery;
+
+  /// No description provided for @avPhotoCamera.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacer foto'**
+  String get avPhotoCamera;
 }
 
 class _AppLocalizationsDelegate

@@ -2668,5 +2668,7 @@
   "shopRangeHint": "The list brings what the planned meals need on those days.",
   "shopRangeTwo": "Today and tomorrow",
   "shopRangeThree": "The next 3 days",
-  "shopRangeWeek": "The whole week"
+  "shopRangeWeek": "The whole week",
+  "avPhotoGallery": "Your photo",
+  "avPhotoCamera": "Take photo"
 }

@@ -2540,5 +2540,7 @@
   "shopRangeHint": "La lista porta ciò che servono i pasti del piano in quei giorni.",
   "shopRangeTwo": "Oggi e domani",
   "shopRangeThree": "I prossimi 3 giorni",
-  "shopRangeWeek": "Tutta la settimana"
+  "shopRangeWeek": "Tutta la settimana",
+  "avPhotoGallery": "La tua foto",
+  "avPhotoCamera": "Scatta foto"
 }

@@ -2540,5 +2540,7 @@
   "shopRangeHint": "Die Liste holt, was die geplanten Mahlzeiten an diesen Tagen brauchen.",
   "shopRangeTwo": "Heute und morgen",
   "shopRangeThree": "Die nächsten 3 Tage",
-  "shopRangeWeek": "Die ganze Woche"
+  "shopRangeWeek": "Die ganze Woche",
+  "avPhotoGallery": "Dein Foto",
+  "avPhotoCamera": "Foto machen"
 }

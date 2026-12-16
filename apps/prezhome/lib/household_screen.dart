@@ -268,10 +268,19 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
   }
 
   Future<void> _pickAvatar(String name, String id, bool hasAccount) async {
+    final homeId = (await _future).homeId;
+    if (!mounted) return;
     final choice = await showAvatarPicker(
       context,
       name: name,
       current: PersonAvatars.keyFor(id),
+      onUploadPhoto: homeId == null
+          ? null
+          : (bytes) => PersonAvatars.uploadPhoto(
+              _client,
+              homeId: homeId,
+              bytes: bytes,
+            ),
     );
     if (choice == null || !mounted) return;
     try {

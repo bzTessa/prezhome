@@ -10483,4 +10483,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopRangeWeek => 'The whole week';
+
+  @override
+  String get avPhotoGallery => 'Your photo';
+
+  @override
+  String get avPhotoCamera => 'Take photo';
 }

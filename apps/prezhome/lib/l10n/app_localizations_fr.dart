@@ -10542,4 +10542,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shopRangeWeek => 'Toute la semaine';
+
+  @override
+  String get avPhotoGallery => 'Ta photo';
+
+  @override
+  String get avPhotoCamera => 'Prendre une photo';
 }
