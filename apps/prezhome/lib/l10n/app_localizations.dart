@@ -13899,6 +13899,12 @@ abstract class AppLocalizations {
   /// **'Tu casa'**
   String get casaYourHome;
 
+  /// No description provided for @casaToDo.
+  ///
+  /// In es, this message translates to:
+  /// **'Por hacer'**
+  String get casaToDo;
+
   /// No description provided for @planChipAi.
   ///
   /// In es, this message translates to:

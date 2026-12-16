@@ -9254,6 +9254,9 @@ class AppLocalizationsBs extends AppLocalizations {
   String get casaYourHome => 'Tvoj dom';
 
   @override
+  String get casaToDo => 'Za uraditi';
+
+  @override
   String get planChipAi => 'Uz AI';
 
   @override

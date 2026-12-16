@@ -66,6 +66,10 @@ class TasksScreenState extends State<TasksScreen> {
   // Vista elegida en la píldora de arriba.
   _TaskView _view = _TaskView.pending;
 
+  /// Arriba de Casa: 0 = Por hacer (tareas, habitaciones, mantenimiento),
+  /// 1 = Tu casa (mascotas, facturas, coche, papeles…).
+  int _casaTab = 0;
+
   // Tareas que se están marcando como hechas: su tarjeta se ve hecha al
   // instante, sin esperar a la base de datos.
   final Set<String> _completing = {};
@@ -995,14 +999,66 @@ class TasksScreenState extends State<TasksScreen> {
                   WarmTabHeader(
                     title: context.l.tabLabel('tareas'),
                     icon: Icons.check_circle_rounded,
+                    bottom: widget.tasksEnabled ? _casaPill() : null,
                   ),
-                  Expanded(child: _body()),
+                  Expanded(child: _casaBody()),
                 ],
               )
-            : _body(),
+            : Column(
+                children: [
+                  if (widget.tasksEnabled)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.lg,
+                        AppSpacing.sm,
+                        AppSpacing.lg,
+                        0,
+                      ),
+                      child: _casaPill(),
+                    ),
+                  Expanded(child: _casaBody()),
+                ],
+              ),
       ),
     );
   }
+
+  Widget _casaPill() => SegmentedPill(
+    labels: [context.l.casaToDo, context.l.casaYourHome],
+    selected: _casaTab,
+    onChanged: (i) {
+      HapticFeedback.selectionClick();
+      setState(() => _casaTab = i);
+    },
+  );
+
+  /// Por hacer y Tu casa se guardan vivos para no recargar al cambiar.
+  Widget _casaBody() {
+    if (!widget.tasksEnabled) return _homePane();
+    return IndexedStack(index: _casaTab, children: [_body(), _homePane()]);
+  }
+
+  /// «Tu casa»: los apartados de la casa como fichas.
+  Widget _homePane() => FutureBuilder<_TasksData>(
+    future: _future,
+    builder: (context, snapshot) {
+      final homeId = snapshot.data?.homeId;
+      if (homeId == null) {
+        return snapshot.connectionState == ConnectionState.waiting
+            ? const SizedBox.shrink()
+            : Center(child: Text(context.l.planNoHome));
+      }
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.md,
+          AppSpacing.lg,
+          120,
+        ),
+        children: [CasaSection(homeId: homeId, showDue: false)],
+      );
+    },
+  );
 
   Widget _body() {
     return FutureBuilder<_TasksData>(
@@ -1019,8 +1075,8 @@ class TasksScreenState extends State<TasksScreen> {
         if (data.homeId == null) {
           return Center(child: Text(context.l.planNoHome));
         }
-        final casa = CasaSection(homeId: data.homeId!);
-        if (!widget.tasksEnabled || data.tasks.isEmpty) {
+        final casa = CasaSection(homeId: data.homeId!, showTiles: false);
+        if (data.tasks.isEmpty) {
           return ListView(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.lg,
@@ -1030,16 +1086,15 @@ class TasksScreenState extends State<TasksScreen> {
             ),
             children: [
               casa,
-              if (widget.tasksEnabled)
-                EmptyState(
-                  title: context.l.tskEmptyTitle,
-                  message: context.l.tskEmptyHint,
-                  image: 'assets/images/vacio_tareas.png',
-                  actionLabel: context.l.tskNew,
-                  onAction: () => _openNew(data),
-                  secondaryLabel: context.l.tskStartTypical,
-                  onSecondary: () => _startTypical(data),
-                ),
+              EmptyState(
+                title: context.l.tskEmptyTitle,
+                message: context.l.tskEmptyHint,
+                image: 'assets/images/vacio_tareas.png',
+                actionLabel: context.l.tskNew,
+                onAction: () => _openNew(data),
+                secondaryLabel: context.l.tskStartTypical,
+                onSecondary: () => _startTypical(data),
+              ),
             ],
           );
         }
@@ -1380,12 +1435,6 @@ class TasksScreenState extends State<TasksScreen> {
             }
         }
 
-        entries.add(
-          (_) => Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.xl),
-            child: CasaSection(homeId: data.homeId!, showDue: false),
-          ),
-        );
         // Marcador de puntos solo con el "Modo Puntos".
         // Y solo si sois dos o más: con una persona no compara nada.
         if (data.pointsEnabled && data.members.length > 1) {
