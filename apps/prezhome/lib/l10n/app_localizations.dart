@@ -1226,7 +1226,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopFromPlan.
   ///
   /// In es, this message translates to:
-  /// **'Del plan de la semana'**
+  /// **'Del plan'**
   String get shopFromPlan;
 
   /// No description provided for @shopCountIn.
@@ -15332,6 +15332,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Sin marcar'**
   String get kidDayUnset;
+
+  /// No description provided for @shopRangeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Para cuántos días?'**
+  String get shopRangeTitle;
+
+  /// No description provided for @shopRangeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'La lista trae lo que piden las comidas del plan en esos días.'**
+  String get shopRangeHint;
+
+  /// No description provided for @shopRangeTwo.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy y mañana'**
+  String get shopRangeTwo;
+
+  /// No description provided for @shopRangeThree.
+  ///
+  /// In es, this message translates to:
+  /// **'Los próximos 3 días'**
+  String get shopRangeThree;
+
+  /// No description provided for @shopRangeWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Toda la semana'**
+  String get shopRangeWeek;
 }
 
 class _AppLocalizationsDelegate

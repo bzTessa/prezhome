@@ -498,7 +498,7 @@
   "undo": "Deshacer",
   "couldNotUndo": "No se pudo deshacer",
   "shopToCart": "Al carrito",
-  "shopFromPlan": "Del plan de la semana",
+  "shopFromPlan": "Del plan",
   "shopCountIn": "Contar en",
   "shopCountPack": "Envases del súper",
   "shopCountPiece": "Piezas",
@@ -6723,5 +6723,10 @@
   "kidCanteenAsk": "¿Come en el comedor entre semana?",
   "kidCanteenWeekdays": "Sí, de lunes a viernes",
   "kidCanteenNever": "No, come en casa",
-  "kidDayUnset": "Sin marcar"
+  "kidDayUnset": "Sin marcar",
+  "shopRangeTitle": "¿Para cuántos días?",
+  "shopRangeHint": "La lista trae lo que piden las comidas del plan en esos días.",
+  "shopRangeTwo": "Hoy y mañana",
+  "shopRangeThree": "Los próximos 3 días",
+  "shopRangeWeek": "Toda la semana"
 }

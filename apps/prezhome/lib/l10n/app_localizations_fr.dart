@@ -805,7 +805,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shopToCart => 'Au panier';
 
   @override
-  String get shopFromPlan => 'Du planning de la semaine';
+  String get shopFromPlan => 'Du planning';
 
   @override
   String get shopCountIn => 'Compter en';
@@ -10526,4 +10526,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get kidDayUnset => 'À définir';
+
+  @override
+  String get shopRangeTitle => 'Pour combien de jours ?';
+
+  @override
+  String get shopRangeHint =>
+      'La liste reprend ce que demandent les repas prévus ces jours-là.';
+
+  @override
+  String get shopRangeTwo => 'Aujourd\'hui et demain';
+
+  @override
+  String get shopRangeThree => 'Les 3 prochains jours';
+
+  @override
+  String get shopRangeWeek => 'Toute la semaine';
 }

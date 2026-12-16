@@ -800,7 +800,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get shopToCart => 'U korpu';
 
   @override
-  String get shopFromPlan => 'Iz sedmičnog plana';
+  String get shopFromPlan => 'Iz plana';
 
   @override
   String get shopCountIn => 'Brojati u';
@@ -10425,4 +10425,20 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get kidDayUnset => 'Nije označeno';
+
+  @override
+  String get shopRangeTitle => 'Za koliko dana?';
+
+  @override
+  String get shopRangeHint =>
+      'Lista donosi ono što traže planirani obroci tih dana.';
+
+  @override
+  String get shopRangeTwo => 'Danas i sutra';
+
+  @override
+  String get shopRangeThree => 'Sljedeća 3 dana';
+
+  @override
+  String get shopRangeWeek => 'Cijela sedmica';
 }

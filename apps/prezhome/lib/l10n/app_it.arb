@@ -186,7 +186,7 @@
   "undo": "Annulla",
   "couldNotUndo": "Impossibile annullare",
   "shopToCart": "Nel carrello",
-  "shopFromPlan": "Dal piano della settimana",
+  "shopFromPlan": "Dal piano",
   "shopCountIn": "Contare in",
   "shopCountPack": "Confezioni del supermercato",
   "shopCountPiece": "Pezzi",
@@ -2535,5 +2535,10 @@
   "kidCanteenAsk": "Mangia in mensa durante la settimana?",
   "kidCanteenWeekdays": "Sì, dal lunedì al venerdì",
   "kidCanteenNever": "No, a casa",
-  "kidDayUnset": "Da definire"
+  "kidDayUnset": "Da definire",
+  "shopRangeTitle": "Per quanti giorni?",
+  "shopRangeHint": "La lista porta ciò che servono i pasti del piano in quei giorni.",
+  "shopRangeTwo": "Oggi e domani",
+  "shopRangeThree": "I prossimi 3 giorni",
+  "shopRangeWeek": "Tutta la settimana"
 }

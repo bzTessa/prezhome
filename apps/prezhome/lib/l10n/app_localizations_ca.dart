@@ -800,7 +800,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get shopToCart => 'Al carro';
 
   @override
-  String get shopFromPlan => 'Del pla de la setmana';
+  String get shopFromPlan => 'Del pla';
 
   @override
   String get shopCountIn => 'Comptar en';
@@ -10493,4 +10493,20 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get kidDayUnset => 'Sense marcar';
+
+  @override
+  String get shopRangeTitle => 'Per a quants dies?';
+
+  @override
+  String get shopRangeHint =>
+      'La llista porta el que demanen els àpats del pla en aquests dies.';
+
+  @override
+  String get shopRangeTwo => 'Avui i demà';
+
+  @override
+  String get shopRangeThree => 'Els propers 3 dies';
+
+  @override
+  String get shopRangeWeek => 'Tota la setmana';
 }

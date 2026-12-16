@@ -186,7 +186,7 @@
   "undo": "Undo",
   "couldNotUndo": "Couldn't undo",
   "shopToCart": "To cart",
-  "shopFromPlan": "From this week's plan",
+  "shopFromPlan": "From the plan",
   "shopCountIn": "Count in",
   "shopCountPack": "Store packs",
   "shopCountPiece": "Pieces",
@@ -2663,5 +2663,10 @@
   "kidCanteenAsk": "School lunch on weekdays?",
   "kidCanteenWeekdays": "Yes, Monday to Friday",
   "kidCanteenNever": "No, at home",
-  "kidDayUnset": "Not set"
+  "kidDayUnset": "Not set",
+  "shopRangeTitle": "For how many days?",
+  "shopRangeHint": "The list brings what the planned meals need on those days.",
+  "shopRangeTwo": "Today and tomorrow",
+  "shopRangeThree": "The next 3 days",
+  "shopRangeWeek": "The whole week"
 }

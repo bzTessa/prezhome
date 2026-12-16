@@ -186,7 +186,7 @@
   "undo": "Annuler",
   "couldNotUndo": "Impossible d'annuler",
   "shopToCart": "Au panier",
-  "shopFromPlan": "Du planning de la semaine",
+  "shopFromPlan": "Du planning",
   "shopCountIn": "Compter en",
   "shopCountPack": "Emballages du magasin",
   "shopCountPiece": "Pièces",
@@ -2535,5 +2535,10 @@
   "kidCanteenAsk": "Mange-t-il à la cantine en semaine ?",
   "kidCanteenWeekdays": "Oui, du lundi au vendredi",
   "kidCanteenNever": "Non, à la maison",
-  "kidDayUnset": "À définir"
+  "kidDayUnset": "À définir",
+  "shopRangeTitle": "Pour combien de jours ?",
+  "shopRangeHint": "La liste reprend ce que demandent les repas prévus ces jours-là.",
+  "shopRangeTwo": "Aujourd'hui et demain",
+  "shopRangeThree": "Les 3 prochains jours",
+  "shopRangeWeek": "Toute la semaine"
 }
