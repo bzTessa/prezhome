@@ -415,6 +415,27 @@ class AwayTrip {
   int get nights => until.difference(from).inDays + 1;
 }
 
+/// Las tareas que se repiten no se acumulan durante un viaje: lo que tocaba
+/// mientras la casa estaba fuera pasa al día de vuelta. Las puntuales no se
+/// mueven. Cambia solo cómo se ve (next_due de una copia de cada fila).
+List<Map<String, dynamic>> pauseTasksForTrip(
+  List<dynamic> rows,
+  AwayTrip? trip,
+) {
+  final out = <Map<String, dynamic>>[];
+  for (final r in rows) {
+    final m = Map<String, dynamic>.from(r as Map);
+    if (trip != null && (m['recurrence'] ?? 'once') != 'once') {
+      final due = _parse(m['next_due']) ?? _parse(m['due_date']);
+      if (due != null && trip.covers(due)) {
+        m['next_due'] = _date(trip.until.add(const Duration(days: 1)));
+      }
+    }
+    out.add(m);
+  }
+  return out;
+}
+
 /// Lo que caduca mientras la casa está fuera (o antes de irse): hasta el
 /// día de vuelta, sin lo que ya está en el congelador.
 bool expiresDuringTrip(

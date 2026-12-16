@@ -159,6 +159,21 @@ class HomeExtras {
     return t == null || t.isOver(DateTime.now()) ? null : t;
   }
 
+  /// El último viaje del hogar, aunque ya se haya vuelto (para no dar por
+  /// atrasado lo que tocaba fuera). Null si no hay o si falla.
+  Future<AwayTrip?> lastTrip(String homeId) async {
+    try {
+      final row = await _client
+          .from('homes')
+          .select('away_from, away_until, away_checklist')
+          .eq('id', homeId)
+          .maybeSingle();
+      return AwayTrip.fromHome(row);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> saveTrip(String homeId, AwayTrip? t) => _client
       .from('homes')
       .update(

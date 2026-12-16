@@ -448,7 +448,12 @@ class TasksScreenState extends State<TasksScreen> {
           .order('is_done')
           .order('created_at', ascending: false),
     );
-    final tasks = (tasksRes as List).map((m) => HomeTask.fromMap(m)).toList();
+    // Lo que tocaba durante un viaje no sale como atrasado.
+    final trip = await HomeExtras(_client).lastTrip(homeId);
+    final tasks = pauseTasksForTrip(
+      tasksRes as List,
+      trip,
+    ).map(HomeTask.fromMap).toList();
 
     // Puntos por usuario
     final pointsRes = await RowsCache.fetch(
