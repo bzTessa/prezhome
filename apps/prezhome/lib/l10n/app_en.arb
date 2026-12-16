@@ -591,7 +591,7 @@
   "tskClaim": "Claim {title}",
   "tskOverdue": "Overdue",
   "tskPts": "{points} pts",
-  "tskView": "{view, select, pending{To do} pool{Pool} other{Done}}",
+  "tskView": "{view, select, pending{To do} pool{Unassigned} other{Done}}",
   "tskOtherDay": "Another day",
   "tskEdit": "Edit task",
   "tskNameHint": "Task name",

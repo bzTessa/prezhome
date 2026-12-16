@@ -2279,7 +2279,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String tskView(String view) {
     String _temp0 = intl.Intl.selectLogic(view, {
       'pending': 'Na čekanju',
-      'pool': 'Zajedničko',
+      'pool': 'Nedodijeljeno',
       'other': 'Urađeno',
     });
     return '$_temp0';

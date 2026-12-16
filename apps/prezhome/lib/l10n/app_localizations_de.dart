@@ -2290,7 +2290,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String tskView(String view) {
     String _temp0 = intl.Intl.selectLogic(view, {
       'pending': 'Offen',
-      'pool': 'Pool',
+      'pool': 'Nicht zugewiesen',
       'other': 'Erledigt',
     });
     return '$_temp0';
