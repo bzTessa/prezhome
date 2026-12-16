@@ -5772,6 +5772,11 @@ class AppLocalizationsBs extends AppLocalizations {
   String get tskMaintHide => 'Sakrij prijedloge';
 
   @override
+  String tskMaintMore(int count) {
+    return 'Prikaži još $count';
+  }
+
+  @override
   String get pcDiaryTitle => 'Upiši u moj dnevnik';
 
   @override

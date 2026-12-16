@@ -456,6 +456,17 @@ class AppTheme {
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),
       ),
+      // El calendario de una fecha salía en el rosa de Material por defecto;
+      // mismo crema que los diálogos y el calendario de rango.
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: AppColors.cream,
+        surfaceTintColor: Colors.transparent,
+        headerForegroundColor: AppColors.ink,
+        dividerColor: AppColors.line,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+      ),
       dialogTheme: DialogThemeData(
         backgroundColor: AppColors.cream,
         surfaceTintColor: Colors.transparent,

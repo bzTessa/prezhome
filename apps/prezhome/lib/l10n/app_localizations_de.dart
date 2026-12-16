@@ -5836,6 +5836,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tskMaintHide => 'Vorschläge ausblenden';
 
   @override
+  String tskMaintMore(int count) {
+    return '$count weitere anzeigen';
+  }
+
+  @override
   String get pcDiaryTitle => 'Ins Tagebuch eintragen';
 
   @override

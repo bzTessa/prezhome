@@ -5830,6 +5830,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tskMaintHide => 'Nascondi suggerimenti';
 
   @override
+  String tskMaintMore(int count) {
+    return 'Vedi altri $count';
+  }
+
+  @override
   String get pcDiaryTitle => 'Segna nel mio diario';
 
   @override

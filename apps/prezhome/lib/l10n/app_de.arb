@@ -1458,6 +1458,7 @@
   "tskMaintRecentSub": "Wieder am {when}",
   "tskMaintAdded": "Zur Wartung hinzugefügt",
   "tskMaintHide": "Vorschläge ausblenden",
+  "tskMaintMore": "{count} weitere anzeigen",
   "pcDiaryTitle": "Ins Tagebuch eintragen",
   "pcDiarySub": "1 Portion · {kcal} kcal, bei der aktuellen Mahlzeit",
   "pcDiaryOnly": "Ins Tagebuch eintragen",

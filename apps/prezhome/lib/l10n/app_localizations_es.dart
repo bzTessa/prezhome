@@ -5835,6 +5835,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tskMaintHide => 'Ocultar sugerencias';
 
   @override
+  String tskMaintMore(int count) {
+    return 'Ver $count más';
+  }
+
+  @override
   String get pcDiaryTitle => 'Apuntar en mi diario';
 
   @override
@@ -8621,7 +8626,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get xtPlants => 'Plantas';
 
   @override
-  String get xtPlantsSub => 'Riego y abono en Tareas';
+  String get xtPlantsSub => 'Riego y abono en Casa';
 
   @override
   String get xtCar => 'Coche';
@@ -8690,7 +8695,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String carCareAddFor(String name) {
-    return 'Algo de $name';
+    return '¿Qué le toca a $name?';
   }
 
   @override
@@ -8769,10 +8774,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get plantEmptyMsg =>
-      'Apunta tus plantas y cada cuánto se riegan. Las tareas de riego y abono aparecen solas en Tareas.';
+      'Apunta tus plantas y cada cuánto se riegan. Las tareas de riego y abono aparecen solas en Casa.';
 
   @override
-  String get plantTasksTitle => 'En Tareas';
+  String get plantTasksTitle => 'En Casa';
 
   @override
   String get plantTasksHint =>
@@ -8978,7 +8983,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guTasksHint =>
-      'Se apuntan en Tareas el día que toca: la víspera, ese día o el siguiente.';
+      'Se apuntan en Casa el día que toca: la víspera, ese día o el siguiente.';
 
   @override
   String xtGuestsDue(String title, int count) {

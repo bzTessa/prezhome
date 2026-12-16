@@ -165,6 +165,9 @@ class WarmMealHero extends StatelessWidget {
                             backgroundColor: comida.color,
                             foregroundColor: comida.onColor,
                             minimumSize: const Size(0, 44),
+                            // Con el relleno de serie, «Cocinar ahora» se
+                            // cortaba en móviles de 400 px.
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
                           ),
                           child: Text(
                             actionLabel,

@@ -2561,6 +2561,7 @@ class _SearchBar extends StatelessWidget {
         onChanged: onChanged,
         textInputAction: TextInputAction.search,
         style: TextStyle(color: AppColors.ink, fontSize: 15),
+        textAlignVertical: TextAlignVertical.center,
         decoration: InputDecoration(
           hintText: context.l.recSearchHint,
           hintStyle: TextStyle(color: AppColors.ink.withValues(alpha: 0.45)),

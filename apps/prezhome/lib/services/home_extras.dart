@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/home_extras.dart';
@@ -6,6 +7,7 @@ import '../models/ingredient.dart';
 import '../models/shopping_list_item.dart';
 import '../models/task.dart';
 import '../utils/pantry_ideas.dart';
+import '../utils/practical_quantity.dart';
 import '../utils/shopping_categories.dart';
 import 'count_prefs.dart';
 import 'plan_shopping.dart';
@@ -324,7 +326,7 @@ class HomeExtras {
           .eq('home_id', e.homeId),
       _client
           .from('shopping_list_items')
-          .select('name')
+          .select('id, name, quantity, unit')
           .eq('home_id', e.homeId)
           .eq('checked', false),
     ]);
@@ -356,27 +358,54 @@ class HomeExtras {
           isStaple: m['is_staple'] == true,
         ),
     ];
-    final inList = [for (final m in r[3]) '${m['name'] ?? ''}'];
+    final inList = [
+      for (final m in r[3])
+        (
+          id: '${m['id']}',
+          name: '${m['name'] ?? ''}',
+          qty: (m['quantity'] as num?)?.toDouble(),
+          unit: m['unit'] as String?,
+        ),
+    ];
     final lines = shoppingLines(
       planShoppingNeeds(ingredients, pantry),
       modes: await CountPrefs(_client).load(e.homeId),
     );
+    // La primera vez suma lo de los invitados a lo que ya hay en la lista;
+    // si se vuelve a pulsar, solo añade lo que falte (no suma dos veces).
+    final prefs = await SharedPreferences.getInstance();
+    const sentKey = 'guest_list_sent';
+    final sent = prefs.getStringList(sentKey) ?? const <String>[];
+    final merged = mergeIntoList(
+      lines,
+      inList,
+      sumExisting: !sent.contains(e.id),
+    );
     final add = [
-      for (final l in lines)
-        if (!inList.any((n) => pantryNameMatches(l.name, n)))
-          ShoppingListItem(
-            homeId: e.homeId,
-            name: l.name,
-            quantity: l.qty,
-            unit: l.unit,
-            category: defaultCategoryFor(l.name),
-          ),
+      for (final l in merged.add)
+        ShoppingListItem(
+          homeId: e.homeId,
+          name: l.name,
+          quantity: l.qty,
+          unit: l.unit,
+          category: defaultCategoryFor(l.name),
+        ),
     ];
-    if (add.isEmpty) return 0;
-    await _client.from('shopping_list_items').insert([
-      for (final i in add) i.toInsertMap(),
-    ]);
-    return add.length;
+    for (final u in merged.update) {
+      await _client
+          .from('shopping_list_items')
+          .update({'quantity': u.qty})
+          .eq('id', u.id);
+    }
+    if (add.isNotEmpty) {
+      await _client.from('shopping_list_items').insert([
+        for (final i in add) i.toInsertMap(),
+      ]);
+    }
+    if (e.id != null && !sent.contains(e.id)) {
+      await prefs.setStringList(sentKey, [...sent, e.id!]);
+    }
+    return add.length + merged.update.length;
   }
 
   // ── Plantas ────────────────────────────────────────────────────────────
@@ -489,4 +518,41 @@ class HomeExtras {
 
   Future<void> undoCarCare(CarCare before) =>
       _client.from('car_care').update(before.toMap()).eq('id', before.id!);
+}
+
+/// Lo que una comida aparte (invitados) añade a la lista: si el producto ya
+/// está en la lista con la misma unidad, se suma a esa fila (lo de la
+/// semana no cubre lo de los invitados); si está sin cantidad, se deja;
+/// si no está, o en otra unidad, va como fila nueva.
+({
+  List<({String id, double qty})> update,
+  List<({String name, double? qty, String? unit})> add,
+})
+mergeIntoList(
+  List<({String name, double? qty, String? unit})> lines,
+  List<({String id, String name, double? qty, String? unit})> list, {
+  bool sumExisting = true,
+}) {
+  String u(String? x) => (x ?? '').trim().toLowerCase();
+  final update = <({String id, double qty})>[];
+  final add = <({String name, double? qty, String? unit})>[];
+  for (final l in lines) {
+    final same = list.where((r) => pantryNameMatches(l.name, r.name)).toList();
+    if (same.isEmpty) {
+      add.add(l);
+      continue;
+    }
+    // Ya en la lista sin cantidad: quien compra decide cuánto.
+    if (!sumExisting) continue;
+    // Aceite, sal, especias: con la botella o el bote de la semana basta.
+    if (isPantryBasic(l.name) || isCondiment(l.name)) continue;
+    if (same.any((r) => r.qty == null) || l.qty == null) continue;
+    final row = same.where((r) => u(r.unit) == u(l.unit)).firstOrNull;
+    if (row != null) {
+      update.add((id: row.id, qty: row.qty! + l.qty!));
+    } else {
+      add.add(l);
+    }
+  }
+  return (update: update, add: add);
 }

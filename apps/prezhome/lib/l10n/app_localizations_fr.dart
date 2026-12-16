@@ -5855,6 +5855,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tskMaintHide => 'Masquer les suggestions';
 
   @override
+  String tskMaintMore(int count) {
+    return 'Voir $count de plus';
+  }
+
+  @override
   String get pcDiaryTitle => 'Noter dans mon journal';
 
   @override

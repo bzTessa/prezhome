@@ -9,8 +9,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'models/dashboard_prefs.dart';
+import 'models/home_extras.dart';
 import 'models/task.dart';
 import 'services/calendar_sync.dart';
+import 'services/home_extras.dart';
 import 'services/push.dart';
 import 'services/plan_prefs.dart';
 import 'services/shopping_checkout.dart';
@@ -332,10 +334,14 @@ class TasksScreenState extends State<TasksScreen> {
 
   /// Casa nueva sin tareas: las de siempre de un toque, para hoy y con su
   /// repetición, sin repartir (en casa puede haber peques).
+  bool _startingTypical = false;
+
   Future<void> _startTypical(_TasksData data) async {
     final user = _client.auth.currentUser;
     final homeId = data.homeId;
-    if (user == null || homeId == null) return;
+    // Un segundo toque mientras se guardan duplicaba las cinco tareas.
+    if (user == null || homeId == null || _startingTypical) return;
+    _startingTypical = true;
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     HapticFeedback.lightImpact();
@@ -359,6 +365,7 @@ class TasksScreenState extends State<TasksScreen> {
       ]);
       _reload();
     } catch (e) {
+      _startingTypical = false;
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -1056,8 +1063,11 @@ class TasksScreenState extends State<TasksScreen> {
             : [
                 for (final p in maintenancePresets)
                   if (!titles.contains(
-                    context.l.maintPreset(p.key).toLowerCase(),
-                  ))
+                        context.l.maintPreset(p.key).toLowerCase(),
+                      ) &&
+                      // Con Coche encendido, la ITV se lleva allí.
+                      !(p.key == 'car' &&
+                          HomeExtras.current.value.contains(HomeExtra.car)))
                     p,
               ];
         // Hechas hoy: las puntuales marcadas y las recurrentes completadas.
@@ -2514,7 +2524,7 @@ class _UpcomingRow extends StatelessWidget {
 
 /// Mantenimiento de la casa: lo de cada mes o más (filtros, caldera, ITV...)
 /// con su próxima fecha, y sugerencias para añadir con un toque.
-class _MaintenanceSection extends StatelessWidget {
+class _MaintenanceSection extends StatefulWidget {
   const _MaintenanceSection({
     required this.tasks,
     required this.suggestions,
@@ -2531,7 +2541,24 @@ class _MaintenanceSection extends StatelessWidget {
   final VoidCallback onHide;
 
   @override
+  State<_MaintenanceSection> createState() => _MaintenanceSectionState();
+}
+
+class _MaintenanceSectionState extends State<_MaintenanceSection> {
+  /// Al empezar, seis ideas (dos filas); el resto con «Ver N más».
+  static const _firstShown = 6;
+  bool _all = false;
+
+  @override
   Widget build(BuildContext context) {
+    final tasks = widget.tasks;
+    final onTapTask = widget.onTapTask;
+    final onAdd = widget.onAdd;
+    final onHide = widget.onHide;
+    final hidden = _all ? 0 : widget.suggestions.length - _firstShown;
+    final suggestions = hidden > 0
+        ? widget.suggestions.take(_firstShown).toList()
+        : widget.suggestions;
     final locale = Localizations.localeOf(context).toString();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2641,6 +2668,13 @@ class _MaintenanceSection extends StatelessWidget {
               );
             },
           ),
+          if (hidden > 0)
+            Align(
+              child: TextButton(
+                onPressed: () => setState(() => _all = true),
+                child: Text(context.l.tskMaintMore(hidden)),
+              ),
+            ),
         ],
       ],
     );

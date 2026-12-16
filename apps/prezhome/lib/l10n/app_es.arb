@@ -3643,6 +3643,14 @@
   },
   "tskMaintAdded": "Añadida a mantenimiento",
   "tskMaintHide": "Ocultar sugerencias",
+  "tskMaintMore": "Ver {count} más",
+  "@tskMaintMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pcDiaryTitle": "Apuntar en mi diario",
   "pcDiarySub": "1 ración · {kcal} kcal, en la comida que toca ahora",
   "pcDiaryOnly": "Apuntar en mi diario",
@@ -5469,7 +5477,7 @@
   "xtGuests": "Invitados",
   "xtGuestsSub": "Menú para todos, compra y tareas",
   "xtPlants": "Plantas",
-  "xtPlantsSub": "Riego y abono en Tareas",
+  "xtPlantsSub": "Riego y abono en Casa",
   "xtCar": "Coche",
   "xtCarSub": "ITV, taller, ruedas e impuesto",
   "carEveryYears": "{count, plural, =1{Cada año} other{Cada {count} años}}",
@@ -5512,7 +5520,7 @@
   "carName": "Cómo lo llamáis",
   "carNameHint": "El coche, la furgo, la moto…",
   "carPlate": "Matrícula (opcional)",
-  "carCareAddFor": "Algo de {name}",
+  "carCareAddFor": "¿Qué le toca a {name}?",
   "@carCareAddFor": {
     "placeholders": {
       "name": {
@@ -5574,8 +5582,8 @@
   },
   "plantAdd": "Añadir planta",
   "plantEmptyTitle": "Que no se quede ninguna sin regar",
-  "plantEmptyMsg": "Apunta tus plantas y cada cuánto se riegan. Las tareas de riego y abono aparecen solas en Tareas.",
-  "plantTasksTitle": "En Tareas",
+  "plantEmptyMsg": "Apunta tus plantas y cada cuánto se riegan. Las tareas de riego y abono aparecen solas en Casa.",
+  "plantTasksTitle": "En Casa",
   "plantTasksHint": "Las plantas que se riegan igual van en una sola tarea.",
   "plantPresetHint": "Elige qué planta es y ponemos su riego habitual. Lo puedes cambiar.",
   "plantKind": "{kind, select, pothos{Potos} monstera{Monstera} ficus{Ficus} calathea{Calathea} orchid{Orquídea} snake{Sansevieria} succulent{Suculenta} cactus{Cactus} herbs{Aromáticas} other{Otra}}",
@@ -5697,7 +5705,7 @@
     }
   },
   "guTasks": "Tareas",
-  "guTasksHint": "Se apuntan en Tareas el día que toca: la víspera, ese día o el siguiente.",
+  "guTasksHint": "Se apuntan en Casa el día que toca: la víspera, ese día o el siguiente.",
   "xtGuestsDue": "{title} · {count, plural, =1{1 persona} other{{count} personas}}",
   "@xtGuestsDue": {
     "placeholders": {

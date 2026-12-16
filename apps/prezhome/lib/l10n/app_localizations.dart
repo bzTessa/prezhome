@@ -8860,6 +8860,12 @@ abstract class AppLocalizations {
   /// **'Ocultar sugerencias'**
   String get tskMaintHide;
 
+  /// No description provided for @tskMaintMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver {count} más'**
+  String tskMaintMore(int count);
+
   /// No description provided for @pcDiaryTitle.
   ///
   /// In es, this message translates to:
@@ -13020,7 +13026,7 @@ abstract class AppLocalizations {
   /// No description provided for @xtPlantsSub.
   ///
   /// In es, this message translates to:
-  /// **'Riego y abono en Tareas'**
+  /// **'Riego y abono en Casa'**
   String get xtPlantsSub;
 
   /// No description provided for @xtCar.
@@ -13110,7 +13116,7 @@ abstract class AppLocalizations {
   /// No description provided for @carCareAddFor.
   ///
   /// In es, this message translates to:
-  /// **'Algo de {name}'**
+  /// **'¿Qué le toca a {name}?'**
   String carCareAddFor(String name);
 
   /// No description provided for @carItvHint.
@@ -13188,13 +13194,13 @@ abstract class AppLocalizations {
   /// No description provided for @plantEmptyMsg.
   ///
   /// In es, this message translates to:
-  /// **'Apunta tus plantas y cada cuánto se riegan. Las tareas de riego y abono aparecen solas en Tareas.'**
+  /// **'Apunta tus plantas y cada cuánto se riegan. Las tareas de riego y abono aparecen solas en Casa.'**
   String get plantEmptyMsg;
 
   /// No description provided for @plantTasksTitle.
   ///
   /// In es, this message translates to:
-  /// **'En Tareas'**
+  /// **'En Casa'**
   String get plantTasksTitle;
 
   /// No description provided for @plantTasksHint.
@@ -13428,7 +13434,7 @@ abstract class AppLocalizations {
   /// No description provided for @guTasksHint.
   ///
   /// In es, this message translates to:
-  /// **'Se apuntan en Tareas el día que toca: la víspera, ese día o el siguiente.'**
+  /// **'Se apuntan en Casa el día que toca: la víspera, ese día o el siguiente.'**
   String get guTasksHint;
 
   /// No description provided for @xtGuestsDue.

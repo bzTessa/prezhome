@@ -121,7 +121,11 @@ class WarmTabHeader extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ),
+                    )
+                  else
+                    // Mismo alto sin la lupa: la cabecera no salta al cambiar
+                    // de Plan a Recetas o de Lista a En casa.
+                    const SizedBox(height: 44),
                 ],
               ),
             ),

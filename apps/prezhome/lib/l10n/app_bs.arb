@@ -1458,6 +1458,7 @@
   "tskMaintRecentSub": "Opet {when}",
   "tskMaintAdded": "Dodano u održavanje",
   "tskMaintHide": "Sakrij prijedloge",
+  "tskMaintMore": "Prikaži još {count}",
   "pcDiaryTitle": "Upiši u moj dnevnik",
   "pcDiarySub": "1 porcija · {kcal} kcal, u trenutni obrok",
   "pcDiaryOnly": "Upiši u dnevnik",
