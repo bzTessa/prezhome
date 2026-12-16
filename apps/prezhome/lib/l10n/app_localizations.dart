@@ -1226,7 +1226,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopFromPlan.
   ///
   /// In es, this message translates to:
-  /// **'Del plan de la semana'**
+  /// **'Del plan'**
   String get shopFromPlan;
 
   /// No description provided for @shopCountIn.
@@ -9163,7 +9163,7 @@ abstract class AppLocalizations {
   /// No description provided for @planKcalHint.
   ///
   /// In es, this message translates to:
-  /// **'Calorías de una ración de lo planificado, frente a tu objetivo diario'**
+  /// **'Calorías de una ración de lo planificado, frente a tu objetivo diario. Al crear el plan se eligen platos que encajan con él'**
   String get planKcalHint;
 
   /// No description provided for @sxTitle.
@@ -15332,6 +15332,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Sin marcar'**
   String get kidDayUnset;
+
+  /// No description provided for @shopRangeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Para cuántos días?'**
+  String get shopRangeTitle;
+
+  /// No description provided for @shopRangeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'La lista trae lo que piden las comidas del plan en esos días.'**
+  String get shopRangeHint;
+
+  /// No description provided for @shopRangeTwo.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy y mañana'**
+  String get shopRangeTwo;
+
+  /// No description provided for @shopRangeThree.
+  ///
+  /// In es, this message translates to:
+  /// **'Los próximos 3 días'**
+  String get shopRangeThree;
+
+  /// No description provided for @shopRangeWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Toda la semana'**
+  String get shopRangeWeek;
+
+  /// No description provided for @avPhotoGallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu foto'**
+  String get avPhotoGallery;
+
+  /// No description provided for @avPhotoCamera.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacer foto'**
+  String get avPhotoCamera;
 }
 
 class _AppLocalizationsDelegate

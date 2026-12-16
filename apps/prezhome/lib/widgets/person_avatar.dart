@@ -1,8 +1,12 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../l10n/l10n.dart';
 import '../services/person_avatars.dart';
 import '../theme/app_theme.dart';
+import '../utils/friendly_error.dart';
 
 /// Color de fondo y de letra de cada persona: el mismo en su círculo, su
 /// inicial y su trozo del reparto.
@@ -60,6 +64,22 @@ class PersonAvatar extends StatelessWidget {
                 color: fg,
               ),
             )
+          : PersonAvatars.isPhoto(key)
+          ? Image.network(
+              key,
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              cacheWidth: (size * 3).round(),
+              errorBuilder: (_, _, _) => Text(
+                initial,
+                style: TextStyle(
+                  fontSize: size * 0.42,
+                  fontWeight: FontWeight.w800,
+                  color: fg,
+                ),
+              ),
+            )
           : Image.asset(
               PersonAvatars.asset(key),
               width: size,
@@ -87,10 +107,14 @@ class AvatarChoice {
 
 /// Hoja para elegir el dibujo de [name]. Devuelve null si se cierra sin
 /// guardar.
+///
+/// Con [onUploadPhoto] ofrece también subir una foto propia: recibe los
+/// bytes y devuelve la URL subida.
 Future<AvatarChoice?> showAvatarPicker(
   BuildContext context, {
   required String name,
   String? current,
+  Future<String> Function(Uint8List bytes)? onUploadPhoto,
 }) => showModalBottomSheet<AvatarChoice>(
   context: context,
   isScrollControlled: true,
@@ -101,6 +125,7 @@ Future<AvatarChoice?> showAvatarPicker(
   builder: (ctx) => AvatarPickerContent(
     name: name,
     current: current,
+    onUploadPhoto: onUploadPhoto,
     onDone: (c) => Navigator.of(ctx).pop(c),
   ),
 );
@@ -111,11 +136,13 @@ class AvatarPickerContent extends StatefulWidget {
     required this.name,
     required this.onDone,
     this.current,
+    this.onUploadPhoto,
   });
 
   final String name;
   final String? current;
   final ValueChanged<AvatarChoice> onDone;
+  final Future<String> Function(Uint8List bytes)? onUploadPhoto;
 
   @override
   State<AvatarPickerContent> createState() => _AvatarPickerContentState();
@@ -123,6 +150,33 @@ class AvatarPickerContent extends StatefulWidget {
 
 class _AvatarPickerContentState extends State<AvatarPickerContent> {
   late String? _sel = widget.current;
+  bool _uploading = false;
+
+  Future<void> _pickPhoto(ImageSource source) async {
+    final upload = widget.onUploadPhoto;
+    if (upload == null) return;
+    final file = await ImagePicker().pickImage(
+      source: source,
+      maxWidth: 512,
+      maxHeight: 512,
+      imageQuality: 85,
+      preferredCameraDevice: CameraDevice.front,
+    );
+    if (file == null || !mounted) return;
+    setState(() => _uploading = true);
+    try {
+      final url = await upload(await file.readAsBytes());
+      if (mounted) setState(() => _sel = url);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(friendlyError(e))));
+      }
+    } finally {
+      if (mounted) setState(() => _uploading = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -173,6 +227,37 @@ class _AvatarPickerContentState extends State<AvatarPickerContent> {
                 ),
               ],
             ),
+            if (widget.onUploadPhoto != null) ...[
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: _uploading
+                          ? null
+                          : () => _pickPhoto(ImageSource.gallery),
+                      icon: _uploading
+                          ? const SizedBox.square(
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.photo_library_outlined),
+                      label: Text(l.avPhotoGallery),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: _uploading
+                          ? null
+                          : () => _pickPhoto(ImageSource.camera),
+                      icon: const Icon(Icons.photo_camera_outlined),
+                      label: Text(l.avPhotoCamera),
+                    ),
+                  ),
+                ],
+              ),
+            ],
             const SizedBox(height: 16),
             GridView.count(
               crossAxisCount: 4,
@@ -202,7 +287,9 @@ class _AvatarPickerContentState extends State<AvatarPickerContent> {
             ),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: () => widget.onDone(AvatarChoice(_sel)),
+              onPressed: _uploading
+                  ? null
+                  : () => widget.onDone(AvatarChoice(_sel)),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.terracotta,
                 foregroundColor: Colors.white,

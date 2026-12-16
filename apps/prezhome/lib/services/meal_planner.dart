@@ -17,6 +17,8 @@ import '../models/recipe.dart';
 ///    ya elegidas esa semana y las que usan lo que caduca pronto en casa.
 ///  - Presupuesto: con [costPerServing] y [budgetPressure] prefiere las
 ///    recetas más baratas (más cuanto más justo va el mes).
+///  - Calorías: con [targetKcal] prefiere en cada comida las raciones que
+///    rondan su parte del objetivo diario ([kcalShare]).
 class MealPlanner {
   final Random _random;
   MealPlanner({int? seed}) : _random = Random(seed);
@@ -39,6 +41,28 @@ class MealPlanner {
     ProteinGroup.huevo: 2,
     ProteinGroup.carne: 3,
   };
+
+  /// Parte del objetivo diario de calorías que suele ir a cada comida.
+  static const kcalShare = {
+    'breakfast': 0.25,
+    'lunch': 0.35,
+    'dinner': 0.30,
+    'snack': 0.10,
+    'dessert': 0.08,
+  };
+
+  /// Peso según lo cerca que está una ración de su parte del objetivo:
+  /// 1 si encaja, ~0,3 al doble o a la mitad, nunca menos de 0,2. Sin
+  /// objetivo o sin calorías conocidas, no cambia nada.
+  static double kcalFactor(int? kcal, String type, int? targetKcal) {
+    final share = kcalShare[type];
+    if (targetKcal == null || targetKcal <= 0 || share == null) return 1;
+    if (kcal == null || kcal <= 0) return 1;
+    final off = log(kcal / (targetKcal * share)).abs();
+    // Un 20 % arriba o abajo cuenta como que encaja.
+    final miss = max(0.0, off - log(1.2));
+    return max(0.2, 1 / (1 + 4 * miss));
+  }
 
   /// Genera un plan para [days] días a partir de [startDate].
   ///
@@ -78,6 +102,8 @@ class MealPlanner {
     // Carga de cada día según el calendario (fecha ISO → 0 libre, 1 normal,
     // 2 cargado): los cargados tiran de lo rápido y del congelador.
     Map<String, int> dayLoads = const {},
+    // Objetivo diario de calorías de quien hace el plan (por persona).
+    int? targetKcal,
   }) {
     final plan = <DateTime, Map<String, String>>{};
 
@@ -162,6 +188,7 @@ class MealPlanner {
                   ? ratio.clamp(0.3, 3.0)
                   : sqrt(ratio).clamp(0.6, 1.6);
             }
+            w *= kcalFactor(r.calories, type, targetKcal);
             return w * busyFactor(r, load, frozenRecipeIds.contains(r.id));
           },
           recentPenalty: batch ? 0.7 : 0.15,

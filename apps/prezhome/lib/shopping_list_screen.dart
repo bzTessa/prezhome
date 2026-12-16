@@ -52,6 +52,7 @@ import 'widgets/product_photo_menu.dart';
 import 'widgets/product_search_sheet.dart';
 import 'widgets/segmented_pill.dart';
 import 'widgets/shopping/pack_size_dialog.dart';
+import 'widgets/shopping/plan_range_sheet.dart';
 import 'widgets/shopping/shopping_parts.dart';
 import 'widgets/shopping/store_comparison_sheet.dart';
 import 'widgets/animations/app_transitions.dart';
@@ -2056,14 +2057,14 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     return DateTime(now.year, now.month, now.day);
   }
 
-  Future<bool> _planHasMeals(String homeId) async {
+  Future<bool> _planHasMeals(String homeId, int days) async {
     String day(DateTime d) => d.toIso8601String().split('T').first;
     final rows = await _client
         .from('meal_plan_entries')
         .select('id')
         .eq('home_id', homeId)
         .gte('plan_date', day(_today))
-        .lt('plan_date', day(_today.add(const Duration(days: 7))))
+        .lt('plan_date', day(_today.add(Duration(days: days))))
         .limit(1);
     return (rows as List).isNotEmpty;
   }
@@ -2082,6 +2083,10 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   /// Genera la lista desde el plan semanal: lo que piden las recetas menos
   /// lo que ya hay en casa, cada producto con su foto. Necesita conexión.
   Future<void> _generarDesdePlan() async {
+    // Para hoy y mañana, 3 días o la semana: quien compra a menudo no quiere
+    // la lista de toda la semana de golpe.
+    final days = await showPlanRangeSheet(context);
+    if (days == null || !mounted) return;
     setState(() => _generating = true);
     try {
       final homeId = await _homeId();
@@ -2089,11 +2094,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       final added = await service.syncFromPlan(
         homeId: homeId,
         from: _today,
-        to: _today.add(const Duration(days: 7)),
+        to: _today.add(Duration(days: days)),
         listId: _activeListId,
       );
       // Sin nada que añadir: o ya está todo en casa, o el plan está vacío.
-      final planEmpty = added.isEmpty && !await _planHasMeals(homeId);
+      final planEmpty = added.isEmpty && !await _planHasMeals(homeId, days);
       await _reload();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

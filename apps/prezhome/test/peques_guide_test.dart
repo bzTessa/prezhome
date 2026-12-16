@@ -47,18 +47,23 @@ void main() {
     expect(r, isNot(contains(PequesRule.milkOnly)));
   });
 
-  test('solo bebés y niños son peques; alimentos y pañales hasta los 3', () {
-    final people = [
-      born(2026, 3),
-      born(2019, 7, AgeGroup.child),
-      const HomePerson(name: 'Ana', group: AgeGroup.adult),
-    ];
-    final kids = PequesGuide.kidsOf(people, today);
-    expect(kids.length, 2);
-    expect(PequesGuide.showsFoods(kids[0], today), isTrue);
-    expect(PequesGuide.showsBabyItems(kids[1], today), isFalse);
-    expect(PequesGuide.triedCount({'egg': '2026-12-01', 'old': 'x'}), 1);
-  });
+  test(
+    'bebés, niños y adolescentes son peques; alimentos y pañales hasta los 3',
+    () {
+      final people = [
+        born(2026, 3),
+        born(2019, 7, AgeGroup.child),
+        const HomePerson(name: 'Ana', group: AgeGroup.adult),
+        born(2011, 5, AgeGroup.teen),
+      ];
+      final kids = PequesGuide.kidsOf(people, today);
+      expect(kids.length, 3);
+      expect(kids.last.groupOn(today), AgeGroup.teen);
+      expect(PequesGuide.showsFoods(kids[0], today), isTrue);
+      expect(PequesGuide.showsBabyItems(kids[1], today), isFalse);
+      expect(PequesGuide.triedCount({'egg': '2026-12-01', 'old': 'x'}), 1);
+    },
+  );
 
   testWidgets('la ficha enseña avisos, alimentos y cosas del bebé', (
     tester,

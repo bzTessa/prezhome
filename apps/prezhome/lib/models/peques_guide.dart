@@ -90,10 +90,11 @@ class PequesGuide {
   static bool showsBabyItems(HomePerson p, DateTime today) =>
       p.groupOn(today) == AgeGroup.baby;
 
-  /// Peques de la casa, en el orden en que se apuntaron.
+  /// Peques de la casa (bebés, niños y adolescentes), en el orden en que se
+  /// apuntaron.
   static List<HomePerson> kidsOf(List<HomePerson> people, DateTime today) => [
     for (final p in people)
-      if (p.isKidOn(today)) p,
+      if (p.isMinorOn(today)) p,
   ];
 
   /// Probados, sin ids que ya no existan.

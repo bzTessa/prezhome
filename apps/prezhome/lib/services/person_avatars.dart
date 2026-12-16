@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Dibujo de perfil de cada persona de casa (con cuenta en profiles, sin
@@ -28,13 +30,34 @@ class PersonAvatars {
 
   static String asset(String key) => 'assets/images/av_$key.png';
 
+  /// Foto propia subida desde el móvil: la columna guarda su URL en vez de
+  /// la clave de un dibujo.
+  static bool isPhoto(String? key) => key != null && key.startsWith('https://');
+
+  /// Sube [bytes] (jpg) como foto de perfil al bucket del hogar y devuelve
+  /// su URL. Va en `recipe-images`, que ya solo deja escribir en tu hogar.
+  static Future<String> uploadPhoto(
+    SupabaseClient client, {
+    required String homeId,
+    required Uint8List bytes,
+  }) async {
+    final path = '$homeId/avatar_${DateTime.now().millisecondsSinceEpoch}.jpg';
+    final bucket = client.storage.from('recipe-images');
+    await bucket.uploadBinary(
+      path,
+      bytes,
+      fileOptions: const FileOptions(contentType: 'image/jpeg'),
+    );
+    return bucket.getPublicUrl(path);
+  }
+
   /// id de persona -> clave del dibujo, del último hogar cargado. Lo leen
   /// los círculos de Tareas, Hoy y Mi hogar sin otra consulta.
   static final Map<String, String> _byId = {};
 
   static String? keyFor(String? id) {
     final k = id == null ? null : _byId[id];
-    return k != null && catalog.contains(k) ? k : null;
+    return k != null && (catalog.contains(k) || isPhoto(k)) ? k : null;
   }
 
   /// Carga los dibujos del hogar. Si falla (sin red o sin la migración 0114)

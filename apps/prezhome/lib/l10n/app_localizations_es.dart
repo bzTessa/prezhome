@@ -800,7 +800,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shopToCart => 'Al carrito';
 
   @override
-  String get shopFromPlan => 'Del plan de la semana';
+  String get shopFromPlan => 'Del plan';
 
   @override
   String get shopCountIn => 'Contar en';
@@ -6079,7 +6079,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get planKcalHint =>
-      'Calorías de una ración de lo planificado, frente a tu objetivo diario';
+      'Calorías de una ración de lo planificado, frente a tu objetivo diario. Al crear el plan se eligen platos que encajan con él';
 
   @override
   String get sxTitle => 'Gastos compartidos';
@@ -10496,4 +10496,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get kidDayUnset => 'Sin marcar';
+
+  @override
+  String get shopRangeTitle => '¿Para cuántos días?';
+
+  @override
+  String get shopRangeHint =>
+      'La lista trae lo que piden las comidas del plan en esos días.';
+
+  @override
+  String get shopRangeTwo => 'Hoy y mañana';
+
+  @override
+  String get shopRangeThree => 'Los próximos 3 días';
+
+  @override
+  String get shopRangeWeek => 'Toda la semana';
+
+  @override
+  String get avPhotoGallery => 'Tu foto';
+
+  @override
+  String get avPhotoCamera => 'Hacer foto';
 }

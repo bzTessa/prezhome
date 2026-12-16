@@ -186,7 +186,7 @@
   "undo": "Desfés",
   "couldNotUndo": "No s’ha pogut desfer",
   "shopToCart": "Al carro",
-  "shopFromPlan": "Del pla de la setmana",
+  "shopFromPlan": "Del pla",
   "shopCountIn": "Comptar en",
   "shopCountPack": "Envasos del súper",
   "shopCountPiece": "Peces",
@@ -2535,5 +2535,12 @@
   "kidCanteenAsk": "Dina al menjador entre setmana?",
   "kidCanteenWeekdays": "Sí, de dilluns a divendres",
   "kidCanteenNever": "No, dina a casa",
-  "kidDayUnset": "Sense marcar"
+  "kidDayUnset": "Sense marcar",
+  "shopRangeTitle": "Per a quants dies?",
+  "shopRangeHint": "La llista porta el que demanen els àpats del pla en aquests dies.",
+  "shopRangeTwo": "Avui i demà",
+  "shopRangeThree": "Els propers 3 dies",
+  "shopRangeWeek": "Tota la setmana",
+  "avPhotoGallery": "La teva foto",
+  "avPhotoCamera": "Fer foto"
 }

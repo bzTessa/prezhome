@@ -21,7 +21,6 @@ import 'services/shopping_checkout.dart';
 import 'theme/app_theme.dart';
 import 'widgets/animations/celebrate.dart';
 import 'utils/friendly_error.dart';
-import 'utils/offline_actions.dart';
 import 'utils/shopping_display.dart';
 import 'utils/ticket_date.dart';
 import 'utils/ticket_pack.dart';
@@ -795,47 +794,51 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
       );
       addedNames.add(name);
     }
-    final created = <({String id, String name})>[];
-    for (final item in toAdd) {
-      final change = await checkout.addToPantry(item, homeId: hid);
-      if (change.created && item.imageUrl == null) {
-        created.add((id: change.inventoryId, name: item.name));
-      }
+    // La foto del súper se busca antes de guardar: lo nuevo entra en casa
+    // con id local y después ya no se le podía poner.
+    final photos = await _ticketPhotos(hid, [
+      for (final i in toAdd)
+        if (i.imageUrl == null) i.name,
+    ]);
+    for (final raw in toAdd) {
+      final url = photos[raw.name];
+      final item = url == null
+          ? raw
+          : ShoppingListItem(
+              homeId: raw.homeId,
+              name: raw.name,
+              quantity: raw.quantity,
+              unit: raw.unit,
+              itemType: raw.itemType,
+              category: raw.category,
+              imageUrl: url,
+              packSize: raw.packSize,
+            );
+      await checkout.addToPantry(item, homeId: hid);
     }
-    // Lo nuevo del ticket sale con foto del súper sin tener que buscarla a
-    // mano (antes solo la llevaba lo que venía de la lista). En segundo plano.
-    if (created.isNotEmpty) unawaited(_fillPantryPhotos(hid, created));
     if (addedNames.isNotEmpty) {
       await RecentCheckoutStore().record(addedNames);
     }
     unawaited(OfflineProvider.instance.inventory.tryDrain(force: true));
   }
 
-  Future<void> _fillPantryPhotos(
+  /// Fotos del súper del ticket (o de los de casa) para [names], todas a la
+  /// vez y con poco tiempo cada una: guardar no debe esperar a una foto.
+  Future<Map<String, String>> _ticketPhotos(
     String homeId,
-    List<({String id, String name})> rows,
+    List<String> names,
   ) async {
+    if (names.isEmpty) return const {};
     final resolver = ProductPhotoResolver(_client);
-    final repo = OfflineProvider.instance.inventory;
-    var seq = 0;
-    for (final r in rows) {
-      if (isLocalId(r.id)) continue;
-      try {
-        final url = await resolver.photoFor(homeId: homeId, name: r.name);
-        if (url == null) continue;
-        await repo.applyLocalWrite(
-          buildUpdateOp(
-            table: kInventoryTable,
-            id: r.id,
-            changes: {'image_url': url},
-            nowMillis: DateTime.now().millisecondsSinceEpoch,
-            seq: seq++,
-          ),
-        );
-      } catch (_) {
-        // Sin foto se queda la ilustración; se puede elegir a mano.
-      }
-    }
+    final store = Supermarket.fromMerchant(_merchantController.text)?.key;
+    final urls = await Future.wait([
+      for (final n in names.take(40))
+        resolver
+            .photoFor(homeId: homeId, name: n, supermarketKey: store)
+            .timeout(const Duration(seconds: 6), onTimeout: () => null)
+            .catchError((_) => null),
+    ]);
+    return {for (final (i, u) in urls.indexed) names[i]: ?u};
   }
 
   @override

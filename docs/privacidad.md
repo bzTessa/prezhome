@@ -1,6 +1,6 @@
 # Política de privacidad de PrezHome
 
-Última actualización: 7 de diciembre de 2026
+Última actualización: 16 de diciembre de 2026
 
 PrezHome es una app para organizar el hogar: compra, despensa, comidas,
 recetas, tareas y gastos. Aquí explicamos qué datos usa, para qué y cómo
@@ -19,7 +19,8 @@ puedes borrarlos.
   medidas y diario de comidas.
 - **Gastos (opcional):** tickets de compra que escaneas o apuntas (tienda,
   fecha, productos e importes).
-- **Fotos (opcional):** las fotos que haces de tickets, comidas o productos.
+- **Fotos (opcional):** las fotos que haces de tickets, comidas o productos,
+  y la foto de perfil si subes una (la ve tu casa; no se comparte fuera).
 - **Avisos (opcional):** si permites las notificaciones, un identificador de
   tu móvil (token de Firebase Cloud Messaging) para mandarte avisos de tu casa,
   como «alguien va a la compra» o «te han asignado una tarea». Se borra al

@@ -186,7 +186,7 @@
   "undo": "Rückgängig",
   "couldNotUndo": "Rückgängig machen fehlgeschlagen",
   "shopToCart": "In den Wagen",
-  "shopFromPlan": "Aus dem Wochenplan",
+  "shopFromPlan": "Aus dem Plan",
   "shopCountIn": "Zählen in",
   "shopCountPack": "Packungen vom Markt",
   "shopCountPiece": "Stück",
@@ -2535,5 +2535,12 @@
   "kidCanteenAsk": "Isst das Kind unter der Woche in der Mensa?",
   "kidCanteenWeekdays": "Ja, Montag bis Freitag",
   "kidCanteenNever": "Nein, zu Hause",
-  "kidDayUnset": "Offen"
+  "kidDayUnset": "Offen",
+  "shopRangeTitle": "Für wie viele Tage?",
+  "shopRangeHint": "Die Liste holt, was die geplanten Mahlzeiten an diesen Tagen brauchen.",
+  "shopRangeTwo": "Heute und morgen",
+  "shopRangeThree": "Die nächsten 3 Tage",
+  "shopRangeWeek": "Die ganze Woche",
+  "avPhotoGallery": "Dein Foto",
+  "avPhotoCamera": "Foto machen"
 }
