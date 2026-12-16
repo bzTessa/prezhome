@@ -9326,6 +9326,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get casaYourHome => 'La tua casa';
 
   @override
+  String get casaToDo => 'Da fare';
+
+  @override
   String get planChipAi => 'Con IA';
 
   @override
