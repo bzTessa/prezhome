@@ -292,7 +292,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
     final kidSchools = <String, KidSchool>{};
     for (final p in await HomePeople(_client).loadPeople(homeId)) {
       final s = schools[p.id];
-      if (s != null && !s.isEmpty && p.isKidOn(today)) kidSchools[p.name] = s;
+      if (s != null && !s.isEmpty && p.isMinorOn(today)) kidSchools[p.name] = s;
       members.add(
         HouseholdMember(
           name: p.name,

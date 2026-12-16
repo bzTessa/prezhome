@@ -67,6 +67,10 @@ class HomePerson {
     return g == AgeGroup.baby || g == AgeGroup.child;
   }
 
+  /// Menor de edad (también adolescentes): sale en Peques con su cole,
+  /// comedor y extraescolares.
+  bool isMinorOn(DateTime today) => groupOn(today) != AgeGroup.adult;
+
   /// Parte de una ración de adulto que come, para sumar raciones del plan.
   /// Aproximado a propósito: menos de 1 año casi no cuenta, hasta 3 media,
   /// hasta 11 tres cuartos.

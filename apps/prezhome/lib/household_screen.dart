@@ -772,7 +772,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (p.isKidOn(DateTime.now()))
+                      if (p.isMinorOn(DateTime.now()))
                         IconButton(
                           tooltip: context.l.pqOpen,
                           icon: Icon(

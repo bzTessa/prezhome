@@ -13,6 +13,7 @@ import '../../l10n/l10n.dart';
 import '../../medicine_cabinet_screen.dart';
 import '../../models/home_extras.dart';
 import '../../models/home_person.dart';
+import '../../models/kid_school.dart';
 import '../../models/peques_guide.dart';
 import '../../peques_screen.dart';
 import '../../pets_screen.dart';
@@ -95,6 +96,7 @@ class _CasaSectionState extends State<CasaSection> {
   final _client = Supabase.instance.client;
   List<HouseDue> _due = const [];
   List<HomePerson> _kids = const [];
+  Map<String, KidSchool> _schools = const {};
 
   @override
   void initState() {
@@ -112,14 +114,17 @@ class _CasaSectionState extends State<CasaSection> {
   Future<void> _reload() async {
     try {
       final svc = HomeExtras(_client);
+      final people = HomePeople(_client);
       final r = await Future.wait<Object>([
         svc.due(widget.homeId),
-        HomePeople(_client).loadPeople(widget.homeId),
+        people.loadPeople(widget.homeId),
+        people.schools(widget.homeId),
       ]);
       if (!mounted) return;
       setState(() {
         _due = r[0] as List<HouseDue>;
         _kids = PequesGuide.kidsOf(r[1] as List<HomePerson>, DateTime.now());
+        _schools = r[2] as Map<String, KidSchool>;
       });
     } catch (e) {
       debugPrint('CasaSection._reload error: $e');
@@ -212,13 +217,27 @@ class _CasaSectionState extends State<CasaSection> {
             if (mounted) unawaited(_reload());
           }),
         ];
+        final activities = _todayActivities(now);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (widget.showDue && _due.isNotEmpty) ...[
+            if (widget.showDue &&
+                (_due.isNotEmpty || activities.isNotEmpty)) ...[
               _label(l.xtTodayLabel),
               WarmTiles(
                 tiles: [
+                  // Extraescolares de hoy de los peques, por hora.
+                  for (final (i, kid, a) in activities)
+                    WarmTileData(
+                      label: '${a.name} · ${kid.name}',
+                      value: a.time ?? l.today,
+                      number: false,
+                      icon: Icons.sports_soccer_rounded,
+                      tone: WarmTileTone.casa,
+                      onTap: () => _push(
+                        PequesScreen(homeId: homeId, kids: _kids, initial: i),
+                      ),
+                    ),
                   for (final d in _due.take(4))
                     WarmTileData(
                       label: houseDueText(context, d),
@@ -250,6 +269,20 @@ class _CasaSectionState extends State<CasaSection> {
         );
       },
     );
+  }
+
+  /// Extraescolares de hoy que aún no han pasado (hasta una hora después de
+  /// empezar), por hora. Con el índice del peque para abrir su ficha.
+  List<(int, HomePerson, KidActivity)> _todayActivities(DateTime now) {
+    final minutes = now.hour * 60 + now.minute;
+    final out = <(int, HomePerson, KidActivity)>[
+      for (final (i, kid) in _kids.indexed)
+        if (_schools[kid.id] case final s?)
+          for (final a in s.activitiesOn(now))
+            if (a.minutes == null || minutes <= a.minutes! + 60) (i, kid, a),
+    ];
+    out.sort((a, b) => (a.$3.minutes ?? 0).compareTo(b.$3.minutes ?? 0));
+    return out;
   }
 
   Widget _label(String text) => Padding(

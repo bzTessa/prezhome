@@ -118,7 +118,11 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
   static bool _sameSet(Set<int> a, Set<int> b) =>
       a.length == b.length && a.containsAll(b);
 
-  bool get _big => widget.kid.groupOn(DateTime.now()) == AgeGroup.child;
+  // Almuerzo para el cole desde primaria (también en el instituto).
+  bool get _big => switch (widget.kid.groupOn(DateTime.now())) {
+    AgeGroup.child || AgeGroup.teen => true,
+    _ => false,
+  };
 
   @override
   Widget build(BuildContext context) {
