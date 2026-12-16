@@ -623,6 +623,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
         costPerServing: hints.costPerServing,
         budgetPressure: hints.budgetPressure,
         dayLoads: prefs.busyAware ? prefs.dayLoads : const {},
+        targetKcal: data.targetKcal,
       );
       if (data.isAlternate) {
         applyLeftovers(plan, start, PlanPrefs.current.value.leftoverMeals);

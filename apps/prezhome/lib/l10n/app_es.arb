@@ -3842,7 +3842,7 @@
       }
     }
   },
-  "planKcalHint": "Calorías de una ración de lo planificado, frente a tu objetivo diario",
+  "planKcalHint": "Calorías de una ración de lo planificado, frente a tu objetivo diario. Al crear el plan se eligen platos que encajan con él",
   "sxTitle": "Gastos compartidos",
   "sxTile": "Gastos compartidos",
   "sxTileSub": "Quién ha pagado qué y quién debe a quién",

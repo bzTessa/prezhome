@@ -6079,7 +6079,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get planKcalHint =>
-      'Calorías de una ración de lo planificado, frente a tu objetivo diario';
+      'Calorías de una ración de lo planificado, frente a tu objetivo diario. Al crear el plan se eligen platos que encajan con él';
 
   @override
   String get sxTitle => 'Gastos compartidos';

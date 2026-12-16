@@ -1508,7 +1508,7 @@
   "wtDialogTitle": "Your weight today",
   "wtInvalid": "Enter a weight between 20 and 400 kg",
   "planKcalOf": "{kcal} of {target} kcal",
-  "planKcalHint": "Calories in one serving of what's planned, against your daily target",
+  "planKcalHint": "Calories in one serving of what's planned, against your daily target. New plans pick dishes that fit it",
   "sxTitle": "Shared expenses",
   "sxTile": "Shared expenses",
   "sxTileSub": "Who paid what and who owes whom",

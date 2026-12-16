@@ -6063,7 +6063,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planKcalHint =>
-      'Calories in one serving of what\'s planned, against your daily target';
+      'Calories in one serving of what\'s planned, against your daily target. New plans pick dishes that fit it';
 
   @override
   String get sxTitle => 'Shared expenses';

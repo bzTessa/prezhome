@@ -9163,7 +9163,7 @@ abstract class AppLocalizations {
   /// No description provided for @planKcalHint.
   ///
   /// In es, this message translates to:
-  /// **'Calorías de una ración de lo planificado, frente a tu objetivo diario'**
+  /// **'Calorías de una ración de lo planificado, frente a tu objetivo diario. Al crear el plan se eligen platos que encajan con él'**
   String get planKcalHint;
 
   /// No description provided for @sxTitle.
