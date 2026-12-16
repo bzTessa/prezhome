@@ -484,8 +484,8 @@ class MainShellState extends State<MainShell> {
             },
             onNavigateToPlan: () => goToTab(_indexOf(TabId.comidas)),
           ),
-          icon: Icons.home_outlined,
-          selectedIcon: Icons.home_rounded,
+          icon: Icons.wb_sunny_outlined,
+          selectedIcon: Icons.wb_sunny_rounded,
         );
       case TabId.tareas:
         return _TabDescriptor(
@@ -494,8 +494,8 @@ class MainShellState extends State<MainShell> {
             key: _tasksKey,
             tasksEnabled: _prefs.isModuleEnabled(HomeModule.tasks),
           ),
-          icon: Icons.check_circle_outline,
-          selectedIcon: Icons.check_circle,
+          icon: Icons.home_outlined,
+          selectedIcon: Icons.home_rounded,
         );
     }
   }

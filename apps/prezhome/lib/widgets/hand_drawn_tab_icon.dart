@@ -64,37 +64,30 @@ class HandDrawnTabPainter extends CustomPainter {
   static ({List<Path> strokes, Path? fill}) shape(HandDrawnTab tab) {
     switch (tab) {
       case HandDrawnTab.inicio:
-        final body = poly(const [
-          Offset(5, 11),
-          Offset(5.2, 20),
-          Offset(18.9, 20.2),
-          Offset(19, 11),
-        ]);
-        final roof = poly(const [
-          Offset(3, 12),
-          Offset(12, 3.6),
-          Offset(21, 12),
-        ], bend: 0.5);
-        final chimney = poly(const [
-          Offset(16, 6.4),
-          Offset(16.1, 3.8),
-          Offset(18.2, 3.9),
-          Offset(18.1, 8.4),
-        ]);
-        final door = poly(const [
-          Offset(10.2, 20),
-          Offset(10.1, 15),
-          Offset(13.9, 15.1),
-          Offset(13.8, 20),
-        ]);
-        final fill = poly(const [
-          Offset(5, 11.5),
-          Offset(12, 5),
-          Offset(19, 11.5),
-          Offset(19, 20),
-          Offset(5, 20),
-        ], close: true);
-        return (strokes: [body, roof, chimney, door], fill: fill);
+        // Hoy: un sol a pulso con sus rayos.
+        final disc = Path()
+          ..moveTo(12.1, 7.4)
+          ..cubicTo(14.8, 7.3, 16.7, 9.4, 16.6, 12.1)
+          ..cubicTo(16.5, 14.8, 14.6, 16.7, 11.9, 16.6)
+          ..cubicTo(9.3, 16.5, 7.4, 14.6, 7.4, 12.0)
+          ..cubicTo(7.4, 9.4, 9.4, 7.5, 11.8, 7.4);
+        final rays = Path();
+        const pairs = [
+          (Offset(12, 2.6), Offset(12.1, 4.9)),
+          (Offset(12, 19.1), Offset(11.9, 21.4)),
+          (Offset(2.6, 12), Offset(4.9, 11.9)),
+          (Offset(19.1, 12.1), Offset(21.4, 12)),
+          (Offset(5.3, 5.3), Offset(6.9, 6.9)),
+          (Offset(17.1, 17.1), Offset(18.7, 18.7)),
+          (Offset(18.7, 5.3), Offset(17.1, 6.9)),
+          (Offset(6.9, 17.1), Offset(5.3, 18.7)),
+        ];
+        for (final (a, b) in pairs) {
+          rays.addPath(poly([a, b], bend: 0.15), Offset.zero);
+        }
+        final fill = Path()
+          ..addOval(Rect.fromCircle(center: const Offset(12, 12), radius: 4.6));
+        return (strokes: [disc, rays], fill: fill);
       case HandDrawnTab.comidas:
         // Tenedor a la izquierda y cuchara a la derecha.
         final fork = Path()
@@ -143,21 +136,38 @@ class HandDrawnTabPainter extends CustomPainter {
           );
         return (strokes: [basket, handle, ribs], fill: basket);
       case HandDrawnTab.tareas:
-        // Círculo a pulso y el visto centrado dentro.
-        final ring = Path()
-          ..moveTo(12.2, 3.3)
-          ..cubicTo(17.4, 3.2, 20.8, 7.0, 20.7, 12.1)
-          ..cubicTo(20.6, 17.2, 16.9, 20.8, 11.9, 20.7)
-          ..cubicTo(7.0, 20.6, 3.3, 17.0, 3.3, 12.0)
-          ..cubicTo(3.3, 7.2, 6.9, 3.4, 11.6, 3.3);
-        final check = poly(const [
-          Offset(8.1, 12.3),
-          Offset(10.9, 15.1),
-          Offset(16.0, 9.0),
-        ], bend: 0.25);
-        final fill = Path()
-          ..addOval(Rect.fromCircle(center: const Offset(12, 12), radius: 8.4));
-        return (strokes: [ring, check], fill: fill);
+        // Casa: la casita con chimenea.
+        final body = poly(const [
+          Offset(5, 11),
+          Offset(5.2, 20),
+          Offset(18.9, 20.2),
+          Offset(19, 11),
+        ]);
+        final roof = poly(const [
+          Offset(3, 12),
+          Offset(12, 3.6),
+          Offset(21, 12),
+        ], bend: 0.5);
+        final chimney = poly(const [
+          Offset(16, 6.4),
+          Offset(16.1, 3.8),
+          Offset(18.2, 3.9),
+          Offset(18.1, 8.4),
+        ]);
+        final door = poly(const [
+          Offset(10.2, 20),
+          Offset(10.1, 15),
+          Offset(13.9, 15.1),
+          Offset(13.8, 20),
+        ]);
+        final fill = poly(const [
+          Offset(5, 11.5),
+          Offset(12, 5),
+          Offset(19, 11.5),
+          Offset(19, 20),
+          Offset(5, 20),
+        ], close: true);
+        return (strokes: [body, roof, chimney, door], fill: fill);
     }
   }
 
