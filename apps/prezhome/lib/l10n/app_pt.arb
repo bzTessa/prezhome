@@ -2531,5 +2531,9 @@
   "tskStartTypical": "Começar com as habituais",
   "savedSharesTitle": "Receitas que guardaste",
   "savedSharesHint": "Guardaste-as a partir de Partilhar sem sair da app. Importa-as quando quiseres.",
-  "savedSharesLater": "Depois"
+  "savedSharesLater": "Depois",
+  "kidCanteenAsk": "Almoça na cantina durante a semana?",
+  "kidCanteenWeekdays": "Sim, de segunda a sexta",
+  "kidCanteenNever": "Não, em casa",
+  "kidDayUnset": "Por definir"
 }

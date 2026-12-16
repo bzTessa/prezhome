@@ -15308,6 +15308,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Luego'**
   String get savedSharesLater;
+
+  /// No description provided for @kidCanteenAsk.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Come en el comedor entre semana?'**
+  String get kidCanteenAsk;
+
+  /// No description provided for @kidCanteenWeekdays.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí, de lunes a viernes'**
+  String get kidCanteenWeekdays;
+
+  /// No description provided for @kidCanteenNever.
+  ///
+  /// In es, this message translates to:
+  /// **'No, come en casa'**
+  String get kidCanteenNever;
+
+  /// No description provided for @kidDayUnset.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin marcar'**
+  String get kidDayUnset;
 }
 
 class _AppLocalizationsDelegate

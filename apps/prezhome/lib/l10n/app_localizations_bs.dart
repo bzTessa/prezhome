@@ -10413,4 +10413,16 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get savedSharesLater => 'Kasnije';
+
+  @override
+  String get kidCanteenAsk => 'Da li jede u školskoj kantini radnim danima?';
+
+  @override
+  String get kidCanteenWeekdays => 'Da, od ponedjeljka do petka';
+
+  @override
+  String get kidCanteenNever => 'Ne, kod kuće';
+
+  @override
+  String get kidDayUnset => 'Nije označeno';
 }

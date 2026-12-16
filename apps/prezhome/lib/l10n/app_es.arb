@@ -6719,5 +6719,9 @@
   "tskStartTypical": "Empezar con las de siempre",
   "savedSharesTitle": "Recetas que guardaste",
   "savedSharesHint": "Las guardaste desde Compartir sin salir de la app. Impórtalas cuando quieras.",
-  "savedSharesLater": "Luego"
+  "savedSharesLater": "Luego",
+  "kidCanteenAsk": "¿Come en el comedor entre semana?",
+  "kidCanteenWeekdays": "Sí, de lunes a viernes",
+  "kidCanteenNever": "No, come en casa",
+  "kidDayUnset": "Sin marcar"
 }

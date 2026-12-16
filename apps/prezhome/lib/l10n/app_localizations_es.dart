@@ -10484,4 +10484,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get savedSharesLater => 'Luego';
+
+  @override
+  String get kidCanteenAsk => '¿Come en el comedor entre semana?';
+
+  @override
+  String get kidCanteenWeekdays => 'Sí, de lunes a viernes';
+
+  @override
+  String get kidCanteenNever => 'No, come en casa';
+
+  @override
+  String get kidDayUnset => 'Sin marcar';
 }

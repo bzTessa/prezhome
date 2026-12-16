@@ -539,12 +539,14 @@ class PlanShoppingService {
       modes: await CountPrefs(_client).load(homeId),
     );
 
+    // Lo apuntado a mano y lo que ya va en el carro (marcado, aún sin
+    // guardar en casa) no se vuelve a añadir: rehacer la lista desde el plan
+    // a mitad de compra lo duplicaba.
     var manualQuery = _client
         .from('shopping_list_items')
         .select('name')
         .eq('home_id', homeId)
-        .eq('source', 'manual')
-        .eq('checked', false);
+        .or('source.eq.manual,checked.eq.true');
     if (listId == null) {
       manualQuery = manualQuery.filter('list_id', 'is', null);
     } else {

@@ -10455,4 +10455,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savedSharesLater => 'Later';
+
+  @override
+  String get kidCanteenAsk => 'School lunch on weekdays?';
+
+  @override
+  String get kidCanteenWeekdays => 'Yes, Monday to Friday';
+
+  @override
+  String get kidCanteenNever => 'No, at home';
+
+  @override
+  String get kidDayUnset => 'Not set';
 }

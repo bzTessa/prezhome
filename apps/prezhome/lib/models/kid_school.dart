@@ -69,7 +69,15 @@ class KidSchool {
     this.fillings = const [],
     this.activities = const [],
     this.holidaysUntil,
-  });
+    bool canteenAnswered = false,
+  }) : _canteenAnswered = canteenAnswered;
+
+  final bool _canteenAnswered;
+
+  /// Ya se dijo dónde come entre semana (aunque sea "en casa todos los
+  /// días"). Sin responder, la pantalla pregunta en vez de dar por hecho
+  /// "En casa".
+  bool get canteenAnswered => _canteenAnswered || canteenDays.isNotEmpty;
 
   /// Días que come en el comedor del cole (o de la guarde).
   final Set<int> canteenDays;
@@ -153,7 +161,9 @@ class KidSchool {
     List<KidActivity>? activities,
     DateTime? holidaysUntil,
     bool clearHolidays = false,
+    bool? canteenAnswered,
   }) => KidSchool(
+    canteenAnswered: canteenAnswered ?? this.canteenAnswered,
     canteenDays: canteenDays ?? this.canteenDays,
     snackDays: snackDays ?? this.snackDays,
     snack: snack ?? this.snack,
@@ -177,11 +187,13 @@ class KidSchool {
           if (a is Map) KidActivity.fromJson(Map<String, dynamic>.from(a)),
       ].where((a) => a.name.isNotEmpty).toList(),
       holidaysUntil: DateTime.tryParse('${m['holidays_until'] ?? ''}'),
+      canteenAnswered: m['canteen_set'] == true,
     );
   }
 
   Map<String, dynamic> toJson() => {
     if (canteenDays.isNotEmpty) 'canteen': (canteenDays.toList()..sort()),
+    if (canteenAnswered) 'canteen_set': true,
     if (snackDays.isNotEmpty) 'snack_days': (snackDays.toList()..sort()),
     if (snack.isNotEmpty)
       'snack': [
