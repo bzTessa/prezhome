@@ -2298,7 +2298,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String tskView(String view) {
     String _temp0 = intl.Intl.selectLogic(view, {
       'pending': 'Da fare',
-      'pool': 'Mucchio',
+      'pool': 'Non assegnate',
       'other': 'Fatti',
     });
     return '$_temp0';

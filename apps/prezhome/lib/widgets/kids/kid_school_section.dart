@@ -206,7 +206,8 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                FilledButton.tonal(
+                // Las dos respuestas pesan igual: ninguna parece ya elegida.
+                OutlinedButton(
                   onPressed: () => _save(
                     _school.copyWith(
                       canteenDays: KidSchool.schoolDays,

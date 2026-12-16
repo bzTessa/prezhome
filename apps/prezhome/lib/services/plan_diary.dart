@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/dashboard_prefs.dart';
 import '../models/food_log_entry.dart';
 import '../models/meal_plan_entry.dart';
+import '../utils/meal_states.dart';
 import '../models/nutrition_profile.dart';
 import 'daily_items.dart';
 import 'file_local_store.dart';
@@ -17,8 +18,8 @@ import 'plan_prefs.dart';
 /// Cada comida se apunta una sola vez: se recuerda en el dispositivo hasta
 /// cuándo se ha apuntado, así lo que la persona borre del diario no vuelve.
 class PlanDiary {
-  /// Cada comida se da por comida dos horas y media después de su hora.
-  static const _doneAfter = 150;
+  /// Cada comida se da por comida a la vez que el Plan la marca hecha.
+  static final _doneAfter = mealDoneAfter.inMinutes;
 
   /// Comidas de [entries] que pasaron entre [since] (excluido) y [now], con
   /// receta, sin saltar y que [me] come en casa.

@@ -2,6 +2,10 @@
 /// o ninguna de las dos.
 enum MealSlotState { normal, done, next }
 
+/// Una comida se da por hecha este rato después de su hora. Lo usan el Plan
+/// (el ✓) y el diario de calorías (cuándo se apunta), para que vayan a la par.
+const mealDoneAfter = Duration(hours: 1);
+
 /// Estados de las comidas de hoy. Una comida con plato pasa a hecha una hora
 /// después de su hora ("14:00"); la primera con plato que aún no ha pasado
 /// es la que toca. Las comidas sin plato o sin hora se quedan normales.
@@ -15,7 +19,7 @@ Map<String, MealSlotState> mealSlotStates(
     final at = _at(s.time, now);
     if (!s.filled || at == null) {
       out[s.type] = MealSlotState.normal;
-    } else if (!now.isBefore(at.add(const Duration(hours: 1)))) {
+    } else if (!now.isBefore(at.add(mealDoneAfter))) {
       out[s.type] = MealSlotState.done;
     } else if (!nextFound) {
       nextFound = true;

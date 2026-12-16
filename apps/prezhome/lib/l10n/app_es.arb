@@ -1470,7 +1470,7 @@
       }
     }
   },
-  "tskView": "{view, select, pending{Pendientes} pool{Bolsa} other{Hechas}}",
+  "tskView": "{view, select, pending{Pendientes} pool{Sin asignar} other{Hechas}}",
   "@tskView": {
     "placeholders": {
       "view": {

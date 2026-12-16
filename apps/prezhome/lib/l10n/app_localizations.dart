@@ -3656,7 +3656,7 @@ abstract class AppLocalizations {
   /// No description provided for @tskView.
   ///
   /// In es, this message translates to:
-  /// **'{view, select, pending{Pendientes} pool{Bolsa} other{Hechas}}'**
+  /// **'{view, select, pending{Pendientes} pool{Sin asignar} other{Hechas}}'**
   String tskView(String view);
 
   /// No description provided for @tskOtherDay.
