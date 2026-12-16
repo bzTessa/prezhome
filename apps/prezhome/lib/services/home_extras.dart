@@ -27,7 +27,9 @@ class HomeExtras {
         .eq('id', homeId)
         .maybeSingle();
     final set = HomeExtra.parse(row?['extras']);
-    current.value = set;
+    // Solo avisa si cambia: quien escucha (Casa) vuelve a cargar, y un Set
+    // nuevo con lo mismo lo dejaba recargando sin parar.
+    if (!setEquals(current.value, set)) current.value = set;
     return set;
   }
 
