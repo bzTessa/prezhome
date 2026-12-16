@@ -239,3 +239,29 @@ CatalogTicketPack? inferTicketPackFromCatalog({
     fromUnitPrice: true,
   );
 }
+
+/// Cómo entra en casa una línea del ticket que no viene de la lista:
+///   * peso con decimales (0,582 de plátanos a €/kg) → 0,582 kg, no
+///     "0,582 unidades";
+///   * envase con medida ("Ensaladilla 250 g" × 2) → 500 g, que es lo que
+///     luego se resta al cocinar.
+/// Null si se cuentan unidades (huevos, cajas de coulants, sin tamaño).
+({double quantity, String unit})? ticketArrivalMeasure(
+  double qty,
+  String? pack, {
+  int unitsPerPack = 1,
+}) {
+  if (qty <= 0) return null;
+  if (qty != qty.roundToDouble()) return (quantity: qty, unit: 'kg');
+  if (unitsPerPack > 1) return null;
+  final m = ticketPackMeasure(pack);
+  if (m == null) return null;
+  final total = qty * m.amount;
+  return m.unit == 'kg'
+      ? (total >= 1
+            ? (quantity: total, unit: 'kg')
+            : (quantity: (total * 1000).roundToDouble(), unit: 'g'))
+      : (total >= 1
+            ? (quantity: total, unit: 'litros')
+            : (quantity: (total * 1000).roundToDouble(), unit: 'ml'));
+}

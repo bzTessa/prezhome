@@ -752,13 +752,28 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
       // las unidades, no las cajas.
       final units = it.unitsPerPack;
       if (units > 1 && qty == qty.roundToDouble()) finalQty = qty * units;
+      final whole = qty == qty.roundToDouble();
+      final packMeasure = ticketArrivalMeasure(
+        qty,
+        it.pack.text,
+        unitsPerPack: units,
+      );
+      if (packMeasure != null) {
+        unit = packMeasure.unit;
+        finalQty = packMeasure.quantity;
+      }
       if (matched != null) {
         imageUrl = matched.imageUrl;
         itemType = matched.itemType;
+      }
+      // Lo pesado en caja (0,582 kg) manda sobre lo apuntado en la lista.
+      if (matched != null && whole) {
         if (matched.packSize != null && matched.packSize! > 0) {
           unit = matched.unit ?? 'unidades';
           packSize = matched.packSize;
           finalQty = qty * matched.packSize!;
+        } else if (packMeasure != null) {
+          // El tamaño del ticket ("250 g") ya dice cuánto entra.
         } else if (qty == 1 && matched.quantity != null) {
           unit = matched.unit ?? 'unidades';
           finalQty = matched.quantity!;
