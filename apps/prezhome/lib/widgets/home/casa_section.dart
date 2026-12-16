@@ -93,10 +93,15 @@ class CasaSection extends StatefulWidget {
 }
 
 class _CasaSectionState extends State<CasaSection> {
+  // Lo último cargado por hogar: la sección se vuelve a crear al hacer
+  // scroll (va en una lista perezosa) y así no aparece vacía ni salta.
+  static final _cache =
+      <String, (List<HouseDue>, List<HomePerson>, Map<String, KidSchool>)>{};
+
   final _client = Supabase.instance.client;
-  List<HouseDue> _due = const [];
-  List<HomePerson> _kids = const [];
-  Map<String, KidSchool> _schools = const {};
+  late List<HouseDue> _due = _cache[widget.homeId]?.$1 ?? const [];
+  late List<HomePerson> _kids = _cache[widget.homeId]?.$2 ?? const [];
+  late Map<String, KidSchool> _schools = _cache[widget.homeId]?.$3 ?? const {};
 
   @override
   void initState() {
@@ -126,6 +131,7 @@ class _CasaSectionState extends State<CasaSection> {
         _kids = PequesGuide.kidsOf(r[1] as List<HomePerson>, DateTime.now());
         _schools = r[2] as Map<String, KidSchool>;
       });
+      _cache[widget.homeId] = (_due, _kids, _schools);
     } catch (e) {
       debugPrint('CasaSection._reload error: $e');
     }

@@ -1458,6 +1458,7 @@
   "tskMaintRecentSub": "Volta a {when}",
   "tskMaintAdded": "Adicionada à manutenção",
   "tskMaintHide": "Ocultar sugestões",
+  "tskMaintMore": "Ver mais {count}",
   "pcDiaryTitle": "Registar no meu diário",
   "pcDiarySub": "1 dose · {kcal} kcal, na refeição de agora",
   "pcDiaryOnly": "Registar no diário",

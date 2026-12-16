@@ -5834,6 +5834,11 @@ class AppLocalizationsCa extends AppLocalizations {
   String get tskMaintHide => 'Amaga suggeriments';
 
   @override
+  String tskMaintMore(int count) {
+    return 'Veure\'n $count més';
+  }
+
+  @override
   String get pcDiaryTitle => 'Apunta al meu diari';
 
   @override
@@ -8617,7 +8622,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get xtPlants => 'Plantes';
 
   @override
-  String get xtPlantsSub => 'Reg i adob a Tasques';
+  String get xtPlantsSub => 'Reg i adob a Casa';
 
   @override
   String get xtCar => 'Cotxe';
@@ -8686,7 +8691,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String carCareAddFor(String name) {
-    return 'Alguna cosa de $name';
+    return 'Què li toca a $name?';
   }
 
   @override
@@ -8765,10 +8770,10 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get plantEmptyMsg =>
-      'Apunta les teves plantes i cada quant es reguen. Les tasques de reg i adob apareixen soles a Tasques.';
+      'Apunta les teves plantes i cada quant es reguen. Les tasques de reg i adob apareixen soles a Casa.';
 
   @override
-  String get plantTasksTitle => 'A Tasques';
+  String get plantTasksTitle => 'A Casa';
 
   @override
   String get plantTasksHint =>
@@ -8974,7 +8979,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get guTasksHint =>
-      'S\'apunten a Tasques el dia que toca: el dia abans, aquell dia o l\'endemà.';
+      'S\'apunten a Casa el dia que toca: el dia abans, aquell dia o l\'endemà.';
 
   @override
   String xtGuestsDue(String title, int count) {

@@ -5833,6 +5833,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tskMaintHide => 'Ocultar sugestões';
 
   @override
+  String tskMaintMore(int count) {
+    return 'Ver mais $count';
+  }
+
+  @override
   String get pcDiaryTitle => 'Registar no meu diário';
 
   @override

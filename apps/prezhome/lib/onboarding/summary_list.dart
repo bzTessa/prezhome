@@ -75,7 +75,8 @@ List<SummaryRow> summaryRows(BuildContext context, OnboardingAnswers a) {
   return [
     SummaryRow(
       image: 'assets/images/onb_personas.png',
-      title: l.onbPeopleCount(a.people),
+      // Si dijo que hay mascotas, que el resumen también lo cuente.
+      title: [l.onbPeopleCount(a.people), if (a.pets) l.xtPets].join(' · '),
       subtitle: a.members.length < 2 ? '' : peopleLine(context, a.members),
       page: 1,
     ),

@@ -3808,6 +3808,7 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                   controller: _searchCtrl,
                   onChanged: (v) => setState(() => _query = v),
                   textInputAction: TextInputAction.search,
+                  textAlignVertical: TextAlignVertical.center,
                   decoration: InputDecoration(
                     hintText: context.l.recSearchHint,
                     prefixIcon: Icon(

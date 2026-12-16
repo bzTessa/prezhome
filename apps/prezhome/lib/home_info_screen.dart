@@ -384,8 +384,11 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
                           title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
+                          // «Electrodomésticos» no cabía entero.
+                          softWrap: false,
                           style: TextStyle(
-                            fontSize: 13.5,
+                            fontSize: 12.5,
+                            letterSpacing: -0.2,
                             fontWeight: FontWeight.w700,
                             color: AppColors.ink,
                           ),

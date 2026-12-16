@@ -1458,6 +1458,7 @@
   "tskMaintRecentSub": "Revient le {when}",
   "tskMaintAdded": "Ajoutée à l'entretien",
   "tskMaintHide": "Masquer les suggestions",
+  "tskMaintMore": "Voir {count} de plus",
   "pcDiaryTitle": "Noter dans mon journal",
   "pcDiarySub": "1 portion · {kcal} kcal, dans le repas en cours",
   "pcDiaryOnly": "Noter dans mon journal",
