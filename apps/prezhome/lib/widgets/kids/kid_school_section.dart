@@ -194,6 +194,31 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
               Text(l.kidWeekHint, style: AppTextStyles.labelMuted),
             ],
           ),
+          if (!_school.canteenAnswered) ...[
+            const SizedBox(height: 8),
+            Text(l.kidCanteenAsk, style: AppTextStyles.body),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                FilledButton.tonal(
+                  onPressed: () => _save(
+                    _school.copyWith(
+                      canteenDays: KidSchool.schoolDays,
+                      canteenAnswered: true,
+                    ),
+                  ),
+                  child: Text(l.kidCanteenWeekdays),
+                ),
+                OutlinedButton(
+                  onPressed: () =>
+                      _save(_school.copyWith(canteenAnswered: true)),
+                  child: Text(l.kidCanteenNever),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: 12),
           IntrinsicHeight(
             child: Row(
@@ -220,7 +245,12 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
     final fg = today ? AppColors.cream : AppColors.ink;
     // 2024-01-01 fue lunes.
     final date = DateTime(2024, 1, d);
-    final label = canteen ? l.kidSchoolTitle : l.kidAtHome;
+    final unknown = weekday && !s.canteenAnswered;
+    final label = canteen
+        ? l.kidSchoolTitle
+        : unknown
+        ? l.kidDayUnset
+        : l.kidAtHome;
     return Semantics(
       button: weekday,
       selected: canteen,
@@ -240,6 +270,7 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
                       canteenDays: canteen
                           ? ({...s.canteenDays}..remove(d))
                           : {...s.canteenDays, d},
+                      canteenAnswered: true,
                     ),
                   );
                 },
@@ -257,15 +288,25 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
                 const SizedBox(height: 6),
                 AnimatedSwitcher(
                   duration: AppMotion.fast,
-                  child: Image.asset(
-                    canteen
-                        ? 'assets/images/cat_comida.png'
-                        : 'assets/images/hoy_mediodia.png',
-                    key: ValueKey(canteen),
-                    width: 34,
-                    height: 34,
-                    cacheWidth: 102,
-                  ),
+                  child: unknown
+                      ? SizedBox(
+                          key: const ValueKey('unknown'),
+                          width: 34,
+                          height: 34,
+                          child: Icon(
+                            Icons.help_outline_rounded,
+                            color: fg.withValues(alpha: 0.6),
+                          ),
+                        )
+                      : Image.asset(
+                          canteen
+                              ? 'assets/images/cat_comida.png'
+                              : 'assets/images/hoy_mediodia.png',
+                          key: ValueKey(canteen),
+                          width: 34,
+                          height: 34,
+                          cacheWidth: 102,
+                        ),
                 ),
                 const SizedBox(height: 4),
                 FittedBox(

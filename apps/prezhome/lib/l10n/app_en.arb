@@ -2659,5 +2659,9 @@
   "tskStartTypical": "Start with the usual ones",
   "savedSharesTitle": "Recipes you saved",
   "savedSharesHint": "You saved these from Share without leaving the app. Import them whenever you like.",
-  "savedSharesLater": "Later"
+  "savedSharesLater": "Later",
+  "kidCanteenAsk": "School lunch on weekdays?",
+  "kidCanteenWeekdays": "Yes, Monday to Friday",
+  "kidCanteenNever": "No, at home",
+  "kidDayUnset": "Not set"
 }

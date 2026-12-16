@@ -2531,5 +2531,9 @@
   "tskStartTypical": "Commencer avec les habituelles",
   "savedSharesTitle": "Recettes enregistrées",
   "savedSharesHint": "Tu les as enregistrées depuis Partager sans quitter l'app. Importe-les quand tu veux.",
-  "savedSharesLater": "Plus tard"
+  "savedSharesLater": "Plus tard",
+  "kidCanteenAsk": "Mange-t-il à la cantine en semaine ?",
+  "kidCanteenWeekdays": "Oui, du lundi au vendredi",
+  "kidCanteenNever": "Non, à la maison",
+  "kidDayUnset": "À définir"
 }

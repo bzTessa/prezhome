@@ -2531,5 +2531,9 @@
   "tskStartTypical": "Comença amb les de sempre",
   "savedSharesTitle": "Receptes que vas desar",
   "savedSharesHint": "Les vas desar des de Compartir sense sortir de l'app. Importa-les quan vulguis.",
-  "savedSharesLater": "Després"
+  "savedSharesLater": "Després",
+  "kidCanteenAsk": "Dina al menjador entre setmana?",
+  "kidCanteenWeekdays": "Sí, de dilluns a divendres",
+  "kidCanteenNever": "No, dina a casa",
+  "kidDayUnset": "Sense marcar"
 }

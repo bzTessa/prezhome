@@ -2531,5 +2531,9 @@
   "tskStartTypical": "Inizia con quelle di sempre",
   "savedSharesTitle": "Ricette che hai salvato",
   "savedSharesHint": "Le hai salvate da Condividi senza uscire dall'app. Importale quando vuoi.",
-  "savedSharesLater": "Più tardi"
+  "savedSharesLater": "Più tardi",
+  "kidCanteenAsk": "Mangia in mensa durante la settimana?",
+  "kidCanteenWeekdays": "Sì, dal lunedì al venerdì",
+  "kidCanteenNever": "No, a casa",
+  "kidDayUnset": "Da definire"
 }

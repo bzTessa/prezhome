@@ -10481,4 +10481,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get savedSharesLater => 'Più tardi';
+
+  @override
+  String get kidCanteenAsk => 'Mangia in mensa durante la settimana?';
+
+  @override
+  String get kidCanteenWeekdays => 'Sì, dal lunedì al venerdì';
+
+  @override
+  String get kidCanteenNever => 'No, a casa';
+
+  @override
+  String get kidDayUnset => 'Da definire';
 }

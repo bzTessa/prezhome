@@ -2531,5 +2531,9 @@
   "tskStartTypical": "Mit den üblichen starten",
   "savedSharesTitle": "Gespeicherte Rezepte",
   "savedSharesHint": "Du hast sie über Teilen gespeichert, ohne die App zu verlassen. Importiere sie, wann du willst.",
-  "savedSharesLater": "Später"
+  "savedSharesLater": "Später",
+  "kidCanteenAsk": "Isst das Kind unter der Woche in der Mensa?",
+  "kidCanteenWeekdays": "Ja, Montag bis Freitag",
+  "kidCanteenNever": "Nein, zu Hause",
+  "kidDayUnset": "Offen"
 }

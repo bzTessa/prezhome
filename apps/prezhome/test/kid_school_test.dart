@@ -184,4 +184,22 @@ void main() {
     expect(needs['Lomo']!.unit, 'g');
     expect(isCustomSnack('fruta'), isFalse);
   });
+
+  test('sin responder, no se da por hecho dónde come', () {
+    const fresh = KidSchool();
+    expect(fresh.canteenAnswered, isFalse);
+    final home = fresh.copyWith(canteenAnswered: true);
+    expect(home.canteenAnswered, isTrue);
+    expect(KidSchool.fromJson(home.toJson()).canteenAnswered, isTrue);
+    expect(
+      KidSchool.fromJson(const {
+        'canteen': [1, 2],
+      }).canteenAnswered,
+      isTrue,
+    );
+    expect(
+      KidSchool.fromJson(const <String, dynamic>{}).canteenAnswered,
+      isFalse,
+    );
+  });
 }
