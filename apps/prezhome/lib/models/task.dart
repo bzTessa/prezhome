@@ -182,6 +182,18 @@ class HomeTask {
   ///                          hay dias marcados, devuelve null.
   /// Metodo puro y testeable: solo depende de los campos de recurrencia y de
   /// [from]; no toca red ni estado.
+  /// Próxima fecha al completarla [now]. Si se hace antes de tiempo, se
+  /// cuenta desde el día que tocaba: la basura de los lunes hecha el domingo
+  /// sigue tocando el lunes siguiente, y la de lunes y jueves hecha el
+  /// miércoles no vuelve a salir al día siguiente.
+  DateTime? nextDueAfterDone(DateTime now) {
+    final today = DateTime(now.year, now.month, now.day);
+    final due = nextDue ?? dueDate;
+    final dueDay = due == null ? null : DateTime(due.year, due.month, due.day);
+    final from = dueDay != null && dueDay.isAfter(today) ? dueDay : today;
+    return computeNextDue(from);
+  }
+
   DateTime? computeNextDue(DateTime from) {
     final base = DateTime(from.year, from.month, from.day);
     switch (recurrence) {
