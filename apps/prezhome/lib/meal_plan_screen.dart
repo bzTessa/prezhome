@@ -33,6 +33,7 @@ import 'services/meal_prep_planner.dart';
 import 'services/plan_adjuster.dart';
 import 'services/plan_hints.dart';
 import 'services/plan_prefs.dart';
+import 'services/recipe_collections.dart';
 import 'services/rows_cache.dart';
 import 'services/taper_sync.dart';
 import 'services/plan_repeats.dart';
@@ -55,6 +56,7 @@ import 'widgets/plan/plan_parts.dart';
 import 'widgets/plan/warm_plan_parts.dart';
 import 'utils/meal_states.dart';
 import 'utils/recipe_browse.dart';
+import 'utils/recipe_sections.dart';
 import 'widgets/recipe_category_chips.dart';
 import 'widgets/recipe_image.dart';
 import 'widgets/segmented_pill.dart';
@@ -3710,6 +3712,32 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
       ? widget.mealType
       : null;
 
+  // Colecciones del hogar con alguna receta, para elegir de una de ellas.
+  List<RecipeCollection> _collections = const [];
+  String? _collectionId;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCollections();
+  }
+
+  Future<void> _loadCollections() async {
+    try {
+      final ids = {for (final r in widget.recipes) r.id};
+      final cols = await RecipeCollectionsService().list();
+      if (!mounted) return;
+      setState(
+        () => _collections = [
+          for (final c in cols)
+            if (c.recipeIds.any(ids.contains)) c,
+        ],
+      );
+    } catch (_) {
+      // Sin conexión se elige sin colecciones.
+    }
+  }
+
   @override
   void dispose() {
     _searchCtrl.dispose();
@@ -3718,9 +3746,16 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final inCollection = _collections
+        .where((c) => c.id == _collectionId)
+        .firstOrNull
+        ?.recipeIds
+        .toSet();
     // Favoritas primero dentro de lo encontrado.
     final found = browseRecipes(
-      widget.recipes,
+      inCollection == null
+          ? widget.recipes
+          : widget.recipes.where((r) => inCollection.contains(r.id)).toList(),
       query: _query,
       category: _category,
     );
@@ -3844,6 +3879,35 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                 ),
               ),
             ),
+            if (_collections.isNotEmpty)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final c in _collections)
+                        FilterChip(
+                          avatar: Icon(
+                            Icons.bookmark_rounded,
+                            size: 16,
+                            color: AppColors.terracotta,
+                          ),
+                          label: Text(c.name),
+                          selected: c.id == _collectionId,
+                          showCheckmark: false,
+                          // Dentro de una colección se ve entera, sea la
+                          // comida que sea.
+                          onSelected: (on) => setState(() {
+                            _collectionId = on ? c.id : null;
+                            if (on) _category = null;
+                          }),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
             if (visible.isEmpty)
               SliverFillRemaining(
                 hasScrollBody: false,
