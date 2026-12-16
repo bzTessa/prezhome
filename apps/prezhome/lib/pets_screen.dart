@@ -7,7 +7,9 @@ import 'package:url_launcher/url_launcher.dart';
 import 'l10n/l10n.dart';
 import 'models/home_extras.dart';
 import 'services/home_extras.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
+import 'widgets/home/module_header.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/empty_state.dart';
 import 'widgets/error_view.dart';
@@ -430,6 +432,14 @@ class _PetsScreenState extends State<PetsScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    return SectionScope.wrap(
+      context,
+      section: AppSection.casa,
+      child: _scaffold(l),
+    );
+  }
+
+  Widget _scaffold(AppLocalizations l) {
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
@@ -460,7 +470,15 @@ class _PetsScreenState extends State<PetsScreen> {
               onRefresh: _load,
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-                children: [for (final p in _pets) _petCard(p)],
+                children: [
+                  ModuleHeader(
+                    image: 'assets/images/casa_mascotas.png',
+                    icon: Icons.pets_rounded,
+                    title: l.modPetsCount(_pets.length),
+                    subtitle: l.modPetsSub,
+                  ),
+                  for (final p in _pets) _petCard(p),
+                ],
               ),
             ),
     );

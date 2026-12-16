@@ -6759,5 +6759,41 @@
         "type": "int"
       }
     }
-  }
+  },
+  "modPetsCount": "{count, plural, =1{1 mascota} other{{count} mascotas}}",
+  "@modPetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modPetsSub": "Comida, vacunas y veterinario, a mano",
+  "modCarsCount": "{count, plural, =1{1 coche} other{{count} coches}}",
+  "@modCarsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modCarsSub": "ITV, seguro y revisiones sin sustos",
+  "modGuestsCount": "{count, plural, =0{Nada a la vista} =1{1 comida con invitados} other{{count} comidas con invitados}}",
+  "@modGuestsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modGuestsSub": "Menú, compra y tareas de cada comida",
+  "modBillsCount": "{count, plural, =1{1 factura o contrato} other{{count} facturas y contratos}}",
+  "@modBillsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modBillsSub": "Lo que pagas y cuándo renueva"
 }

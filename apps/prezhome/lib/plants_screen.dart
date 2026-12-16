@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'l10n/l10n.dart';
 import 'models/home_extras.dart';
 import 'services/home_extras.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/empty_state.dart';
@@ -127,105 +128,109 @@ class _PlantsScreenState extends State<PlantsScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     final groups = plantTaskGroups(_plants);
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(
-        title: Text(l.xtPlants),
-        actions: [
-          if (_plants.isNotEmpty)
-            IconButton(
-              tooltip: l.plantAdd,
-              icon: const Icon(Icons.add_rounded),
-              onPressed: _edit,
-            ),
-        ],
-      ),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? ErrorView(error: _error)
-          : _plants.isEmpty
-          ? EmptyState(
-              image: 'assets/images/casa_plantas.png',
-              title: l.plantEmptyTitle,
-              message: l.plantEmptyMsg,
-              actionLabel: l.plantAdd,
-              actionIcon: Icons.add_rounded,
-              onAction: _edit,
-            )
-          : RefreshIndicator(
-              onRefresh: _load,
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-                children: [
-                  Container(
-                    decoration: AppTheme.surfaceDecoration(radius: 18),
-                    child: Column(
-                      children: [
-                        for (final (i, p) in _plants.indexed) ...[
-                          if (i > 0) const Divider(height: 1, indent: 64),
-                          ListTile(
-                            leading: CircleAvatar(
-                              backgroundColor: AppColors.sageBg,
-                              child: Icon(
-                                Icons.local_florist_outlined,
-                                color: AppColors.sage,
+    return SectionScope.wrap(
+      context,
+      section: AppSection.casa,
+      child: Scaffold(
+        backgroundColor: AppColors.cream,
+        appBar: AppBar(
+          title: Text(l.xtPlants),
+          actions: [
+            if (_plants.isNotEmpty)
+              IconButton(
+                tooltip: l.plantAdd,
+                icon: const Icon(Icons.add_rounded),
+                onPressed: _edit,
+              ),
+          ],
+        ),
+        body: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null
+            ? ErrorView(error: _error)
+            : _plants.isEmpty
+            ? EmptyState(
+                image: 'assets/images/casa_plantas.png',
+                title: l.plantEmptyTitle,
+                message: l.plantEmptyMsg,
+                actionLabel: l.plantAdd,
+                actionIcon: Icons.add_rounded,
+                onAction: _edit,
+              )
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+                  children: [
+                    Container(
+                      decoration: AppTheme.surfaceDecoration(radius: 18),
+                      child: Column(
+                        children: [
+                          for (final (i, p) in _plants.indexed) ...[
+                            if (i > 0) const Divider(height: 1, indent: 64),
+                            ListTile(
+                              leading: CircleAvatar(
+                                backgroundColor: AppColors.sageBg,
+                                child: Icon(
+                                  Icons.local_florist_outlined,
+                                  color: AppColors.sage,
+                                ),
                               ),
-                            ),
-                            title: Text(
-                              p.name,
-                              style: AppTextStyles.titleSmall,
-                            ),
-                            subtitle: Text(
-                              [
-                                if ((p.room ?? '').isNotEmpty) p.room!,
-                                _rhythm(p),
-                              ].where((s) => s.isNotEmpty).join(' · '),
-                              style: AppTextStyles.labelMuted,
-                            ),
-                            trailing: const Icon(Icons.chevron_right_rounded),
-                            onTap: () => _edit(p),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  if (groups.isNotEmpty) ...[
-                    const SizedBox(height: 24),
-                    Text(l.plantTasksTitle, style: AppTextStyles.title),
-                    const SizedBox(height: 4),
-                    Text(l.plantTasksHint, style: AppTextStyles.bodyMuted),
-                    const SizedBox(height: 10),
-                    for (final g in groups)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Row(
-                          children: [
-                            Icon(
-                              g.action == 'water'
-                                  ? Icons.water_drop_outlined
-                                  : Icons.eco_outlined,
-                              size: 20,
-                              color: AppColors.sage,
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                plantTaskTitle(l, g),
-                                style: AppTextStyles.body,
+                              title: Text(
+                                p.name,
+                                style: AppTextStyles.titleSmall,
                               ),
-                            ),
-                            Text(
-                              l.plantEveryDays(g.every),
-                              style: AppTextStyles.labelMuted,
+                              subtitle: Text(
+                                [
+                                  if ((p.room ?? '').isNotEmpty) p.room!,
+                                  _rhythm(p),
+                                ].where((s) => s.isNotEmpty).join(' · '),
+                                style: AppTextStyles.labelMuted,
+                              ),
+                              trailing: const Icon(Icons.chevron_right_rounded),
+                              onTap: () => _edit(p),
                             ),
                           ],
-                        ),
+                        ],
                       ),
+                    ),
+                    if (groups.isNotEmpty) ...[
+                      const SizedBox(height: 24),
+                      Text(l.plantTasksTitle, style: AppTextStyles.title),
+                      const SizedBox(height: 4),
+                      Text(l.plantTasksHint, style: AppTextStyles.bodyMuted),
+                      const SizedBox(height: 10),
+                      for (final g in groups)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Row(
+                            children: [
+                              Icon(
+                                g.action == 'water'
+                                    ? Icons.water_drop_outlined
+                                    : Icons.eco_outlined,
+                                size: 20,
+                                color: AppColors.sage,
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  plantTaskTitle(l, g),
+                                  style: AppTextStyles.body,
+                                ),
+                              ),
+                              Text(
+                                l.plantEveryDays(g.every),
+                                style: AppTextStyles.labelMuted,
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
+      ),
     );
   }
 }

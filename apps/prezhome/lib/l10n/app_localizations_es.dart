@@ -10548,4 +10548,61 @@ class AppLocalizationsEs extends AppLocalizations {
   String billPaysOn(int day) {
     return 'Se cobra el día $day';
   }
+
+  @override
+  String modPetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mascotas',
+      one: '1 mascota',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modPetsSub => 'Comida, vacunas y veterinario, a mano';
+
+  @override
+  String modCarsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count coches',
+      one: '1 coche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modCarsSub => 'ITV, seguro y revisiones sin sustos';
+
+  @override
+  String modGuestsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comidas con invitados',
+      one: '1 comida con invitados',
+      zero: 'Nada a la vista',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modGuestsSub => 'Menú, compra y tareas de cada comida';
+
+  @override
+  String modBillsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas y contratos',
+      one: '1 factura o contrato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modBillsSub => 'Lo que pagas y cuándo renueva';
 }

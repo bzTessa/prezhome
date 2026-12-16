@@ -2550,5 +2550,13 @@
   "hiOwnerOf": "Von {name}",
   "billPayDay": "Abbuchungstag",
   "billPayDayNone": "Kein fester Tag",
-  "billPaysOn": "Abbuchung am {day}."
+  "billPaysOn": "Abbuchung am {day}.",
+  "modPetsCount": "{count, plural, =1{1 Haustier} other{{count} Haustiere}}",
+  "modPetsSub": "Futter, Impfungen und Tierarzt griffbereit",
+  "modCarsCount": "{count, plural, =1{1 Auto} other{{count} Autos}}",
+  "modCarsSub": "TÜV, Versicherung und Wartung ohne Überraschungen",
+  "modGuestsCount": "{count, plural, =0{Nichts geplant} =1{1 Essen mit Gästen} other{{count} Essen mit Gästen}}",
+  "modGuestsSub": "Menü, Einkauf und Aufgaben für jedes Essen",
+  "modBillsCount": "{count, plural, =1{1 Rechnung oder Vertrag} other{{count} Rechnungen und Verträge}}",
+  "modBillsSub": "Was du zahlst und wann es sich verlängert"
 }

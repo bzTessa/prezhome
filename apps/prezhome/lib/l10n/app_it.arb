@@ -2550,5 +2550,13 @@
   "hiOwnerOf": "Di {name}",
   "billPayDay": "Giorno di addebito",
   "billPayDayNone": "Nessun giorno fisso",
-  "billPaysOn": "Addebitato il giorno {day}"
+  "billPaysOn": "Addebitato il giorno {day}",
+  "modPetsCount": "{count, plural, =1{1 animale} other{{count} animali}}",
+  "modPetsSub": "Cibo, vaccini e veterinario, a portata di mano",
+  "modCarsCount": "{count, plural, =1{1 auto} other{{count} auto}}",
+  "modCarsSub": "Revisione, assicurazione e tagliandi senza sorprese",
+  "modGuestsCount": "{count, plural, =0{Niente in vista} =1{1 pasto con ospiti} other{{count} pasti con ospiti}}",
+  "modGuestsSub": "Menù, spesa e faccende di ogni pasto",
+  "modBillsCount": "{count, plural, =1{1 bolletta o contratto} other{{count} bollette e contratti}}",
+  "modBillsSub": "Cosa paghi e quando si rinnova"
 }

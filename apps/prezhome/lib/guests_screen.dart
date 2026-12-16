@@ -10,7 +10,9 @@ import 'models/recipe.dart';
 import 'pets_screen.dart' show dueLabel;
 import 'services/home_extras.dart';
 import 'services/home_people.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
+import 'widgets/home/module_header.dart';
 import 'utils/friendly_error.dart';
 import 'widgets/empty_state.dart';
 import 'widgets/error_view.dart';
@@ -303,6 +305,17 @@ class _GuestsScreenState extends State<GuestsScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    return SectionScope.wrap(
+      context,
+      section: AppSection.casa,
+      child: _scaffold(l),
+    );
+  }
+
+  Widget _scaffold(AppLocalizations l) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final upcoming = _events.where((e) => !e.onDate.isBefore(today)).length;
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
@@ -333,7 +346,15 @@ class _GuestsScreenState extends State<GuestsScreen> {
               onRefresh: _load,
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-                children: [for (final e in _events) _card(e)],
+                children: [
+                  ModuleHeader(
+                    image: 'assets/images/casa_invitados.png',
+                    icon: Icons.groups_rounded,
+                    title: l.modGuestsCount(upcoming),
+                    subtitle: l.modGuestsSub,
+                  ),
+                  for (final e in _events) _card(e),
+                ],
               ),
             ),
     );
@@ -479,142 +500,148 @@ class _GuestEventEditorState extends State<GuestEventEditor> {
   Widget build(BuildContext context) {
     final l = context.l;
     final byId = {for (final r in _recipes) r.id: r};
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(title: Text(_isNew ? l.guAdd : l.edit)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
-        children: [
-          TextField(
-            controller: _title,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: InputDecoration(
-              labelText: l.guTitle,
-              hintText: l.guTitleHint,
-            ),
-          ),
-          const SizedBox(height: 16),
-          OutlinedButton.icon(
-            onPressed: _pickDate,
-            icon: const Icon(Icons.event_outlined),
-            label: Text(_longDate(context, _date)),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final m in GuestEvent.mealTypes)
-                ChoiceChip(
-                  label: Text(l.guMeal(m)),
-                  selected: _meal == m,
-                  onSelected: (_) => setState(() => _meal = m),
-                ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l.guHowMany, style: AppTextStyles.titleSmall),
-                    Text(l.guHowManyHint, style: AppTextStyles.labelMuted),
-                  ],
-                ),
-              ),
-              IconButton.outlined(
-                tooltip: l.guLess,
-                onPressed: _people > 1 ? () => setState(() => _people--) : null,
-                icon: const Icon(Icons.remove_rounded),
-              ),
-              SizedBox(
-                width: 44,
-                child: Text(
-                  '$_people',
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.title,
-                ),
-              ),
-              IconButton.outlined(
-                tooltip: l.guMore,
-                onPressed: _people < 60
-                    ? () => setState(() => _people++)
-                    : null,
-                icon: const Icon(Icons.add_rounded),
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          Text(l.guMenu, style: AppTextStyles.title),
-          const SizedBox(height: 4),
-          Text(l.guMenuHint(_people), style: AppTextStyles.bodyMuted),
-          const SizedBox(height: 8),
-          for (final id in _dishes)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(
-                Icons.restaurant_rounded,
-                color: AppColors.inkMuted,
-              ),
-              title: Text(
-                byId[id]?.title ?? l.recipe,
-                style: AppTextStyles.titleSmall,
-              ),
-              trailing: IconButton(
-                tooltip: l.delete,
-                icon: const Icon(Icons.close_rounded),
-                onPressed: () => setState(
-                  () => _dishes = [
-                    for (final d in _dishes)
-                      if (d != id) d,
-                  ],
-                ),
+    return SectionScope.wrap(
+      context,
+      section: AppSection.casa,
+      child: Scaffold(
+        backgroundColor: AppColors.cream,
+        appBar: AppBar(title: Text(_isNew ? l.guAdd : l.edit)),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
+          children: [
+            TextField(
+              controller: _title,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                labelText: l.guTitle,
+                hintText: l.guTitleHint,
               ),
             ),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              onPressed: _recipes.isEmpty ? null : _addDish,
-              icon: const Icon(Icons.add_rounded),
-              label: Text(l.guAddDish),
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              onPressed: _pickDate,
+              icon: const Icon(Icons.event_outlined),
+              label: Text(_longDate(context, _date)),
             ),
-          ),
-          if (_isNew) ...[
-            const SizedBox(height: 20),
-            Text(l.guTasks, style: AppTextStyles.title),
-            const SizedBox(height: 4),
-            Text(l.guTasksHint, style: AppTextStyles.bodyMuted),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final k in guestTaskOffsets.keys)
-                  FilterChip(
-                    label: Text(l.guTaskChip(k)),
-                    selected: _taskKeys.contains(k),
-                    onSelected: (v) => setState(
-                      () => v ? _taskKeys.add(k) : _taskKeys.remove(k),
-                    ),
+                for (final m in GuestEvent.mealTypes)
+                  ChoiceChip(
+                    label: Text(l.guMeal(m)),
+                    selected: _meal == m,
+                    onSelected: (_) => setState(() => _meal = m),
                   ),
               ],
             ),
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.guHowMany, style: AppTextStyles.titleSmall),
+                      Text(l.guHowManyHint, style: AppTextStyles.labelMuted),
+                    ],
+                  ),
+                ),
+                IconButton.outlined(
+                  tooltip: l.guLess,
+                  onPressed: _people > 1
+                      ? () => setState(() => _people--)
+                      : null,
+                  icon: const Icon(Icons.remove_rounded),
+                ),
+                SizedBox(
+                  width: 44,
+                  child: Text(
+                    '$_people',
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.title,
+                  ),
+                ),
+                IconButton.outlined(
+                  tooltip: l.guMore,
+                  onPressed: _people < 60
+                      ? () => setState(() => _people++)
+                      : null,
+                  icon: const Icon(Icons.add_rounded),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            Text(l.guMenu, style: AppTextStyles.title),
+            const SizedBox(height: 4),
+            Text(l.guMenuHint(_people), style: AppTextStyles.bodyMuted),
+            const SizedBox(height: 8),
+            for (final id in _dishes)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  Icons.restaurant_rounded,
+                  color: AppColors.inkMuted,
+                ),
+                title: Text(
+                  byId[id]?.title ?? l.recipe,
+                  style: AppTextStyles.titleSmall,
+                ),
+                trailing: IconButton(
+                  tooltip: l.delete,
+                  icon: const Icon(Icons.close_rounded),
+                  onPressed: () => setState(
+                    () => _dishes = [
+                      for (final d in _dishes)
+                        if (d != id) d,
+                    ],
+                  ),
+                ),
+              ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: _recipes.isEmpty ? null : _addDish,
+                icon: const Icon(Icons.add_rounded),
+                label: Text(l.guAddDish),
+              ),
+            ),
+            if (_isNew) ...[
+              const SizedBox(height: 20),
+              Text(l.guTasks, style: AppTextStyles.title),
+              const SizedBox(height: 4),
+              Text(l.guTasksHint, style: AppTextStyles.bodyMuted),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final k in guestTaskOffsets.keys)
+                    FilterChip(
+                      label: Text(l.guTaskChip(k)),
+                      selected: _taskKeys.contains(k),
+                      onSelected: (v) => setState(
+                        () => v ? _taskKeys.add(k) : _taskKeys.remove(k),
+                      ),
+                    ),
+                ],
+              ),
+            ],
           ],
-        ],
-      ),
-      bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-        child: FilledButton(
-          onPressed: _saving ? null : _save,
-          child: _saving
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(l.save),
+        ),
+        bottomNavigationBar: SafeArea(
+          minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          child: FilledButton(
+            onPressed: _saving ? null : _save,
+            child: _saving
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(l.save),
+          ),
         ),
       ),
     );

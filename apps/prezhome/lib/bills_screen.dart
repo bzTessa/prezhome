@@ -7,7 +7,9 @@ import 'l10n/l10n.dart';
 import 'models/home_extras.dart';
 import 'pets_screen.dart' show shortDate;
 import 'services/home_extras.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
+import 'widgets/home/module_header.dart';
 import 'utils/friendly_error.dart';
 import 'utils/pantry_ideas.dart' show formatEuros;
 import 'widgets/empty_state.dart';
@@ -205,41 +207,19 @@ class _BillsScreenState extends State<BillsScreen> {
     );
   }
 
+  /// Cabecera: lo fijo al mes (o cuántas hay, si no tienen importe).
   Widget _summary() {
     final l = context.l;
     final month = monthlyTotal(_bills);
-    if (month <= 0) return const SizedBox.shrink();
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(16),
-      decoration: AppTheme.surfaceDecoration(radius: 18),
-      child: Row(
-        children: [
-          Image.asset(
-            'assets/images/est_pagos.png',
-            width: 56,
-            height: 56,
-            cacheWidth: 168,
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l.billMonthly, style: AppTextStyles.labelMuted),
-                Text(
-                  formatEuros(month),
-                  style: AppTextStyles.numeric(AppTextStyles.headline),
-                ),
-                Text(
-                  l.billYearly(formatEuros(month * 12)),
-                  style: AppTextStyles.labelMuted,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+    return ModuleHeader(
+      image: 'assets/images/casa_facturas.png',
+      icon: Icons.receipt_long_rounded,
+      title: month > 0
+          ? '${formatEuros(month)} · ${l.billMonthly.toLowerCase()}'
+          : l.modBillsCount(_bills.length),
+      subtitle: month > 0
+          ? l.billYearly(formatEuros(month * 12))
+          : l.modBillsSub,
     );
   }
 
@@ -340,48 +320,52 @@ class _BillsScreenState extends State<BillsScreen> {
         if (y == null) return -1;
         return x.compareTo(y);
       });
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(title: Text(l.xtBills)),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? ErrorView(error: _error)
-          : _bills.isEmpty
-          ? ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-              children: [
-                EmptyState(
-                  image: 'assets/images/casa_facturas.png',
-                  title: l.billEmptyTitle,
-                  message: l.billEmptyMsg,
-                ),
-                const SizedBox(height: 8),
-                _suggestions(),
-              ],
-            )
-          : RefreshIndicator(
-              onRefresh: _load,
-              child: ListView(
+    return SectionScope.wrap(
+      context,
+      section: AppSection.casa,
+      child: Scaffold(
+        backgroundColor: AppColors.cream,
+        appBar: AppBar(title: Text(l.xtBills)),
+        body: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null
+            ? ErrorView(error: _error)
+            : _bills.isEmpty
+            ? ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
                 children: [
-                  _summary(),
-                  DecoratedBox(
-                    decoration: AppTheme.surfaceDecoration(radius: 18),
-                    child: Column(
-                      children: [
-                        for (var i = 0; i < sorted.length; i++) ...[
-                          if (i > 0) const Divider(height: 1, indent: 72),
-                          _row(sorted[i]),
-                        ],
-                      ],
-                    ),
+                  EmptyState(
+                    image: 'assets/images/casa_facturas.png',
+                    title: l.billEmptyTitle,
+                    message: l.billEmptyMsg,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 8),
                   _suggestions(),
                 ],
+              )
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+                  children: [
+                    _summary(),
+                    DecoratedBox(
+                      decoration: AppTheme.surfaceDecoration(radius: 18),
+                      child: Column(
+                        children: [
+                          for (var i = 0; i < sorted.length; i++) ...[
+                            if (i > 0) const Divider(height: 1, indent: 72),
+                            _row(sorted[i]),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    _suggestions(),
+                  ],
+                ),
               ),
-            ),
+      ),
     );
   }
 }

@@ -15422,6 +15422,54 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Se cobra el día {day}'**
   String billPaysOn(int day);
+
+  /// No description provided for @modPetsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 mascota} other{{count} mascotas}}'**
+  String modPetsCount(int count);
+
+  /// No description provided for @modPetsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Comida, vacunas y veterinario, a mano'**
+  String get modPetsSub;
+
+  /// No description provided for @modCarsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 coche} other{{count} coches}}'**
+  String modCarsCount(int count);
+
+  /// No description provided for @modCarsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'ITV, seguro y revisiones sin sustos'**
+  String get modCarsSub;
+
+  /// No description provided for @modGuestsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Nada a la vista} =1{1 comida con invitados} other{{count} comidas con invitados}}'**
+  String modGuestsCount(int count);
+
+  /// No description provided for @modGuestsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Menú, compra y tareas de cada comida'**
+  String get modGuestsSub;
+
+  /// No description provided for @modBillsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 factura o contrato} other{{count} facturas y contratos}}'**
+  String modBillsCount(int count);
+
+  /// No description provided for @modBillsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que pagas y cuándo renueva'**
+  String get modBillsSub;
 }
 
 class _AppLocalizationsDelegate

@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'l10n/l10n.dart';
 import 'theme/app_motion.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'services/home_people.dart';
@@ -700,32 +701,36 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(title: Text(context.l.hiTitle)),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? ErrorView(error: _error)
-          : RefreshIndicator(
-              onRefresh: _load,
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 0, 4, 16),
-                    child: Text(
-                      context.l.hiIntro,
-                      style: AppTextStyles.bodyMuted,
+    return SectionScope.wrap(
+      context,
+      section: AppSection.casa,
+      child: Scaffold(
+        backgroundColor: AppColors.cream,
+        appBar: AppBar(title: Text(context.l.hiTitle)),
+        body: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null
+            ? ErrorView(error: _error)
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 0, 4, 16),
+                      child: Text(
+                        context.l.hiIntro,
+                        style: AppTextStyles.bodyMuted,
+                      ),
                     ),
-                  ),
-                  _overviewGrid(),
-                  for (final k in HomeInfoItem.kinds)
-                    if (_selectedKind == null || _selectedKind == k)
-                      _section(k),
-                ],
+                    _overviewGrid(),
+                    for (final k in HomeInfoItem.kinds)
+                      if (_selectedKind == null || _selectedKind == k)
+                        _section(k),
+                  ],
+                ),
               ),
-            ),
+      ),
     );
   }
 }
