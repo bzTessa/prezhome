@@ -73,7 +73,7 @@
   "onbLoadWithApp": "Uz PrezHome",
   "onbLoad": "{level, select, high{teško} medium{srednje} other{lagano}}",
   "onbCreateAccount": "Kreiraj moj račun",
-  "onbFeature": "{f, select, compra{Lista za kupovinu} comidas{Šta jedemo} despensa{Ostava i rokovi trajanja} tareas{Kućni poslovi} other{Troškovi doma}}",
+  "onbFeature": "{f, select, compra{Lista za kupovinu} comidas{Šta jedemo} despensa{Ostava i rokovi trajanja} tareas{Kuća i zadaci} other{Troškovi doma}}",
   "goalLabel": "{g, select, comidas{Šta jedemo} compra{Kupovina} despensa{Šta ima u kući} tareas{Kućni poslovi} lote{Kuhanje unaprijed} other{Troškovi doma}}",
   "goalHint": "{g, select, comidas{Plan obroka i recepti} compra{Lista koja se sama piše} despensa{Ostava, frižider i rokovi} tareas{Pravedna podjela i podsjetnici} lote{Posude i zamrzivač u redu} other{Budžet i računi}}",
   "cookingLabel": "{c, select, diario{Svaki dan} lote{Unaprijed} mixto{Pomalo od svega} other{Skoro nikad}}",
@@ -2560,5 +2560,6 @@
   "modGuestsCount": "{count, plural, =0{Ništa na vidiku} =1{1 obrok s gostima} other{{count} obroka s gostima}}",
   "modGuestsSub": "Meni, kupovina i zadaci za svaki obrok",
   "modBillsCount": "{count, plural, =1{1 račun ili ugovor} other{{count} računa i ugovora}}",
-  "modBillsSub": "Šta plaćaš i kad se obnavlja"
+  "modBillsSub": "Šta plaćaš i kad se obnavlja",
+  "warmNothingSoon": "sve u roku"
 }

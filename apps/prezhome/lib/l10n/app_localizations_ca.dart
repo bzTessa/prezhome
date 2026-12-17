@@ -147,7 +147,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get homeCreateHint =>
-      'Crea-la ara i, quan vulguis, convida qui visqui amb tu des d’Inici.';
+      'Crea-la ara i, quan vulguis, convida qui visqui amb tu des d’Avui.';
 
   @override
   String get homeCreate => 'Crear la meva llar';
@@ -295,7 +295,7 @@ class AppLocalizationsCa extends AppLocalizations {
       'compra': 'Llista de la compra',
       'comidas': 'Què mengem',
       'despensa': 'Rebost i caducitats',
-      'tareas': 'Tasques de la llar',
+      'tareas': 'La casa i les tasques',
       'other': 'Despesa de la casa',
     });
     return '$_temp0';
@@ -360,7 +360,7 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get homeCustomize => 'Personalitza Inici';
+  String get homeCustomize => 'Personalitza Avui';
 
   @override
   String get homeYourData => 'Les teves dades';
@@ -572,7 +572,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get homeQuickSection => 'Accessos ràpids';
 
   @override
-  String get homeQuickHint => 'Tria les dreceres que veuràs a dalt d’Inici.';
+  String get homeQuickHint => 'Tria les dreceres que veuràs a dalt d’Avui.';
 
   @override
   String dashCard(String id) {
@@ -10608,4 +10608,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get modBillsSub => 'El que pagues i quan es renova';
+
+  @override
+  String get warmNothingSoon => 'tot en data';
 }

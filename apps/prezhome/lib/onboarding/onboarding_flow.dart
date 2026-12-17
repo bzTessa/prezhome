@@ -262,7 +262,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           step: 4,
           total: _questions,
           title: context.l.onbFoodTitle,
-          illustration: 'assets/images/onb_hogar.png',
+          illustration: 'assets/images/peq_ojo.png',
           catMood: onboardingCatMood(4),
           subtitle: context.l.onbFoodHint,
           onBack: _back,
@@ -387,14 +387,15 @@ class _IntroPage extends StatefulWidget {
 }
 
 class _IntroPageState extends State<_IntroPage> {
-  int _selected = 3;
+  /// Ninguna elegida al entrar: el gato saluda y nada parece ya marcado.
+  int? _selected;
 
   @override
   Widget build(BuildContext context) {
     final features = [
       (
         id: 'comidas',
-        image: 'assets/images/onb_hogar.png',
+        image: 'assets/images/cat_comida.png',
         icon: Icons.restaurant_menu_rounded,
         bg: AppColors.terracottaBg,
         accent: AppColors.terracotta,
@@ -418,14 +419,14 @@ class _IntroPageState extends State<_IntroPage> {
       ),
       (
         id: 'tareas',
-        image: 'assets/images/onb_cabeza.png',
+        image: 'assets/images/dat_casa.png',
         icon: Icons.cleaning_services_rounded,
         bg: AppColors.frostBg,
         accent: AppColors.frost,
         mood: MiauMood.greeting,
       ),
     ];
-    final current = features[_selected];
+    final current = _selected == null ? null : features[_selected!];
     final reduced = AppMotion.reduceMotionOf(context);
     return Stack(
       children: [
@@ -441,7 +442,9 @@ class _IntroPageState extends State<_IntroPage> {
                 center: const Alignment(0, 0.15),
                 radius: 0.9,
                 colors: [
-                  current.accent.withValues(alpha: 0.18),
+                  (current?.accent ?? AppColors.terracotta).withValues(
+                    alpha: 0.18,
+                  ),
                   AppColors.cream.withValues(alpha: 0),
                 ],
               ),
@@ -465,7 +468,7 @@ class _IntroPageState extends State<_IntroPage> {
                       children: [
                         const Spacer(),
                         MiauCharacter(
-                          mood: current.mood,
+                          mood: current?.mood ?? MiauMood.greeting,
                           size: 116,
                           interactive: true,
                         ),
@@ -546,44 +549,52 @@ class _IntroPageState extends State<_IntroPage> {
                             AppMotion.fast,
                             reduceMotion: reduced,
                           ),
-                          child: Container(
-                            key: ValueKey(current.id),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              color: current.bg,
-                              borderRadius: BorderRadius.circular(999),
-                              border: Border.all(
-                                color: current.accent.withValues(alpha: 0.25),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Container(
-                                  width: 8,
-                                  height: 8,
-                                  decoration: BoxDecoration(
-                                    color: current.accent,
-                                    shape: BoxShape.circle,
+                          child: current == null
+                              // Mismo alto que la píldora, para que nada salte.
+                              ? const SizedBox(
+                                  key: ValueKey('none'),
+                                  height: 34,
+                                )
+                              : Container(
+                                  key: ValueKey(current.id),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 8,
                                   ),
-                                ),
-                                const SizedBox(width: 8),
-                                Flexible(
-                                  child: Text(
-                                    context.l.goalHint(current.id),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: AppTextStyles.label.copyWith(
-                                      color: AppColors.ink,
+                                  decoration: BoxDecoration(
+                                    color: current.bg,
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(
+                                      color: current.accent.withValues(
+                                        alpha: 0.25,
+                                      ),
                                     ),
                                   ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Container(
+                                        width: 8,
+                                        height: 8,
+                                        decoration: BoxDecoration(
+                                          color: current.accent,
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Flexible(
+                                        child: Text(
+                                          context.l.goalHint(current.id),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: AppTextStyles.label.copyWith(
+                                            color: AppColors.ink,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ],
-                            ),
-                          ),
                         ),
                         const Spacer(flex: 2),
                         const SizedBox(height: 16),
@@ -667,16 +678,22 @@ class _IntroFeatureTile extends StatelessWidget {
                     Icon(fallbackIcon, size: 32, color: accent),
               ),
               const SizedBox(height: 8),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w800,
-                  height: 1.15,
-                  color: AppColors.ink,
+              // Siempre el alto de dos líneas: las cuatro casillas iguales.
+              SizedBox(
+                height: MediaQuery.textScalerOf(context).scale(13.5 * 1.15 * 2),
+                child: Center(
+                  child: Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w800,
+                      height: 1.15,
+                      color: AppColors.ink,
+                    ),
+                  ),
                 ),
               ),
             ],

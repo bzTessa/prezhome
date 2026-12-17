@@ -147,7 +147,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeCreateHint =>
-      'Créalo ahora y, cuando quieras, invita a quien viva contigo desde Inicio.';
+      'Créalo ahora y, cuando quieras, invita a quien viva contigo desde Hoy.';
 
   @override
   String get homeCreate => 'Crear mi hogar';
@@ -295,7 +295,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'compra': 'Lista de la compra',
       'comidas': 'Qué comemos',
       'despensa': 'Despensa y caducidades',
-      'tareas': 'Tareas del hogar',
+      'tareas': 'La casa y sus tareas',
       'other': 'Gasto de la casa',
     });
     return '$_temp0';
@@ -360,7 +360,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get homeCustomize => 'Personalizar Inicio';
+  String get homeCustomize => 'Personalizar Hoy';
 
   @override
   String get homeYourData => 'Tus datos';
@@ -572,7 +572,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeQuickSection => 'Accesos rápidos';
 
   @override
-  String get homeQuickHint => 'Elige los atajos que verás arriba del Inicio.';
+  String get homeQuickHint => 'Elige los atajos que verás arriba de Hoy.';
 
   @override
   String dashCard(String id) {
@@ -10611,4 +10611,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get modBillsSub => 'Lo que pagas y cuándo renueva';
+
+  @override
+  String get warmNothingSoon => 'todo en fecha';
 }

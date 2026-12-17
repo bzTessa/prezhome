@@ -73,7 +73,7 @@
   "onbLoadWithApp": "With PrezHome",
   "onbLoad": "{level, select, high{heavy} medium{medium} other{light}}",
   "onbCreateAccount": "Create my account",
-  "onbFeature": "{f, select, compra{Shopping list} comidas{What we eat} despensa{Pantry and expiry dates} tareas{Household chores} other{Home spending}}",
+  "onbFeature": "{f, select, compra{Shopping list} comidas{What we eat} despensa{Pantry and expiry dates} tareas{Home and chores} other{Home spending}}",
   "goalLabel": "{g, select, comidas{What we eat} compra{Shopping} despensa{What's at home} tareas{Household chores} lote{Batch cooking} other{Home spending}}",
   "goalHint": "{g, select, comidas{Meal plan and recipes} compra{A list that writes itself} despensa{Pantry, fridge and expiry dates} tareas{Fair sharing and reminders} lote{Containers and freezer organised} other{Budget and receipts}}",
   "cookingLabel": "{c, select, diario{Every day} lote{In batches} mixto{A bit of both} other{Hardly ever}}",
@@ -2688,5 +2688,6 @@
   "modGuestsCount": "{count, plural, =0{Nothing coming up} =1{1 meal with guests} other{{count} meals with guests}}",
   "modGuestsSub": "Menu, shopping and chores for each meal",
   "modBillsCount": "{count, plural, =1{1 bill or contract} other{{count} bills and contracts}}",
-  "modBillsSub": "What you pay and when it renews"
+  "modBillsSub": "What you pay and when it renews",
+  "warmNothingSoon": "all in date"
 }

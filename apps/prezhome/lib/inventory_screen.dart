@@ -818,8 +818,12 @@ class _InventoryScreenState extends State<InventoryScreen> {
                       image: 'assets/images/vacio_despensa.png',
                       title: context.l.panEmptyTitle,
                       message: context.l.panEmptyHint,
-                      actionLabel: context.l.panAddProduct,
-                      onAction: _openAddOptions,
+                      // Lo más rápido para empezar: una foto en vez de uno a uno.
+                      actionLabel: context.l.ppMenu,
+                      actionIcon: Icons.photo_camera_outlined,
+                      onAction: _openPantryPhoto,
+                      secondaryLabel: context.l.panAddProduct,
+                      onSecondary: _openAddOptions,
                     ),
                   ),
                   // El botiquín no depende de la cocina: se ve aunque esté vacía.

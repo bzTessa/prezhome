@@ -293,7 +293,7 @@ class AppLocalizationsBs extends AppLocalizations {
       'compra': 'Lista za kupovinu',
       'comidas': 'Šta jedemo',
       'despensa': 'Ostava i rokovi trajanja',
-      'tareas': 'Kućni poslovi',
+      'tareas': 'Kuća i zadaci',
       'other': 'Troškovi doma',
     });
     return '$_temp0';
@@ -10540,4 +10540,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get modBillsSub => 'Šta plaćaš i kad se obnavlja';
+
+  @override
+  String get warmNothingSoon => 'sve u roku';
 }

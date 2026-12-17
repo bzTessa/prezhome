@@ -295,7 +295,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'compra': 'Lista de compras',
       'comidas': 'O que comemos',
       'despensa': 'Despensa e validades',
-      'tareas': 'Tarefas de casa',
+      'tareas': 'A casa e as tarefas',
       'other': 'Gastos da casa',
     });
     return '$_temp0';
@@ -10604,4 +10604,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get modBillsSub => 'O que pagas e quando renova';
+
+  @override
+  String get warmNothingSoon => 'tudo dentro do prazo';
 }

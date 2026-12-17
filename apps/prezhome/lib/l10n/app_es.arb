@@ -74,7 +74,7 @@
   "homeCodeFormat": "El código tiene 8 letras y números (por ejemplo ABCD-EFGH).",
   "homeSetupError": "No se pudo configurar el hogar",
   "homeLastStep": "Último paso: tu hogar",
-  "homeCreateHint": "Créalo ahora y, cuando quieras, invita a quien viva contigo desde Inicio.",
+  "homeCreateHint": "Créalo ahora y, cuando quieras, invita a quien viva contigo desde Hoy.",
   "homeCreate": "Crear mi hogar",
   "homeInvited": "Me han invitado a un hogar",
   "homeInviteCode": "Código de invitación",
@@ -144,7 +144,7 @@
     }
   },
   "onbCreateAccount": "Crear mi cuenta",
-  "onbFeature": "{f, select, compra{Lista de la compra} comidas{Qué comemos} despensa{Despensa y caducidades} tareas{Tareas del hogar} other{Gasto de la casa}}",
+  "onbFeature": "{f, select, compra{Lista de la compra} comidas{Qué comemos} despensa{Despensa y caducidades} tareas{La casa y sus tareas} other{Gasto de la casa}}",
   "@onbFeature": {
     "placeholders": {
       "f": {
@@ -192,7 +192,7 @@
       }
     }
   },
-  "homeCustomize": "Personalizar Inicio",
+  "homeCustomize": "Personalizar Hoy",
   "homeYourData": "Tus datos",
   "homeYourHome": "Tu hogar",
   "homeTodayTag": "Hoy · {meal}",
@@ -357,7 +357,7 @@
   "save": "Guardar",
   "homeCardsSection": "Tarjetas (arrastra para ordenar)",
   "homeQuickSection": "Accesos rápidos",
-  "homeQuickHint": "Elige los atajos que verás arriba del Inicio.",
+  "homeQuickHint": "Elige los atajos que verás arriba de Hoy.",
   "dashCard": "{id, select, meals{Comidas de hoy} calories{Calorías de hoy} tasks{Tareas} other{Gasto del mes}}",
   "@dashCard": {
     "placeholders": {
@@ -6797,5 +6797,6 @@
       }
     }
   },
-  "modBillsSub": "Lo que pagas y cuándo renueva"
+  "modBillsSub": "Lo que pagas y cuándo renueva",
+  "warmNothingSoon": "todo en fecha"
 }

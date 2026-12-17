@@ -42,7 +42,7 @@ void main() {
     });
 
     test('cantidad con decimales se conserva', () {
-      expect(formatQuantityUnit(1.5, 'taza'), '1.5 tazas');
+      expect(formatQuantityUnit(1.5, 'taza'), '1½ tazas');
     });
 
     test('sin unidad devuelve solo la cantidad', () {
@@ -85,5 +85,13 @@ void main() {
     expect(formatQuantityUnit(200, 'g'), '200 g');
     expect(formatQuantityUnit(null, 'al gusto'), 'to taste');
     expect(formatQuantityUnit(null, 'manojo'), 'manojo');
+  });
+
+  test('kitchenNumber: fracciones de cocina y coma decimal', () {
+    expect(kitchenNumber(0.5), '½');
+    expect(kitchenNumber(1.5), '1½');
+    expect(kitchenNumber(0.25), '¼');
+    expect(kitchenNumber(2), '2');
+    expect(kitchenNumber(0.3), '0,3');
   });
 }

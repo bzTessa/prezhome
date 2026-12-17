@@ -338,7 +338,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeCreateHint.
   ///
   /// In es, this message translates to:
-  /// **'Créalo ahora y, cuando quieras, invita a quien viva contigo desde Inicio.'**
+  /// **'Créalo ahora y, cuando quieras, invita a quien viva contigo desde Hoy.'**
   String get homeCreateHint;
 
   /// No description provided for @homeCreate.
@@ -548,7 +548,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbFeature.
   ///
   /// In es, this message translates to:
-  /// **'{f, select, compra{Lista de la compra} comidas{Qué comemos} despensa{Despensa y caducidades} tareas{Tareas del hogar} other{Gasto de la casa}}'**
+  /// **'{f, select, compra{Lista de la compra} comidas{Qué comemos} despensa{Despensa y caducidades} tareas{La casa y sus tareas} other{Gasto de la casa}}'**
   String onbFeature(String f);
 
   /// No description provided for @goalLabel.
@@ -584,7 +584,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeCustomize.
   ///
   /// In es, this message translates to:
-  /// **'Personalizar Inicio'**
+  /// **'Personalizar Hoy'**
   String get homeCustomize;
 
   /// No description provided for @homeYourData.
@@ -860,7 +860,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeQuickHint.
   ///
   /// In es, this message translates to:
-  /// **'Elige los atajos que verás arriba del Inicio.'**
+  /// **'Elige los atajos que verás arriba de Hoy.'**
   String get homeQuickHint;
 
   /// No description provided for @dashCard.
@@ -15482,6 +15482,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Lo que pagas y cuándo renueva'**
   String get modBillsSub;
+
+  /// No description provided for @warmNothingSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'todo en fecha'**
+  String get warmNothingSoon;
 }
 
 class _AppLocalizationsDelegate

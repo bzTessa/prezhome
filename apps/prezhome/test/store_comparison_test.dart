@@ -163,6 +163,25 @@ void main() {
       );
     });
 
+    test('latas dentro de un pack: 2 latas de atún caben en uno de 480 g', () {
+      expect(
+        packsNeeded((
+          name: 'Atún en lata',
+          quantity: 2,
+          unit: 'latas',
+        ), p('m', 'Atún claro al natural Hacendado', 4.2, size: '0.48 kg')),
+        1,
+      );
+      expect(
+        packsNeeded((
+          name: 'Atún en lata',
+          quantity: 2,
+          unit: 'latas',
+        ), p('m', 'Atún claro en aceite de oliva', 1.55, size: '0.111 kg')),
+        2,
+      );
+    });
+
     test('unidades con formato de varias: "6 huevos" es una docena', () {
       expect(
         packsNeeded((

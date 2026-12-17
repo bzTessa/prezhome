@@ -1395,7 +1395,8 @@ class HomeTabState extends State<HomeTab> {
       ].join(' · '),
       recipe: r,
       mealType: m.mealType,
-      actionLabel: cooks
+      // La comida de mañana no se cocina ahora: se mira la receta.
+      actionLabel: cooks && !_showingTomorrow
           ? context.l.warmCookNow
           : r != null
           ? context.l.kindSeeRecipe
@@ -1442,7 +1443,9 @@ class HomeTabState extends State<HomeTab> {
           icon: Icons.hourglass_bottom_rounded,
           // La cifra suma lo caducado: que el texto lo diga también.
           sub: _expiringNames.isEmpty
-              ? (_expired > 0 ? context.l.homeExpiredLine(_expired) : null)
+              ? (_expired > 0
+                    ? context.l.homeExpiredLine(_expired)
+                    : context.l.warmNothingSoon)
               : [
                   _expiringNames.take(3).join(', '),
                   if (_expired > 0) context.l.homeExpiredShort(_expired),

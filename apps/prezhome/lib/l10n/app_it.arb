@@ -73,7 +73,7 @@
   "onbLoadWithApp": "Con PrezHome",
   "onbLoad": "{level, select, high{pesante} medium{media} other{leggera}}",
   "onbCreateAccount": "Crea il mio account",
-  "onbFeature": "{f, select, compra{Lista della spesa} comidas{Cosa mangiamo} despensa{Dispensa e scadenze} tareas{Faccende di casa} other{Spese di casa}}",
+  "onbFeature": "{f, select, compra{Lista della spesa} comidas{Cosa mangiamo} despensa{Dispensa e scadenze} tareas{La casa e le faccende} other{Spese di casa}}",
   "goalLabel": "{g, select, comidas{Cosa mangiamo} compra{La spesa} despensa{Cosa c'è in casa} tareas{Faccende di casa} lote{Cucinare in anticipo} other{Spese di casa}}",
   "goalHint": "{g, select, comidas{Piano pasti e ricette} compra{Una lista che si scrive da sola} despensa{Dispensa, frigo e scadenze} tareas{Divisione giusta e promemoria} lote{Contenitori e congelatore in ordine} other{Budget e scontrini}}",
   "cookingLabel": "{c, select, diario{Ogni giorno} lote{In anticipo} mixto{Un po' e un po'} other{Quasi mai}}",
@@ -2560,5 +2560,6 @@
   "modGuestsCount": "{count, plural, =0{Niente in vista} =1{1 pasto con ospiti} other{{count} pasti con ospiti}}",
   "modGuestsSub": "Menù, spesa e faccende di ogni pasto",
   "modBillsCount": "{count, plural, =1{1 bolletta o contratto} other{{count} bollette e contratti}}",
-  "modBillsSub": "Cosa paghi e quando si rinnova"
+  "modBillsSub": "Cosa paghi e quando si rinnova",
+  "warmNothingSoon": "tutto in regola"
 }
