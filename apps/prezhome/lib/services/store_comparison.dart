@@ -728,7 +728,44 @@ int packsNeeded(BasketItem item, SupermarketProduct product) {
   if (pieceGrams != null && packGrams != null) {
     return _ceil(qty * pieceGrams / packGrams);
   }
+  // "2 latas de atún" con un pack de 6 latas (480 g): basta un pack, no dos.
+  final canGrams = cannedGrams(item.name);
+  if (canGrams != null &&
+      _canUnits.contains((item.unit ?? '').trim().toLowerCase()) &&
+      packGrams != null &&
+      packGrams >= canGrams * 1.5) {
+    return _ceil(qty * canGrams / packGrams);
+  }
   return _ceil(qty);
+}
+
+const _canUnits = {'lata', 'latas', 'bote', 'botes'};
+
+/// Gramos de una lata o bote normal de [name] (atún 80 g, tomate 400 g), o
+/// null si no se sabe. Sirve para contar latas dentro de un pack.
+double? cannedGrams(String name) {
+  final n = _stripAccents(name.toLowerCase());
+  const grams = <(String, double)>[
+    ('atun', 80),
+    ('bonito', 80),
+    ('sardina', 85),
+    ('caballa', 85),
+    ('berberecho', 110),
+    ('mejillon', 110),
+    ('maiz', 140),
+    ('aceituna', 150),
+    ('champinon', 180),
+    ('pimiento', 200),
+    ('tomate', 400),
+    ('garbanzo', 400),
+    ('alubia', 400),
+    ('judia', 400),
+    ('lenteja', 400),
+  ];
+  for (final (k, g) in grams) {
+    if (n.contains(k)) return g;
+  }
+  return null;
 }
 
 // Tolerancia para no comprar uno de más por decimales (1,0000001).
