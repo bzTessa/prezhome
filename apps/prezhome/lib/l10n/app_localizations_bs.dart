@@ -10542,5 +10542,5 @@ class AppLocalizationsBs extends AppLocalizations {
   String get modBillsSub => 'Šta plaćaš i kad se obnavlja';
 
   @override
-  String get warmNothingSoon => 'ništa uskoro ne ističe';
+  String get warmNothingSoon => 'sve u roku';
 }

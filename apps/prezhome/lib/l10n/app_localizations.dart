@@ -584,7 +584,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeCustomize.
   ///
   /// In es, this message translates to:
-  /// **'Personalizar Inicio'**
+  /// **'Personalizar Hoy'**
   String get homeCustomize;
 
   /// No description provided for @homeYourData.
@@ -860,7 +860,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeQuickHint.
   ///
   /// In es, this message translates to:
-  /// **'Elige los atajos que verás arriba del Inicio.'**
+  /// **'Elige los atajos que verás arriba de Hoy.'**
   String get homeQuickHint;
 
   /// No description provided for @dashCard.
@@ -15486,7 +15486,7 @@ abstract class AppLocalizations {
   /// No description provided for @warmNothingSoon.
   ///
   /// In es, this message translates to:
-  /// **'nada a punto de caducar'**
+  /// **'todo en fecha'**
   String get warmNothingSoon;
 }
 

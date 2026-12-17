@@ -2561,5 +2561,5 @@
   "modGuestsSub": "Menù, spesa e faccende di ogni pasto",
   "modBillsCount": "{count, plural, =1{1 bolletta o contratto} other{{count} bollette e contratti}}",
   "modBillsSub": "Cosa paghi e quando si rinnova",
-  "warmNothingSoon": "niente in scadenza"
+  "warmNothingSoon": "tutto in regola"
 }

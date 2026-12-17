@@ -10616,5 +10616,5 @@ class AppLocalizationsDe extends AppLocalizations {
   String get modBillsSub => 'Was du zahlst und wann es sich verlängert';
 
   @override
-  String get warmNothingSoon => 'nichts läuft bald ab';
+  String get warmNothingSoon => 'alles frisch';
 }

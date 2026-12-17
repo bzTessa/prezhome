@@ -360,7 +360,7 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get homeCustomize => 'Personalitza Inici';
+  String get homeCustomize => 'Personalitza Avui';
 
   @override
   String get homeYourData => 'Les teves dades';
@@ -572,7 +572,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get homeQuickSection => 'Accessos ràpids';
 
   @override
-  String get homeQuickHint => 'Tria les dreceres que veuràs a dalt d’Inici.';
+  String get homeQuickHint => 'Tria les dreceres que veuràs a dalt d’Avui.';
 
   @override
   String dashCard(String id) {
@@ -10610,5 +10610,5 @@ class AppLocalizationsCa extends AppLocalizations {
   String get modBillsSub => 'El que pagues i quan es renova';
 
   @override
-  String get warmNothingSoon => 'res a punt de caducar';
+  String get warmNothingSoon => 'tot en data';
 }

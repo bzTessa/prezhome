@@ -10584,5 +10584,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modBillsSub => 'What you pay and when it renews';
 
   @override
-  String get warmNothingSoon => 'nothing about to expire';
+  String get warmNothingSoon => 'all in date';
 }

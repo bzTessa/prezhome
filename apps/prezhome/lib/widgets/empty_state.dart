@@ -85,6 +85,7 @@ class EmptyState extends StatelessWidget {
                 icon: actionIcon ?? Icons.add_rounded,
                 onPressed: onAction,
                 color: SectionScope.colorsOf(context)?.color,
+                foreground: SectionScope.colorsOf(context)?.onColor,
               ),
             ],
             if (secondaryLabel != null && onSecondary != null) ...[

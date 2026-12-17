@@ -2561,5 +2561,5 @@
   "modGuestsSub": "Menu, courses et tâches de chaque repas",
   "modBillsCount": "{count, plural, =1{1 facture ou contrat} other{{count} factures et contrats}}",
   "modBillsSub": "Ce que vous payez et quand ça se renouvelle",
-  "warmNothingSoon": "rien ne périme bientôt"
+  "warmNothingSoon": "tout est bon"
 }

@@ -2561,5 +2561,5 @@
   "modGuestsSub": "Menú, compra i tasques de cada àpat",
   "modBillsCount": "{count, plural, =1{1 factura o contracte} other{{count} factures i contractes}}",
   "modBillsSub": "El que pagues i quan es renova",
-  "warmNothingSoon": "res a punt de caducar"
+  "warmNothingSoon": "tot en data"
 }

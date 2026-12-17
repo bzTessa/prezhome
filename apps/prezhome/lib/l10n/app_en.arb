@@ -2689,5 +2689,5 @@
   "modGuestsSub": "Menu, shopping and chores for each meal",
   "modBillsCount": "{count, plural, =1{1 bill or contract} other{{count} bills and contracts}}",
   "modBillsSub": "What you pay and when it renews",
-  "warmNothingSoon": "nothing about to expire"
+  "warmNothingSoon": "all in date"
 }

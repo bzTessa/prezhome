@@ -12,8 +12,11 @@ class TactileButton extends StatelessWidget {
     required this.onPressed,
     this.icon,
     this.color,
+    this.foreground,
   });
 
+  /// Color del texto; si no, se elige por el claro u oscuro del relleno.
+  final Color? foreground;
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
@@ -22,11 +25,13 @@ class TactileButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fill = color ?? AppColors.terracotta;
-    final fg = color == null
-        ? AppColors.onTerracotta
-        : (fill.computeLuminance() < 0.4
-              ? AppColors.onTerracotta
-              : AppColors.onBrand);
+    final fg =
+        foreground ??
+        (color == null
+            ? AppColors.onTerracotta
+            : (fill.computeLuminance() < 0.4
+                  ? AppColors.onTerracotta
+                  : AppColors.onBrand));
     return Semantics(
       button: true,
       enabled: onPressed != null,
