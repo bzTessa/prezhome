@@ -2560,5 +2560,6 @@
   "modGuestsCount": "{count, plural, =0{Niente in vista} =1{1 pasto con ospiti} other{{count} pasti con ospiti}}",
   "modGuestsSub": "Menù, spesa e faccende di ogni pasto",
   "modBillsCount": "{count, plural, =1{1 bolletta o contratto} other{{count} bollette e contratti}}",
-  "modBillsSub": "Cosa paghi e quando si rinnova"
+  "modBillsSub": "Cosa paghi e quando si rinnova",
+  "warmNothingSoon": "niente in scadenza"
 }

@@ -119,6 +119,24 @@ String pluralizeUnit(String unit, num quantity) {
   return plural;
 }
 
+/// Número de cocina para leer: "2", "½", "1½", "¼", "0,3". Sin puntos
+/// decimales ingleses ("0.5 cdta").
+String kitchenNumber(num n) {
+  if (n % 1 == 0) return n.toStringAsFixed(0);
+  final whole = n.floor();
+  final frac = n - whole;
+  for (final (at, glyph) in const [(0.25, '¼'), (0.5, '½'), (0.75, '¾')]) {
+    if ((frac - at).abs() < 0.02) {
+      return whole == 0 ? glyph : '$whole$glyph';
+    }
+  }
+  final s = n.toStringAsFixed(1);
+  return (s.endsWith('.0') ? s.substring(0, s.length - 2) : s).replaceAll(
+    '.',
+    ',',
+  );
+}
+
 /// Formatea una cantidad + unidad para mostrarla al usuario.
 ///
 /// Ejemplos:
@@ -140,9 +158,7 @@ String formatQuantityUnit(num? quantity, String? unit) {
         : cleanUnit;
   }
 
-  final qty = quantity % 1 == 0
-      ? quantity.toStringAsFixed(0)
-      : quantity.toString();
+  final qty = kitchenNumber(quantity);
 
   if (cleanUnit.isEmpty) return qty;
   return '$qty ${pluralizeUnit(cleanUnit, quantity)}';

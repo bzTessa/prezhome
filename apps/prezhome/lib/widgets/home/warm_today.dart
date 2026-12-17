@@ -334,18 +334,23 @@ class _TileGrid extends StatelessWidget {
       children: [
         for (var i = 0; i < tiles.length; i += 2) ...[
           if (i > 0) const SizedBox(height: 10),
-          Row(
-            children: [
-              for (var col = 0; col < 2; col++) ...[
-                if (col > 0) const SizedBox(width: 10),
-                Expanded(
-                  child: i + col < tiles.length
-                      ? SizedBox(height: h, child: _gridCard(tiles[i + col]))
-                      : const SizedBox.shrink(),
-                ),
+          // Si queda una sola, ocupa la fila entera en vez de dejar un hueco.
+          if (i + 1 >= tiles.length)
+            SizedBox(height: h, child: _gridCard(tiles[i]))
+          else
+            Row(
+              children: [
+                for (var col = 0; col < 2; col++) ...[
+                  if (col > 0) const SizedBox(width: 10),
+                  Expanded(
+                    child: SizedBox(
+                      height: h,
+                      child: _gridCard(tiles[i + col]),
+                    ),
+                  ),
+                ],
               ],
-            ],
-          ),
+            ),
         ],
       ],
     );

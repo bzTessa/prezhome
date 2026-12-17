@@ -2560,5 +2560,6 @@
   "modGuestsCount": "{count, plural, =0{Rien de prévu} =1{1 repas avec invités} other{{count} repas avec invités}}",
   "modGuestsSub": "Menu, courses et tâches de chaque repas",
   "modBillsCount": "{count, plural, =1{1 facture ou contrat} other{{count} factures et contrats}}",
-  "modBillsSub": "Ce que vous payez et quand ça se renouvelle"
+  "modBillsSub": "Ce que vous payez et quand ça se renouvelle",
+  "warmNothingSoon": "rien ne périme bientôt"
 }

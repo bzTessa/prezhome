@@ -10604,4 +10604,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get modBillsSub => 'O que pagas e quando renova';
+
+  @override
+  String get warmNothingSoon => 'nada prestes a expirar';
 }

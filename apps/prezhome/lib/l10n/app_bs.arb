@@ -2560,5 +2560,6 @@
   "modGuestsCount": "{count, plural, =0{Ništa na vidiku} =1{1 obrok s gostima} other{{count} obroka s gostima}}",
   "modGuestsSub": "Meni, kupovina i zadaci za svaki obrok",
   "modBillsCount": "{count, plural, =1{1 račun ili ugovor} other{{count} računa i ugovora}}",
-  "modBillsSub": "Šta plaćaš i kad se obnavlja"
+  "modBillsSub": "Šta plaćaš i kad se obnavlja",
+  "warmNothingSoon": "ništa uskoro ne ističe"
 }

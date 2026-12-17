@@ -1283,9 +1283,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         : ing.quantity! * _servingsFactor;
     final practical = makePractical(ing.name, scaledRaw, ing.unit);
     final pq = practical.quantity;
-    final qty = pq == null
-        ? ''
-        : (pq % 1 == 0 ? pq.toStringAsFixed(0) : pq.toStringAsFixed(1));
+    final qty = pq == null ? '' : kitchenNumber(pq);
     final rawUnit = practical.unit.trim();
     final unit = rawUnit.isEmpty ? '' : pluralizeUnit(rawUnit, pq ?? 0);
     final isLooseMeasure = qty.isEmpty && unit.isNotEmpty;

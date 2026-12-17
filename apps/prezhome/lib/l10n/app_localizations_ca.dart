@@ -147,7 +147,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get homeCreateHint =>
-      'Crea-la ara i, quan vulguis, convida qui visqui amb tu des d’Inici.';
+      'Crea-la ara i, quan vulguis, convida qui visqui amb tu des d’Avui.';
 
   @override
   String get homeCreate => 'Crear la meva llar';
@@ -10608,4 +10608,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get modBillsSub => 'El que pagues i quan es renova';
+
+  @override
+  String get warmNothingSoon => 'res a punt de caducar';
 }

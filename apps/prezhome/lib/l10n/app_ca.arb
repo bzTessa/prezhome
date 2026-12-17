@@ -38,7 +38,7 @@
   "homeCodeFormat": "El codi té 8 lletres i números (per exemple ABCD-EFGH).",
   "homeSetupError": "No s’ha pogut configurar la llar",
   "homeLastStep": "Últim pas: la teva llar",
-  "homeCreateHint": "Crea-la ara i, quan vulguis, convida qui visqui amb tu des d’Inici.",
+  "homeCreateHint": "Crea-la ara i, quan vulguis, convida qui visqui amb tu des d’Avui.",
   "homeCreate": "Crear la meva llar",
   "homeInvited": "M’han convidat a una llar",
   "homeInviteCode": "Codi d’invitació",
@@ -2560,5 +2560,6 @@
   "modGuestsCount": "{count, plural, =0{Res a la vista} =1{1 àpat amb convidats} other{{count} àpats amb convidats}}",
   "modGuestsSub": "Menú, compra i tasques de cada àpat",
   "modBillsCount": "{count, plural, =1{1 factura o contracte} other{{count} factures i contractes}}",
-  "modBillsSub": "El que pagues i quan es renova"
+  "modBillsSub": "El que pagues i quan es renova",
+  "warmNothingSoon": "res a punt de caducar"
 }

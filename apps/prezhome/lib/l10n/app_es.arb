@@ -74,7 +74,7 @@
   "homeCodeFormat": "El código tiene 8 letras y números (por ejemplo ABCD-EFGH).",
   "homeSetupError": "No se pudo configurar el hogar",
   "homeLastStep": "Último paso: tu hogar",
-  "homeCreateHint": "Créalo ahora y, cuando quieras, invita a quien viva contigo desde Inicio.",
+  "homeCreateHint": "Créalo ahora y, cuando quieras, invita a quien viva contigo desde Hoy.",
   "homeCreate": "Crear mi hogar",
   "homeInvited": "Me han invitado a un hogar",
   "homeInviteCode": "Código de invitación",
@@ -6797,5 +6797,6 @@
       }
     }
   },
-  "modBillsSub": "Lo que pagas y cuándo renueva"
+  "modBillsSub": "Lo que pagas y cuándo renueva",
+  "warmNothingSoon": "nada a punto de caducar"
 }

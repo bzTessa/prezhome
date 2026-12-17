@@ -2560,5 +2560,6 @@
   "modGuestsCount": "{count, plural, =0{Nada à vista} =1{1 refeição com convidados} other{{count} refeições com convidados}}",
   "modGuestsSub": "Menu, compras e tarefas de cada refeição",
   "modBillsCount": "{count, plural, =1{1 conta ou contrato} other{{count} contas e contratos}}",
-  "modBillsSub": "O que pagas e quando renova"
+  "modBillsSub": "O que pagas e quando renova",
+  "warmNothingSoon": "nada prestes a expirar"
 }

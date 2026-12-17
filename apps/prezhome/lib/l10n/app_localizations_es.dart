@@ -147,7 +147,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeCreateHint =>
-      'Créalo ahora y, cuando quieras, invita a quien viva contigo desde Inicio.';
+      'Créalo ahora y, cuando quieras, invita a quien viva contigo desde Hoy.';
 
   @override
   String get homeCreate => 'Crear mi hogar';
@@ -10611,4 +10611,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get modBillsSub => 'Lo que pagas y cuándo renueva';
+
+  @override
+  String get warmNothingSoon => 'nada a punto de caducar';
 }

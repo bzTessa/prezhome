@@ -338,7 +338,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeCreateHint.
   ///
   /// In es, this message translates to:
-  /// **'Créalo ahora y, cuando quieras, invita a quien viva contigo desde Inicio.'**
+  /// **'Créalo ahora y, cuando quieras, invita a quien viva contigo desde Hoy.'**
   String get homeCreateHint;
 
   /// No description provided for @homeCreate.
@@ -15482,6 +15482,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Lo que pagas y cuándo renueva'**
   String get modBillsSub;
+
+  /// No description provided for @warmNothingSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'nada a punto de caducar'**
+  String get warmNothingSoon;
 }
 
 class _AppLocalizationsDelegate

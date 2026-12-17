@@ -10642,4 +10642,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get modBillsSub => 'Ce que vous payez et quand ça se renouvelle';
+
+  @override
+  String get warmNothingSoon => 'rien ne périme bientôt';
 }
