@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../l10n/l10n.dart';
+import 'firebase_ios.dart';
 import 'reminders.dart';
 
 /// Resultado de avisar a casa.
@@ -14,11 +15,17 @@ enum PushResult { sent, nobody, notConfigured, failed }
 
 /// Avisos push entre la gente de casa (Firebase Cloud Messaging).
 ///
-/// Por ahora solo Android: iOS necesita la clave APNs de Apple y su
-/// GoogleService-Info.plist. Al entrar se guarda el token del móvil en
-/// push_tokens; la función notify-home los usa para avisar a los demás.
+/// Android e iPhone. En iPhone hace falta además la app iOS en Firebase
+/// ([FirebaseIos]) y la clave APNs de Apple subida a Firebase; sin ellas el
+/// iPhone no recibe avisos pero todo lo demás va igual. Al entrar se guarda
+/// el token del móvil en push_tokens; la función notify-home los usa para
+/// avisar a los demás.
 class Push {
-  static bool get supported => !kIsWeb && Platform.isAndroid;
+  static bool get supported =>
+      !kIsWeb &&
+      (Platform.isAndroid || (Platform.isIOS && FirebaseIos.configured));
+
+  static bool get _ios => !kIsWeb && Platform.isIOS;
 
   static bool _started = false;
   static StreamSubscription<String>? _refresh;
@@ -30,17 +37,30 @@ class Push {
     final uid = client.auth.currentUser?.id;
     if (uid == null) return;
     try {
-      if (Firebase.apps.isEmpty) await Firebase.initializeApp();
+      if (Firebase.apps.isEmpty) {
+        await Firebase.initializeApp(
+          options: _ios ? FirebaseIos.options : null,
+        );
+      }
       final fcm = FirebaseMessaging.instance;
       await fcm.requestPermission();
-      final token = await fcm.getToken();
-      if (token != null) await _save(client, token);
       await _refresh?.cancel();
       _refresh = fcm.onTokenRefresh.listen((t) => _save(client, t));
+      final token = await _token(fcm);
+      if (token != null) await _save(client, token);
       if (_started) return;
       _started = true;
-      // Con la app abierta Android no lo pinta: lo mostramos nosotros.
-      FirebaseMessaging.onMessage.listen(_showForeground);
+      if (_ios) {
+        // iOS pinta el aviso aunque la app esté abierta.
+        await fcm.setForegroundNotificationPresentationOptions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+      } else {
+        // Con la app abierta Android no lo pinta: lo mostramos nosotros.
+        FirebaseMessaging.onMessage.listen(_showForeground);
+      }
       FirebaseMessaging.onMessageOpenedApp.listen(_open);
       final initial = await fcm.getInitialMessage();
       if (initial != null) _open(initial);
@@ -63,11 +83,24 @@ class Push {
     }
   }
 
+  /// En iPhone el token de Firebase sale después del de Apple (APNs), que
+  /// puede tardar unos segundos tras dar permiso. Si no llega, el token
+  /// se guarda luego con onTokenRefresh.
+  static Future<String?> _token(FirebaseMessaging fcm) async {
+    if (_ios) {
+      for (var i = 0; i < 5 && await fcm.getAPNSToken() == null; i++) {
+        await Future<void>.delayed(const Duration(seconds: 2));
+      }
+      if (await fcm.getAPNSToken() == null) return null;
+    }
+    return fcm.getToken();
+  }
+
   static Future<void> _save(SupabaseClient client, String token) =>
       client.from('push_tokens').upsert({
         'token': token,
         'user_id': client.auth.currentUser?.id,
-        'platform': 'android',
+        'platform': _ios ? 'ios' : 'android',
         'updated_at': DateTime.now().toUtc().toIso8601String(),
       });
 

@@ -1,6 +1,7 @@
 // Mensajes FCM de notify-home. Los textos van como claves de strings.xml
-// (title_loc_key / body_loc_key): Android los pinta en el idioma del móvil
-// aunque la app esté cerrada. En `data` va lo mismo para la app abierta.
+// (title_loc_key / body_loc_key) y de Localizable.strings en iOS: el móvil
+// los pinta en su idioma aunque la app esté cerrada. En `data` va lo mismo
+// para la app abierta.
 
 export type NotifyKind = "shopping_run" | "task_assigned";
 
@@ -42,6 +43,23 @@ export function fcmMessage(token: string, n: NotifyInput) {
           body_loc_args: shopping ? [who] : [who, task],
           // Un aviso por tipo: si llegan dos "voy al súper", se sustituyen.
           tag: shopping ? "shopping_run" : undefined,
+        },
+      },
+      // iPhone: las mismas claves, en ios/Runner/<idioma>.lproj/Localizable.strings.
+      apns: {
+        headers: {
+          "apns-priority": "10",
+          ...(shopping ? { "apns-collapse-id": "shopping_run" } : {}),
+        },
+        payload: {
+          aps: {
+            alert: {
+              "title-loc-key": shopping ? "push_shopping_title" : "push_task_title",
+              "loc-key": shopping ? "push_shopping_body" : "push_task_body",
+              "loc-args": shopping ? [who] : [who, task],
+            },
+            sound: "default",
+          },
         },
       },
     },

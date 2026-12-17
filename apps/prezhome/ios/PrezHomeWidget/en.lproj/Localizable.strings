@@ -1,0 +1,12 @@
+/* Fixed widget texts: everything else comes already translated from the app. */
+"today_name" = "Today";
+"today_description" = "Today's meal and what's left to do";
+"today_empty" = "Open PrezHome to see your day";
+"shopping_name" = "Shopping";
+"shopping_description" = "What's left on the shopping list";
+"shopping_empty" = "The list is empty";
+"week_name" = "Week";
+"week_description" = "The days this week the house was on top of things";
+"capture_name" = "Jot down";
+"capture_description" = "Jot something down or scan a receipt";
+"capture_scan" = "Scan receipt";

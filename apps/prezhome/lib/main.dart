@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'home_session_screen.dart';
 import 'l10n/l10n.dart';
 import 'services/home_country.dart';
+import 'services/home_screen_widget.dart';
 import 'services/connection_status.dart';
 import 'services/offline_provider.dart';
 import 'theme/app_theme.dart';
@@ -52,6 +53,7 @@ Future<void> main() async {
     ),
     PlanPrefs.load(),
     Reminders.load(),
+    HomeScreenWidget.init(),
   ]);
   await Supabase.initialize(
     url: 'https://ubrihtnnkbwcbchvvlno.supabase.co',

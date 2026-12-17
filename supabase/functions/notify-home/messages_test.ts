@@ -29,3 +29,16 @@ Deno.test("task assigned passes who and the task title", () => {
   assertEquals(m.android.notification.body_loc_args, ["Ana", "Sacar la basura"]);
   assertEquals(m.data.open, "tasks");
 });
+
+Deno.test("iPhone gets the same keys through APNs", () => {
+  const m = fcmMessage("tok", {
+    kind: "task_assigned",
+    who: "Ana",
+    task: "Sacar la basura",
+  }).message;
+  assertEquals(m.apns.payload.aps.alert["loc-key"], "push_task_body");
+  assertEquals(m.apns.payload.aps.alert["loc-args"], ["Ana", "Sacar la basura"]);
+  assertEquals(m.apns.headers["apns-collapse-id"], undefined);
+  const s = fcmMessage("tok", { kind: "shopping_run", who: "Ana" }).message;
+  assertEquals(s.apns.headers["apns-collapse-id"], "shopping_run");
+});
