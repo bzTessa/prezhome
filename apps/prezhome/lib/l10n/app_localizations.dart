@@ -10527,6 +10527,18 @@ abstract class AppLocalizations {
   /// **'Qué datos guarda la app y para qué'**
   String get stPrivacySub;
 
+  /// No description provided for @stTerms.
+  ///
+  /// In es, this message translates to:
+  /// **'Condiciones de uso'**
+  String get stTerms;
+
+  /// No description provided for @stTermsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Las normas para usar PrezHome y Pro'**
+  String get stTermsSub;
+
   /// No description provided for @stkCartLeft.
   ///
   /// In es, this message translates to:

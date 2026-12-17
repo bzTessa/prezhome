@@ -23,6 +23,8 @@ plugins {
     id("org.jetbrains.kotlin.android") version "2.4.20" apply false
     // Avisos push (Firebase Cloud Messaging): lee android/app/google-services.json.
     id("com.google.gms.google-services") version "4.4.4" apply false
+    // Informes de fallos: pone el build ID que Crashlytics exige al arrancar.
+    id("com.google.firebase.crashlytics") version "3.0.6" apply false
 }
 
 include(":app")

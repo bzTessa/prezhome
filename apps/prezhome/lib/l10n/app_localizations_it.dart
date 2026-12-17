@@ -6878,6 +6878,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stPrivacySub => 'Quali dati salva l’app e perché';
 
   @override
+  String get stTerms => 'Condizioni d’uso';
+
+  @override
+  String get stTermsSub => 'Le regole per usare PrezHome e Pro';
+
+  @override
   String stkCartLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -1735,6 +1735,8 @@
   "stPersonalTitle": "La tua alimentazione",
   "stPrivacy": "Privacy",
   "stPrivacySub": "Quali dati salva l’app e perché",
+  "stTerms": "Condizioni d’uso",
+  "stTermsSub": "Le regole per usare PrezHome e Pro",
   "stkCartLeft": "{count, plural, =1{1 prodotto del carrello non è nello scontrino} other{{count} prodotti del carrello non sono nello scontrino}}",
   "stkCartLeftHint": "Forse ci sono con un altro nome.",
   "stkCartLeftDrop": "Già nello scontrino",

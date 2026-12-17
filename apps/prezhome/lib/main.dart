@@ -9,6 +9,7 @@ import 'home_session_screen.dart';
 import 'l10n/l10n.dart';
 import 'services/home_country.dart';
 import 'services/connection_status.dart';
+import 'services/crash_reports.dart';
 import 'services/offline_provider.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_preference.dart';
@@ -43,6 +44,7 @@ Future<void> _preloadLookFonts(AppLook look) {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  CrashReports.start();
   GoogleFonts.config.allowRuntimeFetching = false;
   // Las preferencias locales se leen a la vez que arranca Supabase y solo se
   // precargan las fuentes del estilo visual activo para acelerar el arranque.

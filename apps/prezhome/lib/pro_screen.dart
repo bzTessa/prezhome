@@ -16,10 +16,16 @@ import 'widgets/list_skeleton.dart';
 import 'widgets/miau_character.dart';
 import 'widgets/month_wins_card.dart';
 
-/// Condiciones de uso estándar de Apple para suscripciones (EULA).
+/// Condiciones de uso y privacidad públicas (Apple y Google piden enlazarlas
+/// junto al botón de suscribirse). Las condiciones remiten además al EULA
+/// estándar de Apple.
 const _termsUrl =
-    'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
-const _privacyUrl = String.fromEnvironment('PRIVACY_URL');
+    'https://github.com/bzTessa/prezhome/blob/main/docs/condiciones.md';
+const _privacyUrl = String.fromEnvironment(
+  'PRIVACY_URL',
+  defaultValue:
+      'https://github.com/bzTessa/prezhome/blob/main/docs/privacidad.md',
+);
 
 /// Nombre de cada periodo para la persona.
 String proPeriodLabel(BuildContext context, PackageType type) =>

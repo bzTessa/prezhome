@@ -11,8 +11,8 @@
 // Con {"app":"wallet"} (desde PrezWallet) y la persona en un hogar de
 // PrezHome, solo borra sus datos wallet_* y la cuenta sigue para PrezHome.
 //
-// shortcut: las fotos del hogar en Storage no se borran al quedar vacío; si
-// hace falta, limpiarlas aquí por carpeta del hogar.
+//   4. Si el hogar se borra, también sus fotos en Storage (carpeta del hogar
+//      en recipe-images y tickets).
 //
 // Seguridad: valida el JWT y solo borra al propio usuario.
 // Despliegue AUTOMÁTICO por CI (deploy.yml) al mergear a main.
@@ -40,6 +40,32 @@ const WALLET_TABLES = [
   "wallet_accounts",
   "wallet_learner",
 ];
+
+// Buckets donde la app guarda fotos en «<home_id>/...».
+const HOME_BUCKETS = ["recipe-images", "tickets"];
+
+/** Borra todo lo que hay bajo `prefix` (y sus subcarpetas) en `bucket`. */
+// deno-lint-ignore no-explicit-any
+async function removeFolder(admin: any, bucket: string, prefix: string) {
+  const store = admin.storage.from(bucket);
+  for (let round = 0; round < 50; round++) {
+    const { data, error } = await store.list(prefix, { limit: 1000 });
+    if (error || !data?.length) return;
+    const files: string[] = [];
+    for (const item of data) {
+      const path = `${prefix}/${item.name}`;
+      // Sin id es una carpeta.
+      if (item.id == null) await removeFolder(admin, bucket, path);
+      else files.push(path);
+    }
+    if (!files.length) return;
+    const { error: rmErr } = await store.remove(files);
+    if (rmErr) {
+      console.error(`borrar fotos ${bucket}:`, rmErr.message);
+      return;
+    }
+  }
+}
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -106,7 +132,13 @@ Deno.serve(async (req) => {
         .eq("home_id", homeId);
       if (!countErr && count === 0) {
         const { error } = await admin.from("homes").delete().eq("id", homeId);
-        if (error) console.error("borrar hogar:", error.message);
+        if (error) {
+          console.error("borrar hogar:", error.message);
+        } else {
+          for (const bucket of HOME_BUCKETS) {
+            await removeFolder(admin, bucket, homeId);
+          }
+        }
       }
     }
 

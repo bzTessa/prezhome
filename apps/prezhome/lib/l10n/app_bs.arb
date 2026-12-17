@@ -1735,6 +1735,8 @@
   "stPersonalTitle": "Tvoja prehrana",
   "stPrivacy": "Privatnost",
   "stPrivacySub": "Koje podatke aplikacija čuva i zašto",
+  "stTerms": "Uslovi korištenja",
+  "stTermsSub": "Pravila za korištenje PrezHome i Pro",
   "stkCartLeft": "{count, plural, =1{Još 1 u korpi, nije na računu} other{Još {count} u korpi, nisu na računu}}",
   "stkCartLeftHint": "Možda su na računu pod drugim imenom.",
   "stkCartLeftDrop": "Već su na računu",

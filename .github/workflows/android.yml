@@ -1,15 +1,22 @@
-# Compila la app de Android (debug) cuando cambia algo nativo de Android o
-# los widgets de la pantalla de inicio: el CI normal no compila Kotlin ni los
-# recursos, y un error ahí no se vería hasta probar en el móvil.
+# Compila la app de Android en release (como la que se sube a Play: R8,
+# recursos reducidos, lint de release) cuando cambia algo nativo de Android,
+# los widgets o las dependencias. El CI normal no compila Kotlin ni recursos,
+# y un error ahí no se vería hasta probar en el móvil.
+#
+# A mano ("Run workflow" en Actions) deja el .aab para Play como artefacto.
+# Si existen los secretos ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+# ANDROID_KEY_PASSWORD y ANDROID_KEY_ALIAS, sale firmado con la clave de
+# subida; si no, con la de depuración (vale para compilar, no para Play).
 name: Android
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - apps/prezhome/android/**
       - apps/prezhome/lib/services/home_screen_widget.dart
+      - apps/prezhome/lib/services/crash_reports.dart
       - apps/prezhome/pubspec.yaml
-      - apps/prezhome/android/*.kts
       - .github/workflows/android.yml
 
 concurrency:
@@ -18,9 +25,9 @@ concurrency:
 
 jobs:
   build:
-    name: Compilar Android (debug)
+    name: Compilar Android (release)
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: apps/prezhome
@@ -29,9 +36,39 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          # El lint de release falla con Java 17.
+          java-version: '21'
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
       - run: flutter pub get
-      - run: flutter build apk --debug
+      - name: Clave de subida (si está en los secretos)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "Sin clave de subida en los secretos: se firma con la de depuración."
+            exit 0
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          {
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyPassword=$KEY_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "storeFile=$RUNNER_TEMP/upload.jks"
+          } > android/key.properties
+      # versionCode = número de ejecución: siempre sube, como pide Play.
+      - run: flutter build appbundle --release --build-number=${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: prezhome-aab
+          path: apps/prezhome/build/app/outputs/bundle/release/app-release.aab
+          retention-days: 14
+      - name: Borrar la clave del runner
+        if: always()
+        run: rm -f android/key.properties "$RUNNER_TEMP/upload.jks"

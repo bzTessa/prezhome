@@ -9,7 +9,7 @@
 // ============================================================================
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { aiLimitMessage, serveAi } from "../_shared/ai_limit.ts";
+import { aiLimitMessage, serveAi, aiDownMessage } from "../_shared/ai_limit.ts";
 import { recipeLocale, recipeLocaleLine } from "../_shared/recipe_locale.ts";
 import { pantryLimit, themeLine } from "./themes.ts";
 import { homePersonLine } from "./people.ts";
@@ -287,7 +287,7 @@ serveAi("recipes", async (req, useCredit) => {
       }
     }
     if (geminiData === undefined) {
-      return json({ error: `Error del servicio -> ${lastError.substring(0, 200)}` }, 502);
+      return json({ error: aiDownMessage(lastError) }, 502);
     }
     const text: string | undefined =
       geminiData?.candidates?.[0]?.content?.parts?.[0]?.text;

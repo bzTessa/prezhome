@@ -1735,6 +1735,8 @@
   "stPersonalTitle": "Deine Ernährung",
   "stPrivacy": "Datenschutz",
   "stPrivacySub": "Welche Daten die App speichert und wozu",
+  "stTerms": "Nutzungsbedingungen",
+  "stTermsSub": "Die Regeln für PrezHome und Pro",
   "stkCartLeft": "{count, plural, =1{1 Artikel im Wagen steht nicht auf dem Kassenbon} other{{count} Artikel im Wagen stehen nicht auf dem Kassenbon}}",
   "stkCartLeftHint": "Vielleicht stehen sie unter anderem Namen drauf.",
   "stkCartLeftDrop": "Sind schon drauf",

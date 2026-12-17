@@ -4,23 +4,30 @@ import 'package:flutter/services.dart';
 import 'l10n/l10n.dart';
 import 'theme/app_theme.dart';
 
-/// Política de privacidad dentro de la app (assets/legal/privacidad.md, copia
-/// de docs/privacidad.md). Entiende lo justo del markdown: títulos «#» y
+/// Política de privacidad (o condiciones de uso) dentro de la app:
+/// assets/legal/privacidad.md y condiciones.md, copias de docs/. Entiende lo justo del markdown: títulos «#» y
 /// «##», listas «- » y negritas «**...**».
 class PrivacyScreen extends StatelessWidget {
-  const PrivacyScreen({super.key});
+  const PrivacyScreen({super.key}) : terms = false;
+
+  /// Condiciones de uso (assets/legal/condiciones.md).
+  const PrivacyScreen.terms({super.key}) : terms = true;
+
+  final bool terms;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
-        title: Text(context.l.stPrivacy),
+        title: Text(terms ? context.l.stTerms : context.l.stPrivacy),
         backgroundColor: AppColors.cream,
         elevation: 0,
       ),
       body: FutureBuilder<String>(
-        future: rootBundle.loadString('assets/legal/privacidad.md'),
+        future: rootBundle.loadString(
+          terms ? 'assets/legal/condiciones.md' : 'assets/legal/privacidad.md',
+        ),
         builder: (context, snap) {
           if (!snap.hasData) {
             return const Center(child: CircularProgressIndicator());
