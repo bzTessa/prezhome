@@ -295,7 +295,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'compra': 'Einkaufsliste',
       'comidas': 'Was wir essen',
       'despensa': 'Vorrat und Ablaufdaten',
-      'tareas': 'Hausarbeit',
+      'tareas': 'Haus und Aufgaben',
       'other': 'Haushaltsausgaben',
     });
     return '$_temp0';

@@ -73,7 +73,7 @@
   "onbLoadWithApp": "Com PrezHome",
   "onbLoad": "{level, select, high{pesada} medium{média} other{leve}}",
   "onbCreateAccount": "Criar a minha conta",
-  "onbFeature": "{f, select, compra{Lista de compras} comidas{O que comemos} despensa{Despensa e validades} tareas{Tarefas de casa} other{Gastos da casa}}",
+  "onbFeature": "{f, select, compra{Lista de compras} comidas{O que comemos} despensa{Despensa e validades} tareas{A casa e as tarefas} other{Gastos da casa}}",
   "goalLabel": "{g, select, comidas{O que comemos} compra{As compras} despensa{O que há em casa} tareas{Tarefas de casa} lote{Cozinhar em lote} other{Gastos da casa}}",
   "goalHint": "{g, select, comidas{Plano de refeições e receitas} compra{Uma lista que se escreve sozinha} despensa{Despensa, frigorífico e validades} tareas{Divisão justa e lembretes} lote{Caixas e congelador organizados} other{Orçamento e talões}}",
   "cookingLabel": "{c, select, diario{Todos os dias} lote{Em lote} mixto{Um pouco de tudo} other{Quase nunca}}",

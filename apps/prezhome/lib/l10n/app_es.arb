@@ -144,7 +144,7 @@
     }
   },
   "onbCreateAccount": "Crear mi cuenta",
-  "onbFeature": "{f, select, compra{Lista de la compra} comidas{Qué comemos} despensa{Despensa y caducidades} tareas{Tareas del hogar} other{Gasto de la casa}}",
+  "onbFeature": "{f, select, compra{Lista de la compra} comidas{Qué comemos} despensa{Despensa y caducidades} tareas{La casa y sus tareas} other{Gasto de la casa}}",
   "@onbFeature": {
     "placeholders": {
       "f": {

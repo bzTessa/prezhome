@@ -262,7 +262,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           step: 4,
           total: _questions,
           title: context.l.onbFoodTitle,
-          illustration: 'assets/images/onb_hogar.png',
+          illustration: 'assets/images/peq_ojo.png',
           catMood: onboardingCatMood(4),
           subtitle: context.l.onbFoodHint,
           onBack: _back,
@@ -387,14 +387,14 @@ class _IntroPage extends StatefulWidget {
 }
 
 class _IntroPageState extends State<_IntroPage> {
-  int _selected = 3;
+  int _selected = 0;
 
   @override
   Widget build(BuildContext context) {
     final features = [
       (
         id: 'comidas',
-        image: 'assets/images/onb_hogar.png',
+        image: 'assets/images/cat_comida.png',
         icon: Icons.restaurant_menu_rounded,
         bg: AppColors.terracottaBg,
         accent: AppColors.terracotta,
@@ -418,7 +418,7 @@ class _IntroPageState extends State<_IntroPage> {
       ),
       (
         id: 'tareas',
-        image: 'assets/images/onb_cabeza.png',
+        image: 'assets/images/dat_casa.png',
         icon: Icons.cleaning_services_rounded,
         bg: AppColors.frostBg,
         accent: AppColors.frost,

@@ -293,7 +293,7 @@ class AppLocalizationsBs extends AppLocalizations {
       'compra': 'Lista za kupovinu',
       'comidas': 'Šta jedemo',
       'despensa': 'Ostava i rokovi trajanja',
-      'tareas': 'Kućni poslovi',
+      'tareas': 'Kuća i zadaci',
       'other': 'Troškovi doma',
     });
     return '$_temp0';

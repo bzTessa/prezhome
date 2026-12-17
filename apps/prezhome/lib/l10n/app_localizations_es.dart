@@ -295,7 +295,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'compra': 'Lista de la compra',
       'comidas': 'Qué comemos',
       'despensa': 'Despensa y caducidades',
-      'tareas': 'Tareas del hogar',
+      'tareas': 'La casa y sus tareas',
       'other': 'Gasto de la casa',
     });
     return '$_temp0';

@@ -302,25 +302,29 @@ class OptionCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                AnimatedOpacity(
+                // Sin marcar se ve el hueco: así se entiende que se toca.
+                AnimatedContainer(
                   duration: AppMotion.effectiveDuration(
                     AppMotion.fast,
                     reduceMotion: reduced,
                   ),
-                  opacity: selected ? 1 : 0,
-                  child: Container(
-                    width: 28,
-                    height: 28,
-                    decoration: BoxDecoration(
-                      color: color,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.check_rounded,
-                      size: 18,
-                      color: AppColors.onTerracotta,
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: selected ? color : Colors.transparent,
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: selected ? color : AppColors.cardEdge,
+                      width: 2,
                     ),
                   ),
+                  child: selected
+                      ? Icon(
+                          Icons.check_rounded,
+                          size: 18,
+                          color: AppColors.onTerracotta,
+                        )
+                      : null,
                 ),
               ],
             ),

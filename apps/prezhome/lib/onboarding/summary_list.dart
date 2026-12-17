@@ -99,7 +99,7 @@ List<SummaryRow> summaryRows(BuildContext context, OnboardingAnswers a) {
       page: 3,
     ),
     SummaryRow(
-      image: 'assets/images/onb_hogar.png',
+      image: 'assets/images/peq_ojo.png',
       title: food.isEmpty ? l.onbFoodNone : joinList(l, food, lower: true),
       subtitle: l.onbSumFoodSub,
       page: 4,

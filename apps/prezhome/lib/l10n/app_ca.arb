@@ -73,7 +73,7 @@
   "onbLoadWithApp": "Amb PrezHome",
   "onbLoad": "{level, select, high{pesada} medium{mitjana} other{lleugera}}",
   "onbCreateAccount": "Crear el meu compte",
-  "onbFeature": "{f, select, compra{Llista de la compra} comidas{Què mengem} despensa{Rebost i caducitats} tareas{Tasques de la llar} other{Despesa de la casa}}",
+  "onbFeature": "{f, select, compra{Llista de la compra} comidas{Què mengem} despensa{Rebost i caducitats} tareas{La casa i les tasques} other{Despesa de la casa}}",
   "goalLabel": "{g, select, comidas{Què mengem} compra{La compra} despensa{El que hi ha a casa} tareas{Tasques de la llar} lote{Cuinar per lots} other{La despesa de la casa}}",
   "goalHint": "{g, select, comidas{Pla de menjars i receptes} compra{Llista que s’escriu sola} despensa{Rebost, nevera i caducitats} tareas{Repartiment just i recordatoris} lote{Carmanyoles i congelador organitzats} other{Pressupost i tiquets}}",
   "cookingLabel": "{c, select, diario{Cada dia} lote{Per lots} mixto{Una mica de tot} other{Gairebé mai}}",

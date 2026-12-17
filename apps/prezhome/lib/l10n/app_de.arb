@@ -73,7 +73,7 @@
   "onbLoadWithApp": "Mit PrezHome",
   "onbLoad": "{level, select, high{hoch} medium{mittel} other{gering}}",
   "onbCreateAccount": "Mein Konto erstellen",
-  "onbFeature": "{f, select, compra{Einkaufsliste} comidas{Was wir essen} despensa{Vorrat und Ablaufdaten} tareas{Hausarbeit} other{Haushaltsausgaben}}",
+  "onbFeature": "{f, select, compra{Einkaufsliste} comidas{Was wir essen} despensa{Vorrat und Ablaufdaten} tareas{Haus und Aufgaben} other{Haushaltsausgaben}}",
   "goalLabel": "{g, select, comidas{Was wir essen} compra{Einkauf} despensa{Was zu Hause ist} tareas{Hausarbeit} lote{Vorkochen} other{Haushaltsausgaben}}",
   "goalHint": "{g, select, comidas{Essensplan und Rezepte} compra{Eine Liste, die sich selbst schreibt} despensa{Vorrat, Kühlschrank und Ablaufdaten} tareas{Faire Aufteilung und Erinnerungen} lote{Dosen und Gefrierfach im Griff} other{Budget und Kassenbons}}",
   "cookingLabel": "{c, select, diario{Jeden Tag} lote{Vorkochen} mixto{Ein bisschen von beidem} other{Fast nie}}",

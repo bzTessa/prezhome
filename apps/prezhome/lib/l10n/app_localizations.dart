@@ -548,7 +548,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbFeature.
   ///
   /// In es, this message translates to:
-  /// **'{f, select, compra{Lista de la compra} comidas{Qué comemos} despensa{Despensa y caducidades} tareas{Tareas del hogar} other{Gasto de la casa}}'**
+  /// **'{f, select, compra{Lista de la compra} comidas{Qué comemos} despensa{Despensa y caducidades} tareas{La casa y sus tareas} other{Gasto de la casa}}'**
   String onbFeature(String f);
 
   /// No description provided for @goalLabel.
