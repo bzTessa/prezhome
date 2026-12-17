@@ -24,7 +24,7 @@
 // ============================================================================
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { aiLimitMessage, serveAi } from "../_shared/ai_limit.ts";
+import { aiLimitMessage, serveAi, aiDownMessage } from "../_shared/ai_limit.ts";
 import { recipeLocale } from "../_shared/recipe_locale.ts";
 
 const corsHeaders = {
@@ -294,7 +294,7 @@ serveAi("meal_photo", async (req, useCredit) => {
 
     if (geminiData === undefined) {
       return json(
-        { error: `Error del servicio -> ${lastError.substring(0, 300)}` },
+        { error: aiDownMessage(lastError) },
         502,
       );
     }

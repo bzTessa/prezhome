@@ -41,7 +41,7 @@
 // ============================================================================
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { aiLimitMessage, serveAi } from "../_shared/ai_limit.ts";
+import { aiLimitMessage, serveAi, aiDownMessage } from "../_shared/ai_limit.ts";
 import { recipeLocale, recipeLocaleLine } from "../_shared/recipe_locale.ts";
 import { isPublicUrl } from "./url_guard.ts";
 import {
@@ -407,7 +407,7 @@ async function askGemini(
     } catch (_e) { /* cae al error de formato */ }
     return { error: "Respuesta con un formato inesperado" };
   }
-  return { error: `Error del servicio → ${lastError.substring(0, 300)}` };
+  return { error: aiDownMessage(lastError) };
 }
 
 serveAi("import_link", async (req, useCredit) => {

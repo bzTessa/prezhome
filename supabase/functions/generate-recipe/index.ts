@@ -14,7 +14,7 @@
 // ============================================================================
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { aiLimitMessage, serveAi } from "../_shared/ai_limit.ts";
+import { aiLimitMessage, serveAi, aiDownMessage } from "../_shared/ai_limit.ts";
 import { recipeLocale, recipeLocaleLine } from "../_shared/recipe_locale.ts";
 import { buildAdaptPrompt } from "./adapt_prompt.ts";
 
@@ -294,7 +294,7 @@ serveAi("recipes", async (req, useCredit) => {
 
     if (geminiData === undefined) {
       return json(
-        { error: `Error del servicio → ${lastError.substring(0, 400)}` },
+        { error: aiDownMessage(lastError) },
         502,
       );
     }

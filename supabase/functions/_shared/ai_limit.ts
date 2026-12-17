@@ -12,6 +12,16 @@ export function aiLimitMessage(now = new Date()): string {
   return `Has llegado al límite de este mes. Se renueva el 1 de ${next}.`;
 }
 
+// Mensaje cuando Gemini falla (tope de gasto del mes, mucha demanda, caída):
+// sin el error técnico, que antes llegaba tal cual a la pantalla. El detalle
+// ya queda en los logs de la función.
+export function aiDownMessage(lastError = ""): string {
+  if (/HTTP (429|402)|RESOURCE_EXHAUSTED|quota/i.test(lastError)) {
+    return "La IA está saturada ahora mismo. Prueba dentro de un rato; lo demás de la app funciona igual.";
+  }
+  return "La IA no responde ahora mismo. Prueba dentro de un rato; lo demás de la app funciona igual.";
+}
+
 // Funciones con cupo propio en plan_quotas (migración 0049).
 export type AiFeature =
   | "scan_ticket"
