@@ -1735,6 +1735,8 @@
   "stPersonalTitle": "La teva alimentació",
   "stPrivacy": "Privadesa",
   "stPrivacySub": "Quines dades desa l’app i per a què",
+  "stTerms": "Condicions d’ús",
+  "stTermsSub": "Les normes per fer servir PrezHome i Pro",
   "stkCartLeft": "{count, plural, =1{1 producte del carro no surt al tiquet} other{{count} productes del carro no surten al tiquet}}",
   "stkCartLeftHint": "Pot ser que vinguin amb un altre nom.",
   "stkCartLeftDrop": "Ja venien al tiquet",

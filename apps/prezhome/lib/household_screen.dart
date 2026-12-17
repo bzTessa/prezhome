@@ -1194,6 +1194,12 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               subtitle: context.l.stPrivacySub,
               onTap: () => push(const PrivacyScreen()),
             ),
+            SettingsRow(
+              icon: Icons.gavel_rounded,
+              title: context.l.stTerms,
+              subtitle: context.l.stTermsSub,
+              onTap: () => push(const PrivacyScreen.terms()),
+            ),
           ],
         ),
       ],

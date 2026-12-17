@@ -4370,6 +4370,8 @@
   "stPersonalTitle": "Tu alimentación",
   "stPrivacy": "Privacidad",
   "stPrivacySub": "Qué datos guarda la app y para qué",
+  "stTerms": "Condiciones de uso",
+  "stTermsSub": "Las normas para usar PrezHome y Pro",
   "stkCartLeft": "{count, plural, =1{1 producto del carrito no sale en el ticket} other{{count} productos del carrito no salen en el ticket}}",
   "@stkCartLeft": {
     "placeholders": {

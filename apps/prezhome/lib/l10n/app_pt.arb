@@ -1735,6 +1735,8 @@
   "stPersonalTitle": "A tua alimentação",
   "stPrivacy": "Privacidade",
   "stPrivacySub": "Que dados a app guarda e para quê",
+  "stTerms": "Termos de utilização",
+  "stTermsSub": "As regras para usar o PrezHome e o Pro",
   "stkCartLeft": "{count, plural, =1{1 produto do carrinho não está no talão} other{{count} produtos do carrinho não estão no talão}}",
   "stkCartLeftHint": "Talvez venham com outro nome.",
   "stkCartLeftDrop": "Já vinham no talão",

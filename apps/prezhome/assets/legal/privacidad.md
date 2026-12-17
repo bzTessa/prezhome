@@ -1,6 +1,6 @@
 # Política de privacidad de PrezHome
 
-Última actualización: 16 de diciembre de 2026
+Última actualización: 17 de diciembre de 2026
 
 PrezHome es una app para organizar el hogar: compra, despensa, comidas,
 recetas, tareas y gastos. Aquí explicamos qué datos usa, para qué y cómo
@@ -13,7 +13,15 @@ puedes borrarlos.
 - **Cuenta:** tu correo y, si entras con Google o Apple, el nombre que te dé
   ese servicio. Con Apple puedes ocultar tu correo real.
 - **Tu hogar:** listas de la compra, despensa, recetas, plan de comidas,
-  tareas, puntos, personas del hogar y códigos de invitación.
+  tareas, puntos, gastos compartidos y códigos de invitación.
+- **Personas de tu casa (opcional):** nombre, año de nacimiento o edad,
+  dibujo o foto de perfil y, para los peques, lo que comen, el cole y las
+  actividades que apuntes. Lo apunta una persona adulta del hogar.
+- **Cosas de casa (opcional, solo si las activas):** ficha de la casa
+  (wifi, contactos y garantías), papeles importantes (qué son, dónde están,
+  de quién y cuándo caducan), facturas y contratos (importe y día de pago),
+  mascotas, plantas, coche, viajes, invitados y el botiquín (medicamentos y
+  caducidades).
 - **Perfil (opcional):** fecha de nacimiento, alergias o intolerancias,
   cocinas y aparatos que tienes y, solo si eliges llevar las calorías, peso,
   medidas y diario de comidas.
@@ -27,6 +35,12 @@ puedes borrarlos.
   cerrar sesión.
 - **Tiendas de barrio (opcional):** nombre, dirección y ubicación de las
   tiendas que añades (verdulería, carnicería...).
+
+- **Compras en la app (si pasas a Pro):** qué plan tienes y cuándo se
+  renueva. El pago lo hacen Apple o Google; nosotros no vemos tu tarjeta.
+- **Informes de fallos:** si la app se cierra o falla en Android, se envía
+  un informe técnico (qué falló, modelo de móvil, versión de Android y de la
+  app). No lleva tu correo, tu nombre ni lo que tienes en la app.
 
 ## Qué no guardamos
 
@@ -63,6 +77,14 @@ Solo con proveedores que procesan los datos por nosotros:
   el texto o código buscado, no tus datos personales.
 - **Firebase Cloud Messaging** (Google): entrega los avisos al móvil. Recibe
   el identificador del móvil y el texto del aviso.
+- **Firebase Crashlytics** (Google): recibe los informes de fallos descritos
+  arriba y los guarda 90 días.
+- **RevenueCat:** gestiona la suscripción Pro si la contratas. Recibe un
+  identificador interno de tu cuenta y el recibo de compra de Apple o
+  Google, nunca tus datos de pago.
+- **YouTube, TikTok e Instagram:** si importas una receta desde un enlace,
+  nuestro servidor lee esa publicación para sacar la receta. Solo recibe el
+  enlace.
 - **OpenStreetMap** (Overpass y Nominatim): buscar súpers cercanos. Recibe la
   posición aproximada solo cuando eliges «Cerca de ti».
 
@@ -103,7 +125,14 @@ bien, puedes reclamar ante la Agencia Española de Protección de Datos
 
 ## Menores
 
-PrezHome no está dirigida a menores de 14 años.
+PrezHome no está dirigida a menores de 14 años. Los datos de los peques de
+la casa (nombre, edad, comidas, cole) los apunta una persona adulta del hogar
+y solo los ve ese hogar.
+
+## Condiciones de uso
+
+Las condiciones para usar PrezHome están en la app, en **Ajustes > Ayuda >
+Condiciones de uso**, y en github.com/bzTessa/prezhome/blob/main/docs/condiciones.md.
 
 ## Cambios
 

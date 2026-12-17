@@ -6786,6 +6786,12 @@ class AppLocalizationsBs extends AppLocalizations {
   String get stPrivacySub => 'Koje podatke aplikacija čuva i zašto';
 
   @override
+  String get stTerms => 'Uslovi korištenja';
+
+  @override
+  String get stTermsSub => 'Pravila za korištenje PrezHome i Pro';
+
+  @override
   String stkCartLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
