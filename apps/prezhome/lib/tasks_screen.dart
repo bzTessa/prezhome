@@ -993,37 +993,18 @@ class TasksScreenState extends State<TasksScreen> {
         backgroundColor: AppColors.cream,
         // El teclado lo gestiona la hoja de nueva tarea; así el botón no sube.
         resizeToAvoidBottomInset: false,
-        // En el estilo cálido, la misma cabecera serif con lupa que Comida y
-        // Compra; en el clásico, la barra de siempre.
-        appBar: AppColors.warmLight
-            ? null
-            : AppBar(title: Text(context.l.tabLabel('tareas'))),
-        body: AppColors.warmLight
-            ? Column(
-                children: [
-                  WarmTabHeader(
-                    title: context.l.tabLabel('tareas'),
-                    icon: Icons.check_circle_rounded,
-                    bottom: widget.tasksEnabled ? _casaPill() : null,
-                  ),
-                  Expanded(child: _casaBody()),
-                ],
-              )
-            : Column(
-                children: [
-                  if (widget.tasksEnabled)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.lg,
-                        AppSpacing.sm,
-                        AppSpacing.lg,
-                        0,
-                      ),
-                      child: _casaPill(),
-                    ),
-                  Expanded(child: _casaBody()),
-                ],
-              ),
+        // La misma cabecera con lupa que Comida y Compra, en todos los estilos
+        // y también en oscuro.
+        body: Column(
+          children: [
+            WarmTabHeader(
+              title: context.l.tabLabel('tareas'),
+              icon: Icons.check_circle_rounded,
+              bottom: widget.tasksEnabled ? _casaPill() : null,
+            ),
+            Expanded(child: _casaBody()),
+          ],
+        ),
       ),
     );
   }
@@ -1095,10 +1076,12 @@ class TasksScreenState extends State<TasksScreen> {
                 title: context.l.tskEmptyTitle,
                 message: context.l.tskEmptyHint,
                 image: 'assets/images/vacio_tareas.png',
-                actionLabel: context.l.tskNew,
-                onAction: () => _openNew(data),
-                secondaryLabel: context.l.tskStartTypical,
-                onSecondary: () => _startTypical(data),
+                // Para empezar, las de siempre de un toque; una a una después.
+                actionLabel: context.l.tskStartTypical,
+                actionIcon: Icons.auto_awesome_rounded,
+                onAction: () => _startTypical(data),
+                secondaryLabel: context.l.tskNew,
+                onSecondary: () => _openNew(data),
               ),
             ],
           );

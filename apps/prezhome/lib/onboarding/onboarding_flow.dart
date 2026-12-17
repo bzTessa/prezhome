@@ -678,16 +678,22 @@ class _IntroFeatureTile extends StatelessWidget {
                     Icon(fallbackIcon, size: 32, color: accent),
               ),
               const SizedBox(height: 8),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w800,
-                  height: 1.15,
-                  color: AppColors.ink,
+              // Siempre el alto de dos líneas: las cuatro casillas iguales.
+              SizedBox(
+                height: MediaQuery.textScalerOf(context).scale(13.5 * 1.15 * 2),
+                child: Center(
+                  child: Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w800,
+                      height: 1.15,
+                      color: AppColors.ink,
+                    ),
+                  ),
                 ),
               ),
             ],
