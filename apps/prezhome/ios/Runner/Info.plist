@@ -11,7 +11,7 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>PrezHome usa tus fotos para añadir la imagen de una receta o de un producto, o para leer un ticket.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>PrezHome usa la cámara para escanear códigos de barras de productos.</string>
+	<string>PrezHome usa la cámara para escanear códigos de barras y hacer fotos de tickets, platos, productos o de tu nevera.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>PrezHome usa tu ubicación para detectar los supermercados que tienes cerca, tanto en casa como de viaje.</string>
 	<key>NSMicrophoneUsageDescription</key>
