@@ -79,6 +79,8 @@ dependencies:
   home_widget: ^0.10.0
   firebase_core: ^5.2.0
   firebase_messaging: ^17.1.0
+  # Informes de fallos (solo Android release, ver services/crash_reports.dart).
+  firebase_crashlytics: ^6.2.0
 
 dev_dependencies:
   flutter_test:

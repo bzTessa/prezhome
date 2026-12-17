@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Supabase, fotos y avisos (los plugins ya la traen; explícita por si acaso). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Cámara: necesaria para escanear códigos de barras de productos. -->
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.READ_CALENDAR"/>
@@ -9,7 +11,6 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <!-- Ubicación aproximada: encontrar los súper cercanos al comparar o viajar. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <application
         android:label="PrezHome"
         android:name="${applicationName}"
