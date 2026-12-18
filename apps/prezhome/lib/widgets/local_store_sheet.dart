@@ -313,9 +313,7 @@ class _LocalStoreSheetState extends State<_LocalStoreSheet> {
             children: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(LocalStoreRemoved()),
-                style: TextButton.styleFrom(
-                  foregroundColor: AppColors.terracottaText,
-                ),
+                style: TextButton.styleFrom(foregroundColor: AppColors.ink),
                 child: Text(l.lsRemove),
               ),
               const Spacer(),

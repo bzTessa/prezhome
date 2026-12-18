@@ -1386,7 +1386,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
               TextButton(
                 onPressed: _openWhatToCook,
                 style: TextButton.styleFrom(
-                  foregroundColor: AppColors.terracottaText,
+                  foregroundColor: AppColors.ink,
                   visualDensity: VisualDensity.compact,
                   textStyle: const TextStyle(
                     fontSize: 13,

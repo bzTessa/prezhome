@@ -396,8 +396,8 @@ class _PickRecipesScreenState extends State<PickRecipesScreen> {
           : FloatingActionButton.extended(
               heroTag: 'fab-pick-recipes',
               onPressed: _saving ? null : _save,
-              backgroundColor: AppColors.terracotta,
-              foregroundColor: AppColors.onTerracotta,
+              backgroundColor: AppColors.ink,
+              foregroundColor: AppColors.cream,
               label: Text(
                 context.l.recPickSave(_picked.length),
                 style: const TextStyle(fontWeight: FontWeight.bold),

@@ -114,6 +114,7 @@ class ComidasTabState extends State<ComidasTab> {
             // En Recetas ya hay buscador visible: ocultamos la lupa global.
             showSearch: safeIndex != 1,
             bottom: SegmentedPill(
+              underline: true,
               labels: [for (final k in keys) context.l.comidasTab(k)],
               selected: safeIndex,
               onChanged: showSubTab,

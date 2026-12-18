@@ -1213,7 +1213,8 @@ class RecipesScreenState extends State<RecipesScreen> {
                       _searchCtrl.clear();
                       _query = '';
                     }),
-                    onAdd: widget.embedded ? _openAdd : null,
+                    // Añadir receta va por el + de abajo, como en toda la app.
+                    onAdd: null,
                   ),
                 ),
                 SliverToBoxAdapter(
@@ -1232,6 +1233,13 @@ class RecipesScreenState extends State<RecipesScreen> {
                     },
                     onToggle: _toggleFilter,
                     onMore: () => _openMoreFilters(allRecipes),
+                    trailing: browsing
+                        ? null
+                        : _BookBar(
+                            onOrganize: _openOrganize,
+                            photos: _photos,
+                            onPhotos: _setPhotos,
+                          ),
                   ),
                 ),
                 if (browsing)
@@ -1256,12 +1264,6 @@ class RecipesScreenState extends State<RecipesScreen> {
                         alignment: Alignment.centerLeft,
                         child: TextButton.icon(
                           onPressed: _openPantryIdeas,
-                          style: TextButton.styleFrom(
-                            foregroundColor: AppColors.terracottaText,
-                            textStyle: const TextStyle(
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
                           icon: const Icon(Icons.restaurant_rounded, size: 18),
                           label: Text(context.l.recWhatToCook),
                         ),
@@ -1290,13 +1292,6 @@ class RecipesScreenState extends State<RecipesScreen> {
                         onLater: () => _dismissSuggestion(suggestion),
                       ),
                     ),
-                  SliverToBoxAdapter(
-                    child: _BookBar(
-                      onOrganize: _openOrganize,
-                      photos: _photos,
-                      onPhotos: _setPhotos,
-                    ),
-                  ),
                   ..._sections(allRecipes, perMeal),
                   if (data.readyMeals.isNotEmpty)
                     ..._readyMealsSection(data.readyMeals),
@@ -1598,7 +1593,7 @@ class _EmptySectionCard extends StatelessWidget {
             TextButton.icon(
               onPressed: onAdd,
               style: TextButton.styleFrom(
-                foregroundColor: AppColors.terracottaText,
+                foregroundColor: AppColors.ink,
                 padding: EdgeInsets.zero,
                 textStyle: const TextStyle(fontWeight: FontWeight.w800),
               ),
@@ -1736,47 +1731,32 @@ class _BookBar extends StatelessWidget {
       );
     }
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 8, 0),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              context.l.recYourBook.toUpperCase(),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.4,
-                color: AppColors.inkMuted,
-              ),
-            ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(2),
+          decoration: BoxDecoration(
+            color: AppColors.cardEdge.withValues(alpha: 0.6),
+            borderRadius: BorderRadius.circular(11),
           ),
-          Container(
-            padding: const EdgeInsets.all(2),
-            decoration: BoxDecoration(
-              color: AppColors.cardEdge.withValues(alpha: 0.6),
-              borderRadius: BorderRadius.circular(11),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                option(context.l.recViewList, false),
-                option(context.l.recViewPhotos, true),
-              ],
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              option(context.l.recViewList, false),
+              option(context.l.recViewPhotos, true),
+            ],
           ),
-          TextButton(
-            onPressed: onOrganize,
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.terracottaText,
-              textStyle: const TextStyle(fontWeight: FontWeight.w800),
-            ),
-            child: Text(context.l.recOrganize),
-          ),
-        ],
-      ),
+        ),
+        PopupMenuButton<int>(
+          tooltip: context.l.moreOptions,
+          icon: Icon(Icons.more_vert_rounded, color: AppColors.ink),
+          onSelected: (_) => onOrganize(),
+          itemBuilder: (_) => [
+            PopupMenuItem(value: 0, child: Text(context.l.recOrganize)),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -1793,8 +1773,11 @@ class _QuickFilters extends StatelessWidget {
     required this.onReady,
     required this.onToggle,
     required this.onMore,
+    this.trailing,
   });
 
+  /// Lista/Fotos y Organizar, en la misma fila que los filtros.
+  final Widget? trailing;
   final List<Recipe> recipes;
   final int readyCount;
   final bool onlyReady;
@@ -1808,45 +1791,53 @@ class _QuickFilters extends StatelessWidget {
     final hasFavorites = recipes.any((r) => r.isFavorite);
     final others = filters.where((f) => f != 'favorites').toList();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 2),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
+      padding: EdgeInsets.fromLTRB(16, 6, trailing == null ? 16 : 4, 2),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _FilterPill(
-            image: 'assets/images/cat_comida.png',
-            label: context.l.recFilterReady,
-            count: readyCount > 0 ? readyCount : null,
-            selected: onlyReady,
-            green: true,
-            onTap: onReady,
-          ),
-          if (hasFavorites || filters.contains('favorites'))
-            _FilterPill(
-              image: recipeCategoryImage('favorites'),
-              label: context.l.recFavorites,
-              selected: filters.contains('favorites'),
-              onTap: () {
-                HapticFeedback.selectionClick();
-                onToggle('favorites');
-              },
+          Expanded(
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _FilterPill(
+                  image: 'assets/images/cat_comida.png',
+                  label: context.l.recFilterReady,
+                  count: readyCount > 0 ? readyCount : null,
+                  selected: onlyReady,
+                  green: true,
+                  onTap: onReady,
+                ),
+                if (hasFavorites || filters.contains('favorites'))
+                  _FilterPill(
+                    image: recipeCategoryImage('favorites'),
+                    label: context.l.recFavorites,
+                    selected: filters.contains('favorites'),
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      onToggle('favorites');
+                    },
+                  ),
+                for (final f in others)
+                  _FilterPill(
+                    image: recipeCategoryImage(f),
+                    label: recipeCategoryLabel(context, f),
+                    selected: true,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      onToggle(f);
+                    },
+                  ),
+                _FilterPill(
+                  label: context.l.recMore,
+                  icon: Icons.tune_rounded,
+                  selected: false,
+                  onTap: onMore,
+                ),
+              ],
             ),
-          for (final f in others)
-            _FilterPill(
-              image: recipeCategoryImage(f),
-              label: recipeCategoryLabel(context, f),
-              selected: true,
-              onTap: () {
-                HapticFeedback.selectionClick();
-                onToggle(f);
-              },
-            ),
-          _FilterPill(
-            label: context.l.recMore,
-            icon: Icons.tune_rounded,
-            selected: false,
-            onTap: onMore,
           ),
+          ?trailing,
         ],
       ),
     );
@@ -1998,14 +1989,10 @@ class _SeeAllButton extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 fontSize: 14,
-                color: AppColors.terracottaText,
+                color: AppColors.ink,
               ),
             ),
-            Icon(
-              Icons.chevron_right_rounded,
-              size: 20,
-              color: AppColors.terracottaText,
-            ),
+            Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.ink),
           ],
         ),
       ),

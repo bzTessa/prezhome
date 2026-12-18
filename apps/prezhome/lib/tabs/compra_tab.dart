@@ -141,6 +141,7 @@ class CompraTabState extends State<CompraTab> {
                   )
                 : null,
             bottom: SegmentedPill(
+              underline: true,
               labels: [context.l.compraSubList, context.l.compraSubHome],
               selected: _subTab,
               onChanged: showSubTab,

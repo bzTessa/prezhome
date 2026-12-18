@@ -97,8 +97,8 @@ class ProactiveSuggestionsBanner extends StatelessWidget {
                   icon: const Icon(Icons.restaurant_rounded, size: 16),
                   label: Text(context.l.bannerIdeas),
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.terracotta,
-                    foregroundColor: AppColors.onBrand,
+                    backgroundColor: AppColors.ink,
+                    foregroundColor: AppColors.cream,
                     minimumSize: const Size(0, 36),
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(

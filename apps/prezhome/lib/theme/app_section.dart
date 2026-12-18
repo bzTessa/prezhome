@@ -123,7 +123,9 @@ class SectionScope extends InheritedWidget {
     return s == null ? null : SectionColors.of(s);
   }
 
-  /// Pestaña con su sección y los botones principales en su color.
+  /// Pestaña con su sección. El color de la sección solo marca dónde estás
+  /// (cabecera, pestaña elegida, barra de abajo); los botones para actuar van
+  /// siempre en tinta, igual en toda la app.
   static Widget wrap(
     BuildContext context, {
     required AppSection section,
@@ -131,24 +133,10 @@ class SectionScope extends InheritedWidget {
   }) {
     final c = SectionColors.of(section);
     final theme = Theme.of(context);
-    final buttonStyle = ButtonStyle(
-      backgroundColor: WidgetStateProperty.resolveWith(
-        (s) => s.contains(WidgetState.disabled) ? null : c.color,
-      ),
-      foregroundColor: WidgetStateProperty.resolveWith(
-        (s) => s.contains(WidgetState.disabled) ? null : c.onColor,
-      ),
-    );
     return SectionScope(
       section: section,
       child: Theme(
         data: theme.copyWith(
-          elevatedButtonTheme: ElevatedButtonThemeData(
-            style: buttonStyle.merge(theme.elevatedButtonTheme.style),
-          ),
-          filledButtonTheme: FilledButtonThemeData(
-            style: buttonStyle.merge(theme.filledButtonTheme.style),
-          ),
           progressIndicatorTheme: theme.progressIndicatorTheme.copyWith(
             color: c.color,
           ),

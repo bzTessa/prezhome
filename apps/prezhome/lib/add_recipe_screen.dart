@@ -275,8 +275,8 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
             ),
             FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.terracotta,
-                foregroundColor: AppColors.onTerracotta,
+                backgroundColor: AppColors.ink,
+                foregroundColor: AppColors.cream,
                 shape: const StadiumBorder(),
               ),
               onPressed: () =>
@@ -380,8 +380,8 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                             mode: LaunchMode.externalApplication,
                           ),
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.terracotta,
-                            foregroundColor: AppColors.onTerracotta,
+                            backgroundColor: AppColors.ink,
+                            foregroundColor: AppColors.cream,
                           ),
                           icon: const Icon(Icons.open_in_new_rounded, size: 18),
                           label: Text(context.l.arOpenPost),
@@ -423,7 +423,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                           ctx,
                         ).pop(const _ImportDialogResult(pickPhoto: true)),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.terracottaText,
+                          foregroundColor: AppColors.ink,
                           side: BorderSide(color: AppColors.cardEdge),
                         ),
                         icon: const Icon(
@@ -449,8 +449,8 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                     ),
                     FilledButton(
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.terracotta,
-                        foregroundColor: AppColors.onTerracotta,
+                        backgroundColor: AppColors.ink,
+                        foregroundColor: AppColors.cream,
                         shape: const StadiumBorder(),
                       ),
                       onPressed: () => Navigator.of(
@@ -1354,8 +1354,8 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
 
                   FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.terracotta,
-                      foregroundColor: AppColors.onTerracotta,
+                      backgroundColor: AppColors.ink,
+                      foregroundColor: AppColors.cream,
                       minimumSize: const Size.fromHeight(52),
                       shape: const StadiumBorder(),
                     ),

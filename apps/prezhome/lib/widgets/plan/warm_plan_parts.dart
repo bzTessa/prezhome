@@ -53,7 +53,7 @@ class WarmWeekDayStrip extends StatelessWidget {
               duration: AppMotion.fast,
               padding: const EdgeInsets.symmetric(vertical: 10),
               decoration: BoxDecoration(
-                color: selected ? AppColors.terracotta : Colors.transparent,
+                color: selected ? AppColors.ink : Colors.transparent,
                 borderRadius: BorderRadius.circular(24),
               ),
               child: Column(
@@ -65,7 +65,7 @@ class WarmWeekDayStrip extends StatelessWidget {
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: selected
-                          ? AppColors.onTerracotta.withValues(alpha: 0.85)
+                          ? AppColors.cream.withValues(alpha: 0.85)
                           : AppColors.inkMuted,
                     ),
                   ),
@@ -75,9 +75,9 @@ class WarmWeekDayStrip extends StatelessWidget {
                     style: AppFonts.serif(
                       fontSize: 22,
                       color: selected
-                          ? AppColors.onTerracotta
+                          ? AppColors.cream
                           : isToday
-                          ? AppColors.terracottaText
+                          ? AppColors.ink
                           : AppColors.ink,
                     ),
                   ),
@@ -91,7 +91,7 @@ class WarmWeekDayStrip extends StatelessWidget {
                       color: meals == 0
                           ? Colors.transparent
                           : selected
-                          ? AppColors.onTerracotta
+                          ? AppColors.cream
                           : isToday
                           ? AppColors.gold
                           : AppColors.inkMuted.withValues(alpha: 0.45),
@@ -134,7 +134,7 @@ class WarmMealSlotCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(26),
           side: BorderSide(
             color: next
-                ? AppColors.terracotta
+                ? AppColors.ink
                 : empty
                 ? AppColors.line
                 : AppColors.cardEdge.withValues(alpha: 0.6),
@@ -165,9 +165,7 @@ class WarmMealSlotCard extends StatelessWidget {
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 1.1,
-                              color: next
-                                  ? AppColors.terracottaText
-                                  : AppColors.inkMuted,
+                              color: next ? AppColors.ink : AppColors.inkMuted,
                             ),
                           ),
                           const SizedBox(height: 3),
@@ -317,13 +315,10 @@ class WarmMealSlotCard extends StatelessWidget {
       return Container(
         width: 44,
         height: 44,
-        decoration: BoxDecoration(
-          color: AppColors.terracotta,
-          shape: BoxShape.circle,
-        ),
+        decoration: BoxDecoration(color: AppColors.ink, shape: BoxShape.circle),
         child: Icon(
           Icons.arrow_forward_rounded,
-          color: AppColors.onTerracotta,
+          color: AppColors.cream,
           size: 22,
         ),
       );
@@ -338,11 +333,7 @@ class WarmMealSlotCard extends StatelessWidget {
             color: AppColors.sage,
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            Icons.check_rounded,
-            color: AppColors.onTerracotta,
-            size: 20,
-          ),
+          child: Icon(Icons.check_rounded, color: AppColors.cream, size: 20),
         ),
       );
     }

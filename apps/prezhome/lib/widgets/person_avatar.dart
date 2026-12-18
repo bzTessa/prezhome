@@ -291,8 +291,8 @@ class _AvatarPickerContentState extends State<AvatarPickerContent> {
                   ? null
                   : () => widget.onDone(AvatarChoice(_sel)),
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.terracotta,
-                foregroundColor: Colors.white,
+                backgroundColor: AppColors.ink,
+                foregroundColor: AppColors.cream,
                 minimumSize: const Size.fromHeight(50),
                 shape: const StadiumBorder(),
               ),

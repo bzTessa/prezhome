@@ -543,8 +543,8 @@ class _StatsScreenState extends State<StatsScreen> {
                 child: FilledButton.icon(
                   onPressed: _scan,
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.terracotta,
-                    foregroundColor: AppColors.onTerracotta,
+                    backgroundColor: AppColors.ink,
+                    foregroundColor: AppColors.cream,
                     shape: const StadiumBorder(),
                   ),
                   icon: const Icon(Icons.document_scanner_outlined),

@@ -931,8 +931,8 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                 icon: const Icon(Icons.camera_alt_outlined),
                 label: Text(context.l.takePhoto),
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.terracotta,
-                  foregroundColor: AppColors.onTerracotta,
+                  backgroundColor: AppColors.ink,
+                  foregroundColor: AppColors.cream,
                   minimumSize: const Size.fromHeight(50),
                 ),
               ),

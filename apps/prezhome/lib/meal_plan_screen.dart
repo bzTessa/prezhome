@@ -1240,22 +1240,6 @@ class MealPlanScreenState extends State<MealPlanScreen> {
     }
   }
 
-  Widget _planChip(IconData icon, String label, VoidCallback onTap) =>
-      ActionChip(
-        visualDensity: VisualDensity.compact,
-        avatar: Icon(icon, size: 16, color: AppColors.ink),
-        label: Text(label),
-        labelStyle: TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w600,
-          color: AppColors.ink,
-        ),
-        backgroundColor: AppColors.card,
-        side: BorderSide(color: AppColors.cardEdge),
-        shape: const StadiumBorder(),
-        onPressed: onTap,
-      );
-
   /// La lista está en la pestaña Compra: se va allí en vez de abrir otra
   /// copia encima (al volver atrás no se perdía nadie en dos listas).
   void _openShoppingTab() {
@@ -2452,10 +2436,8 @@ class MealPlanScreenState extends State<MealPlanScreen> {
         ? context.l.planMake
         : context.l.planRemake;
     return Material(
-      color: AppColors.terracottaBg,
-      shape: StadiumBorder(
-        side: BorderSide(color: AppColors.terracotta.withValues(alpha: 0.22)),
-      ),
+      color: AppColors.ink,
+      shape: const StadiumBorder(),
       child: InkWell(
         onTap: _generating ? null : () => _askPlanRange(data),
         customBorder: const StadiumBorder(),
@@ -2470,14 +2452,14 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                   height: 14,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: AppColors.terracottaText,
+                    color: AppColors.cream,
                   ),
                 )
               else
                 Icon(
                   Icons.event_available_rounded,
                   size: 16,
-                  color: AppColors.terracottaText,
+                  color: AppColors.cream,
                 ),
               const SizedBox(width: 6),
               Text(
@@ -2485,7 +2467,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.terracottaText,
+                  color: AppColors.cream,
                 ),
               ),
             ],
@@ -2664,7 +2646,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.terracottaText,
+                        color: AppColors.inkMuted,
                       ),
                     ),
                     Text(
@@ -2704,9 +2686,48 @@ class MealPlanScreenState extends State<MealPlanScreen> {
               onSelected: (v) => switch (v) {
                 'week' => setState(() => _weekView = !_weekView),
                 'save' => _saveWeek(data),
+                'ready' => _balancedWeek(data),
+                'saved' => _openSavedWeeks(data),
+                'month' => _openCalendar(),
+                'remake' => _askPlanRange(data),
                 _ => _openPlanSettings(data),
               },
               itemBuilder: (_) => [
+                // Antes eran una fila de chips encima de los días.
+                if (data.entries.isNotEmpty && !_generating)
+                  PopupMenuItem(
+                    value: 'remake',
+                    child: ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.event_available_rounded),
+                      title: Text(context.l.planRemake),
+                    ),
+                  ),
+                PopupMenuItem(
+                  value: 'ready',
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.restaurant_menu_rounded),
+                    title: Text(context.l.planChipAi),
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'saved',
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.bookmarks_outlined),
+                    title: Text(context.l.planChipSaved),
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'month',
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.calendar_month_outlined),
+                    title: Text(context.l.planChipMonth),
+                  ),
+                ),
+                const PopupMenuDivider(),
                 PopupMenuItem(
                   value: 'week',
                   child: ListTile(
@@ -2744,35 +2765,9 @@ class MealPlanScreenState extends State<MealPlanScreen> {
             ),
           ],
         ),
-        // Lo bueno del plan, a la vista (antes escondido en el ⋯).
         const SizedBox(height: 4),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              _planChip(
-                Icons.restaurant_menu_rounded,
-                context.l.planChipAi,
-                () => _balancedWeek(data),
-              ),
-              const SizedBox(width: 6),
-              _planChip(
-                Icons.bookmarks_outlined,
-                context.l.planChipSaved,
-                () => _openSavedWeeks(data),
-              ),
-              const SizedBox(width: 6),
-              _planChip(
-                Icons.calendar_month_outlined,
-                context.l.planChipMonth,
-                _openCalendar,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
         if (_weekView) ...[
-          if (widget.embedded)
+          if (widget.embedded && (data.entries.isEmpty || _generating))
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Align(
@@ -2833,7 +2828,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                   ],
                 ),
               ),
-              if (widget.embedded) ...[
+              if (widget.embedded && (data.entries.isEmpty || _generating)) ...[
                 const SizedBox(width: 8),
                 _planActionPill(data),
               ],

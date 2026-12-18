@@ -134,8 +134,6 @@ class AppTourLayer extends StatelessWidget {
                             FilledButton(
                               onPressed: onNext,
                               style: FilledButton.styleFrom(
-                                backgroundColor: AppColors.terracotta,
-                                foregroundColor: AppColors.onTerracotta,
                                 shape: const StadiumBorder(),
                                 minimumSize: const Size(0, 42),
                               ),
@@ -217,7 +215,7 @@ class _Dots extends StatelessWidget {
               height: 6,
               margin: const EdgeInsets.only(right: 4),
               decoration: BoxDecoration(
-                color: i <= index ? AppColors.terracotta : AppColors.line,
+                color: i <= index ? AppColors.ink : AppColors.line,
                 borderRadius: BorderRadius.circular(3),
               ),
             ),

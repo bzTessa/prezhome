@@ -374,8 +374,8 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
               FilledButton.icon(
                 onPressed: () => _pickAndAnalyze(ImageSource.camera),
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.terracotta,
-                  foregroundColor: AppColors.onTerracotta,
+                  backgroundColor: AppColors.ink,
+                  foregroundColor: AppColors.cream,
                   minimumSize: const Size.fromHeight(50),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppRadius.md),
@@ -859,8 +859,8 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
         child: FilledButton(
           onPressed: _saving ? null : _save,
           style: FilledButton.styleFrom(
-            backgroundColor: AppColors.terracotta,
-            foregroundColor: AppColors.onTerracotta,
+            backgroundColor: AppColors.ink,
+            foregroundColor: AppColors.cream,
             minimumSize: const Size.fromHeight(50),
           ),
           child: _saving

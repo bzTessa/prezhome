@@ -733,7 +733,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
                   icon: const Icon(Icons.add_rounded, size: 17),
                   label: Text(context.l.ecoNewReward),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.terracottaText,
+                    foregroundColor: AppColors.ink,
                     side: BorderSide(color: AppColors.cardEdge),
                     shape: const StadiumBorder(),
                     padding: const EdgeInsets.symmetric(
@@ -949,9 +949,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
                       ? context.l.ecoBudget(money(budget, decimals: 0))
                       : context.l.ecoSetBudget,
                 ),
-                style: TextButton.styleFrom(
-                  foregroundColor: AppColors.terracottaText,
-                ),
+                style: TextButton.styleFrom(foregroundColor: AppColors.ink),
               ),
             ],
           ),
@@ -1001,8 +999,8 @@ class _EconomyScreenState extends State<EconomyScreen> {
             icon: const Icon(Icons.document_scanner_outlined, size: 19),
             label: Text(context.l.ecoScan),
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.terracotta,
-              foregroundColor: AppColors.onTerracotta,
+              backgroundColor: AppColors.ink,
+              foregroundColor: AppColors.cream,
               minimumSize: const Size.fromHeight(48),
               shape: const StadiumBorder(),
             ),

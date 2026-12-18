@@ -589,7 +589,7 @@ class _ShoppingQuickAddBarState extends State<ShoppingQuickAddBar> {
             tooltip: context.l.shopAddProduct,
             onPressed: _submit,
             icon: const Icon(Icons.add_rounded),
-            color: AppColors.terracottaText,
+            color: AppColors.ink,
           ),
           Expanded(
             child: TextField(

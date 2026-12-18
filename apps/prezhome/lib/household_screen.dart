@@ -626,8 +626,8 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             const SizedBox(height: AppSpacing.xxl),
             FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.terracotta,
-                foregroundColor: AppColors.onTerracotta,
+                backgroundColor: AppColors.ink,
+                foregroundColor: AppColors.cream,
                 minimumSize: const Size.fromHeight(50),
                 shape: const StadiumBorder(),
                 elevation: 0,

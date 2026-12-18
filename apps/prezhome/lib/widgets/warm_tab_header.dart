@@ -68,12 +68,14 @@ class WarmTabHeader extends StatelessWidget {
               child: Row(
                 children: [
                   if (sec != null) ...[
+                    // Punto con el color de la sección: dice dónde estás
+                    // sin teñir la pantalla.
                     Container(
-                      width: 4,
-                      height: 24,
+                      width: 9,
+                      height: 9,
                       decoration: BoxDecoration(
                         color: sec.color,
-                        borderRadius: BorderRadius.circular(99),
+                        shape: BoxShape.circle,
                       ),
                     ),
                     const SizedBox(width: 10),

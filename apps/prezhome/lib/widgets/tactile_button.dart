@@ -24,11 +24,11 @@ class TactileButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fill = color ?? AppColors.terracotta;
+    final fill = color ?? AppColors.ink;
     final fg =
         foreground ??
         (color == null
-            ? AppColors.onTerracotta
+            ? AppColors.cream
             : (fill.computeLuminance() < 0.4
                   ? AppColors.onTerracotta
                   : AppColors.onBrand));

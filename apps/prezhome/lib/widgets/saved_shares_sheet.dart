@@ -101,8 +101,8 @@ class _SavedSharesSheetState extends State<_SavedSharesSheet> {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.terracotta,
-              foregroundColor: AppColors.onTerracotta,
+              backgroundColor: AppColors.ink,
+              foregroundColor: AppColors.cream,
               shape: const StadiumBorder(),
             ),
             onPressed: () => Navigator.of(context).pop(text),
