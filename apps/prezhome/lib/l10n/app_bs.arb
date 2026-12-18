@@ -2574,5 +2574,8 @@
   "planPastEmpty": "Prošlo bez unosa: {meals}",
   "planPastEmptyAdd": "Unesi",
   "planFillThisDay": "Popuni ovaj dan",
-  "planFillDays": "Popuni ovih {count} dana"
+  "planFillDays": "Popuni ovih {count} dana",
+  "tskSplitFree": "{count, plural, =1{1 zadatak bez osobe} other{{count} zadataka bez osobe}}",
+  "tskSplitDo": "Podijeli",
+  "tskSplitDone": "{count, plural, =1{1 zadatak podijeljen} other{{count} zadataka podijeljeno ravnomjerno}}"
 }

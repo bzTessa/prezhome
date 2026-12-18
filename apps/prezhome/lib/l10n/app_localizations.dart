@@ -15566,6 +15566,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Rellenar estos {count} días'**
   String planFillDays(int count);
+
+  /// No description provided for @tskSplitFree.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 tarea sin dueño} other{{count} tareas sin dueño}}'**
+  String tskSplitFree(int count);
+
+  /// No description provided for @tskSplitDo.
+  ///
+  /// In es, this message translates to:
+  /// **'Repartir'**
+  String get tskSplitDo;
+
+  /// No description provided for @tskSplitDone.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 tarea repartida} other{{count} tareas repartidas, a partes iguales}}'**
+  String tskSplitDone(int count);
 }
 
 class _AppLocalizationsDelegate

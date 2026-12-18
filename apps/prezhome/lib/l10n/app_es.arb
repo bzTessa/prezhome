@@ -6832,5 +6832,22 @@
         "type": "int"
       }
     }
+  },
+  "tskSplitFree": "{count, plural, =1{1 tarea sin dueño} other{{count} tareas sin dueño}}",
+  "tskSplitDo": "Repartir",
+  "tskSplitDone": "{count, plural, =1{1 tarea repartida} other{{count} tareas repartidas, a partes iguales}}",
+  "@tskSplitFree": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tskSplitDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }
