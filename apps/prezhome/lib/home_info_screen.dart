@@ -415,17 +415,21 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          // «Electrodomésticos» no cabía entero.
-                          softWrap: false,
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            letterSpacing: -0.2,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.ink,
+                        // «Electrodomésticos» no cabe en móviles de 412 dp:
+                        // se encoge un poco en vez de cortarse.
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            title,
+                            maxLines: 1,
+                            softWrap: false,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              letterSpacing: -0.2,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.ink,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 4),
