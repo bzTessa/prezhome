@@ -444,8 +444,8 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
                         flex: 2,
                         child: FilledButton(
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.terracotta,
-                            foregroundColor: AppColors.onTerracotta,
+                            backgroundColor: AppColors.ink,
+                            foregroundColor: AppColors.cream,
                             minimumSize: const Size.fromHeight(52),
                             shape: const StadiumBorder(),
                           ),

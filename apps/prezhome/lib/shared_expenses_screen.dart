@@ -280,8 +280,8 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
             FilledButton.icon(
               onPressed: _settle,
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.terracotta,
-                foregroundColor: AppColors.onTerracotta,
+                backgroundColor: AppColors.ink,
+                foregroundColor: AppColors.cream,
                 shape: const StadiumBorder(),
               ),
               icon: const Icon(Icons.handshake_outlined),

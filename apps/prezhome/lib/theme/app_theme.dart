@@ -382,7 +382,7 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundBuilder: pressFeedbackBuilder,
-          foregroundColor: AppColors.terracottaText,
+          foregroundColor: AppColors.ink,
           textStyle: AppFonts.sans(fontWeight: FontWeight.w700),
         ),
       ),

@@ -53,7 +53,6 @@ import '../services/plan_prefs.dart';
 import '../utils/meal_states.dart';
 import '../services/shopping_checkout.dart';
 import '../services/task_scheduler.dart';
-import '../theme/app_motion.dart';
 import '../theme/app_section.dart';
 import '../theme/app_theme.dart';
 import '../widgets/tactile_button.dart';
@@ -1158,6 +1157,14 @@ class HomeTabState extends State<HomeTab> {
                   StaggeredEntrance(index: 1, child: _warmMealHero(warmMeal)),
                   const SizedBox(height: AppSpacing.md),
                 ],
+                // Sin plan, lo primero es decidir qué se come.
+                if (warm &&
+                    _prefs.activeCards.contains(DashboardCard.meals) &&
+                    _todayItems.isEmpty &&
+                    warmMeal == null) ...[
+                  StaggeredEntrance(index: 1, child: _todayMealHero()),
+                  const SizedBox(height: AppSpacing.md),
+                ],
                 if (warm) ...[
                   StaggeredEntrance(index: 1, child: _warmTiles()),
                   const SizedBox(height: AppSpacing.md),
@@ -1235,7 +1242,7 @@ class HomeTabState extends State<HomeTab> {
                 // Con plan, las comidas van en Tu día; sin plan, la tarjeta
                 // para planificar.
                 if (_prefs.activeCards.contains(DashboardCard.meals)) ...[
-                  if (_todayItems.isEmpty && warmMeal == null) ...[
+                  if (_todayItems.isEmpty && warmMeal == null && !warm) ...[
                     StaggeredEntrance(index: 1, child: _todayMealHero()),
                     SizedBox(height: warm ? AppSpacing.md : AppSpacing.lg),
                   ],
@@ -1426,7 +1433,6 @@ class HomeTabState extends State<HomeTab> {
             ?.count ??
         0;
     return WarmTiles(
-      grid: true,
       tiles: [
         WarmTileData(
           label: context.l.warmToBuy,
@@ -1628,6 +1634,9 @@ class HomeTabState extends State<HomeTab> {
   /// dibujada que cambia con la hora (mañana, mediodía, tarde, noche y
   /// Navidad).
   Widget _warmHeader() {
+    // Misma forma que la cabecera de las demás pestañas: título grande sin
+    // tarjeta, y debajo una línea con cómo va el día.
+    final allDone = _pendingTasks.isEmpty && _expired == 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1659,122 +1668,29 @@ class HomeTabState extends State<HomeTab> {
             ),
           ],
         ),
-        const SizedBox(height: AppSpacing.md),
-        // Saludo y escena en una tarjeta como las de debajo, para que la
-        // pantalla se lea como una sola pieza.
-        Container(
-          decoration: BoxDecoration(
-            color: AppColors.card,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: AppColors.cardEdge),
-          ),
-          clipBehavior: Clip.antiAlias,
-          padding: AppColors.sober
-              ? const EdgeInsets.fromLTRB(20, 16, 16, 14)
-              : const EdgeInsets.fromLTRB(18, 10, 12, 10),
-          child: AppColors.sober
-              ? _soberGreeting()
-              : Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              _greeting(),
-                              maxLines: 1,
-                              style: AppTextStyles.display.copyWith(
-                                height: 1.1,
-                              ),
-                            ),
-                          ),
-                          if (_pendingTasks.isEmpty && _expired == 0) ...[
-                            const SizedBox(height: 4),
-                            Text(
-                              context.l.homeAllDoneSub,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                height: 1.3,
-                                color: AppColors.inkMuted,
-                              ),
-                            ),
-                          ],
-                        ],
+        const SizedBox(height: AppSpacing.sm),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        _greeting(),
+                        maxLines: 1,
+                        style: AppTextStyles.display.copyWith(height: 1.1),
                       ),
                     ),
-                    if (!AppColors.sober) ...[
-                      const SizedBox(width: AppSpacing.sm),
-                      ExcludeSemantics(
-                        child: CatGlow(
-                          child: Image.asset(
-                            daySceneAsset(DateTime.now()),
-                            height: 76,
-                            width: 108,
-                            cacheWidth: 324,
-                            fit: BoxFit.contain,
-                            alignment: Alignment.bottomRight,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-        ),
-      ],
-    );
-  }
-
-  /// Saludo sin dibujo: el título arriba y lo siguiente como una fila más,
-  /// con su icono, para que la tarjeta se llene igual que las de debajo.
-  Widget _soberGreeting() {
-    final allDone = _pendingTasks.isEmpty;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(
-                  _greeting(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.display.copyWith(height: 1.1),
-                ),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            _dayRing(),
-          ],
-        ),
-        const SizedBox(height: 10),
-        Row(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: allDone ? AppColors.sageBg : AppColors.goldBg,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                allDone ? Icons.done_all_rounded : Icons.flag_outlined,
-                size: 22,
-                color: allDone ? AppColors.sage : AppColors.terracottaText,
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: allDone
-                  ? Text(
+                  ),
+                  if (allDone) ...[
+                    const SizedBox(height: 4),
+                    Text(
                       context.l.homeAllDoneSub,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -1783,100 +1699,27 @@ class HomeTabState extends State<HomeTab> {
                         height: 1.3,
                         color: AppColors.inkMuted,
                       ),
-                    )
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          context.l.homeNextUp.toUpperCase(),
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.8,
-                            color: AppColors.inkMuted,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          _pendingTasks.first.title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 15,
-                            height: 1.3,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.ink,
-                          ),
-                        ),
-                      ],
                     ),
+                  ],
+                ],
+              ),
             ),
+            if (!AppColors.sober) ...[
+              const SizedBox(width: AppSpacing.sm),
+              ExcludeSemantics(
+                child: Image.asset(
+                  daySceneAsset(DateTime.now()),
+                  height: 64,
+                  width: 92,
+                  cacheWidth: 276,
+                  fit: BoxFit.contain,
+                  alignment: Alignment.bottomRight,
+                ),
+              ),
+            ],
           ],
         ),
       ],
-    );
-  }
-
-  /// Cómo va el día: tareas de hoy hechas sobre el total, en un anillo.
-  Widget _dayRing() {
-    final done = _doneTodayTasks.length;
-    final total = done + _pendingTasks.length;
-    final p = total == 0 ? 1.0 : done / total;
-    final full = total > 0 && done == total;
-    final color = full || total == 0 ? AppColors.sage : AppColors.terracotta;
-    return Semantics(
-      label: context.l.homeDayRing(done, total),
-      excludeSemantics: true,
-      child: SizedBox.square(
-        dimension: 64,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: p),
-              duration: AppMotion.reduceMotionOf(context)
-                  ? Duration.zero
-                  : const Duration(milliseconds: 700),
-              curve: Curves.easeOutCubic,
-              builder: (context, v, _) => CircularProgressIndicator(
-                value: v,
-                strokeWidth: 6,
-                strokeCap: StrokeCap.round,
-                color: color,
-                backgroundColor: AppColors.iconTile,
-                constraints: const BoxConstraints.tightFor(
-                  width: 64,
-                  height: 64,
-                ),
-              ),
-            ),
-            total == 0
-                ? Icon(Icons.done_all_rounded, color: color, size: 24)
-                : Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '$done/$total',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          height: 1.1,
-                          color: AppColors.ink,
-                        ),
-                      ),
-                      Text(
-                        context.l.homeDayRingToday,
-                        style: TextStyle(
-                          fontSize: 12,
-                          height: 1.1,
-                          color: AppColors.inkMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -2583,8 +2426,8 @@ class HomeTabState extends State<HomeTab> {
                 FilledButton(
                   onPressed: () => _acceptSuggestion(r),
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.terracotta,
-                    foregroundColor: AppColors.onTerracotta,
+                    backgroundColor: AppColors.ink,
+                    foregroundColor: AppColors.cream,
                     visualDensity: VisualDensity.compact,
                   ),
                   child: Text(context.l.homePutFor(_suggestionMeal)),

@@ -1010,6 +1010,7 @@ class TasksScreenState extends State<TasksScreen> {
   }
 
   Widget _casaPill() => SegmentedPill(
+    underline: true,
     labels: [context.l.casaToDo, context.l.casaYourHome],
     selected: _casaTab,
     onChanged: (i) {
@@ -1774,8 +1775,8 @@ class _CatchUpCard extends StatelessWidget {
         FilledButton(
           onPressed: onTap,
           style: FilledButton.styleFrom(
-            backgroundColor: AppColors.terracotta,
-            foregroundColor: AppColors.onTerracotta,
+            backgroundColor: AppColors.ink,
+            foregroundColor: AppColors.cream,
             visualDensity: VisualDensity.compact,
           ),
           child: Text(context.l.tskCatchUp),

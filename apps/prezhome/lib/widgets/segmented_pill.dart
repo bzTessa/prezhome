@@ -14,7 +14,12 @@ class SegmentedPill extends StatelessWidget {
     required this.labels,
     required this.selected,
     required this.onChanged,
+    this.underline = false,
   });
+
+  /// Pestañas de cabecera: texto con subrayado fino en el color de la
+  /// sección, sin píldora de color (dirección «tranquila y ordenada»).
+  final bool underline;
 
   final List<String> labels;
   final int selected;
@@ -22,6 +27,7 @@ class SegmentedPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (underline) return _underlineTabs(context);
     // En el estilo cálido la opción elegida va en tinta, como la barra de abajo.
     final warm = AppColors.warmLight;
     // Dentro de una pestaña, la opción elegida va en el color de su sección.
@@ -114,6 +120,56 @@ class SegmentedPill extends StatelessWidget {
             ],
           );
         },
+      ),
+    );
+  }
+
+  Widget _underlineTabs(BuildContext context) {
+    final mark = SectionScope.colorsOf(context)?.color ?? AppColors.ink;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: AppColors.cardEdge)),
+      ),
+      child: Row(
+        children: [
+          for (var i = 0; i < labels.length; i++) ...[
+            if (i > 0) const SizedBox(width: 22),
+            Semantics(
+              button: true,
+              selected: i == selected,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTapDown: (_) {
+                  if (i == selected) return;
+                  HapticFeedback.selectionClick();
+                  onChanged(i);
+                },
+                child: AnimatedContainer(
+                  duration: AppMotion.fast,
+                  constraints: const BoxConstraints(minHeight: 44),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(
+                        color: i == selected ? mark : Colors.transparent,
+                        width: 3,
+                      ),
+                    ),
+                  ),
+                  child: Text(
+                    labels[i],
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w700,
+                      color: i == selected ? AppColors.ink : AppColors.inkMuted,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

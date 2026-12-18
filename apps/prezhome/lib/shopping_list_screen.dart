@@ -3049,10 +3049,6 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                       ? null
                       : () => _finishShopping(comprados),
                   style: FilledButton.styleFrom(
-                    backgroundColor: SectionColors.of(AppSection.compra).color,
-                    foregroundColor: SectionColors.of(
-                      AppSection.compra,
-                    ).onColor,
                     minimumSize: const Size(0, 46),
                     padding: const EdgeInsets.symmetric(horizontal: 14),
                     shape: RoundedRectangleBorder(

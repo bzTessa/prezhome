@@ -206,8 +206,8 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
             icon: const Icon(Icons.play_arrow_rounded, size: 26),
             label: Text(context.l.bpStart),
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.terracotta,
-              foregroundColor: AppColors.onBrand,
+              backgroundColor: AppColors.ink,
+              foregroundColor: AppColors.cream,
               shape: const StadiumBorder(),
               textStyle: AppTextStyles.title.copyWith(fontSize: 18),
             ),

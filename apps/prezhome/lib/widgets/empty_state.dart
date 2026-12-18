@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import '../theme/app_motion.dart';
-import '../theme/app_section.dart';
 import 'cat_glow.dart';
 import 'miau_character.dart';
 import 'tactile_button.dart';
@@ -84,17 +83,13 @@ class EmptyState extends StatelessWidget {
                 label: actionLabel!,
                 icon: actionIcon ?? Icons.add_rounded,
                 onPressed: onAction,
-                color: SectionScope.colorsOf(context)?.color,
-                foreground: SectionScope.colorsOf(context)?.onColor,
               ),
             ],
             if (secondaryLabel != null && onSecondary != null) ...[
               const SizedBox(height: AppSpacing.sm),
               TextButton(
                 onPressed: onSecondary,
-                style: TextButton.styleFrom(
-                  foregroundColor: SectionScope.colorsOf(context)?.text,
-                ),
+                style: TextButton.styleFrom(foregroundColor: AppColors.ink),
                 child: Text(secondaryLabel!),
               ),
             ],

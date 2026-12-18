@@ -564,8 +564,8 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
 
                 FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.terracotta,
-                    foregroundColor: AppColors.onTerracotta,
+                    backgroundColor: AppColors.ink,
+                    foregroundColor: AppColors.cream,
                     minimumSize: const Size.fromHeight(52),
                     shape: const StadiumBorder(),
                   ),

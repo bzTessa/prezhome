@@ -262,12 +262,11 @@ class _CasaSectionState extends State<CasaSection> {
               const SizedBox(height: 16),
             ],
             if (widget.showTiles) ...[
-              _label(l.casaYourHome),
               _grid([for (final t in tiles) _tile(t, dueSub[t.label])]),
               if (suggested.isNotEmpty) ...[
                 const SizedBox(height: 18),
                 _label(l.casaAlsoForHome),
-                _grid([for (final e in suggested) _suggestedTile(e)]),
+                _grid([for (final e in suggested.take(4)) _suggestedTile(e)]),
               ],
               const SizedBox(height: 4),
               Center(

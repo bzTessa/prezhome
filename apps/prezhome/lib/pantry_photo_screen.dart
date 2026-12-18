@@ -374,8 +374,8 @@ class _PantryPhotoScreenState extends State<PantryPhotoScreen> {
               FilledButton.icon(
                 onPressed: () => _pickAndAnalyze(ImageSource.camera),
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.terracotta,
-                  foregroundColor: AppColors.onTerracotta,
+                  backgroundColor: AppColors.ink,
+                  foregroundColor: AppColors.cream,
                   minimumSize: const Size.fromHeight(50),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppRadius.md),
@@ -517,8 +517,8 @@ class _PantryPhotoScreenState extends State<PantryPhotoScreen> {
               child: FilledButton(
                 onPressed: _saving || count == 0 ? null : _save,
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.terracotta,
-                  foregroundColor: AppColors.onTerracotta,
+                  backgroundColor: AppColors.ink,
+                  foregroundColor: AppColors.cream,
                   minimumSize: const Size.fromHeight(50),
                 ),
                 child: _saving

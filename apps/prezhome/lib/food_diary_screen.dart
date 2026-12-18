@@ -706,10 +706,8 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
 
   Widget _addMealPill() {
     return Material(
-      color: AppColors.terracottaBg,
-      shape: StadiumBorder(
-        side: BorderSide(color: AppColors.terracotta.withValues(alpha: 0.22)),
-      ),
+      color: AppColors.card,
+      shape: StadiumBorder(side: BorderSide(color: AppColors.cardEdge)),
       child: InkWell(
         onTap: _openAddChooser,
         customBorder: const StadiumBorder(),
@@ -718,18 +716,14 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                Icons.add_rounded,
-                size: 16,
-                color: AppColors.terracottaText,
-              ),
+              Icon(Icons.add_rounded, size: 16, color: AppColors.ink),
               const SizedBox(width: 4),
               Text(
                 context.l.add,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.terracottaText,
+                  color: AppColors.ink,
                 ),
               ),
             ],
@@ -1265,7 +1259,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                     TextButton(
                       onPressed: () => _answer(e, ate: true),
                       style: TextButton.styleFrom(
-                        foregroundColor: AppColors.terracotta,
+                        foregroundColor: AppColors.ink,
                       ),
                       child: Text(
                         context.l.yes,

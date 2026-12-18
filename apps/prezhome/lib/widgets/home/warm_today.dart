@@ -162,8 +162,6 @@ class WarmMealHero extends StatelessWidget {
                         child: FilledButton(
                           onPressed: onOpen,
                           style: FilledButton.styleFrom(
-                            backgroundColor: comida.color,
-                            foregroundColor: comida.onColor,
                             minimumSize: const Size(0, 44),
                             // Con el relleno de serie, «Cocinar ahora» se
                             // cortaba en móviles de 400 px.
@@ -576,11 +574,7 @@ class _TileList extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.3,
-                        color: d.alert
-                            ? AppColors.expired
-                            : d.number
-                            ? accent
-                            : AppColors.inkMuted,
+                        color: d.alert ? AppColors.expired : AppColors.inkMuted,
                         fontWeight: d.alert ? FontWeight.w600 : null,
                       ),
                     ),

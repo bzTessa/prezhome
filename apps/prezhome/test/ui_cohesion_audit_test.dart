@@ -46,7 +46,7 @@ void main() {
     );
 
     testWidgets(
-      'WarmMealHero usa tarjeta clara de papel y acción verde Comida',
+      'WarmMealHero usa tarjeta clara de papel y acción en tinta, como toda la app',
       (tester) async {
         var opened = 0;
         await tester.pumpWidget(
@@ -72,8 +72,9 @@ void main() {
         expect(cardMaterial.color, AppColors.card);
 
         final btn = tester.widget<FilledButton>(find.byType(FilledButton));
+        // Dirección «tranquila»: el color de sección no pinta botones.
         final bg = btn.style?.backgroundColor?.resolve({});
-        expect(bg, SectionColors.of(AppSection.comida).color);
+        expect(bg, isNot(SectionColors.of(AppSection.comida).color));
 
         await tester.tap(find.text('Cocinar ahora'));
         expect(opened, 1);

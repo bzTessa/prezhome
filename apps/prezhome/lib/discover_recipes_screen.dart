@@ -908,8 +908,8 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
             FilledButton.icon(
               onPressed: _loading ? null : _generate,
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.terracotta,
-                foregroundColor: AppColors.onTerracotta,
+                backgroundColor: AppColors.ink,
+                foregroundColor: AppColors.cream,
                 minimumSize: const Size.fromHeight(52),
                 shape: const StadiumBorder(),
               ),
@@ -1140,8 +1140,8 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
                 : FilledButton(
                     onPressed: saving ? null : () => _saveIdea(index),
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.terracotta,
-                      foregroundColor: AppColors.onTerracotta,
+                      backgroundColor: AppColors.ink,
+                      foregroundColor: AppColors.cream,
                       minimumSize: const Size.fromHeight(44),
                       shape: const StadiumBorder(),
                     ),

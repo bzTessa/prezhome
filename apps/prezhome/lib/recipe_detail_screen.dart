@@ -2203,8 +2203,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                   child: FilledButton.icon(
                     onPressed: _finishCooking,
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.terracotta,
-                      foregroundColor: AppColors.onTerracotta,
+                      backgroundColor: AppColors.ink,
+                      foregroundColor: AppColors.cream,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(999),
                       ),
@@ -2229,8 +2229,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                         child: FilledButton.icon(
                           onPressed: () => _startCook(r, steps),
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.terracotta,
-                            foregroundColor: AppColors.onTerracotta,
+                            backgroundColor: AppColors.ink,
+                            foregroundColor: AppColors.cream,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(999),
                             ),
