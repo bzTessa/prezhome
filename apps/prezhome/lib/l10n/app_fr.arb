@@ -2570,5 +2570,7 @@
   "loginCheckEmailBody": "Nous t'avons envoyé un lien à {email}. Ouvre-le sur ce téléphone et tu seras connecté·e.",
   "loginCheckEmailDone": "Je l'ai confirmé",
   "loginEmailResend": "Renvoyer l'e-mail",
-  "loginEmailResent": "Nous l'avons renvoyé."
+  "loginEmailResent": "Nous l'avons renvoyé.",
+  "planPastEmpty": "Passé sans rien noter : {meals}",
+  "planPastEmptyAdd": "Noter"
 }

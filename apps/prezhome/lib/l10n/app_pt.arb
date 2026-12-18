@@ -2570,5 +2570,7 @@
   "loginCheckEmailBody": "Enviámos um link para {email}. Abre-o neste telemóvel e entras logo.",
   "loginCheckEmailDone": "Já confirmei",
   "loginEmailResend": "Reenviar o email",
-  "loginEmailResent": "Voltámos a enviá-lo."
+  "loginEmailResent": "Voltámos a enviá-lo.",
+  "planPastEmpty": "Já passou sem registo: {meals}",
+  "planPastEmptyAdd": "Registar"
 }

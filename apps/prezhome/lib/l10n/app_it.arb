@@ -2570,5 +2570,7 @@
   "loginCheckEmailBody": "Ti abbiamo inviato un link a {email}. Aprilo da questo telefono ed entrerai subito.",
   "loginCheckEmailDone": "L'ho confermato",
   "loginEmailResend": "Invia di nuovo l'email",
-  "loginEmailResent": "Te l'abbiamo inviata di nuovo."
+  "loginEmailResent": "Te l'abbiamo inviata di nuovo.",
+  "planPastEmpty": "Passato senza annotare: {meals}",
+  "planPastEmptyAdd": "Annota"
 }

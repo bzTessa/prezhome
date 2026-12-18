@@ -1648,7 +1648,14 @@ class HomeTabState extends State<HomeTab> {
   Widget _warmHeader() {
     // Misma forma que la cabecera de las demás pestañas: título grande sin
     // tarjeta, y debajo una línea con cómo va el día.
-    final allDone = _pendingTasks.isEmpty && _expired == 0;
+    // «Nada pendiente» solo si es verdad: sin tareas ni caducados, sin la
+    // guía de bienvenida a medias y sin comidas por hacer hoy (o ya de noche).
+    final allDone =
+        _loaded &&
+        _pendingTasks.isEmpty &&
+        _expired == 0 &&
+        FirstSteps.state.value == null &&
+        (_evening || _todayItems.every((i) => i.skipped));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -2698,5 +2698,7 @@
   "loginCheckEmailBody": "We've sent a link to {email}. Open it on this phone and you'll be signed in.",
   "loginCheckEmailDone": "I've confirmed it",
   "loginEmailResend": "Send the email again",
-  "loginEmailResent": "We've sent it again."
+  "loginEmailResent": "We've sent it again.",
+  "planPastEmpty": "Passed with nothing logged: {meals}",
+  "planPastEmptyAdd": "Log"
 }

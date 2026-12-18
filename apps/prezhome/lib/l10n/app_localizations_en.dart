@@ -10615,4 +10615,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginEmailResent => 'We\'ve sent it again.';
+
+  @override
+  String planPastEmpty(String meals) {
+    return 'Passed with nothing logged: $meals';
+  }
+
+  @override
+  String get planPastEmptyAdd => 'Log';
 }

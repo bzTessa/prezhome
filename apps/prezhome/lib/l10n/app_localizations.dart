@@ -15542,6 +15542,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Te lo hemos vuelto a enviar.'**
   String get loginEmailResent;
+
+  /// No description provided for @planPastEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya pasó sin apuntar: {meals}'**
+  String planPastEmpty(String meals);
+
+  /// No description provided for @planPastEmptyAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntar'**
+  String get planPastEmptyAdd;
 }
 
 class _AppLocalizationsDelegate

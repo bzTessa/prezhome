@@ -490,7 +490,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ? context.l.loginNoAccount
                               : context.l.loginHaveAccount,
                           style: TextStyle(
-                            color: AppColors.terracottaText,
+                            color: AppColors.ink,
                             fontWeight: FontWeight.w700,
                           ),
                         ),

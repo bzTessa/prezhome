@@ -2615,6 +2615,12 @@ class MealPlanScreenState extends State<MealPlanScreen> {
               ),
           ], now)
         : const <String, MealSlotState>{};
+    final pastEmpty = sel == todayIndex
+        ? [
+            for (final t in types)
+              if (byType[t] == null && mealPassed(prefs.timeOf(t), now)) t,
+          ]
+        : const <String>[];
     final prepPlan = data.isMealPrep ? _buildMealPrepPlan(data) : null;
     final agenda = prepPlan == null
         ? const <PrepEvent>[]
@@ -2865,84 +2871,137 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                 ],
               ),
             ),
-          for (final t in types)
-            () {
-              final e = byType[t];
-              final state = slotStates[t] ?? MealSlotState.normal;
-              final recipe = e == null ? null : data.recipesById[e.recipeId];
-              final ready = e == null ? null : data.readyById[e.readyMealId];
-              // La que toca cocinar va en grande, con el plato a la vista.
-              // En el estilo cálido todas llevan el plato en un círculo.
-              final warm = AppColors.warm;
-              final big = !warm && state == MealSlotState.next;
-              final px = warm ? 56.0 : (big ? 120.0 : 78.0);
-              final rad = warm ? 28.0 : (big ? 60.0 : 16.0);
-              return MealSlotCard(
-                mealType: t,
-                state: state,
-                time: prefs.timeOf(t),
-                inFast: prefs.inFast(t),
-                title: e == null ? null : _dishTitle(data, e),
-                image: recipe != null
-                    ? RecipeImage(
-                        recipe: recipe,
-                        width: px,
-                        height: px,
-                        radius: rad,
-                      )
-                    : ready != null
-                    ? FoodImage(
-                        name: ready.name,
-                        imageUrl: ready.imageUrl,
-                        size: px,
-                        radius: rad,
-                      )
-                    : null,
-                detail: e == null
-                    ? null
-                    : ready != null
-                    ? Text(
-                        context.l.planBoughtReady,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: AppColors.inkMuted,
+          // Hoy, las comidas vacías que ya pasaron van en una línea: a las
+          // ocho de la tarde no hace falta un «Añadir desayuno» enorme.
+          if (pastEmpty.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                onTap: () => _addEntryToDay(
+                  data,
+                  date,
+                  dayEntries,
+                  presetMealType: pastEmpty.first,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 8,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.history_rounded,
+                        size: 18,
+                        color: AppColors.inkMuted,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          context.l.planPastEmpty(
+                            pastEmpty
+                                .map((t) => context.l.mealType(t).toLowerCase())
+                                .join(', '),
+                          ),
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: AppColors.inkMuted,
+                          ),
                         ),
-                      )
-                    : warm && recipe != null
-                    ? _warmDetail(data, e, recipe)
-                    : _servingsLine(data, e),
-                leftover:
-                    data.isAlternate &&
-                    e != null &&
-                    isLeftover(e, data.entries),
-                skipped: e?.skipped ?? false,
-                fromFreezer: e?.fromFreezer ?? false,
-                cooks:
-                    ready == null &&
-                    !(e?.fromFreezer ?? false) &&
-                    (recipe?.needsCooking ?? true),
-                extras: [
-                  for (final x in dishes[t]?.skip(1) ?? <MealPlanEntry>[])
-                    (
-                      id: x.id ?? '',
-                      title: _dishTitle(data, x),
-                      onTap: () => _openEntryActions(data, x),
-                      onRemove: () => _removeEntry(x, _dishTitle(data, x)),
-                    ),
-                ],
-                onAddDish: e == null || e.skipped || warm
-                    ? null
-                    : () => _addDish(data, e),
-                onTap: e == null
-                    ? () => _addEntryToDay(
-                        data,
-                        date,
-                        dayEntries,
-                        presetMealType: t,
-                      )
-                    : () => _openEntryActions(data, e),
-              );
-            }(),
+                      ),
+                      Text(
+                        context.l.planPastEmptyAdd,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.ink,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          for (final t in types)
+            if (!pastEmpty.contains(t))
+              () {
+                final e = byType[t];
+                final state = slotStates[t] ?? MealSlotState.normal;
+                final recipe = e == null ? null : data.recipesById[e.recipeId];
+                final ready = e == null ? null : data.readyById[e.readyMealId];
+                // La que toca cocinar va en grande, con el plato a la vista.
+                // En el estilo cálido todas llevan el plato en un círculo.
+                final warm = AppColors.warm;
+                final big = !warm && state == MealSlotState.next;
+                final px = warm ? 56.0 : (big ? 120.0 : 78.0);
+                final rad = warm ? 28.0 : (big ? 60.0 : 16.0);
+                return MealSlotCard(
+                  mealType: t,
+                  state: state,
+                  time: prefs.timeOf(t),
+                  inFast: prefs.inFast(t),
+                  title: e == null ? null : _dishTitle(data, e),
+                  image: recipe != null
+                      ? RecipeImage(
+                          recipe: recipe,
+                          width: px,
+                          height: px,
+                          radius: rad,
+                        )
+                      : ready != null
+                      ? FoodImage(
+                          name: ready.name,
+                          imageUrl: ready.imageUrl,
+                          size: px,
+                          radius: rad,
+                        )
+                      : null,
+                  detail: e == null
+                      ? null
+                      : ready != null
+                      ? Text(
+                          context.l.planBoughtReady,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: AppColors.inkMuted,
+                          ),
+                        )
+                      : warm && recipe != null
+                      ? _warmDetail(data, e, recipe)
+                      : _servingsLine(data, e),
+                  leftover:
+                      data.isAlternate &&
+                      e != null &&
+                      isLeftover(e, data.entries),
+                  skipped: e?.skipped ?? false,
+                  fromFreezer: e?.fromFreezer ?? false,
+                  cooks:
+                      ready == null &&
+                      !(e?.fromFreezer ?? false) &&
+                      (recipe?.needsCooking ?? true),
+                  extras: [
+                    for (final x in dishes[t]?.skip(1) ?? <MealPlanEntry>[])
+                      (
+                        id: x.id ?? '',
+                        title: _dishTitle(data, x),
+                        onTap: () => _openEntryActions(data, x),
+                        onRemove: () => _removeEntry(x, _dishTitle(data, x)),
+                      ),
+                  ],
+                  onAddDish: e == null || e.skipped || warm
+                      ? null
+                      : () => _addDish(data, e),
+                  onTap: e == null
+                      ? () => _addEntryToDay(
+                          data,
+                          date,
+                          dayEntries,
+                          presetMealType: t,
+                        )
+                      : () => _openEntryActions(data, e),
+                );
+              }(),
         ],
         const SizedBox(height: 12),
         Text(

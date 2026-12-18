@@ -2570,5 +2570,7 @@
   "loginCheckEmailBody": "Wir haben dir einen Link an {email} geschickt. Öffne ihn auf diesem Handy und du bist angemeldet.",
   "loginCheckEmailDone": "Ich habe bestätigt",
   "loginEmailResend": "E-Mail erneut senden",
-  "loginEmailResent": "Wir haben sie erneut gesendet."
+  "loginEmailResent": "Wir haben sie erneut gesendet.",
+  "planPastEmpty": "Vorbei, nichts eingetragen: {meals}",
+  "planPastEmptyAdd": "Eintragen"
 }

@@ -2570,5 +2570,7 @@
   "loginCheckEmailBody": "T'hem enviat un enllaç a {email}. Obre'l des d'aquest mòbil i entraràs directament.",
   "loginCheckEmailDone": "Ja l'he confirmat",
   "loginEmailResend": "Torna a enviar el correu",
-  "loginEmailResent": "Te l'hem tornat a enviar."
+  "loginEmailResent": "Te l'hem tornat a enviar.",
+  "planPastEmpty": "Ja ha passat sense apuntar: {meals}",
+  "planPastEmptyAdd": "Apuntar"
 }

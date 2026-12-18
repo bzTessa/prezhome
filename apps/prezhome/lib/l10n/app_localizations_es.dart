@@ -10644,4 +10644,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get loginEmailResent => 'Te lo hemos vuelto a enviar.';
+
+  @override
+  String planPastEmpty(String meals) {
+    return 'Ya pasó sin apuntar: $meals';
+  }
+
+  @override
+  String get planPastEmptyAdd => 'Apuntar';
 }

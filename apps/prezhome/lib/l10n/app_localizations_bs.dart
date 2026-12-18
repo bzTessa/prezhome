@@ -10573,4 +10573,12 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get loginEmailResent => 'Poslali smo ga ponovo.';
+
+  @override
+  String planPastEmpty(String meals) {
+    return 'Prošlo bez unosa: $meals';
+  }
+
+  @override
+  String get planPastEmptyAdd => 'Unesi';
 }

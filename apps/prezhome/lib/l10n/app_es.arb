@@ -6814,5 +6814,14 @@
         "type": "String"
       }
     }
+  },
+  "planPastEmpty": "Ya pasó sin apuntar: {meals}",
+  "planPastEmptyAdd": "Apuntar",
+  "@planPastEmpty": {
+    "placeholders": {
+      "meals": {
+        "type": "String"
+      }
+    }
   }
 }
