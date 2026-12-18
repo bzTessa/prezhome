@@ -150,9 +150,12 @@ List<(String, List<T>)> groupByHomeCategories<T>(
 
   final groups = <String, List<T>>{};
   for (final item in items) {
+    // Lo guardado como «Sin categorizar» (por un clasificador antiguo) se
+    // vuelve a intentar con el actual: «Malla de ajos» va a Frutas y Verduras.
+    String? stored(String? name) => name == kUncategorizedName ? null : name;
     final cat =
-        byId[categoryIdOf(item)] ??
-        known(categoryNameOf(item)) ??
+        stored(byId[categoryIdOf(item)]) ??
+        stored(known(categoryNameOf(item))) ??
         known(defaultCategoryFor(nameOf(item))) ??
         kUncategorizedName;
     groups.putIfAbsent(cat, () => []).add(item);

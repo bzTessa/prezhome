@@ -348,7 +348,8 @@ class _CasaSectionState extends State<CasaSection> {
     child: image != null && !AppColors.sober
         ? ExcludeSemantics(
             child: Opacity(
-              opacity: faded ? 0.55 : 1,
+              // En oscuro, a 0.55 los dibujos oscuros (el gato) desaparecían.
+              opacity: faded ? (AppColors.dark ? 0.85 : 0.55) : 1,
               child: Image.asset(image, fit: BoxFit.contain, cacheWidth: 200),
             ),
           )

@@ -15,6 +15,8 @@ void main() {
       (name: 'Lejía', catId: 'c1', cat: null),
       (name: 'Cosa rara', catId: null, cat: null),
       (name: 'Peras', catId: null, cat: 'frutas y verduras'),
+      // Guardado como «Sin categorizar» por un clasificador antiguo.
+      (name: 'Malla de ajos', catId: 'c3', cat: kUncategorizedName),
     ];
     final groups = groupByHomeCategories<_Item>(
       items,
@@ -28,7 +30,11 @@ void main() {
       'Frutas y Verduras',
       kUncategorizedName,
     ]);
-    expect(groups[1].$2.map((i) => i.name), ['Tomates', 'Peras']);
+    expect(groups[1].$2.map((i) => i.name), [
+      'Tomates',
+      'Peras',
+      'Malla de ajos',
+    ]);
     expect(groups[2].$2.map((i) => i.name), ['Cosa rara']);
   });
 
