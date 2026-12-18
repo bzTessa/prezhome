@@ -37,7 +37,7 @@ void main() {
     await _tapText(tester, 'Niño o niña');
     await _tapText(tester, 'Guardar');
     expect(find.text('Ana'), findsOneWidget);
-    expect(find.text('Niño o niña · 6 años'), findsOneWidget);
+    expect(find.text('6 años'), findsOneWidget);
     await _tapText(tester, 'Continuar');
 
     expect(find.text('¿Qué quieres quitarte de la cabeza?'), findsOneWidget);

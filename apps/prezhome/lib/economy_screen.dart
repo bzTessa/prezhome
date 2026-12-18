@@ -206,7 +206,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
         .select('id, title, description, cost_points')
         .eq('home_id', homeId)
         .eq('is_active', true)
-        .order('cost_points');
+        .order('cost_points', ascending: true);
     final rewards = (rewardsRes as List).cast<Map<String, dynamic>>();
 
     return _EconomyData(

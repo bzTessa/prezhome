@@ -2565,5 +2565,14 @@
   "warmNothingSoon": "tot en data",
   "casaAlsoForHome": "Per a casa teva també",
   "casaTurnOn": "Activa",
-  "casaManage": "Afegeix o treu apartats"
+  "casaManage": "Afegeix o treu apartats",
+  "loginCheckEmailTitle": "Mira el correu",
+  "loginCheckEmailBody": "T'hem enviat un enllaç a {email}. Obre'l des d'aquest mòbil i entraràs directament.",
+  "loginCheckEmailDone": "Ja l'he confirmat",
+  "loginEmailResend": "Torna a enviar el correu",
+  "loginEmailResent": "Te l'hem tornat a enviar.",
+  "planPastEmpty": "Ja ha passat sense apuntar: {meals}",
+  "planPastEmptyAdd": "Apuntar",
+  "planFillThisDay": "Omple aquest dia",
+  "planFillDays": "Omple aquests {count} dies"
 }

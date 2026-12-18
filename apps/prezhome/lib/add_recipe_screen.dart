@@ -172,7 +172,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
           .from('recipe_ingredients')
           .select()
           .eq('recipe_id', recipeId)
-          .order('position');
+          .order('position', ascending: true);
       final list = (res as List).map((m) => Ingredient.fromMap(m)).toList();
       if (list.isNotEmpty) {
         for (final ing in _ingredients) {

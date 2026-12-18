@@ -113,7 +113,7 @@ class ShelfLifeMemory {
         .from('product_shelf_life')
         .select('name_normalized, zone, days')
         .eq('home_id', homeId)
-        .order('name_normalized');
+        .order('name_normalized', ascending: true);
     return [
       for (final r in rows as List)
         (
@@ -130,7 +130,7 @@ class ShelfLifeMemory {
         .from('product_zone_prefs')
         .select('name_normalized, zone')
         .eq('home_id', homeId)
-        .order('name_normalized');
+        .order('name_normalized', ascending: true);
     return [
       for (final r in rows as List)
         (key: r['name_normalized'] as String, zone: r['zone'] as String),

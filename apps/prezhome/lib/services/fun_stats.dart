@@ -589,7 +589,7 @@ class FunStats {
               .select('id, merchant, total_amount, purchased_at, created_at')
               .eq('home_id', homeId)
               .or(ticketRangeFilter(sixAgo, DateTime(n.year, n.month + 1)))
-              .order('created_at'),
+              .order('created_at', ascending: true),
         ),
       ),
       safe(
@@ -604,7 +604,7 @@ class FunStats {
               )
               .eq('home_id', homeId)
               .gte('created_at', day(sixAgo))
-              .order('created_at'),
+              .order('created_at', ascending: true),
         ),
       ),
       safe(
@@ -616,7 +616,7 @@ class FunStats {
               .eq('home_id', homeId)
               .gte('plan_date', day(ninety))
               .lte('plan_date', day(n))
-              .order('plan_date'),
+              .order('plan_date', ascending: true),
         ),
       ),
       safe(
@@ -627,7 +627,7 @@ class FunStats {
               .select('name, reason, rescued, used_on')
               .eq('home_id', homeId)
               .gte('used_on', day(sixAgo))
-              .order('used_on'),
+              .order('used_on', ascending: true),
         ),
       ),
       safe(
@@ -639,7 +639,7 @@ class FunStats {
               .eq('home_id', homeId)
               .gt('points', 0)
               .gte('created_at', ninety.toUtc().toIso8601String())
-              .order('created_at'),
+              .order('created_at', ascending: true),
         ),
       ),
       user == null
@@ -655,7 +655,7 @@ class FunStats {
                     )
                     .eq('user_id', user.id)
                     .gte('log_date', day(ninety))
-                    .order('log_date'),
+                    .order('log_date', ascending: true),
               ),
             ),
       user == null
@@ -670,7 +670,7 @@ class FunStats {
                     'measured_on',
                     day(n.subtract(const Duration(days: 180))),
                   )
-                  .order('measured_on'),
+                  .order('measured_on', ascending: true),
             ),
       user == null
           ? none

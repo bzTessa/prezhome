@@ -11,6 +11,7 @@ import 'services/first_steps.dart';
 import 'services/home_country.dart';
 import 'services/home_invites.dart';
 import 'services/offline_provider.dart';
+import 'services/onboarding_applier.dart';
 import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
 import 'theme/soft_input_border.dart';
@@ -49,6 +50,9 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
     await _runHomeAction(() async {
       await _client.rpc('create_home_and_join');
       await HomeCountry.load(_client);
+      // Las respuestas se guardan antes de abrir la app: si no, Hoy salía
+      // vacío unos segundos y de golpe aparecía la semana y la guía.
+      if (answered) await OnboardingApplier.applyIfPending(_client);
     }, questionsFirst: !answered);
   }
 
@@ -196,7 +200,7 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.terracottaText,
+                                color: AppColors.ink,
                               ),
                             ),
                           )

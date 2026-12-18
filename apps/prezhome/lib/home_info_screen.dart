@@ -162,7 +162,7 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
           .from('home_info')
           .select()
           .eq('home_id', widget.homeId)
-          .order('created_at');
+          .order('created_at', ascending: true);
       final names = await _loadNames();
       if (!mounted) return;
       setState(() {

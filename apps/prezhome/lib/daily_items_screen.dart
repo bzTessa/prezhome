@@ -234,12 +234,12 @@ class _DailyItemEditorState extends State<DailyItemEditor> {
           .from('home_people')
           .select('id, name')
           .eq('home_id', widget.homeId)
-          .order('created_at');
+          .order('created_at', ascending: true);
       final recs = await _client
           .from('recipes')
           .select('id, title, calories_per_serving, servings')
           .eq('home_id', widget.homeId)
-          .order('title');
+          .order('title', ascending: true);
       if (!mounted) return;
       final me = context.l.dlyMe;
       setState(() {

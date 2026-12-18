@@ -191,7 +191,7 @@ class CountPrefs {
         .select('name_normalized, pack_size, pack_unit')
         .eq('home_id', homeId)
         .not('pack_size', 'is', null)
-        .order('name_normalized');
+        .order('name_normalized', ascending: true);
     return [
       for (final r in rows as List)
         if ((r['pack_size'] as num?) != null && r['pack_unit'] != null)
@@ -213,7 +213,7 @@ class CountPrefs {
         .select('name_normalized, mode')
         .eq('home_id', homeId)
         .isFilter('pack_size', null)
-        .order('name_normalized');
+        .order('name_normalized', ascending: true);
     return [
       for (final r in rows as List)
         (
@@ -231,8 +231,8 @@ class CountPrefs {
         .from('store_pack_prefs')
         .select('store, name_normalized, pack_size, pack_unit')
         .eq('home_id', homeId)
-        .order('store')
-        .order('name_normalized');
+        .order('store', ascending: true)
+        .order('name_normalized', ascending: true);
     return [
       for (final r in rows as List)
         (

@@ -410,7 +410,7 @@ class _GuestEventEditorState extends State<GuestEventEditor> {
             .from('recipes')
             .select('*, recipe_ingredients(name)')
             .eq('home_id', widget.homeId)
-            .order('title'),
+            .order('title', ascending: true),
         _client.from('profiles').select('id').eq('home_id', widget.homeId),
         HomePeople(_client).loadPeople(widget.homeId),
       ]);

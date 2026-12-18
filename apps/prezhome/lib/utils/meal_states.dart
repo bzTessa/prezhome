@@ -38,3 +38,9 @@ DateTime? _at(String? hhmm, DateTime day) {
   if (h == null || m == null) return null;
   return DateTime(day.year, day.month, day.day, h, m);
 }
+
+/// True si la comida de hoy a esa hora ("08:30") ya pasó hace rato.
+bool mealPassed(String? hhmm, DateTime now) {
+  final at = _at(hhmm, now);
+  return at != null && !now.isBefore(at.add(mealDoneAfter));
+}

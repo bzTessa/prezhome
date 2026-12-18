@@ -111,7 +111,7 @@ class _MedicineCabinetScreenState extends State<MedicineCabinetScreen> {
           .from('home_people')
           .select('id, name')
           .eq('home_id', widget.homeId)
-          .order('created_at');
+          .order('created_at', ascending: true);
       if (!mounted) return;
       final me = _client.auth.currentUser?.id;
       setState(() {

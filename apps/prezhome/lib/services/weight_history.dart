@@ -20,7 +20,7 @@ class WeightHistory {
         .from('weight_entries')
         .select('measured_on, weight_kg')
         .gte('measured_on', since.toIso8601String().split('T').first)
-        .order('measured_on');
+        .order('measured_on', ascending: true);
     return [
       for (final r in rows as List)
         WeightEntry(

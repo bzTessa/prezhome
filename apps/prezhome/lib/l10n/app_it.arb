@@ -2565,5 +2565,14 @@
   "warmNothingSoon": "tutto in regola",
   "casaAlsoForHome": "Anche per la tua casa",
   "casaTurnOn": "Attiva",
-  "casaManage": "Aggiungi o togli sezioni"
+  "casaManage": "Aggiungi o togli sezioni",
+  "loginCheckEmailTitle": "Controlla la tua email",
+  "loginCheckEmailBody": "Ti abbiamo inviato un link a {email}. Aprilo da questo telefono ed entrerai subito.",
+  "loginCheckEmailDone": "L'ho confermato",
+  "loginEmailResend": "Invia di nuovo l'email",
+  "loginEmailResent": "Te l'abbiamo inviata di nuovo.",
+  "planPastEmpty": "Passato senza annotare: {meals}",
+  "planPastEmptyAdd": "Annota",
+  "planFillThisDay": "Riempi questo giorno",
+  "planFillDays": "Riempi questi {count} giorni"
 }

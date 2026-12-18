@@ -15512,6 +15512,60 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Añadir o quitar apartados'**
   String get casaManage;
+
+  /// No description provided for @loginCheckEmailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mira tu correo'**
+  String get loginCheckEmailTitle;
+
+  /// No description provided for @loginCheckEmailBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Te hemos enviado un enlace a {email}. Ábrelo desde este móvil y entrarás directamente.'**
+  String loginCheckEmailBody(String email);
+
+  /// No description provided for @loginCheckEmailDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo he confirmado'**
+  String get loginCheckEmailDone;
+
+  /// No description provided for @loginEmailResend.
+  ///
+  /// In es, this message translates to:
+  /// **'Reenviar el correo'**
+  String get loginEmailResend;
+
+  /// No description provided for @loginEmailResent.
+  ///
+  /// In es, this message translates to:
+  /// **'Te lo hemos vuelto a enviar.'**
+  String get loginEmailResent;
+
+  /// No description provided for @planPastEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya pasó sin apuntar: {meals}'**
+  String planPastEmpty(String meals);
+
+  /// No description provided for @planPastEmptyAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntar'**
+  String get planPastEmptyAdd;
+
+  /// No description provided for @planFillThisDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Rellenar este día'**
+  String get planFillThisDay;
+
+  /// No description provided for @planFillDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Rellenar estos {count} días'**
+  String planFillDays(int count);
 }
 
 class _AppLocalizationsDelegate

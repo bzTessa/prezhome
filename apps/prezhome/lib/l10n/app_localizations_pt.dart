@@ -10620,4 +10620,37 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get casaManage => 'Adicionar ou remover secções';
+
+  @override
+  String get loginCheckEmailTitle => 'Vê o teu email';
+
+  @override
+  String loginCheckEmailBody(String email) {
+    return 'Enviámos um link para $email. Abre-o neste telemóvel e entras logo.';
+  }
+
+  @override
+  String get loginCheckEmailDone => 'Já confirmei';
+
+  @override
+  String get loginEmailResend => 'Reenviar o email';
+
+  @override
+  String get loginEmailResent => 'Voltámos a enviá-lo.';
+
+  @override
+  String planPastEmpty(String meals) {
+    return 'Já passou sem registo: $meals';
+  }
+
+  @override
+  String get planPastEmptyAdd => 'Registar';
+
+  @override
+  String get planFillThisDay => 'Preencher este dia';
+
+  @override
+  String planFillDays(int count) {
+    return 'Preencher estes $count dias';
+  }
 }

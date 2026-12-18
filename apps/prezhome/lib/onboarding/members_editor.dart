@@ -10,16 +10,15 @@ import '../widgets/animations/press_scale.dart';
 import '../widgets/person_avatar.dart';
 import 'onboarding_widgets.dart';
 
-/// Texto corto de la edad: «Bebé · 9 meses», «Niño o niña · 6 años»,
-/// «Adulto».
+/// Texto corto de la edad: «9 meses», «6 años» o, sin fecha, «Adulto».
+/// Con la edad ya se entiende el grupo: «Niño o niña · 6 años» sobraba.
 String personAgeLabel(BuildContext context, HomePerson p, DateTime today) {
-  final group = context.l.ageGroupShort(p.groupOn(today).id);
   final months = p.monthsOn(today);
-  if (months == null) return group;
+  if (months == null) return context.l.ageGroupShort(p.groupOn(today).id);
   final age = months < 24
       ? context.l.ageMonths(months)
       : context.l.ageYears(months ~/ 12);
-  return '$group · $age';
+  return age;
 }
 
 /// «¿Quién vive en casa?»: tú primero y luego quien quieras, con nombre y

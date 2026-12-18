@@ -425,7 +425,16 @@ RecipeCost computeRecipeCost({
     final real = countable ? p?.bestPrice : null;
     if (real != null) {
       // Precio real por unidad del ticket × cantidad (o 1 si no hay cantidad).
-      total += real * (ing.quantity ?? 1);
+      var cost = real * (ing.quantity ?? 1);
+      // Si sale muy por encima de lo normal, ese precio era el de un paquete
+      // (una bandeja de 1 kg por 1 calabacín): para lo que cuesta un plato
+      // vale más lo que se gasta. Así el plan no decía «133 € en 3 días».
+      final approx = approxOf(ing.name, ing.quantity, ing.unit);
+      if (approx != null && cost > approx * 2) {
+        cost = approx;
+        usedApprox = true;
+      }
+      total += cost;
     } else {
       final approx = approxOf(ing.name, ing.quantity, ing.unit);
       if (approx != null) {

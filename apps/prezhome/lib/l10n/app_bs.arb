@@ -2565,5 +2565,14 @@
   "warmNothingSoon": "sve u roku",
   "casaAlsoForHome": "Još za tvoj dom",
   "casaTurnOn": "Uključi",
-  "casaManage": "Dodaj ili ukloni odjeljke"
+  "casaManage": "Dodaj ili ukloni odjeljke",
+  "loginCheckEmailTitle": "Provjeri e-mail",
+  "loginCheckEmailBody": "Poslali smo ti link na {email}. Otvori ga na ovom telefonu i bit ćeš prijavljen/a.",
+  "loginCheckEmailDone": "Potvrdio/la sam",
+  "loginEmailResend": "Pošalji e-mail ponovo",
+  "loginEmailResent": "Poslali smo ga ponovo.",
+  "planPastEmpty": "Prošlo bez unosa: {meals}",
+  "planPastEmptyAdd": "Unesi",
+  "planFillThisDay": "Popuni ovaj dan",
+  "planFillDays": "Popuni ovih {count} dana"
 }

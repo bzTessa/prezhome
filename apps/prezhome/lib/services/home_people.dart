@@ -23,7 +23,7 @@ class HomePeople {
           .from('home_people')
           .select('id, name, kind, birth_date')
           .eq('home_id', homeId)
-          .order('created_at');
+          .order('created_at', ascending: true);
       return [
         for (final r in rows as List)
           HomePerson.fromMap(Map<String, dynamic>.from(r as Map)),

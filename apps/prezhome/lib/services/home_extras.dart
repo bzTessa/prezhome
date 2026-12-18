@@ -60,7 +60,7 @@ class HomeExtras {
         .from('pets')
         .select()
         .eq('home_id', homeId)
-        .order('created_at');
+        .order('created_at', ascending: true);
     return [for (final r in rows as List) Pet.fromMap(r)];
   }
 
@@ -69,7 +69,7 @@ class HomeExtras {
         .from('pet_care')
         .select()
         .eq('home_id', homeId)
-        .order('created_at');
+        .order('created_at', ascending: true);
     return [for (final r in rows as List) PetCare.fromMap(r)];
   }
 
@@ -105,7 +105,7 @@ class HomeExtras {
         .from('home_bills')
         .select()
         .eq('home_id', homeId)
-        .order('created_at');
+        .order('created_at', ascending: true);
     return [for (final r in rows as List) HomeBill.fromMap(r)];
   }
 
@@ -200,7 +200,7 @@ class HomeExtras {
         .select()
         .eq('home_id', homeId)
         .gte('on_date', _d(since))
-        .order('on_date');
+        .order('on_date', ascending: true);
     return [for (final r in rows as List) GuestEvent.fromMap(r)];
   }
 
@@ -436,7 +436,7 @@ class HomeExtras {
         .from('plants')
         .select()
         .eq('home_id', homeId)
-        .order('created_at');
+        .order('created_at', ascending: true);
     return [for (final r in rows as List) Plant.fromMap(r)];
   }
 
@@ -521,7 +521,7 @@ class HomeExtras {
         .from('cars')
         .select()
         .eq('home_id', homeId)
-        .order('created_at');
+        .order('created_at', ascending: true);
     return [for (final r in rows as List) Car.fromMap(r)];
   }
 
@@ -530,7 +530,7 @@ class HomeExtras {
         .from('car_care')
         .select()
         .eq('home_id', homeId)
-        .order('created_at');
+        .order('created_at', ascending: true);
     return [for (final r in rows as List) CarCare.fromMap(r)];
   }
 

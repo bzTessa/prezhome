@@ -2565,5 +2565,14 @@
   "warmNothingSoon": "tudo dentro do prazo",
   "casaAlsoForHome": "Também para a tua casa",
   "casaTurnOn": "Ativar",
-  "casaManage": "Adicionar ou remover secções"
+  "casaManage": "Adicionar ou remover secções",
+  "loginCheckEmailTitle": "Vê o teu email",
+  "loginCheckEmailBody": "Enviámos um link para {email}. Abre-o neste telemóvel e entras logo.",
+  "loginCheckEmailDone": "Já confirmei",
+  "loginEmailResend": "Reenviar o email",
+  "loginEmailResent": "Voltámos a enviá-lo.",
+  "planPastEmpty": "Já passou sem registo: {meals}",
+  "planPastEmptyAdd": "Registar",
+  "planFillThisDay": "Preencher este dia",
+  "planFillDays": "Preencher estes {count} dias"
 }

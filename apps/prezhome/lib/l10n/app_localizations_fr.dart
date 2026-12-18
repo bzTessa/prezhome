@@ -10658,4 +10658,37 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get casaManage => 'Ajouter ou retirer des rubriques';
+
+  @override
+  String get loginCheckEmailTitle => 'Regarde tes e-mails';
+
+  @override
+  String loginCheckEmailBody(String email) {
+    return 'Nous t\'avons envoyé un lien à $email. Ouvre-le sur ce téléphone et tu seras connecté·e.';
+  }
+
+  @override
+  String get loginCheckEmailDone => 'Je l\'ai confirmé';
+
+  @override
+  String get loginEmailResend => 'Renvoyer l\'e-mail';
+
+  @override
+  String get loginEmailResent => 'Nous l\'avons renvoyé.';
+
+  @override
+  String planPastEmpty(String meals) {
+    return 'Passé sans rien noter : $meals';
+  }
+
+  @override
+  String get planPastEmptyAdd => 'Noter';
+
+  @override
+  String get planFillThisDay => 'Remplir ce jour';
+
+  @override
+  String planFillDays(int count) {
+    return 'Remplir ces $count jours';
+  }
 }

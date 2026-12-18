@@ -231,6 +231,23 @@ void main() {
       expect(cost.total, closeTo(0.4, 0.001));
       expect(cost.approx, isTrue);
     });
+
+    test('un precio de paquete muy alto no infla el plato', () {
+      final cost = computeRecipeCost(
+        ingredients: [(name: 'Calabacín', quantity: 1, unit: 'unidad')],
+        prices: {
+          'calabacin': const ProductPrice(
+            nameNormalized: 'calabacin',
+            lastUnitPrice: 3.5,
+            samples: 1,
+          ),
+        },
+        servings: 2,
+        approxOf: (_, _, _) => 0.6,
+      );
+      expect(cost.total, closeTo(0.6, 0.001));
+      expect(cost.approx, isTrue);
+    });
   });
 
   group('PriceMemory.mergeShared', () {

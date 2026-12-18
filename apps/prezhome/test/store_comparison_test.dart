@@ -152,6 +152,25 @@ void main() {
       );
     });
 
+    test('filetes de unos 150 g: 3 de merluza con bandeja de 1 kg = 1', () {
+      expect(
+        packsNeeded((
+          name: 'Merluza',
+          quantity: 3,
+          unit: 'filete',
+        ), p('m', 'Merluza porciones', 15.93, size: '1 kg')),
+        1,
+      );
+      expect(
+        packsNeeded((
+          name: 'Salmón',
+          quantity: 3,
+          unit: 'filetes',
+        ), p('m', 'Lomos de salmón', 3.5, size: '250 g')),
+        2,
+      );
+    });
+
     test('sin formato, el tamaño se lee del nombre (Consum)', () {
       expect(
         packsNeeded((
