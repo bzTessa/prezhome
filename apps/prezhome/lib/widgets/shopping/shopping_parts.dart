@@ -156,8 +156,38 @@ class ShoppingSummaryHeader extends StatelessWidget {
         // para que el súper no se corte.
         LayoutBuilder(
           builder: (context, box) {
-            final roomy =
-                box.maxWidth >= MediaQuery.textScalerOf(context).scale(340);
+            final scaler = MediaQuery.textScalerOf(context);
+            double textW(String t, TextStyle st) {
+              final tp = TextPainter(
+                text: TextSpan(
+                  text: t,
+                  style: DefaultTextStyle.of(context).style.merge(st),
+                ),
+                textDirection: Directionality.of(context),
+                textScaler: scaler,
+                maxLines: 1,
+              )..layout();
+              final w = tp.width;
+              tp.dispose();
+              return w;
+            }
+
+            final chipW = onTapStore == null
+                ? 0.0
+                : 61 +
+                      textW(
+                        storeLabel ?? context.l.shopPickStore,
+                        AppTextStyles.label.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      );
+            final buttonW =
+                50 +
+                textW(
+                  context.l.shopStoreModeOn,
+                  const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                );
+            final roomy = box.maxWidth >= chipW + buttonW + 64;
             return Row(
               children: [
                 Expanded(
