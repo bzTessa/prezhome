@@ -6798,5 +6798,8 @@
     }
   },
   "modBillsSub": "Lo que pagas y cuándo renueva",
-  "warmNothingSoon": "todo en fecha"
+  "warmNothingSoon": "todo en fecha",
+  "casaAlsoForHome": "Para tu casa también",
+  "casaTurnOn": "Activar",
+  "casaManage": "Añadir o quitar apartados"
 }

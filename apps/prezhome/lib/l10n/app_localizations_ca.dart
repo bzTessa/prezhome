@@ -10611,4 +10611,13 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get warmNothingSoon => 'tot en data';
+
+  @override
+  String get casaAlsoForHome => 'Per a casa teva també';
+
+  @override
+  String get casaTurnOn => 'Activa';
+
+  @override
+  String get casaManage => 'Afegeix o treu apartats';
 }

@@ -20,7 +20,9 @@ import '../../pets_screen.dart';
 import '../../plants_screen.dart';
 import '../../services/home_extras.dart';
 import '../../services/home_people.dart';
+import '../../theme/app_section.dart';
 import '../../theme/app_theme.dart';
+import '../../utils/friendly_error.dart';
 import '../home_extras_sheet.dart';
 import 'warm_today.dart';
 
@@ -218,10 +220,11 @@ class _CasaSectionState extends State<CasaSection> {
             'assets/images/casa_wifi.png',
             () => _push(HomeInfoScreen(homeId: homeId)),
           ),
-          _CasaTile(l.casaAddMore, Icons.add_rounded, null, () async {
-            await showHomeExtrasSheet(context, homeId);
-            if (mounted) unawaited(_reload());
-          }),
+        ];
+        final dueSub = _dueByTile(context);
+        final suggested = [
+          for (final e in HomeExtra.values)
+            if (!on.contains(e)) e,
         ];
         final activities = _todayActivities(now);
         return Column(
@@ -260,16 +263,24 @@ class _CasaSectionState extends State<CasaSection> {
             ],
             if (widget.showTiles) ...[
               _label(l.casaYourHome),
-              GridView.count(
-                crossAxisCount: 3,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 8,
-                crossAxisSpacing: 8,
-                childAspectRatio: 1.3,
-                children: [for (final t in tiles) _tile(t)],
+              _grid([for (final t in tiles) _tile(t, dueSub[t.label])]),
+              if (suggested.isNotEmpty) ...[
+                const SizedBox(height: 18),
+                _label(l.casaAlsoForHome),
+                _grid([for (final e in suggested) _suggestedTile(e)]),
+              ],
+              const SizedBox(height: 4),
+              Center(
+                child: TextButton.icon(
+                  onPressed: () async {
+                    await showHomeExtrasSheet(context, homeId);
+                    if (mounted) unawaited(_reload());
+                  },
+                  icon: const Icon(Icons.tune_rounded, size: 18),
+                  label: Text(l.casaManage),
+                ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
             ],
           ],
         );
@@ -303,50 +314,171 @@ class _CasaSectionState extends State<CasaSection> {
     ),
   );
 
-  Widget _tile(_CasaTile t) => Material(
-    color: AppColors.card,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(18),
-      side: BorderSide(color: AppColors.cardEdge),
-    ),
-    clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: t.onTap,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(6, 8, 6, 6),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox.square(
-              dimension: 36,
-              child: t.image != null && !AppColors.sober
-                  ? ExcludeSemantics(
-                      child: Image.asset(
-                        t.image!,
-                        fit: BoxFit.contain,
-                        cacheWidth: 108,
-                      ),
-                    )
-                  : Icon(t.icon, size: 26, color: AppColors.inkMuted),
+  /// Lo próximo de cada apartado, por el nombre de su ficha.
+  Map<String, String> _dueByTile(BuildContext context) {
+    final l = context.l;
+    final out = <String, String>{};
+    for (final d in _due) {
+      final label = switch (d.kind) {
+        'care' || 'food' => l.xtPets,
+        'renewal' => l.xtBills,
+        'car' => l.xtCar,
+        'guests' => l.xtGuests,
+        'document' => l.hiTile,
+        _ => null,
+      };
+      if (label != null) out.putIfAbsent(label, () => houseDueWhen(context, d));
+    }
+    return out;
+  }
+
+  Widget _grid(List<Widget> children) => GridView.count(
+    crossAxisCount: 2,
+    shrinkWrap: true,
+    physics: const NeverScrollableScrollPhysics(),
+    mainAxisSpacing: 10,
+    crossAxisSpacing: 10,
+    childAspectRatio: 1.25,
+    padding: EdgeInsets.zero,
+    children: children,
+  );
+
+  Widget _art(String? image, IconData icon, {bool faded = false}) => SizedBox(
+    height: 64,
+    child: image != null && !AppColors.sober
+        ? ExcludeSemantics(
+            child: Opacity(
+              opacity: faded ? 0.55 : 1,
+              child: Image.asset(image, fit: BoxFit.contain, cacheWidth: 200),
             ),
-            const SizedBox(height: 6),
-            Text(
-              t.label,
-              maxLines: 2,
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 12.5,
-                height: 1.2,
-                fontWeight: FontWeight.w600,
-                color: AppColors.ink,
-              ),
-            ),
-          ],
-        ),
-      ),
+          )
+        : Icon(icon, size: 34, color: AppColors.inkMuted),
+  );
+
+  Widget _tileLabel(String text) => Text(
+    text,
+    maxLines: 1,
+    textAlign: TextAlign.center,
+    overflow: TextOverflow.ellipsis,
+    style: TextStyle(
+      fontSize: 14,
+      height: 1.2,
+      fontWeight: FontWeight.w700,
+      color: AppColors.ink,
     ),
   );
+
+  Widget _tile(_CasaTile t, String? sub) {
+    final c = SectionScope.colorsOf(context);
+    return Material(
+      color: AppColors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: AppColors.cardEdge),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: t.onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _art(t.image, t.icon),
+              const SizedBox(height: 6),
+              _tileLabel(t.label),
+              if (sub != null)
+                Text(
+                  sub,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: c?.text ?? AppColors.inkMuted,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Apartado aún apagado: en gris, con «Activar». Al tocarlo se enciende
+  /// y se abre su pantalla.
+  Widget _suggestedTile(HomeExtra e) {
+    final c = SectionScope.colorsOf(context);
+    return Semantics(
+      button: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => _turnOn(e),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: (c?.color ?? AppColors.cardEdge).withValues(alpha: 0.45),
+              width: 1.3,
+            ),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _art(homeExtraImage(e), homeExtraIcon(e), faded: true),
+              const SizedBox(height: 6),
+              _tileLabel(homeExtraTitle(context, e)),
+              const SizedBox(height: 3),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 2,
+                ),
+                decoration: BoxDecoration(
+                  color: c?.tint ?? AppColors.iconTile,
+                  borderRadius: AppRadius.pillRadius,
+                ),
+                child: Text(
+                  context.l.casaTurnOn,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: c?.text ?? AppColors.ink,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _turnOn(HomeExtra e) async {
+    try {
+      await HomeExtras(_client).set(widget.homeId, e, true);
+    } catch (err) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(friendlyError(err, context.l.couldNotSave)),
+          backgroundColor: AppColors.expired,
+        ),
+      );
+      return;
+    }
+    if (!mounted) return;
+    final id = widget.homeId;
+    await _push(switch (e) {
+      HomeExtra.pets => PetsScreen(homeId: id),
+      HomeExtra.bills => BillsScreen(homeId: id),
+      HomeExtra.trips => AwayScreen(homeId: id),
+      HomeExtra.guests => GuestsScreen(homeId: id),
+      HomeExtra.plants => PlantsScreen(homeId: id),
+      HomeExtra.car => CarScreen(homeId: id),
+      HomeExtra.meds => MedicineCabinetScreen(homeId: id),
+    });
+  }
 }
 
 class _CasaTile {

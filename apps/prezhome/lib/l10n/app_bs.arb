@@ -2561,5 +2561,8 @@
   "modGuestsSub": "Meni, kupovina i zadaci za svaki obrok",
   "modBillsCount": "{count, plural, =1{1 račun ili ugovor} other{{count} računa i ugovora}}",
   "modBillsSub": "Šta plaćaš i kad se obnavlja",
-  "warmNothingSoon": "sve u roku"
+  "warmNothingSoon": "sve u roku",
+  "casaAlsoForHome": "Još za tvoj dom",
+  "casaTurnOn": "Uključi",
+  "casaManage": "Dodaj ili ukloni odjeljke"
 }

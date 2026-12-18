@@ -2561,5 +2561,8 @@
   "modGuestsSub": "Menu, courses et tâches de chaque repas",
   "modBillsCount": "{count, plural, =1{1 facture ou contrat} other{{count} factures et contrats}}",
   "modBillsSub": "Ce que vous payez et quand ça se renouvelle",
-  "warmNothingSoon": "tout est bon"
+  "warmNothingSoon": "tout est bon",
+  "casaAlsoForHome": "Aussi pour ta maison",
+  "casaTurnOn": "Activer",
+  "casaManage": "Ajouter ou retirer des rubriques"
 }

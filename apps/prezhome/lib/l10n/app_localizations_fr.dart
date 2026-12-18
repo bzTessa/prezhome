@@ -10645,4 +10645,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get warmNothingSoon => 'tout est bon';
+
+  @override
+  String get casaAlsoForHome => 'Aussi pour ta maison';
+
+  @override
+  String get casaTurnOn => 'Activer';
+
+  @override
+  String get casaManage => 'Ajouter ou retirer des rubriques';
 }

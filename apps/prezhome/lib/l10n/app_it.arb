@@ -2561,5 +2561,8 @@
   "modGuestsSub": "Menù, spesa e faccende di ogni pasto",
   "modBillsCount": "{count, plural, =1{1 bolletta o contratto} other{{count} bollette e contratti}}",
   "modBillsSub": "Cosa paghi e quando si rinnova",
-  "warmNothingSoon": "tutto in regola"
+  "warmNothingSoon": "tutto in regola",
+  "casaAlsoForHome": "Anche per la tua casa",
+  "casaTurnOn": "Attiva",
+  "casaManage": "Aggiungi o togli sezioni"
 }
