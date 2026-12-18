@@ -1245,6 +1245,7 @@
   "shopCompareFound": "{found} di {total} prodotti",
   "shopCompareCommon": "Confronto sui {count} prodotti presenti ovunque",
   "shopComparePartial": "Pochi prodotti",
+  "shopComparePartialWhy": "Il loro sito non mostra quasi prezzi. Scansiona uno scontrino di lì per vedere i tuoi.",
   "shopCompareFromTickets": "Prezzo da scontrini",
   "shopCompareSetMain": "Compra qui",
   "shopCompareIsMain": "Il tuo supermercato",

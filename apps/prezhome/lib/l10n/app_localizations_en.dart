@@ -4941,6 +4941,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopComparePartial => 'Few products';
 
   @override
+  String get shopComparePartialWhy =>
+      'Their website lists almost no prices. Scan a receipt from there to see yours.';
+
+  @override
   String get shopCompareFromTickets => 'Receipt price';
 
   @override

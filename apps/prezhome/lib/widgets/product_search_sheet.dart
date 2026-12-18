@@ -4,11 +4,14 @@ import '../l10n/l10n.dart';
 
 import '../models/supermarket.dart';
 import '../services/home_country.dart';
+import '../services/home_supermarkets.dart';
 import '../services/product_photo_resolver.dart';
 import '../services/product_search_service.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
 import '../utils/money.dart';
 import 'food_image.dart';
+import 'supermarket_badge.dart';
 import 'list_skeleton.dart';
 
 /// Abre el buscador de productos del súper. Devuelve el producto elegido o
@@ -98,8 +101,15 @@ class _ProductSearchSheetState extends State<ProductSearchSheet> {
     if (widget.supermarketKey != null && seen.add(widget.supermarketKey!)) {
       ordered.add(widget.supermarketKey!);
     }
-    for (final raw in catalogStores) {
-      final key = raw.contains('_') ? raw.split('_').first : raw;
+    final available = {
+      for (final raw in catalogStores)
+        raw.contains('_') ? raw.split('_').first : raw,
+    };
+    // Primero los súpers del hogar, luego el resto del país.
+    for (final key in HomeSupermarkets.lastKeys) {
+      if (available.contains(key) && seen.add(key)) ordered.add(key);
+    }
+    for (final key in available) {
       if (seen.add(key)) ordered.add(key);
     }
     return ordered;
@@ -172,25 +182,66 @@ class _ProductSearchSheetState extends State<ProductSearchSheet> {
                   0,
                 ),
                 child: Wrap(
-                  spacing: 8,
+                  spacing: 6,
                   runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     for (final key in storeChoices)
                       Builder(
                         builder: (context) {
                           final selected = _selectedStore == key;
-                          final label = key == null
-                              ? context.l.recAll
-                              : Supermarket.labelFor(key);
-                          return ChoiceChip(
-                            label: Text(label),
-                            selected: selected,
-                            visualDensity: VisualDensity.compact,
-                            onSelected: (_) {
-                              if (_selectedStore == key) return;
-                              setState(() => _selectedStore = key);
-                              _search();
-                            },
+                          void pick() {
+                            if (_selectedStore == key) return;
+                            setState(() => _selectedStore = key);
+                            _search();
+                          }
+
+                          final market = key == null
+                              ? null
+                              : Supermarket.byKey(key);
+                          if (market == null) {
+                            return ChoiceChip(
+                              label: Text(
+                                key == null
+                                    ? context.l.recAll
+                                    : Supermarket.labelFor(key),
+                              ),
+                              selected: selected,
+                              visualDensity: VisualDensity.compact,
+                              onSelected: (_) => pick(),
+                            );
+                          }
+                          // Logo del súper en vez del nombre.
+                          return Tooltip(
+                            message: market.label,
+                            child: Semantics(
+                              button: true,
+                              selected: selected,
+                              label: market.label,
+                              child: InkWell(
+                                onTap: pick,
+                                borderRadius: BorderRadius.circular(14),
+                                child: AnimatedContainer(
+                                  duration: AppMotion.fast,
+                                  padding: const EdgeInsets.all(3),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                      color: selected
+                                          ? AppColors.ink
+                                          : Colors.transparent,
+                                      width: 2,
+                                    ),
+                                  ),
+                                  child: ExcludeSemantics(
+                                    child: SupermarketBadge(
+                                      supermarket: market,
+                                      size: 38,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
                           );
                         },
                       ),

@@ -3072,6 +3072,7 @@
     }
   },
   "shopComparePartial": "Con pocos productos",
+  "shopComparePartialWhy": "Su web casi no publica precios. Escanea un ticket de allí y saldrán los tuyos.",
   "shopCompareFromTickets": "Precio de tickets",
   "shopCompareSetMain": "Comprar aquí",
   "shopCompareIsMain": "Tu súper",

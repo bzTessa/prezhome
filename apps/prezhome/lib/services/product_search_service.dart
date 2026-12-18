@@ -380,7 +380,20 @@ String _plainName(String s) {
   return b.toString();
 }
 
+/// Pieza o formato al principio del nombre que no es el producto.
+const _leadingPiece = {'hoja', 'hojas', 'rama', 'ramas', 'manojo'};
+
 const _transformed = {
+  // "Limón exprimido" es zumo, no limones.
+  'exprimido',
+  'exprimida',
+  // "Pimientos asados", "Cebolla troceada" (congelada), "Patatas corte
+  // fino" (fritas): no es la pieza fresca.
+  'asados',
+  'asadas',
+  'troceada',
+  'troceadas',
+  'corte',
   // Otra verdura que se llama parecido: "Cebolla Echalotte" es chalota.
   'echalote',
   'echalotte',
@@ -456,6 +469,13 @@ const _transformed = {
   'deshidratado',
   'liofilizado',
   'congelado',
+  'congelada',
+  'congelados',
+  'congeladas',
+  'ultracongelado',
+  'ultracongelada',
+  'ultracongelados',
+  'ultracongeladas',
   'microondas',
   'kebab',
   'burger',
@@ -534,7 +554,13 @@ int? productMatchScore(String query, SupermarketProduct product) {
   final q = _words(query);
   if (q.isEmpty) return null;
   final brand = _words(product.brand ?? '').toSet();
-  final name = _words(product.name).where((w) => !brand.contains(w)).toList();
+  var name = _words(product.name).where((w) => !brand.contains(w)).toList();
+  // "Hoja de laurel", "Rama de canela": el producto es lo que va detrás.
+  if (name.length > 1 &&
+      _leadingPiece.contains(name.first) &&
+      !q.any((w) => _sameWord(w, name.first))) {
+    name = name.sublist(1);
+  }
   if (name.isEmpty || !q.any((w) => _sameWord(w, name.first))) return null;
   for (final w in q) {
     if (!name.any((n) => _sameWord(w, n))) return null;

@@ -4953,6 +4953,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shopComparePartial => 'Wenige Produkte';
 
   @override
+  String get shopComparePartialWhy =>
+      'Ihre Website zeigt kaum Preise. Scanne einen Kassenbon von dort, dann siehst du deine.';
+
+  @override
   String get shopCompareFromTickets => 'Preis vom Kassenbon';
 
   @override

@@ -19,6 +19,8 @@ import 'models/inventory_item.dart';
 import 'models/meal_plan_entry.dart';
 import 'models/nutrition_profile.dart';
 import 'models/ready_meal.dart';
+import 'services/home_supermarkets.dart';
+import 'services/product_photo_resolver.dart';
 import 'models/recipe.dart';
 import 'month_calendar_screen.dart';
 import 'services/calendar_sync.dart';
@@ -224,6 +226,42 @@ class MealPlanScreenState extends State<MealPlanScreen> {
   /// Recarga el plan (p. ej. tras añadir algo desde el "+" global).
   void refresh() => _reload();
 
+  /// Preparados ya buscados en esta sesión (con o sin foto encontrada).
+  static final Set<String> _readyPhotoTried = {};
+
+  /// «Canelones» comprados hechos sin foto: se busca la del súper (como en
+  /// la lista de la compra) y se guarda, en vez de enseñar un dibujo.
+  Future<void> _fillReadyPhotos(String homeId, List<ReadyMeal> meals) async {
+    final missing = [
+      for (final m in meals)
+        if ((m.imageUrl ?? '').isEmpty && _readyPhotoTried.add(m.id)) m,
+    ];
+    if (missing.isEmpty) return;
+    final resolver = ProductPhotoResolver(_client);
+    final store = HomeSupermarkets.lastKeys.isEmpty
+        ? null
+        : HomeSupermarkets.lastKeys.first;
+    var found = false;
+    for (final m in missing) {
+      try {
+        final url = await resolver.photoFor(
+          homeId: homeId,
+          name: m.name,
+          supermarketKey: store,
+        );
+        if (url == null || url.isEmpty) continue;
+        await _client
+            .from('ready_meals')
+            .update({'image_url': url})
+            .eq('id', m.id);
+        found = true;
+      } catch (_) {
+        // Sin red: se vuelve a intentar al abrir la app otra vez.
+      }
+    }
+    if (found && mounted) _reload();
+  }
+
   void _reload() {
     final f = _load();
     setState(() {
@@ -333,6 +371,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
           .order('created_at', ascending: false),
     );
     final readyMeals = [for (final m in readyRes as List) ReadyMeal.fromMap(m)];
+    unawaited(_fillReadyPhotos(homeId, readyMeals));
 
     // Plan de esta semana, con las comidas que se repiten ya puestas.
     final start = _weekStart;

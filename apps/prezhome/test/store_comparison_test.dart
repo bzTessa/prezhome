@@ -971,4 +971,81 @@ void main() {
       expect(find.text('Pingo Doce'), findsOneWidget);
     },
   );
+  group('revisión en el móvil', () {
+    BasketLine? pick(BasketItem it, List<SupermarketProduct> c) {
+      final r = compareBaskets(
+        [it],
+        {
+          'mercadona': {0: c},
+        },
+      );
+      return [...r.ranked, ...r.partial].first.lines[0];
+    }
+
+    test('«Limón» no es limón exprimido', () {
+      final line = pick(
+        (name: 'Limón', quantity: 3, unit: 'ud'),
+        [
+          p('mercadona', 'Limón exprimido Hacendado', 1.4, size: '0.28 l'),
+          p('mercadona', 'Limones', 1.9, size: '1 kg'),
+        ],
+      );
+      expect(line?.product.name, 'Limones');
+    });
+
+    test('«Laurel» encuentra la hoja de laurel', () {
+      final line = pick(
+        (name: 'Laurel', quantity: 1, unit: 'ud'),
+        [p('mercadona', 'Hoja de laurel Hacendado', 0.85, size: '0.012 kg')],
+      );
+      expect(line?.product.name, 'Hoja de laurel Hacendado');
+    });
+
+    test('11 patatas son una bolsa grande, no 11 bolsas de 1 kg', () {
+      final line = pick(
+        (name: 'Patata', quantity: 11, unit: 'ud'),
+        [
+          p('mercadona', 'Patatas guarnición', 2.55, size: '1 kg'),
+          p('mercadona', 'Patatas', 4.2, size: '3 kg'),
+        ],
+      );
+      expect(line?.product.name, 'Patatas');
+      expect(line?.packs, 1);
+    });
+    test('la bolsa que da para todo y cuesta menos gana', () {
+      final line = pick(
+        (name: 'Espinacas', quantity: 150, unit: 'g'),
+        [
+          p('mercadona', 'Espinacas baby lavadas', 1.15, size: '0.1 kg'),
+          p('mercadona', 'Espinacas cortadas y lavadas', 1.3, size: '0.3 kg'),
+        ],
+      );
+      expect(line?.product.name, 'Espinacas cortadas y lavadas');
+    });
+    test('pieza fresca, no asada, troceada ni cortada para freír', () {
+      final c = [
+        p(
+          'eci',
+          'Pimientos rojos enteros asados tarrina',
+          4.99,
+          size: '0.29 kg',
+        ),
+        p('eci', 'Cebolla troceada bolsa 300 g', 0.65, size: '0.3 kg'),
+        p('eci', 'Patatas corte fino bolsa 1 kg', 1.92, size: '1 kg'),
+      ];
+      for (final n in ['Pimiento rojo', 'Cebolla', 'Patata']) {
+        final r = compareBaskets(
+          [(name: n, quantity: 1, unit: 'ud')],
+          {
+            'eci': {0: c},
+          },
+        );
+        expect(
+          [...r.ranked, ...r.partial].any((b) => b.lines.isNotEmpty),
+          isFalse,
+          reason: n,
+        );
+      }
+    });
+  });
 }
