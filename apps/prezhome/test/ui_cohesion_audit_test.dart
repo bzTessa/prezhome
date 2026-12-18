@@ -183,8 +183,8 @@ void main() {
     });
   });
 
-  group('Compra: acceso directo a ticket y comparar sin truncar', () {
-    testWidgets('muestra el botón Ticket incluso con done == 0', (
+  group('Compra: una fila y el resto en «⋯»', () {
+    testWidgets('Ticket y Comparar están en el menú incluso con done == 0', (
       tester,
     ) async {
       var scanned = 0;
@@ -204,9 +204,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.text('Estoy en la tienda'), findsNothing);
+      expect(find.text('Ticket'), findsNothing);
+      await tester.tap(find.byTooltip('Más opciones'));
+      await tester.pumpAndSettle();
       expect(find.text('Ticket'), findsOneWidget);
       expect(find.text('Comparar'), findsOneWidget);
       await tester.tap(find.text('Ticket'));
+      await tester.pumpAndSettle();
       expect(scanned, 1);
     });
   });

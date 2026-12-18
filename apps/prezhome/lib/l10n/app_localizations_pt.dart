@@ -10607,4 +10607,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get warmNothingSoon => 'tudo dentro do prazo';
+
+  @override
+  String get casaAlsoForHome => 'Também para a tua casa';
+
+  @override
+  String get casaTurnOn => 'Ativar';
+
+  @override
+  String get casaManage => 'Adicionar ou remover secções';
 }

@@ -2561,5 +2561,8 @@
   "modGuestsSub": "Menu, compras e tarefas de cada refeição",
   "modBillsCount": "{count, plural, =1{1 conta ou contrato} other{{count} contas e contratos}}",
   "modBillsSub": "O que pagas e quando renova",
-  "warmNothingSoon": "tudo dentro do prazo"
+  "warmNothingSoon": "tudo dentro do prazo",
+  "casaAlsoForHome": "Também para a tua casa",
+  "casaTurnOn": "Ativar",
+  "casaManage": "Adicionar ou remover secções"
 }

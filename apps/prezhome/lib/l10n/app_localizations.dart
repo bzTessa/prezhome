@@ -15488,6 +15488,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'todo en fecha'**
   String get warmNothingSoon;
+
+  /// No description provided for @casaAlsoForHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Para tu casa también'**
+  String get casaAlsoForHome;
+
+  /// No description provided for @casaTurnOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Activar'**
+  String get casaTurnOn;
+
+  /// No description provided for @casaManage.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir o quitar apartados'**
+  String get casaManage;
 }
 
 class _AppLocalizationsDelegate

@@ -10612,4 +10612,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get warmNothingSoon => 'tutto in regola';
+
+  @override
+  String get casaAlsoForHome => 'Anche per la tua casa';
+
+  @override
+  String get casaTurnOn => 'Attiva';
+
+  @override
+  String get casaManage => 'Aggiungi o togli sezioni';
 }

@@ -10543,4 +10543,13 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get warmNothingSoon => 'sve u roku';
+
+  @override
+  String get casaAlsoForHome => 'Još za tvoj dom';
+
+  @override
+  String get casaTurnOn => 'Uključi';
+
+  @override
+  String get casaManage => 'Dodaj ili ukloni odjeljke';
 }

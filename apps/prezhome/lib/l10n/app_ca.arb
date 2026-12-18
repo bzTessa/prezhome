@@ -2561,5 +2561,8 @@
   "modGuestsSub": "Menú, compra i tasques de cada àpat",
   "modBillsCount": "{count, plural, =1{1 factura o contracte} other{{count} factures i contractes}}",
   "modBillsSub": "El que pagues i quan es renova",
-  "warmNothingSoon": "tot en data"
+  "warmNothingSoon": "tot en data",
+  "casaAlsoForHome": "Per a casa teva també",
+  "casaTurnOn": "Activa",
+  "casaManage": "Afegeix o treu apartats"
 }

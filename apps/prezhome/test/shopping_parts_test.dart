@@ -204,7 +204,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byTooltip('List options'), findsOneWidget);
+    expect(find.byTooltip('More options'), findsOneWidget);
+    await tester.tap(find.byTooltip('More options'));
+    await tester.pumpAndSettle();
+    expect(find.text('List options'), findsOneWidget);
   });
 
   testWidgets('sin foto, las tarjetas son solo texto y más bajas', (

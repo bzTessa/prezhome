@@ -10617,4 +10617,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get warmNothingSoon => 'alles frisch';
+
+  @override
+  String get casaAlsoForHome => 'Auch für dein Zuhause';
+
+  @override
+  String get casaTurnOn => 'Aktivieren';
+
+  @override
+  String get casaManage => 'Bereiche hinzufügen oder entfernen';
 }
