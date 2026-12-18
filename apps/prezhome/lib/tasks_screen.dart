@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'main_shell.dart';
 import 'models/dashboard_prefs.dart';
 import 'models/home_extras.dart';
 import 'models/task.dart';
@@ -21,6 +22,7 @@ import 'services/home_people.dart';
 import 'services/person_avatars.dart';
 import 'services/rows_cache.dart';
 import 'theme/app_motion.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
 import 'widgets/animations/animated_counter.dart';
 import 'widgets/animations/celebrate.dart';
@@ -1042,10 +1044,101 @@ class TasksScreenState extends State<TasksScreen> {
           AppSpacing.lg,
           120,
         ),
-        children: [CasaSection(homeId: homeId, showDue: false)],
+        children: [
+          _turnOnTasks(),
+          const SizedBox(height: AppSpacing.md),
+          CasaSection(homeId: homeId, showDue: false),
+        ],
       );
     },
   );
+
+  /// Sin «Tareas del hogar» elegido al empezar, Casa no tenía cómo
+  /// encenderlo: había que dar con ello en Ajustes.
+  Widget _turnOnTasks() {
+    final c = SectionColors.of(AppSection.casa);
+    return Material(
+      color: AppColors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppRadius.lgRadius,
+        side: BorderSide(color: AppColors.cardEdge),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: c.tint,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(Icons.cleaning_services_rounded, color: c.color),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l.goalLabel('tareas'),
+                    style: AppTextStyles.bodyStrong,
+                  ),
+                  Text(
+                    context.l.goalHint('tareas'),
+                    style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            FilledButton(
+              onPressed: _enableTasks,
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(0, 40),
+                shape: const StadiumBorder(),
+              ),
+              child: Text(context.l.casaTurnOn),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _enableTasks() async {
+    final user = _client.auth.currentUser;
+    if (user == null) return;
+    try {
+      final row = await _client
+          .from('profiles')
+          .select('dashboard_prefs')
+          .eq('id', user.id)
+          .maybeSingle();
+      final raw = row?['dashboard_prefs'];
+      final prefs = raw is Map
+          ? DashboardPrefs.fromJson(Map<String, dynamic>.from(raw))
+          : DashboardPrefs.defaults();
+      await _client
+          .from('profiles')
+          .update({
+            'dashboard_prefs': prefs
+                .copyWith(
+                  enabledModules: {...prefs.enabledModules, HomeModule.tasks},
+                )
+                .toJson(),
+          })
+          .eq('id', user.id);
+      MainShell.reloadModules();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(friendlyError(e, context.l.couldNotUpdate))),
+        );
+      }
+    }
+  }
 
   Widget _body() {
     return FutureBuilder<_TasksData>(
@@ -1174,10 +1267,18 @@ class TasksScreenState extends State<TasksScreen> {
             ),
             (_) => const SizedBox(height: AppSpacing.lg),
           ],
-          (_) => SegmentedPill(
-            labels: [for (final v in views) context.l.tskView(v.name)],
-            selected: views.indexOf(view),
-            onChanged: (i) => setState(() => _view = views[i]),
+          // Filtro pequeño, como en Recetas: una segunda barra de pestañas
+          // debajo de «Por hacer | Tu casa» parecía otro nivel de menú.
+          (_) => Wrap(
+            spacing: 8,
+            children: [
+              for (final v in views)
+                ChoiceChip(
+                  label: Text(context.l.tskView(v.name)),
+                  selected: v == view,
+                  onSelected: (_) => setState(() => _view = v),
+                ),
+            ],
           ),
         ];
 
@@ -2122,7 +2223,7 @@ class _TaskTile extends StatelessWidget {
           ? null
           : SwipeSide(
               icon: Icons.back_hand_rounded,
-              color: AppColors.terracotta,
+              color: SectionColors.of(AppSection.casa).color,
               label: context.l.tskClaim(task.title),
               onTrigger: onClaim!,
             ),
@@ -2162,7 +2263,9 @@ class _TaskTile extends StatelessWidget {
                         border: Border.all(
                           color: completing
                               ? AppColors.done
-                              : AppColors.terracotta.withValues(alpha: 0.55),
+                              : SectionColors.of(
+                                  AppSection.casa,
+                                ).color.withValues(alpha: 0.55),
                           width: 1.8,
                         ),
                       ),
