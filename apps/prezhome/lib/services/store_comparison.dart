@@ -729,6 +729,12 @@ int packsNeeded(BasketItem item, SupermarketProduct product) {
   if (piece != null && packGrams != null) {
     return _ceil(qty * piece / packGrams);
   }
+  // Filetes y lomos (pescado, carne): unos 150 g cada uno. "3 filetes de
+  // merluza" con una bandeja de 1 kg es una bandeja, no tres (salían 47 €).
+  if (_portionUnits.contains((item.unit ?? '').trim().toLowerCase()) &&
+      packGrams != null) {
+    return _ceil(qty * _portionGrams / packGrams);
+  }
   // "2 latas de atún" con un pack de 6 latas (480 g): basta un pack, no dos.
   final canGrams = cannedGrams(item.name);
   if (canGrams != null &&
@@ -741,6 +747,18 @@ int packsNeeded(BasketItem item, SupermarketProduct product) {
 }
 
 const _canUnits = {'lata', 'latas', 'bote', 'botes'};
+
+const _portionUnits = {
+  'filete',
+  'filetes',
+  'lomo',
+  'lomos',
+  'rodaja',
+  'rodajas',
+  'pechuga',
+  'pechugas',
+};
+const double _portionGrams = 150;
 
 /// Gramos de una lata o bote normal de [name] (atún 80 g, tomate 400 g), o
 /// null si no se sabe. Sirve para contar latas dentro de un pack.
