@@ -10663,4 +10663,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String planFillDays(int count) {
     return 'Diese $count Tage füllen';
   }
+
+  @override
+  String tskSplitFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Aufgaben ohne Zuständige',
+      one: '1 Aufgabe ohne Zuständige',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tskSplitDo => 'Aufteilen';
+
+  @override
+  String tskSplitDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Aufgaben gleichmäßig aufgeteilt',
+      one: '1 Aufgabe aufgeteilt',
+    );
+    return '$_temp0';
+  }
 }

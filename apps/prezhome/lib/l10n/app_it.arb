@@ -2574,5 +2574,8 @@
   "planPastEmpty": "Passato senza annotare: {meals}",
   "planPastEmptyAdd": "Annota",
   "planFillThisDay": "Riempi questo giorno",
-  "planFillDays": "Riempi questi {count} giorni"
+  "planFillDays": "Riempi questi {count} giorni",
+  "tskSplitFree": "{count, plural, =1{1 compito senza nessuno} other{{count} compiti senza nessuno}}",
+  "tskSplitDo": "Dividi",
+  "tskSplitDone": "{count, plural, =1{1 compito diviso} other{{count} compiti divisi in parti uguali}}"
 }

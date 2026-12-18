@@ -44,6 +44,7 @@ import 'widgets/tasks/rooms.dart';
 import 'utils/task_rotation.dart';
 import 'widgets/cat_glow.dart';
 import 'utils/task_share.dart';
+import 'utils/task_split.dart';
 import 'l10n/l10n.dart';
 import 'widgets/hide_fab_on_scroll.dart';
 
@@ -1053,6 +1054,104 @@ class TasksScreenState extends State<TasksScreen> {
     },
   );
 
+  /// Tareas sin dueño: la app las reparte para que la semana quede pareja.
+  Widget _splitCard(_TasksData data) {
+    final free = data.listTasks
+        .where((t) => !t.isDone && t.assignedTo == null)
+        .length;
+    return Material(
+      color: AppColors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppRadius.lgRadius,
+        side: BorderSide(color: AppColors.cardEdge),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.md,
+          AppSpacing.sm,
+          AppSpacing.sm,
+          AppSpacing.sm,
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.diversity_3_rounded,
+              color: SectionColors.of(AppSection.casa).color,
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Text(
+                context.l.tskSplitFree(free),
+                style: AppTextStyles.bodyStrong,
+              ),
+            ),
+            FilledButton(
+              onPressed: _splitting ? null : () => _autoSplit(data),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(0, 40),
+                shape: const StadiumBorder(),
+              ),
+              child: Text(context.l.tskSplitDo),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  bool _splitting = false;
+
+  Future<void> _autoSplit(_TasksData data) async {
+    final homeId = data.homeId;
+    if (homeId == null) return;
+    setState(() => _splitting = true);
+    try {
+      // Peques no: solo quien tiene cuenta, adultos y adolescentes.
+      final today = DateTime.now();
+      final kids = {
+        for (final p in await HomePeople(_client).loadPeople(homeId))
+          if (p.isKidOn(today)) p.id,
+      };
+      final people = [
+        for (final id in data.members.keys)
+          if (!kids.contains(id)) id,
+      ];
+      final plan = splitTasks(data.listTasks, people);
+      if (plan.isEmpty) return;
+      for (final e in plan.entries) {
+        await _client
+            .from('tasks')
+            .update({'assigned_to': e.value})
+            .eq('id', e.key);
+      }
+      _reload();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(context.l.tskSplitDone(plan.length)),
+          action: SnackBarAction(
+            label: context.l.undo,
+            onPressed: () async {
+              await _client
+                  .from('tasks')
+                  .update({'assigned_to': null})
+                  .inFilter('id', plan.keys.toList());
+              _reload();
+            },
+          ),
+        ),
+      );
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(friendlyError(e, context.l.couldNotUpdate))),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _splitting = false);
+    }
+  }
+
   /// Sin «Tareas del hogar» elegido al empezar, Casa no tenía cómo
   /// encenderlo: había que dar con ello en Ajustes.
   Widget _turnOnTasks() {
@@ -1266,6 +1365,14 @@ class TasksScreenState extends State<TasksScreen> {
               overdue: overdue,
             ),
             (_) => const SizedBox(height: AppSpacing.lg),
+          ],
+          if (data.members.length > 1 &&
+              data.listTasks
+                      .where((t) => !t.isDone && t.assignedTo == null)
+                      .length >
+                  1) ...[
+            (_) => _splitCard(data),
+            (_) => const SizedBox(height: AppSpacing.md),
           ],
           // Filtro pequeño, como en Recetas: una segunda barra de pestañas
           // debajo de «Por hacer | Tu casa» parecía otro nivel de menú.

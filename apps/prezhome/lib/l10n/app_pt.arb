@@ -2574,5 +2574,8 @@
   "planPastEmpty": "Já passou sem registo: {meals}",
   "planPastEmptyAdd": "Registar",
   "planFillThisDay": "Preencher este dia",
-  "planFillDays": "Preencher estes {count} dias"
+  "planFillDays": "Preencher estes {count} dias",
+  "tskSplitFree": "{count, plural, =1{1 tarefa sem ninguém} other{{count} tarefas sem ninguém}}",
+  "tskSplitDo": "Repartir",
+  "tskSplitDone": "{count, plural, =1{1 tarefa repartida} other{{count} tarefas repartidas por igual}}"
 }

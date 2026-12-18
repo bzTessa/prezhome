@@ -2574,5 +2574,8 @@
   "planPastEmpty": "Vorbei, nichts eingetragen: {meals}",
   "planPastEmptyAdd": "Eintragen",
   "planFillThisDay": "Diesen Tag füllen",
-  "planFillDays": "Diese {count} Tage füllen"
+  "planFillDays": "Diese {count} Tage füllen",
+  "tskSplitFree": "{count, plural, =1{1 Aufgabe ohne Zuständige} other{{count} Aufgaben ohne Zuständige}}",
+  "tskSplitDo": "Aufteilen",
+  "tskSplitDone": "{count, plural, =1{1 Aufgabe aufgeteilt} other{{count} Aufgaben gleichmäßig aufgeteilt}}"
 }

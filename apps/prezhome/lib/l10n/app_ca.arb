@@ -2574,5 +2574,8 @@
   "planPastEmpty": "Ja ha passat sense apuntar: {meals}",
   "planPastEmptyAdd": "Apuntar",
   "planFillThisDay": "Omple aquest dia",
-  "planFillDays": "Omple aquests {count} dies"
+  "planFillDays": "Omple aquests {count} dies",
+  "tskSplitFree": "{count, plural, =1{1 tasca sense ningú} other{{count} tasques sense ningú}}",
+  "tskSplitDo": "Repartir",
+  "tskSplitDone": "{count, plural, =1{1 tasca repartida} other{{count} tasques repartides a parts iguals}}"
 }
