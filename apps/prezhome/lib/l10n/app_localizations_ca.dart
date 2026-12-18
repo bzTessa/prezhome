@@ -4953,6 +4953,10 @@ class AppLocalizationsCa extends AppLocalizations {
   String get shopComparePartial => 'Amb pocs productes';
 
   @override
+  String get shopComparePartialWhy =>
+      'La seva web gairebé no publica preus. Escaneja un tiquet d\'allà i hi sortiran els teus.';
+
+  @override
   String get shopCompareFromTickets => 'Preu de tiquets';
 
   @override

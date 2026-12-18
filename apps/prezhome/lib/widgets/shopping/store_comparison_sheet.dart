@@ -555,6 +555,8 @@ class _StoreComparisonSheetState extends State<StoreComparisonSheet> {
       if (c.partial.isNotEmpty) ...[
         const SizedBox(height: AppSpacing.md),
         Text(l.shopComparePartial, style: AppTextStyles.titleSmall),
+        const SizedBox(height: 2),
+        Text(l.shopComparePartialWhy, style: AppTextStyles.bodyMuted),
         const SizedBox(height: AppSpacing.sm),
         for (final b in c.partial) card(b, partial: true),
       ],
@@ -1182,7 +1184,7 @@ class _StoreCard extends StatelessWidget {
     final sub = [
       l.shopCompareFound(basket.found, comparison.itemCount),
       if (missing.length == 1)
-        l.shopCompareMissingOne(itemNames[missing.first].toLowerCase())
+        l.shopCompareMissingOne(itemNames[missing.first])
       else if (missing.length > 1)
         l.shopCompareMissingMany(missing.length),
       if (distanceMeters != null) formatDistance(distanceMeters!),
@@ -1411,6 +1413,12 @@ class _LineRow extends StatelessWidget {
     final perPack = line.packs > 1 && p.price != null
         ? '${line.packs} × ${money(p.price!)}'
         : null;
+    // €/kg, €/L o €/ud para comparar tamaños distintos de un vistazo.
+    final up = line.unitPrice;
+    final unit = line.unitLabel;
+    final perUnit = !ticket && up != null && up > 0 && unit != null
+        ? '${money(up)}/$unit'
+        : null;
 
     final priceStyle = AppTextStyles.numeric(
       AppTextStyles.bodyStrong,
@@ -1469,6 +1477,11 @@ class _LineRow extends StatelessWidget {
               if (perPack != null)
                 Text(
                   perPack,
+                  style: AppTextStyles.labelMuted.copyWith(fontSize: 12),
+                ),
+              if (perUnit != null)
+                Text(
+                  perUnit,
                   style: AppTextStyles.labelMuted.copyWith(fontSize: 12),
                 ),
               if (badge != null) ...[const SizedBox(height: 2), badge],

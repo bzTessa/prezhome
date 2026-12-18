@@ -723,10 +723,11 @@ int packsNeeded(BasketItem item, SupermarketProduct product) {
       _countInSize(product.quantity) ??
       (product.quantity == null ? _countInSize(product.name) : null);
   if (count != null) return _ceil(qty / count);
-  final pieceGrams = looseProduceGrams(item.name);
+  // Patatas, ajos, lechuga… también: "11 patatas" no son 11 bolsas de 1 kg.
+  final piece = pieceGrams(item.name);
   final packGrams = packSizeIn(pack, 'g');
-  if (pieceGrams != null && packGrams != null) {
-    return _ceil(qty * pieceGrams / packGrams);
+  if (piece != null && packGrams != null) {
+    return _ceil(qty * piece / packGrams);
   }
   // "2 latas de atún" con un pack de 6 latas (480 g): basta un pack, no dos.
   final canGrams = cannedGrams(item.name);
@@ -846,6 +847,16 @@ int _sizeBand(
   final explicit = _itemBaseMeasure(item);
   if (explicit != null) return explicit;
   if (dominantUnit == null) return null;
+  // "11 patatas" a peso: unos 2,2 kg, no la bolsa de 1 kg más común.
+  final qty = item.quantity;
+  final piece = pieceGrams(item.name);
+  if (dominantUnit == 'g' &&
+      qty != null &&
+      qty > 0 &&
+      piece != null &&
+      !isMeasureUnit(item.unit)) {
+    return (qty: qty * piece, unit: 'g');
+  }
 
   final measures = <double>[];
   for (final p in allValid) {
@@ -938,6 +949,8 @@ BasketLine? pickBasketLine(
     int matchBucket,
     int eanBonus,
     double compareCost,
+    double checkout,
+    bool covers,
   })?
   best;
 
@@ -999,6 +1012,12 @@ BasketLine? pickBasketLine(
       matchBucket: score <= minMatchScore ? 0 : 1,
       eanBonus: (p.ean != null && preferredEans.contains(p.ean)) ? 0 : 1,
       compareCost: comparable,
+      checkout: checkout,
+      covers:
+          effectiveTarget == null ||
+          (effMeasure != null &&
+              effMeasure.unit == effectiveTarget.unit &&
+              effMeasure.qty * packs >= effectiveTarget.qty * 0.98),
     );
 
     if (best == null || _compareCandidate(cand, best) < 0) {
@@ -1016,6 +1035,8 @@ int _compareCandidate(
     int matchBucket,
     int eanBonus,
     double compareCost,
+    double checkout,
+    bool covers,
   })
   a,
   ({
@@ -1025,10 +1046,18 @@ int _compareCandidate(
     int matchBucket,
     int eanBonus,
     double compareCost,
+    double checkout,
+    bool covers,
   })
   b,
 ) {
   if (a.specialty != b.specialty) return a.specialty.compareTo(b.specialty);
+  // Un envase que da para lo que hace falta y sale más barato en caja gana
+  // aunque su tamaño se parezca menos: «Espinacas 300 g» a 1,30 € antes que
+  // dos bolsas de 100 g a 2,30 €.
+  if (a.covers && b.covers && (a.checkout - b.checkout).abs() > 0.01) {
+    if (a.band != b.band) return a.checkout.compareTo(b.checkout);
+  }
   if (a.band != b.band) return a.band.compareTo(b.band);
   // Si el coste comparable es prácticamente igual (<= 2%), preferimos mejor
   // coincidencia de texto o EAN compartido antes que ahorro mínimo.
@@ -1363,6 +1392,28 @@ Map<String, double> storeLineCosts(
   };
 }
 
+/// Foto del producto que [store] pondría en cada línea de [items], para que
+/// al cambiar el súper de la lista cambien también las fotos.
+Map<String, String> storeLinePhotos(
+  String store,
+  List<BasketItem> items,
+  BasketComparison res,
+) {
+  final key = homeKeyForCatalog(store);
+  StoreBasket? basket;
+  for (final b in [...res.ranked, ...res.partial]) {
+    if (homeKeyForCatalog(b.store) == key) basket = b;
+  }
+  if (basket == null) return const {};
+  return {
+    for (final e in basket.lines.entries)
+      if (e.key >= 0 &&
+          e.key < items.length &&
+          (e.value.product.imageUrl ?? '').isNotEmpty)
+        storeCostKey(store, items[e.key]): e.value.product.imageUrl!,
+  };
+}
+
 class StoreComparisonService {
   StoreComparisonService(this._client);
   final SupabaseClient _client;
@@ -1421,9 +1472,23 @@ class StoreComparisonService {
     // hacía si NINGÚN súper tenía el producto, así que "espinacas frescas"
     // se quedaba sin buscar como "espinacas" en bonÀrea porque Mercadona sí
     // las tenía.
+    // Solo cuenta como encontrado lo que ES el producto: «espinaca fresca»
+    // traía «Pasta fresca ravioli… espinacas» y por eso no se buscaba
+    // «espinacas» y salía «Sin datos».
+    bool isHit(Map<String, dynamic> r) {
+      final i = (r['query_idx'] as num).toInt() - 1;
+      if (i < 0 || i >= cleanQueries.length) return false;
+      final name = r['name'] as String?;
+      if (name == null) return false;
+      return isProductFor(
+        cleanQueries[i],
+        SupermarketProduct(code: '', name: name, brand: r['brand'] as String?),
+      );
+    }
+
     final hits = {
       for (final r in rawRows)
-        '${r['store']}|${(r['query_idx'] as num).toInt() - 1}',
+        if (isHit(r)) '${r['store']}|${(r['query_idx'] as num).toInt() - 1}',
     };
     final missingRelaxed = <(int index, String query)>[];
     for (var i = 0; i < cleanQueries.length; i++) {

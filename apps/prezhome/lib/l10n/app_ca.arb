@@ -1245,6 +1245,7 @@
   "shopCompareFound": "{found} de {total} productes",
   "shopCompareCommon": "Comparat amb els {count} productes que hi ha a tots",
   "shopComparePartial": "Amb pocs productes",
+  "shopComparePartialWhy": "La seva web gairebé no publica preus. Escaneja un tiquet d'allà i hi sortiran els teus.",
   "shopCompareFromTickets": "Preu de tiquets",
   "shopCompareSetMain": "Compra aquí",
   "shopCompareIsMain": "El teu súper",

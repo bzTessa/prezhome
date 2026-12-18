@@ -417,6 +417,10 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   /// formato: €/kg, €/L o €/ud). Clave: [storeCostKey].
   Map<String, double> _storeCosts = {};
 
+  /// Foto del producto en el súper de la lista (misma clave): al cambiar de
+  /// súper cambian las fotos, salvo las que hizo la persona.
+  Map<String, String> _storePhotos = {};
+
   /// Líneas ya preguntadas al catálogo (con o sin precio): marcar o desmarcar
   /// no vuelve a pedir nada; solo lo nuevo o lo que cambia de cantidad.
   final Set<String> _storeCostsAsked = {};
@@ -433,6 +437,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     }
     if (byStore.isEmpty) return;
     final out = <String, double>{};
+    final photos = <String, String>{};
     final service = StoreComparisonService(_client);
     for (final e in byStore.entries) {
       final list = e.value.take(StoreComparisonService.maxItems).toList();
@@ -443,6 +448,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           allowedHomeStores: {e.key},
         );
         out.addAll(storeLineCosts(e.key, list, res));
+        photos.addAll(storeLinePhotos(e.key, list, res));
       } catch (_) {
         // Sin red: se puede volver a intentar en la próxima carga.
         for (final b in list) {
@@ -450,8 +456,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         }
       }
     }
-    if (!mounted || out.isEmpty) return;
-    setState(() => _storeCosts = {..._storeCosts, ...out});
+    if (!mounted || (out.isEmpty && photos.isEmpty)) return;
+    setState(() {
+      _storeCosts = {..._storeCosts, ...out};
+      _storePhotos = {..._storePhotos, ...photos};
+    });
   }
 
   /// Carga best-effort de los precios conocidos del hogar para estimar coste.
@@ -1246,9 +1255,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                         child: FoodImage(
                           name: item.name,
                           itemType: item.itemType,
-                          imageUrl: isStockPhoto(item.imageUrl)
-                              ? null
-                              : item.imageUrl,
+                          imageUrl: _photoUrlOf(item),
                           photoOnly: true,
                           illustrationFallback: true,
                           fit: BoxFit.contain,
@@ -2909,6 +2916,23 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     );
   }
 
+  /// Foto de la línea: la que hizo la persona; si no, la del producto en el
+  /// súper de la lista; si no, la guardada (sin fotos de banco).
+  String? _photoUrlOf(ShoppingListItem i) {
+    final own = i.imageUrl;
+    if (own != null && own.contains('/storage/v1/')) return own;
+    final store = _storeForList(i.listId);
+    final fromStore = store == null
+        ? null
+        : _storePhotos[storeCostKey(store, (
+            name: i.name,
+            quantity: i.quantity,
+            unit: i.unit,
+          ))];
+    if (fromStore != null) return fromStore;
+    return isStockPhoto(own) ? null : own;
+  }
+
   double? _storeCostOf(ShoppingListItem i) {
     final store = _storeForList(i.listId);
     if (store == null) return null;
@@ -3763,7 +3787,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     name: item.name,
     itemType: item.itemType,
     // Las fotos de banco salen al azar: hueco hasta que llegue la del súper.
-    imageUrl: isStockPhoto(item.imageUrl) ? null : item.imageUrl,
+    imageUrl: _photoUrlOf(item),
     // Prioridad a la foto real del catálogo; si no hay ninguna, la ilustración
     // cozy de categoría como último recurso (nunca un recuadro blanco).
     photoOnly: true,

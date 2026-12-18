@@ -1245,6 +1245,7 @@
   "shopCompareFound": "{found} od {total} proizvoda",
   "shopCompareCommon": "Upoređeno na {count} proizvoda koje imaju sve prodavnice",
   "shopComparePartial": "Malo proizvoda",
+  "shopComparePartialWhy": "Njihova stranica gotovo da ne objavljuje cijene. Skeniraj račun odande da vidiš svoje.",
   "shopCompareFromTickets": "Cijena s računa",
   "shopCompareSetMain": "Kupuj ovdje",
   "shopCompareIsMain": "Tvoja prodavnica",

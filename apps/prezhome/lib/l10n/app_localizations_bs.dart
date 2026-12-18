@@ -4887,6 +4887,10 @@ class AppLocalizationsBs extends AppLocalizations {
   String get shopComparePartial => 'Malo proizvoda';
 
   @override
+  String get shopComparePartialWhy =>
+      'Njihova stranica gotovo da ne objavljuje cijene. Skeniraj račun odande da vidiš svoje.';
+
+  @override
   String get shopCompareFromTickets => 'Cijena s računa';
 
   @override
