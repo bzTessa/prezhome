@@ -27,6 +27,7 @@ import '../models/kid_school.dart';
 import '../services/offline_provider.dart';
 import '../services/rows_cache.dart';
 import '../services/school_sandwiches.dart';
+import '../widgets/person_avatar.dart';
 import '../widgets/kids/kid_school_section.dart';
 import '../models/peques_guide.dart';
 import '../stats_screen.dart';
@@ -331,6 +332,8 @@ class HomeTabState extends State<HomeTab> {
 
   /// Inicial del nombre, para el botón de Mi hogar y Ajustes.
   String? _initial;
+  String _firstName = '';
+  String? _myAvatar;
 
   // Sin conexión, Hoy enseña la última copia (perfil, plan y tareas) en vez
   // de un día vacío.
@@ -359,10 +362,18 @@ class HomeTabState extends State<HomeTab> {
       final prefs = raw is Map
           ? DashboardPrefs.fromJson(Map<String, dynamic>.from(raw))
           : DashboardPrefs.defaults();
-      if (mounted && (nextInitial != _initial || prefs != _prefs)) {
+      final first = name.split(RegExp(r'\s+')).first;
+      final avatar = row?['avatar'] as String?;
+      if (mounted &&
+          (nextInitial != _initial ||
+              prefs != _prefs ||
+              first != _firstName ||
+              avatar != _myAvatar)) {
         setState(() {
           _initial = nextInitial;
           _prefs = prefs;
+          _firstName = first;
+          _myAvatar = avatar;
         });
       }
     } catch (e) {
@@ -1037,13 +1048,14 @@ class HomeTabState extends State<HomeTab> {
 
   String _greeting() {
     final h = DateTime.now().hour;
-    return context.l.homeGreeting(
+    final base = context.l.homeGreeting(
       h >= 6 && h < 14
           ? 'morning'
           : h >= 14 && h < 21
           ? 'afternoon'
           : 'night',
     );
+    return _firstName.isEmpty ? base : '$base, $_firstName';
   }
 
   /// "Jueves, 30 de octubre" en el idioma de la app.
@@ -1665,6 +1677,14 @@ class HomeTabState extends State<HomeTab> {
               tooltip: '${context.l.homeYourHome} · ${context.l.settingsTitle}',
               filled: true,
               onTap: _openMeMenu,
+              // El dibujo que eligió al empezar, como en Mi hogar y Casa.
+              child: _myAvatar != null && _myAvatar!.isNotEmpty
+                  ? PersonAvatar(
+                      name: _firstName,
+                      avatarKey: _myAvatar,
+                      size: 46,
+                    )
+                  : null,
             ),
           ],
         ),
@@ -1729,7 +1749,18 @@ class HomeTabState extends State<HomeTab> {
     required VoidCallback onTap,
     String? label,
     bool filled = false,
+    Widget? child,
   }) {
+    if (child != null) {
+      return Tooltip(
+        message: tooltip,
+        child: Semantics(
+          button: true,
+          label: tooltip,
+          child: GestureDetector(onTap: onTap, child: child),
+        ),
+      );
+    }
     return Tooltip(
       message: tooltip,
       child: Material(

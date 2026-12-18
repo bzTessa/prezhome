@@ -10,6 +10,7 @@ import '../models/supermarket.dart';
 import '../services/home_country.dart';
 import '../services/offline_provider.dart';
 import '../theme/app_motion.dart';
+import '../theme/app_section.dart';
 import '../theme/app_theme.dart';
 import '../utils/miau_mood_resolver.dart';
 import '../widgets/animations/press_scale.dart';
@@ -364,12 +365,14 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     HomeGoal.gastos => Icons.savings_rounded,
   };
 
+  /// El color de la pestaña donde vivirá cada cosa, para que al entrar en la
+  /// app se reconozca (Comida verde, Compra azul, Casa ciruela).
   static Color _goalColor(HomeGoal g) => switch (g) {
-    HomeGoal.comidas => AppColors.terracotta,
-    HomeGoal.compra => AppColors.sage,
-    HomeGoal.despensa => AppColors.peach,
-    HomeGoal.tareas => AppColors.frost,
-    HomeGoal.lote => AppColors.lilac,
+    HomeGoal.comidas => SectionColors.of(AppSection.comida).color,
+    HomeGoal.compra => SectionColors.of(AppSection.compra).color,
+    HomeGoal.despensa => SectionColors.of(AppSection.compra).color,
+    HomeGoal.tareas => SectionColors.of(AppSection.casa).color,
+    HomeGoal.lote => SectionColors.of(AppSection.comida).color,
     HomeGoal.gastos => AppColors.woodDark,
   };
 }
@@ -759,7 +762,7 @@ class _SupermarketPicker extends StatelessWidget {
                         ),
                       ),
                       trailing: c.code == active.code
-                          ? Icon(Icons.check_rounded, color: AppColors.sage)
+                          ? Icon(Icons.check_rounded, color: AppColors.ink)
                           : null,
                       onTap: () => Navigator.pop(sheetCtx, c.code),
                     ),
@@ -877,10 +880,10 @@ class _SuperChip extends StatelessWidget {
           ),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: selected ? AppColors.sage : AppColors.card,
+            color: selected ? AppColors.ink : AppColors.card,
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: selected ? AppColors.sage : AppColors.cardEdge,
+              color: selected ? AppColors.ink : AppColors.cardEdge,
             ),
           ),
           child: Row(
@@ -894,7 +897,7 @@ class _SuperChip extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
-                    color: selected ? AppColors.onTerracotta : AppColors.ink,
+                    color: selected ? AppColors.cream : AppColors.ink,
                   ),
                 ),
               ),
@@ -903,7 +906,7 @@ class _SuperChip extends StatelessWidget {
                 Icon(
                   order == 0 ? Icons.star_rounded : Icons.check_rounded,
                   size: 16,
-                  color: AppColors.onTerracotta,
+                  color: AppColors.cream,
                 ),
               ],
             ],
@@ -1188,11 +1191,9 @@ class _FoodLimitsPicker extends StatelessWidget {
         button: true,
         selected: on,
         child: Material(
-          color: on ? AppColors.terracotta : AppColors.card,
+          color: on ? AppColors.ink : AppColors.card,
           shape: StadiumBorder(
-            side: BorderSide(
-              color: on ? AppColors.terracotta : AppColors.cardEdge,
-            ),
+            side: BorderSide(color: on ? AppColors.ink : AppColors.cardEdge),
           ),
           child: InkWell(
             customBorder: const StadiumBorder(),
@@ -1203,11 +1204,7 @@ class _FoodLimitsPicker extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (on) ...[
-                    Icon(
-                      Icons.check_rounded,
-                      size: 18,
-                      color: AppColors.onTerracotta,
-                    ),
+                    Icon(Icons.check_rounded, size: 18, color: AppColors.cream),
                     const SizedBox(width: 6),
                   ],
                   Text(
@@ -1215,7 +1212,7 @@ class _FoodLimitsPicker extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: on ? AppColors.onTerracotta : AppColors.ink,
+                      color: on ? AppColors.cream : AppColors.ink,
                     ),
                   ),
                 ],

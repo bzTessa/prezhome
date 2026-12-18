@@ -10598,4 +10598,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get casaManage => 'Add or remove sections';
+
+  @override
+  String get loginCheckEmailTitle => 'Check your email';
+
+  @override
+  String loginCheckEmailBody(String email) {
+    return 'We\'ve sent a link to $email. Open it on this phone and you\'ll be signed in.';
+  }
+
+  @override
+  String get loginCheckEmailDone => 'I\'ve confirmed it';
+
+  @override
+  String get loginEmailResend => 'Send the email again';
+
+  @override
+  String get loginEmailResent => 'We\'ve sent it again.';
 }

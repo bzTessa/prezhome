@@ -258,7 +258,8 @@ class MainShellState extends State<MainShell> {
       // creada la cuenta y el hogar), se guardan en el perfil.
       final applied = await OnboardingApplier.applyIfPending(_client);
       if (applied) _homeKey.currentState?.refreshActiveView();
-      if (applied && OnboardingApplier.weekBuilt && mounted) {
+      if (OnboardingApplier.weekBuilt && mounted) {
+        OnboardingApplier.weekBuilt = false;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(context.l.shWeekReady),

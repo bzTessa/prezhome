@@ -70,7 +70,7 @@ class StepProgress extends StatelessWidget {
               ),
               height: 5,
               decoration: BoxDecoration(
-                color: i <= step ? AppColors.terracotta : AppColors.line,
+                color: i <= step ? AppColors.ink : AppColors.line,
                 borderRadius: BorderRadius.circular(999),
               ),
             ),
@@ -155,45 +155,57 @@ class QuestionScaffold extends StatelessWidget {
                 SizedBox(
                   height: illustration == null && catMood == null ? 32 : 12,
                 ),
-                if (illustration != null) ...[
-                  CatGlow(
-                    child: Image.asset(
-                      illustration!,
-                      height: 104,
-                      cacheHeight: 312,
-                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                // Todo baja junto: con la pregunta fija arriba, las opciones
+                // quedaban en una ventanita y no se veía que había más.
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (illustration != null) ...[
+                          CatGlow(
+                            child: Image.asset(
+                              illustration!,
+                              height: 104,
+                              cacheHeight: 312,
+                              errorBuilder: (_, _, _) =>
+                                  const SizedBox.shrink(),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                        ] else if (catMood != null) ...[
+                          Center(
+                            child: MiauCharacter(
+                              mood: catMood!,
+                              size: 104,
+                              interactive: true,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                        Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.display,
+                        ),
+                        if (subtitle != null) ...[
+                          const SizedBox(height: 10),
+                          Text(
+                            subtitle!,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 16,
+                              height: 1.4,
+                              color: AppColors.inkMuted,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 24),
+                        child,
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 12),
-                ] else if (catMood != null) ...[
-                  Center(
-                    child: MiauCharacter(
-                      mood: catMood!,
-                      size: 104,
-                      interactive: true,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.display,
                 ),
-                if (subtitle != null) ...[
-                  const SizedBox(height: 10),
-                  Text(
-                    subtitle!,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 16,
-                      height: 1.4,
-                      color: AppColors.inkMuted,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 24),
-                Expanded(child: SingleChildScrollView(child: child)),
                 const SizedBox(height: 12),
                 OnboardingButton(
                   label: continueLabel ?? context.l.continueLabel,
@@ -248,10 +260,12 @@ class OptionCard extends StatelessWidget {
             ),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: selected ? color.withValues(alpha: 0.14) : AppColors.card,
+              // Elegida: borde de tinta, como en el resto de la app. El color
+              // del icono solo dice de qué va cada opción.
+              color: AppColors.card,
               borderRadius: BorderRadius.circular(AppRadius.lg),
               border: Border.all(
-                color: selected ? color : AppColors.cardEdge,
+                color: selected ? AppColors.ink : AppColors.cardEdge,
                 width: selected ? 2 : 1,
               ),
               boxShadow: selected ? AppElevation.level0 : AppElevation.level1,
@@ -266,14 +280,10 @@ class OptionCard extends StatelessWidget {
                   width: 52,
                   height: 52,
                   decoration: BoxDecoration(
-                    color: selected ? color : color.withValues(alpha: 0.15),
+                    color: color.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: Icon(
-                    icon,
-                    color: selected ? AppColors.onTerracotta : color,
-                    size: 26,
-                  ),
+                  child: Icon(icon, color: color, size: 26),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -311,10 +321,10 @@ class OptionCard extends StatelessWidget {
                   width: 28,
                   height: 28,
                   decoration: BoxDecoration(
-                    color: selected ? color : Colors.transparent,
+                    color: selected ? AppColors.ink : Colors.transparent,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: selected ? color : AppColors.cardEdge,
+                      color: selected ? AppColors.ink : AppColors.cardEdge,
                       width: 2,
                     ),
                   ),
@@ -322,7 +332,7 @@ class OptionCard extends StatelessWidget {
                       ? Icon(
                           Icons.check_rounded,
                           size: 18,
-                          color: AppColors.onTerracotta,
+                          color: AppColors.cream,
                         )
                       : null,
                 ),

@@ -15512,6 +15512,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Añadir o quitar apartados'**
   String get casaManage;
+
+  /// No description provided for @loginCheckEmailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mira tu correo'**
+  String get loginCheckEmailTitle;
+
+  /// No description provided for @loginCheckEmailBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Te hemos enviado un enlace a {email}. Ábrelo desde este móvil y entrarás directamente.'**
+  String loginCheckEmailBody(String email);
+
+  /// No description provided for @loginCheckEmailDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo he confirmado'**
+  String get loginCheckEmailDone;
+
+  /// No description provided for @loginEmailResend.
+  ///
+  /// In es, this message translates to:
+  /// **'Reenviar el correo'**
+  String get loginEmailResend;
+
+  /// No description provided for @loginEmailResent.
+  ///
+  /// In es, this message translates to:
+  /// **'Te lo hemos vuelto a enviar.'**
+  String get loginEmailResent;
 }
 
 class _AppLocalizationsDelegate

@@ -10630,4 +10630,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get casaManage => 'Bereiche hinzufügen oder entfernen';
+
+  @override
+  String get loginCheckEmailTitle => 'Schau in dein E-Mail-Postfach';
+
+  @override
+  String loginCheckEmailBody(String email) {
+    return 'Wir haben dir einen Link an $email geschickt. Öffne ihn auf diesem Handy und du bist angemeldet.';
+  }
+
+  @override
+  String get loginCheckEmailDone => 'Ich habe bestätigt';
+
+  @override
+  String get loginEmailResend => 'E-Mail erneut senden';
+
+  @override
+  String get loginEmailResent => 'Wir haben sie erneut gesendet.';
 }

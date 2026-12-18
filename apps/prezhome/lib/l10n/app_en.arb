@@ -2693,5 +2693,10 @@
   "warmNothingSoon": "all in date",
   "casaAlsoForHome": "Also for your home",
   "casaTurnOn": "Turn on",
-  "casaManage": "Add or remove sections"
+  "casaManage": "Add or remove sections",
+  "loginCheckEmailTitle": "Check your email",
+  "loginCheckEmailBody": "We've sent a link to {email}. Open it on this phone and you'll be signed in.",
+  "loginCheckEmailDone": "I've confirmed it",
+  "loginEmailResend": "Send the email again",
+  "loginEmailResent": "We've sent it again."
 }

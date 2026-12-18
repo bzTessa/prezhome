@@ -6802,5 +6802,17 @@
   "warmNothingSoon": "todo en fecha",
   "casaAlsoForHome": "Para tu casa también",
   "casaTurnOn": "Activar",
-  "casaManage": "Añadir o quitar apartados"
+  "casaManage": "Añadir o quitar apartados",
+  "loginCheckEmailTitle": "Mira tu correo",
+  "loginCheckEmailBody": "Te hemos enviado un enlace a {email}. Ábrelo desde este móvil y entrarás directamente.",
+  "loginCheckEmailDone": "Ya lo he confirmado",
+  "loginEmailResend": "Reenviar el correo",
+  "loginEmailResent": "Te lo hemos vuelto a enviar.",
+  "@loginCheckEmailBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  }
 }

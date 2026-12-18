@@ -2565,5 +2565,10 @@
   "warmNothingSoon": "alles frisch",
   "casaAlsoForHome": "Auch für dein Zuhause",
   "casaTurnOn": "Aktivieren",
-  "casaManage": "Bereiche hinzufügen oder entfernen"
+  "casaManage": "Bereiche hinzufügen oder entfernen",
+  "loginCheckEmailTitle": "Schau in dein E-Mail-Postfach",
+  "loginCheckEmailBody": "Wir haben dir einen Link an {email} geschickt. Öffne ihn auf diesem Handy und du bist angemeldet.",
+  "loginCheckEmailDone": "Ich habe bestätigt",
+  "loginEmailResend": "E-Mail erneut senden",
+  "loginEmailResent": "Wir haben sie erneut gesendet."
 }

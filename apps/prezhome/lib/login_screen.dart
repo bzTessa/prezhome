@@ -32,6 +32,10 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   late bool _isLoginMode = !widget.startInSignUp;
+
+  /// Correo al que se acaba de mandar la confirmación: mientras tanto se
+  /// enseña «Mira tu correo» en vez del formulario de entrar.
+  String? _sentTo;
   bool _isLoading = false;
   bool _oauthLoading = false;
   bool _obscurePassword = true;
@@ -76,7 +80,12 @@ class _LoginScreenState extends State<LoginScreen> {
               duration: Duration(seconds: confirm ? 8 : 4),
             ),
           );
-          if (confirm) setState(() => _isLoginMode = true);
+          if (confirm) {
+            setState(() {
+              _isLoginMode = true;
+              _sentTo = email;
+            });
+          }
         }
       }
       // Con sesión, PrezHomeApp lleva a la app al recibir el signedIn.
@@ -173,8 +182,92 @@ class _LoginScreenState extends State<LoginScreen> {
     ),
   );
 
+  Future<void> _resend(String email) async {
+    try {
+      await Supabase.instance.client.auth.resend(
+        type: OtpType.signup,
+        email: email,
+        emailRedirectTo: kIsWeb
+            ? Uri.base.origin
+            : 'com.prezhome.app://login-callback',
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l.loginEmailResent)));
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(friendlyError(e, context.l.loginAuthError))),
+        );
+      }
+    }
+  }
+
+  /// Tras registrarse con correo: qué hacer ahora, sin un formulario de
+  /// «Hola de nuevo» que parece que hay que volver a rellenar.
+  Widget _checkEmail(String email) {
+    return Scaffold(
+      backgroundColor: AppColors.cream,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Image.asset(
+                    'assets/images/bienvenida_casa.png',
+                    height: 180,
+                    cacheHeight: 540,
+                    fit: BoxFit.contain,
+                    excludeFromSemantics: true,
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    context.l.loginCheckEmailTitle,
+                    textAlign: TextAlign.center,
+                    style: AppFonts.serif(
+                      fontSize: 32,
+                      letterSpacing: -0.4,
+                      color: AppColors.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    context.l.loginCheckEmailBody(email),
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.bodyMuted.copyWith(height: 1.4),
+                  ),
+                  const SizedBox(height: 28),
+                  FilledButton(
+                    onPressed: () => setState(() => _sentTo = null),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(54),
+                      shape: const StadiumBorder(),
+                    ),
+                    child: Text(context.l.loginCheckEmailDone),
+                  ),
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: () => _resend(email),
+                    child: Text(context.l.loginEmailResend),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (_sentTo case final sentTo?) return _checkEmail(sentTo);
     return Scaffold(
       backgroundColor: AppColors.cream,
       resizeToAvoidBottomInset: true,

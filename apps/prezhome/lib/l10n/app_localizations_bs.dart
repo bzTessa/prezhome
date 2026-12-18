@@ -10556,4 +10556,21 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get casaManage => 'Dodaj ili ukloni odjeljke';
+
+  @override
+  String get loginCheckEmailTitle => 'Provjeri e-mail';
+
+  @override
+  String loginCheckEmailBody(String email) {
+    return 'Poslali smo ti link na $email. Otvori ga na ovom telefonu i bit ćeš prijavljen/a.';
+  }
+
+  @override
+  String get loginCheckEmailDone => 'Potvrdio/la sam';
+
+  @override
+  String get loginEmailResend => 'Pošalji e-mail ponovo';
+
+  @override
+  String get loginEmailResent => 'Poslali smo ga ponovo.';
 }
