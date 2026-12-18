@@ -549,7 +549,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           .from('shopping_lists')
           .select()
           .eq('home_id', homeId)
-          .order('created_at');
+          .order('created_at', ascending: true);
       final lists = (listRows as List)
           .map((m) => ShoppingList.fromMap(Map<String, dynamic>.from(m as Map)))
           .toList();
@@ -558,7 +558,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           .from('shopping_categories')
           .select()
           .eq('home_id', homeId)
-          .order('position');
+          .order('position', ascending: true);
       // Seed idempotente de categorías por defecto si el hogar no tiene ninguna.
       if ((catRows as List).isEmpty) {
         await _seedDefaultCategories(homeId);
@@ -566,7 +566,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             .from('shopping_categories')
             .select()
             .eq('home_id', homeId)
-            .order('position');
+            .order('position', ascending: true);
       }
       // Pasillos nuevos para los hogares que ya tenían categorías (una vez:
       // si la persona borra alguno, no vuelve mientras quede otro).
@@ -581,7 +581,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             .from('shopping_categories')
             .select()
             .eq('home_id', homeId)
-            .order('position');
+            .order('position', ascending: true);
       }
       // Con el botiquín encendido, la compra tiene pasillo Farmacia.
       try {
@@ -597,7 +597,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
               .from('shopping_categories')
               .select()
               .eq('home_id', homeId)
-              .order('position');
+              .order('position', ascending: true);
         }
       } catch (_) {}
       final categories = (catRows as List)

@@ -299,7 +299,7 @@ class RecipesScreenState extends State<RecipesScreen> {
           .from('ready_meals')
           .select()
           .eq('trusted', true)
-          .order('name');
+          .order('name', ascending: true);
       readyMeals = [
         for (final r in rows as List)
           ReadyMeal.fromMap(Map<String, dynamic>.from(r)),

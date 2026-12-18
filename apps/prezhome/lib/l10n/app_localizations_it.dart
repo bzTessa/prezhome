@@ -10650,4 +10650,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get planPastEmptyAdd => 'Annota';
+
+  @override
+  String get planFillThisDay => 'Riempi questo giorno';
+
+  @override
+  String planFillDays(int count) {
+    return 'Riempi questi $count giorni';
+  }
 }

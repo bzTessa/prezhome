@@ -118,7 +118,7 @@ class FreezerActions {
             .eq('from_freezer', true)
             .gte('plan_date', _day(today))
             .lt('plan_date', _day(today.add(const Duration(days: 7))))
-            .order('plan_date'),
+            .order('plan_date', ascending: true),
         client.from('profiles').select('id').eq('home_id', home),
       ).wait.timeout(const Duration(seconds: 6));
       recipes = [
@@ -455,7 +455,7 @@ class FreezerActions {
         .from('recipe_ingredients')
         .select()
         .inFilter('recipe_id', recipeIds)
-        .order('position');
+        .order('position', ascending: true);
     final out = <String, List<Ingredient>>{};
     for (final m in rows as List) {
       final map = Map<String, dynamic>.from(m as Map);

@@ -10623,4 +10623,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planPastEmptyAdd => 'Log';
+
+  @override
+  String get planFillThisDay => 'Fill this day';
+
+  @override
+  String planFillDays(int count) {
+    return 'Fill these $count days';
+  }
 }

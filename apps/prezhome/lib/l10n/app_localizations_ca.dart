@@ -10649,4 +10649,12 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get planPastEmptyAdd => 'Apuntar';
+
+  @override
+  String get planFillThisDay => 'Omple aquest dia';
+
+  @override
+  String planFillDays(int count) {
+    return 'Omple aquests $count dies';
+  }
 }

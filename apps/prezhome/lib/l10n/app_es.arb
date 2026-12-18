@@ -6823,5 +6823,14 @@
         "type": "String"
       }
     }
+  },
+  "planFillThisDay": "Rellenar este día",
+  "planFillDays": "Rellenar estos {count} días",
+  "@planFillDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

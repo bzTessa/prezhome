@@ -15,7 +15,7 @@ class RecipeCollectionsService {
     final cols = await _client
         .from('recipe_collections')
         .select('id, name, created_at')
-        .order('created_at');
+        .order('created_at', ascending: true);
     final items = await _client
         .from('recipe_collection_items')
         .select('collection_id, recipe_id, added_at')

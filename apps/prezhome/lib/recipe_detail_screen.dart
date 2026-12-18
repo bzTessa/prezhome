@@ -299,7 +299,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         .from('recipe_ingredients')
         .select()
         .eq('recipe_id', _recipe.id)
-        .order('position');
+        .order('position', ascending: true);
     return (res as List).map((m) => Ingredient.fromMap(m)).toList();
   }
 

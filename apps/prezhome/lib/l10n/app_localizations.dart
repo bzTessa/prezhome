@@ -15554,6 +15554,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Apuntar'**
   String get planPastEmptyAdd;
+
+  /// No description provided for @planFillThisDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Rellenar este día'**
+  String get planFillThisDay;
+
+  /// No description provided for @planFillDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Rellenar estos {count} días'**
+  String planFillDays(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -2572,5 +2572,7 @@
   "loginEmailResend": "E-Mail erneut senden",
   "loginEmailResent": "Wir haben sie erneut gesendet.",
   "planPastEmpty": "Vorbei, nichts eingetragen: {meals}",
-  "planPastEmptyAdd": "Eintragen"
+  "planPastEmptyAdd": "Eintragen",
+  "planFillThisDay": "Diesen Tag füllen",
+  "planFillDays": "Diese {count} Tage füllen"
 }

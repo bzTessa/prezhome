@@ -10645,4 +10645,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get planPastEmptyAdd => 'Registar';
+
+  @override
+  String get planFillThisDay => 'Preencher este dia';
+
+  @override
+  String planFillDays(int count) {
+    return 'Preencher estes $count dias';
+  }
 }

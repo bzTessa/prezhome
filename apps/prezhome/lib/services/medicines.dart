@@ -24,7 +24,7 @@ class Medicines {
         .from('medicines')
         .select()
         .eq('home_id', homeId)
-        .order('name');
+        .order('name', ascending: true);
     final meds = [for (final r in rows as List) Medicine.fromMap(r)];
     summary.value = summarizeCabinet(meds, DateTime.now());
     return meds;

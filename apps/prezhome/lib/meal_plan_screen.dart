@@ -2615,6 +2615,14 @@ class MealPlanScreenState extends State<MealPlanScreen> {
               ),
           ], now)
         : const <String, MealSlotState>{};
+    // Días vacíos seguidos desde el elegido (hoy o después) hasta el domingo.
+    var emptyRun = 0;
+    if (!date.isBefore(DateTime(now.year, now.month, now.day))) {
+      for (var i = sel; i < 7; i++) {
+        if ((byDate[keyOf(days[i])] ?? const []).isNotEmpty) break;
+        emptyRun++;
+      }
+    }
     final pastEmpty = sel == todayIndex
         ? [
             for (final t in types)
@@ -2672,7 +2680,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.terracottaText,
+                          color: AppColors.inkMuted,
                         ),
                       ),
                   ],
@@ -2869,6 +2877,30 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                     ),
                   ),
                 ],
+              ),
+            ),
+          // Un día vacío por delante: rellenarlo (y los vacíos que le siguen)
+          // de una vez, sin tocar lo que ya está planificado.
+          if (data.entries.isNotEmpty &&
+              dayEntries.isEmpty &&
+              !_generating &&
+              emptyRun > 0)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: OutlinedButton.icon(
+                onPressed: () => _generatePlan(data, date, emptyRun),
+                icon: const Icon(Icons.auto_awesome_rounded, size: 18),
+                label: Text(
+                  emptyRun == 1
+                      ? context.l.planFillThisDay
+                      : context.l.planFillDays(emptyRun),
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.ink,
+                  minimumSize: const Size.fromHeight(48),
+                  shape: const StadiumBorder(),
+                  side: BorderSide(color: AppColors.cardEdge),
+                ),
               ),
             ),
           // Hoy, las comidas vacías que ya pasaron van en una línea: a las

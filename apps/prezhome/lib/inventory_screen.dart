@@ -671,7 +671,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
       final rows = await Supabase.instance.client
           .from('recipes')
           .select()
-          .order('title');
+          .order('title', ascending: true);
       recipes = [for (final r in rows as List) Recipe.fromMap(r)]
         ..sort((a, b) => (b.freezesWell ? 1 : 0) - (a.freezesWell ? 1 : 0));
     } catch (e) {

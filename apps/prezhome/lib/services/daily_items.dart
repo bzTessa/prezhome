@@ -177,7 +177,7 @@ class DailyItems {
   Future<List<DailyItem>> load(String homeId, {bool onlyActive = false}) async {
     var q = _client.from('daily_items').select().eq('home_id', homeId);
     if (onlyActive) q = q.eq('active', true);
-    final rows = await q.order('created_at');
+    final rows = await q.order('created_at', ascending: true);
     return [
       for (final r in rows as List)
         DailyItem.fromMap(Map<String, dynamic>.from(r as Map)),
@@ -239,7 +239,7 @@ class DailyItems {
         .from('recipe_ingredients')
         .select()
         .eq('recipe_id', recipeId)
-        .order('position');
+        .order('position', ascending: true);
     return [
       for (final m in res as List)
         Ingredient.fromMap(Map<String, dynamic>.from(m as Map)),

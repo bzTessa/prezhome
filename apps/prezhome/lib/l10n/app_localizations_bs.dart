@@ -10581,4 +10581,12 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get planPastEmptyAdd => 'Unesi';
+
+  @override
+  String get planFillThisDay => 'Popuni ovaj dan';
+
+  @override
+  String planFillDays(int count) {
+    return 'Popuni ovih $count dana';
+  }
 }

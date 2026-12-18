@@ -445,7 +445,7 @@ class TasksScreenState extends State<TasksScreen> {
           .from('tasks')
           .select()
           .eq('home_id', homeId)
-          .order('is_done')
+          .order('is_done', ascending: true)
           .order('created_at', ascending: false),
     );
     // Lo que tocaba durante un viaje no sale como atrasado.

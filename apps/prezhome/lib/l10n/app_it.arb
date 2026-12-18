@@ -2572,5 +2572,7 @@
   "loginEmailResend": "Invia di nuovo l'email",
   "loginEmailResent": "Te l'abbiamo inviata di nuovo.",
   "planPastEmpty": "Passato senza annotare: {meals}",
-  "planPastEmptyAdd": "Annota"
+  "planPastEmptyAdd": "Annota",
+  "planFillThisDay": "Riempi questo giorno",
+  "planFillDays": "Riempi questi {count} giorni"
 }

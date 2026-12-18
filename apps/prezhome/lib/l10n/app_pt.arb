@@ -2572,5 +2572,7 @@
   "loginEmailResend": "Reenviar o email",
   "loginEmailResent": "Voltámos a enviá-lo.",
   "planPastEmpty": "Já passou sem registo: {meals}",
-  "planPastEmptyAdd": "Registar"
+  "planPastEmptyAdd": "Registar",
+  "planFillThisDay": "Preencher este dia",
+  "planFillDays": "Preencher estes {count} dias"
 }

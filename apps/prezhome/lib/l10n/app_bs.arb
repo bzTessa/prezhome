@@ -2572,5 +2572,7 @@
   "loginEmailResend": "Pošalji e-mail ponovo",
   "loginEmailResent": "Poslali smo ga ponovo.",
   "planPastEmpty": "Prošlo bez unosa: {meals}",
-  "planPastEmptyAdd": "Unesi"
+  "planPastEmptyAdd": "Unesi",
+  "planFillThisDay": "Popuni ovaj dan",
+  "planFillDays": "Popuni ovih {count} dana"
 }

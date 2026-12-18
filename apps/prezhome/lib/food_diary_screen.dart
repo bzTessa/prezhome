@@ -115,7 +115,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
         .select()
         .eq('user_id', user.id)
         .eq('log_date', _dayKey)
-        .order('created_at');
+        .order('created_at', ascending: true);
     final entries = (res as List)
         .map((m) => FoodLogEntry.fromMap(Map<String, dynamic>.from(m)))
         .toList();

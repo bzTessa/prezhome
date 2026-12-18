@@ -10655,4 +10655,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get planPastEmptyAdd => 'Eintragen';
+
+  @override
+  String get planFillThisDay => 'Diesen Tag füllen';
+
+  @override
+  String planFillDays(int count) {
+    return 'Diese $count Tage füllen';
+  }
 }
