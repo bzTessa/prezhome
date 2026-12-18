@@ -47,6 +47,7 @@ import 'widgets/animations/swipe_action.dart';
 import 'widgets/food_category_icon.dart';
 import 'widgets/empty_state.dart';
 import 'widgets/food_image.dart';
+import 'widgets/supermarket_badge.dart';
 import 'widgets/pending_sync_indicator.dart';
 import 'widgets/product_photo_menu.dart';
 import 'widgets/product_search_sheet.dart';
@@ -2639,6 +2640,21 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     );
   }
 
+  /// Súpers del país, primero los del hogar.
+  List<Supermarket> _storesForPicker() {
+    final country = Supermarket.forCountry(HomeCountry.current.value.code);
+    final home = [
+      for (final k in _superKeys)
+        for (final s in country)
+          if (s.key == k) s,
+    ];
+    return [
+      ...home,
+      for (final s in country)
+        if (!home.contains(s)) s,
+    ];
+  }
+
   /// Guarda [key] como súper principal del hogar.
   Future<void> _setPrimaryStore(String key) async {
     final homeId = _superHomeId;
@@ -2679,10 +2695,9 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                   style: TextStyle(color: AppColors.inkMuted),
                 ),
               ),
-              for (final s in Supermarket.forCountry(
-                HomeCountry.current.value.code,
-              ))
+              for (final s in _storesForPicker())
                 ListTile(
+                  leading: SupermarketBadge(supermarket: s, size: 36),
                   title: Text(s.label),
                   trailing: s.key == current
                       ? Icon(Icons.check, color: AppColors.sage)
