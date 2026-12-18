@@ -1,3 +1,4 @@
+import 'utils/calendar_days.dart';
 import 'widgets/error_view.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
@@ -216,7 +217,7 @@ class _StatsScreenState extends State<StatsScreen> {
       final exp = DateTime.tryParse(it['expiration_date'] as String? ?? '');
       if (exp != null && exp.isBefore(today)) {
         expired++;
-      } else if (exp != null && exp.difference(today).inDays <= 3) {
+      } else if (exp != null && calendarDays(today, exp) <= 3) {
         soon++;
       } else {
         fresh++;

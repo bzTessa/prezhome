@@ -1,3 +1,4 @@
+import '../utils/calendar_days.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -232,7 +233,7 @@ class HomeExtras {
       ev = ev.copyWith(taskIds: [for (final r in rows as List) '${r['id']}']);
     }
     if (before != null && before.onDate != e.onDate && e.taskIds.isNotEmpty) {
-      final shift = e.onDate.difference(before.onDate).inDays;
+      final shift = calendarDays(before.onDate, e.onDate);
       final rows = await _client
           .from('tasks')
           .select('id, due_date')

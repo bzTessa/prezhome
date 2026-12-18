@@ -1,3 +1,5 @@
+import '../utils/calendar_days.dart';
+
 /// Apartados opcionales del hogar (homes.extras). Cada casa enciende solo
 /// los que tiene; apagados no se ven en ningún sitio.
 enum HomeExtra {
@@ -416,9 +418,9 @@ class AwayTrip {
   bool isOver(DateTime today) => _day(today).isAfter(until);
 
   /// Días que faltan para irse (0 = hoy; negativo si ya se fue).
-  int daysToGo(DateTime today) => from.difference(_day(today)).inDays;
+  int daysToGo(DateTime today) => calendarDays(_day(today), from);
 
-  int get nights => until.difference(from).inDays + 1;
+  int get nights => calendarDays(from, until) + 1;
 }
 
 /// Las tareas que se repiten no se acumulan durante un viaje: lo que tocaba
@@ -533,7 +535,7 @@ class GuestEvent {
   bool isPast(DateTime today) => onDate.isBefore(_day(today));
 
   /// Días que faltan (0 = hoy).
-  int daysToGo(DateTime today) => onDate.difference(_day(today)).inDays;
+  int daysToGo(DateTime today) => calendarDays(_day(today), onDate);
 }
 
 /// Tareas que se pueden crear para unos invitados, y cuántos días antes

@@ -13,6 +13,7 @@
 /// cocción en 1-2 días y tirar del congelador cuando toque cocinar poco.
 library;
 
+import '../utils/calendar_days.dart';
 import '../l10n/l10n.dart';
 
 /// Umbral de días para decidir NEVERA vs CONGELADOR: una ración se guarda en la
@@ -240,7 +241,7 @@ class MealPrepPlanner {
         (d) => !m._day.isBefore(d),
         orElse: () => cookDates.first,
       );
-      if (m._day.difference(cook).inDays > r.fridgeDays) {
+      if (calendarDays(cook, m._day) > r.fridgeDays) {
         cookDates
           ..add(m._day)
           ..sort();
@@ -259,7 +260,7 @@ class MealPrepPlanner {
       final first = firstBlockOf[m.recipeId];
       if (first != null &&
           first < b &&
-          m._day.difference(cookDates[first]).inDays <=
+          calendarDays(cookDates[first], m._day) <=
               recipesById[m.recipeId]!.fridgeWindow) {
         b = first;
       }
@@ -385,7 +386,7 @@ class MealPrepPlanner {
       final freezerByDay = <DateTime, int>{};
 
       for (final meal in recipeMeals) {
-        final daysAhead = meal._day.difference(cookDate).inDays;
+        final daysAhead = calendarDays(cookDate, meal._day);
         final goesToFridge = daysAhead <= recipe.fridgeWindow;
         if (goesToFridge || !recipe.freezable) {
           // Consumo cercano, o receta no congelable: siempre a la nevera.

@@ -1,3 +1,4 @@
+import '../utils/calendar_days.dart';
 import 'dart:math' as math;
 
 import '../models/inventory_item.dart';
@@ -352,9 +353,9 @@ class FreezerStock {
     final today = _day(now ?? DateTime.now());
     bool old(InventoryItem i) {
       final exp = i.effectiveExpiry;
-      if (exp != null && _day(exp).difference(today).inDays <= 14) return true;
+      if (exp != null && calendarDays(today, _day(exp)) <= 14) return true;
       final on = i.frozenOn;
-      return on != null && today.difference(_day(on)).inDays >= 60;
+      return on != null && calendarDays(_day(on), today) >= 60;
     }
 
     final out = [

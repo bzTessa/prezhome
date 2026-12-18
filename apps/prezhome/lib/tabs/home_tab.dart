@@ -1,3 +1,4 @@
+import '../utils/calendar_days.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -3573,7 +3574,7 @@ class HomeTabState extends State<HomeTab> {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final day = DateTime(due.year, due.month, due.day);
-    final diff = day.difference(today).inDays;
+    final diff = calendarDays(today, day);
     String label;
     if (diff == 0) {
       label = context.l.homeToday;
