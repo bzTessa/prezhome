@@ -985,6 +985,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       unawaited(_inventoryRepo.tryDrain(force: true));
       await _reload();
       if (!mounted) return;
+      // Con todo guardado ya no se está en la tienda: fuera el modo tienda
+      // (si no, se quedaba «Estás en Mercadona» con la lista vacía).
+      if (_inStore && (_shown ?? const []).every((i) => i.checked)) {
+        _setInStore(false);
+      }
       if (!AppMotion.reduceMotionOf(context)) {
         Celebrate.show(
           context,
@@ -1182,12 +1187,16 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           }) {
             return Expanded(
               child: Material(
-                color: accent ? AppColors.terracottaBg : AppColors.card,
+                color: accent
+                    ? SectionColors.of(AppSection.compra).tint
+                    : AppColors.card,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppRadius.md),
                   side: BorderSide(
                     color: accent
-                        ? AppColors.terracotta.withValues(alpha: 0.35)
+                        ? SectionColors.of(
+                            AppSection.compra,
+                          ).color.withValues(alpha: 0.35)
                         : AppColors.cardEdge,
                   ),
                 ),
@@ -1206,7 +1215,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                           icon,
                           size: 22,
                           color: accent
-                              ? AppColors.terracottaText
+                              ? SectionColors.of(AppSection.compra).text
                               : AppColors.inkMuted,
                         ),
                         const SizedBox(height: 6),
@@ -1217,7 +1226,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.label.copyWith(
                             color: accent
-                                ? AppColors.terracottaText
+                                ? SectionColors.of(AppSection.compra).text
                                 : AppColors.ink,
                             fontWeight: FontWeight.w700,
                           ),
@@ -3173,8 +3182,8 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           count: pendientes.where((i) => !i.checked).length,
           complete: pendientes.every((i) => i.checked),
           icon: Icons.shopping_basket_outlined,
-          iconColor: AppColors.terracotta,
-          iconBg: AppColors.terracottaBg,
+          iconColor: SectionColors.of(AppSection.compra).color,
+          iconBg: SectionColors.of(AppSection.compra).tint,
           items: pendientes,
           expanded: expanded,
           onToggle: () => setState(() => _catCollapsed[key] = expanded),
@@ -3515,7 +3524,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                     Icon(
                       Icons.history_rounded,
                       size: 18,
-                      color: AppColors.terracottaText,
+                      color: SectionColors.of(AppSection.compra).text,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -3783,7 +3792,9 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     int? Function(String)? boxesOf,
   }) {
     if (!_view.showPrices) return null;
-    final fromStore = item.checked ? null : _storeCostOf(item);
+    // Igual marcado o no: si no, al echarlo al carro cambiaba el precio de
+    // la fila y no cuadraba con lo que suma el carro.
+    final fromStore = _storeCostOf(item);
     if (fromStore != null) return '≈ ${money(fromStore)}';
     final est = PriceMemory.estimateCost(
       [(name: item.name, quantity: item.boughtQuantity, unit: item.unit)],

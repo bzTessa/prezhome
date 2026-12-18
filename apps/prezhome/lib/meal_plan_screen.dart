@@ -1459,7 +1459,8 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       case 'open':
         await Navigator.of(context).push(
           MaterialPageRoute<void>(
-            builder: (_) => RecipeDetailScreen(recipe: recipe!),
+            builder: (_) =>
+                RecipeDetailScreen(recipe: recipe!, servings: e.servings),
           ),
         );
         _reload();

@@ -1319,10 +1319,12 @@ class HomeTabState extends State<HomeTab> {
     if (mounted) _loadDashboard();
   }
 
-  Future<void> _openRecipe(Recipe r) async {
-    await Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => RecipeDetailScreen(recipe: r)));
+  Future<void> _openRecipe(Recipe r, {int? servings}) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => RecipeDetailScreen(recipe: r, servings: servings),
+      ),
+    );
     if (mounted) _loadDashboard();
   }
 
@@ -1423,7 +1425,9 @@ class HomeTabState extends State<HomeTab> {
       onNotCooking: cooks && !_showingTomorrow && m.entry?.id != null
           ? () => _notCooking(m)
           : null,
-      onOpen: r != null ? () => _openRecipe(r) : _openMealPlan,
+      onOpen: r != null
+          ? () => _openRecipe(r, servings: m.entry?.servings)
+          : _openMealPlan,
     );
   }
 

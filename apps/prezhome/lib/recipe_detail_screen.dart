@@ -32,6 +32,7 @@ import 'models/inventory_item.dart';
 import 'models/nutrition_profile.dart';
 import 'models/recipe.dart';
 import 'models/shopping_list_item.dart';
+import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
 import 'widgets/batch_keep_card.dart';
 import 'widgets/post_cook_sheet.dart';
@@ -51,7 +52,16 @@ import 'services/recipe_adapter.dart';
 class RecipeDetailScreen extends StatefulWidget {
   final Recipe recipe;
   final String? heroTag;
-  const RecipeDetailScreen({super.key, required this.recipe, this.heroTag});
+
+  /// Raciones con las que abrir (las del plan: «3 raciones: tú, Pau, Jordi»).
+  /// Sin ellas, las que come el hogar o las de la receta.
+  final int? servings;
+  const RecipeDetailScreen({
+    super.key,
+    required this.recipe,
+    this.heroTag,
+    this.servings,
+  });
 
   @override
   State<RecipeDetailScreen> createState() => _RecipeDetailScreenState();
@@ -113,6 +123,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   void initState() {
     super.initState();
     _recipe = widget.recipe;
+    if (widget.servings case final n? when n > 0) _servings = n;
     _ingredientsFuture = _fetchIngredients();
     _loadProfile();
     _loadCost();
@@ -1041,7 +1052,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       Text(
                         o.toUpperCase(),
                         style: AppTextStyles.label.copyWith(
-                          color: AppColors.terracottaText,
+                          color: SectionColors.of(AppSection.comida).text,
                           letterSpacing: 1.4,
                         ),
                       ),

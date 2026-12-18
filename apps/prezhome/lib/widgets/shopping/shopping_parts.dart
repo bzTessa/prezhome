@@ -214,7 +214,9 @@ class ShoppingSummaryHeader extends StatelessWidget {
                                   Icon(
                                     Icons.storefront_rounded,
                                     size: 14,
-                                    color: AppColors.terracottaText,
+                                    color: SectionColors.of(
+                                      AppSection.compra,
+                                    ).text,
                                   ),
                                   const SizedBox(width: 5),
                                   Flexible(
@@ -376,7 +378,11 @@ class _HeaderActionChip extends StatelessWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               else
-                Icon(icon, size: 16, color: AppColors.terracottaText),
+                Icon(
+                  icon,
+                  size: 16,
+                  color: SectionColors.of(AppSection.compra).text,
+                ),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
@@ -419,7 +425,7 @@ extension on ShoppingSummaryHeader {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.label.copyWith(
-                    color: AppColors.terracottaText,
+                    color: SectionColors.of(AppSection.compra).text,
                   ),
                 ),
               ),
@@ -561,7 +567,7 @@ class _ShoppingQuickAddBarState extends State<ShoppingQuickAddBar> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 20, color: AppColors.terracottaText),
+        Icon(icon, size: 20, color: SectionColors.of(AppSection.compra).text),
         const SizedBox(width: AppSpacing.sm),
         Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
       ],
@@ -614,7 +620,7 @@ class _ShoppingQuickAddBarState extends State<ShoppingQuickAddBar> {
               tooltip: context.l.shopSearchStore,
               onPressed: _search,
               icon: const Icon(Icons.storefront_rounded),
-              color: AppColors.terracottaText,
+              color: SectionColors.of(AppSection.compra).text,
             ),
           // Menú de acciones CLARAS con nombre (ya no un formulario sin
           // contexto): buscar en el súper y añadir con detalles.
@@ -1382,7 +1388,9 @@ class SuggestionCard extends StatelessWidget {
       width: 26,
       height: 26,
       decoration: BoxDecoration(
-        color: added ? AppColors.done : AppColors.terracotta,
+        color: added
+            ? AppColors.done
+            : SectionColors.of(AppSection.compra).color,
         shape: BoxShape.circle,
         border: AppElevation.border,
       ),
