@@ -1,0 +1,13 @@
+name: Sondeo Lidl (temporal)
+on:
+  push:
+    branches: [claude/project-thread-4f68uh]
+    paths: [".github/workflows/lidl-probe.yml", "scripts/lidl_probe.py"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python scripts/lidl_probe.py
