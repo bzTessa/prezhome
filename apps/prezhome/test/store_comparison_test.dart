@@ -35,6 +35,11 @@ SupermarketProduct p(
 
 void main() {
   group('comparisonSearchQuery y comparisonRelaxedQuery', () {
+    test('nombres de receta se buscan como en la estantería', () {
+      expect(comparisonSearchQuery('Pasta corta'), 'macarrones');
+      expect(comparisonSearchQuery('Pescado blanco'), 'merluza');
+      expect(comparisonSearchQuery('Macarrones'), 'macarrones');
+    });
     test('quita marcas blancas y porciones iniciales conservando variante', () {
       expect(
         comparisonSearchQuery('Aceite de oliva virgen extra Hacendado'),

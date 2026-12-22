@@ -93,6 +93,7 @@ import '../widgets/quick_capture_sheet.dart' show saveCapture;
 import '../daily_items_screen.dart';
 import '../services/daily_items.dart';
 import '../widgets/home/daily_today.dart';
+import '../utils/freeze_first.dart';
 
 /// Pestaña de Inicio: dashboard con el resumen del día del hogar (comidas de
 /// hoy, calorías, tareas y gasto). El plan semanal/mensual vive ahora en la
@@ -185,6 +186,9 @@ class HomeTabState extends State<HomeTab> {
 
   // Nombres de lo que caduca pronto, lo más urgente primero.
   List<String> _expiringNames = [];
+
+  /// Lo que el plan usa después de que caduque: a congelar ya.
+  List<String> _freezeFirst = [];
 
   // Productos pendientes en la lista de la compra (para el acceso de un
   // vistazo).
@@ -1003,9 +1007,17 @@ class HomeTabState extends State<HomeTab> {
         (a, b) => (a.daysUntilExpiry ?? 0).compareTo(b.daysUntilExpiry ?? 0),
       );
 
+      // ¿Hay algo que el plan cocina después de que caduque? (pescado que
+      // dura dos días y está puesto para el jueves).
+      final freeze = await _loadFreezeFirst(homeId, items);
+
       if (mounted) {
         setState(() {
-          _expiringNames = [for (final it in soon) it.name];
+          _freezeFirst = freeze;
+          _expiringNames = [
+            for (final it in soon)
+              if (!freeze.contains(it.name)) it.name,
+          ];
           _expired = expired;
         });
       }
@@ -1014,6 +1026,48 @@ class HomeTabState extends State<HomeTab> {
       // dejamos traza del error para no confundir un fallo de carga con una
       // despensa sin caducidades.
       debugPrint('HomeTab._loadExpirySummary error: $e');
+    }
+  }
+
+  /// Ingredientes del plan de hoy a una semana, cruzados con lo que caduca.
+  Future<List<String>> _loadFreezeFirst(
+    String homeId,
+    Iterable<InventoryItem> items,
+  ) async {
+    final now = DateTime.now();
+    final week = now.add(const Duration(days: 7));
+    final pending = [
+      for (final it in items)
+        if (it.category != 'Congelador' &&
+            it.expirationDate != null &&
+            it.expirationDate!.isBefore(week))
+          it,
+    ];
+    if (pending.isEmpty) return const [];
+    try {
+      String key(DateTime d) => d.toIso8601String().split('T').first;
+      final res = await _client
+          .from('meal_plan_entries')
+          .select(
+            'plan_date, skipped, from_freezer, recipes(recipe_ingredients(name))',
+          )
+          .eq('home_id', homeId)
+          .gte('plan_date', key(now))
+          .lte('plan_date', key(week));
+      final planned = <DateTime, List<String>>{};
+      for (final m in res as List) {
+        if (m['skipped'] == true || m['from_freezer'] == true) continue;
+        final date = DateTime.tryParse('${m['plan_date']}');
+        final ings = (m['recipes'] as Map?)?['recipe_ingredients'] as List?;
+        if (date == null || ings == null) continue;
+        (planned[date] ??= []).addAll([
+          for (final i in ings) '${(i as Map)['name'] ?? ''}',
+        ]);
+      }
+      return freezeBeforePlan(pending, planned, today: now);
+    } catch (e) {
+      debugPrint('HomeTab._loadFreezeFirst error: $e');
+      return const [];
     }
   }
 
@@ -2739,6 +2793,7 @@ class HomeTabState extends State<HomeTab> {
                       : i.title,
             ]
           : const [],
+      freezeFirst: _freezeFirst,
       expiring: _expiringNames,
       expired: _expired,
       tasks: tasksOn ? _todayTasks : const [],
@@ -3020,6 +3075,12 @@ class HomeTabState extends State<HomeTab> {
         context.l.homeOverdueSub,
         () => _catchUp(line.tasks),
       ),
+      DayLineKind.freezeFirst => (
+        Icons.ac_unit_rounded,
+        context.l.homeFreezeFirst(line.count, line.names.join(', ')),
+        context.l.homeFreezeFirstSub,
+        widget.onNavigateToDespensa,
+      ),
       DayLineKind.expiring => (
         Icons.hourglass_bottom_rounded,
         context.l.homeExpiringLine(line.names.join(', ')),
@@ -3222,6 +3283,12 @@ class HomeTabState extends State<HomeTab> {
         color: AppColors.soon,
         text: '${context.l.homeOverdue(line.count)} · ${context.l.tskCatchUp}',
         onTap: () => _catchUp(line.tasks),
+      ),
+      DayLineKind.freezeFirst => _dayAction(
+        icon: Icons.ac_unit_rounded,
+        color: AppColors.frost,
+        text: context.l.homeFreezeFirst(line.count, line.names.join(', ')),
+        onTap: widget.onNavigateToDespensa,
       ),
       DayLineKind.expiring => _dayAction(
         icon: Icons.hourglass_bottom_rounded,

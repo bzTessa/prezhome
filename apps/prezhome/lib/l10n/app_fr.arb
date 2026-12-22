@@ -2577,5 +2577,9 @@
   "planFillDays": "Remplir ces {count} jours",
   "tskSplitFree": "{count, plural, =1{1 tâche sans personne} other{{count} tâches sans personne}}",
   "tskSplitDo": "Répartir",
-  "tskSplitDone": "{count, plural, =1{1 tâche répartie} other{{count} tâches réparties équitablement}}"
+  "tskSplitDone": "{count, plural, =1{1 tâche répartie} other{{count} tâches réparties équitablement}}",
+  "homeFreezeFirst": "{count, plural, =1{À congeler maintenant : {names}. Périme avant son jour dans le menu} other{À congeler maintenant : {names}. Périment avant leur jour dans le menu}}",
+  "homeFreezeFirstSub": "Mets-le au congélateur et sors-le la veille",
+  "homeJoinName": "Ton prénom",
+  "homeJoinNameNeeded": "Dis-nous ton prénom pour que ta maison sache qui tu es"
 }

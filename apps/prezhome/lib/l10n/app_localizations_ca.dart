@@ -10682,4 +10682,26 @@ class AppLocalizationsCa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String homeFreezeFirst(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Congela-ho ja: $names. Caduquen abans del dia del pla',
+      one: 'Congela-ho ja: $names. Caduca abans del dia del pla',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeFreezeFirstSub =>
+      'Passa-ho al congelador i treu-ho el dia abans';
+
+  @override
+  String get homeJoinName => 'El teu nom';
+
+  @override
+  String get homeJoinNameNeeded =>
+      'Digues-nos el teu nom perquè a casa sàpiguen qui ets';
 }

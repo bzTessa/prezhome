@@ -15584,6 +15584,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{1 tarea repartida} other{{count} tareas repartidas, a partes iguales}}'**
   String tskSplitDone(int count);
+
+  /// No description provided for @homeFreezeFirst.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Congélalo ya: {names}. Caduca antes del día del plan} other{Congélalos ya: {names}. Caducan antes del día del plan}}'**
+  String homeFreezeFirst(int count, String names);
+
+  /// No description provided for @homeFreezeFirstSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Pásalo al congelador y sácalo la víspera'**
+  String get homeFreezeFirstSub;
+
+  /// No description provided for @homeJoinName.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu nombre'**
+  String get homeJoinName;
+
+  /// No description provided for @homeJoinNameNeeded.
+  ///
+  /// In es, this message translates to:
+  /// **'Dinos tu nombre para que en casa sepan quién eres'**
+  String get homeJoinNameNeeded;
 }
 
 class _AppLocalizationsDelegate

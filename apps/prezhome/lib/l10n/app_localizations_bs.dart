@@ -10614,4 +10614,24 @@ class AppLocalizationsBs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String homeFreezeFirst(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zamrzni odmah: $names. Ističu prije dana u planu',
+      one: 'Zamrzni odmah: $names. Ističe prije dana u planu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeFreezeFirstSub => 'Stavi u zamrzivač i izvadi dan ranije';
+
+  @override
+  String get homeJoinName => 'Tvoje ime';
+
+  @override
+  String get homeJoinNameNeeded => 'Reci nam svoje ime da ukućani znaju ko si';
 }

@@ -2705,5 +2705,9 @@
   "planFillDays": "Fill these {count} days",
   "tskSplitFree": "{count, plural, =1{1 task with no one} other{{count} tasks with no one}}",
   "tskSplitDo": "Share out",
-  "tskSplitDone": "{count, plural, =1{1 task shared out} other{{count} tasks shared out evenly}}"
+  "tskSplitDone": "{count, plural, =1{1 task shared out} other{{count} tasks shared out evenly}}",
+  "homeFreezeFirst": "{count, plural, =1{Freeze it now: {names}. It expires before its day in the plan} other{Freeze them now: {names}. They expire before their day in the plan}}",
+  "homeFreezeFirstSub": "Move it to the freezer and take it out the day before",
+  "homeJoinName": "Your name",
+  "homeJoinNameNeeded": "Tell us your name so your household knows who you are"
 }

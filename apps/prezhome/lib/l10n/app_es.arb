@@ -6849,5 +6849,19 @@
         "type": "int"
       }
     }
-  }
+  },
+  "homeFreezeFirst": "{count, plural, =1{Congélalo ya: {names}. Caduca antes del día del plan} other{Congélalos ya: {names}. Caducan antes del día del plan}}",
+  "@homeFreezeFirst": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFreezeFirstSub": "Pásalo al congelador y sácalo la víspera",
+  "homeJoinName": "Tu nombre",
+  "homeJoinNameNeeded": "Dinos tu nombre para que en casa sepan quién eres"
 }

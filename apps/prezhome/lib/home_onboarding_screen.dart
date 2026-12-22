@@ -28,6 +28,7 @@ class HomeOnboardingScreen extends StatefulWidget {
 
 class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
   final _homeIdController = TextEditingController();
+  final _nameController = TextEditingController();
   bool _isLoading = false;
   bool _joining = false;
 
@@ -60,6 +61,17 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
   /// lo rellena solo.
   Future<void> _startJoining() async {
     setState(() => _joining = true);
+    // Quien se une no pasa por las preguntas: sin nombre salía «Miembro»
+    // para el resto de la casa. Con Google ya lo sabemos.
+    try {
+      final meta = _client.auth.currentUser?.userMetadata;
+      final known = '${meta?['full_name'] ?? meta?['name'] ?? ''}'.trim();
+      if (known.isNotEmpty && _nameController.text.isEmpty) {
+        _nameController.text = known.split(' ').first;
+      }
+    } catch (_) {
+      // Sin sesión todavía: se escribe a mano.
+    }
     try {
       final data = await Clipboard.getData(Clipboard.kTextPlain);
       final code = inviteCodeIn(data?.text);
@@ -77,9 +89,21 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
       _showError(context.l.homeCodeFormat);
       return;
     }
+    final name = _nameController.text.trim();
+    if (name.isEmpty) {
+      _showError(context.l.homeJoinNameNeeded);
+      return;
+    }
 
     await _runHomeAction(() async {
       await HomeInvites(_client).join(normalizeInviteCode(code));
+      final uid = _client.auth.currentUser?.id;
+      if (uid != null) {
+        await _client
+            .from('profiles')
+            .update({'full_name': name})
+            .eq('id', uid);
+      }
       if (FirstSteps.state.value == null && !(await AppTour.seen())) {
         await FirstSteps.start(withInvite: false);
       }
@@ -134,9 +158,25 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
     );
   }
 
+  InputDecoration _fieldDecoration(String label) {
+    InputBorder edge(Color c, double w) => SoftInputBorder(
+      borderRadius: AppRadius.mdRadius,
+      borderSide: BorderSide(color: c, width: w),
+    );
+    return InputDecoration(
+      labelText: label,
+      filled: true,
+      fillColor: AppColors.card,
+      enabledBorder: edge(AppColors.cardEdge, 1),
+      focusedBorder: edge(AppColors.ink, 1.8),
+      border: edge(AppColors.cardEdge, 1),
+    );
+  }
+
   @override
   void dispose() {
     _homeIdController.dispose();
+    _nameController.dispose();
     super.dispose();
   }
 
@@ -229,7 +269,7 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
                                   focusedBorder: SoftInputBorder(
                                     borderRadius: AppRadius.mdRadius,
                                     borderSide: BorderSide(
-                                      color: AppColors.terracotta,
+                                      color: AppColors.ink,
                                       width: 1.8,
                                     ),
                                   ),
@@ -240,6 +280,16 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
                                       width: 1,
                                     ),
                                   ),
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              TextField(
+                                controller: _nameController,
+                                enabled: !_isLoading,
+                                textCapitalization: TextCapitalization.words,
+                                autofillHints: const [AutofillHints.givenName],
+                                decoration: _fieldDecoration(
+                                  context.l.homeJoinName,
                                 ),
                               ),
                               const SizedBox(height: 12),
