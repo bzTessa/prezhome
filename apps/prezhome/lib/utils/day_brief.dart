@@ -6,6 +6,9 @@ enum DayLineKind {
   defrost,
   defrostTomorrow,
   expiring,
+
+  /// Lo que el plan cocina después de que caduque: congelarlo ya.
+  freezeFirst,
   task,
   overdue,
   moreTasks,
@@ -63,6 +66,7 @@ List<DayLine> buildDayBrief({
   List<String> defrost = const [],
   List<String> defrostTomorrow = const [],
   List<String> expiring = const [],
+  List<String> freezeFirst = const [],
   int expired = 0,
   List<HomeTask> tasks = const [],
   int shopping = 0,
@@ -100,6 +104,12 @@ List<DayLine> buildDayBrief({
     if (defrostTomorrow.isNotEmpty)
       DayLine(DayLineKind.defrostTomorrow, names: defrostTomorrow),
     ...kids,
+    if (freezeFirst.isNotEmpty)
+      DayLine(
+        DayLineKind.freezeFirst,
+        names: freezeFirst.take(2).toList(),
+        count: freezeFirst.length,
+      ),
     if (expiring.isNotEmpty)
       DayLine(
         DayLineKind.expiring,

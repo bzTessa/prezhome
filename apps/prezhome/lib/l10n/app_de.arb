@@ -2577,5 +2577,9 @@
   "planFillDays": "Diese {count} Tage füllen",
   "tskSplitFree": "{count, plural, =1{1 Aufgabe ohne Zuständige} other{{count} Aufgaben ohne Zuständige}}",
   "tskSplitDo": "Aufteilen",
-  "tskSplitDone": "{count, plural, =1{1 Aufgabe aufgeteilt} other{{count} Aufgaben gleichmäßig aufgeteilt}}"
+  "tskSplitDone": "{count, plural, =1{1 Aufgabe aufgeteilt} other{{count} Aufgaben gleichmäßig aufgeteilt}}",
+  "homeFreezeFirst": "{count, plural, =1{Jetzt einfrieren: {names}. Läuft vor dem geplanten Tag ab} other{Jetzt einfrieren: {names}. Laufen vor dem geplanten Tag ab}}",
+  "homeFreezeFirstSub": "Ins Gefrierfach und am Vortag herausnehmen",
+  "homeJoinName": "Dein Name",
+  "homeJoinNameNeeded": "Sag uns deinen Namen, damit dein Haushalt weiß, wer du bist"
 }

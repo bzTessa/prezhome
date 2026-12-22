@@ -2577,5 +2577,9 @@
   "planFillDays": "Preencher estes {count} dias",
   "tskSplitFree": "{count, plural, =1{1 tarefa sem ninguém} other{{count} tarefas sem ninguém}}",
   "tskSplitDo": "Repartir",
-  "tskSplitDone": "{count, plural, =1{1 tarefa repartida} other{{count} tarefas repartidas por igual}}"
+  "tskSplitDone": "{count, plural, =1{1 tarefa repartida} other{{count} tarefas repartidas por igual}}",
+  "homeFreezeFirst": "{count, plural, =1{Congela já: {names}. Expira antes do dia do plano} other{Congela já: {names}. Expiram antes do dia do plano}}",
+  "homeFreezeFirstSub": "Passa para o congelador e tira na véspera",
+  "homeJoinName": "O teu nome",
+  "homeJoinNameNeeded": "Diz-nos o teu nome para que em casa saibam quem és"
 }

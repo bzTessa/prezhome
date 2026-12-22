@@ -2577,5 +2577,9 @@
   "planFillDays": "Omple aquests {count} dies",
   "tskSplitFree": "{count, plural, =1{1 tasca sense ningú} other{{count} tasques sense ningú}}",
   "tskSplitDo": "Repartir",
-  "tskSplitDone": "{count, plural, =1{1 tasca repartida} other{{count} tasques repartides a parts iguals}}"
+  "tskSplitDone": "{count, plural, =1{1 tasca repartida} other{{count} tasques repartides a parts iguals}}",
+  "homeFreezeFirst": "{count, plural, =1{Congela-ho ja: {names}. Caduca abans del dia del pla} other{Congela-ho ja: {names}. Caduquen abans del dia del pla}}",
+  "homeFreezeFirstSub": "Passa-ho al congelador i treu-ho el dia abans",
+  "homeJoinName": "El teu nom",
+  "homeJoinNameNeeded": "Digues-nos el teu nom perquè a casa sàpiguen qui ets"
 }

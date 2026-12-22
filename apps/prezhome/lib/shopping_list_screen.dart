@@ -428,8 +428,9 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
 
   Future<void> _refreshStoreCosts(List<ShoppingListItem> items) async {
     final byStore = <String, List<BasketItem>>{};
+    // También lo que ya está en el carro: si no, al volver a abrir la lista
+    // lo marcado salía con el precio aproximado y no cuadraba con la fila.
     for (final i in items) {
-      if (i.checked) continue;
       final store = _storeForList(i.listId);
       if (store == null || catalogKeyFor(store) == null) continue;
       final item = (name: i.name, quantity: i.quantity, unit: i.unit);
@@ -2214,9 +2215,10 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                   onShare: porComprar.isEmpty
                       ? null
                       : () => _shareList(porComprar),
-                  storeLabel: _superKeys.isEmpty
+                  // El súper de esta lista: es el de los precios y fotos.
+                  storeLabel: _listStoreKey == null
                       ? null
-                      : Supermarket.labelFor(_superKeys.first),
+                      : Supermarket.labelFor(_listStoreKey!),
                   onTapStore: _pickSupermarket,
                   inStore: _inStore,
                   onToggleStore: _toggleStore,

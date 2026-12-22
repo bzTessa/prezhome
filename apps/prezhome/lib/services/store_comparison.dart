@@ -381,8 +381,24 @@ String comparisonSearchQuery(String name) {
       if (!_storeBrandTokens.contains(t)) t,
   ];
   final kept = noBrand.isNotEmpty ? noBrand : tokens;
-  return kept.join(' ').trim();
+  final query = kept.join(' ').trim();
+  return _shelfNames[query] ?? query;
 }
+
+/// Nombres de receta que ningún súper usa en sus productos: se buscan como
+/// se llaman en la estantería ("pasta corta" no encontraba nada).
+const _shelfNames = {
+  'pasta corta': 'macarrones',
+  'pasta larga': 'espaguetis',
+  'pasta seca': 'macarrones',
+  'pescado blanco': 'merluza',
+  'pescado azul': 'salmon',
+  'carne picada mixta': 'carne picada',
+  'queso para gratinar': 'queso rallado',
+  'queso para fundir': 'queso rallado',
+  'hierbas aromaticas': 'hierbas provenzales',
+  'caldo vegetal': 'caldo de verduras',
+};
 
 /// Versión relajada de [cleanQuery] cuando no hubo coincidencias exactas
 /// ("espinacas frescas" → "espinacas", "garbanzos cocidos de bote" → "garbanzos cocidos").

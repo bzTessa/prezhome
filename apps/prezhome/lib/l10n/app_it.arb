@@ -2577,5 +2577,9 @@
   "planFillDays": "Riempi questi {count} giorni",
   "tskSplitFree": "{count, plural, =1{1 compito senza nessuno} other{{count} compiti senza nessuno}}",
   "tskSplitDo": "Dividi",
-  "tskSplitDone": "{count, plural, =1{1 compito diviso} other{{count} compiti divisi in parti uguali}}"
+  "tskSplitDone": "{count, plural, =1{1 compito diviso} other{{count} compiti divisi in parti uguali}}",
+  "homeFreezeFirst": "{count, plural, =1{Congelalo ora: {names}. Scade prima del giorno nel piano} other{Congelali ora: {names}. Scadono prima del giorno nel piano}}",
+  "homeFreezeFirstSub": "Mettilo in freezer e tiralo fuori il giorno prima",
+  "homeJoinName": "Il tuo nome",
+  "homeJoinNameNeeded": "Dicci il tuo nome così in casa sanno chi sei"
 }

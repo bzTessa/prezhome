@@ -2577,5 +2577,9 @@
   "planFillDays": "Popuni ovih {count} dana",
   "tskSplitFree": "{count, plural, =1{1 zadatak bez osobe} other{{count} zadataka bez osobe}}",
   "tskSplitDo": "Podijeli",
-  "tskSplitDone": "{count, plural, =1{1 zadatak podijeljen} other{{count} zadataka podijeljeno ravnomjerno}}"
+  "tskSplitDone": "{count, plural, =1{1 zadatak podijeljen} other{{count} zadataka podijeljeno ravnomjerno}}",
+  "homeFreezeFirst": "{count, plural, =1{Zamrzni odmah: {names}. Ističe prije dana u planu} other{Zamrzni odmah: {names}. Ističu prije dana u planu}}",
+  "homeFreezeFirstSub": "Stavi u zamrzivač i izvadi dan ranije",
+  "homeJoinName": "Tvoje ime",
+  "homeJoinNameNeeded": "Reci nam svoje ime da ukućani znaju ko si"
 }

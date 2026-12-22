@@ -384,6 +384,9 @@ class MainShellState extends State<MainShell> {
     setState(() {
       _tour = stops;
       _tourAt = 0;
+      // Las pestañas del tour se montan ya, por detrás, mientras se lee la
+      // primera parada: si no, cada parada enseñaba la pantalla a medio cargar.
+      _opened.addAll({for (final s in stops) s.tab});
     });
     _showTourStop();
   }
