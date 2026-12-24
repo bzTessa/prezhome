@@ -159,9 +159,9 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
         ].join(' · '),
         // La cocción dura lo que dice la receta; en la preparación solo hay
         // temporizador si el propio paso menciona un tiempo.
-        minutes: step.isPrep
-            ? stepTimerMinutes(step.title)
-            : (step.durationMinutes > 0 ? step.durationMinutes : null),
+        timers: step.isPrep
+            ? stepTimers(step.title)
+            : [if (step.durationMinutes > 0) step.durationMinutes],
       ),
     for (final b in widget.batches)
       if (_taperText(b) != null)
@@ -199,6 +199,7 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
                     title: context.l.bpBatchCook,
                     steps: _cookSteps(),
                     ingredients: _ingredients,
+                    canLog: false,
                   ),
                 ),
               );

@@ -14,6 +14,7 @@ import '../models/nutrition_profile.dart';
 import '../models/recipe.dart';
 import '../models/task.dart';
 import 'calendar_sync.dart';
+import 'cook_alarm.dart';
 import '../models/home_extras.dart';
 import 'file_local_store.dart';
 import 'home_extras.dart';
@@ -79,6 +80,14 @@ class Reminders {
       await _store.write(_key, jsonEncode(off.value.toList()));
     } catch (_) {}
   }
+
+  /// El plugin ya preparado, para [CookAlarm].
+  static Future<FlutterLocalNotificationsPlugin> plugin() async {
+    await _init();
+    return _plugin;
+  }
+
+  static Future<bool> allowed() => _allowed();
 
   static Future<bool?> _init() => _ready ??= _initialize();
 
@@ -202,7 +211,10 @@ class Reminders {
       if (list.isNotEmpty && !await _allowed()) return;
       // Solo los programados: los avisos que ya están en la barra (también
       // los de casa) se quedan hasta que la persona los quite.
-      await _plugin.cancelAllPendingNotifications();
+      // Los temporizadores de cocina en marcha tampoco se tocan.
+      for (final p in await _plugin.pendingNotificationRequests()) {
+        if (p.id < CookAlarm.firstId) await _plugin.cancel(id: p.id);
+      }
       for (final (i, r) in list.indexed) {
         await _plugin.zonedSchedule(
           id: i,

@@ -869,7 +869,7 @@
   "cmExit": "Esci dalla modalità cucina",
   "cmHandsFreeOff": "Disattiva vivavoce",
   "cmHandsFree": "Vivavoce",
-  "cmVoiceHint": "Di' «siguiente», «anterior», «repite» o «temporizador» (per ora la voce è in spagnolo)",
+  "cmVoiceHint": "Di' «avanti», «ripeti», «quanto sale?» o «timer 10 minuti»",
   "cmStop": "Ferma",
   "cmStepOf": "Passo {n} di {total}",
   "cmTimerRunning": "Timer in corso",
@@ -2581,5 +2581,12 @@
   "homeFreezeFirst": "{count, plural, =1{Congelalo ora: {names}. Scade prima del giorno nel piano} other{Congelali ora: {names}. Scadono prima del giorno nel piano}}",
   "homeFreezeFirstSub": "Mettilo in freezer e tiralo fuori il giorno prima",
   "homeJoinName": "Il tuo nome",
-  "homeJoinNameNeeded": "Dicci il tuo nome così in casa sanno chi sei"
+  "homeJoinNameNeeded": "Dicci il tuo nome così in casa sanno chi sei",
+  "cmTimeUp": "Tempo scaduto",
+  "cmResume": "Continua a cucinare",
+  "cmLateAlarm": "Con il telefono bloccato può suonare in ritardo.",
+  "cmAllow": "Consenti",
+  "cmLess": "Meno tempo",
+  "cmMore": "Più tempo",
+  "voiceLeft": "{minutes, plural, =1{Manca 1 minuto} other{Mancano {minutes} minuti}}."
 }

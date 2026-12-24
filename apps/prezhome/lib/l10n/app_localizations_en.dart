@@ -3365,7 +3365,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cmVoiceHint =>
-      'Say «siguiente», «anterior», «repite» or «temporizador» (voice works in Spanish for now)';
+      'Say “next”, “repeat”, “how much salt?” or “timer 10 minutes”';
 
   @override
   String get cmStop => 'Stop';
@@ -10679,4 +10679,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeJoinNameNeeded =>
       'Tell us your name so your household knows who you are';
+
+  @override
+  String get cmTimeUp => 'Time\'s up';
+
+  @override
+  String get cmResume => 'Keep cooking';
+
+  @override
+  String get cmLateAlarm => 'It may ring late while the phone is locked.';
+
+  @override
+  String get cmAllow => 'Allow';
+
+  @override
+  String get cmLess => 'Less time';
+
+  @override
+  String get cmMore => 'More time';
+
+  @override
+  String voiceLeft(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes left',
+      one: '1 minute left',
+    );
+    return '$_temp0.';
+  }
 }

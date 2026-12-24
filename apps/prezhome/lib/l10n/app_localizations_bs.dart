@@ -3346,7 +3346,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get cmVoiceHint =>
-      'Reci «siguiente», «anterior», «repite» ili «temporizador» (glas za sada radi na španskom)';
+      'Reci «dalje», «ponovi», «koliko soli?» ili «tajmer 10 minuta»';
 
   @override
   String get cmStop => 'Zaustavi';
@@ -10634,4 +10634,35 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get homeJoinNameNeeded => 'Reci nam svoje ime da ukućani znaju ko si';
+
+  @override
+  String get cmTimeUp => 'Vrijeme je isteklo';
+
+  @override
+  String get cmResume => 'Nastavi kuhati';
+
+  @override
+  String get cmLateAlarm =>
+      'Dok je telefon zaključan, može zazvoniti sa zakašnjenjem.';
+
+  @override
+  String get cmAllow => 'Dozvoli';
+
+  @override
+  String get cmLess => 'Manje vremena';
+
+  @override
+  String get cmMore => 'Više vremena';
+
+  @override
+  String voiceLeft(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Još $minutes minuta',
+      few: 'Još $minutes minute',
+      one: 'Još $minutes minuta',
+    );
+    return '$_temp0.';
+  }
 }

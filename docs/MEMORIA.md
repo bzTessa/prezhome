@@ -83,6 +83,11 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   se añaden `casa_*` (wifi/contactos/electrodomésticos/notas en `home_info_screen.dart`),
   `ilust_*` (`ticket`, `cuentas`, `plan_semana`, `foto_plato`, `ahorro`,
   `tanda`, `envases`) y `vacio_diario` en estados vacíos, captura y resumen.
+- Modo cocina (`cook_mode_screen.dart`): cada tiempo del texto es un
+  temporizador (`utils/recipe_steps.dart` `stepTimers`). El sonido va por
+  `services/cook_alarm.dart` (avisos programados con id desde 900000, que
+  `Reminders` no borra; `SystemSoundType.alert` no suena en móviles) y por
+  dónde se iba se guarda 12 h en `services/cook_session.dart`.
 - El nombre de la mascota no sale en ningún texto ni se muestran iconos
   `auto_awesome`. `MiauCharacter` tiene coreografía por `mood` (aleteos/bote/
   inclinación), saltito con anticipación y efectos ambientales en `CustomPaint`

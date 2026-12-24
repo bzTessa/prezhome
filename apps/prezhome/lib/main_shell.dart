@@ -14,6 +14,7 @@ import 'services/connection_status.dart';
 import 'services/offline_provider.dart';
 import 'services/file_local_store.dart';
 import 'services/proactive_suggestions_service.dart';
+import 'services/cook_alarm.dart';
 import 'services/reminders.dart';
 import 'discover_recipes_screen.dart';
 import 'tabs/home_tab.dart';
@@ -658,6 +659,8 @@ class MainShellState extends State<MainShell> {
     final kind = Reminders.opened.value;
     if (kind == null) return;
     Reminders.opened.value = null;
+    // El temporizador de cocina: se vuelve a donde se estaba.
+    if (kind == CookAlarm.kind) return;
     if (kind == 'notes') {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;

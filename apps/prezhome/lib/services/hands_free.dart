@@ -12,13 +12,17 @@ import '../utils/cook_voice.dart';
 class HandsFree {
   HandsFree({required this.onCommand});
 
-  final void Function(CookCommand command) onCommand;
+  /// La orden y lo que se ha oído, por si lleva algo más ("de 10 minutos").
+  final void Function(CookCommand command, String heard) onCommand;
 
   final _tts = FlutterTts();
   final _stt = SpeechToText();
   bool _active = false;
   bool _speaking = false;
   String? _locale;
+
+  /// Orden que puede seguir ("temporizador… de 10 minutos").
+  Timer? _waiting;
 
   /// Idioma de la app: la voz habla y escucha en él.
   String get _lang => appL10n.localeName;
@@ -76,6 +80,7 @@ class HandsFree {
 
   Future<void> stop() async {
     _active = false;
+    _waiting?.cancel();
     try {
       await _stt.cancel();
       await _tts.stop();
@@ -107,8 +112,20 @@ class HandsFree {
           onResult: (r) {
             final command = parseCookCommand(r.recognizedWords, _lang);
             if (command == null) return;
-            _stt.cancel();
-            onCommand(command);
+            _waiting?.cancel();
+            void run() {
+              if (!_active) return;
+              _stt.cancel();
+              onCommand(command, r.recognizedWords);
+            }
+
+            // Estas órdenes suelen llevar algo detrás: se espera a oírlo.
+            final open =
+                command == CookCommand.startTimer ||
+                command == CookCommand.howMuch;
+            open && !r.finalResult
+                ? _waiting = Timer(const Duration(milliseconds: 1100), run)
+                : run();
           },
           listenOptions: SpeechListenOptions(
             localeId: _locale,
