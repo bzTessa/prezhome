@@ -874,12 +874,9 @@
   "cmStepOf": "Étape {n} sur {total}",
   "cmTimerRunning": "Minuteur en cours",
   "cmThen": "Ensuite",
-  "cmNextStep": "Étape suivante",
   "cmBeforeStart": "Avant de commencer",
   "cmPrepTitle": "Préparez les ingrédients",
-  "cmPrepHint": "Touchez chacun quand il est prêt.",
   "cmLetsGo": "Commencer à cuisiner",
-  "cmYouNeed": "Il vous faut",
   "cmAllSteps": "Toutes les étapes",
   "shopSugDue": "À racheter",
   "shopSugOut": "Manque à la maison",
@@ -1812,7 +1809,6 @@
   "cmDoneSave": "Noter et mettre à jour le garde-manger",
   "cmDoneLater": "Pas maintenant",
   "cmFinish": "Terminer",
-  "cmOf": "sur {total}",
   "swSaveWeek": "Enregistrer cette semaine",
   "swSavedWeeks": "Semaines enregistrées",
   "swDefaultName": "Semaine du {date}",
@@ -2588,5 +2584,7 @@
   "cmAllow": "Autoriser",
   "cmLess": "Moins de temps",
   "cmMore": "Plus de temps",
-  "voiceLeft": "{minutes, plural, =1{Il reste 1 minute} other{Il reste {minutes} minutes}}."
+  "voiceLeft": "{minutes, plural, =1{Il reste 1 minute} other{Il reste {minutes} minutes}}.",
+  "cmNextShort": "Suivant",
+  "cmSetTimer": "Lancer {minutes} min"
 }

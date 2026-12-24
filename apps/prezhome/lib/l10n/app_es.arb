@@ -2105,12 +2105,9 @@
   },
   "cmTimerRunning": "Temporizador en marcha",
   "cmThen": "Luego",
-  "cmNextStep": "Siguiente paso",
   "cmBeforeStart": "Antes de empezar",
   "cmPrepTitle": "Ten a mano los ingredientes",
-  "cmPrepHint": "Toca cada uno cuando lo tengas preparado.",
   "cmLetsGo": "Empezar a cocinar",
-  "cmYouNeed": "Necesitas",
   "cmAllSteps": "Todos los pasos",
   "shopSugDue": "Te toca",
   "shopSugOut": "Te falta en casa",
@@ -4560,14 +4557,6 @@
   "cmDoneSave": "Apuntarlo y descontar de casa",
   "cmDoneLater": "Ahora no",
   "cmFinish": "Terminar",
-  "cmOf": "de {total}",
-  "@cmOf": {
-    "placeholders": {
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "swSaveWeek": "Guardar esta semana",
   "swSavedWeeks": "Semanas guardadas",
   "swDefaultName": "Semana del {date}",
@@ -6872,6 +6861,15 @@
   "cmMore": "Más tiempo",
   "voiceLeft": "{minutes, plural, =1{Queda 1 minuto} other{Quedan {minutes} minutos}}.",
   "@voiceLeft": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "cmNextShort": "Siguiente",
+  "cmSetTimer": "Poner {minutes} min",
+  "@cmSetTimer": {
     "placeholders": {
       "minutes": {
         "type": "int"

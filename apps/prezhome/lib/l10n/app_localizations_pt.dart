@@ -3398,22 +3398,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cmThen => 'Depois';
 
   @override
-  String get cmNextStep => 'Próximo passo';
-
-  @override
   String get cmBeforeStart => 'Antes de começar';
 
   @override
   String get cmPrepTitle => 'Tenha os ingredientes à mão';
 
   @override
-  String get cmPrepHint => 'Toque em cada um quando o tiver pronto.';
-
-  @override
   String get cmLetsGo => 'Começar a cozinhar';
-
-  @override
-  String get cmYouNeed => 'Precisa de';
 
   @override
   String get cmAllSteps => 'Todos os passos';
@@ -7182,11 +7173,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cmFinish => 'Terminar';
 
   @override
-  String cmOf(int total) {
-    return 'de $total';
-  }
-
-  @override
   String get swSaveWeek => 'Guardar esta semana';
 
   @override
@@ -10727,5 +10713,13 @@ class AppLocalizationsPt extends AppLocalizations {
       one: 'Falta 1 minuto',
     );
     return '$_temp0.';
+  }
+
+  @override
+  String get cmNextShort => 'Seguinte';
+
+  @override
+  String cmSetTimer(int minutes) {
+    return 'Pôr $minutes min';
   }
 }

@@ -3,9 +3,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:prezhome/batch_prep_timeline_screen.dart';
 import 'package:prezhome/cook_mode_screen.dart';
+import 'package:prezhome/widgets/cook_look.dart';
 import 'package:prezhome/models/recipe.dart';
 
 void main() {
+  // La letra del modo cocina, cargada antes: si llega a mitad, repinta.
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    for (final w in [FontWeight.w500, FontWeight.w700, FontWeight.w800]) {
+      cookText(16, weight: w);
+    }
+    await GoogleFonts.pendingFonts();
+  });
+
   testWidgets('la tanda se lee de un vistazo y empieza en el modo cocina', (
     tester,
   ) async {

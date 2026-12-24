@@ -874,12 +874,9 @@
   "cmStepOf": "Korak {n} od {total}",
   "cmTimerRunning": "Tajmer radi",
   "cmThen": "Zatim",
-  "cmNextStep": "Sljedeći korak",
   "cmBeforeStart": "Prije nego počneš",
   "cmPrepTitle": "Pripremi sastojke",
-  "cmPrepHint": "Dodirni svaki kad ga pripremiš.",
   "cmLetsGo": "Počni kuhati",
-  "cmYouNeed": "Trebaš",
   "cmAllSteps": "Svi koraci",
   "shopSugDue": "Vrijeme je",
   "shopSugOut": "Nedostaje kod kuće",
@@ -1812,7 +1809,6 @@
   "cmDoneSave": "Zapiši i ažuriraj ostavu",
   "cmDoneLater": "Ne sada",
   "cmFinish": "Završi",
-  "cmOf": "od {total}",
   "swSaveWeek": "Sačuvaj ovu sedmicu",
   "swSavedWeeks": "Sačuvane sedmice",
   "swDefaultName": "Sedmica od {date}",
@@ -2588,5 +2584,7 @@
   "cmAllow": "Dozvoli",
   "cmLess": "Manje vremena",
   "cmMore": "Više vremena",
-  "voiceLeft": "{minutes, plural, one{Još {minutes} minuta} few{Još {minutes} minute} other{Još {minutes} minuta}}."
+  "voiceLeft": "{minutes, plural, one{Još {minutes} minuta} few{Još {minutes} minute} other{Još {minutes} minuta}}.",
+  "cmNextShort": "Dalje",
+  "cmSetTimer": "Postavi {minutes} min"
 }

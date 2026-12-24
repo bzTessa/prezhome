@@ -874,12 +874,9 @@
   "cmStepOf": "Pas {n} de {total}",
   "cmTimerRunning": "Temporitzador en marxa",
   "cmThen": "Després",
-  "cmNextStep": "Pas següent",
   "cmBeforeStart": "Abans de començar",
   "cmPrepTitle": "Tingues a mà els ingredients",
-  "cmPrepHint": "Toca cadascun quan el tinguis preparat.",
   "cmLetsGo": "Comença a cuinar",
-  "cmYouNeed": "Necessites",
   "cmAllSteps": "Tots els passos",
   "shopSugDue": "Et toca",
   "shopSugOut": "Et falta a casa",
@@ -1812,7 +1809,6 @@
   "cmDoneSave": "Apuntar-ho i descomptar de casa",
   "cmDoneLater": "Ara no",
   "cmFinish": "Acabar",
-  "cmOf": "de {total}",
   "swSaveWeek": "Desa aquesta setmana",
   "swSavedWeeks": "Setmanes desades",
   "swDefaultName": "Setmana del {date}",
@@ -2588,5 +2584,7 @@
   "cmAllow": "Permetre",
   "cmLess": "Menys temps",
   "cmMore": "Més temps",
-  "voiceLeft": "{minutes, plural, =1{Queda 1 minut} other{Queden {minutes} minuts}}."
+  "voiceLeft": "{minutes, plural, =1{Queda 1 minut} other{Queden {minutes} minuts}}.",
+  "cmNextShort": "Següent",
+  "cmSetTimer": "Posar {minutes} min"
 }

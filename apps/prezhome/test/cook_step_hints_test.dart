@@ -70,4 +70,9 @@ void main() {
     expect(ingredientsInStep('Vierte el caldo.', ings), [2]);
     expect(ingredientsInStep('Hornea con calor por arriba.', ings), isEmpty);
   });
+
+  test('«picado» dice cómo viene el ingrediente, no qué hacer', () {
+    expect(stepAction('Mezcla el perejil picado con aceite.'), StepAction.mix);
+    expect(stepAction('Pica el perejil.'), StepAction.cut);
+  });
 }

@@ -9,6 +9,7 @@ import 'services/batch_destinations.dart';
 import 'services/batch_keep.dart';
 import 'services/meal_prep_planner.dart';
 import 'services/plan_shopping.dart';
+import 'services/product_photo_resolver.dart';
 import 'theme/app_theme.dart';
 import 'utils/recipe_steps.dart';
 import 'widgets/animations/staggered_entrance.dart';
@@ -200,6 +201,15 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
                     steps: _cookSteps(),
                     ingredients: _ingredients,
                     canLog: false,
+                    photoFor: widget.recipes.isEmpty
+                        ? null
+                        : (name) =>
+                              ProductPhotoResolver(
+                                Supabase.instance.client,
+                              ).photoFor(
+                                homeId: widget.recipes.first.homeId,
+                                name: name,
+                              ),
                   ),
                 ),
               );

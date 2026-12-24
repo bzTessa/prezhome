@@ -874,12 +874,9 @@
   "cmStepOf": "Passo {n} de {total}",
   "cmTimerRunning": "Temporizador a correr",
   "cmThen": "Depois",
-  "cmNextStep": "Próximo passo",
   "cmBeforeStart": "Antes de começar",
   "cmPrepTitle": "Tenha os ingredientes à mão",
-  "cmPrepHint": "Toque em cada um quando o tiver pronto.",
   "cmLetsGo": "Começar a cozinhar",
-  "cmYouNeed": "Precisa de",
   "cmAllSteps": "Todos os passos",
   "shopSugDue": "Está na hora",
   "shopSugOut": "Falta em casa",
@@ -1812,7 +1809,6 @@
   "cmDoneSave": "Registar e atualizar a despensa",
   "cmDoneLater": "Agora não",
   "cmFinish": "Terminar",
-  "cmOf": "de {total}",
   "swSaveWeek": "Guardar esta semana",
   "swSavedWeeks": "Semanas guardadas",
   "swDefaultName": "Semana de {date}",
@@ -2588,5 +2584,7 @@
   "cmAllow": "Permitir",
   "cmLess": "Menos tempo",
   "cmMore": "Mais tempo",
-  "voiceLeft": "{minutes, plural, =1{Falta 1 minuto} other{Faltam {minutes} minutos}}."
+  "voiceLeft": "{minutes, plural, =1{Falta 1 minuto} other{Faltam {minutes} minutos}}.",
+  "cmNextShort": "Seguinte",
+  "cmSetTimer": "Pôr {minutes} min"
 }
