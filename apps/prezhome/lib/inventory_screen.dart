@@ -1,3 +1,4 @@
+import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'dart:async';
 
@@ -1131,11 +1132,10 @@ class _InventoryScreenState extends State<InventoryScreen> {
   Widget _buildPantryHeaderRow(_PantryHeaderRow row) => Padding(
     padding: EdgeInsets.fromLTRB(4, row.isFirstGroup ? 0 : 20, 0, 8),
     child: Text(
-      row.label.toUpperCase(),
+      row.label.sentenceCase,
       style: AppTextStyles.label.copyWith(
         fontSize: 11.5,
         fontWeight: FontWeight.w700,
-        letterSpacing: 0.8,
         color: AppColors.inkMuted,
       ),
     ),

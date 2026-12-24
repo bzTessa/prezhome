@@ -1421,8 +1421,8 @@
   "tskAllDoneToday": "Hoy está todo hecho",
   "tskNextBelow": "Lo siguiente, abajo.",
   "tskNothingLeft": "No queda nada pendiente.",
-  "tskScoreboard": "MARCADOR",
-  "tskPointsPerPerson": "PUNTOS POR PERSONA",
+  "tskScoreboard": "Marcador",
+  "tskPointsPerPerson": "Puntos por persona",
   "tskNoPoints": "Aún no hay puntos",
   "tskNoPointsHint": "Completa tareas para ir sumando.",
   "tskSomeDays": "Algunos días",
@@ -1943,7 +1943,7 @@
   "phNoType": "Sin tipo",
   "day": "Día",
   "phNothing": "No se ha reconocido ningún alimento. Añádelos a mano.",
-  "phFoods": "ALIMENTOS ({count})",
+  "phFoods": "Alimentos ({count})",
   "@phFoods": {
     "placeholders": {
       "count": {
@@ -1990,7 +1990,7 @@
   "date": "Fecha",
   "stkAddPantry": "Añadir a la despensa",
   "stkAddPantrySub": "Cada producto va a su zona",
-  "stkProducts": "PRODUCTOS ({count})",
+  "stkProducts": "Productos ({count})",
   "@stkProducts": {
     "placeholders": {
       "count": {
@@ -2092,7 +2092,7 @@
   "cmHandsFree": "Manos libres",
   "cmVoiceHint": "Di «siguiente», «anterior», «repite» o «temporizador»",
   "cmStop": "Parar",
-  "cmStepOf": "PASO {n} DE {total}",
+  "cmStepOf": "Paso {n} de {total}",
   "@cmStepOf": {
     "placeholders": {
       "n": {
@@ -2106,7 +2106,7 @@
   "cmTimerRunning": "Temporizador en marcha",
   "cmThen": "Luego",
   "cmNextStep": "Siguiente paso",
-  "cmBeforeStart": "ANTES DE EMPEZAR",
+  "cmBeforeStart": "Antes de empezar",
   "cmPrepTitle": "Ten a mano los ingredientes",
   "cmPrepHint": "Toca cada uno cuando lo tengas preparado.",
   "cmLetsGo": "Empezar a cocinar",
@@ -2721,7 +2721,7 @@
     }
   },
   "shWeekReady": "Tu semana está lista: comidas, cenas y lista de la compra",
-  "comingSoon": "PRÓXIMAMENTE",
+  "comingSoon": "Próximamente",
   "psSummary": "{distinct} productos distintos · {lines} compras",
   "@psSummary": {
     "placeholders": {
@@ -3218,8 +3218,8 @@
   "onbFoodTitle": "¿Hay algo que no se pueda comer en casa?",
   "onbFoodHint": "El plan de comidas nunca lo propondrá. Lo puedes cambiar en tu perfil.",
   "onbFoodNone": "Comemos de todo",
-  "onbFoodAllergies": "ALERGIAS O INTOLERANCIAS",
-  "onbFoodDiet": "DIETA",
+  "onbFoodAllergies": "Alergias o intolerancias",
+  "onbFoodDiet": "Dieta",
   "onbFoodVeg": "Vegetariana",
   "onbFoodVegan": "Vegana",
   "rdAllergyWarn": "Lleva {allergen} y alguien en casa no puede tomarlo.",
@@ -4397,18 +4397,18 @@
   "hwTodayDone": "Hoy ya cuenta. Con 6 días se completa.",
   "hwTodayPending": "Tacha una tarea o apunta una comida hoy.",
   "hwComplete": "¡Semana completa! Mira tu colección.",
-  "aisleFruitVeg": "Frutas y Verduras",
-  "aisleMeatFish": "Carnes y Pescados",
+  "aisleFruitVeg": "Frutas y verduras",
+  "aisleMeatFish": "Carnes y pescados",
   "aisleDairy": "Lácteos",
   "aisleReady": "Platos preparados",
   "aisleBakery": "Panadería",
   "aisleFrozen": "Congelados",
   "aisleTins": "Conservas",
-  "aislePastaCereal": "Pastas y Cereales",
+  "aislePastaCereal": "Pastas y cereales",
   "aisleSweets": "Dulces y snacks",
   "aisleDrinks": "Bebidas",
   "aisleHygiene": "Higiene",
-  "aisleCleaning": "Limpieza y Hogar",
+  "aisleCleaning": "Limpieza y hogar",
   "aisleSpices": "Condimentos",
   "aisleOther": "Sin categorizar",
   "zoneItemCount": "{count, plural, =1{1 producto} other{{count} productos}}",

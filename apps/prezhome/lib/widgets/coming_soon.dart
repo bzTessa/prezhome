@@ -39,7 +39,6 @@ class ComingSoon extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,
                   fontSize: 12,
-                  letterSpacing: 1,
                 ),
               ),
             ),

@@ -3572,13 +3572,13 @@ abstract class AppLocalizations {
   /// No description provided for @tskScoreboard.
   ///
   /// In es, this message translates to:
-  /// **'MARCADOR'**
+  /// **'Marcador'**
   String get tskScoreboard;
 
   /// No description provided for @tskPointsPerPerson.
   ///
   /// In es, this message translates to:
-  /// **'PUNTOS POR PERSONA'**
+  /// **'Puntos por persona'**
   String get tskPointsPerPerson;
 
   /// No description provided for @tskNoPoints.
@@ -4964,7 +4964,7 @@ abstract class AppLocalizations {
   /// No description provided for @phFoods.
   ///
   /// In es, this message translates to:
-  /// **'ALIMENTOS ({count})'**
+  /// **'Alimentos ({count})'**
   String phFoods(int count);
 
   /// No description provided for @phAddFood.
@@ -5120,7 +5120,7 @@ abstract class AppLocalizations {
   /// No description provided for @stkProducts.
   ///
   /// In es, this message translates to:
-  /// **'PRODUCTOS ({count})'**
+  /// **'Productos ({count})'**
   String stkProducts(int count);
 
   /// No description provided for @stkRaw.
@@ -5336,7 +5336,7 @@ abstract class AppLocalizations {
   /// No description provided for @cmStepOf.
   ///
   /// In es, this message translates to:
-  /// **'PASO {n} DE {total}'**
+  /// **'Paso {n} de {total}'**
   String cmStepOf(int n, int total);
 
   /// No description provided for @cmTimerRunning.
@@ -5360,7 +5360,7 @@ abstract class AppLocalizations {
   /// No description provided for @cmBeforeStart.
   ///
   /// In es, this message translates to:
-  /// **'ANTES DE EMPEZAR'**
+  /// **'Antes de empezar'**
   String get cmBeforeStart;
 
   /// No description provided for @cmPrepTitle.
@@ -7046,7 +7046,7 @@ abstract class AppLocalizations {
   /// No description provided for @comingSoon.
   ///
   /// In es, this message translates to:
-  /// **'PRÓXIMAMENTE'**
+  /// **'Próximamente'**
   String get comingSoon;
 
   /// No description provided for @psSummary.
@@ -7903,13 +7903,13 @@ abstract class AppLocalizations {
   /// No description provided for @onbFoodAllergies.
   ///
   /// In es, this message translates to:
-  /// **'ALERGIAS O INTOLERANCIAS'**
+  /// **'Alergias o intolerancias'**
   String get onbFoodAllergies;
 
   /// No description provided for @onbFoodDiet.
   ///
   /// In es, this message translates to:
-  /// **'DIETA'**
+  /// **'Dieta'**
   String get onbFoodDiet;
 
   /// No description provided for @onbFoodVeg.
@@ -10608,13 +10608,13 @@ abstract class AppLocalizations {
   /// No description provided for @aisleFruitVeg.
   ///
   /// In es, this message translates to:
-  /// **'Frutas y Verduras'**
+  /// **'Frutas y verduras'**
   String get aisleFruitVeg;
 
   /// No description provided for @aisleMeatFish.
   ///
   /// In es, this message translates to:
-  /// **'Carnes y Pescados'**
+  /// **'Carnes y pescados'**
   String get aisleMeatFish;
 
   /// No description provided for @aisleDairy.
@@ -10650,7 +10650,7 @@ abstract class AppLocalizations {
   /// No description provided for @aislePastaCereal.
   ///
   /// In es, this message translates to:
-  /// **'Pastas y Cereales'**
+  /// **'Pastas y cereales'**
   String get aislePastaCereal;
 
   /// No description provided for @aisleSweets.
@@ -10674,7 +10674,7 @@ abstract class AppLocalizations {
   /// No description provided for @aisleCleaning.
   ///
   /// In es, this message translates to:
-  /// **'Limpieza y Hogar'**
+  /// **'Limpieza y hogar'**
   String get aisleCleaning;
 
   /// No description provided for @aisleSpices.

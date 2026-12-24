@@ -6,6 +6,7 @@ import '../../models/ready_meal.dart';
 import '../../models/recipe.dart';
 import '../../services/not_cooking.dart';
 import '../../theme/app_theme.dart';
+import '../../utils/sentence_case.dart';
 import '../food_image.dart';
 import '../recipe_image.dart';
 
@@ -45,11 +46,10 @@ Future<NotCookingChoice?> showNotCookingSheet(
           Widget section(String title) => Padding(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
             child: Text(
-              title.toUpperCase(),
+              title.sentenceCase,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 0.8,
                 color: AppColors.inkMuted,
               ),
             ),

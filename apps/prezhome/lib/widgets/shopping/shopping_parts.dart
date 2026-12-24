@@ -7,6 +7,7 @@ import '../../theme/app_motion.dart';
 import '../../theme/app_section.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/aisle_label.dart';
+import '../../utils/sentence_case.dart';
 import '../../utils/shopping_display.dart';
 import '../animations/animated_counter.dart';
 import '../animations/spring_value.dart';
@@ -421,7 +422,7 @@ extension on ShoppingSummaryHeader {
                   (storeLabel == null
                           ? context.l.shopInStore
                           : context.l.shopInStoreAt(storeLabel!))
-                      .toUpperCase(),
+                      .sentenceCase,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.label.copyWith(

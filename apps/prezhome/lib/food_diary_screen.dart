@@ -1,3 +1,4 @@
+import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -891,10 +892,9 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.xs, bottom: AppSpacing.sm),
       child: Text(
-        label.toUpperCase(),
+        label.sentenceCase,
         style: AppTextStyles.label.copyWith(
           fontSize: 11.5,
-          letterSpacing: 0.9,
           fontWeight: FontWeight.w700,
           color: AppColors.inkMuted,
         ),

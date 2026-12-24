@@ -1,3 +1,4 @@
+import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'dart:async';
 import 'dart:math';
@@ -2208,7 +2209,7 @@ class _TodayHero extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  '${day(monday)} – ${day(sunday)}'.toUpperCase(),
+                  '${day(monday)} – ${day(sunday)}'.sentenceCase,
                   style: AppTextStyles.label.copyWith(
                     color: AppColors.terracottaText,
                   ),

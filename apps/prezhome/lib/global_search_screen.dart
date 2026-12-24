@@ -8,6 +8,7 @@ import 'services/global_search.dart';
 import 'theme/app_theme.dart';
 import 'utils/debouncer.dart';
 import 'utils/quick_capture.dart' show CaptureTarget;
+import 'utils/sentence_case.dart';
 import 'widgets/quick_capture_sheet.dart';
 import 'widgets/recipe_image.dart';
 
@@ -225,11 +226,10 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   Widget _sectionTitle(SearchKind kind, int n) => Padding(
     padding: const EdgeInsets.fromLTRB(4, AppSpacing.lg, 4, AppSpacing.sm),
     child: Text(
-      context.l.gsSection(kind.name).toUpperCase(),
+      context.l.gsSection(kind.name).sentenceCase,
       style: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w800,
-        letterSpacing: 0.8,
         color: AppColors.inkMuted,
       ),
     ),

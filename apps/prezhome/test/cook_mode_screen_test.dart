@@ -38,7 +38,7 @@ void main() {
     await tester.tap(find.text('abrir'));
     await tester.pumpAndSettle();
     expect(find.text('de 1', findRichText: true), findsNothing);
-    expect(find.textContaining('de 1', findRichText: true), findsOneWidget);
+    expect(find.textContaining('1  de 1', findRichText: true), findsOneWidget);
     await tester.tap(find.text('Terminar'));
     await tester.pumpAndSettle();
     expect(find.text('¡A comer!'), findsOneWidget);
@@ -68,7 +68,7 @@ void main() {
     );
 
     // Primero, los ingredientes a mano: tocar uno lo da por listo.
-    expect(find.text('ANTES DE EMPEZAR'), findsOneWidget);
+    expect(find.text('Antes de empezar'), findsOneWidget);
     expect(find.text('0 de 2 listos'), findsOneWidget);
     await tester.tap(find.text('1 cebolla', findRichText: true));
     await tester.pump();
@@ -76,7 +76,7 @@ void main() {
     await tester.tap(find.text('Empezar a cocinar'));
     await tester.pumpAndSettle();
 
-    expect(find.text('PASO 1 DE 2'), findsOneWidget);
+    expect(find.text('Paso 1 de 2'), findsOneWidget);
     expect(find.text('Siguiente paso'), findsOneWidget);
     // El paso enseña su ingrediente con la cantidad, ya marcado.
     expect(find.text('Necesitas'), findsOneWidget);
@@ -85,7 +85,7 @@ void main() {
 
     await tester.tap(find.text('Siguiente paso'));
     await tester.pumpAndSettle();
-    expect(find.text('PASO 2 DE 2'), findsOneWidget);
+    expect(find.text('Paso 2 de 2'), findsOneWidget);
     expect(find.text('30 min'), findsOneWidget);
     expect(find.text('Listo'), findsOneWidget);
 
@@ -175,13 +175,13 @@ void main() {
       ),
     );
 
-    expect(find.text('PASO 1 DE 3'), findsOneWidget);
-    await tester.tap(find.text('PASO 1 DE 3'));
+    expect(find.text('Paso 1 de 3'), findsOneWidget);
+    await tester.tap(find.text('Paso 1 de 3'));
     await tester.pumpAndSettle();
     expect(find.text('Todos los pasos'), findsOneWidget);
     await tester.tap(find.text('Cuece 18 minutos.').last);
     await tester.pumpAndSettle();
-    expect(find.text('PASO 3 DE 3'), findsOneWidget);
+    expect(find.text('Paso 3 de 3'), findsOneWidget);
     expect(find.text('Listo'), findsOneWidget);
   });
 
