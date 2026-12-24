@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'utils/sentence_case.dart';
 import 'widgets/plan/add_to_plan_sheet.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -1066,10 +1067,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     // (comida · aparato · congelable), título y los datos.
                     if (_overline(r) case final o?) ...[
                       Text(
-                        o.toUpperCase(),
+                        o.sentenceCase,
                         style: AppTextStyles.label.copyWith(
                           color: SectionColors.of(AppSection.comida).text,
-                          letterSpacing: 1.4,
                         ),
                       ),
                       const SizedBox(height: 6),

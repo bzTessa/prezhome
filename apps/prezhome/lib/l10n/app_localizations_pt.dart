@@ -2231,10 +2231,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tskNothingLeft => 'Não falta nada.';
 
   @override
-  String get tskScoreboard => 'PLACAR';
+  String get tskScoreboard => 'Placar';
 
   @override
-  String get tskPointsPerPerson => 'PONTOS POR PESSOA';
+  String get tskPointsPerPerson => 'Pontos por pessoa';
 
   @override
   String get tskNoPoints => 'Ainda não há pontos';
@@ -3135,7 +3135,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String phFoods(int count) {
-    return 'ALIMENTOS ($count)';
+    return 'Alimentos ($count)';
   }
 
   @override
@@ -3228,7 +3228,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String stkProducts(int count) {
-    return 'PRODUTOS ($count)';
+    return 'Produtos ($count)';
   }
 
   @override
@@ -3388,7 +3388,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String cmStepOf(int n, int total) {
-    return 'PASSO $n DE $total';
+    return 'Passo $n de $total';
   }
 
   @override
@@ -3401,7 +3401,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cmNextStep => 'Próximo passo';
 
   @override
-  String get cmBeforeStart => 'ANTES DE COMEÇAR';
+  String get cmBeforeStart => 'Antes de começar';
 
   @override
   String get cmPrepTitle => 'Tenha os ingredientes à mão';
@@ -4511,7 +4511,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'A tua semana está pronta: almoços, jantares e lista de compras';
 
   @override
-  String get comingSoon => 'EM BREVE';
+  String get comingSoon => 'Em breve';
 
   @override
   String psSummary(int distinct, int lines) {
@@ -5152,10 +5152,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onbFoodNone => 'Comemos de tudo';
 
   @override
-  String get onbFoodAllergies => 'ALERGIAS OU INTOLERÂNCIAS';
+  String get onbFoodAllergies => 'Alergias ou intolerâncias';
 
   @override
-  String get onbFoodDiet => 'DIETA';
+  String get onbFoodDiet => 'Dieta';
 
   @override
   String get onbFoodVeg => 'Vegetariana';

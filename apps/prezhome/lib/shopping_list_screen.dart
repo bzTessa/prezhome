@@ -1,3 +1,4 @@
+import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'dart:async';
 
@@ -1342,9 +1343,8 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   Text(
-                    ctx.l.changePhoto.toUpperCase(),
+                    ctx.l.changePhoto.sentenceCase,
                     style: AppTextStyles.labelMuted.copyWith(
-                      letterSpacing: 0.7,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -1377,9 +1377,8 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                   if (countOpts.length >= 2) ...[
                     const SizedBox(height: AppSpacing.lg),
                     Text(
-                      ctx.l.shopCountIn.toUpperCase(),
+                      ctx.l.shopCountIn.sentenceCase,
                       style: AppTextStyles.labelMuted.copyWith(
-                        letterSpacing: 0.7,
                         fontWeight: FontWeight.w800,
                       ),
                     ),

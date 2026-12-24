@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../utils/sentence_case.dart';
 import 'cat_glow.dart';
 
 /// Piezas de Ajustes: grupos con título y filas separadas por una línea, y la
@@ -38,11 +39,10 @@ class SettingsGroup extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(6, 0, 6, 8),
               child: Text(
-                title!.toUpperCase(),
+                title!.sentenceCase,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
                   color: AppColors.inkMuted,
                 ),
               ),

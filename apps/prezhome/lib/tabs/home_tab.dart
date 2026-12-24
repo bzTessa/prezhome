@@ -27,6 +27,7 @@ import '../models/kid_school.dart';
 import '../services/offline_provider.dart';
 import '../services/rows_cache.dart';
 import '../services/school_sandwiches.dart';
+import '../utils/sentence_case.dart';
 import '../widgets/person_avatar.dart';
 import '../widgets/kids/kid_school_section.dart';
 import '../models/peques_guide.dart';
@@ -1136,7 +1137,7 @@ class HomeTabState extends State<HomeTab> {
     );
     unawaited(
       HomeScreenWidget.update(
-        date: _todayLabel().toUpperCase(),
+        date: _todayLabel().sentenceCase,
         mealTag: m == null
             ? null
             : [
@@ -1445,7 +1446,7 @@ class HomeTabState extends State<HomeTab> {
             ? context.l.homeTomorrowTag(meal)
             : context.l.homeTodayTag(meal),
         PlanPrefs.current.value.timeOf(m.mealType),
-      ].join(' · ').toUpperCase(),
+      ].join(' · ').sentenceCase,
       title: m.title,
       subtitle: [
         if (m.ready)
@@ -1665,11 +1666,10 @@ class HomeTabState extends State<HomeTab> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                _todayLabel().toUpperCase(),
+                _todayLabel().sentenceCase,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 0.8,
                   color: AppColors.inkMuted,
                 ),
               ),
@@ -1721,11 +1721,10 @@ class HomeTabState extends State<HomeTab> {
           children: [
             Expanded(
               child: Text(
-                _todayLabel().toUpperCase(),
+                _todayLabel().sentenceCase,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 0.8,
                   color: AppColors.inkMuted,
                 ),
               ),
@@ -2398,11 +2397,10 @@ class HomeTabState extends State<HomeTab> {
                                     : context.l.homeTodayTag(
                                         context.l.mealType(next.mealType),
                                       ))
-                                .toUpperCase(),
+                                .sentenceCase,
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w800,
-                              letterSpacing: 0.5,
                               color: style.fg,
                             ),
                           ),
@@ -3551,11 +3549,10 @@ class HomeTabState extends State<HomeTab> {
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
-            text.toUpperCase(),
+            text.sentenceCase,
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w800,
-              letterSpacing: 0.8,
               color: AppColors.inkMuted,
             ),
           ),
@@ -4124,10 +4121,9 @@ class _CustomizeDashboardScreenState extends State<_CustomizeDashboardScreen> {
   }
 
   Widget _sectionLabel(String text) => Text(
-    text.toUpperCase(),
+    text.sentenceCase,
     style: TextStyle(
       fontSize: 12,
-      letterSpacing: 0.6,
       fontWeight: FontWeight.w800,
       color: AppColors.ink.withValues(alpha: 0.6),
     ),

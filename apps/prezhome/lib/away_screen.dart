@@ -13,6 +13,7 @@ import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
 import 'utils/friendly_error.dart';
 import 'utils/offline_actions.dart';
+import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 
 /// Lo de siempre para cerrar la casa, por clave (el texto sale de l10n).
@@ -296,11 +297,10 @@ class _AwayScreenState extends State<AwayScreen> {
   Widget _sectionTitle(String text) => Padding(
     padding: const EdgeInsets.fromLTRB(4, 22, 4, 8),
     child: Text(
-      text.toUpperCase(),
+      text.sentenceCase,
       style: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w800,
-        letterSpacing: 0.8,
         color: AppColors.inkMuted,
       ),
     ),

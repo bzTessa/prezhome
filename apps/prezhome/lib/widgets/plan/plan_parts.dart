@@ -7,6 +7,7 @@ import '../../services/meal_prep_planner.dart';
 import '../../theme/app_motion.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/meal_states.dart';
+import '../../utils/sentence_case.dart';
 import 'warm_plan_parts.dart';
 
 /// Piezas visuales del plan semanal de comidas.
@@ -110,7 +111,6 @@ class WeekDayStrip extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 0.4,
                   color: isSelected
                       ? AppColors.terracottaText
                       : AppColors.inkMuted,
@@ -279,11 +279,10 @@ class MealSlotCard extends StatelessWidget {
                               Row(
                                 children: [
                                   Text(
-                                    context.l.mealType(mealType).toUpperCase(),
+                                    context.l.mealType(mealType).sentenceCase,
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w800,
-                                      letterSpacing: 0.6,
                                       color: s.fg,
                                     ),
                                   ),
@@ -375,11 +374,10 @@ class MealSlotCard extends StatelessWidget {
                                         Text(
                                           context.l
                                               .mealType(mealType)
-                                              .toUpperCase(),
+                                              .sentenceCase,
                                           style: TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w800,
-                                            letterSpacing: 0.6,
                                             color: s.fg,
                                           ),
                                         ),
@@ -604,14 +602,13 @@ class MealSlotCard extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       [
-                        context.l.mealType(mealType).toUpperCase(),
+                        context.l.mealType(mealType).sentenceCase,
                         if (time != null)
                           inFast ? context.l.ppFastTime(time!) : time!,
                       ].join(' · '),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 0.6,
                         color: AppColors.ink.withValues(alpha: 0.7),
                       ),
                     ),
@@ -726,7 +723,6 @@ class PrepEventTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 0.6,
                       color: s.fg,
                     ),
                   ),
@@ -879,7 +875,7 @@ class _BatchRow extends StatelessWidget {
 /// Día de la semana abreviado en el idioma del dispositivo ("LUN", "MON").
 String _weekdayAbbr(BuildContext context, DateTime d) => DateFormat.E(
   Localizations.localeOf(context).toString(),
-).format(d).replaceAll('.', '').toUpperCase();
+).format(d).replaceAll('.', '').sentenceCase;
 
 /// Etiqueta pequeña del estado de una comida ("Toca cocinar", "Comido").
 class _StateChip extends StatelessWidget {

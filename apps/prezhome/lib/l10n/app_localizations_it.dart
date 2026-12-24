@@ -2231,10 +2231,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tskNothingLeft => 'Non resta niente da fare.';
 
   @override
-  String get tskScoreboard => 'CLASSIFICA';
+  String get tskScoreboard => 'Classifica';
 
   @override
-  String get tskPointsPerPerson => 'PUNTI PER PERSONA';
+  String get tskPointsPerPerson => 'Punti per persona';
 
   @override
   String get tskNoPoints => 'Ancora nessun punto';
@@ -3138,7 +3138,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String phFoods(int count) {
-    return 'ALIMENTI ($count)';
+    return 'Alimenti ($count)';
   }
 
   @override
@@ -3232,7 +3232,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String stkProducts(int count) {
-    return 'PRODOTTI ($count)';
+    return 'Prodotti ($count)';
   }
 
   @override
@@ -3392,7 +3392,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String cmStepOf(int n, int total) {
-    return 'PASSO $n DI $total';
+    return 'Passo $n di $total';
   }
 
   @override
@@ -3405,7 +3405,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get cmNextStep => 'Passo successivo';
 
   @override
-  String get cmBeforeStart => 'PRIMA DI INIZIARE';
+  String get cmBeforeStart => 'Prima di iniziare';
 
   @override
   String get cmPrepTitle => 'Tieni a portata di mano gli ingredienti';
@@ -4511,7 +4511,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'La tua settimana è pronta: pranzi, cene e lista della spesa';
 
   @override
-  String get comingSoon => 'PROSSIMAMENTE';
+  String get comingSoon => 'Prossimamente';
 
   @override
   String psSummary(int distinct, int lines) {
@@ -5153,10 +5153,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onbFoodNone => 'Mangiamo di tutto';
 
   @override
-  String get onbFoodAllergies => 'ALLERGIE O INTOLLERANZE';
+  String get onbFoodAllergies => 'Allergie o intolleranze';
 
   @override
-  String get onbFoodDiet => 'DIETA';
+  String get onbFoodDiet => 'Dieta';
 
   @override
   String get onbFoodVeg => 'Vegetariana';

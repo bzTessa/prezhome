@@ -2224,10 +2224,10 @@ class AppLocalizationsBs extends AppLocalizations {
   String get tskNothingLeft => 'Ništa nije ostalo.';
 
   @override
-  String get tskScoreboard => 'REZULTAT';
+  String get tskScoreboard => 'Rezultat';
 
   @override
-  String get tskPointsPerPerson => 'BODOVI PO OSOBI';
+  String get tskPointsPerPerson => 'Bodovi po osobi';
 
   @override
   String get tskNoPoints => 'Još nema bodova';
@@ -3106,7 +3106,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String phFoods(int count) {
-    return 'NAMIRNICE ($count)';
+    return 'Namirnice ($count)';
   }
 
   @override
@@ -3192,7 +3192,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String stkProducts(int count) {
-    return 'PROIZVODI ($count)';
+    return 'Proizvodi ($count)';
   }
 
   @override
@@ -3353,7 +3353,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String cmStepOf(int n, int total) {
-    return 'KORAK $n OD $total';
+    return 'Korak $n od $total';
   }
 
   @override
@@ -3366,7 +3366,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get cmNextStep => 'Sljedeći korak';
 
   @override
-  String get cmBeforeStart => 'PRIJE NEGO POČNEŠ';
+  String get cmBeforeStart => 'Prije nego počneš';
 
   @override
   String get cmPrepTitle => 'Pripremi sastojke';
@@ -4450,7 +4450,7 @@ class AppLocalizationsBs extends AppLocalizations {
       'Tvoja sedmica je spremna: ručkovi, večere i lista za kupovinu';
 
   @override
-  String get comingSoon => 'USKORO';
+  String get comingSoon => 'Uskoro';
 
   @override
   String psSummary(int distinct, int lines) {
@@ -5088,10 +5088,10 @@ class AppLocalizationsBs extends AppLocalizations {
   String get onbFoodNone => 'Jedemo sve';
 
   @override
-  String get onbFoodAllergies => 'ALERGIJE ILI NETOLERANCIJE';
+  String get onbFoodAllergies => 'Alergije ili netolerancije';
 
   @override
-  String get onbFoodDiet => 'PREHRANA';
+  String get onbFoodDiet => 'Prehrana';
 
   @override
   String get onbFoodVeg => 'Vegetarijanska';

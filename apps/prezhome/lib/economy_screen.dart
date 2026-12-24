@@ -1,3 +1,4 @@
+import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
@@ -490,7 +491,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
             _sectionLabel(
               context.l
                   .ecoTicketsOf(DateFormat.MMMM().format(_viewMonth))
-                  .toUpperCase(),
+                  .sentenceCase,
             ),
             const SizedBox(height: AppSpacing.sm),
             if (data.tickets.isEmpty)
@@ -500,8 +501,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
             if (widget.showPoints) ...[
               const SizedBox(height: AppSpacing.xxl),
               _sectionLabel(
-                '${context.l.tskPoints} · ${context.l.ecoRewards}'
-                    .toUpperCase(),
+                '${context.l.tskPoints} · ${context.l.ecoRewards}'.sentenceCase,
               ),
               const SizedBox(height: AppSpacing.sm),
               _balanceCard(data),
@@ -531,7 +531,6 @@ class _EconomyScreenState extends State<EconomyScreen> {
       text,
       style: AppTextStyles.label.copyWith(
         fontSize: 11.5,
-        letterSpacing: 0.9,
         fontWeight: FontWeight.w700,
         color: AppColors.inkMuted,
       ),

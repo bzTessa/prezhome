@@ -2228,10 +2228,10 @@ class AppLocalizationsCa extends AppLocalizations {
   String get tskNothingLeft => 'No queda res pendent.';
 
   @override
-  String get tskScoreboard => 'MARCADOR';
+  String get tskScoreboard => 'Marcador';
 
   @override
-  String get tskPointsPerPerson => 'PUNTS PER PERSONA';
+  String get tskPointsPerPerson => 'Punts per persona';
 
   @override
   String get tskNoPoints => 'Encara no hi ha punts';
@@ -3136,7 +3136,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String phFoods(int count) {
-    return 'ALIMENTS ($count)';
+    return 'Aliments ($count)';
   }
 
   @override
@@ -3230,7 +3230,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String stkProducts(int count) {
-    return 'PRODUCTES ($count)';
+    return 'Productes ($count)';
   }
 
   @override
@@ -3390,7 +3390,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String cmStepOf(int n, int total) {
-    return 'PAS $n DE $total';
+    return 'Pas $n de $total';
   }
 
   @override
@@ -3403,7 +3403,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get cmNextStep => 'Pas següent';
 
   @override
-  String get cmBeforeStart => 'ABANS DE COMENÇAR';
+  String get cmBeforeStart => 'Abans de començar';
 
   @override
   String get cmPrepTitle => 'Tingues a mà els ingredients';
@@ -4509,7 +4509,7 @@ class AppLocalizationsCa extends AppLocalizations {
       'La teva setmana és a punt: dinars, sopars i llista de la compra';
 
   @override
-  String get comingSoon => 'PROPERAMENT';
+  String get comingSoon => 'Properament';
 
   @override
   String psSummary(int distinct, int lines) {
@@ -5154,10 +5154,10 @@ class AppLocalizationsCa extends AppLocalizations {
   String get onbFoodNone => 'Mengem de tot';
 
   @override
-  String get onbFoodAllergies => 'AL·LÈRGIES O INTOLERÀNCIES';
+  String get onbFoodAllergies => 'Al·lèrgies o intoleràncies';
 
   @override
-  String get onbFoodDiet => 'DIETA';
+  String get onbFoodDiet => 'Dieta';
 
   @override
   String get onbFoodVeg => 'Vegetariana';
@@ -6932,10 +6932,10 @@ class AppLocalizationsCa extends AppLocalizations {
   String get hwComplete => 'Setmana completa! Mira la teva col·lecció.';
 
   @override
-  String get aisleFruitVeg => 'Fruites i Verdures';
+  String get aisleFruitVeg => 'Fruites i verdures';
 
   @override
-  String get aisleMeatFish => 'Carns i Peixos';
+  String get aisleMeatFish => 'Carns i peixos';
 
   @override
   String get aisleDairy => 'Làctics';
@@ -6953,7 +6953,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get aisleTins => 'Conserves';
 
   @override
-  String get aislePastaCereal => 'Pastes i Cereals';
+  String get aislePastaCereal => 'Pastes i cereals';
 
   @override
   String get aisleSweets => 'Dolços i snacks';
@@ -6965,7 +6965,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get aisleHygiene => 'Higiene';
 
   @override
-  String get aisleCleaning => 'Neteja i Llar';
+  String get aisleCleaning => 'Neteja i llar';
 
   @override
   String get aisleSpices => 'Condiments';

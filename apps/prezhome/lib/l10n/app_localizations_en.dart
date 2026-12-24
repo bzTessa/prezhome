@@ -2229,10 +2229,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tskNothingLeft => 'Nothing left to do.';
 
   @override
-  String get tskScoreboard => 'SCOREBOARD';
+  String get tskScoreboard => 'Scoreboard';
 
   @override
-  String get tskPointsPerPerson => 'POINTS PER PERSON';
+  String get tskPointsPerPerson => 'Points per person';
 
   @override
   String get tskNoPoints => 'No points yet';
@@ -3119,7 +3119,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String phFoods(int count) {
-    return 'FOODS ($count)';
+    return 'Foods ($count)';
   }
 
   @override
@@ -3212,7 +3212,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stkProducts(int count) {
-    return 'PRODUCTS ($count)';
+    return 'Products ($count)';
   }
 
   @override
@@ -3372,7 +3372,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String cmStepOf(int n, int total) {
-    return 'STEP $n OF $total';
+    return 'Step $n of $total';
   }
 
   @override
@@ -3385,7 +3385,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cmNextStep => 'Next step';
 
   @override
-  String get cmBeforeStart => 'BEFORE YOU START';
+  String get cmBeforeStart => 'Before you start';
 
   @override
   String get cmPrepTitle => 'Get your ingredients ready';
@@ -4500,7 +4500,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your week is ready: lunches, dinners and shopping list';
 
   @override
-  String get comingSoon => 'COMING SOON';
+  String get comingSoon => 'Coming soon';
 
   @override
   String psSummary(int distinct, int lines) {
@@ -5142,10 +5142,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbFoodNone => 'We eat everything';
 
   @override
-  String get onbFoodAllergies => 'ALLERGIES OR INTOLERANCES';
+  String get onbFoodAllergies => 'Allergies or intolerances';
 
   @override
-  String get onbFoodDiet => 'DIET';
+  String get onbFoodDiet => 'Diet';
 
   @override
   String get onbFoodVeg => 'Vegetarian';

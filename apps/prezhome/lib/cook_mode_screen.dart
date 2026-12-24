@@ -12,6 +12,7 @@ import 'theme/app_theme.dart';
 import 'utils/cook_step_hints.dart';
 import 'utils/cook_voice.dart';
 import 'utils/recipe_steps.dart';
+import 'utils/sentence_case.dart';
 import 'widgets/cat_glow.dart';
 import 'widgets/miau_character.dart';
 import 'l10n/l10n.dart';
@@ -643,7 +644,6 @@ class _CookModeScreenState extends State<CookModeScreen>
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w900,
-                                letterSpacing: 1,
                                 color: AppColors.woodDark,
                               ),
                             ),
@@ -1256,10 +1256,9 @@ class _CookModeScreenState extends State<CookModeScreen>
                 if (needs.isNotEmpty) ...[
                   const SizedBox(height: AppSpacing.xl),
                   Text(
-                    context.l.cmYouNeed.toUpperCase(),
+                    context.l.cmYouNeed.sentenceCase,
                     style: TextStyle(
                       fontSize: 12,
-                      letterSpacing: 1.2,
                       fontWeight: FontWeight.w800,
                       color: AppColors.inkMuted,
                     ),
