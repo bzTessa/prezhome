@@ -38,10 +38,7 @@ void main() {
     await tester.tap(find.text('abrir'));
     await tester.pumpAndSettle();
     expect(find.text('de 1', findRichText: true), findsNothing);
-    expect(
-      find.textContaining('1  de 1', findRichText: true),
-      findsOneWidget,
-    );
+    expect(find.textContaining('1  de 1', findRichText: true), findsOneWidget);
     await tester.tap(find.text('Terminar'));
     await tester.pumpAndSettle();
     expect(find.text('¡A comer!'), findsOneWidget);
