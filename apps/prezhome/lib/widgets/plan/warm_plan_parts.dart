@@ -5,6 +5,7 @@ import '../../l10n/l10n.dart';
 import '../../theme/app_motion.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/meal_states.dart';
+import '../../utils/sentence_case.dart';
 import '../cat_glow.dart';
 import '../recipe_category_chips.dart';
 import 'plan_parts.dart';
@@ -121,9 +122,9 @@ class WarmMealSlotCard extends StatelessWidget {
     final next = c.state == MealSlotState.next && !empty && !c.skipped;
     final done = c.state == MealSlotState.done && !empty && !c.skipped;
     final overline = [
-      context.l.mealType(c.mealType).toUpperCase(),
+      context.l.mealType(c.mealType).sentenceCase,
       if (c.time != null) c.inFast ? context.l.ppFastTime(c.time!) : c.time!,
-      if (c.skipped) context.l.ppEatOut.toUpperCase(),
+      if (c.skipped) context.l.ppEatOut,
     ].join(' · ');
 
     return Padding(
@@ -164,7 +165,6 @@ class WarmMealSlotCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
-                              letterSpacing: 1.1,
                               color: next ? AppColors.ink : AppColors.inkMuted,
                             ),
                           ),

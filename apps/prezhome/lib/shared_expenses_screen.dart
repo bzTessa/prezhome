@@ -1,3 +1,4 @@
+import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -179,11 +180,10 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
                       child: Text(
-                        context.l.sxPending.toUpperCase(),
+                        context.l.sxPending.sentenceCase,
                         style: AppTextStyles.label.copyWith(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 0.9,
                           color: AppColors.inkMuted,
                         ),
                       ),

@@ -9,6 +9,7 @@ import '../services/freezer_actions.dart';
 import '../services/offline_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/friendly_error.dart';
+import '../utils/sentence_case.dart';
 import 'shopping/shopping_parts.dart';
 import 'tactile_button.dart';
 
@@ -118,12 +119,8 @@ class _RecipeFreezerCardState extends State<RecipeFreezerCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            over.toUpperCase(),
-            style: AppTextStyles.label.copyWith(
-              color: color,
-              letterSpacing: 1.1,
-              fontSize: 11.5,
-            ),
+            over.sentenceCase,
+            style: AppTextStyles.label.copyWith(color: color, fontSize: 11.5),
           ),
           const SizedBox(height: 4),
           Text(title, style: AppTextStyles.bodyStrong),

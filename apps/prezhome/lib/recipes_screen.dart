@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'add_recipe_chooser.dart';
 import 'add_recipe_screen.dart';
+import 'utils/sentence_case.dart';
 import 'widgets/cat_glow.dart';
 import 'widgets/plan/add_to_plan_sheet.dart';
 import 'discover_recipes_screen.dart';
@@ -1448,11 +1449,10 @@ class _SectionHeader extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    tag!.toUpperCase(),
+                    tag!.sentenceCase,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 0.3,
                       color: AppColors.sage,
                     ),
                   ),

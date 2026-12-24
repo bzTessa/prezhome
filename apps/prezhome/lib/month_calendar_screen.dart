@@ -1,3 +1,4 @@
+import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -614,10 +615,9 @@ class _MonthCalendarScreenState extends State<MonthCalendarScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: Text(
-        text.toUpperCase(),
+        text.sentenceCase,
         style: TextStyle(
           fontSize: 11,
-          letterSpacing: 1,
           fontWeight: FontWeight.w700,
           color: AppColors.inkMuted,
         ),

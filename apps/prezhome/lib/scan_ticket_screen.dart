@@ -1090,7 +1090,6 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                     context.l.stkProducts(_items.length),
                     style: TextStyle(
                       fontSize: 12,
-                      letterSpacing: 1,
                       fontWeight: FontWeight.w700,
                       color: AppColors.inkMuted,
                     ),

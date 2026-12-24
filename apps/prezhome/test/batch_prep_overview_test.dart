@@ -42,6 +42,6 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(CookModeScreen), findsOneWidget);
-    expect(find.textContaining('PASO 1 DE'), findsOneWidget);
+    expect(find.textContaining('Paso 1 de'), findsOneWidget);
   });
 }

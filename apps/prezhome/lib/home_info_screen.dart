@@ -1,3 +1,4 @@
+import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -555,11 +556,10 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    _kindTitle(kind).toUpperCase(),
+                    _kindTitle(kind).sentenceCase,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 0.8,
                       color: AppColors.inkMuted,
                     ),
                   ),
