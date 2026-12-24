@@ -5324,7 +5324,7 @@ abstract class AppLocalizations {
   /// No description provided for @cmVoiceHint.
   ///
   /// In es, this message translates to:
-  /// **'Di «siguiente», «anterior», «repite» o «temporizador»'**
+  /// **'Di «siguiente», «repite», «¿cuánta sal?» o «pon 10 minutos»'**
   String get cmVoiceHint;
 
   /// No description provided for @cmStop.
@@ -15608,6 +15608,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Dinos tu nombre para que en casa sepan quién eres'**
   String get homeJoinNameNeeded;
+
+  /// No description provided for @cmTimeUp.
+  ///
+  /// In es, this message translates to:
+  /// **'Se acabó el tiempo'**
+  String get cmTimeUp;
+
+  /// No description provided for @cmResume.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir cocinando'**
+  String get cmResume;
+
+  /// No description provided for @cmLateAlarm.
+  ///
+  /// In es, this message translates to:
+  /// **'Con el móvil bloqueado puede sonar con retraso.'**
+  String get cmLateAlarm;
+
+  /// No description provided for @cmAllow.
+  ///
+  /// In es, this message translates to:
+  /// **'Permitir'**
+  String get cmAllow;
+
+  /// No description provided for @cmLess.
+  ///
+  /// In es, this message translates to:
+  /// **'Menos tiempo'**
+  String get cmLess;
+
+  /// No description provided for @cmMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Más tiempo'**
+  String get cmMore;
+
+  /// No description provided for @voiceLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'{minutes, plural, =1{Queda 1 minuto} other{Quedan {minutes} minutos}}.'**
+  String voiceLeft(int minutes);
 }
 
 class _AppLocalizationsDelegate

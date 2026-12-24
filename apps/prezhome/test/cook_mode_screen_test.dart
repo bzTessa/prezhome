@@ -122,13 +122,13 @@ void main() {
             CookStep(
               'Enciende el horno para lasaña',
               note: 'Horno · lasaña',
-              minutes: 40,
+              timers: [40],
             ),
             CookStep('Lava el arroz', note: 'arroz · Mientras tanto'),
             CookStep(
               'Enciende la olla para arroz',
               note: 'Olla · arroz',
-              minutes: 18,
+              timers: [18],
             ),
           ],
           ingredients: [],
@@ -184,6 +184,70 @@ void main() {
     expect(find.text('PASO 3 DE 3'), findsOneWidget);
     expect(find.text('Listo'), findsOneWidget);
   });
+
+  testWidgets('dos tiempos en un paso, minutos ajustables y +1 min', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CookModeScreen(
+          title: 'Arroz',
+          steps: [CookStep.fromText('Sofríe 5 minutos y cuece 18 minutos.')],
+          ingredients: const [],
+        ),
+      ),
+    );
+    expect(find.text('5 min'), findsOneWidget);
+    expect(find.text('18 min'), findsOneWidget);
+    await tester.tap(find.byTooltip('Más tiempo').first);
+    await tester.pump();
+    expect(find.text('6 min'), findsOneWidget);
+    await tester.tap(find.text('Iniciar').first);
+    await tester.pump();
+    expect(find.text('6:00'), findsNothing);
+    expect(find.text('06:00'), findsOneWidget);
+    await tester.tap(find.text('+1 min'));
+    await tester.pump();
+    expect(find.text('07:00'), findsOneWidget);
+    // El otro sigue sin empezar.
+    expect(find.text('Iniciar'), findsOneWidget);
+    await tester.tap(find.text('Parar'));
+    await tester.pump();
+  });
+
+  testWidgets(
+    'tenerlo a mano no es haberlo echado, y la cantidad sale una vez',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CookModeScreen(
+            title: 'Tortilla',
+            steps: [
+              CookStep.fromText('Fríe la patata.'),
+              CookStep.fromText('Escurre la patata.'),
+            ],
+            ingredients: const ['500 g de patata'],
+          ),
+        ),
+      );
+      await tester.tap(find.text('500 g de patata', findRichText: true));
+      await tester.tap(find.text('Empezar a cocinar'));
+      await tester.pumpAndSettle();
+      final chip = find.text('500 g de patata', findRichText: true);
+      expect(chip, findsOneWidget);
+      expect(find.byIcon(Icons.check_rounded), findsNothing);
+      await tester.tap(find.text('Siguiente paso'));
+      await tester.pumpAndSettle();
+      expect(chip, findsNothing);
+      expect(find.text('patata', findRichText: true), findsOneWidget);
+    },
+  );
 
   test('el gesto proyecta su impulso y avanza como mucho un paso', () {
     // Arrastre corto y lento: vuelve al paso en el que estaba.

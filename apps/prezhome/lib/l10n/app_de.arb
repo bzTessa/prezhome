@@ -869,7 +869,7 @@
   "cmExit": "Kochmodus beenden",
   "cmHandsFreeOff": "Freihändig aus",
   "cmHandsFree": "Freihändig",
-  "cmVoiceHint": "Sag «siguiente», «anterior», «repite» oder «temporizador» (Sprache vorerst nur Spanisch)",
+  "cmVoiceHint": "Sag „weiter“, „nochmal“, „wie viel Salz?“ oder „Timer 10 Minuten“",
   "cmStop": "Stopp",
   "cmStepOf": "SCHRITT {n} VON {total}",
   "cmTimerRunning": "Timer läuft",
@@ -2581,5 +2581,12 @@
   "homeFreezeFirst": "{count, plural, =1{Jetzt einfrieren: {names}. Läuft vor dem geplanten Tag ab} other{Jetzt einfrieren: {names}. Laufen vor dem geplanten Tag ab}}",
   "homeFreezeFirstSub": "Ins Gefrierfach und am Vortag herausnehmen",
   "homeJoinName": "Dein Name",
-  "homeJoinNameNeeded": "Sag uns deinen Namen, damit dein Haushalt weiß, wer du bist"
+  "homeJoinNameNeeded": "Sag uns deinen Namen, damit dein Haushalt weiß, wer du bist",
+  "cmTimeUp": "Zeit ist um",
+  "cmResume": "Weiterkochen",
+  "cmLateAlarm": "Bei gesperrtem Handy klingelt es evtl. verspätet.",
+  "cmAllow": "Erlauben",
+  "cmLess": "Weniger Zeit",
+  "cmMore": "Mehr Zeit",
+  "voiceLeft": "{minutes, plural, =1{Noch 1 Minute} other{Noch {minutes} Minuten}}."
 }

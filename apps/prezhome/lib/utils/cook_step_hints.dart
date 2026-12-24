@@ -103,7 +103,17 @@ const _weak = {
   'grandes', 'pequeño', 'pequeña', 'mediano', 'mediana', 'entero', 'entera', //
   'molido', 'molida', 'rallado', 'rallada', 'natural', 'virgen', 'extra', //
   'cocido', 'cocida', 'para', 'gusto', 'opcional', 'blanco', 'blanca', //
-  'negro', 'negra', 'rojo', 'roja', 'verde', 'tierno', 'tierna',
+  'negro', 'negra', 'rojo', 'roja', 'verde', 'tierno', 'tierna', //
+  'con', 'sin', 'por', 'los', 'las', 'una', 'uno', 'and', 'the', 'for', //
+  'muy', 'mas', 'tipo',
+};
+
+/// Productos hechos de otra cosa: "caldo de pollo" se reconoce por "caldo";
+/// un paso que dora el pollo no lo usa.
+const _madeOf = {
+  'aceite', 'caldo', 'concentrado', 'crema', 'fumet', 'harina', 'leche', //
+  'pan', 'pasta', 'pastilla', 'pure', 'salsa', 'sopa', 'vinagre', 'vino', //
+  'yogur', 'zumo', 'oil', 'stock', 'broth', 'sauce', 'flour',
 };
 
 /// Nombre del ingrediente sin la cantidad delante: "200 g de arroz" → "arroz".
@@ -134,15 +144,19 @@ List<int> ingredientsInStep(String step, List<String> lines) {
 
 /// Palabras del nombre que lo identifican: sin las débiles ni las cortas, y
 /// sin lo que va entre paréntesis ("(en lata)").
-List<String> _keys(String name) => [
-  for (final w in _words(name.replaceAll(RegExp(r'\(.*?\)'), ' ')))
-    if (w.length >= 4 && !_weak.contains(w) && !_units.contains(w)) w,
-];
+List<String> _keys(String name) {
+  final words = [
+    for (final w in _words(name.replaceAll(RegExp(r'\(.*?\)'), ' ')))
+      if (w.length >= 3 && !_weak.contains(w) && !_units.contains(w)) w,
+  ];
+  final made = words.where(_madeOf.contains).firstOrNull;
+  return made == null ? words : [made];
+}
 
 /// Singular aproximado: "tomates" y "tomate", "limones" y "limón" casan.
 String _stem(String w) {
   if (w.endsWith('es') && w.length > 5) return w.substring(0, w.length - 2);
-  if (w.endsWith('s') && w.length > 4) return w.substring(0, w.length - 1);
+  if (w.endsWith('s') && w.length > 3) return w.substring(0, w.length - 1);
   if (w.endsWith('e') && w.length > 4) return w.substring(0, w.length - 1);
   return w;
 }

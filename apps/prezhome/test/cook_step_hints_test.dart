@@ -57,4 +57,17 @@ void main() {
       'assets/images/coc_freir.png',
     );
   });
+
+  test('reconoce la sal y el ajo, y no confunde el caldo de pollo', () {
+    const ings = [
+      '1 pizca de sal',
+      '2 dientes de ajo',
+      '1 l de caldo de pollo',
+      '4 muslos de pollo',
+    ];
+    expect(ingredientsInStep('Añade sal y los ajos.', ings), [0, 1]);
+    expect(ingredientsInStep('Dora el pollo.', ings), [3]);
+    expect(ingredientsInStep('Vierte el caldo.', ings), [2]);
+    expect(ingredientsInStep('Hornea con calor por arriba.', ings), isEmpty);
+  });
 }

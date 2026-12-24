@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <!-- Avisos programados: se vuelven a poner al reiniciar el móvil. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Temporizador de cocina: que suene a su hora con el móvil bloqueado. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <!-- Ubicación aproximada: encontrar los súper cercanos al comparar o viajar. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <application

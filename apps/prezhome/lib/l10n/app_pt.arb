@@ -869,7 +869,7 @@
   "cmExit": "Sair do modo cozinha",
   "cmHandsFreeOff": "Desligar mãos livres",
   "cmHandsFree": "Mãos livres",
-  "cmVoiceHint": "Diz «siguiente», «anterior», «repite» ou «temporizador» (a voz funciona em espanhol por agora)",
+  "cmVoiceHint": "Diz «seguinte», «repete», «quanto sal?» ou «temporizador 10 minutos»",
   "cmStop": "Parar",
   "cmStepOf": "PASSO {n} DE {total}",
   "cmTimerRunning": "Temporizador a correr",
@@ -2581,5 +2581,12 @@
   "homeFreezeFirst": "{count, plural, =1{Congela já: {names}. Expira antes do dia do plano} other{Congela já: {names}. Expiram antes do dia do plano}}",
   "homeFreezeFirstSub": "Passa para o congelador e tira na véspera",
   "homeJoinName": "O teu nome",
-  "homeJoinNameNeeded": "Diz-nos o teu nome para que em casa saibam quem és"
+  "homeJoinNameNeeded": "Diz-nos o teu nome para que em casa saibam quem és",
+  "cmTimeUp": "Acabou o tempo",
+  "cmResume": "Continuar a cozinhar",
+  "cmLateAlarm": "Com o telemóvel bloqueado pode tocar com atraso.",
+  "cmAllow": "Permitir",
+  "cmLess": "Menos tempo",
+  "cmMore": "Mais tempo",
+  "voiceLeft": "{minutes, plural, =1{Falta 1 minuto} other{Faltam {minutes} minutos}}."
 }

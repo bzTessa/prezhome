@@ -3385,7 +3385,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get cmVoiceHint =>
-      'Di\' «siguiente», «anterior», «repite» o «temporizador» (per ora la voce è in spagnolo)';
+      'Di\' «avanti», «ripeti», «quanto sale?» o «timer 10 minuti»';
 
   @override
   String get cmStop => 'Ferma';
@@ -10705,4 +10705,33 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get homeJoinNameNeeded =>
       'Dicci il tuo nome così in casa sanno chi sei';
+
+  @override
+  String get cmTimeUp => 'Tempo scaduto';
+
+  @override
+  String get cmResume => 'Continua a cucinare';
+
+  @override
+  String get cmLateAlarm => 'Con il telefono bloccato può suonare in ritardo.';
+
+  @override
+  String get cmAllow => 'Consenti';
+
+  @override
+  String get cmLess => 'Meno tempo';
+
+  @override
+  String get cmMore => 'Più tempo';
+
+  @override
+  String voiceLeft(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Mancano $minutes minuti',
+      one: 'Manca 1 minuto',
+    );
+    return '$_temp0.';
+  }
 }

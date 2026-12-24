@@ -41,6 +41,7 @@ import 'widgets/recipe_image.dart';
 import 'widgets/recipe_warm_header.dart';
 import 'utils/friendly_error.dart';
 import 'utils/pantry_ideas.dart';
+import 'services/cook_session.dart';
 import 'utils/recipe_steps.dart';
 import 'utils/shopping_categories.dart';
 import 'widgets/list_skeleton.dart';
@@ -125,11 +126,23 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     _recipe = widget.recipe;
     if (widget.servings case final n? when n > 0) _servings = n;
     _ingredientsFuture = _fetchIngredients();
+    _loadCooking();
     _loadProfile();
     _loadCost();
     _loadPantry();
     _loadShopping();
     _loadRestrictions();
+  }
+
+  /// Se salió del modo cocina a medias: el botón ofrece seguir.
+  bool _cooking = false;
+
+  Future<void> _loadCooking() async {
+    final steps = splitRecipeSteps(_recipe.instructions ?? '');
+    if (steps.isEmpty) return;
+    final s = await CookSession.load(CookSession.keyOf(_recipe.title, steps));
+    final on = s != null && (s.page > 0 || s.timers.isNotEmpty);
+    if (mounted && on != _cooking) setState(() => _cooking = on);
   }
 
   /// Receta nueva de una semana con IA: se queda en tus recetas solo si
@@ -913,7 +926,10 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     final r = _recipe;
     final steps = r.instructions == null
         ? const <String>[]
-        : splitRecipeSteps(r.instructions!);
+        : [
+            for (final s in splitRecipeSteps(r.instructions!))
+              scaleStepAmounts(s, _servingsFactor),
+          ];
 
     return PopScope(
       canPop: false,
@@ -2091,6 +2107,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         ),
       ),
     );
+    _loadCooking();
     if (done == true && mounted) await _finishCooking();
   }
 
@@ -2173,7 +2190,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                             children: [
                               Flexible(
                                 child: Text(
-                                  context.l.rdCook,
+                                  _cooking
+                                      ? context.l.cmResume
+                                      : context.l.rdCook,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),

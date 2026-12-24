@@ -869,7 +869,7 @@
   "cmExit": "Exit cooking mode",
   "cmHandsFreeOff": "Turn off hands-free",
   "cmHandsFree": "Hands-free",
-  "cmVoiceHint": "Say «siguiente», «anterior», «repite» or «temporizador» (voice works in Spanish for now)",
+  "cmVoiceHint": "Say “next”, “repeat”, “how much salt?” or “timer 10 minutes”",
   "cmStop": "Stop",
   "cmStepOf": "STEP {n} OF {total}",
   "cmTimerRunning": "Timer running",
@@ -2709,5 +2709,12 @@
   "homeFreezeFirst": "{count, plural, =1{Freeze it now: {names}. It expires before its day in the plan} other{Freeze them now: {names}. They expire before their day in the plan}}",
   "homeFreezeFirstSub": "Move it to the freezer and take it out the day before",
   "homeJoinName": "Your name",
-  "homeJoinNameNeeded": "Tell us your name so your household knows who you are"
+  "homeJoinNameNeeded": "Tell us your name so your household knows who you are",
+  "cmTimeUp": "Time's up",
+  "cmResume": "Keep cooking",
+  "cmLateAlarm": "It may ring late while the phone is locked.",
+  "cmAllow": "Allow",
+  "cmLess": "Less time",
+  "cmMore": "More time",
+  "voiceLeft": "{minutes, plural, =1{1 minute left} other{{minutes} minutes left}}."
 }

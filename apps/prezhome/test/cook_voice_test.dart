@@ -29,4 +29,12 @@ void main() {
     // Las palabras de otro idioma no cuentan.
     expect(parseCookCommand('siguiente', 'en'), isNull);
   });
+
+  test('tiempos dichos y preguntas', () {
+    expect(parseCookCommand('pon diez minutos'), CookCommand.startTimer);
+    expect(parseCookCommand('avísame en 5 minutos'), CookCommand.startTimer);
+    expect(parseCookCommand('pon la mesa'), isNull);
+    expect(parseCookCommand('¿cuánto queda?'), CookCommand.howMuch);
+    expect(parseCookCommand('how much salt', 'en'), CookCommand.howMuch);
+  });
 }

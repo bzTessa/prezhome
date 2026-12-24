@@ -869,7 +869,7 @@
   "cmExit": "Quitter le mode cuisine",
   "cmHandsFreeOff": "Désactiver mains libres",
   "cmHandsFree": "Mains libres",
-  "cmVoiceHint": "Dis « siguiente », « anterior », « repite » ou « temporizador » (voix en espagnol pour l'instant)",
+  "cmVoiceHint": "Dis « suivant », « répète », « combien de sel ? » ou « minuteur 10 minutes »",
   "cmStop": "Arrêter",
   "cmStepOf": "ÉTAPE {n} SUR {total}",
   "cmTimerRunning": "Minuteur en cours",
@@ -2581,5 +2581,12 @@
   "homeFreezeFirst": "{count, plural, =1{À congeler maintenant : {names}. Périme avant son jour dans le menu} other{À congeler maintenant : {names}. Périment avant leur jour dans le menu}}",
   "homeFreezeFirstSub": "Mets-le au congélateur et sors-le la veille",
   "homeJoinName": "Ton prénom",
-  "homeJoinNameNeeded": "Dis-nous ton prénom pour que ta maison sache qui tu es"
+  "homeJoinNameNeeded": "Dis-nous ton prénom pour que ta maison sache qui tu es",
+  "cmTimeUp": "Temps écoulé",
+  "cmResume": "Continuer la recette",
+  "cmLateAlarm": "Téléphone verrouillé, il peut sonner en retard.",
+  "cmAllow": "Autoriser",
+  "cmLess": "Moins de temps",
+  "cmMore": "Plus de temps",
+  "voiceLeft": "{minutes, plural, =1{Il reste 1 minute} other{Il reste {minutes} minutes}}."
 }

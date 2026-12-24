@@ -2090,7 +2090,7 @@
   "cmExit": "Salir del modo cocina",
   "cmHandsFreeOff": "Quitar manos libres",
   "cmHandsFree": "Manos libres",
-  "cmVoiceHint": "Di «siguiente», «anterior», «repite» o «temporizador»",
+  "cmVoiceHint": "Di «siguiente», «repite», «¿cuánta sal?» o «pon 10 minutos»",
   "cmStop": "Parar",
   "cmStepOf": "PASO {n} DE {total}",
   "@cmStepOf": {
@@ -6863,5 +6863,19 @@
   },
   "homeFreezeFirstSub": "Pásalo al congelador y sácalo la víspera",
   "homeJoinName": "Tu nombre",
-  "homeJoinNameNeeded": "Dinos tu nombre para que en casa sepan quién eres"
+  "homeJoinNameNeeded": "Dinos tu nombre para que en casa sepan quién eres",
+  "cmTimeUp": "Se acabó el tiempo",
+  "cmResume": "Seguir cocinando",
+  "cmLateAlarm": "Con el móvil bloqueado puede sonar con retraso.",
+  "cmAllow": "Permitir",
+  "cmLess": "Menos tiempo",
+  "cmMore": "Más tiempo",
+  "voiceLeft": "{minutes, plural, =1{Queda 1 minuto} other{Quedan {minutes} minutos}}.",
+  "@voiceLeft": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }

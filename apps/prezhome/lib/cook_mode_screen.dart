@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
+import 'services/cook_alarm.dart';
+import 'services/cook_session.dart';
 import 'services/hands_free.dart';
 import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
@@ -15,16 +17,17 @@ import 'widgets/miau_character.dart';
 import 'l10n/l10n.dart';
 
 /// Un paso del modo cocina. [note] dice para qué receta es o si va mientras
-/// otra cosa se hace (en tandas); [minutes] ofrece un temporizador.
+/// otra cosa se hace (en tandas); [timers] son los minutos de cada
+/// temporizador que ofrece.
 class CookStep {
-  const CookStep(this.text, {this.note, this.minutes});
+  const CookStep(this.text, {this.note, this.timers = const []});
 
-  /// Paso de una receta suelta: el temporizador sale del propio texto.
-  CookStep.fromText(String text) : this(text, minutes: stepTimerMinutes(text));
+  /// Paso de una receta suelta: los temporizadores salen del propio texto.
+  CookStep.fromText(String text) : this(text, timers: stepTimers(text));
 
   final String text;
   final String? note;
-  final int? minutes;
+  final List<int> timers;
 }
 
 /// Modo cocina: un paso por pantalla con letra grande, para seguir la receta
@@ -41,6 +44,7 @@ class CookModeScreen extends StatefulWidget {
     required this.steps,
     required this.ingredients,
     this.initialStep = 0,
+    this.canLog = true,
   });
 
   final String title;
@@ -50,20 +54,33 @@ class CookModeScreen extends StatefulWidget {
   final List<String> ingredients;
   final int initialStep;
 
+  /// Al terminar se ofrece apuntarlo y descontar de casa. En una tanda no: el
+  /// plan ya lo lleva.
+  final bool canLog;
+
   @override
   State<CookModeScreen> createState() => _CookModeScreenState();
 }
 
-class _CookModeScreenState extends State<CookModeScreen> {
+class _CookModeScreenState extends State<CookModeScreen>
+    with WidgetsBindingObserver {
   /// Páginas antes del primer paso: la de tener los ingredientes a mano.
   late final int _prep = widget.ingredients.isEmpty ? 0 : 1;
   late final PageController _pages = PageController(initialPage: _page);
   late int _page = widget.initialStep > 0 ? widget.initialStep + _prep : 0;
-  final Set<int> _checkedIngredients = {};
 
-  /// Fin de cada temporizador en marcha, por paso. Con la hora de fin (y no
-  /// restando segundos) no se desfasa aunque la app pase a segundo plano.
-  final Map<int, DateTime> _timerEnds = {};
+  /// Ingredientes que ya se tienen a mano (pantalla de antes de empezar).
+  final Set<int> _ready = {};
+
+  /// Ingredientes ya echados en cada paso ("paso:ingrediente"). Aparte de
+  /// [_ready]: tener la sal en la encimera no es haberla echado.
+  final Set<String> _used = {};
+
+  final List<CookTimer> _timers = [];
+
+  /// Minutos elegidos con − y + antes de empezar, por "paso:cuál".
+  final Map<String, int> _chosen = {};
+
   Timer? _ticker;
 
   late final HandsFree _voice = HandsFree(onCommand: _onVoice);
@@ -72,18 +89,66 @@ class _CookModeScreenState extends State<CookModeScreen> {
   int get _total => widget.steps.length;
 
   /// Para el «¡A comer!» del final: cuánto se ha tardado.
-  final DateTime _startedAt = DateTime.now();
+  DateTime _startedAt = DateTime.now();
 
   /// Estilo cálido: se ha tocado «Terminar» y se ve la pantalla final.
   bool _finished = false;
 
+  late final String _sessionKey = CookSession.keyOf(widget.title, [
+    for (final s in widget.steps) s.text,
+  ]);
+
+  /// Guarda por dónde se va, para seguir si se sale o se cierra la app.
+  void _save() {
+    if (_finished) return;
+    CookSession(
+      page: _page,
+      ready: _ready,
+      used: _used,
+      timers: _timers,
+      startedAt: _startedAt,
+    ).save(_sessionKey);
+  }
+
+  Future<void> _restore() async {
+    if (widget.initialStep > 0) return;
+    final s = await CookSession.load(_sessionKey);
+    if (s == null || !mounted || _page != 0 || _finished) return;
+    setState(() {
+      _ready.addAll(s.ready.where((i) => i < widget.ingredients.length));
+      _used.addAll(s.used);
+      // Los que acabaron con la app cerrada ya avisaron.
+      _timers.addAll(
+        s.timers.where((t) => t.left > Duration.zero && t.step < _total),
+      );
+      _startedAt = s.startedAt;
+    });
+    if (_timers.isNotEmpty) _startTicker();
+    final page = s.page.clamp(0, _total + _prep - 1);
+    if (page > 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _pages.hasClients) _pages.jumpToPage(page);
+      });
+    }
+  }
+
   void _finish() {
     HapticFeedback.heavyImpact();
+    _endSession();
     if (_voiceOn) _voice.stop();
     setState(() {
       _finished = true;
       _voiceOn = false;
     });
+  }
+
+  /// Se ha terminado: nada que seguir ni que sonar.
+  void _endSession() {
+    for (final t in _timers) {
+      CookAlarm.cancel(t.id);
+    }
+    _timers.clear();
+    CookSession.clear(_sessionKey);
   }
 
   /// Paso que se ve; -1 en la página de ingredientes.
@@ -95,15 +160,37 @@ class _CookModeScreenState extends State<CookModeScreen> {
     for (final s in widget.steps) ingredientsInStep(s.text, widget.ingredients),
   ];
 
+  /// Paso en el que se echa por primera vez cada ingrediente: ahí va la
+  /// cantidad. Repetirla después haría echarla dos veces.
+  late final Map<int, int> _firstUse = {
+    for (var s = _total - 1; s >= 0; s--)
+      for (final i in _stepIngredients[s]) i: s,
+  };
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _restore();
     // Que la pantalla no se apague mientras se cocina.
     WakelockPlus.enable().catchError((_) {});
   }
 
+  bool _askedExact = false;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed || !_askedExact) return;
+    // Vuelve de dar el permiso: los que están en marcha, a la hora justa.
+    _askedExact = false;
+    for (final t in _timers) {
+      _schedule(t);
+    }
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _ticker?.cancel();
     if (_voiceOn) _voice.stop();
     WakelockPlus.disable().catchError((_) {});
@@ -125,6 +212,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
 
   void _onPageChanged(int p) {
     setState(() => _page = p);
+    _save();
     HapticFeedback.selectionClick();
     if (_voiceOn) _voice.say(_spoken(p));
   }
@@ -143,67 +231,133 @@ class _CookModeScreenState extends State<CookModeScreen> {
 
   // --- Temporizadores ---------------------------------------------------------
 
-  Duration _left(int step) {
-    final left = _timerEnds[step]!.difference(DateTime.now());
-    return left.isNegative ? Duration.zero : left;
-  }
+  static String _slotKey(int step, int slot) => '$step:$slot';
 
-  void _startTimer(int step) {
-    final minutes = widget.steps[step].minutes;
-    if (minutes == null) return;
-    HapticFeedback.mediumImpact();
-    setState(
-      () => _timerEnds[step] = DateTime.now().add(Duration(minutes: minutes)),
+  CookTimer? _timerAt(int step, int slot) =>
+      _timers.where((t) => t.step == step && t.slot == slot).firstOrNull;
+
+  /// De qué es: "Lentejas · Paso 3", o la receta de la tanda.
+  String _timerName(int step) =>
+      widget.steps[step].note ??
+      '${widget.title} · ${context.l.cmStep(step + 1)}';
+
+  Future<void> _schedule(CookTimer t) async {
+    await CookAlarm.schedule(
+      id: t.id,
+      title: context.l.cmTimeUp,
+      body: _timerName(t.step),
+      end: t.end,
     );
-    _ticker ??= Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    // Parado mientras se programaba (o salía el permiso): que no suene.
+    if (!_timers.contains(t)) await CookAlarm.cancel(t.id);
   }
 
-  void _stopTimer(int step) {
-    setState(() => _timerEnds.remove(step));
-    if (_timerEnds.isEmpty) {
+  void _startTicker() =>
+      _ticker ??= Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+
+  Future<void> _startTimer(int step, int slot, int minutes) async {
+    HapticFeedback.mediumImpact();
+    final total = Duration(minutes: minutes);
+    final timer = CookTimer(
+      step: step,
+      slot: slot,
+      id: CookAlarm.newId(),
+      end: DateTime.now().add(total),
+      total: total,
+    );
+    setState(() => _timers.add(timer));
+    _startTicker();
+    _save();
+    await _schedule(timer);
+    if (!mounted || _lateHintShown || await CookAlarm.exact()) return;
+    if (!mounted) return;
+    _lateHintShown = true;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(context.l.cmLateAlarm),
+        persist: false,
+        action: SnackBarAction(
+          label: context.l.cmAllow,
+          onPressed: () {
+            _askedExact = true;
+            CookAlarm.askExact();
+          },
+        ),
+      ),
+    );
+  }
+
+  /// El aviso de que puede sonar tarde, una vez por uso de la app.
+  static bool _lateHintShown = false;
+
+  void _addMinute(CookTimer t) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      t.end = t.end.add(const Duration(minutes: 1));
+      t.total += const Duration(minutes: 1);
+    });
+    _save();
+    _schedule(t);
+  }
+
+  void _stopTimer(CookTimer t) {
+    _drop(t);
+    CookAlarm.cancel(t.id);
+  }
+
+  void _drop(CookTimer t) {
+    setState(() => _timers.remove(t));
+    if (_timers.isEmpty) {
       _ticker?.cancel();
       _ticker = null;
     }
+    _save();
   }
 
   void _tick() {
     if (!mounted) return;
-    final done = [
-      for (final s in _timerEnds.keys)
-        if (_left(s) == Duration.zero) s,
-    ];
+    final done = _timers.where((t) => t.left == Duration.zero).toList();
     setState(() {});
-    for (final s in done) {
-      _stopTimer(s);
-      _timerDone(s);
+    for (final t in done) {
+      _drop(t);
+      _timerDone(t);
     }
   }
 
-  void _timerDone(int step) {
-    final what = widget.steps[step].note ?? context.l.cmStep(step + 1);
+  void _timerDone(CookTimer t) {
+    final step = t.step;
+    final what = _timerName(step);
     HapticFeedback.heavyImpact();
-    SystemSound.play(SystemSoundType.alert);
+    CookAlarm.ring(id: t.id, title: context.l.cmTimeUp, body: what);
     if (_voiceOn) _voice.say(context.l.voiceTime(what));
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(context.l.cmTime),
-        content: Text(what),
+        title: Text(context.l.cmTimeUp),
+        content: Text('$what\n\n${widget.steps[step].text}'),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.of(ctx).pop();
-              _go(step + _prep);
+              _startTimer(step, t.slot, 1);
             },
-            child: Text(context.l.cmSeeStep),
+            child: Text('+${context.l.minutesShort(1)}'),
           ),
+          if (step != _step)
+            TextButton(
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                _go(step + _prep);
+              },
+              child: Text(context.l.cmSeeStep),
+            ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(),
             child: Text(context.l.ok),
           ),
         ],
       ),
-    );
+    ).whenComplete(() => CookAlarm.cancel(t.id));
   }
 
   String _fmt(Duration d) {
@@ -235,7 +389,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
     _voice.say(_spoken(_page));
   }
 
-  void _onVoice(CookCommand command) {
+  void _onVoice(CookCommand command, String heard) {
     if (!mounted) return;
     switch (command) {
       case CookCommand.next:
@@ -245,21 +399,45 @@ class _CookModeScreenState extends State<CookModeScreen> {
       case CookCommand.repeat:
         _voice.say(_spoken(_page));
       case CookCommand.startTimer:
-        final minutes = _step < 0 ? null : widget.steps[_step].minutes;
-        if (minutes == null) {
+        // "Pon 10 minutos" manda; si no se dice cuánto, el del paso que aún
+        // no esté en marcha.
+        final step = _step < 0 ? 0 : _step;
+        final said = stepTimerMinutes(heard);
+        final times = widget.steps[step].timers;
+        final slot = said == null
+            ? [
+                for (var k = 0; k < times.length; k++)
+                  if (_timerAt(step, k) == null) k,
+              ].firstOrNull
+            : -1 - DateTime.now().millisecondsSinceEpoch;
+        if (slot == null || (said == null && _step < 0)) {
           _voice.say(context.l.voiceNoTime);
         } else {
-          _startTimer(_step);
+          final minutes = said ?? _chosen[_slotKey(step, slot)] ?? times[slot];
+          _startTimer(step, slot, minutes);
           _voice.say(context.l.voiceTimer(minutes));
         }
       case CookCommand.stopTimer:
-        final step = _timerEnds.containsKey(_step)
-            ? _step
-            : (_timerEnds.isEmpty ? null : _timerEnds.keys.first);
-        if (step != null) _stopTimer(step);
+        final timer =
+            _timers.where((t) => t.step == _step).firstOrNull ??
+            _timers.firstOrNull;
+        if (timer != null) _stopTimer(timer);
         _voice.say(
-          step == null ? context.l.voiceNoTimers : context.l.voiceStopped,
+          timer == null ? context.l.voiceNoTimers : context.l.voiceStopped,
         );
+      case CookCommand.howMuch:
+        // "¿Cuánta sal?" dice la cantidad; "¿cuánto queda?", el tiempo. Si no
+        // es ni lo uno ni lo otro, era una conversación: callada.
+        final lines = [
+          for (final i in ingredientsInStep(heard, widget.ingredients))
+            widget.ingredients[i],
+        ];
+        if (lines.isNotEmpty) {
+          _voice.say(lines.join('. '));
+        } else if (_timers.isNotEmpty) {
+          final next = _timers.reduce((a, b) => a.end.isBefore(b.end) ? a : b);
+          _voice.say(context.l.voiceLeft((next.left.inSeconds / 60).ceil()));
+        }
       case CookCommand.ingredients:
         _voice.say(
           widget.ingredients.isEmpty
@@ -300,7 +478,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
                     ),
                     Text(
                       context.l.cmIngredientsReady(
-                        _checkedIngredients.length,
+                        _ready.length,
                         widget.ingredients.length,
                       ),
                       style: TextStyle(
@@ -313,14 +491,13 @@ class _CookModeScreenState extends State<CookModeScreen> {
                 const SizedBox(height: AppSpacing.sm),
                 for (var i = 0; i < widget.ingredients.length; i++)
                   CheckboxListTile(
-                    value: _checkedIngredients.contains(i),
+                    value: _ready.contains(i),
                     onChanged: (v) {
                       setSheet(() {});
                       setState(() {
-                        v == true
-                            ? _checkedIngredients.add(i)
-                            : _checkedIngredients.remove(i);
+                        v == true ? _ready.add(i) : _ready.remove(i);
                       });
+                      _save();
                     },
                     controlAffinity: ListTileControlAffinity.leading,
                     contentPadding: EdgeInsets.zero,
@@ -329,10 +506,10 @@ class _CookModeScreenState extends State<CookModeScreen> {
                       widget.ingredients[i],
                       style: TextStyle(
                         fontSize: 18,
-                        decoration: _checkedIngredients.contains(i)
+                        decoration: _ready.contains(i)
                             ? TextDecoration.lineThrough
                             : null,
-                        color: _checkedIngredients.contains(i)
+                        color: _ready.contains(i)
                             ? AppColors.inkMuted
                             : AppColors.ink,
                       ),
@@ -349,8 +526,9 @@ class _CookModeScreenState extends State<CookModeScreen> {
   void _toggleIngredient(int i) {
     HapticFeedback.selectionClick();
     setState(() {
-      if (!_checkedIngredients.remove(i)) _checkedIngredients.add(i);
+      if (!_ready.remove(i)) _ready.add(i);
     });
+    _save();
   }
 
   @override
@@ -415,7 +593,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
                 style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
               ),
             ),
-          _timers(),
+          _otherTimers(),
           Expanded(
             child: PageView.builder(
               controller: _pages,
@@ -649,7 +827,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
                       ),
                     ),
                   ),
-                  if (step >= 0 && _timerEnds.containsKey(step))
+                  if (step >= 0 && _timers.any((t) => t.step == step))
                     Padding(
                       padding: const EdgeInsets.only(left: AppSpacing.sm),
                       child: Icon(Icons.timer_rounded, color: AppColors.gold),
@@ -671,10 +849,10 @@ class _CookModeScreenState extends State<CookModeScreen> {
   /// Los temporizadores en marcha de OTROS pasos (el del paso que se ve ya
   /// está en grande en la página), el que acaba antes arriba; tocar uno
   /// lleva a su paso.
-  Widget _timers() {
-    final steps = _timerEnds.keys.where((s) => s != _step).toList()
-      ..sort((a, b) => _timerEnds[a]!.compareTo(_timerEnds[b]!));
-    if (steps.isEmpty) return const SizedBox.shrink();
+  Widget _otherTimers() {
+    final others = _timers.where((t) => t.step != _step).toList()
+      ..sort((a, b) => a.end.compareTo(b.end));
+    if (others.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.xl,
@@ -684,7 +862,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
       ),
       child: Column(
         children: [
-          for (final s in steps)
+          for (final t in others)
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.xs),
               child: Material(
@@ -692,7 +870,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
                 borderRadius: AppRadius.pillRadius,
                 child: InkWell(
                   borderRadius: AppRadius.pillRadius,
-                  onTap: () => _go(s + _prep),
+                  onTap: () => _go(t.step + _prep),
                   child: Padding(
                     padding: const EdgeInsets.only(left: AppSpacing.lg),
                     child: Row(
@@ -700,7 +878,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
                         Icon(Icons.timer_rounded, color: AppColors.gold),
                         const SizedBox(width: AppSpacing.sm),
                         Text(
-                          _fmt(_left(s)),
+                          _fmt(t.left),
                           style: TextStyle(
                             color: AppColors.cream,
                             fontSize: 20,
@@ -711,7 +889,8 @@ class _CookModeScreenState extends State<CookModeScreen> {
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
                           child: Text(
-                            widget.steps[s].note ?? context.l.cmStep(s + 1),
+                            widget.steps[t.step].note ??
+                                context.l.cmStep(t.step + 1),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -720,7 +899,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
                           ),
                         ),
                         TextButton(
-                          onPressed: () => _stopTimer(s),
+                          onPressed: () => _stopTimer(t),
                           style: TextButton.styleFrom(
                             foregroundColor: AppColors.cream,
                           ),
@@ -773,7 +952,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
         const SizedBox(height: AppSpacing.lg),
         Text(
           context.l.cmIngredientsReady(
-            _checkedIngredients.length,
+            _ready.length,
             widget.ingredients.length,
           ),
           style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.sage),
@@ -789,7 +968,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
   }
 
   Widget _prepRow(int i) {
-    final done = _checkedIngredients.contains(i);
+    final done = _ready.contains(i);
     return Semantics(
       checked: done,
       child: Material(
@@ -848,7 +1027,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
   }
 
   /// "200 g arroz" con la cantidad en color: lo que más se busca al cocinar.
-  Widget _ingredientText(int i, double size) {
+  Widget _ingredientText(int i, double size, {bool amount = true}) {
     final line = widget.ingredients[i];
     // "2 cucharadas de aceite": en color solo "2 cucharadas".
     final qty = line
@@ -859,7 +1038,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
     return Text.rich(
       TextSpan(
         children: [
-          if (qty.isNotEmpty)
+          if (amount && qty.isNotEmpty)
             TextSpan(
               text: '$qty ',
               style: TextStyle(
@@ -867,7 +1046,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
                 color: AppColors.terracottaText,
               ),
             ),
-          TextSpan(text: name),
+          TextSpan(text: amount ? name : ingredientName(widget.ingredients[i])),
         ],
       ),
       style: TextStyle(
@@ -953,12 +1132,12 @@ class _CookModeScreenState extends State<CookModeScreen> {
             Wrap(
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.sm,
-              children: [for (final n in needs) _needChip(n)],
+              children: [for (final n in needs) _needChip(i, n)],
             ),
           ],
-          if (step.minutes != null) ...[
-            const SizedBox(height: AppSpacing.xxl),
-            _timerCard(i, step.minutes!),
+          for (final slot in _slots(i)) ...[
+            const SizedBox(height: AppSpacing.xl),
+            _timerCard(i, slot),
           ],
           if (i < _total - 1) ...[
             const SizedBox(height: AppSpacing.xxxl),
@@ -1089,15 +1268,15 @@ class _CookModeScreenState extends State<CookModeScreen> {
                   Wrap(
                     spacing: AppSpacing.sm,
                     runSpacing: AppSpacing.sm,
-                    children: [for (final n in needs) _needChip(n)],
+                    children: [for (final n in needs) _needChip(i, n)],
                   ),
                 ],
               ],
             ),
           ),
-          if (step.minutes != null) ...[
+          for (final slot in _slots(i)) ...[
             const SizedBox(height: AppSpacing.md),
-            _timerCard(i, step.minutes!),
+            _timerCard(i, slot),
           ],
           if (i < _total - 1) ...[
             const SizedBox(height: AppSpacing.lg),
@@ -1197,14 +1376,17 @@ class _CookModeScreenState extends State<CookModeScreen> {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  child: Text(context.l.cmDoneSave),
+                  child: Text(
+                    widget.canLog ? context.l.cmDoneSave : context.l.ready,
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                child: Text(context.l.cmDoneLater),
-              ),
+              if (widget.canLog)
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(false),
+                  child: Text(context.l.cmDoneLater),
+                ),
             ],
           ),
         ),
@@ -1253,9 +1435,11 @@ class _CookModeScreenState extends State<CookModeScreen> {
     );
   }
 
-  /// Ingrediente del paso con su cantidad; tocarlo lo da por listo.
-  Widget _needChip(int i) {
-    final done = _checkedIngredients.contains(i);
+  /// Ingrediente del paso, con su cantidad la primera vez que sale; tocarlo
+  /// lo da por echado.
+  Widget _needChip(int step, int i) {
+    final key = '$step:$i';
+    final done = _used.contains(key);
     return Semantics(
       checked: done,
       child: Material(
@@ -1268,7 +1452,13 @@ class _CookModeScreenState extends State<CookModeScreen> {
         ),
         child: InkWell(
           customBorder: const StadiumBorder(),
-          onTap: () => _toggleIngredient(i),
+          onTap: () {
+            HapticFeedback.selectionClick();
+            setState(() {
+              if (!_used.remove(key)) _used.add(key);
+            });
+            _save();
+          },
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48),
             child: Padding(
@@ -1278,7 +1468,9 @@ class _CookModeScreenState extends State<CookModeScreen> {
                 children: [
                   _check(done, 24),
                   const SizedBox(width: AppSpacing.sm),
-                  Flexible(child: _ingredientText(i, 17)),
+                  Flexible(
+                    child: _ingredientText(i, 17, amount: _firstUse[i] == step),
+                  ),
                 ],
               ),
             ),
@@ -1348,11 +1540,29 @@ class _CookModeScreenState extends State<CookModeScreen> {
         ),
       };
 
-  /// Temporizador del paso en grande: los minutos, o la cuenta atrás con un
-  /// anillo que se vacía, y un solo botón para iniciar o parar.
-  Widget _timerCard(int i, int minutes) {
-    final running = _timerEnds.containsKey(i);
-    final left = running ? _left(i) : Duration(minutes: minutes);
+  /// Los temporizadores del paso: los que dice el texto y los pedidos por voz.
+  List<int> _slots(int step) => [
+    for (var k = 0; k < widget.steps[step].timers.length; k++) k,
+    for (final t in _timers)
+      if (t.step == step && t.slot < 0) t.slot,
+  ];
+
+  /// Temporizador del paso en grande. Parado, los minutos con − y + para
+  /// ajustarlos; en marcha, la cuenta atrás con un anillo que se vacía.
+  Widget _timerCard(int i, int slot) {
+    final timer = _timerAt(i, slot);
+    final running = timer != null;
+    final key = _slotKey(i, slot);
+    final minutes = running
+        ? timer.total.inMinutes
+        : _chosen[key] ?? widget.steps[i].timers[slot];
+    final left = running ? timer.left : Duration(minutes: minutes);
+    void choose(int delta) {
+      HapticFeedback.selectionClick();
+      setState(() => _chosen[key] = (minutes + delta).clamp(1, 24 * 60));
+    }
+
+    final jump = minutes >= 60 ? 5 : 1;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: AppColors.warm
@@ -1365,84 +1575,139 @@ class _CookModeScreenState extends State<CookModeScreen> {
               radius: AppRadius.lg,
               color: running ? AppColors.goldBg : null,
             ),
-      child: Row(
+      child: Column(
         children: [
-          SizedBox(
-            width: 52,
-            height: 52,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                CircularProgressIndicator(
-                  value: left.inSeconds / (minutes * 60),
-                  strokeWidth: 4,
-                  color: AppColors.terracotta,
-                  backgroundColor: AppColors.line,
-                ),
-                if (AppColors.warm)
-                  CatGlow(
-                    child: Image.asset(
-                      'assets/images/coc_temporizador.png',
-                      width: 30,
-                      height: 30,
-                      cacheWidth: 90,
-                      excludeFromSemantics: true,
+          Row(
+            children: [
+              SizedBox(
+                width: 52,
+                height: 52,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    CircularProgressIndicator(
+                      value: running
+                          ? left.inSeconds / timer.total.inSeconds
+                          : 1,
+                      strokeWidth: 4,
+                      color: AppColors.terracotta,
+                      backgroundColor: AppColors.line,
                     ),
-                  )
-                else
-                  Icon(Icons.timer_outlined, color: AppColors.ink),
+                    if (AppColors.warm)
+                      CatGlow(
+                        child: Image.asset(
+                          'assets/images/coc_temporizador.png',
+                          width: 30,
+                          height: 30,
+                          cacheWidth: 90,
+                          excludeFromSemantics: true,
+                        ),
+                      )
+                    else
+                      Icon(Icons.timer_outlined, color: AppColors.ink),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpacing.lg),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      running ? context.l.cmTimerRunning : context.l.cmTimer,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.inkMuted,
+                      ),
+                    ),
+                    Text(
+                      running ? _fmt(left) : context.l.minutesShort(minutes),
+                      style: TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.ink,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (!running) ...[
+                _roundButton(
+                  Icons.remove_rounded,
+                  context.l.cmLess,
+                  minutes > jump ? () => choose(-jump) : null,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                _roundButton(
+                  Icons.add_rounded,
+                  context.l.cmMore,
+                  () => choose(jump),
+                ),
               ],
-            ),
+            ],
           ),
-          const SizedBox(width: AppSpacing.lg),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  running ? context.l.cmTimerRunning : context.l.cmTimer,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.inkMuted,
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            children: [
+              if (running) ...[
+                Expanded(
+                  child: SizedBox(
+                    height: 52,
+                    child: OutlinedButton(
+                      onPressed: () => _addMinute(timer),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.ink,
+                        side: BorderSide(color: AppColors.ink, width: 1.5),
+                      ),
+                      child: Text('+${context.l.minutesShort(1)}'),
+                    ),
                   ),
                 ),
-                Text(
-                  running ? _fmt(left) : context.l.minutesShort(minutes),
-                  style: TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.ink,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
+                const SizedBox(width: AppSpacing.sm),
               ],
-            ),
-          ),
-          SizedBox(
-            height: 52,
-            child: running
-                ? OutlinedButton(
-                    onPressed: () => _stopTimer(i),
-                    style: OutlinedButton.styleFrom(
-                      side: BorderSide(color: AppColors.ink, width: 1.5),
-                    ),
-                    child: Text(context.l.cmStop),
-                  )
-                : FilledButton.icon(
-                    onPressed: () => _startTimer(i),
-                    icon: const Icon(Icons.play_arrow_rounded),
-                    label: Text(context.l.start),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.terracotta,
-                      foregroundColor: AppColors.onBrand,
-                    ),
-                  ),
+              Expanded(
+                child: SizedBox(
+                  height: 52,
+                  child: running
+                      ? OutlinedButton(
+                          onPressed: () => _stopTimer(timer),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.ink,
+                            side: BorderSide(color: AppColors.ink, width: 1.5),
+                          ),
+                          child: Text(context.l.cmStop),
+                        )
+                      : FilledButton.icon(
+                          onPressed: () => _startTimer(i, slot, minutes),
+                          icon: const Icon(Icons.play_arrow_rounded),
+                          label: Text(context.l.start),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppColors.terracotta,
+                            foregroundColor: AppColors.onTerracotta,
+                          ),
+                        ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
+
+  Widget _roundButton(IconData icon, String label, VoidCallback? onTap) =>
+      IconButton(
+        onPressed: onTap,
+        tooltip: label,
+        icon: Icon(icon),
+        style: IconButton.styleFrom(
+          fixedSize: const Size.square(48),
+          foregroundColor: AppColors.ink,
+          backgroundColor: AppColors.iconTile,
+        ),
+      );
 
   /// Lo que viene después, en suave y con su icono; tocarlo avanza.
   Widget _nextPreview(int next) {
@@ -1547,7 +1812,10 @@ class _CookModeScreenState extends State<CookModeScreen> {
                   onPressed: _isLast
                       ? (AppColors.warm
                             ? _finish
-                            : () => Navigator.of(context).pop(true))
+                            : () {
+                                _endSession();
+                                Navigator.of(context).pop(true);
+                              })
                       : () => _go(_page + 1),
                   iconAlignment: IconAlignment.end,
                   icon: Icon(

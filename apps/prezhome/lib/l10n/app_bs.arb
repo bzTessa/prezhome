@@ -869,7 +869,7 @@
   "cmExit": "Izađi iz načina kuhanja",
   "cmHandsFreeOff": "Isključi bez ruku",
   "cmHandsFree": "Bez ruku",
-  "cmVoiceHint": "Reci «siguiente», «anterior», «repite» ili «temporizador» (glas za sada radi na španskom)",
+  "cmVoiceHint": "Reci «dalje», «ponovi», «koliko soli?» ili «tajmer 10 minuta»",
   "cmStop": "Zaustavi",
   "cmStepOf": "KORAK {n} OD {total}",
   "cmTimerRunning": "Tajmer radi",
@@ -2581,5 +2581,12 @@
   "homeFreezeFirst": "{count, plural, =1{Zamrzni odmah: {names}. Ističe prije dana u planu} other{Zamrzni odmah: {names}. Ističu prije dana u planu}}",
   "homeFreezeFirstSub": "Stavi u zamrzivač i izvadi dan ranije",
   "homeJoinName": "Tvoje ime",
-  "homeJoinNameNeeded": "Reci nam svoje ime da ukućani znaju ko si"
+  "homeJoinNameNeeded": "Reci nam svoje ime da ukućani znaju ko si",
+  "cmTimeUp": "Vrijeme je isteklo",
+  "cmResume": "Nastavi kuhati",
+  "cmLateAlarm": "Dok je telefon zaključan, može zazvoniti sa zakašnjenjem.",
+  "cmAllow": "Dozvoli",
+  "cmLess": "Manje vremena",
+  "cmMore": "Više vremena",
+  "voiceLeft": "{minutes, plural, one{Još {minutes} minuta} few{Još {minutes} minute} other{Još {minutes} minuta}}."
 }

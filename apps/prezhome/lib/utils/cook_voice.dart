@@ -1,7 +1,17 @@
 /// Lógica PURA de las órdenes de voz del modo cocina (manos libres).
 library;
 
-enum CookCommand { next, previous, repeat, startTimer, stopTimer, ingredients }
+import 'recipe_steps.dart';
+
+enum CookCommand {
+  next,
+  previous,
+  repeat,
+  startTimer,
+  stopTimer,
+  ingredients,
+  howMuch,
+}
 
 /// Palabras de cada orden por idioma (sin tildes): siguiente, anterior,
 /// repetir, temporizador, parar e ingredientes.
@@ -72,6 +82,18 @@ const _words = <String, List<Set<String>>>{
   ],
 };
 
+/// "¿Cuánto queda?", "¿cuánta sal?".
+const _howMuch = <String, Set<String>>{
+  'es': {'cuanto', 'cuanta', 'cuantos', 'cuantas'},
+  'en': {'much', 'many'},
+  'de': {'wieviel', 'wieviele', 'viel', 'viele'},
+  'fr': {'combien'},
+  'it': {'quanto', 'quanta', 'quanti', 'quante'},
+  'pt': {'quanto', 'quanta', 'quantos', 'quantas'},
+  'ca': {'quant', 'quanta', 'quants', 'quantes'},
+  'bs': {'koliko'},
+};
+
 const _from = 'áàâäãéèêëíìîïóòôöõúùûüçćčšžđß';
 const _to = 'aaaaaeeeeiiiiooooouuuucccszds';
 
@@ -86,6 +108,14 @@ CookCommand? parseCookCommand(String heard, [String lang = 'es']) {
   final [next, previous, repeat, timer, stop, ingredients] =
       _words[lang] ?? _words['es']!;
   final words = s.split(RegExp(r'[^a-zñ]+')).toSet();
+  if (words.any(_howMuch[lang]?.contains ?? (_) => false)) {
+    return CookCommand.howMuch;
+  }
+  // "Pon 10 minutos" vale como "pon un temporizador de 10 minutos".
+  if (words.any(const {'pon', 'ponme', 'avisa', 'avisame'}.contains) &&
+      stepTimers(heard).isNotEmpty) {
+    return CookCommand.startTimer;
+  }
   if (words.any(timer.contains)) {
     return words.any(stop.contains)
         ? CookCommand.stopTimer

@@ -869,7 +869,7 @@
   "cmExit": "Surt del mode cuina",
   "cmHandsFreeOff": "Treu mans lliures",
   "cmHandsFree": "Mans lliures",
-  "cmVoiceHint": "Digues «següent», «anterior», «repeteix» o «temporitzador»",
+  "cmVoiceHint": "Digues «següent», «repeteix», «quanta sal?» o «temporitzador 10 minuts»",
   "cmStop": "Atura",
   "cmStepOf": "PAS {n} DE {total}",
   "cmTimerRunning": "Temporitzador en marxa",
@@ -2581,5 +2581,12 @@
   "homeFreezeFirst": "{count, plural, =1{Congela-ho ja: {names}. Caduca abans del dia del pla} other{Congela-ho ja: {names}. Caduquen abans del dia del pla}}",
   "homeFreezeFirstSub": "Passa-ho al congelador i treu-ho el dia abans",
   "homeJoinName": "El teu nom",
-  "homeJoinNameNeeded": "Digues-nos el teu nom perquè a casa sàpiguen qui ets"
+  "homeJoinNameNeeded": "Digues-nos el teu nom perquè a casa sàpiguen qui ets",
+  "cmTimeUp": "S'ha acabat el temps",
+  "cmResume": "Continuar cuinant",
+  "cmLateAlarm": "Amb el mòbil bloquejat pot sonar amb retard.",
+  "cmAllow": "Permetre",
+  "cmLess": "Menys temps",
+  "cmMore": "Més temps",
+  "voiceLeft": "{minutes, plural, =1{Queda 1 minut} other{Queden {minutes} minuts}}."
 }
