@@ -6875,5 +6875,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "homeCookedDone": "Ya está hecha",
+  "pcPlanDeducted": "El plan ya lo descontó de En casa a su hora."
 }

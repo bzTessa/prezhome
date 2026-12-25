@@ -946,138 +946,160 @@ class _ResultPage extends StatelessWidget {
     final reduced = AppMotion.reduceMotionOf(context);
 
     // Con letra grande del sistema no cabe en pantalla: se desplaza en vez de
-    // desbordarse, y los Spacer siguen centrando cuando sí cabe.
+    // desbordarse, y los Spacer siguen centrando cuando sí cabe. El botón
+    // queda fijo abajo: en un móvil normal el resumen ya no cabe entero y
+    // no se veía cómo seguir.
     return SafeArea(
-      child: LayoutBuilder(
-        builder: (context, constraints) => SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: 520,
-                minHeight: (constraints.maxHeight - 28).clamp(0.0, 2000.0),
-              ),
-              child: IntrinsicHeight(
-                child: Column(
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: IconButton(
-                        onPressed: onBack,
-                        icon: const Icon(Icons.arrow_back_rounded),
-                        tooltip: context.l.back,
-                      ),
-                    ),
-                    const Spacer(),
-                    const MiauCharacter(
-                      mood: MiauMood.celebrating,
-                      size: 108,
-                      interactive: true,
-                    ),
-                    const SizedBox(height: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.terracottaBg,
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                      child: Text(
-                        context.l.onbProfileBadge,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.terracottaText,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      context.l.onbProfileName(profile.kind),
-                      textAlign: TextAlign.center,
-                      style: AppFonts.serif(
-                        fontSize: 36,
-                        letterSpacing: -0.5,
-                        color: AppColors.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Builder(
-                      builder: (context) {
-                        return Container(
-                          padding: const EdgeInsets.all(18),
-                          decoration: AppTheme.surfaceDecoration(
-                            radius: AppRadius.lg,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Text(
-                                context.l.onbProfileDescription(profile.kind),
-                                textAlign: TextAlign.center,
-                                style: AppTextStyles.body,
-                              ),
-                              Divider(height: 24, color: AppColors.line),
-                              _LoadBar(
-                                label: context.l.onbLoadToday,
-                                badge: context.l.onbLoad(
-                                  _loadLevel(profile.loadToday),
-                                ),
-                                ratio: (profile.loadToday / 10).clamp(
-                                  0.15,
-                                  1.0,
-                                ),
-                                color: AppColors.terracotta,
-                                badgeBg: AppColors.terracottaBg,
-                                badgeFg: AppColors.terracottaText,
-                                reducedMotion: reduced,
-                              ),
-                              const SizedBox(height: 12),
-                              _LoadBar(
-                                label: context.l.onbLoadWithApp,
-                                badge: context.l.onbLoad(
-                                  _loadLevel(profile.loadWithApp),
-                                ),
-                                ratio: (profile.loadWithApp / 10).clamp(
-                                  0.15,
-                                  1.0,
-                                ),
-                                color: AppColors.sage,
-                                badgeBg: AppColors.sageBg,
-                                badgeFg: AppColors.sage,
-                                reducedMotion: reduced,
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 20),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        context.l.onbSummaryTitle,
-                        style: AppTextStyles.headline,
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        context.l.onbSummaryEditHint,
-                        style: AppTextStyles.bodyMuted,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    SummaryList(rows: rows, onTap: onEdit),
-                    const Spacer(flex: 2),
-                    const SizedBox(height: 16),
-                    OnboardingButton(
-                      label: continueLabel,
-                      onPressed: onContinue,
-                    ),
-                  ],
+      child: Column(
+        children: [
+          Expanded(child: _summary(context, profile, rows, reduced)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: OnboardingButton(
+                    label: continueLabel,
+                    onPressed: onContinue,
+                  ),
                 ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _summary(
+    BuildContext context,
+    HouseholdProfile profile,
+    List<SummaryRow> rows,
+    bool reduced,
+  ) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 8),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: 520,
+              minHeight: (constraints.maxHeight - 28).clamp(0.0, 2000.0),
+            ),
+            child: IntrinsicHeight(
+              child: Column(
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: IconButton(
+                      onPressed: onBack,
+                      icon: const Icon(Icons.arrow_back_rounded),
+                      tooltip: context.l.back,
+                    ),
+                  ),
+                  const Spacer(),
+                  const MiauCharacter(
+                    mood: MiauMood.celebrating,
+                    size: 108,
+                    interactive: true,
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.terracottaBg,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      context.l.onbProfileBadge,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.terracottaText,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    context.l.onbProfileName(profile.kind),
+                    textAlign: TextAlign.center,
+                    style: AppFonts.serif(
+                      fontSize: 36,
+                      letterSpacing: -0.5,
+                      color: AppColors.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Builder(
+                    builder: (context) {
+                      return Container(
+                        padding: const EdgeInsets.all(18),
+                        decoration: AppTheme.surfaceDecoration(
+                          radius: AppRadius.lg,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              context.l.onbProfileDescription(profile.kind),
+                              textAlign: TextAlign.center,
+                              style: AppTextStyles.body,
+                            ),
+                            Divider(height: 24, color: AppColors.line),
+                            _LoadBar(
+                              label: context.l.onbLoadToday,
+                              badge: context.l.onbLoad(
+                                _loadLevel(profile.loadToday),
+                              ),
+                              ratio: (profile.loadToday / 10).clamp(0.15, 1.0),
+                              color: AppColors.terracotta,
+                              badgeBg: AppColors.terracottaBg,
+                              badgeFg: AppColors.terracottaText,
+                              reducedMotion: reduced,
+                            ),
+                            const SizedBox(height: 12),
+                            _LoadBar(
+                              label: context.l.onbLoadWithApp,
+                              badge: context.l.onbLoad(
+                                _loadLevel(profile.loadWithApp),
+                              ),
+                              ratio: (profile.loadWithApp / 10).clamp(
+                                0.15,
+                                1.0,
+                              ),
+                              color: AppColors.sage,
+                              badgeBg: AppColors.sageBg,
+                              badgeFg: AppColors.sage,
+                              reducedMotion: reduced,
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 20),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      context.l.onbSummaryTitle,
+                      style: AppTextStyles.headline,
+                    ),
+                  ),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      context.l.onbSummaryEditHint,
+                      style: AppTextStyles.bodyMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  SummaryList(rows: rows, onTap: onEdit),
+                  const Spacer(flex: 2),
+                ],
               ),
             ),
           ),

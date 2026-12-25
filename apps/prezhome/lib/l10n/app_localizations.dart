@@ -15638,6 +15638,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Poner {minutes} min'**
   String cmSetTimer(int minutes);
+
+  /// No description provided for @homeCookedDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya está hecha'**
+  String get homeCookedDone;
+
+  /// No description provided for @pcPlanDeducted.
+  ///
+  /// In es, this message translates to:
+  /// **'El plan ya lo descontó de En casa a su hora.'**
+  String get pcPlanDeducted;
 }
 
 class _AppLocalizationsDelegate

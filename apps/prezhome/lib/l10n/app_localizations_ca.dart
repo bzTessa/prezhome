@@ -10733,4 +10733,11 @@ class AppLocalizationsCa extends AppLocalizations {
   String cmSetTimer(int minutes) {
     return 'Posar $minutes min';
   }
+
+  @override
+  String get homeCookedDone => 'Ja està feta';
+
+  @override
+  String get pcPlanDeducted =>
+      'El pla ja ho va descomptar d’A casa a la seva hora.';
 }

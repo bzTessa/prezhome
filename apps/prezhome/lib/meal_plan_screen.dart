@@ -1,3 +1,4 @@
+import 'services/cooked_meals.dart';
 import 'services/home_members.dart';
 import 'widgets/error_view.dart';
 import 'models/home_extras.dart';
@@ -180,6 +181,9 @@ class MealPlanScreenState extends State<MealPlanScreen> {
     _weekView = false;
     _reload();
   }
+
+  /// Comidas cocinadas con la receta en este móvil ([CookedMeals]).
+  Set<String> _cookedHere = const {};
 
   @override
   void initState() {
@@ -416,6 +420,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
     final entries = (planRes as List)
         .map((m) => MealPlanEntry.fromMap(m))
         .toList();
+    _cookedHere = await CookedMeals.load();
     // En tandas, las semanas siguientes pueden sacar del congelador lo que se
     // cocina en esta (planes de varias semanas).
     final later = !isMealPrep
@@ -2623,14 +2628,25 @@ class MealPlanScreenState extends State<MealPlanScreen> {
     final types = _slotTypes(byType);
     // Solo hoy: qué comidas ya pasaron y cuál toca cocinar ahora.
     final slotStates = sel == todayIndex
-        ? mealSlotStates([
-            for (final t in types)
-              (
-                type: t,
-                time: prefs.timeOf(t),
-                filled: byType[t] != null && !byType[t]!.skipped,
-              ),
-          ], now)
+        ? mealSlotStates(
+            [
+              for (final t in types)
+                (
+                  type: t,
+                  time: prefs.timeOf(t),
+                  filled: byType[t] != null && !byType[t]!.skipped,
+                ),
+            ],
+            now,
+            cooked: {
+              for (final t in types)
+                if (byType[t] case final e?
+                    when _cookedHere.contains(e.id) ||
+                        (e.pantryUsedAt?.isBefore(planMealTime(e, prefs)) ??
+                            false))
+                  t,
+            },
+          )
         : const <String, MealSlotState>{};
     // Días vacíos seguidos desde el elegido (hoy o después) hasta el domingo.
     var emptyRun = 0;

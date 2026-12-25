@@ -2586,5 +2586,7 @@
   "cmMore": "Više vremena",
   "voiceLeft": "{minutes, plural, one{Još {minutes} minuta} few{Još {minutes} minute} other{Još {minutes} minuta}}.",
   "cmNextShort": "Dalje",
-  "cmSetTimer": "Postavi {minutes} min"
+  "cmSetTimer": "Postavi {minutes} min",
+  "homeCookedDone": "Već skuhano",
+  "pcPlanDeducted": "Plan je to već oduzeo iz Kod kuće u vrijeme obroka."
 }

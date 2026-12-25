@@ -13,6 +13,9 @@ class MealPlanEntry {
   final int position; // orden del plato en su comida: 0 = principal
   final String? readyMealId; // preparado del súper en vez de receta
 
+  /// Cuándo se descontó de En casa (al pasar su hora o al cocinarla antes).
+  final DateTime? pantryUsedAt;
+
   MealPlanEntry({
     this.id,
     required this.homeId,
@@ -27,6 +30,7 @@ class MealPlanEntry {
     this.repeatId,
     this.position = 0,
     this.readyMealId,
+    this.pantryUsedAt,
   });
 
   factory MealPlanEntry.fromMap(Map<String, dynamic> map) {
@@ -50,6 +54,9 @@ class MealPlanEntry {
       repeatId: map['repeat_id'] as String?,
       position: (map['position'] as num?)?.toInt() ?? 0,
       readyMealId: map['ready_meal_id'] as String?,
+      pantryUsedAt: map['pantry_used_at'] == null
+          ? null
+          : DateTime.tryParse(map['pantry_used_at'].toString())?.toLocal(),
     );
   }
 

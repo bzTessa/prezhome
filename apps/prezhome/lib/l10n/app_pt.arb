@@ -2586,5 +2586,7 @@
   "cmMore": "Mais tempo",
   "voiceLeft": "{minutes, plural, =1{Falta 1 minuto} other{Faltam {minutes} minutos}}.",
   "cmNextShort": "Seguinte",
-  "cmSetTimer": "Pôr {minutes} min"
+  "cmSetTimer": "Pôr {minutes} min",
+  "homeCookedDone": "Já está feita",
+  "pcPlanDeducted": "O plano já o descontou de Em casa à hora da refeição."
 }

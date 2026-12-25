@@ -345,8 +345,16 @@ class _CookModeScreenState extends State<CookModeScreen>
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(context.l.cmTimeUp),
-        content: Text('$what\n\n${widget.steps[step].text}'),
+        // Con la letra y el color del modo cocina, no los del resto de la app.
+        backgroundColor: CookColors.sheet,
+        title: Text(
+          context.l.cmTimeUp,
+          style: cookText(26, weight: FontWeight.w800),
+        ),
+        content: Text(
+          '$what\n\n${widget.steps[step].text}',
+          style: cookText(17, weight: FontWeight.w500, height: 1.3),
+        ),
         actions: [
           TextButton(
             onPressed: () {

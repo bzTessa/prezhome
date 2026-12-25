@@ -2586,5 +2586,7 @@
   "cmMore": "Més temps",
   "voiceLeft": "{minutes, plural, =1{Queda 1 minut} other{Queden {minutes} minuts}}.",
   "cmNextShort": "Següent",
-  "cmSetTimer": "Posar {minutes} min"
+  "cmSetTimer": "Posar {minutes} min",
+  "homeCookedDone": "Ja està feta",
+  "pcPlanDeducted": "El pla ja ho va descomptar d’A casa a la seva hora."
 }

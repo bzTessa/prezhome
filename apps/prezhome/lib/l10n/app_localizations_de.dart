@@ -10738,4 +10738,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String cmSetTimer(int minutes) {
     return '$minutes Min. stellen';
   }
+
+  @override
+  String get homeCookedDone => 'Schon gekocht';
+
+  @override
+  String get pcPlanDeducted =>
+      'Der Plan hat es zur Essenszeit schon von Zuhause abgezogen.';
 }

@@ -2586,5 +2586,7 @@
   "cmMore": "Più tempo",
   "voiceLeft": "{minutes, plural, =1{Manca 1 minuto} other{Mancano {minutes} minuti}}.",
   "cmNextShort": "Avanti",
-  "cmSetTimer": "Imposta {minutes} min"
+  "cmSetTimer": "Imposta {minutes} min",
+  "homeCookedDone": "Già cucinato",
+  "pcPlanDeducted": "Il piano l’ha già scalato da A casa all’ora del pasto."
 }

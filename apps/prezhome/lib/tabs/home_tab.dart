@@ -1,3 +1,4 @@
+import '../services/cooked_meals.dart';
 import '../services/home_members.dart';
 import 'dart:async';
 
@@ -426,7 +427,7 @@ class HomeTabState extends State<HomeTab> {
         () => _client
             .from('meal_plan_entries')
             .select(
-              'id, home_id, plan_date, meal_type, recipe_id, ready_meal_id, servings, inventory_item_id, skipped, from_freezer, position, recipes(*), ready_meals(name)',
+              'id, home_id, plan_date, meal_type, recipe_id, ready_meal_id, servings, inventory_item_id, skipped, from_freezer, position, pantry_used_at, recipes(*), ready_meals(name)',
             )
             .eq('home_id', homeId)
             .inFilter('plan_date', [todayKey, tomorrowKey]),
@@ -457,6 +458,9 @@ class HomeTabState extends State<HomeTab> {
         // Sin tápers se enseña el plan como siempre.
       }
 
+      // Lo que ya se cocinó con la receta (aquí o, antes de su hora, en
+      // otro móvil del hogar).
+      final cookedHere = await CookedMeals.load();
       final items = <_PlanItem>[];
       final tomorrow = <_PlanItem>[];
       final position = <_PlanItem, int>{}; // plato principal antes que postre
@@ -481,6 +485,12 @@ class HomeTabState extends State<HomeTab> {
           recipe: recipe,
           ready: e.readyMealId != null,
           entry: e,
+          cooked:
+              cookedHere.contains(e.id) ||
+              (e.pantryUsedAt?.isBefore(
+                    planMealTime(e, PlanPrefs.current.value),
+                  ) ??
+                  false),
           fromTaper:
               e.recipeId != null &&
               (tapers[row['plan_date']]?.contains(e.recipeId) ?? false),
@@ -1437,7 +1447,8 @@ class HomeTabState extends State<HomeTab> {
     final mins = r == null
         ? 0
         : (r.prepTimeMinutes ?? 0) + (r.cookTimeMinutes ?? 0);
-    final cooks = m.cooks;
+    // Ya hecha: se mira la receta, no se vuelve a cocinar.
+    final cooks = m.cooks && !m.cooked;
     return WarmMealHero(
       tag: [
         _showingTomorrow
@@ -1447,7 +1458,9 @@ class HomeTabState extends State<HomeTab> {
       ].join(' · ').sentenceCase,
       title: m.title,
       subtitle: [
-        if (m.ready)
+        if (m.cooked)
+          context.l.homeCookedDone
+        else if (m.ready)
           context.l.kindReady
         else if (m.fromTaper) ...[
           context.l.kindFromTaper,
@@ -2311,8 +2324,9 @@ class HomeTabState extends State<HomeTab> {
         : 'dinner';
     const order = ['breakfast', 'lunch', 'snack', 'dinner', 'dessert'];
     final from = order.indexOf(now);
+    // Lo ya cocinado no se vuelve a ofrecer: pasa a la siguiente comida.
     for (final it in active) {
-      if (order.indexOf(it.mealType) >= from) return it;
+      if (!it.cooked && order.indexOf(it.mealType) >= from) return it;
     }
     return active.last;
   }
@@ -2929,10 +2943,17 @@ class HomeTabState extends State<HomeTab> {
         if (!i.skipped) i,
     ];
     // Un plato por comida para el estado; los demás heredan el de su comida.
-    final states = mealSlotStates([
-      for (final type in {for (final i in items) i.mealType})
-        (type: type, time: prefs.timeOf(type), filled: true),
-    ], DateTime.now());
+    final states = mealSlotStates(
+      [
+        for (final type in {for (final i in items) i.mealType})
+          (type: type, time: prefs.timeOf(type), filled: true),
+      ],
+      DateTime.now(),
+      cooked: {
+        for (final i in items)
+          if (i.cooked) i.mealType,
+      },
+    );
     return [
       for (final i in items)
         (
@@ -3976,7 +3997,11 @@ class _PlanItem {
     this.entry,
     this.fromTaper = false,
     this.frozenTaper = false,
+    this.cooked = false,
   });
+
+  /// Ya se cocinó con la receta (y se descontó de En casa).
+  final bool cooked;
 
   /// Hay un táper de la cocina en lote para esta comida.
   final bool fromTaper;

@@ -51,6 +51,7 @@ import 'l10n/l10n.dart';
 import 'widgets/recipe_collections_ui.dart';
 import 'widgets/adapt_recipe_sheet.dart';
 import 'services/recipe_adapter.dart';
+import 'services/cooked_meals.dart';
 
 class RecipeDetailScreen extends StatefulWidget {
   final Recipe recipe;
@@ -716,6 +717,13 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     _finishingCook = true;
     try {
       final ings = await _ingredientsFuture;
+      // Si es una comida del plan, se da por hecha aquí: el plan no la vuelve
+      // a descontar a su hora. Si ya lo hizo, no se descuenta otra vez.
+      final planned = await CookedMeals.find(
+        _client,
+        homeId: _recipe.homeId,
+        recipeId: _recipe.id,
+      );
       final preview = await PantryUsage.previewCook(
         ingredients: ings,
         recipeId: _recipe.id,
@@ -732,8 +740,10 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         rows: preview.rows,
         pantry: preview.pantry,
         diaryKcal: diaryKcal,
+        alreadyDeducted: planned?.pantryUsedAt != null,
       );
       if (!mounted || choice == null) return;
+      if (planned != null) unawaited(CookedMeals.mark(_client, planned));
       // Lo que se tocó en la lista se recuerda para la próxima vez (también
       // para el descuento automático del plan).
       if (choice.deductPantry) {
