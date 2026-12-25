@@ -368,6 +368,18 @@ void main() {
     });
   });
 
+  test('lo hecho antes de tener hogar pasa al hogar nuevo', () async {
+    final store = InMemoryLocalStore();
+    final sender = FakeRemoteSender()..online = false;
+    final repo = buildRepo(store, sender, homeId: 'local');
+    await repo.applyLocalWrite(insertOp('tmp-L', {'name': 'Cebolla'}, 100));
+
+    await repo.switchHome('home-B');
+    expect(repo.pendingCount, 1);
+    expect(await store.read('queue:$kTable:home-B'), contains('tmp-L'));
+    expect(await store.read('queue:$kTable:local'), isNull);
+  });
+
   group('durabilidad de la cola con DOS repos sobre el MISMO store', () {
     // Reproduce el issue 1 de la revisión: shopping e inventory comparten
     // LocalStore; si usaran la misma clave de cola en disco, una escritura en
