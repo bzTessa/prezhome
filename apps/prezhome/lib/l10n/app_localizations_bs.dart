@@ -3363,22 +3363,13 @@ class AppLocalizationsBs extends AppLocalizations {
   String get cmThen => 'Zatim';
 
   @override
-  String get cmNextStep => 'Sljedeći korak';
-
-  @override
   String get cmBeforeStart => 'Prije nego počneš';
 
   @override
   String get cmPrepTitle => 'Pripremi sastojke';
 
   @override
-  String get cmPrepHint => 'Dodirni svaki kad ga pripremiš.';
-
-  @override
   String get cmLetsGo => 'Počni kuhati';
-
-  @override
-  String get cmYouNeed => 'Trebaš';
 
   @override
   String get cmAllSteps => 'Svi koraci';
@@ -7087,11 +7078,6 @@ class AppLocalizationsBs extends AppLocalizations {
   String get cmFinish => 'Završi';
 
   @override
-  String cmOf(int total) {
-    return 'od $total';
-  }
-
-  @override
   String get swSaveWeek => 'Sačuvaj ovu sedmicu';
 
   @override
@@ -10664,5 +10650,13 @@ class AppLocalizationsBs extends AppLocalizations {
       one: 'Još $minutes minuta',
     );
     return '$_temp0.';
+  }
+
+  @override
+  String get cmNextShort => 'Dalje';
+
+  @override
+  String cmSetTimer(int minutes) {
+    return 'Postavi $minutes min';
   }
 }

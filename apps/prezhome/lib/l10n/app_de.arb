@@ -874,12 +874,9 @@
   "cmStepOf": "Schritt {n} von {total}",
   "cmTimerRunning": "Timer läuft",
   "cmThen": "Danach",
-  "cmNextStep": "Nächster Schritt",
   "cmBeforeStart": "Bevor du anfängst",
   "cmPrepTitle": "Zutaten bereitlegen",
-  "cmPrepHint": "Tippe jede Zutat an, sobald sie bereitliegt.",
   "cmLetsGo": "Loslegen",
-  "cmYouNeed": "Du brauchst",
   "cmAllSteps": "Alle Schritte",
   "shopSugDue": "Ist fällig",
   "shopSugOut": "Fehlt zu Hause",
@@ -1812,7 +1809,6 @@
   "cmDoneSave": "Eintragen und Vorrat aktualisieren",
   "cmDoneLater": "Nicht jetzt",
   "cmFinish": "Fertig",
-  "cmOf": "von {total}",
   "swSaveWeek": "Diese Woche speichern",
   "swSavedWeeks": "Gespeicherte Wochen",
   "swDefaultName": "Woche vom {date}",
@@ -2588,5 +2584,7 @@
   "cmAllow": "Erlauben",
   "cmLess": "Weniger Zeit",
   "cmMore": "Mehr Zeit",
-  "voiceLeft": "{minutes, plural, =1{Noch 1 Minute} other{Noch {minutes} Minuten}}."
+  "voiceLeft": "{minutes, plural, =1{Noch 1 Minute} other{Noch {minutes} Minuten}}.",
+  "cmNextShort": "Weiter",
+  "cmSetTimer": "{minutes} Min. stellen"
 }

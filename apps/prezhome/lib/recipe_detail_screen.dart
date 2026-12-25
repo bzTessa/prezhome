@@ -21,6 +21,7 @@ import 'services/plan_prefs.dart';
 import 'services/offline_provider.dart';
 import 'services/cook_pantry_memory.dart';
 import 'services/pantry_usage.dart';
+import 'services/product_photo_resolver.dart';
 import 'services/recipe_photo_audit.dart';
 import 'services/recipe_photo_service.dart';
 import 'services/recipe_share.dart';
@@ -2104,6 +2105,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
           title: r.title,
           steps: [for (final s in steps) CookStep.fromText(s)],
           ingredients: [for (final i in ings) _ingredientLine(i)],
+          photoFor: (name) => ProductPhotoResolver(
+            _client,
+          ).photoFor(homeId: r.homeId, name: name),
         ),
       ),
     );

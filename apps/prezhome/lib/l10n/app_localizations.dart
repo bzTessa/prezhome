@@ -5351,12 +5351,6 @@ abstract class AppLocalizations {
   /// **'Luego'**
   String get cmThen;
 
-  /// No description provided for @cmNextStep.
-  ///
-  /// In es, this message translates to:
-  /// **'Siguiente paso'**
-  String get cmNextStep;
-
   /// No description provided for @cmBeforeStart.
   ///
   /// In es, this message translates to:
@@ -5369,23 +5363,11 @@ abstract class AppLocalizations {
   /// **'Ten a mano los ingredientes'**
   String get cmPrepTitle;
 
-  /// No description provided for @cmPrepHint.
-  ///
-  /// In es, this message translates to:
-  /// **'Toca cada uno cuando lo tengas preparado.'**
-  String get cmPrepHint;
-
   /// No description provided for @cmLetsGo.
   ///
   /// In es, this message translates to:
   /// **'Empezar a cocinar'**
   String get cmLetsGo;
-
-  /// No description provided for @cmYouNeed.
-  ///
-  /// In es, this message translates to:
-  /// **'Necesitas'**
-  String get cmYouNeed;
 
   /// No description provided for @cmAllSteps.
   ///
@@ -10989,12 +10971,6 @@ abstract class AppLocalizations {
   /// **'Terminar'**
   String get cmFinish;
 
-  /// No description provided for @cmOf.
-  ///
-  /// In es, this message translates to:
-  /// **'de {total}'**
-  String cmOf(int total);
-
   /// No description provided for @swSaveWeek.
   ///
   /// In es, this message translates to:
@@ -15650,6 +15626,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{minutes, plural, =1{Queda 1 minuto} other{Quedan {minutes} minutos}}.'**
   String voiceLeft(int minutes);
+
+  /// No description provided for @cmNextShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get cmNextShort;
+
+  /// No description provided for @cmSetTimer.
+  ///
+  /// In es, this message translates to:
+  /// **'Poner {minutes} min'**
+  String cmSetTimer(int minutes);
 }
 
 class _AppLocalizationsDelegate

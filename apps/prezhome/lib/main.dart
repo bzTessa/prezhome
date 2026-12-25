@@ -38,6 +38,10 @@ Future<void> _preloadLookFonts(AppLook look) {
       GoogleFonts.fraunces(fontWeight: w);
     }
   }
+  // Modo cocina, igual en los dos estilos.
+  for (final w in const [FontWeight.w500, FontWeight.w700, FontWeight.w800]) {
+    GoogleFonts.bricolageGrotesque(fontWeight: w);
+  }
   // Si fallara, la app arranca igual con la letra del sistema.
   return GoogleFonts.pendingFonts().then((_) {}, onError: (_) {});
 }

@@ -874,12 +874,9 @@
   "cmStepOf": "Step {n} of {total}",
   "cmTimerRunning": "Timer running",
   "cmThen": "Next",
-  "cmNextStep": "Next step",
   "cmBeforeStart": "Before you start",
   "cmPrepTitle": "Get your ingredients ready",
-  "cmPrepHint": "Tap each one once you have it ready.",
   "cmLetsGo": "Start cooking",
-  "cmYouNeed": "You need",
   "cmAllSteps": "All steps",
   "shopSugDue": "Due to buy",
   "shopSugOut": "Out at home",
@@ -1812,7 +1809,6 @@
   "cmDoneSave": "Log it and update the pantry",
   "cmDoneLater": "Not now",
   "cmFinish": "Finish",
-  "cmOf": "of {total}",
   "swSaveWeek": "Save this week",
   "swSavedWeeks": "Saved weeks",
   "swDefaultName": "Week of {date}",
@@ -2716,5 +2712,7 @@
   "cmAllow": "Allow",
   "cmLess": "Less time",
   "cmMore": "More time",
-  "voiceLeft": "{minutes, plural, =1{1 minute left} other{{minutes} minutes left}}."
+  "voiceLeft": "{minutes, plural, =1{1 minute left} other{{minutes} minutes left}}.",
+  "cmNextShort": "Next",
+  "cmSetTimer": "Set {minutes} min"
 }

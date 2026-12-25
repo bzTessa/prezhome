@@ -67,6 +67,8 @@ const _actionWords = <StepAction, List<String>>{
 /// La acción del paso. Manda el verbo del principio ("Pica la cebolla y
 /// sofríela" es picar); si no lo hay, lo primero que se reconozca en el texto
 /// ("Añade el arroz y cuece 18 min" es cocer: "añade" es demasiado genérico).
+final _participle = RegExp(r'[ai]d[oa]s?$');
+
 StepAction stepAction(String step) {
   final words = _words(step);
   for (final w in words.take(2)) {
@@ -77,6 +79,8 @@ StepAction stepAction(String step) {
   }
   for (final e in _actionWords.entries) {
     for (final w in words) {
+      // "el perejil picado" dice cómo viene, no lo que hay que hacer.
+      if (_participle.hasMatch(w)) continue;
       if (e.value.any(w.startsWith)) return e.key;
     }
   }

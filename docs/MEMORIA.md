@@ -88,6 +88,10 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   `services/cook_alarm.dart` (avisos programados con id desde 900000, que
   `Reminders` no borra; `SystemSoundType.alert` no suena en móviles) y por
   dónde se iba se guarda 12 h en `services/cook_session.dart`.
+  Aspecto en `widgets/cook_look.dart`: un color por tipo de paso
+  (`CookColors.scene`), letra Bricolage Grotesque y un solo botón de color,
+  que pone el tiempo del paso o avanza. `coc_gato_olla.webp` es el dibujo
+  original animado en bucle de 8 s; con menos movimiento, `_fija`.
 - El nombre de la mascota no sale en ningún texto ni se muestran iconos
   `auto_awesome`. `MiauCharacter` tiene coreografía por `mood` (aleteos/bote/
   inclinación), saltito con anticipación y efectos ambientales en `CustomPaint`
