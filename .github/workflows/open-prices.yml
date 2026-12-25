@@ -1,8 +1,14 @@
 # Importa cada semana los precios de referencia de Open Prices (Open Food
 # Facts) a la tabla market_prices de Supabase (scripts/open_prices_sync.py) y
-# los catálogos de Mercadona, Dia, Consum, BM, bonÀrea, Lidl, REWE, Ahorramás,
-# Aldi, HiperDino, Gadis, Condis, El Corte Inglés, Eroski, Caprabo, Pingo Doce
-# y Auchan Portugal a supermarket_products (scripts/*_sync.py).
+# los catálogos de Mercadona, Consum, BM, bonÀrea, Lidl, REWE, Ahorramás,
+# Aldi, HiperDino, Gadis, Condis, Pingo Doce y Auchan Portugal a
+# supermarket_products (scripts/*_sync.py). Al final, scripts/catalog_health.py
+# falla si algún súper se ha quedado a 0 o sin actualizar.
+#
+# Fuera desde diciembre de 2026 porque sus webs ya no nos dejan leer (403 a
+# todo, robots.txt incluido) y no nos saltamos bloqueos: Dia, Eroski, Caprabo,
+# El Corte Inglés y Carrefour Italia. Coop Italia cambió su web (0 productos).
+# Sus scripts siguen en scripts/ por si vuelven a abrir.
 #
 # Secrets (Settings -> Secrets and variables -> Actions):
 #   SUPABASE_PROJECT_REF       (ya existe, lo usa deploy.yml)
@@ -50,12 +56,6 @@ jobs:
           SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python scripts/morrisons_sync.py
-      - name: Importar catálogo de Dia
-        if: ${{ !cancelled() }}
-        env:
-          SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python scripts/dia_sync.py
       - name: Importar catálogo de Consum
         if: ${{ !cancelled() }}
         env:
@@ -112,7 +112,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        store: [ahorramas, aldi, condis, elcorteingles, eroski, caprabo, pingodoce, auchan, carrefour_it, coop_it, konzum, dm_ba, dm_de]
+        # dm_ba y dm_de van juntos en "dm": en paralelo dm responde 429.
+        store: [ahorramas, aldi, condis, pingodoce, auchan, konzum, dm]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -125,14 +126,28 @@ jobs:
         run: |
           if [ "${{ matrix.store }}" = "condis" ]; then
             python scripts/condis_sync.py
-          elif [ "${{ matrix.store }}" = "elcorteingles" ]; then
-            python scripts/elcorteingles_sync.py
-          elif [ "${{ matrix.store }}" = "eroski" ] || [ "${{ matrix.store }}" = "caprabo" ]; then
-            python scripts/eroski_sync.py ${{ matrix.store }}
-          elif [ "${{ matrix.store }}" = "dm_ba" ]; then
-            python scripts/dm_sync.py ba
-          elif [ "${{ matrix.store }}" = "dm_de" ]; then
-            python scripts/dm_sync.py de
+          elif [ "${{ matrix.store }}" = "dm" ]; then
+            status=0
+            python scripts/dm_sync.py ba || status=1
+            python scripts/dm_sync.py de || status=1
+            exit $status
           else
             python scripts/jsonld_sync.py ${{ matrix.store }}
           fi
+
+  # Avisa (trabajo en rojo + correo de GitHub) si algún súper se ha quedado a 0
+  # o lleva más de una semana sin actualizarse. Deja la tabla en el resumen.
+  comprobar:
+    needs: [importar, fichas]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comprobar catálogos
+        env:
+          SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python scripts/catalog_health.py

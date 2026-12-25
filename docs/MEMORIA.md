@@ -380,7 +380,13 @@ cuando cambie algo de lo que aquí se dice (breve, sin historia).
   (`dm_de`, EUR), `hiperdino_sync.py` (GraphQL), `gadis_sync.py`
   (`__NEXT_DATA__`), `condis_sync.py` (`__next_f` RSC + cookies),
   `elcorteingles_sync.py` (`__MOONSHINE_STATE__`) y `eroski_sync.py` (Eroski y
-  Caprabo, `supermarket:loadpage`). Comparador de
+  Caprabo, `supermarket:loadpage`). Desde diciembre de 2026 Dia, Eroski,
+  Caprabo, El Corte Inglés y Carrefour Italia responden 403 a todo (robots.txt
+  incluido) y Coop Italia cambió su web: sus scripts siguen pero no se lanzan
+  (no nos saltamos bloqueos). `catalog_health.py` cierra la importación y
+  falla si un súper de la tanda tiene 0 productos o lleva más de 8 días sin
+  actualizarse (la app ignora precios de catálogo de más de 21 días,
+  `catalogPriceMaxAgeDays`). Comparador de
   súpers (`services/store_comparison.dart`,
   `widgets/shopping/store_comparison_sheet.dart`, `compare_catalog_basket` hasta
   20 tiendas en 0101): limpia marcas blancas, normaliza a igual cantidad (`€/kg`,
