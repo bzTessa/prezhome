@@ -24,6 +24,8 @@ API = "https://product-search.services.dmtech.com/{country}/search/crawl"
 HEADERS = {"User-Agent": "Mozilla/5.0 (PrezHome; prezhomeapp@gmail.com)"}
 COUNTRIES = {"ba": "dm_ba", "de": "dm_de"}
 MIN_PRODUCTS = 2000
+CATEGORY_PAUSE = 8.0
+RATE_LIMIT_PAUSE = 180
 
 
 def _get(country: str, params: dict) -> dict:
@@ -113,17 +115,22 @@ def collect(country: str, store: str, now: str) -> list[dict]:
         row = to_row(store, p, None, now)
         if row:
             rows[row["product_id"]] = row
+    params = lambda c: {"pageSize": 1000, "currentPage": 0, "categoryNames": c}
     for idx, cname in enumerate(cats, 1):
-        time.sleep(3.5)
+        # dm corta con 429 hacia la categoría 25 si vamos más deprisa.
+        time.sleep(CATEGORY_PAUSE)
         try:
-            data = _get(
-                country,
-                {"pageSize": 1000, "currentPage": 0, "categoryNames": cname},
-            )
+            data = _get(country, params(cname))
         except urllib.error.HTTPError as e:
             if e.code == 400:
                 continue
-            raise
+            if e.code != 429:
+                raise
+            # Límite de peticiones: una pausa larga y otro intento. Si sigue,
+            # el error sube y no se toca la tabla.
+            print(f"  {store}: 429 en {cname}, espero {RATE_LIMIT_PAUSE} s", flush=True)
+            time.sleep(RATE_LIMIT_PAUSE)
+            data = _get(country, params(cname))
         for p in data.get("products") or []:
             row = to_row(store, p, cname, now)
             if row:
