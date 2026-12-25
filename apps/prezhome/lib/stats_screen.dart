@@ -1,3 +1,4 @@
+import 'services/home_members.dart';
 import 'widgets/error_view.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +13,7 @@ import 'services/fun_stats.dart';
 import 'services/month_wins.dart';
 import 'services/spend_forecast.dart';
 import 'services/home_people.dart';
+import 'models/inventory_item.dart';
 import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
 import 'utils/ticket_date.dart';
@@ -139,10 +141,7 @@ class _StatsScreenState extends State<StatsScreen> {
           )
           .eq('home_id', homeId)
           .gte('created_at', _day(today.subtract(const Duration(days: 90)))),
-      _client
-          .from('inventory_items')
-          .select('category, expiration_date')
-          .eq('home_id', homeId),
+      _client.from('inventory_items').select().eq('home_id', homeId),
       _client
           .from('meal_plan_entries')
           .select('plan_date, skipped')
@@ -155,7 +154,7 @@ class _StatsScreenState extends State<StatsScreen> {
           .eq('home_id', homeId)
           .gt('points', 0)
           .gte('created_at', _day(since)),
-      _client.from('profiles').select('id, full_name').eq('home_id', homeId),
+      homeMemberRows(_client, homeId),
     ]);
 
     final budget =
@@ -210,16 +209,20 @@ class _StatsScreenState extends State<StatsScreen> {
     // Despensa: por zona y estado de caducidad.
     final byZone = <String, double>{};
     var expired = 0, soon = 0, fresh = 0;
-    for (final it in (results[3] as List)) {
-      final zone = (it['category'] as String?) ?? 'Despensa';
-      byZone[zone] = (byZone[zone] ?? 0) + 1;
-      final exp = DateTime.tryParse(it['expiration_date'] as String? ?? '');
-      if (exp != null && exp.isBefore(today)) {
-        expired++;
-      } else if (exp != null && exp.difference(today).inDays <= 3) {
-        soon++;
-      } else {
-        fresh++;
+    // Misma regla que En casa y Hoy: solo comida, y el congelador cuenta por
+    // su consumo preferente (antes un congelado pasado salía «en fecha»).
+    for (final m in (results[3] as List)) {
+      final it = InventoryItem.fromMap(Map<String, dynamic>.from(m as Map));
+      byZone[it.category] = (byZone[it.category] ?? 0) + 1;
+      if (it.itemType != 'comida') continue;
+      switch (it.expiryStatus) {
+        case ExpiryStatus.caducado:
+          expired++;
+        case ExpiryStatus.pronto:
+          soon++;
+        case ExpiryStatus.fresco:
+        case ExpiryStatus.sinFecha:
+          fresh++;
       }
     }
 

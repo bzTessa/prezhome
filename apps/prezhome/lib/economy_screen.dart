@@ -1,3 +1,4 @@
+import 'services/home_members.dart';
 import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -155,10 +156,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
 
     // --- Marketplace de Recompensas ----------------------------------------
     // Miembros del hogar (id -> nombre) para la balanza de puntos.
-    final profs = await _client
-        .from('profiles')
-        .select('id, full_name')
-        .eq('home_id', homeId);
+    final profs = await homeMemberRows(_client, homeId);
     final memberNames = <String, String>{};
     for (final p in (profs as List)) {
       memberNames[p['id']

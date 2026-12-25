@@ -1,3 +1,4 @@
+import 'home_members.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/task.dart';
@@ -76,10 +77,7 @@ class TaskScheduler {
   /// del hogar. Lo usa Hoy, que no tiene la lista de miembros a mano.
   Future<void> rotateAfter(HomeTask task, String doneBy) async {
     if (!task.rotates || task.recurrence == 'once') return;
-    final profs = await _client
-        .from('profiles')
-        .select('id, full_name')
-        .eq('home_id', task.homeId);
+    final profs = await homeMemberRows(_client, task.homeId);
     final members = <String, String>{
       for (final p in profs as List)
         p['id'] as String: (p['full_name'] as String?)?.trim() ?? '',

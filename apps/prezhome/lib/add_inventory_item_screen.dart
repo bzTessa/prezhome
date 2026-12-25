@@ -718,8 +718,27 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
                   )
                   .toList(),
               onChanged: (val) {
+                final wasFrozen = _selectedCategory == 'Congelador';
                 setState(() {
                   _selectedCategory = val!;
+                  // Al editar, la fecha está fijada, pero al meterlo o sacarlo
+                  // del congelador la que hace falta es otra: sin esto, la
+                  // merluza descongelada quedaba sin caducidad y lo congelado
+                  // sin fecha de congelación.
+                  final nowFrozen = val == 'Congelador';
+                  final name = _nameController.text.trim();
+                  if (_itemType == 'comida' &&
+                      wasFrozen != nowFrozen &&
+                      name.isNotEmpty) {
+                    final est = ShelfLife.estimateDate(name, val);
+                    if (nowFrozen) {
+                      _frozenOn ??= DateTime.now();
+                      _bestBefore ??= est;
+                    } else if (_expirationDate == null ||
+                        _expirationDate!.isBefore(DateTime.now())) {
+                      _expirationDate = est;
+                    }
+                  }
                   // Las especias son básicos que no deben acabar en la lista
                   // de la compra: activamos "siempre en casa" por defecto al
                   // elegir esta ubicación (la usuaria puede desmarcarlo).

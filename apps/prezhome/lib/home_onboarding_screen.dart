@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'main_shell.dart';
+import 'services/home_people.dart';
 import 'models/onboarding_answers.dart';
 import 'onboarding/onboarding_flow.dart';
 import 'onboarding/onboarding_widgets.dart';
@@ -103,6 +104,15 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
             .from('profiles')
             .update({'full_name': name})
             .eq('id', uid);
+        final home = await _client
+            .from('profiles')
+            .select('home_id')
+            .eq('id', uid)
+            .maybeSingle();
+        final homeId = home?['home_id'] as String?;
+        if (homeId != null) {
+          await HomePeople(_client).claimOnJoin(homeId, uid, name);
+        }
       }
       if (FirstSteps.state.value == null && !(await AppTour.seen())) {
         await FirstSteps.start(withInvite: false);

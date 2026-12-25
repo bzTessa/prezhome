@@ -70,16 +70,12 @@ class _LoginScreenState extends State<LoginScreen> {
         );
         if (mounted) {
           final confirm = res.session == null;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                confirm
-                    ? context.l.loginConfirmEmailSent
-                    : context.l.loginAccountCreated,
-              ),
-              duration: Duration(seconds: confirm ? 8 : 4),
-            ),
-          );
+          // Con confirmación ya lo dice la pantalla «Mira tu correo».
+          if (!confirm) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(context.l.loginAccountCreated)),
+            );
+          }
           if (confirm) {
             setState(() {
               _isLoginMode = true;

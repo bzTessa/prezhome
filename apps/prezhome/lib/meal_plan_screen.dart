@@ -1,3 +1,4 @@
+import 'services/home_members.dart';
 import 'widgets/error_view.dart';
 import 'models/home_extras.dart';
 import 'services/home_extras.dart';
@@ -323,6 +324,21 @@ class MealPlanScreenState extends State<MealPlanScreen> {
         ),
       );
     }
+    // Quien tiene el perfil privado no sale arriba, pero come igual: cuenta
+    // como un adulto que come en casa siempre.
+    final seen = {for (final m in (profilesRes as List)) '${m['id']}'};
+    try {
+      for (final r in await homeMemberRows(_client, homeId)) {
+        if (seen.contains('${r['id']}')) continue;
+        final n = (r['full_name'] as String?)?.trim() ?? '';
+        members.add(
+          HouseholdMember(
+            name: n.isEmpty ? appL10n.someone : n.split(' ').first,
+            isMe: r['id'] == user.id,
+          ),
+        );
+      }
+    } catch (_) {}
     // Personas sin cuenta (niños, quien no usa la app): un niño cuenta
     // menos y, los días que come en el comedor, no cuenta en la comida.
     final today = DateTime.now();

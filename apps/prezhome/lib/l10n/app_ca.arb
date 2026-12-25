@@ -146,7 +146,7 @@
   "shopAdd": "Afegeix {name}",
   "shopLiveOffline": "Sense connexió en directe ara mateix; s’actualitzarà en tornar a carregar.",
   "couldNotUpdate": "No s’ha pogut actualitzar",
-  "shopSavedToPantry": "{count} productes desats al rebost",
+  "shopSavedToPantry": "{count, plural, =1{1 producte desat a casa} other{{count} productes desats a casa}}",
   "shopRemoveFromList": "Treu de la llista",
   "shopRemovedOne": "Tret \"{name}\"",
   "couldNotChangePhoto": "No s’ha pogut canviar la foto",

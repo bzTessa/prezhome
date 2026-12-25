@@ -1,3 +1,4 @@
+import 'services/home_members.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -135,10 +136,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
         .select('user_id, role')
         .eq('home_id', homeId);
 
-    final profilesRes = await _client
-        .from('profiles')
-        .select('id, full_name')
-        .eq('home_id', homeId);
+    final profilesRes = await homeMemberRows(_client, homeId);
 
     final nameById = <String, String?>{
       for (final p in (profilesRes as List))
@@ -590,7 +588,10 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
       body: FutureBuilder<_HouseholdData>(
         future: _future,
         builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
+          // Al recargar (nuevo código, quitar a alguien) se queda lo de antes
+          // en pantalla: antes toda la pantalla pasaba a «Cargando».
+          if (snapshot.connectionState == ConnectionState.waiting &&
+              !snapshot.hasData) {
             return const ListSkeleton(rows: 4);
           }
           if (snapshot.hasError) {

@@ -666,7 +666,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String shopSavedToPantry(int count) {
-    return '$count prodotti salvati in dispensa';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prodotti salvati in casa',
+      one: '1 prodotto salvato in casa',
+    );
+    return '$_temp0';
   }
 
   @override

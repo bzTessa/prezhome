@@ -85,7 +85,9 @@ List<SummaryRow> summaryRows(BuildContext context, OnboardingAnswers a) {
       title: a.goals.isEmpty
           ? l.onbSumGoalsNone
           : joinList(l, [
-              for (final g in a.goals) l.goalLabel(g.id),
+              // En el orden de la pregunta, no en el que se tocaron.
+              for (final g in HomeGoal.values)
+                if (a.goals.contains(g)) l.goalLabel(g.id),
             ], lower: true),
       subtitle: l.onbSumGoalsSub,
       page: 2,

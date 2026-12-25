@@ -1,3 +1,4 @@
+import 'home_members.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -154,10 +155,7 @@ class OnboardingApplier {
   ) async {
     final others = answers.members.skip(1).toList();
     if (others.isEmpty) return;
-    final accounts = await client
-        .from('profiles')
-        .select('id')
-        .eq('home_id', homeId);
+    final accounts = await homeMemberRows(client, homeId);
     if ((accounts as List).any((r) => r['id'] != myId)) return;
     final people = HomePeople(client);
     if ((await people.loadPeople(homeId)).isNotEmpty) return;

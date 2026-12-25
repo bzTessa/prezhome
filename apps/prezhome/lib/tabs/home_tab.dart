@@ -1,3 +1,4 @@
+import '../services/home_members.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -623,10 +624,7 @@ class HomeTabState extends State<HomeTab> {
                 b.ingredientNames.length,
               );
             });
-      final people = await _client
-          .from('profiles')
-          .select('id')
-          .eq('home_id', homeId);
+      final people = await homeMemberRows(_client, homeId);
       final today = DateTime.now();
       final kids = await HomePeople(_client).loadPeople(homeId);
       final size =

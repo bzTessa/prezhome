@@ -295,10 +295,11 @@ class _PersonSheetState extends State<PersonSheet> {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
         decoration: BoxDecoration(
-          color: on ? tone.withValues(alpha: 0.12) : AppColors.card,
+          // Elegido = tinta, como el resto del onboarding.
+          color: AppColors.card,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: on ? tone : AppColors.cardEdge,
+            color: on ? AppColors.ink : AppColors.cardEdge,
             width: on ? 2 : 1,
           ),
         ),
@@ -405,7 +406,7 @@ class _PersonSheetState extends State<PersonSheet> {
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: _avatar == k
-                                      ? AppColors.terracotta
+                                      ? AppColors.ink
                                       : Colors.transparent,
                                   width: 3,
                                 ),

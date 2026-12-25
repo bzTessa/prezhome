@@ -1,3 +1,4 @@
+import 'home_members.dart';
 import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -65,7 +66,7 @@ class PersonAvatars {
   static Future<void> load(SupabaseClient client, String homeId) async {
     try {
       final res = await Future.wait([
-        client.from('profiles').select('id, avatar').eq('home_id', homeId),
+        homeMemberRows(client, homeId),
         client.from('home_people').select('id, avatar').eq('home_id', homeId),
       ]);
       for (final rows in res) {

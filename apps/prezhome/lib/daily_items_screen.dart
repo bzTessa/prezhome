@@ -1,3 +1,4 @@
+import 'services/home_members.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -226,10 +227,7 @@ class _DailyItemEditorState extends State<DailyItemEditor> {
   Future<void> _loadRefs() async {
     final uid = _client.auth.currentUser?.id;
     try {
-      final profs = await _client
-          .from('profiles')
-          .select('id, full_name')
-          .eq('home_id', widget.homeId);
+      final profs = await homeMemberRows(_client, widget.homeId);
       final guests = await _client
           .from('home_people')
           .select('id, name')

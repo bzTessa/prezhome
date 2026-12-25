@@ -1,3 +1,4 @@
+import 'services/home_members.dart';
 import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'dart:async';
@@ -425,10 +426,7 @@ class TasksScreenState extends State<TasksScreen> {
     // Miembros del hogar (id -> nombre)
     final profs = await RowsCache.fetch(
       'tasks_members:$homeId',
-      () => _client
-          .from('profiles')
-          .select('id, full_name')
-          .eq('home_id', homeId),
+      () => homeMemberRows(_client, homeId),
     );
     final members = <String, String>{};
     for (final p in (profs as List)) {

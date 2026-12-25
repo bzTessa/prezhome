@@ -663,7 +663,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String shopSavedToPantry(int count) {
-    return '$count productos guardados en la despensa';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count productos guardados en casa',
+      one: '1 producto guardado en casa',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -715,7 +721,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String shopAddedFromPlan(int count) {
-    return 'Añadidos $count productos del plan';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Añadidos $count productos del plan',
+      one: 'Añadido 1 producto del plan',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1076,7 +1088,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String panWillDelete(int count) {
-    return 'Se eliminarán $count productos.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se eliminarán $count productos.',
+      one: 'Se eliminará 1 producto.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1084,7 +1102,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String panDeleted(int count) {
-    return '$count productos eliminados';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count productos eliminados',
+      one: '1 producto eliminado',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -10652,8 +10676,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count tareas sin dueño',
-      one: '1 tarea sin dueño',
+      other: '$count tareas sin asignar',
+      one: '1 tarea sin asignar',
     );
     return '$_temp0';
   }

@@ -1,3 +1,4 @@
+import 'home_members.dart';
 import 'dart:async';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -119,7 +120,7 @@ class FreezerActions {
             .gte('plan_date', _day(today))
             .lt('plan_date', _day(today.add(const Duration(days: 7))))
             .order('plan_date', ascending: true),
-        client.from('profiles').select('id').eq('home_id', home),
+        homeMemberRows(client, home),
       ).wait.timeout(const Duration(seconds: 6));
       recipes = [
         for (final r in recRes as List)

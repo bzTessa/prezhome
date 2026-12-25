@@ -146,7 +146,7 @@
   "shopAdd": "{name} hinzufügen",
   "shopLiveOffline": "Gerade keine Live-Verbindung; wird beim Neuladen aktualisiert.",
   "couldNotUpdate": "Aktualisierung fehlgeschlagen",
-  "shopSavedToPantry": "{count} Produkte im Vorrat gespeichert",
+  "shopSavedToPantry": "{count, plural, =1{1 Produkt zu Hause gespeichert} other{{count} Produkte zu Hause gespeichert}}",
   "shopRemoveFromList": "Von der Liste entfernen",
   "shopRemovedOne": "\"{name}\" entfernt",
   "couldNotChangePhoto": "Foto konnte nicht geändert werden",

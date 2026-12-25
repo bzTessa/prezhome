@@ -1,3 +1,4 @@
+import 'services/home_members.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -411,7 +412,7 @@ class _GuestEventEditorState extends State<GuestEventEditor> {
             .select('*, recipe_ingredients(name)')
             .eq('home_id', widget.homeId)
             .order('title', ascending: true),
-        _client.from('profiles').select('id').eq('home_id', widget.homeId),
+        homeMemberRows(_client, widget.homeId),
         HomePeople(_client).loadPeople(widget.homeId),
       ]);
       if (!mounted) return;

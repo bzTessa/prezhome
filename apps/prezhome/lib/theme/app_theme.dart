@@ -336,7 +336,7 @@ class AppTheme {
         ),
         labelStyle: TextStyle(color: AppColors.inkMuted),
         floatingLabelStyle: TextStyle(
-          color: AppColors.terracottaText,
+          color: AppColors.ink,
           fontWeight: FontWeight.w700,
         ),
         hintStyle: TextStyle(color: AppColors.inkMuted),
@@ -350,7 +350,7 @@ class AppTheme {
         ),
         focusedBorder: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: BorderSide(color: AppColors.terracotta, width: 1.6),
+          borderSide: BorderSide(color: AppColors.ink, width: 1.6),
         ),
         errorBorder: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
