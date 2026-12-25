@@ -518,7 +518,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbProfileDescription.
   ///
   /// In es, this message translates to:
-  /// **'{kind, select, solo{Toda la casa depende de ti. PrezHome se acuerda de lo que hay, lo que caduca y lo que toca, para que tú no tengas que hacerlo.} duo{Dos personas y una casa. PrezHome reparte la carga a la vista, para que nadie lleve la cuenta de todo en la cabeza.} other{Muchas bocas y muchas cosas a la vez. PrezHome planifica comidas, compra y tareas para todos, y avisa a cada uno de lo suyo.}}'**
+  /// **'{kind, select, solo{Toda la casa depende de ti. PrezHome se acuerda de lo que hay, lo que caduca y lo que toca, para que tú no tengas que hacerlo.} duo{Dos personas y una casa. PrezHome reparte la carga a la vista, para que nadie lleve la cuenta de todo en la cabeza.} familia{Cada uno con sus horarios, sus gustos y lo suyo. PrezHome planifica comidas, compra y tareas pensando en todos, y avisa a cada cual de lo que le toca.} other{Muchas bocas y muchas cosas a la vez. PrezHome planifica comidas, compra y tareas para todos, y avisa a cada uno de lo suyo.}}'**
   String onbProfileDescription(String kind);
 
   /// No description provided for @onbLoadToday.
@@ -15650,6 +15650,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'El plan ya lo descontó de En casa a su hora.'**
   String get pcPlanDeducted;
+
+  /// No description provided for @fsTasks.
+  ///
+  /// In es, this message translates to:
+  /// **'Pon las tareas de casa'**
+  String get fsTasks;
+
+  /// No description provided for @fsTasksSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Empieza con las de siempre y quita las que no hagáis.'**
+  String get fsTasksSub;
 }
 
 class _AppLocalizationsDelegate

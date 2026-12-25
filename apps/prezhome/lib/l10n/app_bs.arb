@@ -68,7 +68,7 @@
   "onbPeopleCount": "{count, plural, =1{Samo ja} other{{count} osoba}}",
   "onbProfileBadge": "Profil tvog doma",
   "onbProfileName": "{kind, select, solo{Solo} duo{Duo} tribu{Pleme} other{Porodica}}",
-  "onbProfileDescription": "{kind, select, solo{Cijeli dom zavisi od tebe. PrezHome pamti šta imaš, šta ističe i šta treba uraditi, da ti ne moraš.} duo{Dvije osobe i jedan dom. PrezHome vidljivo dijeli obaveze, da niko ne mora sve držati u glavi.} other{Mnogo usta i mnogo stvari odjednom. PrezHome planira obroke, kupovinu i zadatke za sve i podsjeća svakog na njegov dio.}}",
+  "onbProfileDescription": "{kind, select, solo{Cijeli dom zavisi od tebe. PrezHome pamti šta imaš, šta ističe i šta treba uraditi, da ti ne moraš.} duo{Dvije osobe i jedan dom. PrezHome vidljivo dijeli obaveze, da niko ne mora sve držati u glavi.} familia{Svako sa svojim rasporedom, ukusima i obavezama. PrezHome planira obroke, kupovinu i zadatke misleći na sve i podsjeća svakoga na njegov dio.} other{Mnogo usta i mnogo stvari odjednom. PrezHome planira obroke, kupovinu i zadatke za sve i podsjeća svakog na njegov dio.}}",
   "onbLoadToday": "Mentalno opterećenje danas",
   "onbLoadWithApp": "Uz PrezHome",
   "onbLoad": "{level, select, high{teško} medium{srednje} other{lagano}}",
@@ -2588,5 +2588,7 @@
   "cmNextShort": "Dalje",
   "cmSetTimer": "Postavi {minutes} min",
   "homeCookedDone": "Već skuhano",
-  "pcPlanDeducted": "Plan je to već oduzeo iz Kod kuće u vrijeme obroka."
+  "pcPlanDeducted": "Plan je to već oduzeo iz Kod kuće u vrijeme obroka.",
+  "fsTasks": "Dodaj kućne zadatke",
+  "fsTasksSub": "Počni s uobičajenim i ukloni one koje ne radite."
 }

@@ -36,6 +36,18 @@ void main() {
     );
   });
 
+  test('con tareas elegidas, un paso para ponerlas antes de invitar', () {
+    const state = FirstStepsState(withInvite: true, withTasks: true);
+    expect(state.steps, [
+      FirstStep.plan,
+      FirstStep.list,
+      FirstStep.pantry,
+      FirstStep.tasks,
+      FirstStep.invite,
+    ]);
+    expect(FirstStepsState.decode(state.encode())!.withTasks, isTrue);
+  });
+
   test('sin objetivo de comidas omite el paso de plan y se serializa', () {
     const state = FirstStepsState(withInvite: false, withPlan: false);
     expect(state.steps, [FirstStep.list, FirstStep.pantry]);

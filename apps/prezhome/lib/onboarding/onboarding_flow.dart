@@ -672,10 +672,11 @@ class _IntroFeatureTile extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              // Dibujo grande: la pantalla tiene sitio y a 44 se perdía.
               Image.asset(
                 image,
-                height: 44,
-                cacheHeight: 132,
+                height: 64,
+                cacheHeight: 192,
                 fit: BoxFit.contain,
                 errorBuilder: (_, _, _) =>
                     Icon(fallbackIcon, size: 32, color: accent),

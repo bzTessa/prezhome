@@ -2291,6 +2291,7 @@ class HomeTabState extends State<HomeTab> {
     FirstStep.plan => widget.onNavigateToPlan?.call(),
     FirstStep.list => widget.onNavigateToShopping?.call(),
     FirstStep.pantry => widget.onNavigateToDespensa?.call(),
+    FirstStep.tasks => widget.onNavigateToTasks?.call(),
     FirstStep.invite => _openHousehold(),
   };
 

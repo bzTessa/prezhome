@@ -68,7 +68,7 @@
   "onbPeopleCount": "{count, plural, =1{Juste moi} other{{count} personnes}}",
   "onbProfileBadge": "Ton profil de foyer",
   "onbProfileName": "{kind, select, solo{En solo} duo{Le duo} tribu{La tribu} other{La famille}}",
-  "onbProfileDescription": "{kind, select, solo{Toute la maison repose sur toi. PrezHome se souvient de ce qu'il y a, de ce qui périme et de ce qu'il faut faire, pour que tu n'aies pas à le faire.} duo{Deux personnes, une maison. PrezHome répartit la charge de façon visible, pour que personne ne garde tout en tête.} other{Beaucoup de bouches et beaucoup de choses à la fois. PrezHome planifie repas, courses et tâches pour tous, et rappelle à chacun ce qui le concerne.}}",
+  "onbProfileDescription": "{kind, select, solo{Toute la maison repose sur toi. PrezHome se souvient de ce qu'il y a, de ce qui périme et de ce qu'il faut faire, pour que tu n'aies pas à le faire.} duo{Deux personnes, une maison. PrezHome répartit la charge de façon visible, pour que personne ne garde tout en tête.} familia{Chacun avec ses horaires, ses goûts et ses affaires. PrezHome planifie repas, courses et tâches en pensant à tous, et rappelle à chacun ce qui le concerne.} other{Beaucoup de bouches et beaucoup de choses à la fois. PrezHome planifie repas, courses et tâches pour tous, et rappelle à chacun ce qui le concerne.}}",
   "onbLoadToday": "Charge mentale aujourd'hui",
   "onbLoadWithApp": "Avec PrezHome",
   "onbLoad": "{level, select, high{lourde} medium{moyenne} other{légère}}",
@@ -2588,5 +2588,7 @@
   "cmNextShort": "Suivant",
   "cmSetTimer": "Lancer {minutes} min",
   "homeCookedDone": "Déjà préparé",
-  "pcPlanDeducted": "Le plan l’a déjà retiré de À la maison à l’heure du repas."
+  "pcPlanDeducted": "Le plan l’a déjà retiré de À la maison à l’heure du repas.",
+  "fsTasks": "Ajoute les tâches de la maison",
+  "fsTasksSub": "Commence par les habituelles et retire celles que vous ne faites pas."
 }

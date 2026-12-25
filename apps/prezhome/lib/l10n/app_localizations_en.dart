@@ -264,6 +264,8 @@ class AppLocalizationsEn extends AppLocalizations {
           'The whole home depends on you. PrezHome remembers what you have, what\'s about to expire and what\'s due, so you don\'t have to.',
       'duo':
           'Two people, one home. PrezHome shares the load where you can both see it, so nobody keeps track of everything in their head.',
+      'familia':
+          'Everyone with their own schedule, tastes and things to do. PrezHome plans meals, shopping and chores with all of you in mind, and reminds each person of their part.',
       'other':
           'Lots of mouths and lots going on. PrezHome plans meals, shopping and chores for everyone, and reminds each person of their part.',
     });
@@ -10715,4 +10717,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pcPlanDeducted =>
       'The plan already took it out of At home at meal time.';
+
+  @override
+  String get fsTasks => 'Set up the house chores';
+
+  @override
+  String get fsTasksSub =>
+      'Start with the usual ones and remove what you don’t do.';
 }

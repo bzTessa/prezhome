@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'offline_provider.dart';
 
 /// Pasos de «Primeros pasos» en Hoy, en orden.
-enum FirstStep { plan, list, pantry, invite }
+enum FirstStep { plan, list, pantry, tasks, invite }
 
 /// Estado de la guía de bienvenida: qué pasos se han hecho y qué pistas de
 /// pestaña ya se vieron. Solo existe para cuentas recién creadas (lo empieza
@@ -15,6 +15,7 @@ class FirstStepsState {
   const FirstStepsState({
     this.withInvite = false,
     this.withPlan = true,
+    this.withTasks = false,
     this.done = const {},
     this.hints = const {},
     this.off = false,
@@ -25,6 +26,9 @@ class FirstStepsState {
 
   /// Solo si el usuario quiere planificar comidas.
   final bool withPlan;
+
+  /// Solo si eligió las tareas del hogar: la pestaña Casa empieza vacía.
+  final bool withTasks;
   final Set<FirstStep> done;
 
   /// Pestañas cuya pista de una frase ya salió.
@@ -37,6 +41,7 @@ class FirstStepsState {
     if (withPlan) FirstStep.plan,
     FirstStep.list,
     FirstStep.pantry,
+    if (withTasks) FirstStep.tasks,
     if (withInvite) FirstStep.invite,
   ];
 
@@ -55,6 +60,7 @@ class FirstStepsState {
   }) => FirstStepsState(
     withInvite: withInvite,
     withPlan: withPlan,
+    withTasks: withTasks,
     done: done ?? this.done,
     hints: hints ?? this.hints,
     off: off ?? this.off,
@@ -63,6 +69,7 @@ class FirstStepsState {
   String encode() => jsonEncode({
     'invite': withInvite,
     'plan': withPlan,
+    'tasks': withTasks,
     'done': [for (final s in done) s.name],
     'hints': hints.toList(),
     'off': off,
@@ -75,6 +82,7 @@ class FirstStepsState {
       return FirstStepsState(
         withInvite: m['invite'] == true,
         withPlan: m['plan'] != false,
+        withTasks: m['tasks'] == true,
         done: {
           for (final s in (m['done'] as List? ?? const []))
             for (final f in FirstStep.values)
@@ -106,8 +114,17 @@ class FirstSteps {
   }
 
   /// La empieza el cuestionario al aplicarse en una casa nueva.
-  static Future<void> start({required bool withInvite, bool withPlan = true}) =>
-      _save(FirstStepsState(withInvite: withInvite, withPlan: withPlan));
+  static Future<void> start({
+    required bool withInvite,
+    bool withPlan = true,
+    bool withTasks = false,
+  }) => _save(
+    FirstStepsState(
+      withInvite: withInvite,
+      withPlan: withPlan,
+      withTasks: withTasks,
+    ),
+  );
 
   /// Mientras dura el minitour: pasar por una pestaña no es haberla visto.
   static bool paused = false;

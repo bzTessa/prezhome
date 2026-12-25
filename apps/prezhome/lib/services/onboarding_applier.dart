@@ -134,6 +134,7 @@ class OnboardingApplier {
             .skip(1)
             .any((p) => p.group == AgeGroup.adult || p.group == AgeGroup.teen),
         withPlan: wantsMeals,
+        withTasks: answers.goals.contains(HomeGoal.tareas),
       );
 
       await store.remove(OnboardingAnswers.storageKey);

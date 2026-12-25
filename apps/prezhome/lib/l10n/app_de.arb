@@ -68,7 +68,7 @@
   "onbPeopleCount": "{count, plural, =1{Nur ich} other{{count} Personen}}",
   "onbProfileBadge": "Dein Haushaltsprofil",
   "onbProfileName": "{kind, select, solo{Solo} duo{Das Duo} tribu{Der Clan} other{Die Familie}}",
-  "onbProfileDescription": "{kind, select, solo{Das ganze Zuhause hängt an dir. PrezHome merkt sich, was da ist, was abläuft und was ansteht, damit du es nicht musst.} duo{Zwei Personen, ein Zuhause. PrezHome verteilt die Last sichtbar, damit niemand alles im Kopf behalten muss.} other{Viele Münder und vieles gleichzeitig. PrezHome plant Essen, Einkauf und Aufgaben für alle und erinnert jeden an seinen Teil.}}",
+  "onbProfileDescription": "{kind, select, solo{Das ganze Zuhause hängt an dir. PrezHome merkt sich, was da ist, was abläuft und was ansteht, damit du es nicht musst.} duo{Zwei Personen, ein Zuhause. PrezHome verteilt die Last sichtbar, damit niemand alles im Kopf behalten muss.} familia{Jede und jeder mit eigenen Zeiten, Vorlieben und Aufgaben. PrezHome plant Essen, Einkauf und Aufgaben mit Blick auf alle und erinnert jeden an seinen Teil.} other{Viele Münder und vieles gleichzeitig. PrezHome plant Essen, Einkauf und Aufgaben für alle und erinnert jeden an seinen Teil.}}",
   "onbLoadToday": "Mentale Last heute",
   "onbLoadWithApp": "Mit PrezHome",
   "onbLoad": "{level, select, high{hoch} medium{mittel} other{gering}}",
@@ -2588,5 +2588,7 @@
   "cmNextShort": "Weiter",
   "cmSetTimer": "{minutes} Min. stellen",
   "homeCookedDone": "Schon gekocht",
-  "pcPlanDeducted": "Der Plan hat es zur Essenszeit schon von Zuhause abgezogen."
+  "pcPlanDeducted": "Der Plan hat es zur Essenszeit schon von Zuhause abgezogen.",
+  "fsTasks": "Leg die Hausaufgaben an",
+  "fsTasksSub": "Starte mit den üblichen und entferne, was ihr nicht macht."
 }

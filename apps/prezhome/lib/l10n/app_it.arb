@@ -68,7 +68,7 @@
   "onbPeopleCount": "{count, plural, =1{Solo io} other{{count} persone}}",
   "onbProfileBadge": "Il tuo profilo di casa",
   "onbProfileName": "{kind, select, solo{In solitaria} duo{Il duo} tribu{La tribù} other{La famiglia}}",
-  "onbProfileDescription": "{kind, select, solo{Tutta la casa dipende da te. PrezHome ricorda cosa c'è, cosa scade e cosa tocca fare, così non devi farlo tu.} duo{Due persone, una casa. PrezHome divide il carico in modo visibile, così nessuno deve tenere tutto a mente.} other{Tante bocche e tante cose insieme. PrezHome pianifica pasti, spesa e faccende per tutti, e ricorda a ognuno la sua parte.}}",
+  "onbProfileDescription": "{kind, select, solo{Tutta la casa dipende da te. PrezHome ricorda cosa c'è, cosa scade e cosa tocca fare, così non devi farlo tu.} duo{Due persone, una casa. PrezHome divide il carico in modo visibile, così nessuno deve tenere tutto a mente.} familia{Ognuno con i suoi orari, i suoi gusti e le sue cose. PrezHome pianifica pasti, spesa e faccende pensando a tutti, e ricorda a ciascuno ciò che gli spetta.} other{Tante bocche e tante cose insieme. PrezHome pianifica pasti, spesa e faccende per tutti, e ricorda a ognuno la sua parte.}}",
   "onbLoadToday": "Carico mentale oggi",
   "onbLoadWithApp": "Con PrezHome",
   "onbLoad": "{level, select, high{pesante} medium{media} other{leggera}}",
@@ -2588,5 +2588,7 @@
   "cmNextShort": "Avanti",
   "cmSetTimer": "Imposta {minutes} min",
   "homeCookedDone": "Già cucinato",
-  "pcPlanDeducted": "Il piano l’ha già scalato da A casa all’ora del pasto."
+  "pcPlanDeducted": "Il piano l’ha già scalato da A casa all’ora del pasto.",
+  "fsTasks": "Metti le faccende di casa",
+  "fsTasksSub": "Parti da quelle di sempre e togli quelle che non fate."
 }
