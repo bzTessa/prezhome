@@ -496,10 +496,13 @@ class _MedicineCabinetScreenState extends State<MedicineCabinetScreen> {
             if (med.unitsLeft != null && med.unitsLeft! > 0)
               PopupMenuItem(value: 'take', child: Text(l.medTakeOne)),
             PopupMenuItem(value: 'shop', child: Text(l.petToShopping)),
-            PopupMenuItem(
-              value: 'remind',
-              child: Text(mine == null ? l.medRemind : l.medRemindEdit),
-            ),
+            // Caducado no se toma: sin aviso nuevo (el que hubiera se puede
+            // seguir cambiando o quitando).
+            if (expiry != MedExpiry.expired || mine != null)
+              PopupMenuItem(
+                value: 'remind',
+                child: Text(mine == null ? l.medRemind : l.medRemindEdit),
+              ),
             PopupMenuItem(value: 'edit', child: Text(l.edit)),
             PopupMenuItem(value: 'delete', child: Text(l.delete)),
           ],

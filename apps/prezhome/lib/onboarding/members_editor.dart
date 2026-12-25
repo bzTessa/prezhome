@@ -147,14 +147,22 @@ class _PersonRow extends StatelessWidget {
               CircleAvatar(
                 radius: 20,
                 backgroundColor: color,
-                child: Text(
-                  initial.characters.first.toUpperCase(),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
-                  ),
-                ),
+                // Sin nombre todavía, una silueta: la «T» de «Tú» parecía
+                // una inicial que nadie había puesto.
+                child: name.isEmpty
+                    ? const Icon(
+                        Icons.person_rounded,
+                        color: Colors.white,
+                        size: 22,
+                      )
+                    : Text(
+                        initial.characters.first.toUpperCase(),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                        ),
+                      ),
               ),
             const SizedBox(width: 12),
             Expanded(

@@ -262,6 +262,8 @@ class AppLocalizationsBs extends AppLocalizations {
           'Cijeli dom zavisi od tebe. PrezHome pamti šta imaš, šta ističe i šta treba uraditi, da ti ne moraš.',
       'duo':
           'Dvije osobe i jedan dom. PrezHome vidljivo dijeli obaveze, da niko ne mora sve držati u glavi.',
+      'familia':
+          'Svako sa svojim rasporedom, ukusima i obavezama. PrezHome planira obroke, kupovinu i zadatke misleći na sve i podsjeća svakoga na njegov dio.',
       'other':
           'Mnogo usta i mnogo stvari odjednom. PrezHome planira obroke, kupovinu i zadatke za sve i podsjeća svakog na njegov dio.',
     });
@@ -10665,4 +10667,17 @@ class AppLocalizationsBs extends AppLocalizations {
   String cmSetTimer(int minutes) {
     return 'Postavi $minutes min';
   }
+
+  @override
+  String get homeCookedDone => 'Već skuhano';
+
+  @override
+  String get pcPlanDeducted =>
+      'Plan je to već oduzeo iz Kod kuće u vrijeme obroka.';
+
+  @override
+  String get fsTasks => 'Dodaj kućne zadatke';
+
+  @override
+  String get fsTasksSub => 'Počni s uobičajenim i ukloni one koje ne radite.';
 }

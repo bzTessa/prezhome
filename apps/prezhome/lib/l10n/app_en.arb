@@ -68,7 +68,7 @@
   "onbPeopleCount": "{count, plural, =1{Just me} other{{count} people}}",
   "onbProfileBadge": "Your home profile",
   "onbProfileName": "{kind, select, solo{Solo} duo{The duo} tribu{The tribe} other{The family}}",
-  "onbProfileDescription": "{kind, select, solo{The whole home depends on you. PrezHome remembers what you have, what's about to expire and what's due, so you don't have to.} duo{Two people, one home. PrezHome shares the load where you can both see it, so nobody keeps track of everything in their head.} other{Lots of mouths and lots going on. PrezHome plans meals, shopping and chores for everyone, and reminds each person of their part.}}",
+  "onbProfileDescription": "{kind, select, solo{The whole home depends on you. PrezHome remembers what you have, what's about to expire and what's due, so you don't have to.} duo{Two people, one home. PrezHome shares the load where you can both see it, so nobody keeps track of everything in their head.} familia{Everyone with their own schedule, tastes and things to do. PrezHome plans meals, shopping and chores with all of you in mind, and reminds each person of their part.} other{Lots of mouths and lots going on. PrezHome plans meals, shopping and chores for everyone, and reminds each person of their part.}}",
   "onbLoadToday": "Mental load today",
   "onbLoadWithApp": "With PrezHome",
   "onbLoad": "{level, select, high{heavy} medium{medium} other{light}}",
@@ -2714,5 +2714,9 @@
   "cmMore": "More time",
   "voiceLeft": "{minutes, plural, =1{1 minute left} other{{minutes} minutes left}}.",
   "cmNextShort": "Next",
-  "cmSetTimer": "Set {minutes} min"
+  "cmSetTimer": "Set {minutes} min",
+  "homeCookedDone": "Already cooked",
+  "pcPlanDeducted": "The plan already took it out of At home at meal time.",
+  "fsTasks": "Set up the house chores",
+  "fsTasksSub": "Start with the usual ones and remove what you don’t do."
 }

@@ -154,6 +154,7 @@ class _StepRow extends StatelessWidget {
       FirstStep.plan => (l.fsPlan, l.fsPlanSub),
       FirstStep.list => (l.fsList, l.fsListSub),
       FirstStep.pantry => (l.fsPantry, l.fsPantrySub),
+      FirstStep.tasks => (l.fsTasks, l.fsTasksSub),
       FirstStep.invite => (l.fsInvite, l.fsInviteSub),
     };
     return Semantics(

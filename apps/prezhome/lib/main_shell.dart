@@ -558,6 +558,7 @@ class MainShellState extends State<MainShell> {
   void _arrived(int index) {
     final id = _tabs[index].id;
     if (id == TabId.comidas) FirstSteps.mark(FirstStep.plan);
+    if (id == TabId.tareas) FirstSteps.mark(FirstStep.tasks);
     if (id == TabId.compra) {
       // Por el atajo de "En casa" no cuenta como haber visto la lista.
       final sub = _compraInitialSubTab == 1

@@ -54,6 +54,7 @@ Future<PostCookChoice?> showPostCookSheet(
   required List<CookPantryRow> rows,
   List<InventoryItem> pantry = const [],
   int? diaryKcal,
+  bool alreadyDeducted = false,
 }) {
   return showModalBottomSheet<PostCookChoice>(
     context: context,
@@ -68,6 +69,7 @@ Future<PostCookChoice?> showPostCookSheet(
       rows: rows,
       pantry: pantry,
       diaryKcal: diaryKcal,
+      alreadyDeducted: alreadyDeducted,
       onDone: (choice) => Navigator.of(ctx).pop(choice),
     ),
   );
@@ -83,7 +85,12 @@ class PostCookSheetContent extends StatefulWidget {
     required this.onDone,
     this.pantry = const [],
     this.diaryKcal,
+    this.alreadyDeducted = false,
   });
+
+  /// El plan ya lo descontó de En casa al pasar su hora: no se repite salvo
+  /// que se active a mano.
+  final bool alreadyDeducted;
 
   /// Calorías de una ración, si quien cocina lleva el diario. Con null no se
   /// ofrece apuntarlo.
@@ -106,7 +113,7 @@ class PostCookSheetContent extends StatefulWidget {
 class _PostCookSheetContentState extends State<PostCookSheetContent> {
   static const int _maxServings = 20;
   late final List<CookPantryRow> _rows = [...widget.rows];
-  late bool _deduct = widget.rows.isNotEmpty;
+  late bool _deduct = widget.rows.isNotEmpty && !widget.alreadyDeducted;
   bool _edited = false;
   int _fridge = 0;
   int _freezer = 0;
@@ -177,10 +184,8 @@ class _PostCookSheetContentState extends State<PostCookSheetContent> {
   }
 
   void _submit() {
-    if (!_hasAction) {
-      widget.onDone(null);
-      return;
-    }
+    // «Listo» sin nada que hacer también confirma que se cocinó (el plan la
+    // da por hecha); solo «Ahora no» deja la elección en blanco.
     widget.onDone(
       PostCookChoice(
         deductPantry: _hasEffectiveDeduct,
@@ -241,6 +246,7 @@ class _PostCookSheetContentState extends State<PostCookSheetContent> {
               deduct: _deduct,
               edited: _edited,
               canAdd: _addable.isNotEmpty,
+              alreadyDeducted: widget.alreadyDeducted,
               onDeduct: (v) {
                 HapticFeedback.selectionClick();
                 setState(() => _deduct = v);
@@ -530,6 +536,7 @@ class _PantryCard extends StatelessWidget {
   const _PantryCard({
     required this.rows,
     required this.deduct,
+    this.alreadyDeducted = false,
     required this.edited,
     required this.canAdd,
     required this.onDeduct,
@@ -540,6 +547,7 @@ class _PantryCard extends StatelessWidget {
 
   final List<CookPantryRow> rows;
   final bool deduct;
+  final bool alreadyDeducted;
   final bool edited;
   final bool canAdd;
   final ValueChanged<bool> onDeduct;
@@ -599,7 +607,9 @@ class _PantryCard extends StatelessWidget {
                 ),
               ),
               subtitle: Text(
-                rows.isEmpty
+                alreadyDeducted && !deduct
+                    ? context.l.pcPlanDeducted
+                    : rows.isEmpty
                     ? context.l.pcNoIngredients
                     : context.l.pcDeductSubtitle(onCount),
                 style: TextStyle(fontSize: 12.5, color: AppColors.inkMuted),

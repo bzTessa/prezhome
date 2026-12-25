@@ -264,6 +264,8 @@ class AppLocalizationsCa extends AppLocalizations {
           'Tota la casa depèn de tu. PrezHome recorda què hi ha, què caduca i què toca, perquè tu no ho hagis de fer.',
       'duo':
           'Dues persones i una casa. PrezHome reparteix la càrrega a la vista, perquè ningú porti el compte de tot al cap.',
+      'familia':
+          'Cadascú amb els seus horaris, els seus gustos i les seves coses. PrezHome planifica àpats, compra i tasques pensant en tothom, i avisa cadascú del que li toca.',
       'other':
           'Moltes boques i moltes coses alhora. PrezHome planifica menjars, compra i tasques per a tothom, i avisa cadascú del que li toca.',
     });
@@ -10733,4 +10735,17 @@ class AppLocalizationsCa extends AppLocalizations {
   String cmSetTimer(int minutes) {
     return 'Posar $minutes min';
   }
+
+  @override
+  String get homeCookedDone => 'Ja està feta';
+
+  @override
+  String get pcPlanDeducted =>
+      'El pla ja ho va descomptar d’A casa a la seva hora.';
+
+  @override
+  String get fsTasks => 'Posa les tasques de casa';
+
+  @override
+  String get fsTasksSub => 'Comença amb les de sempre i treu les que no feu.';
 }

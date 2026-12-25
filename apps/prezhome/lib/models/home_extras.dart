@@ -369,10 +369,15 @@ class AwayTrip {
     required this.until,
     this.done = const {},
     this.custom = const [],
+    this.paused = const [],
   });
 
   final DateTime from;
   final DateTime until;
+
+  /// Comidas del plan que el viaje dejó en pausa (saltadas). Si se cambian
+  /// las fechas o ya no se va, vuelven.
+  final List<String> paused;
 
   /// Claves de la lista ya hechas (las fijas por nombre y las propias con
   /// "c:" delante).
@@ -391,20 +396,30 @@ class AwayTrip {
       until: _day(u),
       done: {for (final d in (m['done'] as List? ?? const [])) '$d'},
       custom: [for (final d in (m['custom'] as List? ?? const [])) '$d'],
+      paused: [for (final d in (m['paused'] as List? ?? const [])) '$d'],
     );
   }
 
   Map<String, dynamic> toHome() => {
     'away_from': _date(from),
     'away_until': _date(until),
-    'away_checklist': {'done': done.toList(), 'custom': custom},
+    'away_checklist': {
+      'done': done.toList(),
+      'custom': custom,
+      if (paused.isNotEmpty) 'paused': paused,
+    },
   };
 
-  AwayTrip copyWith({Set<String>? done, List<String>? custom}) => AwayTrip(
+  AwayTrip copyWith({
+    Set<String>? done,
+    List<String>? custom,
+    List<String>? paused,
+  }) => AwayTrip(
     from: from,
     until: until,
     done: done ?? this.done,
     custom: custom ?? this.custom,
+    paused: paused ?? this.paused,
   );
 
   /// Ese día la casa está fuera.
@@ -486,7 +501,8 @@ class GuestEvent {
   final List<String> taskIds;
   final String? notes;
 
-  static const mealTypes = ['lunch', 'dinner', 'breakfast', 'snack'];
+  /// En el orden del día, como en el plan.
+  static const mealTypes = ['breakfast', 'lunch', 'snack', 'dinner'];
 
   factory GuestEvent.fromMap(Map<String, dynamic> m) => GuestEvent(
     id: m['id'] as String?,

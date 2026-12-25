@@ -114,7 +114,8 @@ void main() {
       await tester.pump();
 
       expect(called, isTrue);
-      expect(chosen, isNull);
+      expect(chosen, isNotNull);
+      expect(chosen!.hasAction, isFalse);
     },
   );
 
