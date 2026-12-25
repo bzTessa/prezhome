@@ -137,7 +137,13 @@ class _AwayScreenState extends State<AwayScreen> {
       custom: t?.custom ?? const [],
     );
     try {
-      await _svc.saveTrip(widget.homeId, next);
+      // Lo ya planificado esos días se salta: ni se compra ni se cocina.
+      final saved = await _svc.pausePlanForTrip(
+        widget.homeId,
+        before: t,
+        after: next,
+      );
+      await _svc.saveTrip(widget.homeId, saved ?? next);
       HapticFeedback.lightImpact();
       await _load();
     } catch (e) {
@@ -166,6 +172,8 @@ class _AwayScreenState extends State<AwayScreen> {
     );
     if (ok != true) return;
     try {
+      // Las comidas que el viaje saltó vuelven al plan.
+      await _svc.pausePlanForTrip(widget.homeId, before: _trip);
       await _svc.saveTrip(widget.homeId, null);
       await _load();
     } catch (e) {

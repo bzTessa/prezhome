@@ -188,6 +188,54 @@ class HomeExtras {
       )
       .eq('id', homeId);
 
+  /// Pasa el viaje al plan ya hecho: lo que había esos días queda saltado
+  /// (no se compra ni se cocina) y lo que un viaje anterior saltó fuera de
+  /// las fechas nuevas vuelve. Devuelve [after] con sus comidas en pausa.
+  Future<AwayTrip?> pausePlanForTrip(
+    String homeId, {
+    AwayTrip? before,
+    AwayTrip? after,
+  }) async {
+    final back = [
+      for (final id in before?.paused ?? const <String>[])
+        if (after == null || !(after.paused.contains(id))) id,
+    ];
+    final keep = <String>[];
+    if (after != null) {
+      final rows = await _client
+          .from('meal_plan_entries')
+          .select('id, plan_date, skipped')
+          .eq('home_id', homeId)
+          .gte('plan_date', _d(after.from))
+          .lte('plan_date', _d(after.until));
+      final mine = {...?before?.paused};
+      final pause = <String>[];
+      for (final r in rows as List) {
+        final id = '${r['id']}';
+        if (r['skipped'] != true) {
+          pause.add(id);
+        } else if (mine.contains(id)) {
+          keep.add(id);
+        }
+      }
+      back.removeWhere(keep.contains);
+      if (pause.isNotEmpty) {
+        await _client
+            .from('meal_plan_entries')
+            .update({'skipped': true})
+            .inFilter('id', pause);
+      }
+      keep.addAll(pause);
+    }
+    if (back.isNotEmpty) {
+      await _client
+          .from('meal_plan_entries')
+          .update({'skipped': false})
+          .inFilter('id', back);
+    }
+    return after?.copyWith(paused: keep);
+  }
+
   // ── Invitados ──────────────────────────────────────────────────────────
 
   static String _d(DateTime d) => d.toIso8601String().split('T').first;

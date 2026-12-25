@@ -1045,8 +1045,11 @@ class TasksScreenState extends State<TasksScreen> {
           120,
         ),
         children: [
-          _turnOnTasks(),
-          const SizedBox(height: AppSpacing.md),
+          // Solo si están apagadas: con tareas, «Activar» confundía.
+          if (!widget.tasksEnabled) ...[
+            _turnOnTasks(),
+            const SizedBox(height: AppSpacing.md),
+          ],
           CasaSection(homeId: homeId, showDue: false),
         ],
       );

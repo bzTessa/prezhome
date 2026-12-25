@@ -184,10 +184,8 @@ class _PostCookSheetContentState extends State<PostCookSheetContent> {
   }
 
   void _submit() {
-    if (!_hasAction) {
-      widget.onDone(null);
-      return;
-    }
+    // «Listo» sin nada que hacer también confirma que se cocinó (el plan la
+    // da por hecha); solo «Ahora no» deja la elección en blanco.
     widget.onDone(
       PostCookChoice(
         deductPantry: _hasEffectiveDeduct,
