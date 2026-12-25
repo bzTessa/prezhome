@@ -664,7 +664,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String shopSavedToPantry(int count) {
-    return '$count products saved to the pantry';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products saved at home',
+      one: '1 product saved at home',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -10623,8 +10629,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count tasks with no one',
-      one: '1 task with no one',
+      other: '$count unassigned tasks',
+      one: '1 unassigned task',
     );
     return '$_temp0';
   }

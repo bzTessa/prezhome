@@ -986,7 +986,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopSavedToPantry.
   ///
   /// In es, this message translates to:
-  /// **'{count} productos guardados en la despensa'**
+  /// **'{count, plural, =1{1 producto guardado en casa} other{{count} productos guardados en casa}}'**
   String shopSavedToPantry(int count);
 
   /// No description provided for @shopRemoveFromList.
@@ -1082,7 +1082,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopAddedFromPlan.
   ///
   /// In es, this message translates to:
-  /// **'Añadidos {count} productos del plan'**
+  /// **'{count, plural, =1{Añadido 1 producto del plan} other{Añadidos {count} productos del plan}}'**
   String shopAddedFromPlan(int count);
 
   /// No description provided for @shopListTitle.
@@ -1622,7 +1622,7 @@ abstract class AppLocalizations {
   /// No description provided for @panWillDelete.
   ///
   /// In es, this message translates to:
-  /// **'Se eliminarán {count} productos.'**
+  /// **'{count, plural, =1{Se eliminará 1 producto.} other{Se eliminarán {count} productos.}}'**
   String panWillDelete(int count);
 
   /// No description provided for @panEmpty.
@@ -1634,7 +1634,7 @@ abstract class AppLocalizations {
   /// No description provided for @panDeleted.
   ///
   /// In es, this message translates to:
-  /// **'{count} productos eliminados'**
+  /// **'{count, plural, =1{1 producto eliminado} other{{count} productos eliminados}}'**
   String panDeleted(int count);
 
   /// No description provided for @edit.
@@ -15546,7 +15546,7 @@ abstract class AppLocalizations {
   /// No description provided for @tskSplitFree.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =1{1 tarea sin dueño} other{{count} tareas sin dueño}}'**
+  /// **'{count, plural, =1{1 tarea sin asignar} other{{count} tareas sin asignar}}'**
   String tskSplitFree(int count);
 
   /// No description provided for @tskSplitDo.

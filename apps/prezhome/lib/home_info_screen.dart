@@ -1,3 +1,4 @@
+import 'services/home_members.dart';
 import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'package:flutter/material.dart';
@@ -187,10 +188,7 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
 
   Future<List<String>> _loadNames() async {
     try {
-      final profs = await _client
-          .from('profiles')
-          .select('full_name')
-          .eq('home_id', widget.homeId);
+      final profs = await homeMemberRows(_client, widget.homeId);
       final people = await HomePeople(_client).load(widget.homeId);
       final out = <String>[];
       for (final n in [

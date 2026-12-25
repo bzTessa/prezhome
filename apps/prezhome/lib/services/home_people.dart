@@ -84,4 +84,62 @@ class HomePeople {
   /// Al borrarla, la base de datos le quita sus tareas y sus puntos.
   Future<void> remove(String id) =>
       _client.from('home_people').delete().eq('id', id);
+
+  /// Quien se une con código suele estar ya apuntado «sin cuenta» con su
+  /// nombre (Laura apunta a Marc al crear la casa). Sin esto, Marc salía dos
+  /// veces y el plan contaba una ración de más. Se queda su dibujo y sus
+  /// tareas pasan a su cuenta. Nunca lanza.
+  Future<void> claimOnJoin(String homeId, String userId, String name) async {
+    try {
+      final people = await loadPeople(homeId);
+      final same = [
+        for (final p in people)
+          if (p.id != null &&
+              p.group != AgeGroup.baby &&
+              p.group != AgeGroup.child &&
+              sameFirstName(p.name, name))
+            p,
+      ];
+      if (same.length != 1) return;
+      final person = same.single;
+      final row = await _client
+          .from('home_people')
+          .select('avatar')
+          .eq('id', person.id!)
+          .maybeSingle();
+      final avatar = row?['avatar'] as String?;
+      await _client
+          .from('tasks')
+          .update({'assigned_to': userId})
+          .eq('home_id', homeId)
+          .eq('assigned_to', person.id!);
+      if (avatar != null) {
+        await _client
+            .from('profiles')
+            .update({'avatar': avatar})
+            .eq('id', userId)
+            .isFilter('avatar', null);
+      }
+      await remove(person.id!);
+    } catch (_) {
+      // Si falla, queda como antes: la persona se puede quitar en Mi hogar.
+    }
+  }
+}
+
+/// ¿Es la misma persona por el nombre? Sin mayúsculas ni acentos y por el
+/// primer nombre («Marc» y «marc garcía» sí; «Marc» y «Marta» no).
+bool sameFirstName(String a, String b) {
+  String first(String s) {
+    const from = 'áàäâéèëêíìïîóòöôúùüûñç';
+    const to = 'aaaaeeeeiiiioooouuuunc';
+    var t = s.trim().toLowerCase();
+    for (var i = 0; i < from.length; i++) {
+      t = t.replaceAll(from[i], to[i]);
+    }
+    return t.split(RegExp(r'\s+')).first;
+  }
+
+  final x = first(a), y = first(b);
+  return x.isNotEmpty && x == y;
 }

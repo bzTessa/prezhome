@@ -423,7 +423,7 @@
   },
   "shopLiveOffline": "Sin conexión en vivo ahora mismo; se actualizará al recargar.",
   "couldNotUpdate": "No se pudo actualizar",
-  "shopSavedToPantry": "{count} productos guardados en la despensa",
+  "shopSavedToPantry": "{count, plural, =1{1 producto guardado en casa} other{{count} productos guardados en casa}}",
   "@shopSavedToPantry": {
     "placeholders": {
       "count": {
@@ -453,7 +453,7 @@
   "nameEmpty": "El nombre no puede estar vacío.",
   "couldNotAdd": "No se pudo añadir",
   "shopPlanAllAtHome": "Ya tienes en casa todo lo del plan",
-  "shopAddedFromPlan": "Añadidos {count} productos del plan",
+  "shopAddedFromPlan": "{count, plural, =1{Añadido 1 producto del plan} other{Añadidos {count} productos del plan}}",
   "@shopAddedFromPlan": {
     "placeholders": {
       "count": {
@@ -728,7 +728,7 @@
       }
     }
   },
-  "panWillDelete": "Se eliminarán {count} productos.",
+  "panWillDelete": "{count, plural, =1{Se eliminará 1 producto.} other{Se eliminarán {count} productos.}}",
   "@panWillDelete": {
     "placeholders": {
       "count": {
@@ -737,7 +737,7 @@
     }
   },
   "panEmpty": "Vaciar",
-  "panDeleted": "{count} productos eliminados",
+  "panDeleted": "{count, plural, =1{1 producto eliminado} other{{count} productos eliminados}}",
   "@panDeleted": {
     "placeholders": {
       "count": {
@@ -6822,7 +6822,7 @@
       }
     }
   },
-  "tskSplitFree": "{count, plural, =1{1 tarea sin dueño} other{{count} tareas sin dueño}}",
+  "tskSplitFree": "{count, plural, =1{1 tarea sin asignar} other{{count} tareas sin asignar}}",
   "tskSplitDo": "Repartir",
   "tskSplitDone": "{count, plural, =1{1 tarea repartida} other{{count} tareas repartidas, a partes iguales}}",
   "@tskSplitFree": {

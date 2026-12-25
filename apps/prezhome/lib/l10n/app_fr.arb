@@ -146,7 +146,7 @@
   "shopAdd": "Ajouter {name}",
   "shopLiveOffline": "Pas de connexion en direct pour l'instant ; la liste se mettra à jour au rechargement.",
   "couldNotUpdate": "Impossible de mettre à jour",
-  "shopSavedToPantry": "{count} produits rangés dans les placards",
+  "shopSavedToPantry": "{count, plural, =1{1 produit rangé à la maison} other{{count} produits rangés à la maison}}",
   "shopRemoveFromList": "Retirer de la liste",
   "shopRemovedOne": "\"{name}\" retiré",
   "couldNotChangePhoto": "Impossible de changer la photo",

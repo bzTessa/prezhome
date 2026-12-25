@@ -1,3 +1,4 @@
+import 'services/home_members.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -103,10 +104,7 @@ class _MedicineCabinetScreenState extends State<MedicineCabinetScreen> {
 
   Future<void> _loadPeople() async {
     try {
-      final profs = await _client
-          .from('profiles')
-          .select('id, full_name')
-          .eq('home_id', widget.homeId);
+      final profs = await homeMemberRows(_client, widget.homeId);
       final others = await _client
           .from('home_people')
           .select('id, name')

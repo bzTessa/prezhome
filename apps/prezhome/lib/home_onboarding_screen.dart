@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'main_shell.dart';
+import 'services/home_people.dart';
 import 'models/onboarding_answers.dart';
 import 'onboarding/onboarding_flow.dart';
 import 'onboarding/onboarding_widgets.dart';
@@ -103,6 +104,15 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
             .from('profiles')
             .update({'full_name': name})
             .eq('id', uid);
+        final home = await _client
+            .from('profiles')
+            .select('home_id')
+            .eq('id', uid)
+            .maybeSingle();
+        final homeId = home?['home_id'] as String?;
+        if (homeId != null) {
+          await HomePeople(_client).claimOnJoin(homeId, uid, name);
+        }
       }
       if (FirstSteps.state.value == null && !(await AppTour.seen())) {
         await FirstSteps.start(withInvite: false);
@@ -117,6 +127,9 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
     setState(() => _isLoading = true);
     try {
       await action();
+      // La caché sin conexión (lista, En casa) pasa al hogar nuevo ya: antes
+      // seguía en «sin hogar» hasta reiniciar y lo guardado se perdía.
+      await _adoptHome();
       if (mounted && questionsFirst) {
         final nav = Navigator.of(context);
         await nav.push(
@@ -149,6 +162,24 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _adoptHome() async {
+    try {
+      final uid = _client.auth.currentUser?.id;
+      if (uid == null) return;
+      final row = await _client
+          .from('profiles')
+          .select('home_id')
+          .eq('id', uid)
+          .maybeSingle();
+      final homeId = row?['home_id'] as String?;
+      if (homeId == null || homeId.isEmpty) return;
+      await OfflineProvider.instance.switchHome(homeId);
+      await OfflineProvider.instance.store.write('last_home', '$uid|$homeId');
+    } catch (_) {
+      // Al volver a abrir la app se ajusta solo.
     }
   }
 

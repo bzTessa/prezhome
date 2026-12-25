@@ -43,7 +43,12 @@ class SupabaseRemoteSender implements RemoteSender {
   /// exige y las filas cacheadas pueden no traerlo si vienen de un insert
   /// optimista mínimo).
   Future<Map<String, dynamic>> _withHomeId(Map<String, dynamic> payload) async {
-    if (payload['home_id'] != null) return payload;
+    // «local» es el ámbito de antes de tener hogar: no es un id válido y el
+    // servidor lo rechazaba para siempre (la fila se perdía).
+    final current = payload['home_id'];
+    if (current != null && current != 'local' && '$current'.isNotEmpty) {
+      return payload;
+    }
     final homeId = await _homeId();
     return {...payload, 'home_id': homeId};
   }

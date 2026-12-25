@@ -470,6 +470,14 @@ class OfflineRepository {
   /// datos de dos hogares nunca se mezclan.
   Future<void> switchHome(String newHomeId) async {
     if (newHomeId == _homeId) return;
+    // Lo hecho antes de tener hogar (recién creado o recién unido, aún sin
+    // reiniciar) es de ESTE hogar: se pasa a su cola en vez de borrarlo. Si
+    // no, lo guardado desde la compra en esa primera sesión se perdía.
+    final carried = <PendingOp>[];
+    if (_homeId == localHomeScope) {
+      await _ensureQueueLoaded();
+      carried.addAll(_queue.pending);
+    }
     // Borramos lo del hogar anterior antes de cambiar las claves.
     await store.remove(_cacheKey);
     await store.remove(_queueKey);
@@ -478,5 +486,14 @@ class OfflineRepository {
     _queueLoaded = false;
     gate.reset();
     await _ensureQueueLoaded();
+    if (carried.isNotEmpty) {
+      for (final op in carried) {
+        _queue.enqueue(op);
+      }
+      await _persistQueue();
+    }
   }
+
+  /// Ámbito de antes de tener hogar (igual que `kDefaultLocalHome`).
+  static const localHomeScope = 'local';
 }

@@ -1,3 +1,4 @@
+import 'home_members.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'home_people.dart';
@@ -91,10 +92,7 @@ class SharedExpenses {
 
   /// id -> nombre de las personas de casa (con y sin cuenta).
   Future<Map<String, String>> people(String homeId) async {
-    final profs = await client
-        .from('profiles')
-        .select('id, full_name')
-        .eq('home_id', homeId);
+    final profs = await homeMemberRows(client, homeId);
     return {
       for (final p in profs as List)
         p['id']

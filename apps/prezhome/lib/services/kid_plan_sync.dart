@@ -1,3 +1,4 @@
+import 'home_members.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/kid_school.dart';
@@ -44,12 +45,19 @@ class KidPlanSync {
         for (final m in profiles as List)
           NutritionProfile.fromMap(Map<String, dynamic>.from(m as Map)),
       ];
+      // Los de perfil privado no salen en profiles, pero comen en casa.
+      final seen = {for (final p in adults) p.id};
+      final hidden = [
+        for (final r in await homeMemberRows(_client, homeId))
+          if (!seen.contains(r['id'])) r,
+      ];
       final svc = HomePeople(_client);
       final people = await svc.loadPeople(homeId);
       final schools = await svc.schools(homeId);
       List<HouseholdMember> members(KidSchool kid, DateTime week) => [
         for (final p in adults)
           HouseholdMember(name: '', mealsAtHome: p.mealsAtHome),
+        for (final _ in hidden) const HouseholdMember(name: ''),
         for (final p in people)
           HouseholdMember(
             name: '',

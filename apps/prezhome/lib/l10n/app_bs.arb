@@ -146,7 +146,7 @@
   "shopAdd": "Dodaj {name}",
   "shopLiveOffline": "Trenutno nema veze uživo; ažurirat će se pri ponovnom učitavanju.",
   "couldNotUpdate": "Ažuriranje nije uspjelo",
-  "shopSavedToPantry": "{count} proizvoda spremljeno u ostavu",
+  "shopSavedToPantry": "{count, plural, =1{1 proizvod spremljen kući} other{{count} proizvoda spremljeno kući}}",
   "shopRemoveFromList": "Ukloni s liste",
   "shopRemovedOne": "Uklonjeno \"{name}\"",
   "couldNotChangePhoto": "Fotografija nije promijenjena",
