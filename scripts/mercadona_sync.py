@@ -15,6 +15,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
@@ -99,14 +100,26 @@ def _rest(method: str, path: str, body: list | None = None) -> None:
             "Prefer": "resolution=merge-duplicates,return=minimal",
         },
     )
-    with fetch_with_retry(req, timeout=120):
-        pass
+    # Con varios súper escribiendo a la vez, Supabase a veces corta un lote por
+    # "statement timeout" y responde 500: se espera y se repite el lote.
+    for attempt in range(SAVE_RETRIES + 1):
+        try:
+            with fetch_with_retry(req, timeout=120):
+                return
+        except urllib.error.HTTPError as e:
+            if e.code != 500 or attempt == SAVE_RETRIES:
+                raise
+            time.sleep(15 * (attempt + 1))
+
+
+SAVE_BATCH = 250
+SAVE_RETRIES = 3
 
 
 def save(rows: list[dict], now: str, store: str = STORE) -> None:
-    for i in range(0, len(rows), 500):
+    for i in range(0, len(rows), SAVE_BATCH):
         _rest("POST", "supermarket_products?on_conflict=store,product_id",
-              rows[i:i + 500])
+              rows[i:i + SAVE_BATCH])
     # Lo que no se ha visto en esta pasada ya no está a la venta.
     stamp = now.replace("+", "%2B")
     _rest("DELETE", f"supermarket_products?store=eq.{store}&updated_at=lt.{stamp}")
