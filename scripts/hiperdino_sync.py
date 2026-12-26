@@ -83,8 +83,16 @@ def _graphql(query: str, variables: dict | None = None) -> dict:
         headers=HEADERS,
         method="POST",
     )
-    with fetch_with_retry(req, timeout=60) as resp:
-        return json.load(resp)
+    # A veces responde 200 con el cuerpo vacío: se espera y se repite.
+    for attempt in range(3):
+        with fetch_with_retry(req, timeout=60) as resp:
+            body = resp.read()
+        try:
+            return json.loads(body)
+        except json.JSONDecodeError:
+            if attempt == 2:
+                raise
+            time.sleep(10 * (attempt + 1))
 
 
 def _format_brand(raw: str | None) -> str | None:

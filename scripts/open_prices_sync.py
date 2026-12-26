@@ -100,7 +100,11 @@ def normalize(text: str) -> str:
 def _get(path: str, params: dict) -> dict:
     url = f"{API}/{path}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    # La API comunitaria a veces tarda: reintenta en vez de tirar la importación.
+    # Import aquí: catalog_utils importa este módulo (normalize).
+    from catalog_utils import fetch_with_retry
+
+    with fetch_with_retry(req, timeout=90, retries=4) as resp:
         return json.load(resp)
 
 
