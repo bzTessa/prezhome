@@ -10519,13 +10519,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get kidCanteenAsk => '¿Come en el comedor entre semana?';
 
   @override
-  String get kidCanteenWeekdays => 'Sí, de lunes a viernes';
+  String get kidCanteenWeekdays => 'Sí, entre semana';
 
   @override
-  String get kidCanteenNever => 'No, come en casa';
-
-  @override
-  String get kidDayUnset => 'Sin marcar';
+  String get kidCanteenNever => 'No, en casa';
 
   @override
   String get shopRangeTitle => '¿Para cuántos días?';
@@ -10768,4 +10765,21 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get fsTasksSub =>
       'Empieza con las de siempre y quita las que no hagáis.';
+
+  @override
+  String get kidMonToFri => 'De lunes a viernes';
+
+  @override
+  String get kidEveryDay => 'Todos los días';
+
+  @override
+  String pqFoodsCount(int tried, int total) {
+    return '$tried de $total';
+  }
+
+  @override
+  String get pqFoodsNone => 'Ninguno todavía';
+
+  @override
+  String get pqFoodsDone => 'Todos probados';
 }

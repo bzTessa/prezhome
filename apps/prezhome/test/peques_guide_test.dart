@@ -97,11 +97,19 @@ void main() {
     expect(find.text('Ojo a su edad'), findsOneWidget);
     expect(find.text('Nada de miel antes del año.'), findsOneWidget);
     expect(find.textContaining('pediatra'), findsWidgets);
-    expect(find.text('Alimentos nuevos'), findsOneWidget);
+    expect(find.textContaining('Alimentos nuevos'), findsOneWidget);
+    // Una fila por grupo; los alimentos, en su hoja.
+    expect(find.text('Alérgenos'), findsOneWidget);
+    expect(find.text('Leche de fórmula'), findsOneWidget);
+    await tester.tap(find.text('Frutas'));
+    await tester.pumpAndSettle();
+    expect(find.text('Plátano'), findsOneWidget);
+    await tester.tap(find.text('Listo'));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Pau'));
     await tester.pump();
-    expect(find.text('Alimentos nuevos'), findsNothing);
+    expect(find.textContaining('Alimentos nuevos'), findsNothing);
     expect(find.textContaining('50 g a la semana'), findsOneWidget);
   });
 }

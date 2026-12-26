@@ -2662,9 +2662,8 @@
   "savedSharesHint": "You saved these from Share without leaving the app. Import them whenever you like.",
   "savedSharesLater": "Later",
   "kidCanteenAsk": "School lunch on weekdays?",
-  "kidCanteenWeekdays": "Yes, Monday to Friday",
+  "kidCanteenWeekdays": "Yes, on weekdays",
   "kidCanteenNever": "No, at home",
-  "kidDayUnset": "Not set",
   "shopRangeTitle": "For how many days?",
   "shopRangeHint": "The list brings what the planned meals need on those days.",
   "shopRangeTwo": "Today and tomorrow",
@@ -2718,5 +2717,20 @@
   "homeCookedDone": "Already cooked",
   "pcPlanDeducted": "The plan already took it out of At home at meal time.",
   "fsTasks": "Set up the house chores",
-  "fsTasksSub": "Start with the usual ones and remove what you don’t do."
+  "fsTasksSub": "Start with the usual ones and remove what you don’t do.",
+  "kidMonToFri": "Monday to Friday",
+  "kidEveryDay": "Every day",
+  "pqFoodsCount": "{tried} of {total}",
+  "@pqFoodsCount": {
+    "placeholders": {
+      "tried": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pqFoodsNone": "None yet",
+  "pqFoodsDone": "All tried"
 }

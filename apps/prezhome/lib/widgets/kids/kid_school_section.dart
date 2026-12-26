@@ -195,47 +195,52 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Expanded(child: Text(l.kidWeekTitle, style: AppTextStyles.title)),
-              Text(l.kidWeekHint, style: AppTextStyles.labelMuted),
+              if (_school.canteenAnswered)
+                Text(l.kidWeekHint, style: AppTextStyles.labelMuted),
             ],
           ),
           if (!_school.canteenAnswered) ...[
             const SizedBox(height: 8),
             Text(l.kidCanteenAsk, style: AppTextStyles.body),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            const SizedBox(height: 12),
+            // Las dos respuestas pesan igual: ninguna parece ya elegida.
+            Row(
               children: [
-                // Las dos respuestas pesan igual: ninguna parece ya elegida.
-                OutlinedButton(
-                  onPressed: () => _save(
-                    _school.copyWith(
-                      canteenDays: KidSchool.schoolDays,
-                      canteenAnswered: true,
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => _save(
+                      _school.copyWith(
+                        canteenDays: KidSchool.schoolDays,
+                        canteenAnswered: true,
+                      ),
                     ),
+                    child: Text(l.kidCanteenWeekdays),
                   ),
-                  child: Text(l.kidCanteenWeekdays),
                 ),
-                OutlinedButton(
-                  onPressed: () =>
-                      _save(_school.copyWith(canteenAnswered: true)),
-                  child: Text(l.kidCanteenNever),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () =>
+                        _save(_school.copyWith(canteenAnswered: true)),
+                    child: Text(l.kidCanteenNever),
+                  ),
                 ),
               ],
+            ),
+          ] else ...[
+            const SizedBox(height: 12),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final (i, d) in days.indexed) ...[
+                    if (i > 0) const SizedBox(width: 6),
+                    Expanded(child: _dayTile(d, d == today)),
+                  ],
+                ],
+              ),
             ),
           ],
-          const SizedBox(height: 12),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (i, d) in days.indexed) ...[
-                  if (i > 0) const SizedBox(width: 6),
-                  Expanded(child: _dayTile(d, d == today)),
-                ],
-              ],
-            ),
-          ),
         ],
       ),
     );
@@ -250,12 +255,7 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
     final fg = today ? AppColors.cream : AppColors.ink;
     // 2024-01-01 fue lunes.
     final date = DateTime(2024, 1, d);
-    final unknown = weekday && !s.canteenAnswered;
-    final label = canteen
-        ? l.kidSchoolTitle
-        : unknown
-        ? l.kidDayUnset
-        : l.kidAtHome;
+    final label = canteen ? l.kidSchoolTitle : l.kidAtHome;
     return Semantics(
       button: weekday,
       selected: canteen,
@@ -293,25 +293,15 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
                 const SizedBox(height: 6),
                 AnimatedSwitcher(
                   duration: AppMotion.fast,
-                  child: unknown
-                      ? SizedBox(
-                          key: const ValueKey('unknown'),
-                          width: 34,
-                          height: 34,
-                          child: Icon(
-                            Icons.help_outline_rounded,
-                            color: fg.withValues(alpha: 0.6),
-                          ),
-                        )
-                      : Image.asset(
-                          canteen
-                              ? 'assets/images/cat_comida.png'
-                              : 'assets/images/hoy_mediodia.png',
-                          key: ValueKey(canteen),
-                          width: 34,
-                          height: 34,
-                          cacheWidth: 102,
-                        ),
+                  child: Image.asset(
+                    canteen
+                        ? 'assets/images/cat_comida.png'
+                        : 'assets/images/hoy_mediodia.png',
+                    key: ValueKey(canteen),
+                    width: 34,
+                    height: 34,
+                    cacheWidth: 102,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 FittedBox(
@@ -827,6 +817,10 @@ class _TextDialogState extends State<_TextDialog> {
 
 /// «lun, mié».
 String activityDaysLabel(BuildContext context, Set<int> days) {
+  if (days.length == 5 && days.containsAll(KidSchool.schoolDays)) {
+    return context.l.kidMonToFri;
+  }
+  if (days.length == 7) return context.l.kidEveryDay;
   final sorted = days.toList()..sort();
   return sorted.map((d) => context.l.weekdayShortName('$d')).join(', ');
 }

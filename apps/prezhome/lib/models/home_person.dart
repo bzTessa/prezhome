@@ -72,8 +72,8 @@ class HomePerson {
   bool isMinorOn(DateTime today) => groupOn(today) != AgeGroup.adult;
 
   /// Parte de una ración de adulto que come, para sumar raciones del plan.
-  /// Aproximado a propósito: menos de 1 año casi no cuenta, hasta 3 media,
-  /// hasta 11 tres cuartos.
+  /// Aproximado a propósito: menos de 1 año no cuenta, hasta los 4 media,
+  /// hasta los 12 tres cuartos.
   double portionOn(DateTime today) {
     final months = monthsOn(today);
     if (months != null) {

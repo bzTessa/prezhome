@@ -10504,9 +10504,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get kidCanteenNever => 'No, a casa';
 
   @override
-  String get kidDayUnset => 'Da definire';
-
-  @override
   String get shopRangeTitle => 'Per quanti giorni?';
 
   @override
@@ -10750,4 +10747,21 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get fsTasksSub =>
       'Parti da quelle di sempre e togli quelle che non fate.';
+
+  @override
+  String get kidMonToFri => 'De lunes a viernes';
+
+  @override
+  String get kidEveryDay => 'Todos los días';
+
+  @override
+  String pqFoodsCount(int tried, int total) {
+    return '$tried de $total';
+  }
+
+  @override
+  String get pqFoodsNone => 'Ninguno todavía';
+
+  @override
+  String get pqFoodsDone => 'Todos probados';
 }
