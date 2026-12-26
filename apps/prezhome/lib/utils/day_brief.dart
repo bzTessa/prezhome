@@ -154,11 +154,13 @@ List<DayLine> kidDayLines({
       takenFor.year == day.year &&
       takenFor.month == day.month &&
       takenFor.day == day.day;
+  // Quien lleva bocadillo del congelador ese día (hasta que se acaben).
+  final fromFreezer = [
+    for (final e in kids.entries)
+      if (e.value.takesSandwich(day)) e.key,
+  ].take(frozen).toList();
   if (frozen > 0 && (morning || evening) && !taken) {
-    final names = [
-      for (final e in kids.entries)
-        if (e.value.takesSandwich(day)) e.key,
-    ].take(frozen).toList();
+    final names = fromFreezer;
     if (names.isNotEmpty) {
       out.add(
         DayLine(
@@ -173,7 +175,10 @@ List<DayLine> kidDayLines({
     for (final e in kids.entries) {
       final s = e.value;
       if (!s.takesSnack(today)) continue;
-      if ((frozen > 0 || taken) && s.takesSandwich(today)) continue;
+      // Su bocadillo ya sale (o salió) del congelador.
+      if (s.takesSandwich(today) && (taken || fromFreezer.contains(e.key))) {
+        continue;
+      }
       out.add(
         DayLine(DayLineKind.kidSnack, names: [e.key, snackLabel(s, today)]),
       );

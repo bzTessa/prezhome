@@ -10472,13 +10472,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kidCanteenAsk => 'School lunch on weekdays?';
 
   @override
-  String get kidCanteenWeekdays => 'Yes, Monday to Friday';
+  String get kidCanteenWeekdays => 'Yes, on weekdays';
 
   @override
   String get kidCanteenNever => 'No, at home';
-
-  @override
-  String get kidDayUnset => 'Not set';
 
   @override
   String get shopRangeTitle => 'For how many days?';
@@ -10724,4 +10721,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fsTasksSub =>
       'Start with the usual ones and remove what you don’t do.';
+
+  @override
+  String get kidMonToFri => 'Monday to Friday';
+
+  @override
+  String get kidEveryDay => 'Every day';
+
+  @override
+  String pqFoodsCount(int tried, int total) {
+    return '$tried of $total';
+  }
+
+  @override
+  String get pqFoodsNone => 'None yet';
+
+  @override
+  String get pqFoodsDone => 'All tried';
 }

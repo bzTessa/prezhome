@@ -10436,9 +10436,6 @@ class AppLocalizationsBs extends AppLocalizations {
   String get kidCanteenNever => 'Ne, kod kuće';
 
   @override
-  String get kidDayUnset => 'Nije označeno';
-
-  @override
   String get shopRangeTitle => 'Za koliko dana?';
 
   @override
@@ -10680,4 +10677,21 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get fsTasksSub => 'Počni s uobičajenim i ukloni one koje ne radite.';
+
+  @override
+  String get kidMonToFri => 'De lunes a viernes';
+
+  @override
+  String get kidEveryDay => 'Todos los días';
+
+  @override
+  String pqFoodsCount(int tried, int total) {
+    return '$tried de $total';
+  }
+
+  @override
+  String get pqFoodsNone => 'Ninguno todavía';
+
+  @override
+  String get pqFoodsDone => 'Todos probados';
 }

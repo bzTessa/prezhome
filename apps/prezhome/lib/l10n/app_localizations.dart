@@ -15324,20 +15324,14 @@ abstract class AppLocalizations {
   /// No description provided for @kidCanteenWeekdays.
   ///
   /// In es, this message translates to:
-  /// **'Sí, de lunes a viernes'**
+  /// **'Sí, entre semana'**
   String get kidCanteenWeekdays;
 
   /// No description provided for @kidCanteenNever.
   ///
   /// In es, this message translates to:
-  /// **'No, come en casa'**
+  /// **'No, en casa'**
   String get kidCanteenNever;
-
-  /// No description provided for @kidDayUnset.
-  ///
-  /// In es, this message translates to:
-  /// **'Sin marcar'**
-  String get kidDayUnset;
 
   /// No description provided for @shopRangeTitle.
   ///
@@ -15662,6 +15656,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Empieza con las de siempre y quita las que no hagáis.'**
   String get fsTasksSub;
+
+  /// No description provided for @kidMonToFri.
+  ///
+  /// In es, this message translates to:
+  /// **'De lunes a viernes'**
+  String get kidMonToFri;
+
+  /// No description provided for @kidEveryDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos los días'**
+  String get kidEveryDay;
+
+  /// No description provided for @pqFoodsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{tried} de {total}'**
+  String pqFoodsCount(int tried, int total);
+
+  /// No description provided for @pqFoodsNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguno todavía'**
+  String get pqFoodsNone;
+
+  /// No description provided for @pqFoodsDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos probados'**
+  String get pqFoodsDone;
 }
 
 class _AppLocalizationsDelegate

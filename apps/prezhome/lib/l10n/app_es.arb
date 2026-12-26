@@ -6722,9 +6722,8 @@
   "savedSharesHint": "Las guardaste desde Compartir sin salir de la app. Impórtalas cuando quieras.",
   "savedSharesLater": "Luego",
   "kidCanteenAsk": "¿Come en el comedor entre semana?",
-  "kidCanteenWeekdays": "Sí, de lunes a viernes",
-  "kidCanteenNever": "No, come en casa",
-  "kidDayUnset": "Sin marcar",
+  "kidCanteenWeekdays": "Sí, entre semana",
+  "kidCanteenNever": "No, en casa",
   "shopRangeTitle": "¿Para cuántos días?",
   "shopRangeHint": "La lista trae lo que piden las comidas del plan en esos días.",
   "shopRangeTwo": "Hoy y mañana",
@@ -6879,5 +6878,20 @@
   "homeCookedDone": "Ya está hecha",
   "pcPlanDeducted": "El plan ya lo descontó de En casa a su hora.",
   "fsTasks": "Pon las tareas de casa",
-  "fsTasksSub": "Empieza con las de siempre y quita las que no hagáis."
+  "fsTasksSub": "Empieza con las de siempre y quita las que no hagáis.",
+  "kidMonToFri": "De lunes a viernes",
+  "kidEveryDay": "Todos los días",
+  "pqFoodsCount": "{tried} de {total}",
+  "@pqFoodsCount": {
+    "placeholders": {
+      "tried": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pqFoodsNone": "Ninguno todavía",
+  "pqFoodsDone": "Todos probados"
 }

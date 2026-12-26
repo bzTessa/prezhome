@@ -129,6 +129,19 @@ void main() {
       takenFor: DateTime(2026, 12, 7),
     );
     expect(taken, isEmpty);
+
+    // Dos peques y un solo bocadillo: al otro se le recuerda su almuerzo.
+    final short = kidDayLines(
+      now: DateTime(2026, 12, 7, 8),
+      kids: {'Leo': leo, 'Ana': leo},
+      frozen: 1,
+      evening: false,
+      snackLabel: label,
+    );
+    expect(short.map((l) => (l.kind, l.names.first)), [
+      (DayLineKind.sandwich, 'Leo'),
+      (DayLineKind.kidSnack, 'Ana'),
+    ]);
   });
 
   test('avisos del móvil: bocadillos mientras queden', () {
