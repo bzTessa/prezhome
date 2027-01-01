@@ -2218,6 +2218,11 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                   storeLabel: _listStoreKey == null
                       ? null
                       : Supermarket.labelFor(_listStoreKey!),
+                  storeLogo: switch (_listStoreKey) {
+                    final k? when Supermarket.byKey(k) != null =>
+                      SupermarketBadge(supermarket: Supermarket.byKey(k)!),
+                    _ => null,
+                  },
                   onTapStore: _pickSupermarket,
                   inStore: _inStore,
                   onToggleStore: _toggleStore,
@@ -2997,7 +3002,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             decoration: BoxDecoration(
               color: AppColors.card,
               borderRadius: BorderRadius.circular(AppRadius.lg),
-              border: Border.all(color: AppColors.cardEdge),
+              border: Border.all(color: AppColors.panelEdge),
               boxShadow: AppElevation.level2,
             ),
             child: Row(
@@ -3062,11 +3067,9 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                     minimumSize: const Size(0, 46),
                     padding: const EdgeInsets.symmetric(horizontal: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: AppRadius.pillRadius,
-                    ),
-                    textStyle: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
+                      borderRadius: AppColors.warm
+                          ? AppRadius.mdRadius
+                          : AppRadius.pillRadius,
                     ),
                   ),
                   child: Text(context.l.shopSaveToHome),
@@ -3297,7 +3300,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
               color: AppColors.card,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppRadius.lg),
-                side: BorderSide(color: AppColors.cardEdge),
+                side: BorderSide(color: AppColors.panelEdge),
               ),
               clipBehavior: Clip.antiAlias,
               child: Padding(
@@ -3353,8 +3356,8 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                 color: AppColors.card,
                 child: Divider(
                   height: 1,
-                  indent: 56,
-                  endIndent: 16,
+                  indent: AppColors.warm ? 14 : 56,
+                  endIndent: AppColors.warm ? 14 : 16,
                   color: AppColors.line,
                 ),
               ),
@@ -3365,7 +3368,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           padding: EdgeInsets.only(bottom: row.isLast ? AppSpacing.lg : 0),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: AppColors.cardEdge,
+              color: AppColors.panelEdge,
               borderRadius: r,
             ),
             child: Padding(
@@ -3507,7 +3510,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             color: AppColors.card,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppRadius.md),
-              side: BorderSide(color: AppColors.cardEdge),
+              side: BorderSide(color: AppColors.panelEdge),
             ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
@@ -3524,8 +3527,10 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                   children: [
                     Icon(
                       Icons.history_rounded,
-                      size: 18,
-                      color: SectionColors.of(AppSection.compra).text,
+                      size: 20,
+                      color: AppColors.warm
+                          ? AppColors.ink
+                          : SectionColors.of(AppSection.compra).text,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -3533,10 +3538,12 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                         '${tabs.map((t) => t.label).join(' · ')} ($totalCount)',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.label.copyWith(
-                          color: AppColors.ink,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: AppColors.warm
+                            ? AppFonts.sans(fontSize: 15, color: AppColors.ink)
+                            : AppTextStyles.label.copyWith(
+                                color: AppColors.ink,
+                                fontWeight: FontWeight.w700,
+                              ),
                       ),
                     ),
                     AnimatedRotation(

@@ -9,6 +9,7 @@ import '../../theme/app_motion.dart';
 import '../../theme/app_section.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/task_zones.dart';
+import '../panel.dart';
 
 /// Dibujo de la habitación o, con el estilo sobrio, su icono.
 class RoomPicture extends StatelessWidget {
@@ -59,6 +60,60 @@ class RoomsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     final today = DateTime.now();
+    if (AppColors.warm) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: Text(l.roomSection, style: AppTextStyles.headline),
+          ),
+          Panel(
+            children: [
+              for (final r in rooms)
+                () {
+                  final (text, color) = _status(context, r, today);
+                  return PanelRow(
+                    leading: RoomPicture(zone: r.zone, size: 44),
+                    title: l.roomName(r.zone),
+                    titleLines: 1,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      onOpen(r.zone);
+                    },
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          text,
+                          style: AppFonts.sans(
+                            fontSize: 15,
+                            color: color == AppColors.expired
+                                ? AppColors.expired
+                                : AppColors.inkMuted,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          size: 22,
+                          color: AppColors.inkMuted,
+                        ),
+                      ],
+                    ),
+                  );
+                }(),
+              if (onAddRoom != null)
+                PanelRow(
+                  leading: Icon(Icons.add_rounded, color: AppColors.ink),
+                  title: l.roomOther,
+                  onTap: onAddRoom,
+                ),
+            ],
+          ),
+        ],
+      );
+    }
     final cards = <Widget>[
       for (final r in rooms)
         _RoomCard(

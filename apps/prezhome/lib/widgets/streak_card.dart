@@ -243,7 +243,7 @@ class StreakView extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.card,
                   borderRadius: AppRadius.pillRadius,
-                  border: Border.all(color: AppColors.cardEdge),
+                  border: Border.all(color: AppColors.panelEdge),
                 ),
                 child: Text(
                   '${s.days}/$next',

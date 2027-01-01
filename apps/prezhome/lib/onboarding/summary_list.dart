@@ -128,7 +128,7 @@ class SummaryList extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: AppColors.cardEdge),
+        border: Border.all(color: AppColors.panelEdge),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
       child: Column(

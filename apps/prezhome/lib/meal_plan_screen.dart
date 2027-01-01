@@ -57,6 +57,7 @@ import 'widgets/animations/press_scale.dart';
 import 'widgets/miau_character.dart';
 import 'widgets/tactile_button.dart';
 import 'widgets/plan/plan_parts.dart';
+import 'widgets/panel.dart';
 import 'widgets/plan/warm_plan_parts.dart';
 import 'utils/meal_states.dart';
 import 'utils/recipe_browse.dart';
@@ -122,6 +123,12 @@ class MealPlanScreenState extends State<MealPlanScreen> {
           0;
     }
     if (kcal <= 0) return null;
+    if (AppColors.warm) {
+      return Tooltip(
+        message: context.l.planKcalHint,
+        child: RowValue(context.l.planKcalOf(kcal, target)),
+      );
+    }
     final ratio = kcal / target;
     final (Color bg, Color fg) = ratio > 1.1
         ? (AppColors.terracottaBg, AppColors.terracottaText)
@@ -2455,51 +2462,24 @@ class MealPlanScreenState extends State<MealPlanScreen> {
     );
   }
 
-  Widget _planActionPill(_PlanData data) {
-    final label = data.entries.isEmpty
-        ? context.l.planMake
-        : context.l.planRemake;
-    return Material(
-      color: AppColors.ink,
-      shape: const StadiumBorder(),
-      child: InkWell(
-        onTap: _generating ? null : () => _askPlanRange(data),
-        customBorder: const StadiumBorder(),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (_generating)
-                SizedBox(
-                  width: 14,
-                  height: 14,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: AppColors.cream,
-                  ),
-                )
-              else
-                Icon(
-                  Icons.event_available_rounded,
-                  size: 16,
-                  color: AppColors.cream,
-                ),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.cream,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget _planActionPill(_PlanData data) => FilledButton.icon(
+    onPressed: _generating ? null : () => _askPlanRange(data),
+    icon: _generating
+        ? const SizedBox.square(
+            dimension: 16,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        : const Icon(Icons.event_available_rounded, size: 18),
+    label: Text(
+      data.entries.isEmpty ? context.l.planMake : context.l.planRemake,
+    ),
+    style: FilledButton.styleFrom(
+      backgroundColor: AppColors.action,
+      foregroundColor: AppColors.onAction,
+      minimumSize: const Size(0, 44),
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+    ),
+  );
 
   bool _seeding = false;
 
@@ -2668,6 +2648,114 @@ class MealPlanScreenState extends State<MealPlanScreen> {
     final agenda = prepPlan == null
         ? const <PrepEvent>[]
         : prepAgenda(prepPlan, earliest: _today);
+
+    final canCookWeek =
+        _plannedRecipes(data).isNotEmpty &&
+        (data.isMealPrep ||
+            data.prefs.isModuleEnabled(HomeModule.batchCooking));
+
+    Widget pastRow() => InkWell(
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      onTap: () => _addEntryToDay(
+        data,
+        date,
+        dayEntries,
+        presetMealType: pastEmpty.first,
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: AppColors.warm ? 16 : 4,
+          vertical: AppColors.warm ? 14 : 8,
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.history_rounded, size: 18, color: AppColors.inkMuted),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                context.l.planPastEmpty(
+                  pastEmpty
+                      .map((t) => context.l.mealType(t).toLowerCase())
+                      .join(', '),
+                ),
+                style: TextStyle(fontSize: 15, color: AppColors.inkMuted),
+              ),
+            ),
+            Text(
+              context.l.planPastEmptyAdd,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: AppColors.ink,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    Widget slot(String t) {
+      final e = byType[t];
+      final state = slotStates[t] ?? MealSlotState.normal;
+      final recipe = e == null ? null : data.recipesById[e.recipeId];
+      final ready = e == null ? null : data.readyById[e.readyMealId];
+      // La que toca cocinar va en grande, con el plato a la vista.
+      final warm = AppColors.warm;
+      final big = !warm && state == MealSlotState.next;
+      final px = warm ? WarmMealSlotCard.photo.height : (big ? 120.0 : 78.0);
+      final w = warm ? WarmMealSlotCard.photo.width : px;
+      final rad = warm ? 0.0 : (big ? 60.0 : 16.0);
+      return MealSlotCard(
+        mealType: t,
+        state: state,
+        time: prefs.timeOf(t),
+        inFast: prefs.inFast(t),
+        title: e == null ? null : _dishTitle(data, e),
+        image: recipe != null
+            ? RecipeImage(recipe: recipe, width: w, height: px, radius: rad)
+            : ready != null
+            ? FoodImage(
+                name: ready.name,
+                imageUrl: ready.imageUrl,
+                size: px,
+                width: w,
+                radius: rad,
+              )
+            : null,
+        detail: e == null
+            ? null
+            : ready != null
+            ? Text(
+                context.l.planBoughtReady,
+                style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+              )
+            : warm && recipe != null
+            ? _warmDetail(data, e, recipe)
+            : _servingsLine(data, e),
+        leftover: data.isAlternate && e != null && isLeftover(e, data.entries),
+        skipped: e?.skipped ?? false,
+        fromFreezer: e?.fromFreezer ?? false,
+        cooks:
+            ready == null &&
+            !(e?.fromFreezer ?? false) &&
+            (recipe?.needsCooking ?? true),
+        extras: [
+          for (final x in dishes[t]?.skip(1) ?? <MealPlanEntry>[])
+            (
+              id: x.id ?? '',
+              title: _dishTitle(data, x),
+              onTap: () => _openEntryActions(data, x),
+              onRemove: () => _removeEntry(x, _dishTitle(data, x)),
+            ),
+        ],
+        onAddDish: e == null || e.skipped || warm
+            ? null
+            : () => _addDish(data, e),
+        onTap: e == null
+            ? () => _addEntryToDay(data, date, dayEntries, presetMealType: t)
+            : () => _openEntryActions(data, e),
+      );
+    }
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
@@ -2842,6 +2930,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
               for (final d in days)
                 (byDate[keyOf(d)] ?? const []).where((e) => !e.skipped).length,
             ],
+            images: [for (final d in days) _dayPhoto(data, byDate[keyOf(d)])],
             onSelect: (i) => setState(() => _selectedDay = i),
           ),
           const SizedBox(height: 16),
@@ -2853,9 +2942,14 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                   runSpacing: 4,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Text(_dayLabel(date), style: AppTextStyles.headline),
+                    Text(
+                      AppColors.warm && sel == todayIndex
+                          ? context.l.today
+                          : _dayLabel(date),
+                      style: AppTextStyles.headline,
+                    ),
                     if (_isBusy(date)) _busyBadge(),
-                    if (sel == todayIndex)
+                    if (sel == todayIndex && !AppColors.warm)
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,
@@ -2939,137 +3033,25 @@ class MealPlanScreenState extends State<MealPlanScreen> {
             ),
           // Hoy, las comidas vacías que ya pasaron van en una línea: a las
           // ocho de la tarde no hace falta un «Añadir desayuno» enorme.
-          if (pastEmpty.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(AppRadius.md),
-                onTap: () => _addEntryToDay(
-                  data,
-                  date,
-                  dayEntries,
-                  presetMealType: pastEmpty.first,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 4,
-                    vertical: 8,
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.history_rounded,
-                        size: 18,
-                        color: AppColors.inkMuted,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          context.l.planPastEmpty(
-                            pastEmpty
-                                .map((t) => context.l.mealType(t).toLowerCase())
-                                .join(', '),
-                          ),
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: AppColors.inkMuted,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        context.l.planPastEmptyAdd,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.ink,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+          if (AppColors.warm)
+            Panel(
+              children: [
+                for (final t in types)
+                  if (!pastEmpty.contains(t)) slot(t),
+                if (pastEmpty.isNotEmpty) pastRow(),
+              ],
+            )
+          else ...[
+            if (pastEmpty.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: pastRow(),
               ),
-            ),
-          for (final t in types)
-            if (!pastEmpty.contains(t))
-              () {
-                final e = byType[t];
-                final state = slotStates[t] ?? MealSlotState.normal;
-                final recipe = e == null ? null : data.recipesById[e.recipeId];
-                final ready = e == null ? null : data.readyById[e.readyMealId];
-                // La que toca cocinar va en grande, con el plato a la vista.
-                // En el estilo cálido todas llevan el plato en un círculo.
-                final warm = AppColors.warm;
-                final big = !warm && state == MealSlotState.next;
-                final px = warm ? 56.0 : (big ? 120.0 : 78.0);
-                final rad = warm ? 28.0 : (big ? 60.0 : 16.0);
-                return MealSlotCard(
-                  mealType: t,
-                  state: state,
-                  time: prefs.timeOf(t),
-                  inFast: prefs.inFast(t),
-                  title: e == null ? null : _dishTitle(data, e),
-                  image: recipe != null
-                      ? RecipeImage(
-                          recipe: recipe,
-                          width: px,
-                          height: px,
-                          radius: rad,
-                        )
-                      : ready != null
-                      ? FoodImage(
-                          name: ready.name,
-                          imageUrl: ready.imageUrl,
-                          size: px,
-                          radius: rad,
-                        )
-                      : null,
-                  detail: e == null
-                      ? null
-                      : ready != null
-                      ? Text(
-                          context.l.planBoughtReady,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: AppColors.inkMuted,
-                          ),
-                        )
-                      : warm && recipe != null
-                      ? _warmDetail(data, e, recipe)
-                      : _servingsLine(data, e),
-                  leftover:
-                      data.isAlternate &&
-                      e != null &&
-                      isLeftover(e, data.entries),
-                  skipped: e?.skipped ?? false,
-                  fromFreezer: e?.fromFreezer ?? false,
-                  cooks:
-                      ready == null &&
-                      !(e?.fromFreezer ?? false) &&
-                      (recipe?.needsCooking ?? true),
-                  extras: [
-                    for (final x in dishes[t]?.skip(1) ?? <MealPlanEntry>[])
-                      (
-                        id: x.id ?? '',
-                        title: _dishTitle(data, x),
-                        onTap: () => _openEntryActions(data, x),
-                        onRemove: () => _removeEntry(x, _dishTitle(data, x)),
-                      ),
-                  ],
-                  onAddDish: e == null || e.skipped || warm
-                      ? null
-                      : () => _addDish(data, e),
-                  onTap: e == null
-                      ? () => _addEntryToDay(
-                          data,
-                          date,
-                          dayEntries,
-                          presetMealType: t,
-                        )
-                      : () => _openEntryActions(data, e),
-                );
-              }(),
+            for (final t in types)
+              if (!pastEmpty.contains(t)) slot(t),
+          ],
         ],
-        const SizedBox(height: 12),
+        SizedBox(height: AppColors.warm ? 24 : 12),
         Text(
           context.l.thisWeek,
           style: AppColors.warm
@@ -3088,14 +3070,15 @@ class MealPlanScreenState extends State<MealPlanScreen> {
           const SizedBox(height: 12),
         ],
         // Cocinar todo de una vez es cosa de la cocina en lote.
-        if (_plannedRecipes(data).isNotEmpty &&
-            (data.isMealPrep ||
-                data.prefs.isModuleEnabled(HomeModule.batchCooking))) ...[
+        if (canCookWeek && !AppColors.warm) ...[
           _cookModeCard(data),
           const SizedBox(height: 12),
         ],
         // Mi congelador: bolsas, piezas para tápers y sesión de preparar.
-        const FreezerEntryPanel(),
+        if (AppColors.warm && canCookWeek)
+          Panel(children: [_cookModeCard(data), const FreezerEntryPanel()])
+        else
+          const FreezerEntryPanel(),
       ],
     );
   }
@@ -3149,14 +3132,17 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                           vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.wood,
+                          color: AppColors.warm
+                              ? AppColors.ink
+                              : AppColors.wood,
                           borderRadius: BorderRadius.circular(AppRadius.md),
                         ),
                         child: Text(
                           context.l.today,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
+                            color: AppColors.warm ? AppColors.cream : null,
                           ),
                         ),
                       ),
@@ -3171,6 +3157,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
               () {
                 final e = byType[t];
                 final s = mealStyle(t);
+                final fg = AppColors.warm ? AppColors.inkMuted : s.fg;
                 final title = e == null
                     ? null
                     : [
@@ -3190,7 +3177,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 6),
                     child: Row(
                       children: [
-                        Icon(s.icon, size: 16, color: s.fg),
+                        Icon(s.icon, size: 16, color: fg),
                         const SizedBox(width: 8),
                         SizedBox(
                           width: 76,
@@ -3199,7 +3186,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: s.fg,
+                              color: fg,
                             ),
                           ),
                         ),
@@ -3311,6 +3298,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
         title: context.l.planCookMode,
         subtitle: context.l.planCookWeek,
         action: context.l.view,
+        image: 'assets/images/miau_cocinando.png',
         onTap: open,
       );
     }
@@ -3365,21 +3353,23 @@ class MealPlanScreenState extends State<MealPlanScreen> {
   }
 
   /// Etiqueta "Día cargado": dice por qué ese día toca algo rápido.
-  Widget _busyBadge() => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-    decoration: BoxDecoration(
-      color: AppColors.terracotta.withValues(alpha: 0.14),
-      borderRadius: BorderRadius.circular(AppRadius.md),
-    ),
-    child: Text(
-      context.l.planBusyDay,
-      style: TextStyle(
-        fontSize: 13,
-        fontWeight: FontWeight.w700,
-        color: AppColors.terracottaText,
-      ),
-    ),
-  );
+  Widget _busyBadge() => AppColors.warm
+      ? RowValue(context.l.planBusyDay)
+      : Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          decoration: BoxDecoration(
+            color: AppColors.terracotta.withValues(alpha: 0.14),
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
+          child: Text(
+            context.l.planBusyDay,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: AppColors.terracottaText,
+            ),
+          ),
+        );
 
   MealPrepPlan _buildMealPrepPlan(_PlanData data) => prepPlanForWeek(
     entries: [...data.entries, ...data.laterEntries],
@@ -3584,6 +3574,40 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       context.l.planEnergyHigh,
     ];
     final subtitle = context.l.planEnergyHint;
+    if (AppColors.warm) {
+      return Panel(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.l.planHowMuchCook,
+                  style: AppFonts.sans(fontSize: 17, color: AppColors.ink),
+                ),
+                const SizedBox(height: 10),
+                SegmentedPill(
+                  labels: labels,
+                  selected: _energyLevel,
+                  onChanged: (i) async {
+                    await PlanPrefs.save(
+                      PlanPrefs.current.value.copyWith(energy: i),
+                    );
+                    if (mounted) setState(() {});
+                  },
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  subtitle,
+                  style: AppFonts.sans(fontSize: 13, color: AppColors.inkMuted),
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
@@ -3637,26 +3661,60 @@ class MealPlanScreenState extends State<MealPlanScreen> {
   /// del hogar cargados, no mostramos nada.
   /// Estilo cálido: «25 min · 210 kcal» y, debajo, quién come.
   Widget _warmDetail(_PlanData data, MealPlanEntry e, Recipe recipe) {
+    final target = data.targetKcal ?? 0;
+    final who = data.members.isEmpty
+        ? null
+        : servingsForMeal(data.members, e.mealType, e.date.weekday);
+    // Quién come, solo si no come toda la casa.
+    final some =
+        who != null && who.count > 0 && who.count < data.members.length;
+    final n = e.servings ?? who?.count ?? 0;
     final meta = [
       if (recipe.totalTimeMinutes case final m? when m > 0) '$m min',
-      if (recipe.calories case final c? when c > 0) '$c kcal',
-    ].join(' · ');
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (meta.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 3),
-            child: Text(
-              meta,
-              style: AppTextStyles.numeric(
-                TextStyle(fontSize: 15, color: AppColors.inkMuted),
-              ),
-            ),
-          ),
-        _servingsLine(data, e),
-      ],
+      if (recipe.calories case final c? when c > 0 && target > 0) '$c kcal',
+      if (n > 0)
+        some && who.count == n && who.names.isNotEmpty
+            ? who.label
+            : context.l.planServings(n),
+    ].map((m) => m.replaceAll(' ', '\u00a0')).join(' · ');
+    if (meta.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 2),
+      child: Text(
+        meta,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: AppTextStyles.numeric(
+          AppFonts.sans(fontSize: 15, color: AppColors.inkMuted),
+        ),
+      ),
     );
+  }
+
+  /// Foto del plato principal de un día, para la tira de la semana.
+  Widget? _dayPhoto(_PlanData data, List<MealPlanEntry>? entries) {
+    if (!AppColors.warm || entries == null) return null;
+    final dishes = _dishesByType([
+      for (final e in entries)
+        if (!e.skipped) e,
+    ]);
+    const px = WarmWeekDayStrip.photo;
+    for (final t in const ['lunch', 'dinner', 'breakfast', 'snack']) {
+      final e = dishes[t]?.first;
+      if (e == null) continue;
+      if (data.recipesById[e.recipeId] case final r?) {
+        return RecipeImage(recipe: r, width: px, height: px, radius: 0);
+      }
+      if (data.readyById[e.readyMealId] case final m?) {
+        return FoodImage(
+          name: m.name,
+          imageUrl: m.imageUrl,
+          size: px,
+          radius: 0,
+        );
+      }
+    }
+    return null;
   }
 
   /// Peques ese día: quién come en el comedor y el almuerzo del cole.
@@ -3708,7 +3766,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(color: AppColors.cardEdge),
+        border: Border.all(color: AppColors.panelEdge),
       ),
       child: lines,
     );

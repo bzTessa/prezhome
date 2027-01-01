@@ -112,11 +112,14 @@ class _WeightCardState extends State<WeightCard> {
                   ],
                 ),
               ),
-              FilledButton.icon(
-                onPressed: _add,
-                icon: const Icon(Icons.monitor_weight_outlined, size: 20),
-                label: Text(context.l.wtAdd),
-              ),
+              if (AppColors.warm)
+                OutlinedButton(onPressed: _add, child: Text(context.l.wtAdd))
+              else
+                FilledButton.icon(
+                  onPressed: _add,
+                  icon: const Icon(Icons.monitor_weight_outlined, size: 20),
+                  label: Text(context.l.wtAdd),
+                ),
             ],
           ),
           if (entries.length >= 2) ...[

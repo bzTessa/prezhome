@@ -12,6 +12,7 @@ import '../../utils/shopping_display.dart';
 import '../animations/animated_counter.dart';
 import '../animations/spring_value.dart';
 import '../cat_glow.dart';
+import '../panel.dart';
 import '../../utils/money.dart';
 import '../../l10n/l10n.dart';
 
@@ -39,7 +40,11 @@ class ShoppingSummaryHeader extends StatelessWidget {
     this.onShare,
     this.onCompare,
     this.onScanTicket,
+    this.storeLogo,
   });
+
+  /// Logo del súper (estilo cálido): dice cuál es sin escribir el nombre.
+  final Widget? storeLogo;
 
   /// Mandar lo que falta por WhatsApp u otra app (null = nada que mandar).
   final VoidCallback? onShare;
@@ -79,6 +84,7 @@ class ShoppingSummaryHeader extends StatelessWidget {
     final total = pending + done;
     final progress = total == 0 ? 0.0 : done / total;
     if (inStore) return _storeHeader(context, total, progress);
+    if (AppColors.warm) return _warmHeader(context, total, progress);
     final iconStyle = IconButton.styleFrom(
       foregroundColor: AppColors.inkMuted,
       backgroundColor: AppColors.card,
@@ -280,48 +286,7 @@ class ShoppingSummaryHeader extends StatelessWidget {
                     ),
                   ),
                 const SizedBox(width: AppSpacing.xs),
-                PopupMenuButton<VoidCallback>(
-                  tooltip: context.l.moreOptions,
-                  style: iconStyle,
-                  icon: generating
-                      ? const SizedBox.square(
-                          dimension: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.more_vert_rounded, size: 20),
-                  onSelected: (action) => action(),
-                  itemBuilder: (context) => [
-                    if (onScanTicket != null)
-                      _menuItem(
-                        Icons.document_scanner_outlined,
-                        context.l.captureTicket,
-                        onScanTicket!,
-                      ),
-                    if (onCompare != null && pending > 0)
-                      _menuItem(
-                        Icons.compare_arrows_rounded,
-                        context.l.shopCompareShort,
-                        onCompare!,
-                      ),
-                    if (total > 0 && !generating)
-                      _menuItem(
-                        Icons.sync_rounded,
-                        context.l.shopSyncPlan,
-                        onGenerate,
-                      ),
-                    if (onShare != null)
-                      _menuItem(
-                        Icons.ios_share_rounded,
-                        context.l.shopShareList,
-                        onShare!,
-                      ),
-                    _menuItem(
-                      Icons.tune_rounded,
-                      context.l.shopListOptions,
-                      onOptions,
-                    ),
-                  ],
-                ),
+                _menu(context, iconStyle),
               ],
             );
           },
@@ -405,6 +370,191 @@ class _HeaderActionChip extends StatelessWidget {
 }
 
 extension on ShoppingSummaryHeader {
+  Widget _menu(BuildContext context, ButtonStyle? iconStyle) =>
+      PopupMenuButton<VoidCallback>(
+        tooltip: context.l.moreOptions,
+        style: iconStyle,
+        icon: generating
+            ? const SizedBox.square(
+                dimension: 16,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : const Icon(Icons.more_vert_rounded, size: 20),
+        onSelected: (action) => action(),
+        itemBuilder: (context) => [
+          if (onScanTicket != null)
+            _menuItem(
+              Icons.document_scanner_outlined,
+              context.l.captureTicket,
+              onScanTicket!,
+            ),
+          if (onCompare != null && pending > 0)
+            _menuItem(
+              Icons.compare_arrows_rounded,
+              context.l.shopCompareShort,
+              onCompare!,
+            ),
+          if (pending + done > 0 && !generating)
+            _menuItem(Icons.sync_rounded, context.l.shopSyncPlan, onGenerate),
+          if (onShare != null)
+            _menuItem(
+              Icons.ios_share_rounded,
+              context.l.shopShareList,
+              onShare!,
+            ),
+          _menuItem(Icons.tune_rounded, context.l.shopListOptions, onOptions),
+        ],
+      );
+
+  /// Estilo cálido: la lista y lo que va a costar arriba; debajo el logo del
+  /// súper, lo que llevas y la acción de ir a comprar.
+  Widget _warmHeader(BuildContext context, int total, double progress) {
+    final muted = AppTextStyles.numeric(
+      AppFonts.sans(fontSize: 15, color: AppColors.inkMuted),
+    );
+    Widget action() {
+      if (total == 0) {
+        return OutlinedButton.icon(
+          onPressed: generating ? null : onGenerate,
+          icon: generating
+              ? const SizedBox.square(
+                  dimension: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.event_note_rounded, size: 18),
+          label: Text(
+            context.l.shopFromPlanAction,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        );
+      }
+      final label = Text(
+        context.l.shopStoreModeOn,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      );
+      const pad = EdgeInsets.symmetric(horizontal: 14);
+      // Con cosas ya en el carro, la acción principal es la barra de abajo.
+      return done > 0
+          ? OutlinedButton(
+              onPressed: onToggleStore,
+              style: OutlinedButton.styleFrom(padding: pad),
+              child: label,
+            )
+          : FilledButton(
+              onPressed: onToggleStore,
+              style: FilledButton.styleFrom(padding: pad),
+              child: label,
+            );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: InkWell(
+                  onTap: onTapList,
+                  borderRadius: AppRadius.smRadius,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 44),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            listName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.headline,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Icon(Icons.expand_more_rounded, color: AppColors.ink),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            if (estimate != null) ...[
+              const SizedBox(width: 8),
+              AnimatedCounter(
+                value: estimate!,
+                formatter: (v) => '≈ ${money(v)}',
+                style: AppTextStyles.numeric(AppTextStyles.headline),
+              ),
+            ],
+          ],
+        ),
+        if (total > 0) ...[
+          const SizedBox(height: 4),
+          CartProgressBar(progress: progress),
+        ],
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            if (onTapStore != null)
+              Tooltip(
+                message: storeLabel ?? context.l.shopPickStore,
+                child: Semantics(
+                  button: true,
+                  label: storeLabel ?? context.l.shopPickStore,
+                  excludeSemantics: true,
+                  onTap: onTapStore,
+                  child: InkWell(
+                    onTap: onTapStore,
+                    borderRadius: AppRadius.mdRadius,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Row(
+                        children: [
+                          storeLogo ??
+                              Icon(
+                                Icons.storefront_outlined,
+                                size: 28,
+                                color: AppColors.ink,
+                              ),
+                          Icon(Icons.expand_more_rounded, color: AppColors.ink),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: total == 0
+                  ? const SizedBox.shrink()
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('$done/$total', style: muted),
+                        if (unpriced > 0)
+                          Text(
+                            context.l
+                                .shopUnpriced(unpriced)
+                                .replaceFirst(' · ', ''),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: muted.copyWith(fontSize: 13),
+                          ),
+                      ],
+                    ),
+            ),
+            if (total == 0 || onToggleStore != null)
+              Flexible(flex: 3, child: action()),
+            _menu(context, null),
+          ],
+        ),
+      ],
+    );
+  }
+
   /// Cabecera del modo tienda: dónde estás, cuánto llevas en el carro y un
   /// botón grande para terminar.
   Widget _storeHeader(BuildContext context, int total, double progress) {
@@ -568,7 +718,7 @@ class _ShoppingQuickAddBarState extends State<ShoppingQuickAddBar> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 20, color: SectionColors.of(AppSection.compra).text),
+        Icon(icon, size: 20, color: AppColors.inkMuted),
         const SizedBox(width: AppSpacing.sm),
         Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
       ],
@@ -620,8 +770,10 @@ class _ShoppingQuickAddBarState extends State<ShoppingQuickAddBar> {
             IconButton(
               tooltip: context.l.shopSearchStore,
               onPressed: _search,
-              icon: const Icon(Icons.storefront_rounded),
-              color: SectionColors.of(AppSection.compra).text,
+              icon: const Icon(Icons.storefront_outlined),
+              color: AppColors.warm
+                  ? AppColors.ink
+                  : SectionColors.of(AppSection.compra).text,
             ),
           // Menú de acciones CLARAS con nombre (ya no un formulario sin
           // contexto): buscar en el súper y añadir con detalles.
@@ -750,21 +902,28 @@ class ShoppingAisleHeader extends StatelessWidget {
                       aisleLabel(context, title),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: complete
-                            ? FontWeight.w600
-                            : FontWeight.w700,
-                        color: titleColor,
-                      ),
+                      style: AppColors.warm
+                          ? AppFonts.sans(
+                              fontSize: 17,
+                              color: AppColors.inkMuted,
+                            )
+                          : TextStyle(
+                              fontSize: 15,
+                              fontWeight: complete
+                                  ? FontWeight.w600
+                                  : FontWeight.w700,
+                              color: titleColor,
+                            ),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   Text(
                     '$count',
                     style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
+                      fontSize: AppColors.warm ? 15 : 13,
+                      fontWeight: AppColors.warm
+                          ? FontWeight.w400
+                          : FontWeight.w700,
                       color: AppColors.inkMuted,
                     ),
                   ),
@@ -934,6 +1093,14 @@ class ShoppingItemTile extends StatelessWidget {
         !checked &&
         compactQuantity &&
         !quantityExpanded;
+    if (AppColors.warm) {
+      return _warm(
+        context,
+        qty: qty,
+        stepper: showStepper,
+        qtyButton: showCompactQty,
+      );
+    }
     return Semantics(
       checked: checked,
       label: name,
@@ -1069,6 +1236,115 @@ class ShoppingItemTile extends StatelessWidget {
                   ),
                 ],
               ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Estilo cálido: foto, nombre, cantidad en texto y el círculo a la derecha,
+  /// donde cae el pulgar.
+  Widget _warm(
+    BuildContext context, {
+    required String qty,
+    required bool stepper,
+    required bool qtyButton,
+  }) {
+    final amount = Text(
+      qty.isEmpty && qtyButton ? '1 ud' : qty,
+      maxLines: 1,
+      style: AppTextStyles.numeric(
+        AppFonts.sans(fontSize: 15, color: AppColors.inkMuted),
+      ),
+    );
+    return Semantics(
+      checked: checked,
+      label: name,
+      child: Material(
+        color: AppColors.card,
+        child: InkWell(
+          onTap: onToggle,
+          onLongPress: onLongPress,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 60),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
+              child: Row(
+                children: [
+                  if (leading != null) ...[
+                    Opacity(
+                      opacity: checked ? 0.5 : 1,
+                      child: SizedBox.square(
+                        dimension: 44,
+                        child: Center(child: leading),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        StruckText(name, done: checked, maxLines: 2),
+                        if (subtitle != null)
+                          Text(
+                            subtitle!,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.numeric(
+                              AppFonts.sans(
+                                fontSize: 13,
+                                color: AppColors.inkMuted,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  if (stepper)
+                    _LiveQuantityStepper(
+                      quantity: quantity,
+                      unit: unit,
+                      packSize: packSize,
+                      onCommit: onQuantityChanged!,
+                    )
+                  else if (qtyButton)
+                    Semantics(
+                      button: true,
+                      label: qty.isEmpty ? '1' : qty,
+                      excludeSemantics: true,
+                      onTap: onQuantityTap,
+                      child: InkWell(
+                        onTap: onQuantityTap,
+                        borderRadius: AppRadius.smRadius,
+                        child: Container(
+                          constraints: const BoxConstraints(
+                            minHeight: 44,
+                            minWidth: 44,
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          alignment: Alignment.centerRight,
+                          child: amount,
+                        ),
+                      ),
+                    )
+                  else if (qty.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: amount,
+                    ),
+                  ExcludeSemantics(
+                    child: RoundCheck(
+                      done: checked,
+                      label: name,
+                      onTap: onToggle,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -1231,7 +1507,7 @@ class _QuantityStepperState extends State<QuantityStepper> {
               },
         radius: 20,
         child: SizedBox(
-          width: 34,
+          width: AppColors.warm ? 32 : 34,
           height: 40,
           child: Icon(
             icon,
@@ -1250,9 +1526,13 @@ class _QuantityStepperState extends State<QuantityStepper> {
     final reduce = AppMotion.reduceMotionOf(context);
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.iconTile,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppColors.cardEdge),
+        color: AppColors.warm ? AppColors.cream : AppColors.iconTile,
+        borderRadius: AppColors.warm
+            ? AppRadius.smRadius
+            : BorderRadius.circular(999),
+        border: Border.all(
+          color: AppColors.warm ? AppColors.control : AppColors.cardEdge,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -1262,7 +1542,9 @@ class _QuantityStepperState extends State<QuantityStepper> {
             // Ancho fijo: si cambiara con el texto ("900 ml" / "1,1 L"), el
             // botón − se movería bajo el dedo entre toque y toque.
             child: SizedBox(
-              width: MediaQuery.textScalerOf(context).scale(58),
+              width: MediaQuery.textScalerOf(
+                context,
+              ).scale(AppColors.warm ? 46 : 58),
               child: AnimatedSwitcher(
                 duration: AppMotion.effectiveDuration(
                   AppMotion.normal,
@@ -1534,7 +1816,7 @@ class ShoppingGridTile extends StatelessWidget {
         color: AppColors.card,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
-          side: BorderSide(color: AppColors.cardEdge),
+          side: BorderSide(color: AppColors.panelEdge),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(

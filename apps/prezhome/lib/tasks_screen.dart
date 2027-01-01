@@ -33,6 +33,7 @@ import 'widgets/animations/staggered_entrance.dart';
 import 'widgets/animations/swipe_action.dart';
 import 'widgets/empty_state.dart';
 import 'widgets/home/casa_section.dart';
+import 'widgets/panel.dart';
 import 'widgets/person_avatar.dart';
 import 'widgets/segmented_pill.dart';
 import 'widgets/skeleton.dart';
@@ -1065,7 +1066,7 @@ class TasksScreenState extends State<TasksScreen> {
       color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.lgRadius,
-        side: BorderSide(color: AppColors.cardEdge),
+        side: BorderSide(color: AppColors.panelEdge),
       ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
@@ -1159,7 +1160,7 @@ class TasksScreenState extends State<TasksScreen> {
       color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.lgRadius,
-        side: BorderSide(color: AppColors.cardEdge),
+        side: BorderSide(color: AppColors.panelEdge),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
@@ -1329,7 +1330,7 @@ class TasksScreenState extends State<TasksScreen> {
 
         // Estilo cálido: filas planas con la inicial de quién la hace a la
         // derecha, como en el concepto de Casa.
-        final warm = AppColors.warmLight;
+        final warm = AppColors.warm;
         Widget tile(HomeTask t, {bool flat = false}) => _TaskTile(
           key: ValueKey(t.id),
           task: t,
@@ -1354,7 +1355,7 @@ class TasksScreenState extends State<TasksScreen> {
         // SliverList.builder sin instanciar toda la pantalla a la vez.
         final entries = <Widget Function(BuildContext)>[
           (_) => CasaSection(homeId: data.homeId!, showTiles: false),
-          if (!AppColors.warmLight) ...[
+          if (!warm) ...[
             (_) => _TodayHero(
               done: doneToday.length,
               left: today.length,
@@ -1385,7 +1386,36 @@ class TasksScreenState extends State<TasksScreen> {
           ),
         ];
 
+        /// Varias filas perezosas que juntas se ven como un solo panel.
+        void addPanelRows(List<({String? key, Widget child})> rows) {
+          for (final (i, r) in rows.indexed) {
+            entries.add(
+              (_) => StaggeredEntrance(
+                key: ValueKey(r.key),
+                index: i,
+                child: _buildUpcomingCardSlice(
+                  isFirst: i == 0,
+                  isLast: i == rows.length - 1,
+                  child: i == 0
+                      ? r.child
+                      : Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [const _RowLine(), r.child],
+                        ),
+                ),
+              ),
+            );
+          }
+        }
+
         void addTaskRows(List<HomeTask> tasks, {bool flat = false}) {
+          if (warm) {
+            addPanelRows([
+              for (final t in tasks) (key: t.id, child: tile(t, flat: true)),
+            ]);
+            return;
+          }
           for (final (i, t) in tasks.indexed) {
             entries.add(
               (_) => Padding(
@@ -1453,12 +1483,17 @@ class TasksScreenState extends State<TasksScreen> {
                         ...g.value,
                     ]
                   : today;
-              addTaskRows(warmToday, flat: true);
-              for (final t in doneToday) {
-                if (!today.any((x) => x.id == t.id)) {
-                  entries.add(
-                    (_) => _DoneRow(
-                      key: ValueKey('done-${t.id}'),
+              final doneRows = [
+                for (final t in doneToday)
+                  if (!today.any((x) => x.id == t.id)) t,
+              ];
+              addPanelRows([
+                for (final t in warmToday)
+                  (key: t.id, child: tile(t, flat: true)),
+                for (final t in doneRows)
+                  (
+                    key: 'done-${t.id}',
+                    child: _DoneRow(
                       task: t,
                       avatar: showWho
                           ? data.members[t.completedBy ?? t.assignedTo]
@@ -1466,9 +1501,8 @@ class TasksScreenState extends State<TasksScreen> {
                       avatarId: t.completedBy ?? t.assignedTo,
                       onTap: () => _showActions(t, data),
                     ),
-                  );
-                }
-              }
+                  ),
+              ]);
             } else {
               entries.add((_) => const SizedBox(height: AppSpacing.lg));
               if (today.isEmpty) {
@@ -1547,7 +1581,10 @@ class TasksScreenState extends State<TasksScreen> {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        if (gi > 0) Divider(height: 1, color: AppColors.line),
+                        if (gi > 0)
+                          AppColors.warm
+                              ? const _RowLine()
+                              : Divider(height: 1, color: AppColors.line),
                         _DayHeader(g.key),
                       ],
                     ),
@@ -1684,7 +1721,7 @@ class TasksScreenState extends State<TasksScreen> {
         ? const BorderRadius.vertical(bottom: Radius.circular(AppRadius.lg - 1))
         : BorderRadius.zero;
     return DecoratedBox(
-      decoration: BoxDecoration(color: AppColors.cardEdge, borderRadius: r),
+      decoration: BoxDecoration(color: AppColors.panelEdge, borderRadius: r),
       child: Padding(
         padding: EdgeInsets.fromLTRB(1, isFirst ? 1 : 0, 1, isLast ? 1 : 0),
         child: ClipRRect(
@@ -1961,19 +1998,24 @@ class _CatchUpCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
     decoration: BoxDecoration(
-      color: AppColors.terracottaBg,
+      color: AppColors.warm ? AppColors.card : AppColors.terracottaBg,
       borderRadius: BorderRadius.circular(AppRadius.lg),
     ),
     child: Row(
       children: [
-        Icon(Icons.history_rounded, color: AppColors.terracottaText),
+        Icon(
+          Icons.history_rounded,
+          color: AppColors.warm ? AppColors.expired : AppColors.terracottaText,
+        ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
             context.l.tskOverdueCount(count),
-            style: AppTextStyles.bodyStrong.copyWith(
-              color: AppColors.terracottaText,
-            ),
+            style: AppColors.warm
+                ? AppFonts.sans(fontSize: 17, color: AppColors.ink)
+                : AppTextStyles.bodyStrong.copyWith(
+                    color: AppColors.terracottaText,
+                  ),
           ),
         ),
         FilledButton(
@@ -2123,7 +2165,10 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(left: AppSpacing.xs, bottom: AppSpacing.sm),
+    padding: EdgeInsets.only(
+      left: AppColors.warm ? 0 : AppSpacing.xs,
+      bottom: AppSpacing.sm,
+    ),
     child: Row(
       children: [
         if (avatar case final a?) ...[
@@ -2133,7 +2178,10 @@ class _SectionTitle extends StatelessWidget {
         Text(text, style: AppTextStyles.headline.copyWith(fontSize: 22)),
         if (count case final c?) ...[
           const SizedBox(width: AppSpacing.sm),
-          _Pill(text: '$c', bg: AppColors.line, fg: AppColors.inkMuted),
+          if (AppColors.warm)
+            RowValue('$c')
+          else
+            _Pill(text: '$c', bg: AppColors.line, fg: AppColors.inkMuted),
         ],
       ],
     ),
@@ -2170,7 +2218,9 @@ class _DayHeader extends StatelessWidget {
     ),
     child: Text(
       _label(context),
-      style: AppTextStyles.label.copyWith(color: AppColors.terracottaText),
+      style: AppColors.warm
+          ? AppFonts.sans(fontSize: 15, color: AppColors.inkMuted)
+          : AppTextStyles.label.copyWith(color: AppColors.terracottaText),
     ),
   );
 }
@@ -2315,7 +2365,7 @@ class _TaskTile extends StatelessWidget {
       ?who,
     ].join(' · ');
     return SwipeAction(
-      radius: AppRadius.lg,
+      radius: flat && AppColors.warm ? 0 : AppRadius.lg,
       toRight: SwipeSide(
         icon: Icons.check_rounded,
         color: AppColors.done,
@@ -2337,107 +2387,224 @@ class _TaskTile extends StatelessWidget {
           opacity: completing ? 0.55 : 1,
           duration: AppMotion.base,
           curve: AppMotion.easeOut,
-          child: Container(
-            padding: flat
-                ? const EdgeInsets.fromLTRB(4, 12, 4, 12)
-                : const EdgeInsets.fromLTRB(12, 10, 12, 10),
-            decoration: flat
-                ? BoxDecoration(
-                    color: AppColors.cream,
-                    border: Border(bottom: BorderSide(color: AppColors.line)),
-                  )
-                : AppTheme.cardDecoration(radius: AppRadius.md),
-            child: Row(
-              children: [
-                Semantics(
-                  button: true,
-                  label: context.l.tskMarkDone(task.title),
-                  child: PressScale(
-                    onTap: completing ? null : onDone,
-                    pressedScale: 0.85,
-                    child: AnimatedContainer(
-                      duration: AppMotion.base,
-                      curve: AppMotion.easeOutBack,
-                      width: 30,
-                      height: 30,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: completing ? AppColors.done : AppColors.paper,
-                        border: Border.all(
-                          color: completing
-                              ? AppColors.done
-                              : SectionColors.of(
-                                  AppSection.casa,
-                                ).color.withValues(alpha: 0.55),
-                          width: 1.8,
-                        ),
-                      ),
-                      child: completing
-                          ? Icon(
-                              Icons.check_rounded,
-                              color: AppColors.cream,
-                              size: 20,
-                            )
-                          : null,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                // Cocina cálida: el dibujo de la estancia, para reconocer la
-                // tarea sin leer.
-                if (AppColors.warm) ...[
-                  ExcludeSemantics(
-                    child: _KindBadge(kind: kind, size: 38, zone: zoneOf(task)),
-                  ),
-                  const SizedBox(width: 10),
-                ],
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+          child: flat && AppColors.warm
+              ? _warmRow(context, kind)
+              : Container(
+                  padding: flat
+                      ? const EdgeInsets.fromLTRB(4, 12, 4, 12)
+                      : const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                  decoration: flat
+                      ? BoxDecoration(
+                          color: AppColors.cream,
+                          border: Border(
+                            bottom: BorderSide(color: AppColors.line),
+                          ),
+                        )
+                      : AppTheme.cardDecoration(radius: AppRadius.md),
+                  child: Row(
                     children: [
-                      Text(
-                        task.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          height: 1.2,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.ink,
+                      Semantics(
+                        button: true,
+                        label: context.l.tskMarkDone(task.title),
+                        child: PressScale(
+                          onTap: completing ? null : onDone,
+                          pressedScale: 0.85,
+                          child: AnimatedContainer(
+                            duration: AppMotion.base,
+                            curve: AppMotion.easeOutBack,
+                            width: 30,
+                            height: 30,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: completing
+                                  ? AppColors.done
+                                  : AppColors.paper,
+                              border: Border.all(
+                                color: completing
+                                    ? AppColors.done
+                                    : SectionColors.of(
+                                        AppSection.casa,
+                                      ).color.withValues(alpha: 0.55),
+                                width: 1.8,
+                              ),
+                            ),
+                            child: completing
+                                ? Icon(
+                                    Icons.check_rounded,
+                                    color: AppColors.cream,
+                                    size: 20,
+                                  )
+                                : null,
+                          ),
                         ),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        overdue
-                            ? [
-                                context.l.tskOverdue,
-                                if (meta.isNotEmpty) meta,
-                              ].join(' · ')
-                            : meta.isEmpty
-                            ? context.l.taskKind(kind.name)
-                            : meta,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
+                      const SizedBox(width: AppSpacing.md),
+                      // Cocina cálida: el dibujo de la estancia, para reconocer la
+                      // tarea sin leer.
+                      if (AppColors.warm) ...[
+                        ExcludeSemantics(
+                          child: _KindBadge(
+                            kind: kind,
+                            size: 38,
+                            zone: zoneOf(task),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                      ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              task.title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 15,
+                                height: 1.2,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.ink,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              overdue
+                                  ? [
+                                      context.l.tskOverdue,
+                                      if (meta.isNotEmpty) meta,
+                                    ].join(' · ')
+                                  : meta.isEmpty
+                                  ? context.l.taskKind(kind.name)
+                                  : meta,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.bodyMuted.copyWith(
+                                fontSize: 13,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
+                      if (points case final p? when p > 0) ...[
+                        const SizedBox(width: AppSpacing.sm),
+                        _PointsBadge(points: p),
+                      ],
+                      if (avatar case final a?) ...[
+                        const SizedBox(width: AppSpacing.sm),
+                        _Avatar(name: a, id: avatarId, size: 30),
+                      ],
                     ],
                   ),
                 ),
-                if (points case final p? when p > 0) ...[
-                  const SizedBox(width: AppSpacing.sm),
-                  _PointsBadge(points: p),
-                ],
-                if (avatar case final a?) ...[
-                  const SizedBox(width: AppSpacing.sm),
-                  _Avatar(name: a, id: avatarId, size: 30),
-                ],
-              ],
-            ),
-          ),
         ),
       ),
     );
   }
+
+  /// Estilo cálido: dibujo, nombre, quién la hace y el círculo a la derecha.
+  Widget _warmRow(BuildContext context, TaskKind kind) => ColoredBox(
+    color: AppColors.card,
+    child: _TaskRowFrame(
+      kind: kind,
+      zone: zoneOf(task),
+      title: task.title,
+      sub: overdue ? [context.l.tskOverdue, ?who].join(' · ') : who,
+      alert: overdue,
+      done: completing,
+      points: points,
+      avatar: avatar,
+      avatarId: avatarId,
+      check: RoundCheck(
+        done: completing,
+        label: context.l.tskMarkDone(task.title),
+        onTap: completing ? null : onDone,
+      ),
+    ),
+  );
+}
+
+/// Línea fina entre filas de un mismo panel.
+class _RowLine extends StatelessWidget {
+  const _RowLine();
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: AppColors.card,
+    child: Divider(height: 1, indent: 14, endIndent: 14, color: AppColors.line),
+  );
+}
+
+/// Lo que comparten las tareas de hoy y las ya hechas.
+class _TaskRowFrame extends StatelessWidget {
+  const _TaskRowFrame({
+    required this.kind,
+    required this.zone,
+    required this.title,
+    required this.check,
+    this.sub,
+    this.alert = false,
+    this.done = false,
+    this.points,
+    this.avatar,
+    this.avatarId,
+  });
+
+  final TaskKind kind;
+  final String? zone;
+  final String title;
+  final String? sub;
+  final bool alert;
+  final bool done;
+  final int? points;
+  final String? avatar;
+  final String? avatarId;
+  final Widget check;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: 62),
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(14, 6, 4, 6),
+      child: Row(
+        children: [
+          ExcludeSemantics(
+            child: _KindBadge(kind: kind, size: 44, zone: zone, faded: done),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                StruckText(title, done: done, maxLines: 2),
+                if (sub case final t? when t.isNotEmpty)
+                  Text(
+                    t,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppFonts.sans(
+                      fontSize: 15,
+                      color: alert ? AppColors.expired : AppColors.inkMuted,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (points case final p? when p > 0) ...[
+            const SizedBox(width: 8),
+            RowValue('+$p'),
+          ],
+          if (avatar case final a?) ...[
+            const SizedBox(width: 8),
+            Opacity(
+              opacity: done ? 0.5 : 1,
+              child: PersonAvatar(name: a, id: avatarId, size: 30),
+            ),
+          ],
+          check,
+        ],
+      ),
+    ),
+  );
 }
 
 /// "Hoy" en serif con "2 de 4 hechas" a la derecha (estilo cálido).
@@ -2448,7 +2615,10 @@ class _TodayHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(left: AppSpacing.xs, bottom: AppSpacing.xs),
+    padding: EdgeInsets.only(
+      left: AppColors.warm ? 0 : AppSpacing.xs,
+      bottom: AppColors.warm ? AppSpacing.sm : AppSpacing.xs,
+    ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.baseline,
       textBaseline: TextBaseline.alphabetic,
@@ -2462,9 +2632,7 @@ class _TodayHeader extends StatelessWidget {
         if (total > 0)
           Text(
             context.l.tskDoneOf(done, total),
-            style: AppTextStyles.bodyMuted.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: AppTextStyles.bodyMuted,
           ),
       ],
     ),
@@ -2473,20 +2641,32 @@ class _TodayHeader extends StatelessWidget {
 
 /// Tarea ya hecha hoy dentro de la lista: tachada, con el círculo verde.
 class _DoneRow extends StatelessWidget {
-  const _DoneRow({
-    super.key,
-    required this.task,
-    this.avatar,
-    this.avatarId,
-    this.onTap,
-  });
+  const _DoneRow({required this.task, this.avatar, this.avatarId, this.onTap});
   final HomeTask task;
   final String? avatar;
   final String? avatarId;
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => PressScale(
+  Widget build(BuildContext context) => AppColors.warm
+      ? Material(
+          color: AppColors.card,
+          child: InkWell(
+            onTap: onTap,
+            child: _TaskRowFrame(
+              kind: taskKindFor(task.title),
+              zone: zoneOf(task),
+              title: task.title,
+              done: true,
+              avatar: avatar,
+              avatarId: avatarId,
+              check: RoundCheck(done: true, label: task.title, onTap: onTap),
+            ),
+          ),
+        )
+      : _classic(context);
+
+  Widget _classic(BuildContext context) => PressScale(
     onTap: onTap,
     pressedScale: 0.98,
     child: Container(
@@ -2595,9 +2775,12 @@ class _WeekSplit extends StatelessWidget {
               Expanded(
                 child: Text(
                   context.l.tskSplitTitle,
-                  style: AppTextStyles.bodyStrong,
+                  style: AppColors.warm
+                      ? AppFonts.sans(fontSize: 17, color: AppColors.ink)
+                      : AppTextStyles.bodyStrong,
                 ),
               ),
+              const SizedBox(width: 8),
               Text(
                 balanced
                     ? context.l.tskSplitBalanced
@@ -2746,14 +2929,18 @@ class _UpcomingRow extends StatelessWidget {
                     task.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.bodyStrong,
+                    style: AppColors.warm
+                        ? AppFonts.sans(fontSize: 17, color: AppColors.ink)
+                        : AppTextStyles.bodyStrong,
                   ),
                   if (meta.isNotEmpty)
                     Text(
                       meta,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
+                      style: AppTextStyles.bodyMuted.copyWith(
+                        fontSize: AppColors.warm ? 15 : 13,
+                      ),
                     ),
                 ],
               ),
@@ -2812,19 +2999,19 @@ class _MaintenanceSectionState extends State<_MaintenanceSection> {
           count: tasks.isEmpty ? null : tasks.length,
         ),
         Padding(
-          padding: const EdgeInsets.only(
-            left: AppSpacing.xs,
+          padding: EdgeInsets.only(
+            left: AppColors.warm ? 0 : AppSpacing.xs,
             bottom: AppSpacing.md,
           ),
           child: Text(context.l.tskMaintHint, style: AppTextStyles.bodyMuted),
         ),
-        // Estilo cálido: cada cosa en su tarjeta de madera con la llave.
-        if (tasks.isNotEmpty && AppColors.warmLight)
-          for (final (i, t) in tasks.indexed)
-            Padding(
-              padding: EdgeInsets.only(top: i == 0 ? 0 : AppSpacing.sm),
-              child: _MaintCard(task: t, onTap: () => onTapTask(t)),
-            )
+        if (tasks.isNotEmpty && AppColors.warm)
+          Panel(
+            children: [
+              for (final t in tasks)
+                _MaintCard(task: t, onTap: () => onTapTask(t)),
+            ],
+          )
         else if (tasks.isNotEmpty)
           Container(
             decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
@@ -2854,7 +3041,9 @@ class _MaintenanceSectionState extends State<_MaintenanceSection> {
           Row(
             children: [
               Padding(
-                padding: const EdgeInsets.only(left: AppSpacing.xs),
+                padding: EdgeInsets.only(
+                  left: AppColors.warm ? 0 : AppSpacing.xs,
+                ),
                 child: Text(
                   context.l.tskMaintSuggest,
                   style: AppTextStyles.bodyStrong,
@@ -2946,54 +3135,21 @@ class _MaintCard extends StatelessWidget {
       if (days != null) context.l.tskMaintInDays(max(0, days)),
       if (task.recurrence != 'once') taskRepeatLabel(context, task),
     ].join(' · ');
-    return PressScale(
+    return PanelRow(
+      title: task.title,
+      sub: sub,
       onTap: onTap,
-      pressedScale: 0.98,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
-        decoration: AppTheme.surfaceDecoration(
-          radius: AppRadius.lg,
-          color: Color.alphaBlend(
-            AppColors.terracottaBg.withValues(alpha: 0.55),
-            AppColors.card,
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: AppColors.card,
-                shape: BoxShape.circle,
-              ),
-              padding: const EdgeInsets.all(4),
-              child: Image.asset(
-                maintenanceImage(''),
-                fit: BoxFit.contain,
-                cacheWidth: 126,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    task.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.bodyStrong,
-                  ),
-                  if (sub.isNotEmpty) ...[
-                    const SizedBox(height: 2),
-                    Text(sub, style: AppTextStyles.bodyMuted),
-                  ],
-                ],
-              ),
-            ),
-          ],
-        ),
+      leading: Image.asset(
+        maintenanceImage(''),
+        width: 40,
+        height: 40,
+        fit: BoxFit.contain,
+        cacheWidth: 120,
+      ),
+      trailing: Icon(
+        Icons.chevron_right_rounded,
+        size: 22,
+        color: AppColors.inkMuted,
       ),
     );
   }

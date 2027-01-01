@@ -99,7 +99,7 @@ class _PlanUsageScreenState extends State<PlanUsageScreen> {
                 color: AppColors.card,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppRadius.lg),
-                  side: BorderSide(color: AppColors.cardEdge),
+                  side: BorderSide(color: AppColors.panelEdge),
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Column(
@@ -138,7 +138,7 @@ class _PlanUsageScreenState extends State<PlanUsageScreen> {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: AppColors.cardEdge),
+        border: Border.all(color: AppColors.panelEdge),
       ),
       child: Row(
         children: [

@@ -13,6 +13,9 @@ import 'nutrition_profile_screen.dart';
 import 'photo_meal_screen.dart';
 import 'services/plan_diary.dart';
 import 'theme/app_theme.dart';
+import 'widgets/animations/animated_counter.dart';
+import 'widgets/panel.dart';
+import 'widgets/recipe_category_chips.dart';
 import 'widgets/weight_card.dart';
 import 'widgets/skeleton.dart';
 import 'widgets/animations/app_transitions.dart';
@@ -654,17 +657,38 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
               children: [
                 _dayNavigator(),
                 const SizedBox(height: AppSpacing.md),
-                _summaryCard(data),
+                if (AppColors.warm) ...[
+                  _warmSummary(data),
+                  const SizedBox(height: AppSpacing.lg),
+                  if (data.entries.isEmpty)
+                    _empty()
+                  else
+                    Panel(
+                      children: [
+                        for (final e in _byMeal(data.entries)) _warmEntry(e),
+                      ],
+                    ),
+                  if (widget.embedded) ...[
+                    const SizedBox(height: AppSpacing.lg),
+                    FilledButton(
+                      onPressed: _openAddChooser,
+                      child: Text(context.l.diaAddMeal),
+                    ),
+                  ],
+                ] else
+                  _summaryCard(data),
                 _askedCard(),
                 if (data.last7Days.any((d) => d.calories > 0)) ...[
                   const SizedBox(height: AppSpacing.lg),
                   _caloriesChartCard(data),
                 ],
-                const SizedBox(height: AppSpacing.lg),
-                if (data.entries.isEmpty)
-                  _empty()
-                else
-                  ..._buildGroups(data.entries),
+                if (!AppColors.warm) ...[
+                  const SizedBox(height: AppSpacing.lg),
+                  if (data.entries.isEmpty)
+                    _empty()
+                  else
+                    ..._buildGroups(data.entries),
+                ],
                 if (data.prefs.trackCalories) ...[
                   const SizedBox(height: AppSpacing.lg),
                   _askSwitch(data.prefs),
@@ -703,6 +727,212 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
         ],
       ),
     );
+  }
+
+  /// Estilo cálido: las calorías en un aro grande y los macros en cifras,
+  /// sin tarjeta.
+  Widget _warmSummary(_DiaryData data) {
+    final total = data.totalCalories;
+    final target = data.targetCalories ?? 0;
+    final over = target > 0 && total > target;
+    final macros = data.dayProtein + data.dayCarbs + data.dayFat;
+    final muted = AppFonts.sans(fontSize: 15, color: AppColors.inkMuted);
+    Widget macro(String label, double g) => Expanded(
+      child: Column(
+        children: [
+          Text(
+            '${g.round()} g',
+            style: AppTextStyles.numeric(
+              AppTextStyles.headline.copyWith(color: AppColors.ink),
+            ),
+          ),
+          Text(
+            '$label · ${(g / macros * 100).round()} %',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.numeric(muted.copyWith(fontSize: 13)),
+          ),
+        ],
+      ),
+    );
+    return Column(
+      children: [
+        SizedBox.square(
+          dimension: 184,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              TweenAnimationBuilder<double>(
+                tween: Tween(
+                  end: target > 0 ? (total / target).clamp(0.0, 1.0) : 0,
+                ),
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 600),
+                curve: Curves.easeOutCubic,
+                builder: (context, v, _) => CircularProgressIndicator(
+                  value: v,
+                  strokeWidth: 18,
+                  strokeAlign: BorderSide.strokeAlignInside,
+                  strokeCap: StrokeCap.round,
+                  backgroundColor: AppColors.track,
+                  color: over ? AppColors.expired : AppColors.gold,
+                ),
+              ),
+              Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AnimatedCounter(
+                      value: total,
+                      formatter: (v) => NumberFormat.decimalPattern(
+                        _locale,
+                      ).format(v.round()),
+                      style: AppTextStyles.numeric(
+                        AppTextStyles.display.copyWith(
+                          fontSize: 44,
+                          height: 1.1,
+                          color: over ? AppColors.expired : AppColors.ink,
+                        ),
+                      ),
+                      duration: const Duration(milliseconds: 600),
+                    ),
+                    Text(
+                      target > 0 ? context.l.diaOfTarget(target) : 'kcal',
+                      style: AppTextStyles.numeric(muted),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        if (target > 0)
+          Text(
+            over
+                ? context.l.homeKcalOver((total - target).round())
+                : context.l.homeKcalLeft((target - total).round()),
+            style: AppTextStyles.numeric(
+              AppFonts.sans(
+                fontSize: 17,
+                color: over ? AppColors.expired : AppColors.ink,
+              ),
+            ),
+          )
+        else ...[
+          Text(
+            context.l.diaNoTarget,
+            textAlign: TextAlign.center,
+            style: muted,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          OutlinedButton(
+            onPressed: () async {
+              await Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const NutritionProfileScreen(),
+                ),
+              );
+              _reload();
+            },
+            child: Text(context.l.diaCompleteProfile),
+          ),
+        ],
+        if (data.entries.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.lg),
+          if (macros <= 0)
+            Text(
+              context.l.diaNoMacros,
+              textAlign: TextAlign.center,
+              style: muted,
+            )
+          else
+            Row(
+              children: [
+                macro(context.l.diaProtein, data.dayProtein),
+                macro(context.l.diaCarbs, data.dayCarbs),
+                macro(context.l.diaFat, data.dayFat),
+              ],
+            ),
+        ],
+      ],
+    );
+  }
+
+  String get _locale => Localizations.localeOf(context).toString();
+
+  /// Lo comido en el orden del día; lo que no tiene comida, al final.
+  List<FoodLogEntry> _byMeal(List<FoodLogEntry> entries) => [
+    for (final t in _mealOrder) ...entries.where((e) => e.mealType == t),
+    ...entries.where((e) => !_mealOrder.contains(e.mealType)),
+  ];
+
+  Widget _warmEntry(FoodLogEntry e) {
+    final type = e.mealType;
+    return PanelRow(
+      title: e.name.isNotEmpty ? e.name : context.l.diaMeal,
+      sub: type == null
+          ? context.l.diaOthers
+          : context.l.mealType(type).sentenceCase,
+      leading: AppColors.sober
+          ? Icon(recipeCategoryIcon(type ?? ''), color: AppColors.inkMuted)
+          : ExcludeSemantics(
+              child: CatGlow(
+                child: Image.asset(
+                  recipeCategoryImage(type ?? ''),
+                  width: 44,
+                  height: 44,
+                  cacheWidth: 132,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
+      trailing: RowValue('${(e.calories ?? 0).round()} kcal'),
+      onTap: () => _openEntry(e),
+    );
+  }
+
+  /// Detalle de algo comido: sus macros y quitarlo del diario.
+  Future<void> _openEntry(FoodLogEntry e) async {
+    final facts = [
+      '${(e.calories ?? 0).round()} kcal',
+      if (e.protein != null) '${context.l.diaProtein} ${e.protein!.round()} g',
+      if (e.carbs != null) '${context.l.diaCarbs} ${e.carbs!.round()} g',
+      if (e.fat != null) '${context.l.diaFat} ${e.fat!.round()} g',
+    ];
+    final remove = await showModalBottomSheet<bool>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                e.name.isNotEmpty ? e.name : ctx.l.diaMeal,
+                style: AppTextStyles.sheetTitle,
+              ),
+              const SizedBox(height: 6),
+              Text(facts.join(' · '), style: AppTextStyles.bodyMuted),
+              if (e.id != null) ...[
+                const SizedBox(height: 16),
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.of(ctx).pop(true),
+                  icon: const Icon(Icons.delete_outline_rounded),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.expired,
+                  ),
+                  label: Text(ctx.l.delete),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+    if (remove == true && mounted) await _deleteEntry(e.id!);
   }
 
   Widget _addMealPill() {
@@ -983,6 +1213,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
     final target = data.targetCalories;
     final hasTarget = target != null && target > 0;
 
+    final targetColor = AppColors.warm ? AppColors.inkMuted : AppColors.sage;
     final maxDay = days.fold<double>(
       0,
       (a, d) => d.calories > a ? d.calories : a,
@@ -1070,14 +1301,14 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                         horizontalLines: [
                           HorizontalLine(
                             y: targetValue,
-                            color: AppColors.sage,
+                            color: targetColor,
                             strokeWidth: 2,
                             dashArray: [6, 4],
                             label: HorizontalLineLabel(
                               show: true,
                               alignment: Alignment.topRight,
                               style: TextStyle(
-                                color: AppColors.sage,
+                                color: targetColor,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -1096,6 +1327,8 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                           toY: days[i].calories,
                           color: i == days.length - 1
                               ? AppColors.terracotta
+                              : AppColors.warm
+                              ? AppColors.gold
                               : AppColors.sage,
                           width: 18,
                           borderRadius: BorderRadius.circular(AppRadius.sm),
@@ -1291,12 +1524,21 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
   Widget _askSwitch(DashboardPrefs prefs) {
     // En su tarjeta, como el resto de bloques del diario, y no suelta
     // pegada al borde.
-    return Container(
-      decoration: AppTheme.surfaceDecoration(),
+    return Material(
+      color: AppColors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppRadius.lgRadius,
+        side: BorderSide(color: AppColors.panelEdge),
+      ),
       clipBehavior: Clip.antiAlias,
       child: SwitchListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-        title: Text(context.l.diaAskFirst, style: AppTextStyles.title),
+        title: Text(
+          context.l.diaAskFirst,
+          style: AppColors.warm
+              ? AppFonts.sans(fontSize: 17, color: AppColors.ink)
+              : AppTextStyles.title,
+        ),
         subtitle: Text(
           prefs.askMeals ? context.l.diaAskOn : context.l.diaAskOff,
         ),

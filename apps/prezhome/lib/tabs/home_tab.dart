@@ -2642,7 +2642,7 @@ class HomeTabState extends State<HomeTab> {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: AppColors.cardEdge),
+        border: Border.all(color: AppColors.panelEdge),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2839,7 +2839,7 @@ class HomeTabState extends State<HomeTab> {
       color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.md),
-        side: BorderSide(color: AppColors.cardEdge),
+        side: BorderSide(color: AppColors.panelEdge),
       ),
       child: ListTile(
         leading: Icon(Icons.inbox_outlined, color: AppColors.terracotta),

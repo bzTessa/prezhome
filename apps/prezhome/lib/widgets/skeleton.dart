@@ -140,6 +140,55 @@ Widget _list(EdgeInsets padding, List<Widget> children) => Skeleton(
   ),
 );
 
+/// Estilo cálido: un panel de filas con hueco a la izquierda y a la derecha.
+Widget _panel(
+  int rows, {
+  required Widget leading,
+  Widget? trailing,
+  double height = 62,
+  double title = 130,
+  double? detail,
+}) => BoneCard(
+  padding: const EdgeInsets.symmetric(horizontal: 14),
+  child: Column(
+    children: [
+      for (var i = 0; i < rows; i++)
+        SizedBox(
+          height: height,
+          child: Row(
+            children: [
+              leading,
+              const SizedBox(width: 12),
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: detail == null
+                      ? Bone(width: i.isEven ? title : title - 30, height: 14)
+                      : _lines(i.isEven ? title : title - 30, detail, gap: 6),
+                ),
+              ),
+              ?trailing,
+            ],
+          ),
+        ),
+    ],
+  ),
+);
+
+const Widget _headline = Align(
+  alignment: Alignment.centerLeft,
+  child: Bone(width: 120, height: 20),
+);
+
+/// Dos piezas iguales, una al lado de la otra.
+Widget _pair(Widget child) => Row(
+  children: [
+    Expanded(child: child),
+    const SizedBox(width: 12),
+    Expanded(child: child),
+  ],
+);
+
 /// Comidas > Plan (vista día): cabecera de semana, tira de 7 días, título del día y los huecos de comida (foto 64 + dos líneas).
 class PlanSkeleton extends StatelessWidget {
   const PlanSkeleton({super.key});
@@ -183,7 +232,15 @@ class PlanSkeleton extends StatelessWidget {
         child: Bone(width: 110, height: 26, radius: 8),
       ),
       const SizedBox(height: 12),
-      for (var i = 0; i < 4; i++)
+      if (AppColors.warm)
+        _panel(
+          3,
+          height: 104,
+          leading: const Bone(width: 104, height: 78, radius: AppRadius.sm),
+          title: 120,
+          detail: 80,
+        ),
+      for (var i = 0; i < (AppColors.warm ? 0 : 4); i++)
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.md),
           child: BoneCard(
@@ -213,6 +270,40 @@ class RecipesSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) {
+      const photo = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AspectRatio(
+            aspectRatio: 1.16,
+            child: Bone(height: 0, radius: AppRadius.md),
+          ),
+          SizedBox(height: 10),
+          Bone(width: 110, height: 14),
+          SizedBox(height: 6),
+          Bone(width: 50, height: 10),
+        ],
+      );
+      return _list(const EdgeInsets.fromLTRB(16, 12, 16, 120), [
+        const BoneCard(height: 48, radius: AppRadius.md, child: SizedBox()),
+        const SizedBox(height: 10),
+        const Row(
+          children: [
+            Bone(width: 140, height: 44, radius: AppRadius.md),
+            SizedBox(width: 8),
+            Bone(width: 48, height: 44, radius: AppRadius.md),
+            SizedBox(width: 8),
+            Bone(width: 48, height: 44, radius: AppRadius.md),
+          ],
+        ),
+        const SizedBox(height: 24),
+        _headline,
+        const SizedBox(height: 14),
+        _pair(photo),
+        const SizedBox(height: 16),
+        _pair(photo),
+      ]);
+    }
     return Skeleton(
       child: ListView(
         physics: const NeverScrollableScrollPhysics(),
@@ -281,6 +372,47 @@ class DiarySkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) {
+      return _list(const EdgeInsets.fromLTRB(16, 16, 16, 96), [
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Bone(width: 18, height: 18),
+            Bone(width: 60, height: 16),
+            Bone(width: 18, height: 18),
+          ],
+        ),
+        const SizedBox(height: 28),
+        Center(
+          child: Container(
+            width: 184,
+            height: 184,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: AppColors.line, width: 16),
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
+        const Center(child: Bone(width: 130, height: 14)),
+        const SizedBox(height: 24),
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Bone(width: 60, height: 20),
+            Bone(width: 60, height: 20),
+            Bone(width: 60, height: 20),
+          ],
+        ),
+        const SizedBox(height: 24),
+        _panel(
+          3,
+          leading: const Bone(width: 44, height: 44, radius: AppRadius.sm),
+          detail: 70,
+          trailing: const Bone(width: 56, height: 14),
+        ),
+      ]);
+    }
     Widget entry(int i) => Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: BoneCard(
@@ -358,6 +490,48 @@ class ShoppingSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) {
+      Widget aisle(int rows) => Column(
+        children: [
+          const Row(
+            children: [
+              Bone(width: 32, height: 32, radius: AppRadius.sm),
+              SizedBox(width: 10),
+              Bone(width: 130, height: 14),
+            ],
+          ),
+          const SizedBox(height: 10),
+          _panel(
+            rows,
+            leading: const Bone(width: 42, height: 42, radius: AppRadius.sm),
+            title: 100,
+            trailing: const Bone.circle(28),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+        ],
+      );
+      return _list(const EdgeInsets.fromLTRB(16, 16, 16, 32), [
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [Bone(width: 150, height: 20), Bone(width: 80, height: 20)],
+        ),
+        const SizedBox(height: 16),
+        const Bone(height: 8, radius: 999),
+        const SizedBox(height: 16),
+        const Row(
+          children: [
+            Bone.circle(40),
+            Spacer(),
+            Bone(width: 150, height: 46, radius: AppRadius.md),
+          ],
+        ),
+        const SizedBox(height: 12),
+        const BoneCard(height: 58, radius: AppRadius.md, child: SizedBox()),
+        const SizedBox(height: AppSpacing.lg),
+        aisle(3),
+        aisle(2),
+      ]);
+    }
     Widget section(int rows, double title) => Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.lg),
       child: Column(
@@ -429,6 +603,28 @@ class PantrySkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) {
+      return _list(const EdgeInsets.fromLTRB(16, 16, 16, 112), [
+        _headline,
+        const SizedBox(height: 32),
+        _headline,
+        const SizedBox(height: 12),
+        _panel(
+          2,
+          height: 72,
+          leading: const Bone(width: 48, height: 48, radius: AppRadius.sm),
+          title: 100,
+          detail: 80,
+        ),
+        const SizedBox(height: AppSpacing.xl),
+        _panel(
+          6,
+          height: 73,
+          leading: const Bone(width: 52, height: 52, radius: AppRadius.sm),
+          trailing: const Bone(width: 24, height: 14),
+        ),
+      ]);
+    }
     return _list(
       const EdgeInsets.fromLTRB(
         AppSpacing.lg,
@@ -532,6 +728,28 @@ class TasksSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) {
+      const art = Bone(width: 44, height: 44, radius: AppRadius.sm);
+      return _list(const EdgeInsets.fromLTRB(16, 8, 16, 32), [
+        const Row(
+          children: [
+            Bone(width: 108, height: 40, radius: AppRadius.md),
+            SizedBox(width: 8),
+            Bone(width: 104, height: 40, radius: AppRadius.md),
+            SizedBox(width: 8),
+            Bone(width: 84, height: 40, radius: AppRadius.md),
+          ],
+        ),
+        const SizedBox(height: 20),
+        _headline,
+        const SizedBox(height: 12),
+        _panel(4, leading: art, trailing: const Bone.circle(28)),
+        const SizedBox(height: 24),
+        _headline,
+        const SizedBox(height: 12),
+        _panel(5, leading: art, trailing: const Bone(width: 50, height: 12)),
+      ]);
+    }
     Widget tile() => BoneCard(
       padding: EdgeInsets.zero,
       child: Column(

@@ -63,7 +63,11 @@ class WeekDayStrip extends StatelessWidget {
     required this.mealsPerDay,
     required this.onSelect,
     required this.today,
+    this.images = const [],
   });
+
+  /// Foto del plato de cada día (estilo cálido); null si no hay.
+  final List<Widget?> images;
 
   final List<DateTime> days;
   final int selected;

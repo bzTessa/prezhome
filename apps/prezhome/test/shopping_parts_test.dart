@@ -179,7 +179,8 @@ void main() {
       ),
     );
     expect(find.text('1/4'), findsOneWidget);
-    expect(find.text('≈ 12,40\u00A0€ · 2 sin precio'), findsOneWidget);
+    expect(find.text('≈ 12,40\u00A0€'), findsOneWidget);
+    expect(find.text('2 sin precio'), findsOneWidget);
     expect(find.byType(CartProgressBar), findsOneWidget);
   });
 
