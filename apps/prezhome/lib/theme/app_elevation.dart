@@ -20,11 +20,14 @@ class AppElevation {
 
   /// Borde de las tarjetas editoriales: arena cálida en claro y línea discreta
   /// en oscuro.
-  static Border get border => Border.all(color: AppColors.cardEdge, width: 1);
+  /// En el estilo cálido claro, el blanco sobre crema ya recorta el panel.
+  static Border get border => Border.all(
+    color: AppColors.warmLight ? AppColors.card : AppColors.cardEdge,
+    width: 1,
+  );
 
   /// Borde táctil para botones clave, barra inferior y tarjetas destacadas.
-  static Border get tactileBorder =>
-      Border.all(color: AppColors.cardEdge, width: 1);
+  static Border get tactileBorder => border;
 
   /// Sombra suave en capas del estilo editorial para elementos destacados.
   static List<BoxShadow> get tactileShadow => <BoxShadow>[

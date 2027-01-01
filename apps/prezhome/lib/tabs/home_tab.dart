@@ -57,6 +57,8 @@ import '../services/plan_prefs.dart';
 import '../utils/meal_states.dart';
 import '../services/shopping_checkout.dart';
 import '../services/task_scheduler.dart';
+import '../services/person_avatars.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_section.dart';
 import '../theme/app_theme.dart';
 import '../widgets/tactile_button.dart';
@@ -66,6 +68,9 @@ import '../widgets/skeleton.dart';
 import '../widgets/miau_character.dart';
 import '../widgets/plan/plan_parts.dart';
 import '../widgets/recipe_image.dart';
+import '../widgets/dish_illustration.dart';
+import '../widgets/panel.dart';
+import '../widgets/tasks/rooms.dart' show RoomPicture;
 import '../widgets/cat_glow.dart';
 import '../widgets/home/first_steps_card.dart';
 import '../widgets/home/casa_section.dart';
@@ -245,7 +250,7 @@ class HomeTabState extends State<HomeTab> {
       context: context,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: Padding(
@@ -757,6 +762,12 @@ class HomeTabState extends State<HomeTab> {
       final profile = await _profile();
       final homeId = profile?['home_id'] as String?;
       if (homeId == null) return;
+      // De quién es cada tarea, con su dibujo.
+      unawaited(
+        PersonAvatars.load(_client, homeId).then((_) {
+          if (mounted) setState(() {});
+        }),
+      );
 
       final tasksRes = await RowsCache.fetch(
         'home_tasks:$homeId',
@@ -1194,13 +1205,8 @@ class HomeTabState extends State<HomeTab> {
       WidgetsBinding.instance.addPostFrameCallback((_) => _syncHomeWidget());
     }
     final candidateNext = _nextLine(allLines);
-    final next =
-        warm &&
-            candidateNext != null &&
-            candidateNext.kind != DayLineKind.defrost &&
-            candidateNext.kind != DayLineKind.defrostTomorrow
-        ? null
-        : candidateNext;
+    // En el estilo cálido todo lo de hoy va en la misma lista.
+    final next = warm ? null : candidateNext;
     final prompt = _planPrompt();
     final restLines = [
       for (final l in allLines)
@@ -1214,10 +1220,10 @@ class HomeTabState extends State<HomeTab> {
           color: AppColors.terracotta,
           onRefresh: _loadDashboard,
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.xl,
-              AppSpacing.lg,
-              AppSpacing.xl,
+            padding: EdgeInsets.fromLTRB(
+              warm ? AppSpacing.lg : AppSpacing.xl,
+              warm ? AppSpacing.sm : AppSpacing.lg,
+              warm ? AppSpacing.lg : AppSpacing.xl,
               AppSpacing.xxxl * 2,
             ),
             children: [
@@ -1241,8 +1247,11 @@ class HomeTabState extends State<HomeTab> {
                   const SizedBox(height: AppSpacing.md),
                 ],
                 if (warm) ...[
-                  StaggeredEntrance(index: 1, child: _warmTiles()),
-                  const SizedBox(height: AppSpacing.md),
+                  StaggeredEntrance(
+                    index: 1,
+                    child: _warmToday(allLines, excludeMeal: warmMeal),
+                  ),
+                  const SizedBox(height: AppSpacing.xl),
                 ],
                 if ((_house.isNotEmpty || _trip != null) && !warm) ...[
                   StaggeredEntrance(
@@ -1278,17 +1287,13 @@ class HomeTabState extends State<HomeTab> {
                 // compra). Tocar lleva a su pestaña.
                 // "Al día" solo si de verdad no queda nada: en Cocina cálida
                 // la compra, lo caducado y las tareas van en las fichas.
-                if (restLines.isNotEmpty ||
-                    (next == null && !warm) ||
-                    (warmMeal == null && _todayItems.isNotEmpty) ||
-                    _todayItems.where((i) => !i.skipped).length >
-                        (warmMeal != null ? 1 : 0) ||
-                    _doneTodayTasks.isNotEmpty) ...[
-                  StaggeredEntrance(
-                    index: 1,
-                    child: _dayCard(restLines, excludeMeal: warmMeal),
-                  ),
-                  SizedBox(height: warm ? AppSpacing.md : AppSpacing.lg),
+                if (!warm &&
+                    (restLines.isNotEmpty ||
+                        next == null ||
+                        _todayItems.isNotEmpty ||
+                        _doneTodayTasks.isNotEmpty)) ...[
+                  StaggeredEntrance(index: 1, child: _dayCard(restLines)),
+                  const SizedBox(height: AppSpacing.lg),
                 ],
                 // Lo apuntado con el "+" sin ordenar todavía.
                 ValueListenableBuilder<int>(
@@ -1451,11 +1456,9 @@ class HomeTabState extends State<HomeTab> {
     final cooks = m.cooks && !m.cooked;
     return WarmMealHero(
       tag: [
-        _showingTomorrow
-            ? context.l.homeTomorrowTag(meal)
-            : context.l.homeTodayTag(meal),
+        _showingTomorrow ? context.l.homeTomorrowTag(meal) : meal,
         PlanPrefs.current.value.timeOf(m.mealType),
-      ].join(' · ').sentenceCase,
+      ].join(', ').sentenceCase,
       title: m.title,
       subtitle: [
         if (m.cooked)
@@ -1505,7 +1508,7 @@ class HomeTabState extends State<HomeTab> {
     nextWeekPlanned: _nextWeekPlanned,
   );
 
-  Widget _warmTiles() {
+  List<WarmTileData> _warmTiles() {
     final prompt = _planPrompt();
     final tomorrow = _tomorrowItems.where((i) => !i.skipped).firstOrNull;
     final overdue =
@@ -1514,102 +1517,253 @@ class HomeTabState extends State<HomeTab> {
             .firstOrNull
             ?.count ??
         0;
-    return WarmTiles(
-      tiles: [
+    return [
+      // A cero no hay nada que hacer: la fila sobra.
+      if (_pendingShopping > 0)
         WarmTileData(
           label: context.l.warmToBuy,
           value: '$_pendingShopping',
-          sub: context.l.warmInList,
           icon: Icons.shopping_basket_outlined,
           image: 'assets/images/vacio_compra.png',
-          tone: WarmTileTone.compra,
           onTap: widget.onNavigateToShopping,
         ),
+      if (_expiringNames.length + _expired > 0)
         WarmTileData(
           label: context.l.warmUseUp,
           value: '${_expiringNames.length + _expired}',
           icon: Icons.hourglass_bottom_rounded,
           // La cifra suma lo caducado: que el texto lo diga también.
           sub: _expiringNames.isEmpty
-              ? (_expired > 0
-                    ? context.l.homeExpiredLine(_expired)
-                    : context.l.warmNothingSoon)
+              ? context.l.homeExpiredLine(_expired)
               : [
                   _expiringNames.take(3).join(', '),
                   if (_expired > 0) context.l.homeExpiredShort(_expired),
-                ].join('\n'),
+                ].join(' · '),
           image: 'assets/images/zona_nevera.png',
-          tone: _expired > 0 ? WarmTileTone.terracotta : WarmTileTone.compra,
           alert: _expired > 0,
           onTap: widget.onNavigateToDespensa,
         ),
-        if (_prefs.isModuleEnabled(HomeModule.tasks))
-          WarmTileData(
-            label: context.l.warmTasks,
-            value: '${_pendingTasks.length}',
-            icon: Icons.check_circle_outline_rounded,
-            image: 'assets/images/vacio_tareas.png',
-            sub: overdue > 0
-                ? context.l.warmOverdue(overdue)
-                : _doneTodayTasks.isEmpty
-                ? (_pendingTasks.isEmpty ? context.l.warmAllDone : null)
-                : context.l.warmDoneToday(_doneTodayTasks.length),
-            tone: WarmTileTone.casa,
-            // Atrasadas en el tono de aviso, como lo caducado.
-            alert: overdue > 0,
-            onTap: widget.onNavigateToTasks,
-          ),
-        // Una sola invitación a planificar: sin plan hoy ya está la tarjeta
-        // grande «¿Qué comemos hoy?», así que Mañana espera.
-        if (prompt != PlanPrompt.today)
-          WarmTileData(
-            label: context.l.homeTomorrow,
-            value: tomorrow?.title ?? context.l.warmNothingPlanned,
-            icon: Icons.wb_twilight_rounded,
-            number: false,
-            image: 'assets/images/ilust_plan_semana.png',
-            tone: WarmTileTone.comida,
-            onTap: _openMealPlan,
-          ),
-        // Lo casero de cada día, con su "Hecho".
-        for (final d in _daily)
-          dailyTile(
-            context,
-            d,
-            busy: _dailyBusy.contains(d.item.id),
-            onDone: () => _markDaily(d),
-            onOpen: _openDaily,
-          ),
-        if (_kids.isNotEmpty)
-          WarmTileData(
-            label: context.l.pqTitle,
-            value: _kids.length == 1
-                ? '${_kids.first.name} · '
-                      '${personAgeLabel(context, _kids.first, DateTime.now())}'
-                : context.l.listAnd(
-                    _kids.take(_kids.length - 1).map((k) => k.name).join(', '),
-                    _kids.last.name,
-                  ),
-            number: false,
-            icon: Icons.child_care_rounded,
-            image: 'assets/images/peq_fila.png',
-            tone: WarmTileTone.peach,
-            onTap: _openPeques,
-          ),
-        if (_trip != null) _tripTile(),
-        if (_house.isNotEmpty) _houseTile(),
-        if (prompt == PlanPrompt.nextWeek &&
-            _prefs.activeCards.contains(DashboardCard.meals))
-          WarmTileData(
-            label: context.l.homeNextWeekEmpty,
-            value: context.l.homeNextWeekGo,
-            number: false,
-            icon: Icons.event_note_rounded,
-            image: 'assets/images/ilust_tanda.png',
-            tone: WarmTileTone.comida,
-            onTap: _prepareNextWeek,
+      // Las de hoy ya están arriba, una a una: aquí solo si hay atrasadas.
+      if (_prefs.isModuleEnabled(HomeModule.tasks) && overdue > 0)
+        WarmTileData(
+          label: context.l.warmTasks,
+          value: '${_pendingTasks.length}',
+          icon: Icons.check_circle_outline_rounded,
+          image: 'assets/images/vacio_tareas.png',
+          sub: context.l.warmOverdue(overdue),
+          alert: true,
+          onTap: widget.onNavigateToTasks,
+        ),
+      // Una sola invitación a planificar: sin plan hoy ya está la tarjeta
+      // grande «¿Qué comemos hoy?», así que Mañana espera.
+      if (prompt != PlanPrompt.today)
+        WarmTileData(
+          label: context.l.homeTomorrow,
+          value: tomorrow?.title ?? context.l.warmNothingPlanned,
+          icon: Icons.wb_twilight_rounded,
+          number: false,
+          image: 'assets/images/ilust_plan_semana.png',
+          onTap: _openMealPlan,
+        ),
+      // Lo casero de cada día, con su "Hecho".
+      for (final d in _daily)
+        dailyTile(
+          context,
+          d,
+          busy: _dailyBusy.contains(d.item.id),
+          onDone: () => _markDaily(d),
+          onOpen: _openDaily,
+        ),
+      if (_kids.isNotEmpty)
+        WarmTileData(
+          label: context.l.pqTitle,
+          value: _kids.length == 1
+              ? '${_kids.first.name} · '
+                    '${personAgeLabel(context, _kids.first, DateTime.now())}'
+              : context.l.listAnd(
+                  _kids.take(_kids.length - 1).map((k) => k.name).join(', '),
+                  _kids.last.name,
+                ),
+          number: false,
+          icon: Icons.child_care_rounded,
+          image: 'assets/images/peq_fila.png',
+          onTap: _openPeques,
+        ),
+      if (_trip != null) _tripTile(),
+      if (_house.isNotEmpty) _houseTile(),
+      if (prompt == PlanPrompt.nextWeek &&
+          _prefs.activeCards.contains(DashboardCard.meals))
+        WarmTileData(
+          label: context.l.homeNextWeekEmpty,
+          value: context.l.homeNextWeekGo,
+          number: false,
+          icon: Icons.event_note_rounded,
+          image: 'assets/images/ilust_tanda.png',
+          onTap: _prepareNextWeek,
+        ),
+    ];
+  }
+
+  /// Cocina cálida: lo de hoy en una sola lista (comidas, tareas, compra, lo
+  /// que caduca…), con cómo va el día y el gato sentado encima.
+  Widget _warmToday(List<DayLine> lines, {_PlanItem? excludeMeal}) {
+    final meals = [
+      for (final m in _todayMeals())
+        if (excludeMeal == null ||
+            m.item.mealType != excludeMeal.mealType ||
+            m.item.title != excludeMeal.title)
+          m,
+    ];
+    final mealsDone = meals.where((m) => m.done).length;
+    final done = mealsDone + _doneTodayTasks.length;
+    final tasks = lines.where((l) => l.kind == DayLineKind.task).length;
+    final total = done + (meals.length - mealsDone) + tasks;
+    final cat = !AppColors.sober;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(minHeight: cat ? 104 : 0),
+              child: Padding(
+                padding: EdgeInsets.only(
+                  top: AppSpacing.sm,
+                  right: cat ? 150 : 0,
+                  bottom: AppSpacing.lg,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        context.l.homeForToday,
+                        style: AppTextStyles.headline,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      total > 0 && done < total
+                          ? context.l.homeDoneOf(done, total)
+                          : context.l.homeAllDone,
+                      style: AppTextStyles.bodyMuted.copyWith(height: 1.3),
+                    ),
+                    if (total > 0) ...[
+                      const SizedBox(height: 10),
+                      _dayProgress(done / total),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            Panel(
+              children: [
+                for (final m in meals) _warmMealRow(m),
+                for (final l in lines) _warmLine(l),
+                for (final t in _warmTiles()) WarmTileRow(t),
+                for (final t in _doneTodayTasks) _warmTaskRow(t, done: true),
+              ],
+            ),
+          ],
+        ),
+        if (cat)
+          Positioned(
+            right: 20,
+            top: 0,
+            child: MiauCharacter(
+              mood: _homeCatMood(),
+              size: 112,
+              interactive: true,
+              float: false,
+            ),
           ),
       ],
+    );
+  }
+
+  Widget _dayProgress(double v) => TweenAnimationBuilder<double>(
+    tween: Tween(end: v.clamp(0.0, 1.0)),
+    duration: AppMotion.effectiveDuration(
+      const Duration(milliseconds: 500),
+      reduceMotion: AppMotion.reduceMotionOf(context),
+    ),
+    curve: Curves.easeOutCubic,
+    builder: (context, x, _) => ClipRRect(
+      borderRadius: AppRadius.pillRadius,
+      child: LinearProgressIndicator(
+        value: x,
+        minHeight: 6,
+        backgroundColor: AppColors.track,
+        color: AppColors.done,
+      ),
+    ),
+  );
+
+  Widget _warmMealRow(
+    ({_PlanItem item, String? time, bool done, bool next}) m,
+  ) {
+    final it = m.item;
+    final r = it.recipe;
+    return PanelRow(
+      onTap: _openMealPlan,
+      title: it.title,
+      done: m.done,
+      leading: ExcludeSemantics(
+        child: ClipRRect(
+          borderRadius: AppRadius.smRadius,
+          child: SizedBox.square(
+            dimension: 44,
+            child: r != null
+                ? RecipeImage(
+                    recipe: r,
+                    width: 44,
+                    height: 44,
+                    radius: 0,
+                    cacheWidth: RecipeImage.thumbCacheWidth,
+                  )
+                : DishIllustration(title: it.title, mealTypes: [it.mealType]),
+          ),
+        ),
+      ),
+      trailing: m.next && !m.done
+          ? RowValue(
+              it.cooks ? context.l.planCookNow : context.l.kindNow,
+              action: true,
+            )
+          : RowValue(m.time ?? context.l.mealType(it.mealType)),
+    );
+  }
+
+  /// Tarea con el dibujo de su habitación, de quién es y su círculo.
+  Widget _warmTaskRow(HomeTask t, {bool done = false}) {
+    final when = done ? null : _taskWhen(t);
+    final who = PersonAvatars.keyFor(t.assignedTo);
+    return PanelRow(
+      title: t.title,
+      done: done,
+      // "Hoy" sobra bajo el título "Para hoy"; la hora o el atraso no.
+      sub: when != context.l.homeToday ? when : null,
+      onTap: widget.onNavigateToTasks,
+      leading: ExcludeSemantics(
+        child: RoomPicture(zone: t.zone ?? 'other', size: 44),
+      ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (who != null) ...[
+            PersonAvatar(name: '', avatarKey: who, size: 32),
+            const SizedBox(width: 6),
+          ],
+          RoundCheck(
+            done: done,
+            label: t.title,
+            onTap: done ? null : () => _completeTaskFromDashboard(t),
+          ),
+        ],
+      ),
     );
   }
 
@@ -1632,7 +1786,6 @@ class HomeTabState extends State<HomeTab> {
             number: false,
             icon: Icons.local_fire_department_outlined,
             image: 'assets/images/vacio_diario.png',
-            tone: WarmTileTone.comida,
             onTap: () async {
               await Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const FoodDiaryScreen()),
@@ -1647,7 +1800,6 @@ class HomeTabState extends State<HomeTab> {
             number: false,
             icon: Icons.euro_rounded,
             image: 'assets/images/ilust_ahorro.png',
-            tone: WarmTileTone.hoy,
             onTap: _openStats,
           ),
     ];
@@ -1679,8 +1831,8 @@ class HomeTabState extends State<HomeTab> {
               Text(
                 _todayLabel().sentenceCase,
                 style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.inkMuted,
                 ),
               ),
@@ -1711,108 +1863,44 @@ class HomeTabState extends State<HomeTab> {
     );
   }
 
-  /// Cocina cálida: fecha y botones arriba; debajo, el saludo y una escena
-  /// dibujada que cambia con la hora (mañana, mediodía, tarde, noche y
-  /// Navidad).
+  /// Cocina cálida: el día de la semana como título, igual que el nombre de
+  /// las demás pestañas, con la lupa y tu dibujo.
   Widget _warmHeader() {
-    // Misma forma que la cabecera de las demás pestañas: título grande sin
-    // tarjeta, y debajo una línea con cómo va el día.
-    // «Nada pendiente» solo si es verdad: sin tareas ni caducados, sin la
-    // guía de bienvenida a medias y sin comidas por hacer hoy (o ya de noche).
-    final allDone =
-        _loaded &&
-        _pendingTasks.isEmpty &&
-        _expired == 0 &&
-        FirstSteps.state.value == null &&
-        (_evening || _todayItems.every((i) => i.skipped));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final day = DateFormat.EEEE(
+      Localizations.localeOf(context).toString(),
+    ).format(DateTime.now()).sentenceCase;
+    return Row(
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                _todayLabel().sentenceCase,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.inkMuted,
-                ),
-              ),
+        Expanded(
+          child: Semantics(
+            header: true,
+            // El nombre y la fecha entera, para el lector de pantalla.
+            label: '${_greeting()}. ${_todayLabel().sentenceCase}',
+            excludeSemantics: true,
+            child: Text(
+              day,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.display,
             ),
-            _roundButton(
-              icon: Icons.search_rounded,
-              tooltip: context.l.gsTitle,
-              onTap: _openSearch,
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            _roundButton(
-              icon: Icons.person_rounded,
-              label: _initial,
-              tooltip: '${context.l.homeYourHome} · ${context.l.settingsTitle}',
-              filled: true,
-              onTap: _openMeMenu,
-              // El dibujo que eligió al empezar, como en Mi hogar y Casa.
-              child: _myAvatar != null && _myAvatar!.isNotEmpty
-                  ? PersonAvatar(
-                      name: _firstName,
-                      avatarKey: _myAvatar,
-                      size: 46,
-                    )
-                  : null,
-            ),
-          ],
+          ),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        _greeting(),
-                        maxLines: 1,
-                        style: AppTextStyles.display.copyWith(height: 1.1),
-                      ),
-                    ),
-                  ),
-                  if (allDone) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      context.l.homeAllDoneSub,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14,
-                        height: 1.3,
-                        color: AppColors.inkMuted,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            if (!AppColors.sober) ...[
-              const SizedBox(width: AppSpacing.sm),
-              ExcludeSemantics(
-                child: Image.asset(
-                  daySceneAsset(DateTime.now()),
-                  height: 64,
-                  width: 92,
-                  cacheWidth: 276,
-                  fit: BoxFit.contain,
-                  alignment: Alignment.bottomRight,
-                ),
-              ),
-            ],
-          ],
+        IconButton(
+          tooltip: context.l.gsTitle,
+          onPressed: _openSearch,
+          icon: Icon(Icons.search_rounded, size: 26, color: AppColors.ink),
+        ),
+        const SizedBox(width: AppSpacing.xs),
+        _roundButton(
+          icon: Icons.person_rounded,
+          label: _initial,
+          tooltip: '${context.l.homeYourHome} · ${context.l.settingsTitle}',
+          filled: true,
+          onTap: _openMeMenu,
+          // El dibujo que eligió al empezar, como en Mi hogar y Casa.
+          child: _myAvatar != null && _myAvatar!.isNotEmpty
+              ? PersonAvatar(name: _firstName, avatarKey: _myAvatar, size: 44)
+              : null,
         ),
       ],
     );
@@ -1858,8 +1946,8 @@ class HomeTabState extends State<HomeTab> {
                   ? Text(
                       label,
                       style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
                         color: filled
                             ? AppColors.terracottaText
                             : AppColors.ink,
@@ -2022,7 +2110,6 @@ class HomeTabState extends State<HomeTab> {
         'document' => 'assets/images/casa_papeles.png',
         _ => null,
       },
-      tone: WarmTileTone.casa,
       alert: late,
       onTap: _openHouse,
     );
@@ -2051,7 +2138,6 @@ class HomeTabState extends State<HomeTab> {
           : l.awChecklistCount(t.done.length.clamp(0, total), total),
       number: false,
       icon: Icons.luggage_outlined,
-      tone: WarmTileTone.frost,
       onTap: () async {
         final homeId = _houseHomeId;
         if (homeId == null) return;
@@ -2412,8 +2498,8 @@ class HomeTabState extends State<HomeTab> {
                                       ))
                                 .sentenceCase,
                             style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
                               color: style.fg,
                             ),
                           ),
@@ -2533,8 +2619,8 @@ class HomeTabState extends State<HomeTab> {
                 FilledButton(
                   onPressed: () => _acceptSuggestion(r),
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.ink,
-                    foregroundColor: AppColors.cream,
+                    backgroundColor: AppColors.action,
+                    foregroundColor: AppColors.onAction,
                     visualDensity: VisualDensity.compact,
                   ),
                   child: Text(context.l.homePutFor(_suggestionMeal)),
@@ -2555,7 +2641,7 @@ class HomeTabState extends State<HomeTab> {
       padding: const EdgeInsets.fromLTRB(20, 16, 16, 20),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.cardEdge),
       ),
       child: Column(
@@ -2575,7 +2661,7 @@ class HomeTabState extends State<HomeTab> {
                     Text(
                       context.l.homeNothingPlanned,
                       style: TextStyle(
-                        fontSize: 13.5,
+                        fontSize: 13,
                         height: 1.3,
                         color: AppColors.inkMuted,
                       ),
@@ -2608,8 +2694,8 @@ class HomeTabState extends State<HomeTab> {
                 child: FilledButton(
                   onPressed: _openMealPlan,
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.ink,
-                    foregroundColor: AppColors.cream,
+                    backgroundColor: AppColors.action,
+                    foregroundColor: AppColors.onAction,
                     minimumSize: const Size(0, 46),
                   ),
                   child: Text(context.l.homePlan, maxLines: 1),
@@ -2668,8 +2754,8 @@ class HomeTabState extends State<HomeTab> {
                   icon: const Icon(Icons.calendar_today_rounded, size: 18),
                   label: Text(context.l.homeNextWeekGo),
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.ink,
-                    foregroundColor: AppColors.cream,
+                    backgroundColor: AppColors.action,
+                    foregroundColor: AppColors.onAction,
                   ),
                 ),
               ],
@@ -2722,8 +2808,8 @@ class HomeTabState extends State<HomeTab> {
                 icon: const Icon(Icons.calendar_month_rounded, size: 18),
                 label: Text(context.l.homePlan),
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.ink,
-                  foregroundColor: AppColors.cream,
+                  backgroundColor: AppColors.action,
+                  foregroundColor: AppColors.onAction,
                 ),
               ),
               OutlinedButton.icon(
@@ -3156,10 +3242,7 @@ class HomeTabState extends State<HomeTab> {
         _openPeques,
       ),
     };
-    // En el estilo cálido la comida de arriba ya es el bloque terracota: la
-    // franja va en terracota suave para no tener dos bloques que griten.
-    final soft = AppColors.warmLight;
-    final onBrand = soft ? AppColors.ink : AppColors.onTerracotta;
+    final onBrand = AppColors.onTerracotta;
     final isTask = line.kind == DayLineKind.task;
     final isSandwich = line.kind == DayLineKind.sandwich;
     final doIt = isTask ? () => _completeTaskFromDashboard(line.task!) : open;
@@ -3170,26 +3253,21 @@ class HomeTabState extends State<HomeTab> {
         : context.l.homeNextOpen;
     // Una franja, no una tarjeta grande: lo grande de Hoy es Tu día.
     return DecoratedBox(
-      decoration: soft
-          ? BoxDecoration(
-              color: AppColors.terracottaBg,
-              borderRadius: BorderRadius.circular(AppRadius.lg),
-            )
-          : BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [AppColors.terracotta, AppColors.terracottaPressed],
-              ),
-              borderRadius: BorderRadius.circular(AppRadius.lg),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.terracotta.withValues(alpha: 0.24),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColors.terracotta, AppColors.terracottaPressed],
+        ),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.terracotta.withValues(alpha: 0.24),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
       child: Material(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -3204,16 +3282,10 @@ class HomeTabState extends State<HomeTab> {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: soft
-                        ? AppColors.card
-                        : onBrand.withValues(alpha: 0.18),
+                    color: onBrand.withValues(alpha: 0.18),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
-                    icon,
-                    size: 22,
-                    color: soft ? AppColors.terracottaText : onBrand,
-                  ),
+                  child: Icon(icon, size: 22, color: onBrand),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -3225,9 +3297,9 @@ class HomeTabState extends State<HomeTab> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 17,
                           height: 1.2,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           color: onBrand,
                         ),
                       ),
@@ -3257,10 +3329,8 @@ class HomeTabState extends State<HomeTab> {
                   tooltip: doLabel,
                   onPressed: doIt,
                   style: IconButton.styleFrom(
-                    backgroundColor: soft ? AppColors.terracotta : onBrand,
-                    foregroundColor: soft
-                        ? AppColors.onTerracotta
-                        : AppColors.terracotta,
+                    backgroundColor: onBrand,
+                    foregroundColor: AppColors.terracotta,
                   ),
                   icon: Icon(
                     isTask || isSandwich
@@ -3380,6 +3450,9 @@ class HomeTabState extends State<HomeTab> {
       ? context.l.kidActivityLineNoTime(line.names[0], line.names[1])
       : context.l.kidActivityLine(line.names[0], line.names[1], line.names[2]);
 
+  Widget _warmLine(DayLine line) =>
+      line.kind == DayLineKind.task ? _warmTaskRow(line.task!) : _dayLine(line);
+
   /// Línea de "Tu día" que lleva a donde se resuelve.
   Widget _dayAction({
     required IconData icon,
@@ -3387,6 +3460,18 @@ class HomeTabState extends State<HomeTab> {
     required String text,
     VoidCallback? onTap,
   }) {
+    if (AppColors.warm) {
+      return PanelRow(
+        title: text,
+        onTap: onTap,
+        leading: Icon(icon, size: 24, color: color),
+        trailing: Icon(
+          Icons.chevron_right_rounded,
+          size: 22,
+          color: AppColors.inkMuted,
+        ),
+      );
+    }
     return Semantics(
       button: onTap != null,
       child: InkWell(
@@ -3401,7 +3486,7 @@ class HomeTabState extends State<HomeTab> {
                 height: 30,
                 decoration: BoxDecoration(
                   color: color.withValues(alpha: 0.13),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
                 child: Icon(icon, size: 18, color: color),
               ),
@@ -3447,7 +3532,6 @@ class HomeTabState extends State<HomeTab> {
               label: context.l.quickAction(q.id),
               value: '',
               number: false,
-              tone: WarmTileTone.plain,
               icon: q.icon,
               image: switch (q) {
                 QuickAction.scanTicket => 'assets/images/ilust_ticket.png',
@@ -3571,8 +3655,8 @@ class HomeTabState extends State<HomeTab> {
           child: Text(
             text.sentenceCase,
             style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
               color: AppColors.inkMuted,
             ),
           ),
@@ -3639,7 +3723,7 @@ class HomeTabState extends State<HomeTab> {
           Text(
             context.l.homePoints(t.points),
             style: AppTextStyles.label.copyWith(
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: FontWeight.w700,
               color: AppColors.inkMuted,
             ),
@@ -3844,7 +3928,7 @@ class HomeTabState extends State<HomeTab> {
                       height: 34,
                       decoration: BoxDecoration(
                         color: iconBg,
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                       ),
                       child: Icon(icon, size: 18, color: color),
                     ),
@@ -3958,7 +4042,7 @@ class HomeTabState extends State<HomeTab> {
             if (hasTarget) ...[
               const SizedBox(height: AppSpacing.sm),
               ClipRRect(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(AppRadius.sm),
                 child: LinearProgressIndicator(
                   value: (value / target).clamp(0.0, 1.0),
                   minHeight: 6,
@@ -4062,7 +4146,7 @@ class _CustomizeDashboardScreenState extends State<_CustomizeDashboardScreen> {
               context.l.save,
               style: TextStyle(
                 color: AppColors.terracottaText,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -4090,7 +4174,7 @@ class _CustomizeDashboardScreenState extends State<_CustomizeDashboardScreen> {
                 Container(
                   key: ValueKey(card.id),
                   margin: const EdgeInsets.only(bottom: 10),
-                  decoration: AppTheme.cardDecoration(radius: 14),
+                  decoration: AppTheme.cardDecoration(radius: AppRadius.md),
                   child: SwitchListTile(
                     value: !_hidden.contains(card),
                     // Deja sitio al asa de arrastre, que se pinta encima a la derecha.
@@ -4147,8 +4231,8 @@ class _CustomizeDashboardScreenState extends State<_CustomizeDashboardScreen> {
   Widget _sectionLabel(String text) => Text(
     text.sentenceCase,
     style: TextStyle(
-      fontSize: 12,
-      fontWeight: FontWeight.w800,
+      fontSize: 13,
+      fontWeight: FontWeight.w700,
       color: AppColors.ink.withValues(alpha: 0.6),
     ),
   );

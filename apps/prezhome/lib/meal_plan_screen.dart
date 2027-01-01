@@ -134,12 +134,12 @@ class MealPlanScreenState extends State<MealPlanScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Text(
           context.l.planKcalOf(kcal, target),
           style: AppTextStyles.numeric(
-            TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: fg),
+            TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fg),
           ),
         ),
       ),
@@ -479,7 +479,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       context: context,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: Column(
@@ -1385,7 +1385,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       context: context,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: Column(
@@ -1523,7 +1523,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       context: context,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) {
@@ -1630,7 +1630,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       context: context,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) => SafeArea(
@@ -1743,7 +1743,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       useSafeArea: true,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) {
@@ -1784,8 +1784,8 @@ class MealPlanScreenState extends State<MealPlanScreen> {
             child: Text(
               text,
               style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                fontSize: 17,
                 color: AppColors.ink,
               ),
             ),
@@ -2059,7 +2059,9 @@ class MealPlanScreenState extends State<MealPlanScreen> {
           context: context,
           backgroundColor: AppColors.cream,
           shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(AppRadius.lg),
+            ),
           ),
           builder: (ctx) => SafeArea(
             child: Column(
@@ -2185,7 +2187,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => _RecipePickerSheet(
         title: title,
@@ -2220,7 +2222,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) => SafeArea(
@@ -2236,8 +2238,8 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                   child: Text(
                     context.l.planYourReady,
                     style: TextStyle(
-                      fontWeight: FontWeight.w900,
-                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 22,
                       color: AppColors.ink,
                     ),
                   ),
@@ -2443,7 +2445,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                         data.entries.isEmpty
                             ? context.l.planMake
                             : context.l.planRemake,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                     );
                   },
@@ -2488,7 +2490,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                 label,
                 style: TextStyle(
                   fontSize: 13,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.cream,
                 ),
               ),
@@ -2536,7 +2538,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
             const SizedBox(height: 16),
             Text(
               context.l.planNeedRecipes,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
             ),
             const SizedBox(height: 4),
             Text(
@@ -2691,7 +2693,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                         _ => context.l.planWeek,
                       },
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.inkMuted,
                       ),
@@ -2702,8 +2704,8 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.ink,
                       ),
                     ),
@@ -2711,7 +2713,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                       Text(
                         context.l.planBackToToday,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: AppColors.inkMuted,
                         ),
@@ -2861,13 +2863,13 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.wood,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                         ),
                         child: Text(
                           context.l.today,
                           style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -2931,7 +2933,6 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.ink,
                   minimumSize: const Size.fromHeight(48),
-                  shape: const StadiumBorder(),
                   side: BorderSide(color: AppColors.cardEdge),
                 ),
               ),
@@ -2970,7 +2971,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                                 .join(', '),
                           ),
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: 15,
                             color: AppColors.inkMuted,
                           ),
                         ),
@@ -2978,7 +2979,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                       Text(
                         context.l.planPastEmptyAdd,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 15,
                           fontWeight: FontWeight.w700,
                           color: AppColors.ink,
                         ),
@@ -3074,8 +3075,8 @@ class MealPlanScreenState extends State<MealPlanScreen> {
           style: AppColors.warm
               ? AppTextStyles.headline
               : TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w900,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.ink,
                 ),
         ),
@@ -3131,8 +3132,8 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                     Text(
                       _dayLabel(date),
                       style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.ink,
                       ),
                     ),
@@ -3149,13 +3150,13 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.wood,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                         ),
                         child: Text(
                           context.l.today,
                           style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -3208,7 +3209,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 14,
+                              fontSize: 15,
                               fontWeight: title == null
                                   ? FontWeight.w500
                                   : FontWeight.w700,
@@ -3317,7 +3318,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       onTap: open,
       child: Container(
         padding: const EdgeInsets.all(16),
-        decoration: AppTheme.cardDecoration(radius: 20),
+        decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
         child: Row(
           children: [
             Container(
@@ -3337,8 +3338,8 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                   Text(
                     context.l.planCookMode,
                     style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 17,
                       color: AppColors.ink,
                     ),
                   ),
@@ -3368,13 +3369,13 @@ class MealPlanScreenState extends State<MealPlanScreen> {
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(
       color: AppColors.terracotta.withValues(alpha: 0.14),
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppRadius.md),
     ),
     child: Text(
       context.l.planBusyDay,
       style: TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.w800,
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
         color: AppColors.terracottaText,
       ),
     ),
@@ -3409,7 +3410,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
     }.length;
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: AppTheme.cardDecoration(radius: 20),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -3424,8 +3425,8 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                     Text(
                       context.l.planBatch,
                       style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 17,
                       ),
                     ),
                     if (recipes > 0)
@@ -3470,14 +3471,14 @@ class MealPlanScreenState extends State<MealPlanScreen> {
                         foregroundColor: AppColors.woodDark,
                         side: BorderSide(color: AppColors.wood, width: 1.3),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                         ),
                       ),
                       icon: const Icon(Icons.ac_unit, size: 16),
                       label: Text(
                         context.l.planCookedToFreezer,
                         style: const TextStyle(
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -3585,13 +3586,13 @@ class MealPlanScreenState extends State<MealPlanScreen> {
     final subtitle = context.l.planEnergyHint;
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: AppTheme.cardDecoration(radius: 20),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             context.l.planHowMuchCook,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
           ),
           const SizedBox(height: 4),
           Text(
@@ -3649,7 +3650,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
             child: Text(
               meta,
               style: AppTextStyles.numeric(
-                TextStyle(fontSize: 14, color: AppColors.inkMuted),
+                TextStyle(fontSize: 15, color: AppColors.inkMuted),
               ),
             ),
           ),
@@ -3752,7 +3753,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
+              style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
             ),
           ),
         ],
@@ -3828,7 +3829,7 @@ Future<Recipe?> pickRecipe(
     isScrollControlled: true,
     useSafeArea: true,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
     ),
     builder: (ctx) => _RecipePickerSheet(
       title: title,
@@ -3944,8 +3945,8 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                       child: Text(
                         widget.title,
                         style: TextStyle(
-                          fontWeight: FontWeight.w900,
-                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 22,
                           color: AppColors.ink,
                         ),
                       ),
@@ -3990,14 +3991,14 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                     fillColor: AppColors.card,
                     contentPadding: const EdgeInsets.symmetric(vertical: 2),
                     enabledBorder: SoftInputBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       borderSide: BorderSide(
                         color: AppColors.cardEdge,
                         width: 1,
                       ),
                     ),
                     focusedBorder: SoftInputBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       borderSide: BorderSide(
                         color: AppColors.terracotta,
                         width: 1.6,
@@ -4113,9 +4114,9 @@ class _PickerRecipeTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Material(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(8),
@@ -4132,7 +4133,7 @@ class _PickerRecipeTile extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           fontSize: 15,
                           color: AppColors.ink,
                         ),

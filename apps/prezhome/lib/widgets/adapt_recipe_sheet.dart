@@ -26,7 +26,7 @@ Future<AdaptRequest?> showAdaptRequestSheet(
     useSafeArea: true,
     backgroundColor: AppColors.cream,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
     ),
     builder: (ctx) => _AdaptRequestBody(missing: missing),
   );
@@ -161,7 +161,7 @@ class _AdaptRequestBodyState extends State<_AdaptRequestBody> {
             Text(
               l.adCost,
               textAlign: TextAlign.center,
-              style: AppTextStyles.bodyMuted.copyWith(fontSize: 12.5),
+              style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
             ),
           ],
         ),
@@ -182,7 +182,7 @@ Future<AdaptChoice?> showAdaptResultSheet(
     useSafeArea: true,
     backgroundColor: AppColors.cream,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
     ),
     builder: (ctx) {
       final l = ctx.l;
@@ -324,7 +324,7 @@ class _ChangeRow extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     change.why,
-                    style: AppTextStyles.bodyMuted.copyWith(fontSize: 12.5),
+                    style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
                   ),
                 ],
               ],

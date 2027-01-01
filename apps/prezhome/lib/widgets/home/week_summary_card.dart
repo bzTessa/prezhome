@@ -33,7 +33,7 @@ class WeekSummaryCard extends StatelessWidget {
         : l.wsThrown(s.thrown);
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 14, 8, 18),
-      decoration: AppTheme.surfaceDecoration(radius: 22),
+      decoration: AppTheme.surfaceDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -108,7 +108,7 @@ class _Stat extends StatelessWidget {
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
       color: AppColors.iconTile,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppRadius.md),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,7 +116,7 @@ class _Stat extends StatelessWidget {
         Text(
           value,
           style: AppTextStyles.numeric(
-            AppFonts.serif(fontSize: 26, height: 1, color: AppColors.ink),
+            AppFonts.serif(fontSize: 28, height: 1, color: AppColors.ink),
           ),
         ),
         const SizedBox(height: 4),

@@ -12,8 +12,8 @@ enum AppThemeMode {
   final String label;
 }
 
-/// Estilo visual de la app. "Cocina cálida" (fondo crema tostado, títulos
-/// DM Serif y barra oscura) es el nuevo; "Clásico" es el de antes.
+/// Estilo visual de la app. "Cocina cálida" (crema, paneles blancos y
+/// terracota para actuar) es el de ahora; "Clásico" es el de antes.
 enum AppLook { calida, clasica }
 
 /// Guarda la apariencia en el dispositivo y avisa al cambiarla.
@@ -24,10 +24,12 @@ class ThemePreference {
   static final look = ValueNotifier<AppLook>(AppLook.calida);
   static const _lookKey = 'app_look';
 
-  /// Dibujos en las pantallas del día a día (Hoy, Compra, barra de abajo).
-  /// Sin ellos, el estilo cálido es más sobrio. Por defecto, sin dibujos.
-  static final drawings = ValueNotifier<bool>(false);
-  static const _drawingsKey = 'daily_drawings';
+  /// Dibujos y gato en las pantallas del día a día. Sin ellos, el estilo
+  /// cálido es más sobrio. Por defecto, con dibujos: es como se diseñó en
+  /// enero de 2027. Las claves llevan "2" porque la de antes guardaba un
+  /// «sin dibujos» que nadie había elegido.
+  static final drawings = ValueNotifier<bool>(true);
+  static const _drawingsKey = 'daily_drawings_2';
 
   /// Idioma elegido en Ajustes ('es', 'en'...); null = el del móvil.
   static final language = ValueNotifier<String?>(null);
@@ -37,7 +39,7 @@ class ThemePreference {
   /// entrar en otro móvil salga igual. Lo pone main.dart; null en los tests.
   static Future<void> Function(Map<String, dynamic> data)? saveToAccount;
 
-  static const _accountDrawings = 'daily_drawings';
+  static const _accountDrawings = 'daily_drawings_2';
   static const _accountLook = 'app_look';
 
   /// Al entrar: manda lo guardado en la cuenta. Si la cuenta aún no tiene
@@ -88,7 +90,7 @@ class ThemePreference {
       );
     } catch (_) {}
     try {
-      drawings.value = await _store.read(_drawingsKey) == 'on';
+      drawings.value = await _store.read(_drawingsKey) != 'off';
     } catch (_) {}
     try {
       final v = await _store.read(_languageKey);

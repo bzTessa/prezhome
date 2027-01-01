@@ -89,7 +89,6 @@ WarmTileData dailyTile(
     value: dailyStatus(context, d, DateTime.now()),
     number: false,
     image: _image,
-    tone: d.due ? WarmTileTone.terracotta : WarmTileTone.sage,
     onTap: onOpen,
     trailing: DailyDoneButton(
       done: d.madeToday,
@@ -122,7 +121,7 @@ class DailyTodayCard extends StatelessWidget {
     return Material(
       color: AppColors.card,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         side: BorderSide(color: AppColors.cardEdge),
       ),
       clipBehavior: Clip.antiAlias,
@@ -133,7 +132,7 @@ class DailyTodayCard extends StatelessWidget {
           children: [
             InkWell(
               onTap: onOpen,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               child: Row(
                 children: [
                   SizedBox.square(
@@ -215,12 +214,12 @@ class DailyTodayCard extends StatelessWidget {
                       Text(
                         d.item.name,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 15,
                           fontWeight: FontWeight.w700,
                           color: AppColors.ink,
                         ),
                       ),
-                      Text(status, style: TextStyle(fontSize: 12, color: fg)),
+                      Text(status, style: TextStyle(fontSize: 13, color: fg)),
                     ],
                   ),
                 ],

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -15,10 +15,27 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   for (final w in const [FontWeight.w500, FontWeight.w600, FontWeight.w700]) {
     GoogleFonts.fraunces(fontWeight: w);
   }
-  for (final w in FontWeight.values.sublist(3, 8)) {
-    GoogleFonts.dmSans(fontWeight: w);
+  // Las familias de pubspec.yaml no se cargan solas en los tests.
+  for (final (family, files) in const [
+    (
+      'Figtree',
+      ['Figtree-Regular', 'Figtree-Medium', 'Figtree-SemiBold', 'Figtree-Bold'],
+    ),
+    (
+      'Bricolage',
+      [
+        'BricolageGrotesque-Medium',
+        'BricolageGrotesque-Bold',
+        'BricolageGrotesque-ExtraBold',
+      ],
+    ),
+  ]) {
+    final loader = FontLoader(family);
+    for (final f in files) {
+      loader.addFont(rootBundle.load('google_fonts/$f.ttf'));
+    }
+    await loader.load();
   }
-  GoogleFonts.dmSerifDisplay();
   await GoogleFonts.pendingFonts().then((_) {}, onError: (_) {});
   await testMain();
 }

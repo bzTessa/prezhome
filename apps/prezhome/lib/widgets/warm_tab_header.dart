@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../global_search_screen.dart';
 import '../l10n/l10n.dart';
-import '../theme/app_section.dart';
 import '../theme/app_theme.dart';
 
-/// Cabecera de pestaña del estilo «Cocina cálida»: título grande en serif sobre
-/// crema cálida y la lupa del buscador global cuando procede, igual que en Hoy.
+/// Cabecera de pestaña del estilo «Cocina cálida»: título grande sobre crema y la lupa del buscador global cuando procede, igual que en Hoy.
 /// En el estilo clásico solo se pinta [bottom].
 class WarmTabHeader extends StatelessWidget {
   const WarmTabHeader({
@@ -50,7 +48,6 @@ class WarmTabHeader extends StatelessWidget {
         child: Padding(padding: _bottomPadding, child: bottom),
       );
     }
-    final sec = SectionScope.colorsOf(context);
     return ColoredBox(
       color: AppColors.cream,
       child: SafeArea(
@@ -67,19 +64,6 @@ class WarmTabHeader extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  if (sec != null) ...[
-                    // Punto con el color de la sección: dice dónde estás
-                    // sin teñir la pantalla.
-                    Container(
-                      width: 9,
-                      height: 9,
-                      decoration: BoxDecoration(
-                        color: sec.color,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                  ],
                   Expanded(
                     child: Semantics(
                       header: true,
@@ -99,29 +83,17 @@ class WarmTabHeader extends StatelessWidget {
                     if (showSearch) const SizedBox(width: AppSpacing.xs),
                   ],
                   if (showSearch)
-                    Tooltip(
-                      message: context.l.gsTitle,
-                      child: Material(
-                        color: AppColors.card,
-                        shape: CircleBorder(
-                          side: BorderSide(color: AppColors.cardEdge),
+                    IconButton(
+                      tooltip: context.l.gsTitle,
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const GlobalSearchScreen(),
                         ),
-                        child: InkWell(
-                          customBorder: const CircleBorder(),
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => const GlobalSearchScreen(),
-                            ),
-                          ),
-                          child: SizedBox(
-                            width: 44,
-                            height: 44,
-                            child: Icon(
-                              Icons.search_rounded,
-                              color: AppColors.ink,
-                            ),
-                          ),
-                        ),
+                      ),
+                      icon: Icon(
+                        Icons.search_rounded,
+                        size: 26,
+                        color: AppColors.ink,
                       ),
                     )
                   else

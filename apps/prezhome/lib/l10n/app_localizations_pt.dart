@@ -7944,7 +7944,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get stDrawingsSub =>
-      'Hoje, Compras e a barra de baixo com desenhos. Sem eles, mais sóbria.';
+      'O gato e os desenhos (Hoje, Refeições, Compras, Casa). Sem eles, mais sóbria.';
 
   @override
   String homeDayRing(int done, int total) {

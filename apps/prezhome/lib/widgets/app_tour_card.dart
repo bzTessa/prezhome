@@ -72,7 +72,7 @@ class AppTourLayer extends StatelessWidget {
                   elevation: 4,
                   shadowColor: AppColors.softShadow,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                     side: BorderSide(color: AppColors.cardEdge),
                   ),
                   clipBehavior: Clip.antiAlias,
@@ -134,7 +134,6 @@ class AppTourLayer extends StatelessWidget {
                             FilledButton(
                               onPressed: onNext,
                               style: FilledButton.styleFrom(
-                                shape: const StadiumBorder(),
                                 minimumSize: const Size(0, 42),
                               ),
                               child: Text(last ? l.tourDone : l.tourNext),

@@ -27,22 +27,18 @@ class SegmentedPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) return _track(context);
     if (underline) return _underlineTabs(context);
-    // En el estilo cálido la opción elegida va en tinta, como la barra de abajo.
-    final warm = AppColors.warmLight;
     // Dentro de una pestaña, la opción elegida va en el color de su sección.
     final sec = SectionScope.colorsOf(context);
-    final selectedFill = sec?.color ?? (warm ? AppColors.ink : AppColors.card);
-    final selectedText =
-        sec?.onColor ?? (warm ? AppColors.cream : AppColors.ink);
-    final flat = warm || sec != null;
+    final selectedFill = sec?.color ?? AppColors.card;
+    final selectedText = sec?.onColor ?? AppColors.ink;
+    final flat = sec != null;
     return Container(
       height: 44,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: sec != null && AppColors.warm
-            ? AppColors.card
-            : AppColors.iconTile,
+        color: AppColors.iconTile,
         borderRadius: BorderRadius.circular(999),
         border: Border.all(color: AppColors.cardEdge, width: 1),
       ),
@@ -102,14 +98,126 @@ class SegmentedPill extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: 15,
                                 fontWeight: i == selected
-                                    ? FontWeight.w800
+                                    ? FontWeight.w700
                                     : FontWeight.w600,
                                 color: i == selected
                                     ? selectedText
                                     : AppColors.inkMuted,
                               ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  /// Estilo cálido: carril beige con la opción elegida en blanco, que se
+  /// desliza. Cada hueco mide según su texto, para que quepan nombres largos.
+  Widget _track(BuildContext context) {
+    TextStyle style(bool on) => AppFonts.sans(
+      fontSize: 15,
+      height: 1.2,
+      fontWeight: on ? FontWeight.w700 : FontWeight.w400,
+      color: on ? AppColors.ink : AppColors.inkMuted,
+    );
+    final scaler = MediaQuery.textScalerOf(context);
+    return Container(
+      constraints: const BoxConstraints(minHeight: 50),
+      height: 50 + (scaler.scale(15) - 15).clamp(0, 30),
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: AppColors.track,
+        borderRadius: AppRadius.mdRadius,
+      ),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final text = [
+            for (final l in labels)
+              (TextPainter(
+                text: TextSpan(text: l, style: style(true)),
+                textDirection: Directionality.of(context),
+                textScaler: scaler,
+                maxLines: 1,
+              )..layout()).width,
+          ];
+          final total = text.fold(0.0, (a, b) => a + b);
+          final spare = (c.maxWidth - total) / labels.length;
+          final widths = [
+            for (final w in text)
+              spare > 0 ? w + spare : c.maxWidth * w / total,
+          ];
+          double left(double x) {
+            final i = x.floor().clamp(0, labels.length - 1);
+            final start = widths.take(i).fold(0.0, (a, b) => a + b);
+            return start + widths[i] * (x - i);
+          }
+
+          double width(double x) {
+            final i = x.floor().clamp(0, labels.length - 1);
+            final j = (i + 1).clamp(0, labels.length - 1);
+            return widths[i] + (widths[j] - widths[i]) * (x - i).clamp(0, 1);
+          }
+
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: SpringValue(
+                  value: selected.toDouble(),
+                  spring: AppMotion.fluidDefault,
+                  builder: (context, x, child) => Align(
+                    alignment: Alignment.centerLeft,
+                    child: Transform.translate(
+                      offset: Offset(left(x), 0),
+                      child: SizedBox(
+                        width: width(x),
+                        height: double.infinity,
+                        child: child,
+                      ),
+                    ),
+                  ),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: AppColors.dark
+                          ? const Color(0xFF4A4138)
+                          : AppColors.card,
+                      borderRadius: BorderRadius.circular(AppRadius.sm + 1),
+                    ),
+                  ),
+                ),
+              ),
+              Row(
+                children: [
+                  for (var i = 0; i < labels.length; i++)
+                    SizedBox(
+                      width: widths[i],
+                      height: double.infinity,
+                      child: Semantics(
+                        button: true,
+                        selected: i == selected,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          // Responde al tocar, sin esperar a levantar el dedo.
+                          onTapDown: (_) {
+                            if (i == selected) return;
+                            HapticFeedback.selectionClick();
+                            onChanged(i);
+                          },
+                          child: Center(
+                            child: Text(
+                              labels[i],
+                              maxLines: 1,
+                              softWrap: false,
+                              overflow: TextOverflow.ellipsis,
+                              style: style(i == selected),
                             ),
                           ),
                         ),
@@ -160,7 +268,7 @@ class SegmentedPill extends StatelessWidget {
                     labels[i],
                     maxLines: 1,
                     style: TextStyle(
-                      fontSize: 15.5,
+                      fontSize: 15,
                       fontWeight: FontWeight.w700,
                       color: i == selected ? AppColors.ink : AppColors.inkMuted,
                     ),

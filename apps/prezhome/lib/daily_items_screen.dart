@@ -394,7 +394,7 @@ class _DailyItemEditorState extends State<DailyItemEditor> {
     child: Text(
       t,
       style: TextStyle(
-        fontSize: 14,
+        fontSize: 15,
         fontWeight: FontWeight.w700,
         color: AppColors.ink,
       ),
@@ -473,7 +473,7 @@ class _DailyItemEditorState extends State<DailyItemEditor> {
             Material(
               color: AppColors.card,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 side: BorderSide(color: AppColors.cardEdge),
               ),
               clipBehavior: Clip.antiAlias,
@@ -501,7 +501,7 @@ class _DailyItemEditorState extends State<DailyItemEditor> {
                     l.dlyEveryDays(_every),
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 17,
                       fontWeight: FontWeight.w700,
                       color: AppColors.ink,
                     ),

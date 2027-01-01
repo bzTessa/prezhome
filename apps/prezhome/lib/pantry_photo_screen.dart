@@ -353,7 +353,7 @@ class _PantryPhotoScreenState extends State<PantryPhotoScreen> {
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: AppColors.peachBg,
-                    borderRadius: BorderRadius.circular(32),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                   ),
                   child: _drawing(120),
                 ),
@@ -374,8 +374,8 @@ class _PantryPhotoScreenState extends State<PantryPhotoScreen> {
               FilledButton.icon(
                 onPressed: () => _pickAndAnalyze(ImageSource.camera),
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.ink,
-                  foregroundColor: AppColors.cream,
+                  backgroundColor: AppColors.action,
+                  foregroundColor: AppColors.onAction,
                   minimumSize: const Size.fromHeight(50),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppRadius.md),
@@ -421,7 +421,7 @@ class _PantryPhotoScreenState extends State<PantryPhotoScreen> {
                   children: [
                     if (_photo != null) ...[
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                         child: Image.memory(
                           _photo!,
                           height: 160,
@@ -433,7 +433,7 @@ class _PantryPhotoScreenState extends State<PantryPhotoScreen> {
                     ],
                     Text(
                       context.l.ppReview,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -517,8 +517,8 @@ class _PantryPhotoScreenState extends State<PantryPhotoScreen> {
               child: FilledButton(
                 onPressed: _saving || count == 0 ? null : _save,
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.ink,
-                  foregroundColor: AppColors.cream,
+                  backgroundColor: AppColors.action,
+                  foregroundColor: AppColors.onAction,
                   minimumSize: const Size.fromHeight(50),
                 ),
                 child: _saving
@@ -537,7 +537,7 @@ class _PantryPhotoScreenState extends State<PantryPhotoScreen> {
   }
 
   Widget _rowTile(_Row r) {
-    final muted = TextStyle(color: AppColors.inkMuted, fontSize: 12.5);
+    final muted = TextStyle(color: AppColors.inkMuted, fontSize: 13);
     final exp = r.expires;
     final frozen = r.zone == 'Congelador';
     final date = exp == null ? null : DateFormat.MMMd().format(exp);
@@ -663,7 +663,7 @@ class _Pill extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: TextStyle(fontSize: 12.5, color: AppColors.ink),
+                  style: TextStyle(fontSize: 13, color: AppColors.ink),
                 ),
                 const SizedBox(width: 2),
                 Icon(

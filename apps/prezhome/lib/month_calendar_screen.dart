@@ -278,8 +278,8 @@ class _MonthCalendarScreenState extends State<MonthCalendarScreen> {
               label,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
                 color: AppColors.ink,
               ),
             ),
@@ -368,7 +368,7 @@ class _MonthCalendarScreenState extends State<MonthCalendarScreen> {
                   : (isToday
                         ? AppColors.wood.withValues(alpha: 0.35)
                         : AppColors.card),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               border: isToday
                   ? Border.all(color: AppColors.woodDark, width: 2)
                   : null,
@@ -380,7 +380,7 @@ class _MonthCalendarScreenState extends State<MonthCalendarScreen> {
                   '$dayNum',
                   style: TextStyle(
                     fontWeight: isToday || isSelected
-                        ? FontWeight.bold
+                        ? FontWeight.w700
                         : FontWeight.w600,
                     color: AppColors.ink,
                   ),
@@ -448,7 +448,7 @@ class _MonthCalendarScreenState extends State<MonthCalendarScreen> {
                 const SizedBox(width: 4),
                 Text(
                   label,
-                  style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
+                  style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
                 ),
               ],
             ),
@@ -492,8 +492,8 @@ class _MonthCalendarScreenState extends State<MonthCalendarScreen> {
                 child: Text(
                   label,
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 17,
                     color: AppColors.ink,
                   ),
                 ),
@@ -596,7 +596,7 @@ class _MonthCalendarScreenState extends State<MonthCalendarScreen> {
                             taskRepeatLabel(context, t),
                             style: TextStyle(
                               color: AppColors.inkMuted,
-                              fontSize: 11,
+                              fontSize: 13,
                             ),
                           ),
                         ],
@@ -617,7 +617,7 @@ class _MonthCalendarScreenState extends State<MonthCalendarScreen> {
       child: Text(
         text.sentenceCase,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 13,
           fontWeight: FontWeight.w700,
           color: AppColors.inkMuted,
         ),

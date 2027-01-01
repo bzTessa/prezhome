@@ -207,7 +207,7 @@ Future<int?> askFreezeServings(
     context: context,
     backgroundColor: AppColors.cream,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
     ),
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setSheet) => SafeArea(

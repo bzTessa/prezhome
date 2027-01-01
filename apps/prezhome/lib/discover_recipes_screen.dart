@@ -541,7 +541,7 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-      decoration: AppTheme.cardDecoration(radius: 20),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -551,7 +551,7 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
                   color: AppColors.peachBg,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
                 child: Icon(icon, size: 18, color: AppColors.woodDark),
               ),
@@ -647,11 +647,11 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
             filled: true,
             fillColor: AppColors.paper,
             border: SoftInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               borderSide: BorderSide(color: AppColors.line),
             ),
             enabledBorder: SoftInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               borderSide: BorderSide(color: AppColors.line),
             ),
           ),
@@ -679,7 +679,7 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
       button: true,
       label: s.label,
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         onTap: () => setState(() {
           if (!_supermarkets.remove(s.key)) _supermarkets.add(s.key);
         }),
@@ -689,7 +689,7 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
             color: sel ? AppColors.terracottaBg : AppColors.card,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             border: Border.all(
               color: sel ? AppColors.terracotta : AppColors.cardEdge,
               width: sel ? 1.8 : 1,
@@ -722,7 +722,7 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -908,10 +908,9 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
             FilledButton.icon(
               onPressed: _loading ? null : _generate,
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.ink,
-                foregroundColor: AppColors.cream,
+                backgroundColor: AppColors.action,
+                foregroundColor: AppColors.onAction,
                 minimumSize: const Size.fromHeight(52),
-                shape: const StadiumBorder(),
               ),
               icon: _loading
                   ? SizedBox(
@@ -1043,13 +1042,13 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
         children: [
           Text(
             (r['title'] ?? context.l.recipe).toString(),
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
           ),
           if (r['description'] != null) ...[
             const SizedBox(height: 4),
             Text(
               r['description'].toString(),
-              style: TextStyle(color: AppColors.inkMuted, fontSize: 14),
+              style: TextStyle(color: AppColors.inkMuted, fontSize: 15),
             ),
           ],
           const SizedBox(height: 10),
@@ -1059,7 +1058,7 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
                 Text(
                   '$kcal kcal',
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.woodDark,
                   ),
                 ),
@@ -1133,17 +1132,16 @@ class _DiscoverRecipesScreenState extends State<DiscoverRecipesScreen> {
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(44),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                       ),
                     ),
                   )
                 : FilledButton(
                     onPressed: saving ? null : () => _saveIdea(index),
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.ink,
-                      foregroundColor: AppColors.cream,
+                      backgroundColor: AppColors.action,
+                      foregroundColor: AppColors.onAction,
                       minimumSize: const Size.fromHeight(44),
-                      shape: const StadiumBorder(),
                     ),
                     child: saving
                         ? SizedBox(

@@ -1,15 +1,13 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
 import '../../models/recipe.dart';
 import '../../theme/app_motion.dart';
-import '../../theme/app_section.dart';
 import '../../theme/app_theme.dart';
 import '../animations/animated_counter.dart';
 import '../cat_glow.dart';
 import '../dish_illustration.dart';
+import '../panel.dart';
 import '../recipe_image.dart';
 
 /// Escena de la cabecera de Hoy según el momento del día. Del 18 de
@@ -31,8 +29,8 @@ String daySceneAsset(DateTime now) {
   return 'assets/images/hoy_$name.png';
 }
 
-/// Hoy en el estilo "Cocina cálida": la comida que toca en tarjeta clara de
-/// papel (foto limpia + acento verde de Comida en el botón principal).
+/// Hoy en el estilo "Cocina cálida": la comida que toca, con la foto a lo
+/// grande y el nombre y el botón encima.
 class WarmMealHero extends StatelessWidget {
   const WarmMealHero({
     super.key,
@@ -57,146 +55,127 @@ class WarmMealHero extends StatelessWidget {
   /// "Hoy no me apetece": cambia la comida por algo ya hecho.
   final VoidCallback? onNotCooking;
 
-  static const _photoH = 158.0;
+  static const _minH = 330.0;
 
   @override
   Widget build(BuildContext context) {
-    final comida = SectionColors.of(AppSection.comida);
     final r = recipe;
+    const white = Color(0xFFFFFFFF);
     return Material(
-      color: AppColors.card,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-        side: BorderSide(color: AppColors.cardEdge),
-      ),
+      color: const Color(0xFF241812),
+      borderRadius: AppRadius.lgRadius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onOpen,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Stack(
           children: [
-            SizedBox(
-              height: _photoH,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  ExcludeSemantics(
-                    child: r != null
-                        ? RecipeImage(
-                            recipe: r,
-                            height: _photoH,
-                            radius: 0,
-                            cacheWidth: RecipeImage.fullCacheWidth,
-                          )
-                        : DishIllustration(title: title, mealTypes: [mealType]),
-                  ),
-                  Positioned(
-                    left: 14,
-                    top: 14,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 11,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF241C15).withValues(alpha: 0.76),
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                      child: Text(
-                        tag,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFFFFF8EE),
+            Positioned.fill(
+              child: ExcludeSemantics(
+                child: r != null
+                    ? LayoutBuilder(
+                        builder: (_, c) => RecipeImage(
+                          recipe: r,
+                          height: c.maxHeight,
+                          radius: 0,
+                          cacheWidth: RecipeImage.fullCacheWidth,
                         ),
-                      ),
-                    ),
-                  ),
-                ],
+                      )
+                    : DishIllustration(title: title, mealTypes: [mealType]),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppFonts.serif(
-                      fontSize: title.length > 30 ? 21 : 24,
-                      height: 1.12,
-                      color: AppColors.ink,
-                    ),
+            // Oscurece solo por abajo, donde va la letra.
+            const Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0x00160D08),
+                      Color(0x99160D08),
+                      Color(0xEB160D08),
+                    ],
+                    stops: [0.34, 0.66, 1],
                   ),
-                  if (subtitle.isNotEmpty) ...[
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.restaurant_rounded,
-                          size: 14,
-                          color: comida.text,
-                        ),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(
-                            subtitle,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 13.5,
-                              color: AppColors.inkMuted,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                  const SizedBox(height: 14),
-                  Row(
+                ),
+              ),
+            ),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: _minH),
+              child: Align(
+                alignment: Alignment.bottomLeft,
+                heightFactor: 1,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 120, 18, 18),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: FilledButton(
-                          onPressed: onOpen,
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size(0, 44),
-                            // Con el relleno de serie, «Cocinar ahora» se
-                            // cortaba en móviles de 400 px.
-                            padding: const EdgeInsets.symmetric(horizontal: 10),
-                          ),
-                          child: Text(
-                            actionLabel,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                      Text(
+                        [tag, if (subtitle.isNotEmpty) subtitle].join(' · '),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          height: 1.3,
+                          color: white,
                         ),
                       ),
-                      if (onNotCooking != null) ...[
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: onNotCooking,
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.ink,
-                              side: BorderSide(color: AppColors.cardEdge),
-                              minimumSize: const Size(0, 44),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
+                      const SizedBox(height: 2),
+                      Text(
+                        title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppFonts.serif(
+                          fontSize: 28,
+                          height: 1.12,
+                          letterSpacing: -0.4,
+                          color: white,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: FilledButton(
+                              onPressed: onOpen,
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size(0, 48),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                ),
+                              ),
+                              child: Text(
+                                actionLabel,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            child: Text(
-                              context.l.ncAction,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
                           ),
-                        ),
-                      ],
+                          if (onNotCooking != null) ...[
+                            const SizedBox(width: 10),
+                            IconButton(
+                              tooltip: context.l.ncAction,
+                              onPressed: onNotCooking,
+                              style: IconButton.styleFrom(
+                                backgroundColor: white.withValues(alpha: 0.2),
+                                foregroundColor: white,
+                                fixedSize: const Size.square(48),
+                                shape: const RoundedRectangleBorder(
+                                  borderRadius: AppRadius.mdRadius,
+                                ),
+                              ),
+                              icon: const Icon(
+                                Icons.sentiment_neutral_rounded,
+                                size: 26,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
                     ],
                   ),
-                ],
+                ),
               ),
             ),
           ],
@@ -206,25 +185,10 @@ class WarmMealHero extends StatelessWidget {
   }
 }
 
-enum WarmTileTone {
-  plain,
-  terracotta,
-  sage,
-  peach,
-  frost,
-
-  /// Colores de sección: la fila lleva a esa pestaña ([AppSection]).
-  hoy,
-  comida,
-  compra,
-  casa,
-}
-
 class WarmTileData {
   const WarmTileData({
     required this.label,
     required this.value,
-    required this.tone,
     this.sub,
     this.onTap,
     this.number = true,
@@ -250,7 +214,6 @@ class WarmTileData {
   final String label;
   final String value;
   final String? sub;
-  final WarmTileTone tone;
   final VoidCallback? onTap;
 
   /// Cifra grande en serifa; si no, texto normal en negrita.
@@ -260,369 +223,76 @@ class WarmTileData {
   final bool alert;
 }
 
-/// Resumen del día: cuadrícula 2×2 con código de colores ([grid] true) y/o
-/// lista en tarjeta de papel con cifras centradas.
+/// Filas de resumen en un solo panel blanco: dibujo, nombre y una cifra.
 class WarmTiles extends StatelessWidget {
-  const WarmTiles({super.key, required this.tiles, this.grid = false});
-
-  final List<WarmTileData> tiles;
-  final bool grid;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!grid || tiles.length < 2) return _TileList(tiles);
-    final top = tiles.take(4).toList();
-    final rest = tiles.skip(4).toList();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _TileGrid(top),
-        if (rest.isNotEmpty) ...[const SizedBox(height: 10), _TileList(rest)],
-      ],
-    );
-  }
-}
-
-(Color bg, Color accent) _tileColors(WarmTileTone tone) {
-  (Color, Color) sec(AppSection s) {
-    final c = SectionColors.of(s);
-    return (c.tint, c.text);
-  }
-
-  return switch (tone) {
-    WarmTileTone.terracotta => (
-      AppColors.terracottaBg,
-      AppColors.terracottaText,
-    ),
-    WarmTileTone.sage => (AppColors.sageBg, AppColors.sage),
-    WarmTileTone.peach => (AppColors.peachBg, AppColors.peach),
-    WarmTileTone.frost => (AppColors.frostBg, AppColors.frost),
-    WarmTileTone.plain => (AppColors.line, AppColors.inkMuted),
-    WarmTileTone.hoy => sec(AppSection.hoy),
-    WarmTileTone.comida => sec(AppSection.comida),
-    WarmTileTone.compra => sec(AppSection.compra),
-    WarmTileTone.casa => sec(AppSection.casa),
-  };
-}
-
-Widget _tileCountPill(String value, TextStyle style) {
-  final n = int.tryParse(value);
-  if (n == null) {
-    return Text(value, textAlign: TextAlign.center, style: style);
-  }
-  return AnimatedCounter(
-    value: n.toDouble(),
-    formatter: (v) => v.round().toString(),
-    style: style,
-    duration: const Duration(milliseconds: 600),
-  );
-}
-
-class _TileGrid extends StatelessWidget {
-  const _TileGrid(this.tiles);
+  const WarmTiles({super.key, required this.tiles});
 
   final List<WarmTileData> tiles;
 
   @override
-  Widget build(BuildContext context) {
-    final scale = MediaQuery.textScalerOf(context).scale(1.0);
-    final h = 114.0 + 22.0 * math.max(0.0, scale - 1.0);
-    return Column(
-      children: [
-        for (var i = 0; i < tiles.length; i += 2) ...[
-          if (i > 0) const SizedBox(height: 10),
-          // Si queda una sola, ocupa la fila entera en vez de dejar un hueco.
-          if (i + 1 >= tiles.length)
-            SizedBox(height: h, child: _gridCard(tiles[i]))
-          else
-            Row(
-              children: [
-                for (var col = 0; col < 2; col++) ...[
-                  if (col > 0) const SizedBox(width: 10),
-                  Expanded(
-                    child: SizedBox(
-                      height: h,
-                      child: _gridCard(tiles[i + col]),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-        ],
-      ],
-    );
-  }
-
-  Widget _gridCard(WarmTileData d) {
-    final (bg, accent) = _tileColors(d.tone);
-    final sub = d.number ? d.sub?.replaceAll('\n', ' · ') : d.value;
-    final zero = d.number && d.value == '0';
-    final isAlert = d.alert && !zero;
-    final badgeBg = isAlert
-        ? AppColors.expiredBg
-        : (zero ? AppColors.line : bg);
-    final badgeFg = isAlert
-        ? AppColors.expired
-        : (zero ? AppColors.inkMuted : accent);
-    return Material(
-      color: AppColors.card,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: BorderSide(
-          color: isAlert
-              ? AppColors.expired.withValues(alpha: 0.35)
-              : AppColors.cardEdge,
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: d.onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(
-                      color: bg,
-                      borderRadius: BorderRadius.circular(11),
-                    ),
-                    alignment: Alignment.center,
-                    child: d.image != null && !AppColors.sober
-                        ? ExcludeSemantics(
-                            child: CatGlow(
-                              child: Image.asset(
-                                d.image!,
-                                width: 30,
-                                height: 30,
-                                fit: BoxFit.contain,
-                                cacheWidth: 96,
-                              ),
-                            ),
-                          )
-                        : Icon(
-                            d.icon ?? Icons.circle_outlined,
-                            size: 20,
-                            color: accent,
-                          ),
-                  ),
-                  const Spacer(),
-                  if (d.number)
-                    Container(
-                      constraints: const BoxConstraints(
-                        minWidth: 34,
-                        minHeight: 28,
-                      ),
-                      alignment: Alignment.center,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: badgeBg,
-                        borderRadius: BorderRadius.circular(99),
-                      ),
-                      child: _tileCountPill(
-                        d.value,
-                        AppTextStyles.numeric(
-                          TextStyle(
-                            fontSize: 14,
-                            height: 1.15,
-                            fontWeight: FontWeight.w800,
-                            color: badgeFg,
-                          ),
-                        ),
-                      ),
-                    )
-                  else
-                    Icon(Icons.chevron_right_rounded, size: 20, color: accent),
-                ],
-              ),
-              const Spacer(),
-              Text(
-                d.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 14.5,
-                  height: 1.2,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.ink,
-                ),
-              ),
-              if (sub != null && sub.isNotEmpty) ...[
-                const SizedBox(height: 2),
-                Text(
-                  sub,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    height: 1.2,
-                    color: isAlert ? AppColors.expired : AppColors.inkMuted,
-                    fontWeight: isAlert ? FontWeight.w600 : null,
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      Panel(children: [for (final t in tiles) WarmTileRow(t)]);
 }
 
-/// Una sola tarjeta de papel con una fila por dato: dibujo, nombre, línea de
-/// apoyo y la cifra centrada a la derecha.
-class _TileList extends StatelessWidget {
-  const _TileList(this.tiles);
+/// Una fila de [WarmTiles], suelta para mezclarla con otras en un [Panel].
+class WarmTileRow extends StatelessWidget {
+  const WarmTileRow(this.data, {super.key});
 
-  final List<WarmTileData> tiles;
+  final WarmTileData data;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.card,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
-        side: BorderSide(color: AppColors.cardEdge),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        children: [
-          for (var i = 0; i < tiles.length; i++) ...[
-            if (i > 0)
-              Divider(
-                height: 1,
-                indent: 80,
-                endIndent: 16,
-                color: AppColors.line,
-              ),
-            _row(tiles[i]),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _row(WarmTileData d) {
-    final dk = AppColors.dark;
-    final (bg, accent) = _tileColors(d.tone);
+    final d = data;
+    final n = d.number ? int.tryParse(d.value) : null;
     // Sin cifra (Mañana), el texto va en la línea de abajo.
     final sub = d.number ? d.sub?.replaceAll('\n', ' · ') : d.value;
-    final zero = d.number && d.value == '0';
-    return InkWell(
+    return PanelRow(
       onTap: d.onTap,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
-        child: Row(
-          children: [
-            SizedBox.square(
-              dimension: 52,
-              child: d.image != null && !AppColors.sober
-                  ? ExcludeSemantics(
-                      child: CatGlow(
-                        child: Image.asset(
-                          d.image!,
-                          fit: BoxFit.contain,
-                          cacheWidth: 156,
-                        ),
-                      ),
-                    )
-                  : Center(
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: bg,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          d.icon ?? Icons.circle_outlined,
-                          size: 22,
-                          color: accent,
-                        ),
-                      ),
-                    ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    d.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 15,
-                      height: 1.3,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.ink,
-                    ),
-                  ),
-                  if (sub != null && sub.isNotEmpty)
-                    Text(
-                      sub,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
-                        height: 1.3,
-                        color: d.alert ? AppColors.expired : AppColors.inkMuted,
-                        fontWeight: d.alert ? FontWeight.w600 : null,
-                      ),
-                    ),
-                  if (d.extra != null) ...[const SizedBox(height: 6), d.extra!],
-                ],
-              ),
-            ),
-            if (d.trailing != null) ...[
-              const SizedBox(width: 10),
-              d.trailing!,
-            ] else if (d.number) ...[
-              const SizedBox(width: 10),
-              Container(
-                constraints: const BoxConstraints(minWidth: 36, minHeight: 28),
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: zero ? AppColors.line : bg,
-                  borderRadius: BorderRadius.circular(99),
-                ),
-                child: _tileCountPill(
-                  d.value,
-                  AppTextStyles.numeric(
-                    TextStyle(
-                      fontSize: 15,
-                      height: 1.2,
-                      fontWeight: FontWeight.w700,
-                      color: zero
-                          ? AppColors.inkMuted
-                          : (dk ? accent : AppColors.ink),
-                    ),
-                  ),
+      title: d.label,
+      sub: sub,
+      alert: d.alert,
+      extra: d.extra,
+      leading: d.image != null && !AppColors.sober
+          ? ExcludeSemantics(
+              child: CatGlow(
+                child: Image.asset(
+                  d.image!,
+                  width: 44,
+                  height: 44,
+                  fit: BoxFit.contain,
+                  cacheWidth: 132,
                 ),
               ),
-            ],
-            if (d.trailing == null) ...[
+            )
+          : Icon(
+              d.icon ?? Icons.circle_outlined,
+              size: 24,
+              color: AppColors.inkMuted,
+            ),
+      trailing:
+          d.trailing ??
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (n != null)
+                AnimatedCounter(
+                  value: n.toDouble(),
+                  formatter: (v) => v.round().toString(),
+                  style: AppTextStyles.numeric(
+                    AppFonts.sans(fontSize: 17, color: AppColors.inkMuted),
+                  ),
+                  duration: const Duration(milliseconds: 600),
+                )
+              else if (d.number)
+                RowValue(d.value),
               const SizedBox(width: 4),
               Icon(
                 Icons.chevron_right_rounded,
-                size: 20,
+                size: 22,
                 color: AppColors.inkMuted,
               ),
             ],
-          ],
-        ),
-      ),
+          ),
     );
   }
 }
@@ -678,8 +348,8 @@ class WeekDots extends StatelessWidget {
       child: Text(
         letter,
         style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w800,
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
           color: done
               ? AppColors.card
               : future

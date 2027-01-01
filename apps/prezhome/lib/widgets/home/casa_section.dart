@@ -242,7 +242,6 @@ class _CasaSectionState extends State<CasaSection> {
                       value: a.time ?? l.today,
                       number: false,
                       icon: Icons.sports_soccer_rounded,
-                      tone: WarmTileTone.casa,
                       onTap: () => _push(
                         PequesScreen(homeId: homeId, kids: _kids, initial: i),
                       ),
@@ -253,7 +252,6 @@ class _CasaSectionState extends State<CasaSection> {
                       value: houseDueWhen(context, d),
                       number: false,
                       icon: houseDueIcon(d),
-                      tone: WarmTileTone.casa,
                       alert: d.overdue(now),
                       onTap: () => _push(houseDueScreen(homeId, d)),
                     ),
@@ -361,7 +359,7 @@ class _CasaSectionState extends State<CasaSection> {
     textAlign: TextAlign.center,
     overflow: TextOverflow.ellipsis,
     style: TextStyle(
-      fontSize: 14,
+      fontSize: 15,
       height: 1.2,
       fontWeight: FontWeight.w700,
       color: AppColors.ink,
@@ -373,7 +371,7 @@ class _CasaSectionState extends State<CasaSection> {
     return Material(
       color: AppColors.card,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         side: BorderSide(color: AppColors.cardEdge),
       ),
       clipBehavior: Clip.antiAlias,
@@ -393,7 +391,7 @@ class _CasaSectionState extends State<CasaSection> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     color: c?.text ?? AppColors.inkMuted,
                   ),
                 ),
@@ -411,12 +409,12 @@ class _CasaSectionState extends State<CasaSection> {
     return Semantics(
       button: true,
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         onTap: () => _turnOn(e),
         child: Container(
           padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             border: Border.all(
               color: (c?.color ?? AppColors.cardEdge).withValues(alpha: 0.45),
               width: 1.3,
@@ -441,7 +439,7 @@ class _CasaSectionState extends State<CasaSection> {
                 child: Text(
                   context.l.casaTurnOn,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: c?.text ?? AppColors.ink,
                   ),

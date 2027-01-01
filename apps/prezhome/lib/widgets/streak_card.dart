@@ -121,7 +121,6 @@ class StreakCardState extends State<StreakCard> {
                 : context.l.hwTodayPending,
             icon: Icons.calendar_view_week_rounded,
             image: 'assets/images/bienvenida_casa.png',
-            tone: WarmTileTone.sage,
             extra: WeekDots(days: w.days, todayIndex: w.todayIndex),
             onTap: widget.weekLoader != null ? null : _openCollection,
           ),
@@ -251,7 +250,7 @@ class StreakView extends StatelessWidget {
                   style: AppTextStyles.numeric(
                     AppTextStyles.label.copyWith(
                       color: AppColors.terracottaText,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),

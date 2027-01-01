@@ -123,7 +123,7 @@ class _ProScreenState extends State<ProScreen> {
                           Text(
                             context.l.proHeadline,
                             style: AppFonts.serif(
-                              fontSize: 26,
+                              fontSize: 28,
                               letterSpacing: -0.3,
                               color: AppColors.ink,
                             ),
@@ -214,7 +214,7 @@ class _ProScreenState extends State<ProScreen> {
               Text(
                 context.l.proRenews,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.inkMuted, fontSize: 12),
+                style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -233,7 +233,7 @@ class _ProScreenState extends State<ProScreen> {
 
   Widget _row(String label, String free, String pro, {bool header = false}) {
     final style = TextStyle(
-      fontWeight: header ? FontWeight.w800 : FontWeight.w600,
+      fontWeight: header ? FontWeight.w700 : FontWeight.w600,
       color: header ? AppColors.inkMuted : AppColors.ink,
     );
     return Padding(
@@ -256,7 +256,7 @@ class _ProScreenState extends State<ProScreen> {
               textAlign: TextAlign.end,
               style: (header ? style : AppTextStyles.numeric(style)).copyWith(
                 color: header ? null : AppColors.terracotta,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -268,6 +268,6 @@ class _ProScreenState extends State<ProScreen> {
   Widget _link(String label, String url) => TextButton(
     onPressed: () =>
         launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
-    child: Text(label, style: const TextStyle(fontSize: 12)),
+    child: Text(label, style: const TextStyle(fontSize: 13)),
   );
 }

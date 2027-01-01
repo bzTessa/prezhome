@@ -76,7 +76,7 @@ class SupermarketBadge extends StatelessWidget {
       initials(supermarket.label),
       style: TextStyle(
         color: Colors.white,
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         fontSize: size * 0.38,
       ),
     ),

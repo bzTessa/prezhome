@@ -71,8 +71,8 @@ class TactileButton extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     // GoogleFonts para que cargue el peso 800 de verdad.
                     style: AppFonts.sans(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
                       color: fg,
                     ),
                   ),

@@ -40,10 +40,7 @@ class _FoldedNumbersState extends State<FoldedNumbers> {
           expanded: _open,
           child: Material(
             color: AppColors.card,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(22),
-              side: BorderSide(color: AppColors.cardEdge),
-            ),
+            borderRadius: AppRadius.lgRadius,
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: _toggle,
@@ -57,17 +54,16 @@ class _FoldedNumbersState extends State<FoldedNumbers> {
                         children: [
                           Text(
                             context.l.homeNumbersTitle,
-                            style: TextStyle(
-                              fontSize: 15,
-                              height: 1.3,
-                              fontWeight: FontWeight.w700,
+                            style: AppFonts.sans(
+                              fontSize: 17,
+                              height: 1.25,
                               color: AppColors.ink,
                             ),
                           ),
                           Text(
                             context.l.homeNumbersSub,
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: 15,
                               height: 1.3,
                               color: AppColors.inkMuted,
                             ),

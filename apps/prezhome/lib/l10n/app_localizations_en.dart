@@ -7920,7 +7920,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stDrawingsSub =>
-      'Today, Shopping and the bottom bar with drawings. Without them, a plainer look.';
+      'The cat and the drawings (Today, Meals, Shopping, Home). Without them, a plainer look.';
 
   @override
   String homeDayRing(int done, int total) {

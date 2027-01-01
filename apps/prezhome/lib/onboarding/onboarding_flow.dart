@@ -478,7 +478,7 @@ class _IntroPageState extends State<_IntroPage> {
                         Text(
                           'PrezHome',
                           style: AppFonts.serif(
-                            fontSize: 40,
+                            fontSize: 44,
                             letterSpacing: -0.6,
                             color: AppColors.ink,
                           ),
@@ -692,8 +692,8 @@ class _IntroFeatureTile extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
                       height: 1.15,
                       color: AppColors.ink,
                     ),
@@ -757,7 +757,7 @@ class _SupermarketPicker extends StatelessWidget {
                         c.name,
                         style: TextStyle(
                           fontWeight: c.code == active.code
-                              ? FontWeight.w800
+                              ? FontWeight.w700
                               : FontWeight.w600,
                           color: AppColors.ink,
                         ),
@@ -805,7 +805,7 @@ class _SupermarketPicker extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(country.flag, style: const TextStyle(fontSize: 18)),
+                    Text(country.flag, style: const TextStyle(fontSize: 17)),
                     const SizedBox(width: 8),
                     Text(
                       country.name,
@@ -1019,7 +1019,7 @@ class _ResultPage extends StatelessWidget {
                     child: Text(
                       context.l.onbProfileBadge,
                       style: TextStyle(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.terracottaText,
                       ),
                     ),
@@ -1029,7 +1029,7 @@ class _ResultPage extends StatelessWidget {
                     context.l.onbProfileName(profile.kind),
                     textAlign: TextAlign.center,
                     style: AppFonts.serif(
-                      fontSize: 36,
+                      fontSize: 44,
                       letterSpacing: -0.5,
                       color: AppColors.ink,
                     ),
@@ -1146,8 +1146,8 @@ class _LoadBar extends StatelessWidget {
               child: Text(
                 badge,
                 style: AppTextStyles.label.copyWith(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
                   color: badgeFg,
                 ),
               ),

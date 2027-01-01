@@ -4986,7 +4986,7 @@
   },
   "pqOpen": "Abrir Peques",
   "stDrawings": "Dibujos en el día a día",
-  "stDrawingsSub": "Hoy, Compra y la barra de abajo con dibujos. Sin ellos, más sobria.",
+  "stDrawingsSub": "El gato y los dibujos (Hoy, Comida, Compra, Casa). Sin ellos, más sobria.",
   "homeDayRing": "Hoy llevas {done} de {total} tareas",
   "@homeDayRing": {
     "placeholders": {

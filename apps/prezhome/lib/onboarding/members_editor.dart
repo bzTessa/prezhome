@@ -66,7 +66,7 @@ class MembersEditor extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             color: AppColors.card,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             border: Border.all(color: AppColors.cardEdge),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
@@ -101,7 +101,6 @@ class MembersEditor extends StatelessWidget {
               backgroundColor: AppColors.card,
               minimumSize: const Size.fromHeight(52),
               side: BorderSide(color: AppColors.cardEdge, width: 1.5),
-              shape: const StadiumBorder(),
               textStyle: AppTextStyles.title.copyWith(fontSize: 15),
             ),
           ),
@@ -160,7 +159,7 @@ class _PersonRow extends StatelessWidget {
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w700,
-                          fontSize: 16,
+                          fontSize: 17,
                         ),
                       ),
               ),
@@ -172,14 +171,14 @@ class _PersonRow extends StatelessWidget {
                   Text(
                     title,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 17,
                       fontWeight: FontWeight.w600,
                       color: AppColors.ink,
                     ),
                   ),
                   Text(
                     subtitle,
-                    style: TextStyle(fontSize: 14, color: AppColors.inkMuted),
+                    style: TextStyle(fontSize: 15, color: AppColors.inkMuted),
                   ),
                 ],
               ),
@@ -213,7 +212,7 @@ Future<HomePerson?> showPersonSheet(
   isScrollControlled: true,
   backgroundColor: AppColors.cream,
   shape: const RoundedRectangleBorder(
-    borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
   ),
   builder: (_) => PersonSheet(initial: initial, isMe: isMe),
 );
@@ -305,7 +304,7 @@ class _PersonSheetState extends State<PersonSheet> {
         decoration: BoxDecoration(
           // Elegido = tinta, como el resto del onboarding.
           color: AppColors.card,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(
             color: on ? AppColors.ink : AppColors.cardEdge,
             width: on ? 2 : 1,
@@ -335,7 +334,7 @@ class _PersonSheetState extends State<PersonSheet> {
                   ),
                   Text(
                     context.l.ageGroupRange(g.id),
-                    style: AppTextStyles.bodyMuted.copyWith(fontSize: 12.5),
+                    style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
                   ),
                 ],
               ),
@@ -379,7 +378,7 @@ class _PersonSheetState extends State<PersonSheet> {
                 textCapitalization: TextCapitalization.words,
                 maxLength: 40,
                 onChanged: (_) => setState(() {}),
-                style: AppTextStyles.body.copyWith(fontSize: 16),
+                style: AppTextStyles.body.copyWith(fontSize: 17),
                 decoration: InputDecoration(
                   hintText: widget.isMe
                       ? context.l.onbYourName
@@ -460,14 +459,14 @@ class _PersonSheetState extends State<PersonSheet> {
                             height: 150,
                             decoration: BoxDecoration(
                               color: AppColors.card,
-                              borderRadius: BorderRadius.circular(18),
+                              borderRadius: BorderRadius.circular(AppRadius.lg),
                               border: Border.all(color: AppColors.cardEdge),
                             ),
                             child: CupertinoTheme(
                               data: CupertinoThemeData(
                                 textTheme: CupertinoTextThemeData(
                                   dateTimePickerTextStyle: AppTextStyles.body
-                                      .copyWith(fontSize: 19),
+                                      .copyWith(fontSize: 17),
                                 ),
                               ),
                               child: CupertinoDatePicker(

@@ -60,7 +60,7 @@ class PersonAvatar extends StatelessWidget {
               initial,
               style: TextStyle(
                 fontSize: size * 0.42,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: fg,
               ),
             )
@@ -75,7 +75,7 @@ class PersonAvatar extends StatelessWidget {
                 initial,
                 style: TextStyle(
                   fontSize: size * 0.42,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: fg,
                 ),
               ),
@@ -90,7 +90,7 @@ class PersonAvatar extends StatelessWidget {
                 initial,
                 style: TextStyle(
                   fontSize: size * 0.42,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: fg,
                 ),
               ),
@@ -120,7 +120,7 @@ Future<AvatarChoice?> showAvatarPicker(
   isScrollControlled: true,
   backgroundColor: AppColors.cream,
   shape: const RoundedRectangleBorder(
-    borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+    borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
   ),
   builder: (ctx) => AvatarPickerContent(
     name: name,
@@ -210,8 +210,8 @@ class _AvatarPickerContentState extends State<AvatarPickerContent> {
                       Text(
                         l.avTitle(widget.name),
                         style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.ink,
                         ),
                       ),
@@ -291,10 +291,9 @@ class _AvatarPickerContentState extends State<AvatarPickerContent> {
                   ? null
                   : () => widget.onDone(AvatarChoice(_sel)),
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.ink,
-                foregroundColor: AppColors.cream,
+                backgroundColor: AppColors.action,
+                foregroundColor: AppColors.onAction,
                 minimumSize: const Size.fromHeight(50),
-                shape: const StadiumBorder(),
               ),
               child: Text(l.save),
             ),

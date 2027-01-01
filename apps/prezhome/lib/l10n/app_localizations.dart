@@ -12012,7 +12012,7 @@ abstract class AppLocalizations {
   /// No description provided for @stDrawingsSub.
   ///
   /// In es, this message translates to:
-  /// **'Hoy, Compra y la barra de abajo con dibujos. Sin ellos, más sobria.'**
+  /// **'El gato y los dibujos (Hoy, Comida, Compra, Casa). Sin ellos, más sobria.'**
   String get stDrawingsSub;
 
   /// No description provided for @homeDayRing.

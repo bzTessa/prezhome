@@ -227,7 +227,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
       context: context,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (context) {
         return SafeArea(
@@ -451,7 +451,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (context) {
         return SafeArea(
@@ -591,7 +591,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
     filled: true,
     fillColor: AppColors.card,
     border: SoftInputBorder(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       borderSide: BorderSide.none,
     ),
   );
@@ -629,7 +629,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                   icon: const Icon(Icons.add),
                   label: Text(
                     context.l.diaAddMeal,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -723,7 +723,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                 context.l.add,
                 style: TextStyle(
                   fontSize: 13,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.ink,
                 ),
               ),
@@ -768,7 +768,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                     Text(
                       '${total.round()} kcal',
                       style: AppTextStyles.numeric(
-                        AppTextStyles.display.copyWith(fontSize: 32),
+                        AppTextStyles.display.copyWith(fontSize: 28),
                       ),
                     ),
                     if (hasTarget)
@@ -798,7 +798,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                           '${(ratio * 100).round()}%',
                           style: AppTextStyles.numeric(
                             AppTextStyles.label.copyWith(
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               color: over ? AppColors.expired : AppColors.ink,
                             ),
                           ),
@@ -848,7 +848,6 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.ink,
                   side: BorderSide(color: AppColors.cardEdge),
-                  shape: const StadiumBorder(),
                 ),
                 icon: const Icon(Icons.person_outline),
                 label: Text(context.l.diaCompleteProfile),
@@ -894,7 +893,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
       child: Text(
         label.sentenceCase,
         style: AppTextStyles.label.copyWith(
-          fontSize: 11.5,
+          fontSize: 13,
           fontWeight: FontWeight.w700,
           color: AppColors.inkMuted,
         ),
@@ -932,7 +931,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
             height: 42,
             decoration: BoxDecoration(
               color: AppColors.iconTile,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Icon(
               e.source == 'receta'
@@ -957,7 +956,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                 if (macros.isNotEmpty)
                   Text(
                     macros.join('  ·  '),
-                    style: AppTextStyles.labelMuted.copyWith(fontSize: 12),
+                    style: AppTextStyles.labelMuted.copyWith(fontSize: 13),
                   ),
               ],
             ),
@@ -1025,7 +1024,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                         '${rod.toY.round()} kcal',
                         TextStyle(
                           color: AppColors.ink,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w700,
                         ),
                       );
                     },
@@ -1057,7 +1056,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                             _weekdayInitials[d.weekday - 1],
                             style: TextStyle(
                               color: AppColors.inkMuted,
-                              fontSize: 12,
+                              fontSize: 13,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -1079,8 +1078,8 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                               alignment: Alignment.topRight,
                               style: TextStyle(
                                 color: AppColors.sage,
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
                               ),
                               labelResolver: (_) => context.l.diaTarget,
                             ),
@@ -1099,7 +1098,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                               ? AppColors.terracotta
                               : AppColors.sage,
                           width: 18,
-                          borderRadius: BorderRadius.circular(9),
+                          borderRadius: BorderRadius.circular(AppRadius.sm),
                         ),
                       ],
                     ),
@@ -1203,11 +1202,11 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
           ),
         ),
         const SizedBox(width: 8),
-        Expanded(child: Text(label, style: const TextStyle(fontSize: 14))),
+        Expanded(child: Text(label, style: const TextStyle(fontSize: 15))),
         Text(
           '${grams.round()} g',
           style: AppTextStyles.numeric(
-            const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+            const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
           ),
         ),
         const SizedBox(width: 6),
@@ -1233,8 +1232,8 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
               Text(
                 context.l.diaAteThePlan,
                 style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               for (final e in asked)
@@ -1263,7 +1262,7 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
                       ),
                       child: Text(
                         context.l.yes,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ),
                   ],

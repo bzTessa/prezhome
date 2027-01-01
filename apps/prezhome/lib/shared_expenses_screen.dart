@@ -182,14 +182,16 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
                       child: Text(
                         context.l.sxPending.sentenceCase,
                         style: AppTextStyles.label.copyWith(
-                          fontSize: 11.5,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: AppColors.inkMuted,
                         ),
                       ),
                     ),
                     DecoratedBox(
-                      decoration: AppTheme.surfaceDecoration(radius: 18),
+                      decoration: AppTheme.surfaceDecoration(
+                        radius: AppRadius.lg,
+                      ),
                       child: Column(
                         children: [
                           for (var i = 0; i < _expenses.length; i++) ...[
@@ -212,7 +214,7 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: even ? AppColors.sageBg : AppColors.terracottaBg,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.cardEdge),
       ),
       child: Column(
@@ -280,9 +282,8 @@ class _SharedExpensesScreenState extends State<SharedExpensesScreen> {
             FilledButton.icon(
               onPressed: _settle,
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.ink,
-                foregroundColor: AppColors.cream,
-                shape: const StadiumBorder(),
+                backgroundColor: AppColors.action,
+                foregroundColor: AppColors.onAction,
               ),
               icon: const Icon(Icons.handshake_outlined),
               label: Text(context.l.sxSettle),

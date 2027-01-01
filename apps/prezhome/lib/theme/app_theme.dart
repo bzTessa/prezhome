@@ -39,7 +39,7 @@ class AppColors {
   static Color get cream => dark
       ? const Color(0xFF181512)
       : _w
-      ? const Color(0xFFF4ECDF) // crema tostado
+      ? const Color(0xFFFAF5EC) // crema claro
       : const Color(0xFFFAF7F2); // porcelana cálida limpia
   static Color get wood => dark
       ? const Color(0xFF7A6238)
@@ -52,12 +52,12 @@ class AppColors {
   static Color get ink => dark
       ? const Color(0xFFF2EBD9)
       : _w
-      ? const Color(0xFF241C15)
+      ? const Color(0xFF241812)
       : const Color(0xFF1E1E1E); // gris muy oscuro (texto)
   static Color get card => dark
       ? const Color(0xFF24201C)
       : _w
-      ? const Color(0xFFFFFCF6)
+      ? const Color(0xFFFFFFFF)
       : const Color(0xFFFFFFFF);
   static Color get softShadow =>
       dark ? const Color(0x40000000) : const Color(0x14000000);
@@ -70,14 +70,14 @@ class AppColors {
   static Color get inkMuted => dark
       ? const Color(0xFFA89F8E)
       : _w
-      ? const Color(0xFF5A4C3E)
-      : const Color(0xFF5C5348); // ≥7:1 sobre crema y tarjeta
+      ? const Color(0xFF6E6056)
+      : const Color(0xFF5C5348); // ≥5,5:1 sobre crema y tarjeta
 
   /// Línea suave crema para separadores, asas de hojas y bordes discretos.
   static Color get line => dark
       ? const Color(0xFF3A342B)
       : _w
-      ? const Color(0xFFE6DACA)
+      ? const Color(0xFFEBE2D3)
       : const Color(0xFFEFEAE0);
 
   /// Sombra aún más suave que `softShadow`, para superficies en reposo que
@@ -118,14 +118,14 @@ class AppColors {
   static Color get terracotta => dark
       ? const Color(0xFFC9532B)
       : _w
-      ? const Color(0xFFB8431F)
+      ? const Color(0xFFBF4A26)
       : const Color(0xFFD14E28);
 
   /// Terracota para texto pequeño: el de marca no llega a 4,5:1 sobre crema.
   static Color get terracottaText => dark
       ? const Color(0xFFE56B43)
       : _w
-      ? const Color(0xFFA23C1A)
+      ? const Color(0xFFA8401F)
       : const Color(0xFFB53E1B);
 
   /// Terracota al pulsar.
@@ -135,7 +135,7 @@ class AppColors {
   static Color get peachBg => dark
       ? const Color(0xFF3A3020)
       : _w
-      ? const Color(0xFFF7E3C4)
+      ? const Color(0xFFF7E3B4)
       : const Color(0xFFF6E6CC);
   static Color get peach =>
       dark ? const Color(0xFFD9AE73) : const Color(0xFF7A5216);
@@ -148,7 +148,7 @@ class AppColors {
 
   /// Dorado de la corona del logo: favorita y puntos.
   static Color get gold =>
-      dark ? const Color(0xFFF2B632) : const Color(0xFFE5A01D);
+      dark ? const Color(0xFFF2B632) : const Color(0xFFE0A01F);
   static Color get favorite => gold;
 
   /// Fondo de las insignias de puntos.
@@ -164,7 +164,7 @@ class AppColors {
   static Color get iconTile => dark
       ? const Color(0xFF302A24)
       : _w
-      ? const Color(0xFFF1E7D8)
+      ? const Color(0xFFF5EDDF)
       : const Color(0xFFF2ECE2);
 
   /// Borde de tarjeta: línea cálida fina en claro para recortarla sobre el
@@ -172,14 +172,34 @@ class AppColors {
   static Color get cardEdge => dark
       ? const Color(0xFF363029)
       : _w
-      ? const Color(0xFFE3D6C3)
+      ? const Color(0xFFEBE2D3)
       : const Color(
           0xFFE2D9CA,
         ); // borde visible: la tarjeta se recorta del fondo
 
   /// Sombra cálida y difusa de las tarjetas.
-  static Color get cardShadow =>
-      dark ? const Color(0x66000000) : const Color(0x1838291E);
+  static Color get cardShadow => dark
+      ? const Color(0x66000000)
+      : _w
+      ? const Color(0x00000000) // paneles blancos planos
+      : const Color(0x1838291E);
+
+  /// Contorno de lo que se toca: botones secundarios, círculos de marcar y
+  /// campos. Más marcado que [line] para que se vea que es un control.
+  static Color get control =>
+      dark ? const Color(0xFF6A5F52) : const Color(0xFFDDD1BE);
+
+  /// Carril de los selectores y de las barras de progreso.
+  static Color get track => dark
+      ? const Color(0xFF302A24)
+      : _w
+      ? const Color(0xFFEEE5D6)
+      : const Color(0xFFF2ECE2);
+
+  /// Relleno del botón principal y su letra: terracota en el estilo cálido,
+  /// tinta en el clásico.
+  static Color get action => warm ? terracotta : ink;
+  static Color get onAction => warm ? onTerracotta : cream;
 
   /// Trazo marrón tinta cálido para botones y elementos destacados del estilo
   /// táctil (acorde al trazo de la mascota).
@@ -187,15 +207,18 @@ class AppColors {
       dark ? const Color(0xFF534538) : const Color(0xFF3B2618);
 
   /// Verde de "hecho": producto en el carro, tarea completada.
-  static Color get done =>
-      dark ? const Color(0xFF6FBF8C) : const Color(0xFF2E7049);
+  static Color get done => dark
+      ? const Color(0xFF6FBF8C)
+      : _w
+      ? const Color(0xFF55774B)
+      : const Color(0xFF2E7049);
 
   /// Texto sobre los rellenos de marca claros (dorado, madera, verde):
   /// carbón para mantener contraste en claro y oscuro.
   static const Color onBrand = Color(0xFF1E1E1E);
 
   /// Texto e iconos sobre botones y franjas en terracota: crema cálido.
-  static const Color onTerracotta = Color(0xFFFFFDF7);
+  static const Color onTerracotta = Color(0xFFFFFFFF);
 
   /// Lila suave: zona "Hogar" y objetivo de lotes.
   static Color get lilacBg =>
@@ -234,13 +257,13 @@ class AppTheme {
     // Con la letra de la app: sin fuente, el chip caía en Roboto.
     final label = AppFonts.sans(
       fontSize: 15,
-      fontWeight: FontWeight.w600,
+      fontWeight: AppColors.warm ? FontWeight.w400 : FontWeight.w600,
       color: AppColors.ink,
     );
     // Tinta: sin elegir, contorno fino; elegida, rellena en tinta como la
     // barra de abajo. Sin palomita: el relleno ya lo dice.
     return ChipThemeData(
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.warm ? AppColors.card : Colors.transparent,
       selectedColor: AppColors.ink,
       disabledColor: AppColors.iconTile,
       showCheckmark: false,
@@ -249,11 +272,13 @@ class AppTheme {
         (s) => s.contains(WidgetState.selected)
             ? BorderSide(color: AppColors.ink, width: 1.2)
             : BorderSide(
-                color: AppColors.stroke.withValues(alpha: 0.45),
+                color: AppColors.warm
+                    ? AppColors.control
+                    : AppColors.stroke.withValues(alpha: 0.45),
                 width: 1,
               ),
       ),
-      shape: const StadiumBorder(),
+      shape: _buttonShape,
       labelStyle: label.copyWith(
         color: WidgetStateColor.resolveWith(
           (s) => s.contains(WidgetState.selected)
@@ -266,6 +291,12 @@ class AppTheme {
       labelPadding: const EdgeInsets.symmetric(horizontal: 2),
     );
   }
+
+  /// Botones y chips: esquinas de 12 en el estilo cálido, píldora en el
+  /// clásico.
+  static OutlinedBorder get _buttonShape => AppColors.warm
+      ? RoundedRectangleBorder(borderRadius: AppRadius.mdRadius)
+      : const StadiumBorder();
 
   static ThemeData build(BuildContext context) {
     final base = ThemeData(
@@ -289,7 +320,7 @@ class AppTheme {
     return base.copyWith(
       textTheme: _withSerifHeadings(
         AppColors.warm
-            ? GoogleFonts.dmSansTextTheme(base.textTheme)
+            ? base.textTheme.apply(fontFamily: AppFonts.figtree)
             : GoogleFonts.plusJakartaSansTextTheme(base.textTheme),
       ).apply(bodyColor: AppColors.ink, displayColor: AppColors.ink),
       appBarTheme: AppBarTheme(
@@ -308,7 +339,9 @@ class AppTheme {
       splashColor: AppColors.terracotta.withValues(alpha: 0.10),
       highlightColor: AppColors.terracotta.withValues(alpha: 0.06),
       listTileTheme: ListTileThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+        ),
       ),
       cardTheme: CardThemeData(
         color: AppColors.card,
@@ -318,11 +351,11 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           foregroundBuilder: pressFeedbackBuilder,
-          backgroundColor: AppColors.ink,
-          foregroundColor: AppColors.cream,
+          backgroundColor: AppColors.action,
+          foregroundColor: AppColors.onAction,
           elevation: 0,
           minimumSize: const Size.fromHeight(52),
-          shape: const StadiumBorder(),
+          shape: _buttonShape,
           textStyle: AppFonts.sans(fontWeight: FontWeight.bold, fontSize: 16),
         ),
       ),
@@ -342,11 +375,11 @@ class AppTheme {
         hintStyle: TextStyle(color: AppColors.inkMuted),
         border: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: BorderSide(color: AppColors.cardEdge, width: 1),
+          borderSide: BorderSide(color: AppColors.control, width: 1),
         ),
         enabledBorder: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: BorderSide(color: AppColors.cardEdge, width: 1),
+          borderSide: BorderSide(color: AppColors.control, width: 1),
         ),
         focusedBorder: SoftInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
@@ -358,14 +391,14 @@ class AppTheme {
         ),
       ),
       chipTheme: _chipTheme(),
-      // Botón principal: píldora en tinta. Secundario: contorno suave.
+      // Botón principal: relleno y plano. Secundario: blanco con contorno.
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           foregroundBuilder: pressFeedbackBuilder,
-          backgroundColor: AppColors.ink,
-          foregroundColor: AppColors.cream,
+          backgroundColor: AppColors.action,
+          foregroundColor: AppColors.onAction,
           minimumSize: const Size(64, 52),
-          shape: const StadiumBorder(),
+          shape: _buttonShape,
           textStyle: AppFonts.sans(fontWeight: FontWeight.w700, fontSize: 16),
         ),
       ),
@@ -374,16 +407,20 @@ class AppTheme {
           foregroundBuilder: pressFeedbackBuilder,
           foregroundColor: AppColors.ink,
           minimumSize: const Size(64, 48),
-          side: BorderSide(color: AppColors.cardEdge, width: 1.2),
-          shape: const StadiumBorder(),
-          textStyle: AppFonts.sans(fontWeight: FontWeight.w700),
+          backgroundColor: AppColors.warm ? AppColors.card : null,
+          side: BorderSide(
+            color: AppColors.warm ? AppColors.control : AppColors.cardEdge,
+            width: AppColors.warm ? 1 : 1.2,
+          ),
+          shape: _buttonShape,
+          textStyle: AppFonts.sans(fontWeight: FontWeight.w700, fontSize: 15),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundBuilder: pressFeedbackBuilder,
           foregroundColor: AppColors.ink,
-          textStyle: AppFonts.sans(fontWeight: FontWeight.w700),
+          textStyle: AppFonts.sans(fontWeight: FontWeight.w700, fontSize: 15),
         ),
       ),
       iconButtonTheme: const IconButtonThemeData(
@@ -408,7 +445,7 @@ class AppTheme {
         focusElevation: 0,
         hoverElevation: 0,
         highlightElevation: 0,
-        shape: const StadiumBorder(),
+        shape: _buttonShape,
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
@@ -437,7 +474,9 @@ class AppTheme {
         dragHandleColor: AppColors.line,
         dragHandleSize: const Size(40, 4),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppRadius.lg),
+          ),
         ),
       ),
       dividerTheme: DividerThemeData(color: AppColors.line, thickness: 1),
@@ -514,7 +553,7 @@ class AppTheme {
     );
   }
 
-  /// Títulos grandes en Fraunces (serifa cálida); el resto, Plus Jakarta.
+  /// Títulos en la letra de carácter; el resto, en la de texto.
   static TextTheme _withSerifHeadings(TextTheme t) {
     TextStyle? serif(TextStyle? s) =>
         s == null ? null : AppFonts.serif(textStyle: s);

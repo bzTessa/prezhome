@@ -58,7 +58,7 @@ class _ShoppingListsOverviewScreenState
         icon: const Icon(Icons.add),
         label: Text(
           context.l.slNewList,
-          style: const TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
       body: ListView(
@@ -97,7 +97,7 @@ class _ShoppingListsOverviewScreenState
           height: 42,
           decoration: BoxDecoration(
             color: selected ? AppColors.sageBg : AppColors.peachBg,
-            borderRadius: BorderRadius.circular(13),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
           child: Icon(
             selected ? Icons.check_circle : Icons.shopping_basket,
@@ -204,7 +204,7 @@ class _ShoppingCategoriesScreenState extends State<ShoppingCategoriesScreen> {
         icon: const Icon(Icons.add),
         label: Text(
           context.l.slAddCat,
-          style: const TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
       body: _cats.isEmpty

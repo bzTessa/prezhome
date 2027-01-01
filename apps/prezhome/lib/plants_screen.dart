@@ -163,7 +163,9 @@ class _PlantsScreenState extends State<PlantsScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
                   children: [
                     Container(
-                      decoration: AppTheme.surfaceDecoration(radius: 18),
+                      decoration: AppTheme.surfaceDecoration(
+                        radius: AppRadius.lg,
+                      ),
                       child: Column(
                         children: [
                           for (final (i, p) in _plants.indexed) ...[

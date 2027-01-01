@@ -55,7 +55,7 @@ class StyleChoice extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             l.onbStyleHint,
-            style: TextStyle(fontSize: 12.5, color: AppColors.inkMuted),
+            style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
           ),
         ],
       ),
@@ -85,7 +85,7 @@ class _Tile extends StatelessWidget {
     child: Material(
       color: AppColors.card,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         side: BorderSide(
           color: selected ? AppColors.ink : AppColors.cardEdge,
           width: selected ? 2 : 1,
@@ -116,7 +116,7 @@ class _Tile extends StatelessWidget {
               Text(
                 sub,
                 style: TextStyle(
-                  fontSize: 12.5,
+                  fontSize: 13,
                   height: 1.3,
                   color: AppColors.inkMuted,
                 ),

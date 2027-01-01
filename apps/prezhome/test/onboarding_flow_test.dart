@@ -50,11 +50,11 @@ void main() {
     await _tapText(tester, 'La compra');
     await _tapText(tester, 'Tareas del hogar');
     // El estilo se elige aquí mismo y se aplica al momento.
-    expect(ThemePreference.drawings.value, isFalse);
-    await _tapText(tester, 'Con dibujos');
     expect(ThemePreference.drawings.value, isTrue);
     await _tapText(tester, 'Sobria');
     expect(ThemePreference.drawings.value, isFalse);
+    await _tapText(tester, 'Con dibujos');
+    expect(ThemePreference.drawings.value, isTrue);
     await _tapText(tester, 'Continuar (2)');
 
     await _tapText(tester, 'Cada día');

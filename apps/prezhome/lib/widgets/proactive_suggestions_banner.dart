@@ -71,7 +71,7 @@ class ProactiveSuggestionsBanner extends StatelessWidget {
                       Text(
                         bannerTitle(suggestions),
                         style: TextStyle(
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           fontSize: 13,
                           color: AppColors.terracottaText,
                         ),
@@ -97,12 +97,12 @@ class ProactiveSuggestionsBanner extends StatelessWidget {
                   icon: const Icon(Icons.restaurant_rounded, size: 16),
                   label: Text(context.l.bannerIdeas),
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.ink,
-                    foregroundColor: AppColors.cream,
+                    backgroundColor: AppColors.action,
+                    foregroundColor: AppColors.onAction,
                     minimumSize: const Size(0, 36),
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       fontSize: 13,
                     ),
                   ),

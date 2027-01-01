@@ -173,7 +173,7 @@ class _ProductStatsScreenState extends State<ProductStatsScreen> {
               children: [
                 Text(
                   context.l.psHistory,
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -318,8 +318,8 @@ class _ProductStatsScreenState extends State<ProductStatsScreen> {
         Text(
           title,
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            fontSize: 17,
             color: AppColors.ink,
           ),
         ),
@@ -338,7 +338,7 @@ class _ProductStatsScreenState extends State<ProductStatsScreen> {
             const SizedBox(height: 16),
             Text(
               context.l.psEmptyTitle,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
             ),
             const SizedBox(height: 4),
             Text(

@@ -61,7 +61,7 @@ Future<PostCookChoice?> showPostCookSheet(
     isScrollControlled: true,
     backgroundColor: AppColors.cream,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
     ),
     builder: (ctx) => PostCookSheetContent(
       recipe: recipe,
@@ -229,7 +229,7 @@ class _PostCookSheetContentState extends State<PostCookSheetContent> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: AppColors.inkMuted,
                         ),
@@ -272,7 +272,7 @@ class _PostCookSheetContentState extends State<PostCookSheetContent> {
                   Text(
                     context.l.pcLeftoversTitle,
                     style: TextStyle(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       fontSize: 15,
                       color: AppColors.ink,
                     ),
@@ -280,7 +280,7 @@ class _PostCookSheetContentState extends State<PostCookSheetContent> {
                   const SizedBox(height: 2),
                   Text(
                     context.l.pcLeftoversHint,
-                    style: TextStyle(fontSize: 12.5, color: AppColors.inkMuted),
+                    style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
                   ),
                   const SizedBox(height: 14),
                   _LeftoverRow(
@@ -337,17 +337,14 @@ class _PostCookSheetContentState extends State<PostCookSheetContent> {
                     title: Text(
                       context.l.pcDiaryTitle,
                       style: TextStyle(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: AppColors.ink,
                       ),
                     ),
                     subtitle: Text(
                       context.l.pcDiarySub(kcal),
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        color: AppColors.inkMuted,
-                      ),
+                      style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
                     ),
                   ),
                 ),
@@ -419,14 +416,14 @@ class _LeftoverRow extends StatelessWidget {
               Text(
                 title,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,
                 ),
               ),
               Text(
                 subtitle,
-                style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
+                style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
               ),
             ],
           ),
@@ -479,8 +476,8 @@ class _CompactStepper extends StatelessWidget {
             child: Text(
               label,
               style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w800,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
                 color: AppColors.ink,
               ),
             ),
@@ -576,7 +573,7 @@ class _PantryCard extends StatelessWidget {
             Expanded(
               child: Text(
                 context.l.pcNoIngredients,
-                style: TextStyle(fontSize: 13.5, color: AppColors.inkMuted),
+                style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
               ),
             ),
           ],
@@ -601,7 +598,7 @@ class _PantryCard extends StatelessWidget {
               title: Text(
                 context.l.pcDeductTitle,
                 style: TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   fontSize: 15,
                   color: AppColors.ink,
                 ),
@@ -612,7 +609,7 @@ class _PantryCard extends StatelessWidget {
                     : rows.isEmpty
                     ? context.l.pcNoIngredients
                     : context.l.pcDeductSubtitle(onCount),
-                style: TextStyle(fontSize: 12.5, color: AppColors.inkMuted),
+                style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
               ),
             ),
             if (deduct) ...[
@@ -640,7 +637,7 @@ class _PantryCard extends StatelessWidget {
                 child: Text(
                   edited ? context.l.pcLearnNote : context.l.pcEditHint,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     color: edited ? AppColors.sage : AppColors.inkMuted,
                     fontWeight: edited ? FontWeight.w700 : FontWeight.w400,
                   ),
@@ -692,7 +689,7 @@ class _PantryRowTile extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 13.5,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: row.on ? AppColors.ink : AppColors.inkMuted,
                   decoration: row.on ? null : TextDecoration.lineThrough,
@@ -723,7 +720,7 @@ Future<InventoryItem?> _pickPantryItem(
   isScrollControlled: true,
   backgroundColor: AppColors.cream,
   shape: const RoundedRectangleBorder(
-    borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+    borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
   ),
   builder: (_) => _PantryPicker(items: items),
 );
@@ -761,7 +758,7 @@ class _PantryPickerState extends State<_PantryPicker> {
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                 child: Text(
                   context.l.pcPickTitle,
-                  style: AppTextStyles.display.copyWith(fontSize: 20),
+                  style: AppTextStyles.display.copyWith(fontSize: 22),
                 ),
               ),
               Padding(

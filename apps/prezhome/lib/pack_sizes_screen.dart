@@ -133,7 +133,7 @@ class _PackSizesScreenState extends State<PackSizesScreen> {
               ListTile(
                 title: Text(
                   ctx.l.learnedWhichStore,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
               for (final k in stores)
@@ -220,7 +220,7 @@ class _PackSizesScreenState extends State<PackSizesScreen> {
             text,
             style: TextStyle(
               fontSize: 15,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.ink,
             ),
           ),
@@ -444,7 +444,7 @@ class _PackSizesScreenState extends State<PackSizesScreen> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: AppTextStyles.display.copyWith(fontSize: 20)),
+        Text(title, style: AppTextStyles.display.copyWith(fontSize: 22)),
         const SizedBox(height: 4),
         Text(sub, style: TextStyle(color: AppColors.inkMuted, fontSize: 13)),
       ],

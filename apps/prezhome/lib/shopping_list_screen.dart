@@ -1155,7 +1155,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) {
@@ -1260,7 +1260,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                         height: 56,
                         decoration: BoxDecoration(
                           color: AppColors.iconTile,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                           border: Border.all(color: AppColors.cardEdge),
                         ),
                         clipBehavior: Clip.antiAlias,
@@ -1284,7 +1284,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                             // puede pasar a "Ajos" sin borrar la fila.
                             InkWell(
                               onTap: () => Navigator.of(ctx).pop('rename'),
-                              borderRadius: BorderRadius.circular(8),
+                              borderRadius: BorderRadius.circular(AppRadius.sm),
                               child: Row(
                                 children: [
                                   Flexible(
@@ -1345,7 +1345,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                   Text(
                     ctx.l.changePhoto.sentenceCase,
                     style: AppTextStyles.labelMuted.copyWith(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.sm),
@@ -1379,7 +1379,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                     Text(
                       ctx.l.shopCountIn.sentenceCase,
                       style: AppTextStyles.labelMuted.copyWith(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.sm),
@@ -1691,7 +1691,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
         decoration: BoxDecoration(
           color: selected ? AppColors.wood : AppColors.card,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(
             color: selected ? AppColors.woodDark : AppColors.wood,
             width: 1.3,
@@ -1705,7 +1705,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
               label,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: AppColors.ink,
               ),
@@ -2996,7 +2996,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
             decoration: BoxDecoration(
               color: AppColors.card,
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               border: Border.all(color: AppColors.cardEdge),
               boxShadow: AppElevation.level2,
             ),
@@ -3046,7 +3046,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                           overflow: TextOverflow.fade,
                           style: TextStyle(
                             color: AppColors.inkMuted,
-                            fontSize: 12.5,
+                            fontSize: 13,
                             fontFeatures: const [FontFeature.tabularFigures()],
                           ),
                         ),
@@ -3066,7 +3066,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                     ),
                     textStyle: const TextStyle(
                       fontSize: 15,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   child: Text(context.l.shopSaveToHome),
@@ -3987,8 +3987,8 @@ class _CompraCelebracionState extends State<_CompraCelebracion>
                 Text(
                   context.l.shopDoneTitle,
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 17,
                     color: AppColors.ink,
                   ),
                 ),

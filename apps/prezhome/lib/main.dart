@@ -23,13 +23,9 @@ import 'add_recipe_screen.dart';
 import 'onboarding/onboarding_flow.dart';
 
 Future<void> _preloadLookFonts(AppLook look) {
-  if (look == AppLook.calida) {
-    // Estilo "Cocina cálida": DM Sans y DM Serif Display (van dentro de la app).
-    for (final w in FontWeight.values.sublist(3, 8)) {
-      GoogleFonts.dmSans(fontWeight: w);
-    }
-    GoogleFonts.dmSerifDisplay();
-  } else {
+  // La letra del estilo cálido (Figtree y Bricolage) va declarada en
+  // pubspec.yaml y se carga sola.
+  if (look == AppLook.clasica) {
     // Clásico: Plus Jakarta Sans y Fraunces (también dentro de la app).
     for (final w in FontWeight.values.sublist(3, 8)) {
       GoogleFonts.plusJakartaSans(fontWeight: w);
@@ -39,7 +35,7 @@ Future<void> _preloadLookFonts(AppLook look) {
     }
   }
   // Modo cocina, igual en los dos estilos.
-  for (final w in const [FontWeight.w500, FontWeight.w700, FontWeight.w800]) {
+  for (final w in const [FontWeight.w500, FontWeight.w700, FontWeight.w700]) {
     GoogleFonts.bricolageGrotesque(fontWeight: w);
   }
   // Si fallara, la app arranca igual con la letra del sistema.

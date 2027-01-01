@@ -20,33 +20,28 @@ Widget _app(Widget child) => MaterialApp(
 void main() {
   group('Paleta curada y cabeceras', () {
     test(
-      'cada sección tiene su color editorial distinto en claro y oscuro',
+      'un solo color de acción en el cálido, uno por sección en clásico',
       () {
-        final prevDark = AppColors.dark;
-        try {
-          for (final dark in [false, true]) {
-            AppColors.dark = dark;
-            final colors = {
-              for (final s in AppSection.values) SectionColors.of(s).color,
-            };
-            final tints = {
-              for (final s in AppSection.values) SectionColors.of(s).tint,
-            };
-            final navFills = {
-              for (final s in AppSection.values) SectionColors.of(s).navFill,
-            };
-            expect(colors.length, AppSection.values.length);
-            expect(tints.length, AppSection.values.length);
-            expect(navFills.length, AppSection.values.length);
-          }
-        } finally {
+        final (prevDark, prevWarm) = (AppColors.dark, AppColors.warm);
+        addTearDown(() {
           AppColors.dark = prevDark;
+          AppColors.warm = prevWarm;
+        });
+        int colors() => {
+          for (final s in AppSection.values) SectionColors.of(s).color,
+        }.length;
+        for (final dark in [false, true]) {
+          AppColors.dark = dark;
+          AppColors.warm = true;
+          expect(colors(), 1);
+          AppColors.warm = false;
+          expect(colors(), AppSection.values.length);
         }
       },
     );
 
     testWidgets(
-      'WarmMealHero usa tarjeta clara de papel y acción en tinta, como toda la app',
+      'WarmMealHero lleva el nombre y las dos acciones sobre la foto',
       (tester) async {
         var opened = 0;
         await tester.pumpWidget(
@@ -66,72 +61,48 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        final cardMaterial = tester
-            .widgetList<Material>(find.byType(Material))
-            .firstWhere((m) => m.shape is RoundedRectangleBorder);
-        expect(cardMaterial.color, AppColors.card);
-
-        final btn = tester.widget<FilledButton>(find.byType(FilledButton));
-        // Dirección «tranquila»: el color de sección no pinta botones.
-        final bg = btn.style?.backgroundColor?.resolve({});
-        expect(bg, isNot(SectionColors.of(AppSection.comida).color));
+        // «Hoy no me apetece» sigue ahí, como botón de icono con su nombre.
+        expect(find.byTooltip('Hoy no me apetece'), findsOneWidget);
 
         await tester.tap(find.text('Cocinar ahora'));
         expect(opened, 1);
       },
     );
 
-    testWidgets(
-      'WarmTiles(grid: true) muestra 2×2 fichas y el badge centrado',
-      (tester) async {
-        await tester.pumpWidget(
-          _app(
-            SingleChildScrollView(
-              child: WarmTiles(
-                grid: true,
-                tiles: const [
-                  WarmTileData(
-                    label: 'Por comprar',
-                    value: '21',
-                    tone: WarmTileTone.compra,
-                    icon: Icons.shopping_cart_outlined,
-                  ),
-                  WarmTileData(
-                    label: 'Gástalo ya',
-                    value: '1',
-                    sub: '1 producto caducado',
-                    tone: WarmTileTone.compra,
-                    alert: true,
-                  ),
-                  WarmTileData(
-                    label: 'Tareas pendientes',
-                    value: '6',
-                    tone: WarmTileTone.casa,
-                  ),
-                  WarmTileData(
-                    label: 'Mañana',
-                    value: 'Café',
-                    number: false,
-                    tone: WarmTileTone.comida,
-                  ),
-                  WarmTileData(
-                    label: 'Extra',
-                    value: '3',
-                    tone: WarmTileTone.hoy,
-                  ),
-                ],
-              ),
+    testWidgets('WarmTiles muestra una fila por dato con su cifra', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _app(
+          SingleChildScrollView(
+            child: WarmTiles(
+              tiles: const [
+                WarmTileData(
+                  label: 'Por comprar',
+                  value: '21',
+                  icon: Icons.shopping_cart_outlined,
+                ),
+                WarmTileData(
+                  label: 'Gástalo ya',
+                  value: '1',
+                  sub: '1 producto caducado',
+                  alert: true,
+                ),
+                WarmTileData(label: 'Tareas pendientes', value: '6'),
+                WarmTileData(label: 'Mañana', value: 'Café', number: false),
+                WarmTileData(label: 'Extra', value: '3'),
+              ],
             ),
           ),
-        );
-        await tester.pumpAndSettle();
+        ),
+      );
+      await tester.pumpAndSettle();
 
-        expect(find.text('Por comprar'), findsOneWidget);
-        expect(find.text('Gástalo ya'), findsOneWidget);
-        expect(find.text('1'), findsOneWidget);
-        expect(find.text('Extra'), findsOneWidget);
-      },
-    );
+      expect(find.text('Por comprar'), findsOneWidget);
+      expect(find.text('Gástalo ya'), findsOneWidget);
+      expect(find.text('1'), findsOneWidget);
+      expect(find.text('Extra'), findsOneWidget);
+    });
 
     testWidgets('pickDishToFreeze filtra platos al escribir en el buscador', (
       tester,

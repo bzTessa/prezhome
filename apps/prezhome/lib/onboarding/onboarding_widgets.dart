@@ -194,7 +194,7 @@ class QuestionScaffold extends StatelessWidget {
                             subtitle!,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 17,
                               height: 1.4,
                               color: AppColors.inkMuted,
                             ),
@@ -281,7 +281,7 @@ class OptionCard extends StatelessWidget {
                   height: 52,
                   decoration: BoxDecoration(
                     color: color.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   child: Icon(icon, color: color, size: 26),
                 ),
@@ -293,8 +293,8 @@ class OptionCard extends StatelessWidget {
                       Text(
                         title,
                         style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.ink,
                         ),
                       ),
@@ -304,7 +304,7 @@ class OptionCard extends StatelessWidget {
                           child: Text(
                             subtitle!,
                             style: TextStyle(
-                              fontSize: 14,
+                              fontSize: 15,
                               color: AppColors.inkMuted,
                             ),
                           ),

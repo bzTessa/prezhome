@@ -197,7 +197,7 @@ class _GuestsScreenState extends State<GuestsScreen> {
     ];
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
-      decoration: AppTheme.surfaceDecoration(radius: 18),
+      decoration: AppTheme.surfaceDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

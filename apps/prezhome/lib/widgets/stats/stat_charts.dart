@@ -79,7 +79,7 @@ class ColumnChart extends StatelessWidget {
                     ? const SizedBox.shrink()
                     : Text(
                         meta.formattedValue,
-                        style: AppTextStyles.labelMuted.copyWith(fontSize: 11),
+                        style: AppTextStyles.labelMuted.copyWith(fontSize: 13),
                       ),
               ),
             ),
@@ -95,9 +95,9 @@ class ColumnChart extends StatelessWidget {
                     child: Text(
                       values[i].$1,
                       style: AppTextStyles.labelMuted.copyWith(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: i == (highlight ?? last)
-                            ? FontWeight.w800
+                            ? FontWeight.w700
                             : null,
                         color: i == (highlight ?? last) ? AppColors.ink : null,
                       ),
@@ -119,7 +119,7 @@ class ColumnChart extends StatelessWidget {
                       label: HorizontalLineLabel(
                         show: true,
                         alignment: Alignment.topRight,
-                        style: AppTextStyles.labelMuted.copyWith(fontSize: 11),
+                        style: AppTextStyles.labelMuted.copyWith(fontSize: 13),
                         labelResolver: (_) => context.l.ecoBudgetShort,
                       ),
                     ),
@@ -135,7 +135,7 @@ class ColumnChart extends StatelessWidget {
                     color: color,
                     width: 22,
                     borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(6),
+                      top: Radius.circular(AppRadius.sm),
                     ),
                     backDrawRodData: i == last && lastGhost != null
                         ? BackgroundBarChartRodData(
@@ -191,7 +191,7 @@ class BarList extends StatelessWidget {
                     Text(
                       euros ? money(v) : v.toStringAsFixed(0),
                       style: AppTextStyles.label.copyWith(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -308,8 +308,8 @@ class PairedColumns extends StatelessWidget {
                         child: Text(
                           labels[i],
                           style: AppTextStyles.labelMuted.copyWith(
-                            fontSize: 12,
-                            fontWeight: i == last ? FontWeight.w800 : null,
+                            fontSize: 13,
+                            fontWeight: i == last ? FontWeight.w700 : null,
                             color: i == last ? AppColors.ink : null,
                           ),
                         ),
@@ -431,7 +431,7 @@ class TrendLine extends StatelessWidget {
                     ? const SizedBox.shrink()
                     : Text(
                         meta.formattedValue,
-                        style: AppTextStyles.labelMuted.copyWith(fontSize: 11),
+                        style: AppTextStyles.labelMuted.copyWith(fontSize: 13),
                       ),
               ),
             ),
@@ -449,7 +449,7 @@ class TrendLine extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 6),
                     child: Text(
                       t,
-                      style: AppTextStyles.labelMuted.copyWith(fontSize: 11),
+                      style: AppTextStyles.labelMuted.copyWith(fontSize: 13),
                     ),
                   );
                 },
@@ -468,7 +468,7 @@ class TrendLine extends StatelessWidget {
                       label: HorizontalLineLabel(
                         show: guideLabel != null,
                         alignment: Alignment.topLeft,
-                        style: AppTextStyles.labelMuted.copyWith(fontSize: 11),
+                        style: AppTextStyles.labelMuted.copyWith(fontSize: 13),
                         labelResolver: (_) => guideLabel ?? '',
                       ),
                     ),
@@ -702,7 +702,7 @@ class StatRow extends StatelessWidget {
           Text(
             trailing,
             style: AppTextStyles.label.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: trailingColor,
             ),
           ),
@@ -820,7 +820,7 @@ class StatSectionHeader extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: AppTextStyles.headline.copyWith(fontSize: 24),
+                    style: AppTextStyles.headline.copyWith(fontSize: 22),
                   ),
                   if (note != null)
                     Text(
@@ -866,7 +866,7 @@ class StatNumber extends StatelessWidget {
               fit: BoxFit.scaleDown,
               child: Text(
                 value,
-                style: AppTextStyles.headline.copyWith(fontSize: 20),
+                style: AppTextStyles.headline.copyWith(fontSize: 22),
               ),
             ),
             Text(

@@ -31,7 +31,7 @@ import 'widgets/offline_banner.dart';
 import 'widgets/proactive_suggestions_banner.dart';
 import 'widgets/quick_capture_sheet.dart';
 import 'widgets/tactile_button.dart';
-import 'widgets/hand_drawn_tab_icon.dart';
+import 'widgets/app_nav_bar.dart';
 import 'widgets/animations/app_transitions.dart';
 import 'services/onboarding_applier.dart';
 import 'services/first_steps.dart';
@@ -447,13 +447,6 @@ class MainShellState extends State<MainShell> {
   /// navegación se añadirá aquí condicionada a
   /// _prefs.isModuleEnabled(HomeModule.batchCooking). El flag ya se persiste
   /// hoy aunque todavía no haya pieza visible que gobernar.
-  static HandDrawnTab _drawnTab(TabId id) => switch (id) {
-    TabId.inicio => HandDrawnTab.inicio,
-    TabId.comidas => HandDrawnTab.comidas,
-    TabId.compra => HandDrawnTab.compra,
-    TabId.tareas => HandDrawnTab.tareas,
-  };
-
   List<_TabDescriptor> _buildTabs() {
     return [for (final id in computeVisibleTabIds(_prefs)) _descriptorFor(id)];
   }
@@ -466,15 +459,15 @@ class MainShellState extends State<MainShell> {
         return _TabDescriptor(
           id: id,
           page: ComidasTab(key: _comidasKey, showDiary: _prefs.trackCalories),
-          icon: Icons.restaurant_menu_outlined,
-          selectedIcon: Icons.restaurant_menu,
+          icon: Icons.restaurant_rounded,
+          selectedIcon: Icons.restaurant_rounded,
         );
       case TabId.compra:
         return _TabDescriptor(
           id: id,
           page: CompraTab(key: _compraKey, initialSubTab: _compraInitialSubTab),
-          icon: Icons.shopping_cart_outlined,
-          selectedIcon: Icons.shopping_cart,
+          icon: Icons.shopping_basket_outlined,
+          selectedIcon: Icons.shopping_basket_rounded,
         );
       case TabId.inicio:
         return _TabDescriptor(
@@ -714,15 +707,6 @@ class MainShellState extends State<MainShell> {
           icon: t.icon,
           selectedIcon: t.selectedIcon,
           label: context.l.tabLabel(t.id.name),
-          // Cocina cálida: iconos con el trazo a mano de las ilustraciones.
-          iconBuilder: AppColors.warm && !AppColors.sober
-              ? (color, size, selected) => HandDrawnTabIcon(
-                  tab: _drawnTab(t.id),
-                  color: color,
-                  size: size,
-                  selected: selected,
-                )
-              : null,
         ),
     ];
     // Avisos ARRIBA (servidor caído / incidencia y Asistente Proactivo) +
@@ -844,7 +828,11 @@ class MainShellState extends State<MainShell> {
         ),
       );
     }
-    final darkBar = AppColors.warm && !AppColors.dark;
+    final action = FloatingNavAction(
+      icon: Icons.add_rounded,
+      tooltip: context.l.captureTitle,
+      onPressed: _openGlobalCapture,
+    );
     // La pestaña elegida se pinta con el color de su sección.
     final sec = SectionColors.of(sectionOfTab(_tabs[_index].id));
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -852,40 +840,37 @@ class MainShellState extends State<MainShell> {
       child: Scaffold(
         backgroundColor: AppColors.cream,
         body: tourLayer == null ? body : Stack(children: [body, tourLayer]),
-        // Barra flotante compartida (packages/prez_ui): 4 pestañas + botón "+"
-        // global con el borde y sombra del estilo táctil.
-        bottomNavigationBar: SafeArea(
-          top: false,
-          minimum: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-          // Durante el tour la barra solo enseña dónde está cada cosa.
-          child: IgnorePointer(
-            ignoring: tour != null,
-            child: FloatingNavBar(
-              items: navItems,
-              selectedIndex: _index,
-              onSelected: _onDestinationSelected,
-              action: FloatingNavAction(
-                icon: Icons.add_rounded,
-                tooltip: context.l.captureTitle,
-                onPressed: _openGlobalCapture,
-              ),
-              // Cocina cálida: barra oscura de tinta, pastilla crema y "+" terracota.
-              backgroundColor: darkBar ? AppColors.ink : AppColors.card,
-              border: darkBar
-                  ? null
-                  : Border.all(color: AppColors.cardEdge, width: 1),
-              indicatorColor: sec.navFill,
-              selectedColor: sec.onNavFill,
-              unselectedColor: darkBar
-                  ? const Color(0xFFB9AC9C)
-                  : AppColors.inkMuted,
-              actionColor: AppColors.terracotta,
-              actionForegroundColor: AppColors.onTerracotta,
-              shadow: darkBar ? AppElevation.level1 : AppElevation.level2,
-              duration: AppMotion.slow,
-              curve: AppMotion.springCurve(AppMotion.fluidDefault),
-            ),
-          ),
+        // Durante el tour la barra solo enseña dónde está cada cosa.
+        bottomNavigationBar: IgnorePointer(
+          ignoring: tour != null,
+          child: AppColors.warm
+              ? AppNavBar(
+                  items: navItems,
+                  selectedIndex: _index,
+                  onSelected: _onDestinationSelected,
+                  action: action,
+                )
+              // Clásico: barra flotante compartida (packages/prez_ui).
+              : SafeArea(
+                  top: false,
+                  minimum: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: FloatingNavBar(
+                    items: navItems,
+                    selectedIndex: _index,
+                    onSelected: _onDestinationSelected,
+                    action: action,
+                    backgroundColor: AppColors.card,
+                    border: Border.all(color: AppColors.cardEdge, width: 1),
+                    indicatorColor: sec.navFill,
+                    selectedColor: sec.onNavFill,
+                    unselectedColor: AppColors.inkMuted,
+                    actionColor: AppColors.terracotta,
+                    actionForegroundColor: AppColors.onTerracotta,
+                    shadow: AppElevation.level2,
+                    duration: AppMotion.slow,
+                    curve: AppMotion.springCurve(AppMotion.fluidDefault),
+                  ),
+                ),
         ),
       ),
     );
@@ -929,7 +914,7 @@ class _SideNav extends StatelessWidget {
                 Row(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       child: Image.asset(
                         'assets/brand/app_icon.png',
                         width: 40,
@@ -991,9 +976,9 @@ class _SideNavTile extends StatelessWidget {
       button: true,
       child: Material(
         color: selected ? AppColors.wood : Colors.transparent,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: InkWell(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

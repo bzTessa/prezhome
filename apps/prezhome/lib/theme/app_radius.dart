@@ -2,22 +2,21 @@ import 'package:flutter/widgets.dart';
 
 /// Escala de radios de borde de PrezHome.
 ///
-/// Única fuente de verdad para los `borderRadius`: 10 botones y chips, 14
-/// celdas (despensa, tareas, compra) y 20 tarjetas grandes y hojas, más un
-/// valor "pill" para chips totalmente redondeados.
+/// Única fuente de verdad para los `borderRadius`: 8 piezas pequeñas, 12
+/// botones y campos, y 20 paneles y hojas, más "pill" para lo redondo.
 ///
 /// Usa `BorderRadius.circular(AppRadius.lg)` o directamente los helpers
 /// `AppRadius.lgRadius`.
 class AppRadius {
   const AppRadius._();
 
-  /// 10 — botones, chips y elementos compactos.
-  static const double sm = 10;
+  /// 8 — fotos pequeñas, etiquetas y la opción elegida de un selector.
+  static const double sm = 8;
 
-  /// 14 — celdas de despensa, tareas y compra; campos de texto.
-  static const double md = 14;
+  /// 12 — botones, chips y campos de texto.
+  static const double md = 12;
 
-  /// 20 — tarjetas grandes, hojas y superficies destacadas.
+  /// 20 — paneles, fotos grandes y hojas.
   static const double lg = 20;
 
   /// 999 — pastilla totalmente redondeada (chips tipo "pill", avatares).

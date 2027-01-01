@@ -30,7 +30,7 @@ Future<SupermarketProduct?> showProductSearchSheet(
     useSafeArea: true,
     backgroundColor: AppColors.cream,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
     ),
     builder: (_) => ProductSearchSheet(
       initialQuery: initialQuery,
@@ -220,12 +220,16 @@ class _ProductSearchSheetState extends State<ProductSearchSheet> {
                               label: market.label,
                               child: InkWell(
                                 onTap: pick,
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(
+                                  AppRadius.md,
+                                ),
                                 child: AnimatedContainer(
                                   duration: AppMotion.fast,
                                   padding: const EdgeInsets.all(3),
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14),
+                                    borderRadius: BorderRadius.circular(
+                                      AppRadius.md,
+                                    ),
                                     border: Border.all(
                                       color: selected
                                           ? AppColors.ink
@@ -321,7 +325,7 @@ class _ProductSearchSheetState extends State<ProductSearchSheet> {
             child: Text(
               context.l.psOffData,
               textAlign: TextAlign.center,
-              style: AppTextStyles.bodyMuted.copyWith(fontSize: 12),
+              style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
             ),
           );
         }
@@ -437,7 +441,7 @@ class _ProductTile extends StatelessWidget {
                   height: 64,
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     border: Border.all(color: AppColors.cardEdge),
                   ),
                   clipBehavior: Clip.antiAlias,
@@ -461,7 +465,7 @@ class _ProductTile extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.ink,
                         ),
                       ),

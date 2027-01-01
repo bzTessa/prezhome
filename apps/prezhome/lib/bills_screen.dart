@@ -350,7 +350,9 @@ class _BillsScreenState extends State<BillsScreen> {
                   children: [
                     _summary(),
                     DecoratedBox(
-                      decoration: AppTheme.surfaceDecoration(radius: 18),
+                      decoration: AppTheme.surfaceDecoration(
+                        radius: AppRadius.lg,
+                      ),
                       child: Column(
                         children: [
                           for (var i = 0; i < sorted.length; i++) ...[

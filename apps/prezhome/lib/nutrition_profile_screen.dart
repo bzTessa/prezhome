@@ -240,7 +240,7 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                 // que haya cambiado. Así desaparece la antigua entrada
                 // "Cuestionario de perfil" separada y redundante.
                 InkWell(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   onTap: () async {
                     await Navigator.of(context).push(
                       MaterialPageRoute(
@@ -258,7 +258,7 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: AppColors.card,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       border: Border.all(color: AppColors.cardEdge, width: 1.2),
                     ),
                     child: Row(
@@ -268,7 +268,7 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                           height: 42,
                           decoration: BoxDecoration(
                             color: AppColors.peachBg,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           child: Icon(
                             Icons.tune_rounded,
@@ -283,7 +283,7 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                               Text(
                                 context.l.nutWizard,
                                 style: TextStyle(
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w700,
                                   fontSize: 15,
                                 ),
                               ),
@@ -312,8 +312,8 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                 Text(
                   context.l.nutHowCook,
                   style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -346,8 +346,8 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                 Text(
                   context.l.nutAmounts,
                   style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -402,7 +402,7 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                 const SizedBox(height: 16),
                 InkWell(
                   onTap: _pickBirthDate,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   child: InputDecorator(
                     decoration: _dec(context.l.nutBirthDate),
                     child: Text(
@@ -479,8 +479,8 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                     Text(
                       context.l.nutSplit,
                       style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const Spacer(),
@@ -492,7 +492,7 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                         color: _mealSplit.values.fold(0, (a, b) => a + b) == 100
                             ? Colors.green[700]
                             : AppColors.expired,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -526,7 +526,7 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                         child: Text(
                           '$value%',
                           textAlign: TextAlign.right,
-                          style: const TextStyle(fontWeight: FontWeight.bold),
+                          style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
                     ],
@@ -537,7 +537,7 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                 // --- Comidas en casa por día (comer fuera) ---
                 Text(
                   context.l.nutAtHome,
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -564,10 +564,9 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
 
                 FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.ink,
-                    foregroundColor: AppColors.cream,
+                    backgroundColor: AppColors.action,
+                    foregroundColor: AppColors.onAction,
                     minimumSize: const Size.fromHeight(52),
-                    shape: const StadiumBorder(),
                   ),
                   onPressed: _saving ? null : _save,
                   child: _saving
@@ -575,8 +574,8 @@ class _NutritionProfileScreenState extends State<NutritionProfileScreen> {
                       : Text(
                           context.l.nutSave,
                           style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 17,
                           ),
                         ),
                 ),
@@ -604,12 +603,12 @@ class _ModeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: selected ? AppColors.terracottaBg : AppColors.card,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(
             color: selected ? AppColors.terracotta : AppColors.cardEdge,
             width: selected ? 1.8 : 1,
@@ -626,7 +625,7 @@ class _ModeCard extends StatelessWidget {
                   Text(
                     title,
                     style: const TextStyle(
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w700,
                       fontSize: 15,
                     ),
                   ),
@@ -672,8 +671,8 @@ class _ResultCard extends StatelessWidget {
                 Text(
                   context.l.nutDailyTarget,
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 17,
                     color: AppColors.ink,
                   ),
                 ),
@@ -683,7 +682,7 @@ class _ResultCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 28,
                     letterSpacing: -0.6,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.woodDark,
                   ),
                 ),
@@ -726,8 +725,8 @@ class _Macro extends StatelessWidget {
         Text(
           value,
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            fontSize: 17,
             color: AppColors.ink,
           ),
         ),

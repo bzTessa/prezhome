@@ -1134,7 +1134,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
     child: Text(
       row.label.sentenceCase,
       style: AppTextStyles.label.copyWith(
-        fontSize: 11.5,
+        fontSize: 13,
         fontWeight: FontWeight.w700,
         color: AppColors.inkMuted,
       ),
@@ -1295,7 +1295,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
               height: 34,
               decoration: BoxDecoration(
                 color: AppColors.terracottaBg,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(
                 Icons.soup_kitchen_outlined,
@@ -1349,7 +1349,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
     height: size,
     decoration: BoxDecoration(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       border: Border.all(color: AppColors.line),
     ),
     clipBehavior: Clip.antiAlias,
@@ -1517,8 +1517,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
                               child: Text(
                                 context.l.panOpenedBadge,
                                 style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w800,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.soon,
                                 ),
                               ),
@@ -1542,7 +1542,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      fontSize: 12.5,
+                                      fontSize: 13,
                                       fontWeight: FontWeight.w700,
                                       color: expiry.$2,
                                     ),
@@ -1580,7 +1580,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                               Text(
                                 context.l.panThawToFridge,
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.frost,
                                 ),
@@ -1848,7 +1848,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: SingleChildScrollView(
@@ -1869,7 +1869,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     height: 56,
                     decoration: BoxDecoration(
                       color: AppColors.iconTile,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       border: Border.all(color: AppColors.cardEdge),
                     ),
                     clipBehavior: Clip.antiAlias,
@@ -2306,7 +2306,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
       context: context,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) {
@@ -2415,7 +2415,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
       backgroundColor: AppColors.cream,
       showDragHandle: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: Column(
@@ -2497,7 +2497,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
       useSafeArea: true,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
         expand: false,
@@ -2523,8 +2523,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     child: Text(
                       context.l.panUsedHistory,
                       style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 17,
                         color: AppColors.ink,
                       ),
                     ),

@@ -154,7 +154,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
       color: AppColors.card,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       border: Border.all(color: AppColors.line),
     ),
     child: Row(
@@ -254,7 +254,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: AppColors.expiredBg,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       child: Row(
         children: [
@@ -383,7 +383,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
       context: context,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: Column(
@@ -1051,7 +1051,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                         decoration: BoxDecoration(
                           color: AppColors.cream,
                           borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(28),
+                            top: Radius.circular(AppRadius.lg),
                           ),
                         ),
                       ),
@@ -1372,7 +1372,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                               have.length + split.missing.length,
                             ),
                       style: TextStyle(
-                        fontSize: 13.5,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: AppColors.inkMuted,
                       ),
@@ -1646,7 +1646,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     Text(
                       context.l.diaServings,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.inkMuted,
                       ),
@@ -1654,8 +1654,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     Text(
                       _servingsText(_servingsNow),
                       style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.ink,
                       ),
                     ),
@@ -1672,8 +1672,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               Text(
                 '$_servingsNow',
                 style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w900,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               IconButton(
@@ -1736,7 +1736,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                   ? context.l.rdHaveAll
                   : context.l.rdHaveSome(haveCount, total),
               style: TextStyle(
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: AppColors.ink,
               ),
             ),
@@ -1794,13 +1794,13 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     if (p.prefix.isNotEmpty)
                       TextSpan(
                         text: '${p.prefix}  ',
-                        style: const TextStyle(fontWeight: FontWeight.w800),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                     TextSpan(text: p.name),
                   ],
                 ),
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 17,
                   color: checked ? AppColors.inkMuted : AppColors.ink,
                   decoration: checked ? TextDecoration.lineThrough : null,
                 ),
@@ -1867,7 +1867,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                   ],
                 ),
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 17,
                   decoration: checked ? TextDecoration.lineThrough : null,
                 ),
               ),
@@ -1911,8 +1911,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         Text(
           text,
           style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w800,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
             color: fg,
           ),
         ),
@@ -1937,9 +1937,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
         color: done ? AppColors.card.withValues(alpha: 0.5) : AppColors.card,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         child: InkWell(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           onTap: () {
             HapticFeedback.selectionClick();
             setState(() => done ? _doneSteps.remove(i) : _doneSteps.add(i));
@@ -1966,7 +1966,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       : Text(
                           '${i + 1}',
                           style: TextStyle(
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: AppColors.cream,
                           ),
                         ),
@@ -1979,7 +1979,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       Text(
                         step,
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 17,
                           height: 1.4,
                           color: done ? AppColors.inkMuted : AppColors.ink,
                           decoration: done ? TextDecoration.lineThrough : null,
@@ -2029,8 +2029,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               Text(
                 context.l.rdPerServingTitle,
                 style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 17,
                 ),
               ),
               const SizedBox(height: 12),
@@ -2060,7 +2060,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                   padding: const EdgeInsets.only(top: 10),
                   child: Text(
                     '${r.kcalPer100g!.toStringAsFixed(0)} kcal / 100 g',
-                    style: TextStyle(color: AppColors.inkMuted, fontSize: 12),
+                    style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
                   ),
                 ),
               if (_cost != null) ...[
@@ -2081,7 +2081,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     const Spacer(),
                     Text(
                       context.l.rdTotal(money(_cost!.total)),
-                      style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
+                      style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
                     ),
                   ],
                 ),
@@ -2090,7 +2090,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
                       context.l.rdApproxCost,
-                      style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
+                      style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
                     ),
                   ),
               ],
@@ -2132,7 +2132,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     final pill = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(999),
     );
-    const text = TextStyle(fontSize: 16, fontWeight: FontWeight.w700);
+    const text = TextStyle(fontSize: 17, fontWeight: FontWeight.w700);
     return ColoredBox(
       color: AppColors.cream,
       child: SafeArea(
@@ -2194,7 +2194,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                         child: FilledButton(
                           onPressed: () => _startCook(r, steps),
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.ink,
+                            backgroundColor: AppColors.action,
                             foregroundColor: AppColors.card,
                             shape: pill,
                             textStyle: text,
@@ -2247,14 +2247,14 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                   child: FilledButton.icon(
                     onPressed: _finishCooking,
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.ink,
-                      foregroundColor: AppColors.cream,
+                      backgroundColor: AppColors.action,
+                      foregroundColor: AppColors.onAction,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(999),
                       ),
                       textStyle: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     icon: const Icon(Icons.check_circle_outline_rounded),
@@ -2273,14 +2273,14 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                         child: FilledButton.icon(
                           onPressed: () => _startCook(r, steps),
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.ink,
-                            foregroundColor: AppColors.cream,
+                            backgroundColor: AppColors.action,
+                            foregroundColor: AppColors.onAction,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(999),
                             ),
                             textStyle: const TextStyle(
                               fontSize: 17,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                           icon: const Icon(Icons.soup_kitchen_rounded),
@@ -2312,7 +2312,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             textStyle: const TextStyle(
                               fontSize: 15,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                           icon: const Icon(
@@ -2448,13 +2448,13 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                   Expanded(
                     child: Text(
                       name,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
                   Text(
                     '${grams.toStringAsFixed(0)} g · $kcal kcal',
                     style: TextStyle(
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.inkMuted,
                     ),
                   ),
@@ -2499,7 +2499,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         children: [
           Text(
             context.l.rdByProfile,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
           ),
           const SizedBox(height: 4),
           Text(
@@ -2519,12 +2519,12 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         Text(
           value,
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            fontSize: 17,
             color: AppColors.ink,
           ),
         ),
-        Text(label, style: TextStyle(color: AppColors.inkMuted, fontSize: 12)),
+        Text(label, style: TextStyle(color: AppColors.inkMuted, fontSize: 13)),
       ],
     );
   }

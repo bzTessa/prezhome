@@ -48,8 +48,8 @@ Future<NotCookingChoice?> showNotCookingSheet(
             child: Text(
               title.sentenceCase,
               style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
                 color: AppColors.inkMuted,
               ),
             ),
@@ -62,7 +62,7 @@ Future<NotCookingChoice?> showNotCookingSheet(
           }) => ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: 20),
             leading: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               child: SizedBox(width: 48, height: 48, child: leading),
             ),
             title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),

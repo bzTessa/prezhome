@@ -127,7 +127,7 @@ class SummaryList extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.cardEdge),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
@@ -155,7 +155,7 @@ class SummaryList extends StatelessWidget {
                           Text(
                             r.title,
                             style: AppTextStyles.bodyStrong.copyWith(
-                              fontSize: 15.5,
+                              fontSize: 15,
                             ),
                           ),
                           if (r.subtitle.isNotEmpty)
