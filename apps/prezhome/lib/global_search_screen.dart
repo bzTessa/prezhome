@@ -180,7 +180,9 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                   if (results[kind] case final hits?) ...[
                     _sectionTitle(kind, hits.length),
                     DecoratedBox(
-                      decoration: AppTheme.surfaceDecoration(radius: 18),
+                      decoration: AppTheme.surfaceDecoration(
+                        radius: AppRadius.lg,
+                      ),
                       child: Column(
                         children: [
                           for (var i = 0; i < hits.length; i++) ...[
@@ -228,8 +230,8 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
     child: Text(
       context.l.gsSection(kind.name).sentenceCase,
       style: TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.w800,
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
         color: AppColors.inkMuted,
       ),
     ),
@@ -267,7 +269,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
       onTap: () => _open(h),
       leading: h.recipe != null
           ? ClipRRect(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               child: RecipeImage(
                 recipe: h.recipe!,
                 width: 40,
@@ -281,7 +283,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
               height: 40,
               decoration: BoxDecoration(
                 color: bg,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(icon, size: 20, color: fg),
             ),

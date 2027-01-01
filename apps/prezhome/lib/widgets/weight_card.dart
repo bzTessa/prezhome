@@ -74,7 +74,7 @@ class _WeightCardState extends State<WeightCard> {
     final change = weightChange(entries);
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: AppTheme.surfaceDecoration(radius: 20),
+      decoration: AppTheme.surfaceDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -93,7 +93,7 @@ class _WeightCardState extends State<WeightCard> {
                       Text(
                         '${_kg(last.kg)} kg',
                         style: AppTextStyles.numeric(
-                          AppFonts.serif(fontSize: 30, color: AppColors.ink),
+                          AppFonts.serif(fontSize: 28, color: AppColors.ink),
                         ),
                       ),
                       if (change != null)

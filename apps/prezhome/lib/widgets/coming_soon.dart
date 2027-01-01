@@ -31,14 +31,14 @@ class ComingSoon extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
               decoration: BoxDecoration(
                 color: AppColors.wood,
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
               ),
               child: Text(
                 context.l.comingSoon,
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,
-                  fontSize: 12,
+                  fontSize: 13,
                 ),
               ),
             ),
@@ -46,7 +46,7 @@ class ComingSoon extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
             Text(

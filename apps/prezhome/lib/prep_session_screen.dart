@@ -744,7 +744,7 @@ class _PrepSessionScreenState extends State<PrepSessionScreen> {
                           child: Text(
                             '${i + 1}',
                             style: TextStyle(
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.terracottaText,
                             ),
                           ),

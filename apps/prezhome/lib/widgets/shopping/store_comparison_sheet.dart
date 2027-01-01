@@ -1114,7 +1114,7 @@ class _SplitStoreCard extends StatelessWidget {
                 money(total),
                 style: AppTextStyles.numeric(
                   AppTextStyles.title,
-                ).copyWith(fontWeight: FontWeight.w800),
+                ).copyWith(fontWeight: FontWeight.w700),
               ),
             ],
           ),
@@ -1250,7 +1250,7 @@ class _StoreCard extends StatelessWidget {
                           money(total),
                           style: AppTextStyles.numeric(
                             AppTextStyles.title,
-                          ).copyWith(fontSize: 20, fontWeight: FontWeight.w800),
+                          ).copyWith(fontSize: 22, fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(height: 2),
                         if (cheapest)
@@ -1360,7 +1360,7 @@ class _Pill extends StatelessWidget {
     child: Text(
       text,
       style: AppTextStyles.label.copyWith(
-        fontSize: 12,
+        fontSize: 13,
         color: fg,
         fontWeight: FontWeight.w700,
       ),
@@ -1477,12 +1477,12 @@ class _LineRow extends StatelessWidget {
               if (perPack != null)
                 Text(
                   perPack,
-                  style: AppTextStyles.labelMuted.copyWith(fontSize: 12),
+                  style: AppTextStyles.labelMuted.copyWith(fontSize: 13),
                 ),
               if (perUnit != null)
                 Text(
                   perUnit,
-                  style: AppTextStyles.labelMuted.copyWith(fontSize: 12),
+                  style: AppTextStyles.labelMuted.copyWith(fontSize: 13),
                 ),
               if (badge != null) ...[const SizedBox(height: 2), badge],
             ],
@@ -1511,7 +1511,7 @@ class _MissingRow extends StatelessWidget {
             height: size,
             decoration: BoxDecoration(
               color: AppColors.iconTile,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Icon(
               Icons.remove_shopping_cart_outlined,

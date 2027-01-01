@@ -7848,7 +7848,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get stDrawingsSub =>
-      'Danas, Kupovina i donja traka s crtežima. Bez njih, jednostavnije.';
+      'Mačka i crteži (Danas, Obroci, Kupovina, Dom). Bez njih, jednostavnije.';
 
   @override
   String homeDayRing(int done, int total) {

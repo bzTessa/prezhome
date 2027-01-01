@@ -109,8 +109,8 @@ class WeekDayStrip extends StatelessWidget {
               Text(
                 abbr,
                 style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
                   color: isSelected
                       ? AppColors.terracottaText
                       : AppColors.inkMuted,
@@ -135,8 +135,8 @@ class WeekDayStrip extends StatelessWidget {
                 child: Text(
                   '${d.day}',
                   style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
                     color: isSelected ? AppColors.onTerracotta : AppColors.ink,
                   ),
                 ),
@@ -267,7 +267,7 @@ class MealSlotCard extends StatelessWidget {
                           height: 40,
                           decoration: BoxDecoration(
                             color: s.bg,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           child: Icon(s.icon, color: s.fg, size: 20),
                         ),
@@ -281,8 +281,8 @@ class MealSlotCard extends StatelessWidget {
                                   Text(
                                     context.l.mealType(mealType).sentenceCase,
                                     style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w800,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
                                       color: s.fg,
                                     ),
                                   ),
@@ -293,7 +293,7 @@ class MealSlotCard extends StatelessWidget {
                                           ? context.l.ppFastTime(time!)
                                           : time!,
                                       style: TextStyle(
-                                        fontSize: 12,
+                                        fontSize: 13,
                                         fontWeight: FontWeight.w600,
                                         color: AppColors.inkMuted,
                                       ),
@@ -307,7 +307,7 @@ class MealSlotCard extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 14.5,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.inkMuted,
                                 ),
@@ -345,7 +345,9 @@ class MealSlotCard extends StatelessWidget {
                                   height: 64,
                                   decoration: BoxDecoration(
                                     color: s.bg,
-                                    borderRadius: BorderRadius.circular(16),
+                                    borderRadius: BorderRadius.circular(
+                                      AppRadius.md,
+                                    ),
                                   ),
                                   child: Icon(s.icon, color: s.fg, size: 28),
                                 ),
@@ -376,8 +378,8 @@ class MealSlotCard extends StatelessWidget {
                                               .mealType(mealType)
                                               .sentenceCase,
                                           style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w800,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w700,
                                             color: s.fg,
                                           ),
                                         ),
@@ -388,7 +390,7 @@ class MealSlotCard extends StatelessWidget {
                                                 ? context.l.ppFastTime(time!)
                                                 : time!,
                                             style: TextStyle(
-                                              fontSize: 12,
+                                              fontSize: 13,
                                               fontWeight: FontWeight.w600,
                                               color: AppColors.inkMuted,
                                             ),
@@ -399,7 +401,7 @@ class MealSlotCard extends StatelessWidget {
                                           Text(
                                             context.l.ppEatOut,
                                             style: TextStyle(
-                                              fontSize: 12,
+                                              fontSize: 13,
                                               fontWeight: FontWeight.w700,
                                               color: AppColors.inkMuted,
                                             ),
@@ -415,8 +417,8 @@ class MealSlotCard extends StatelessWidget {
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w800,
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.w700,
                                         color: empty
                                             ? AppColors.inkMuted
                                             : AppColors.ink,
@@ -450,7 +452,7 @@ class MealSlotCard extends StatelessWidget {
                                             Text(
                                               context.l.planLeftover,
                                               style: TextStyle(
-                                                fontSize: 12,
+                                                fontSize: 13,
                                                 color: AppColors.woodDark,
                                                 fontWeight: FontWeight.w600,
                                               ),
@@ -472,7 +474,7 @@ class MealSlotCard extends StatelessWidget {
                                             Text(
                                               context.l.ppFromFreezer,
                                               style: TextStyle(
-                                                fontSize: 12,
+                                                fontSize: 13,
                                                 color: AppColors.frost,
                                                 fontWeight: FontWeight.w600,
                                               ),
@@ -524,7 +526,7 @@ class MealSlotCard extends StatelessWidget {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
-                                          fontSize: 14,
+                                          fontSize: 15,
                                           fontWeight: FontWeight.w700,
                                           color: skipped
                                               ? AppColors.inkMuted
@@ -607,8 +609,8 @@ class MealSlotCard extends StatelessWidget {
                           inFast ? context.l.ppFastTime(time!) : time!,
                       ].join(' · '),
                       style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.ink.withValues(alpha: 0.7),
                       ),
                     ),
@@ -629,8 +631,8 @@ class MealSlotCard extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 19,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.ink,
                 ),
               ),
@@ -645,7 +647,7 @@ class MealSlotCard extends StatelessWidget {
             child: Text(
               leftover ? context.l.planLeftover : context.l.ppFromFreezer,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: leftover ? AppColors.woodDark : AppColors.frost,
               ),
@@ -721,15 +723,15 @@ class PrepEventTile extends StatelessWidget {
                   Text(
                     '${_weekdayAbbr(context, d)} ${d.day}',
                     style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
                       color: s.fg,
                     ),
                   ),
                 Text(
                   event.title,
                   style: TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: AppColors.ink,
                   ),
@@ -741,7 +743,7 @@ class PrepEventTile extends StatelessWidget {
                     child: Text(
                       context.l.ppTapersAuto,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontStyle: FontStyle.italic,
                         color: AppColors.inkMuted,
                       ),
@@ -798,7 +800,7 @@ class _BatchRow extends StatelessWidget {
                 child: Text(
                   t.isEmpty ? t : t[0].toUpperCase() + t.substring(1),
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w700,
                     height: 1.25,
                     color: AppColors.ink,
@@ -808,7 +810,7 @@ class _BatchRow extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 context.l.ppServings(n),
-                style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
+                style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
               ),
             ],
           ),
@@ -861,7 +863,7 @@ class _BatchRow extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
               color: AppColors.ink,
             ),
@@ -908,7 +910,7 @@ class _StateChip extends StatelessWidget {
         Text(
           text,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: FontWeight.w700,
             color: fg,
           ),

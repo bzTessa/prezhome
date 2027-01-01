@@ -213,7 +213,7 @@ class _ZoneCard extends StatelessWidget {
           height: 150,
           decoration: BoxDecoration(
             color: s.bg,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
           ),
           clipBehavior: Clip.antiAlias,
           child: Stack(
@@ -234,7 +234,7 @@ class _ZoneCard extends StatelessWidget {
                       child: Text(
                         context.l.kitchenZone(z.zone.name),
                         maxLines: 1,
-                        style: AppTextStyles.headline.copyWith(fontSize: 21),
+                        style: AppTextStyles.headline.copyWith(fontSize: 22),
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -246,7 +246,7 @@ class _ZoneCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.numeric(
                         TextStyle(
-                          fontSize: 14,
+                          fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: AppColors.ink.withValues(alpha: 0.72),
                         ),
@@ -268,8 +268,8 @@ class _ZoneCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
                             color: Colors.white,
                           ),
                         ),

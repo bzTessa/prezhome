@@ -118,6 +118,26 @@ flutter:
     # Política de privacidad (copia de docs/privacidad.md) para leerla en Ajustes.
     - assets/legal/
 
+  # Letra de la app (licencia OFL, en google_fonts/).
+  fonts:
+    - family: Figtree
+      fonts:
+        - asset: google_fonts/Figtree-Regular.ttf
+        - asset: google_fonts/Figtree-Medium.ttf
+          weight: 500
+        - asset: google_fonts/Figtree-SemiBold.ttf
+          weight: 600
+        - asset: google_fonts/Figtree-Bold.ttf
+          weight: 700
+    - family: Bricolage
+      fonts:
+        - asset: google_fonts/BricolageGrotesque-Medium.ttf
+          weight: 500
+        - asset: google_fonts/BricolageGrotesque-Bold.ttf
+          weight: 700
+        - asset: google_fonts/BricolageGrotesque-ExtraBold.ttf
+          weight: 800
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

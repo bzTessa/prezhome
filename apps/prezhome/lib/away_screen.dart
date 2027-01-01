@@ -264,7 +264,7 @@ class _AwayScreenState extends State<AwayScreen> {
         : l.awAwayUntil(shortDate(context, t.until));
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: AppTheme.surfaceDecoration(radius: 18),
+      decoration: AppTheme.surfaceDecoration(radius: AppRadius.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -307,8 +307,8 @@ class _AwayScreenState extends State<AwayScreen> {
     child: Text(
       text.sentenceCase,
       style: TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.w800,
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
         color: AppColors.inkMuted,
       ),
     ),
@@ -323,7 +323,7 @@ class _AwayScreenState extends State<AwayScreen> {
       );
     }
     return DecoratedBox(
-      decoration: AppTheme.surfaceDecoration(radius: 18),
+      decoration: AppTheme.surfaceDecoration(radius: AppRadius.lg),
       child: Column(
         children: [
           for (var i = 0; i < _expiring.length; i++) ...[
@@ -369,7 +369,7 @@ class _AwayScreenState extends State<AwayScreen> {
           ),
         ),
         DecoratedBox(
-          decoration: AppTheme.surfaceDecoration(radius: 18),
+          decoration: AppTheme.surfaceDecoration(radius: AppRadius.lg),
           child: Column(
             children: [
               for (final (key, text) in items)

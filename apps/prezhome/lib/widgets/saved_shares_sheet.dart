@@ -11,7 +11,7 @@ Future<String?> showSavedSharesSheet(BuildContext context, List<String> items) {
     isScrollControlled: true,
     backgroundColor: AppColors.cream,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
     ),
     builder: (_) => _SavedSharesSheet(items: items),
   );
@@ -101,9 +101,8 @@ class _SavedSharesSheetState extends State<_SavedSharesSheet> {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.ink,
-              foregroundColor: AppColors.cream,
-              shape: const StadiumBorder(),
+              backgroundColor: AppColors.action,
+              foregroundColor: AppColors.onAction,
             ),
             onPressed: () => Navigator.of(context).pop(text),
             child: Text(context.l.arImportBtn),

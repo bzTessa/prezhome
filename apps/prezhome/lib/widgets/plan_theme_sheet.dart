@@ -29,7 +29,7 @@ Future<String?> showPlanThemeSheet(BuildContext context) {
     useSafeArea: true,
     backgroundColor: AppColors.cream,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
     ),
     builder: (ctx) => DraggableScrollableSheet(
       expand: false,
@@ -120,7 +120,7 @@ class _ThemeCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.bodyMuted.copyWith(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     height: 1.25,
                   ),
                 ),

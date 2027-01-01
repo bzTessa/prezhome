@@ -51,7 +51,7 @@ class _Card extends StatelessWidget {
     return Material(
       color: AppColors.card,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         side: BorderSide(color: AppColors.cardEdge),
       ),
       clipBehavior: Clip.antiAlias,
@@ -77,8 +77,8 @@ class _Card extends StatelessWidget {
                   child: Text(
                     l.fsProgress(state.doneCount, steps.length),
                     style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.sage,
                     ),
                   ),

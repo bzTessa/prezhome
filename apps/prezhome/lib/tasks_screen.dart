@@ -1089,10 +1089,7 @@ class TasksScreenState extends State<TasksScreen> {
             ),
             FilledButton(
               onPressed: _splitting ? null : () => _autoSplit(data),
-              style: FilledButton.styleFrom(
-                minimumSize: const Size(0, 40),
-                shape: const StadiumBorder(),
-              ),
+              style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
               child: Text(context.l.tskSplitDo),
             ),
           ],
@@ -1173,7 +1170,7 @@ class TasksScreenState extends State<TasksScreen> {
               height: 44,
               decoration: BoxDecoration(
                 color: c.tint,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(Icons.cleaning_services_rounded, color: c.color),
             ),
@@ -1196,10 +1193,7 @@ class TasksScreenState extends State<TasksScreen> {
             const SizedBox(width: 8),
             FilledButton(
               onPressed: _enableTasks,
-              style: FilledButton.styleFrom(
-                minimumSize: const Size(0, 40),
-                shape: const StadiumBorder(),
-              ),
+              style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
               child: Text(context.l.casaTurnOn),
             ),
           ],
@@ -1906,7 +1900,7 @@ class _Scoreboard extends StatelessWidget {
                                 formatter: (v) => context.l.tskPts(v.round()),
                                 style: AppTextStyles.numeric(
                                   AppTextStyles.bodyStrong,
-                                ).copyWith(fontWeight: FontWeight.w800),
+                                ).copyWith(fontWeight: FontWeight.w700),
                               ),
                             ],
                           ),
@@ -1985,8 +1979,8 @@ class _CatchUpCard extends StatelessWidget {
         FilledButton(
           onPressed: onTap,
           style: FilledButton.styleFrom(
-            backgroundColor: AppColors.ink,
-            foregroundColor: AppColors.cream,
+            backgroundColor: AppColors.action,
+            foregroundColor: AppColors.onAction,
             visualDensity: VisualDensity.compact,
           ),
           child: Text(context.l.tskCatchUp),
@@ -2136,7 +2130,7 @@ class _SectionTitle extends StatelessWidget {
           _Avatar(name: a, id: avatarId, size: 26),
           const SizedBox(width: 2),
         ],
-        Text(text, style: AppTextStyles.headline.copyWith(fontSize: 20)),
+        Text(text, style: AppTextStyles.headline.copyWith(fontSize: 22)),
         if (count case final c?) ...[
           const SizedBox(width: AppSpacing.sm),
           _Pill(text: '$c', bg: AppColors.line, fg: AppColors.inkMuted),
@@ -2271,7 +2265,7 @@ class _Pill extends StatelessWidget {
     ),
     child: Text(
       text,
-      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: fg),
+      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fg),
     ),
   );
 }
@@ -2408,7 +2402,7 @@ class _TaskTile extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 15,
                           height: 1.2,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.ink,
                         ),
                       ),
@@ -2424,7 +2418,7 @@ class _TaskTile extends StatelessWidget {
                             : meta,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.bodyMuted.copyWith(fontSize: 12),
+                        style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
                       ),
                     ],
                   ),
@@ -2462,7 +2456,7 @@ class _TodayHeader extends StatelessWidget {
         Expanded(
           child: Text(
             context.l.today,
-            style: AppTextStyles.headline.copyWith(fontSize: 24),
+            style: AppTextStyles.headline.copyWith(fontSize: 22),
           ),
         ),
         if (total > 0)
@@ -2628,7 +2622,7 @@ class _WeekSplit extends StatelessWidget {
                       child: Container(
                         decoration: BoxDecoration(
                           color: _personBar(members[id]!),
-                          borderRadius: BorderRadius.circular(6),
+                          borderRadius: BorderRadius.circular(AppRadius.sm),
                         ),
                       ),
                     ),
@@ -2686,8 +2680,8 @@ class _PointsBadge extends StatelessWidget {
         Text(
           '+$points',
           style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w800,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
             color: AppColors.ink,
           ),
         ),
@@ -2759,7 +2753,7 @@ class _UpcomingRow extends StatelessWidget {
                       meta,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.bodyMuted.copyWith(fontSize: 12),
+                      style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
                     ),
                 ],
               ),
@@ -3647,12 +3641,12 @@ class _TaskSheetState extends State<_TaskSheet> {
               onPressed: _canSave ? _save : null,
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(52),
-                backgroundColor: AppColors.ink,
-                foregroundColor: AppColors.cream,
+                backgroundColor: AppColors.action,
+                foregroundColor: AppColors.onAction,
               ),
               child: Text(
                 _editing ? context.l.save : context.l.tskAdd,
-                style: const TextStyle(fontWeight: FontWeight.w800),
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
           ],
@@ -3769,7 +3763,7 @@ class _PresetTile extends StatelessWidget {
                   height: 40,
                   decoration: BoxDecoration(
                     color: bg,
-                    borderRadius: BorderRadius.circular(13),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   child: Icon(icon ?? kind.icon, color: fg, size: 22),
                 ),
@@ -3780,7 +3774,7 @@ class _PresetTile extends StatelessWidget {
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 13,
                   height: 1.15,
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,

@@ -234,7 +234,7 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
                     context.l.homeLastStep,
                     textAlign: TextAlign.center,
                     style: AppFonts.serif(
-                      fontSize: 32,
+                      fontSize: 28,
                       letterSpacing: -0.4,
                       color: AppColors.ink,
                     ),
@@ -244,7 +244,7 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
                     context.l.homeCreateHint,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 17,
                       height: 1.4,
                       color: AppColors.inkMuted,
                     ),
@@ -269,7 +269,7 @@ class _HomeOnboardingScreenState extends State<HomeOnboardingScreen> {
                             child: Text(
                               context.l.homeInvited,
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 17,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.ink,
                               ),

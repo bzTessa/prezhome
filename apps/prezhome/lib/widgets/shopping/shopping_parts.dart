@@ -127,7 +127,7 @@ class ShoppingSummaryHeader extends StatelessWidget {
                   Text(
                     '$done/$total',
                     style: AppTextStyles.numeric(
-                      AppTextStyles.title.copyWith(fontWeight: FontWeight.w800),
+                      AppTextStyles.title.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
                   if (estimate != null)
@@ -137,7 +137,7 @@ class ShoppingSummaryHeader extends StatelessWidget {
                           '≈ ${money(v)}'
                           '${unpriced > 0 ? context.l.shopUnpriced(unpriced) : ''}',
                       style: AppTextStyles.bodyMuted.copyWith(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                     ),
@@ -186,7 +186,7 @@ class ShoppingSummaryHeader extends StatelessWidget {
                 50 +
                 textW(
                   context.l.shopStoreModeOn,
-                  const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                  const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                 );
             final roomy = box.maxWidth >= chipW + buttonW + 64;
             return Row(
@@ -273,7 +273,7 @@ class ShoppingSummaryHeader extends StatelessWidget {
                         ),
                         minimumSize: const Size(0, 34),
                         textStyle: const TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -754,7 +754,7 @@ class ShoppingAisleHeader extends StatelessWidget {
                         fontSize: 15,
                         fontWeight: complete
                             ? FontWeight.w600
-                            : FontWeight.w800,
+                            : FontWeight.w700,
                         color: titleColor,
                       ),
                     ),
@@ -955,13 +955,15 @@ class ShoppingItemTile extends StatelessWidget {
                     height: 42,
                     decoration: BoxDecoration(
                       color: AppColors.iconTile,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                     foregroundDecoration: BoxDecoration(
                       color: checked
                           ? AppColors.card.withValues(alpha: 0.45)
                           : null,
-                      borderRadius: checked ? BorderRadius.circular(10) : null,
+                      borderRadius: checked
+                          ? BorderRadius.circular(AppRadius.md)
+                          : null,
                     ),
                     clipBehavior: Clip.antiAlias,
                     alignment: Alignment.center,
@@ -998,7 +1000,7 @@ class ShoppingItemTile extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 12,
+                              fontSize: 13,
                               color: checked
                                   ? AppColors.inkMuted.withValues(alpha: 0.72)
                                   : AppColors.inkMuted,
@@ -1057,7 +1059,7 @@ class ShoppingItemTile extends StatelessWidget {
                       qty,
                       style: TextStyle(
                         fontFeatures: const [FontFeature.tabularFigures()],
-                        fontSize: 14,
+                        fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: checked
                             ? AppColors.inkMuted
@@ -1288,7 +1290,7 @@ class _QuantityStepperState extends State<QuantityStepper> {
                     maxLines: 1,
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.ink,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
@@ -1406,7 +1408,7 @@ class SuggestionCard extends StatelessWidget {
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
-        fontSize: 12.5,
+        fontSize: 13,
         height: 1.2,
         fontWeight: FontWeight.w700,
         color: AppColors.ink,
@@ -1418,16 +1420,16 @@ class SuggestionCard extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: added ? AppColors.sageBg : AppColors.card,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onAdd,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           child: Container(
             width: expand ? null : (photo == null ? 128 : 108),
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               border: Border.all(
                 color: added ? AppColors.done : AppColors.cardEdge,
               ),
@@ -1443,7 +1445,7 @@ class SuggestionCard extends StatelessWidget {
                         child: Container(
                           decoration: BoxDecoration(
                             color: AppColors.iconTile,
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           clipBehavior: Clip.antiAlias,
                           alignment: Alignment.center,
@@ -1474,7 +1476,7 @@ class SuggestionCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 11.5,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: color,
                         fontFeatures: const [FontFeature.tabularFigures()],
@@ -1518,7 +1520,7 @@ class ShoppingGridTile extends StatelessWidget {
 
   Widget _compact(BuildContext context) {
     final qty = quantityLabel?.trim() ?? '';
-    final radius = BorderRadius.circular(20);
+    final radius = BorderRadius.circular(AppRadius.lg);
     final sec = SectionColors.of(AppSection.compra);
     final fade = AppMotion.effectiveDuration(
       AppMotion.fast,
@@ -1581,7 +1583,7 @@ class ShoppingGridTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 13.5,
+                      fontSize: 13,
                       height: 1.2,
                       fontWeight: checked ? FontWeight.w500 : FontWeight.w700,
                       color: checked ? AppColors.inkMuted : AppColors.ink,
@@ -1599,7 +1601,7 @@ class ShoppingGridTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: checked ? sec.text : AppColors.inkMuted,
                   ),
@@ -1622,7 +1624,7 @@ class ShoppingGridTile extends StatelessWidget {
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontSize: 13.5,
+          fontSize: 13,
           height: 1.2,
           fontWeight: FontWeight.w700,
           color: AppColors.ink,
@@ -1637,7 +1639,7 @@ class ShoppingGridTile extends StatelessWidget {
               qty,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: AppColors.woodDark,
               ),
@@ -1647,8 +1649,8 @@ class ShoppingGridTile extends StatelessWidget {
             Text(
               price!,
               style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w800,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
                 color: AppColors.ink,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
@@ -1700,7 +1702,9 @@ class ShoppingGridTile extends StatelessWidget {
                               Container(
                                 decoration: BoxDecoration(
                                   color: AppColors.iconTile,
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.md,
+                                  ),
                                 ),
                                 clipBehavior: Clip.antiAlias,
                                 alignment: Alignment.center,

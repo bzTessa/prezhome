@@ -206,8 +206,8 @@ class _CheckBurstState extends State<_CheckBurst>
                                 Text(
                                   '+$p',
                                   style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w900,
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w700,
                                     color: AppColors.ink,
                                   ),
                                 ),

@@ -23,7 +23,7 @@ class MonthWinsCard extends StatelessWidget {
           Text(
             l.winsTitle,
             style: TextStyle(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               fontSize: 17,
               color: AppColors.ink,
             ),
@@ -96,7 +96,7 @@ class MonthWinsCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
               color: bg,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               border: Border.all(color: color.withValues(alpha: 0.22)),
             ),
             child: Column(
@@ -109,8 +109,8 @@ class MonthWinsCard extends StatelessWidget {
                         value: value.toDouble(),
                         formatter: (v) => '${v.round()}',
                         style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
                           color: color,
                           height: 1.1,
                         ),
@@ -124,7 +124,7 @@ class MonthWinsCard extends StatelessWidget {
                   label,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: AppColors.inkMuted, fontSize: 12.5),
+                  style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
                 ),
               ],
             ),

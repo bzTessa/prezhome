@@ -372,7 +372,7 @@ class RecipesScreenState extends State<RecipesScreen> {
       context: context,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: Column(
@@ -552,7 +552,7 @@ class RecipesScreenState extends State<RecipesScreen> {
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: DecoratedBox(
-          decoration: AppTheme.surfaceDecoration(radius: 18),
+          decoration: AppTheme.surfaceDecoration(radius: AppRadius.lg),
           child: Column(
             children: [
               for (final (i, r) in recipes.indexed) ...[
@@ -827,7 +827,7 @@ class RecipesScreenState extends State<RecipesScreen> {
       context: context,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) {
         Widget tile(String id, IconData icon, String label, {Color? color}) =>
@@ -961,14 +961,14 @@ class RecipesScreenState extends State<RecipesScreen> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: DecoratedBox(
-            decoration: AppTheme.surfaceDecoration(radius: 18),
+            decoration: AppTheme.surfaceDecoration(radius: AppRadius.lg),
             child: Column(
               children: [
                 for (final (i, m) in meals.indexed) ...[
                   if (i > 0) const Divider(height: 1, indent: 76),
                   ListTile(
                     leading: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       child: FoodImage(
                         name: m.name,
                         imageUrl: m.imageUrl,
@@ -1079,7 +1079,7 @@ class RecipesScreenState extends State<RecipesScreen> {
     context: context,
     backgroundColor: AppColors.cream,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
     ),
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setSheet) => SafeArea(
@@ -1141,7 +1141,7 @@ class RecipesScreenState extends State<RecipesScreen> {
                   icon: const Icon(Icons.add),
                   label: Text(
                     context.l.recNew,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -1349,8 +1349,8 @@ class _ResultsBar extends StatelessWidget {
             child: Text(
               context.l.recCount(count),
               style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w800,
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
                 color: AppColors.ink,
               ),
             ),
@@ -1446,13 +1446,13 @@ class _SectionHeader extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.sageBg,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                   child: Text(
                     tag!.sentenceCase,
                     style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.sage,
                     ),
                   ),
@@ -1470,7 +1470,7 @@ class _SectionHeader extends StatelessWidget {
           '$count',
           style: TextStyle(
             fontSize: 13,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             color: AppColors.inkMuted,
           ),
         ),
@@ -1506,7 +1506,7 @@ class _SectionHeader extends StatelessWidget {
         child: open
             ? InkWell(
                 onTap: onToggle,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 child: Padding(
                   padding: const EdgeInsets.only(left: 4),
                   child: row,
@@ -1515,7 +1515,7 @@ class _SectionHeader extends StatelessWidget {
             : Material(
                 color: AppColors.card,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   side: BorderSide(color: AppColors.cardEdge),
                 ),
                 clipBehavior: Clip.antiAlias,
@@ -1551,7 +1551,7 @@ class _PhotoStack extends StatelessWidget {
                 left: step * i,
                 child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     border: Border.all(color: AppColors.card, width: 2),
                   ),
                   child: RecipeImage(
@@ -1583,7 +1583,7 @@ class _EmptySectionCard extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
         decoration: BoxDecoration(
           color: AppColors.card,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1595,7 +1595,7 @@ class _EmptySectionCard extends StatelessWidget {
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.ink,
                 padding: EdgeInsets.zero,
-                textStyle: const TextStyle(fontWeight: FontWeight.w800),
+                textStyle: const TextStyle(fontWeight: FontWeight.w700),
               ),
               icon: const Icon(Icons.playlist_add_rounded),
               label: Text(context.l.recSecAddRecipes),
@@ -1630,13 +1630,13 @@ class _SuggestionCard extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: AppColors.goldBg,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               child: Image.asset(
                 image,
                 width: 56,
@@ -1715,14 +1715,14 @@ class _BookBar extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
               color: on ? AppColors.card : Colors.transparent,
-              borderRadius: BorderRadius.circular(9),
+              borderRadius: BorderRadius.circular(AppRadius.sm),
               boxShadow: on ? AppElevation.level1 : null,
             ),
             child: Text(
               label,
               style: TextStyle(
                 fontSize: 13,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: on ? AppColors.ink : AppColors.inkMuted,
               ),
             ),
@@ -1738,7 +1738,7 @@ class _BookBar extends StatelessWidget {
           padding: const EdgeInsets.all(2),
           decoration: BoxDecoration(
             color: AppColors.cardEdge.withValues(alpha: 0.6),
-            borderRadius: BorderRadius.circular(11),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1944,8 +1944,8 @@ class _FilterPill extends StatelessWidget {
                       child: Text(
                         '$count',
                         style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
                           color: selected
                               ? AppColors.sage
                               : AppColors.onTerracotta,
@@ -1978,7 +1978,9 @@ class _SeeAllButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
+      borderRadius: const BorderRadius.vertical(
+        bottom: Radius.circular(AppRadius.lg),
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(
@@ -1987,8 +1989,8 @@ class _SeeAllButton extends StatelessWidget {
             Text(
               context.l.recSeeAll(count),
               style: TextStyle(
-                fontWeight: FontWeight.w800,
-                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                fontSize: 15,
                 color: AppColors.ink,
               ),
             ),
@@ -2081,8 +2083,8 @@ class _RecipeRow extends StatelessWidget {
                               Text(
                                 context.l.recHaveAll,
                                 style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w800,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.sage,
                                 ),
                               ),
@@ -2540,7 +2542,7 @@ class _SearchBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final field = DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         boxShadow: AppElevation.level1,
       ),
       child: TextField(
@@ -2564,11 +2566,11 @@ class _SearchBar extends StatelessWidget {
           fillColor: AppColors.card,
           contentPadding: const EdgeInsets.symmetric(vertical: 2),
           enabledBorder: SoftInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             borderSide: BorderSide(color: AppColors.cardEdge, width: 1),
           ),
           focusedBorder: SoftInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             borderSide: BorderSide(color: AppColors.terracotta, width: 1.6),
           ),
         ),
@@ -2587,7 +2589,7 @@ class _SearchBar extends StatelessWidget {
               child: Material(
                 color: AppColors.card,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   side: BorderSide(color: AppColors.cardEdge),
                 ),
                 child: InkWell(
@@ -2595,7 +2597,7 @@ class _SearchBar extends StatelessWidget {
                     HapticFeedback.lightImpact();
                     onAdd!();
                   },
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   child: SizedBox(
                     width: 48,
                     height: 48,
@@ -2682,8 +2684,8 @@ class _HomeStockPill extends StatelessWidget {
           Text(
             all ? context.l.recHaveAll : context.l.recMissingOne,
             style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
               color: all ? AppColors.onTerracotta : AppColors.terracottaText,
             ),
           ),

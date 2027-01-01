@@ -49,13 +49,13 @@ class WarmWeekDayStrip extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: () => strip.onSelect(i),
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             child: AnimatedContainer(
               duration: AppMotion.fast,
               padding: const EdgeInsets.symmetric(vertical: 10),
               decoration: BoxDecoration(
                 color: selected ? AppColors.ink : Colors.transparent,
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -63,7 +63,7 @@ class WarmWeekDayStrip extends StatelessWidget {
                   Text(
                     letter,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: selected
                           ? AppColors.cream.withValues(alpha: 0.85)
@@ -132,7 +132,7 @@ class WarmMealSlotCard extends StatelessWidget {
       child: Material(
         color: empty ? Colors.transparent : AppColors.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           side: BorderSide(
             color: next
                 ? AppColors.ink
@@ -163,7 +163,7 @@ class WarmMealSlotCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: next ? AppColors.ink : AppColors.inkMuted,
                             ),
@@ -351,7 +351,7 @@ class WarmMealSlotCard extends StatelessWidget {
           child: Text(
             text,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               color: color,
               fontWeight: FontWeight.w600,
             ),
@@ -388,7 +388,7 @@ class WarmMealSlotCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 14.5,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: card.skipped ? AppColors.inkMuted : AppColors.ink,
                     decoration: card.skipped
@@ -431,9 +431,9 @@ class WarmPlanPanel extends StatelessWidget {
       color: AppColors.dark
           ? AppColors.card
           : AppColors.wood.withValues(alpha: 0.22),
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(AppRadius.lg),
       child: InkWell(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
@@ -450,7 +450,7 @@ class WarmPlanPanel extends StatelessWidget {
                     Text(
                       title,
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: AppColors.ink,
                       ),
@@ -458,10 +458,7 @@ class WarmPlanPanel extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: TextStyle(
-                        fontSize: 13.5,
-                        color: AppColors.inkMuted,
-                      ),
+                      style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
                     ),
                   ],
                 ),
@@ -479,7 +476,7 @@ class WarmPlanPanel extends StatelessWidget {
                 child: Text(
                   action,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: AppColors.ink,
                   ),

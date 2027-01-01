@@ -31,6 +31,27 @@ class SectionColors {
 
   static SectionColors of(AppSection s) {
     final d = AppColors.dark;
+    // Estilo cálido: un solo color de acción en toda la app. Las pestañas se
+    // distinguen por su título, no por el tono.
+    if (AppColors.warm) {
+      return d
+          ? const SectionColors._(
+              Color(0xFFE07A52),
+              Color(0xFF33211B),
+              Color(0xFFF2A180),
+              Color(0xFF1C1410),
+              Color(0xFF33211B),
+              Color(0xFFF2A180),
+            )
+          : const SectionColors._(
+              Color(0xFFBF4A26),
+              Color(0xFFF8EADF),
+              Color(0xFFA8401F),
+              Color(0xFFFFFFFF),
+              Color(0xFFF8EADF),
+              Color(0xFFBF4A26),
+            );
+    }
     return switch (s) {
       AppSection.hoy =>
         d

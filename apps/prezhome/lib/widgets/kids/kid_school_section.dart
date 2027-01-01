@@ -163,7 +163,7 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
     alignment: Alignment.center,
     decoration: BoxDecoration(
       color: color ?? AppColors.iconTile,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(AppRadius.md),
     ),
     child: child,
   );
@@ -263,9 +263,9 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
       excludeSemantics: true,
       child: Material(
         color: today ? AppColors.ink : AppColors.iconTile,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           onTap: !weekday
               ? null
               : () {
@@ -287,7 +287,7 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
                   DateFormat.EEEEE(locale).format(date).toUpperCase(),
                   style: AppTextStyles.label.copyWith(
                     color: fg,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -323,7 +323,7 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
                     padding: const EdgeInsets.symmetric(vertical: 2),
                     decoration: BoxDecoration(
                       color: AppColors.lilacBg,
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
                     ),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
@@ -331,7 +331,7 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
                         a.name,
                         maxLines: 1,
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: AppColors.ink,
                         ),
@@ -534,8 +534,8 @@ class _KidSchoolSectionState extends State<KidSchoolSection> {
                 a.time!,
                 semanticsLabel: l.kidActivityTime,
                 style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.woodDark,
                 ),
               ),
@@ -853,7 +853,7 @@ class _FrozenSheetState extends State<_FrozenSheet> {
             const SizedBox(height: 6),
             Text(
               l.kidFrozenHow,
-              style: TextStyle(fontSize: 13.5, color: AppColors.inkMuted),
+              style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
             ),
             const SizedBox(height: 16),
             Row(
@@ -1172,7 +1172,7 @@ class KidPaper extends StatelessWidget {
     padding: padding,
     decoration: BoxDecoration(
       color: AppColors.card,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(AppRadius.lg),
       border: Border.all(color: AppColors.cardEdge),
     ),
     child: child,

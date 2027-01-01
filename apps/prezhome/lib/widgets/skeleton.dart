@@ -497,50 +497,27 @@ class HomeSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _list(EdgeInsets.zero, [
-      BoneCard(
-        padding: EdgeInsets.zero,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Bone(height: 190, radius: 0),
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: _lines(180, 120),
-            ),
-          ],
-        ),
-      ),
+      const Bone(height: 330, radius: AppRadius.lg),
+      const SizedBox(height: AppSpacing.xxl),
+      _lines(110, 90),
       const SizedBox(height: AppSpacing.lg),
-      Row(
-        children: [
-          for (var i = 0; i < 3; i++) ...[
-            if (i > 0) const SizedBox(width: AppSpacing.sm),
-            const Expanded(
-              child: BoneCard(
-                radius: AppRadius.md,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+      BoneCard(
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: Column(
+          children: [
+            for (var i = 0; i < 4; i++)
+              SizedBox(
+                height: 64,
+                child: Row(
                   children: [
-                    Bone(width: 22, height: 22),
-                    SizedBox(height: AppSpacing.sm),
-                    Bone(width: 30, height: 28, radius: 8),
-                    SizedBox(height: 4),
-                    Bone(width: 60, height: 10),
+                    const Bone(width: 44, height: 44, radius: AppRadius.sm),
+                    const SizedBox(width: 12),
+                    const Expanded(child: Bone(height: 14)),
+                    const SizedBox(width: 60),
+                    const Bone.circle(28),
                   ],
                 ),
               ),
-            ),
-          ],
-        ],
-      ),
-      const SizedBox(height: AppSpacing.lg),
-      BoneCard(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            const Bone.circle(48),
-            const SizedBox(width: 12),
-            _lines(140, 180),
           ],
         ),
       ),

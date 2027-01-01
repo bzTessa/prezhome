@@ -227,7 +227,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     context.l.loginCheckEmailTitle,
                     textAlign: TextAlign.center,
                     style: AppFonts.serif(
-                      fontSize: 32,
+                      fontSize: 28,
                       letterSpacing: -0.4,
                       color: AppColors.ink,
                     ),
@@ -243,7 +243,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: () => setState(() => _sentTo = null),
                     style: FilledButton.styleFrom(
                       minimumSize: const Size.fromHeight(54),
-                      shape: const StadiumBorder(),
                     ),
                     child: Text(context.l.loginCheckEmailDone),
                   ),
@@ -335,7 +334,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             : context.l.loginCreateAccount,
                         textAlign: TextAlign.center,
                         style: AppFonts.serif(
-                          fontSize: 32,
+                          fontSize: 28,
                           letterSpacing: -0.4,
                           color: AppColors.ink,
                         ),
@@ -364,7 +363,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: const Text(
                             'G',
                             style: TextStyle(
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w700,
                               fontSize: 17,
                               color: Color(0xFF4285F4),
                             ),
@@ -541,7 +540,6 @@ class _OAuthButton extends StatelessWidget {
             backgroundColor: AppColors.card,
             foregroundColor: AppColors.ink,
             side: BorderSide(color: AppColors.cardEdge),
-            shape: const StadiumBorder(),
           ),
           icon: loading
               ? const SizedBox(

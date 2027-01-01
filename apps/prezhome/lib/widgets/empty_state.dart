@@ -63,7 +63,7 @@ class EmptyState extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: AppTextStyles.headline.copyWith(fontSize: 20),
+              style: AppTextStyles.headline.copyWith(fontSize: 22),
             ),
             if (message != null) ...[
               const SizedBox(height: AppSpacing.xs),

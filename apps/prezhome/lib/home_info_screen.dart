@@ -424,7 +424,7 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
                             maxLines: 1,
                             softWrap: false,
                             style: TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 13,
                               letterSpacing: -0.2,
                               fontWeight: FontWeight.w700,
                               color: AppColors.ink,
@@ -451,7 +451,7 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
                           child: Text(
                             '$count',
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: selected
                                   ? AppColors.onTerracotta
@@ -556,8 +556,8 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
                   child: Text(
                     _kindTitle(kind).sentenceCase,
                     style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.inkMuted,
                     ),
                   ),
@@ -620,7 +620,7 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
   ];
 
   Widget _card(List<HomeInfoItem> items) => DecoratedBox(
-    decoration: AppTheme.surfaceDecoration(radius: 18),
+    decoration: AppTheme.surfaceDecoration(radius: AppRadius.lg),
     child: Column(
       children: [
         for (var i = 0; i < items.length; i++) ...[

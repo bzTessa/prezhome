@@ -14,7 +14,7 @@ void main() {
 
   test('en otro móvil se aplica el estilo guardado en la cuenta', () async {
     await ThemePreference.fromAccount({
-      'daily_drawings': true,
+      'daily_drawings_2': true,
       'app_look': 'clasica',
     });
     expect(ThemePreference.drawings.value, isTrue);
@@ -25,11 +25,11 @@ void main() {
   test('si la cuenta no tiene estilo, se sube el de este móvil', () async {
     ThemePreference.drawings.value = true;
     await ThemePreference.fromAccount({});
-    expect(pushed.single, {'daily_drawings': true, 'app_look': 'calida'});
+    expect(pushed.single, {'daily_drawings_2': true, 'app_look': 'calida'});
   });
 
   test('cambiarlo en Ajustes lo guarda en la cuenta', () async {
     await ThemePreference.setDrawings(true);
-    expect(pushed.last['daily_drawings'], isTrue);
+    expect(pushed.last['daily_drawings_2'], isTrue);
   });
 }

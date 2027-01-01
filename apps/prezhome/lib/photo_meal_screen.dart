@@ -347,7 +347,7 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: AppColors.peachBg,
-                    borderRadius: BorderRadius.circular(32),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                   ),
                   child: CatGlow(
                     child: Image.asset(
@@ -374,8 +374,8 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
               FilledButton.icon(
                 onPressed: () => _pickAndAnalyze(ImageSource.camera),
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.ink,
-                  foregroundColor: AppColors.cream,
+                  backgroundColor: AppColors.action,
+                  foregroundColor: AppColors.onAction,
                   minimumSize: const Size.fromHeight(50),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppRadius.md),
@@ -512,7 +512,7 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
             children: [
               if (_photo != null) ...[
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   child: Image.memory(
                     _photo!,
                     width: 92,
@@ -615,7 +615,7 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
         children: [
           InkWell(
             onTap: () => _editFood(it),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             child: Row(
               children: [
                 FoodImage(name: it.name.text, size: 42, radius: 12),
@@ -783,8 +783,8 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
               FilledButton(
                 onPressed: () => Navigator.pop(ctx, false),
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.ink,
-                  foregroundColor: AppColors.cream,
+                  backgroundColor: AppColors.action,
+                  foregroundColor: AppColors.onAction,
                   minimumSize: const Size.fromHeight(48),
                 ),
                 child: Text(ctx.l.ok),
@@ -835,11 +835,11 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
             vertical: 12,
           ),
           border: SoftInputBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             borderSide: BorderSide(color: AppColors.cardEdge),
           ),
           enabledBorder: SoftInputBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             borderSide: BorderSide(color: AppColors.cardEdge),
           ),
         ),
@@ -859,8 +859,8 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
         child: FilledButton(
           onPressed: _saving ? null : _save,
           style: FilledButton.styleFrom(
-            backgroundColor: AppColors.ink,
-            foregroundColor: AppColors.cream,
+            backgroundColor: AppColors.action,
+            foregroundColor: AppColors.onAction,
             minimumSize: const Size.fromHeight(50),
           ),
           child: _saving

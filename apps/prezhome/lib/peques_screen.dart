@@ -211,7 +211,7 @@ class _PequesScreenState extends State<PequesScreen> {
               const SizedBox(height: 2),
               Text(
                 personAgeLabel(context, kid, today),
-                style: TextStyle(fontSize: 14, color: AppColors.inkMuted),
+                style: TextStyle(fontSize: 15, color: AppColors.inkMuted),
               ),
             ],
           ),
@@ -261,13 +261,13 @@ class _PequesScreenState extends State<PequesScreen> {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: all ? AppColors.sageBg : AppColors.iconTile,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Text(
           '${tried.length}/${foods.length}',
           style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w800,
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
             color: all ? AppColors.sage : AppColors.woodDark,
           ),
         ),
@@ -315,7 +315,7 @@ class _PequesScreenState extends State<PequesScreen> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: AppColors.iconTile,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
                 child: Icon(_babyIcon(item), color: AppColors.woodDark),
               ),
@@ -334,7 +334,7 @@ class _PequesScreenState extends State<PequesScreen> {
                           Text(
                             l.pqInList,
                             style: TextStyle(
-                              fontSize: 14,
+                              fontSize: 15,
                               fontWeight: FontWeight.w700,
                               color: AppColors.sage,
                             ),
@@ -475,7 +475,7 @@ class _AgeCard extends StatelessWidget {
                     child: Text(
                       l.pqRule(r.name),
                       style: TextStyle(
-                        fontSize: 14.5,
+                        fontSize: 15,
                         height: 1.35,
                         color: AppColors.ink,
                       ),
@@ -488,7 +488,7 @@ class _AgeCard extends StatelessWidget {
           Text(
             l.pqDoctor,
             style: TextStyle(
-              fontSize: 12.5,
+              fontSize: 13,
               height: 1.35,
               color: AppColors.inkMuted,
             ),

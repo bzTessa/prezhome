@@ -98,7 +98,7 @@ class _PlanUsageScreenState extends State<PlanUsageScreen> {
               Material(
                 color: AppColors.card,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
                   side: BorderSide(color: AppColors.cardEdge),
                 ),
                 clipBehavior: Clip.antiAlias,
@@ -137,7 +137,7 @@ class _PlanUsageScreenState extends State<PlanUsageScreen> {
       padding: const EdgeInsets.fromLTRB(20, 18, 16, 18),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.cardEdge),
       ),
       child: Row(
@@ -154,7 +154,7 @@ class _PlanUsageScreenState extends State<PlanUsageScreen> {
                 Text(
                   context.l.puExplain,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     height: 1.35,
                     color: AppColors.inkMuted,
                   ),
@@ -221,7 +221,7 @@ class _PlanUsageScreenState extends State<PlanUsageScreen> {
                 Text(
                   context.l.planFeature(r.feature),
                   style: TextStyle(
-                    fontSize: 15.5,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: AppColors.ink,
                   ),
@@ -236,7 +236,7 @@ class _PlanUsageScreenState extends State<PlanUsageScreen> {
                 ),
                 const SizedBox(height: 8),
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
                   child: TweenAnimationBuilder<double>(
                     tween: Tween(begin: instant ? left : 0, end: left),
                     duration: instant

@@ -41,7 +41,7 @@ class SettingsGroup extends StatelessWidget {
               child: Text(
                 title!.sentenceCase,
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: AppColors.inkMuted,
                 ),
@@ -50,7 +50,7 @@ class SettingsGroup extends StatelessWidget {
           Material(
             color: AppColors.card,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               side: BorderSide(
                 color: AppColors.cardEdge.withValues(alpha: 0.6),
               ),
@@ -129,7 +129,7 @@ class SettingsRow extends StatelessWidget {
                   color: danger
                       ? AppColors.expired.withValues(alpha: 0.1)
                       : iconBg ?? AppColors.cream,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
                 child: Icon(
                   icon,
@@ -147,7 +147,7 @@ class SettingsRow extends StatelessWidget {
                   Text(
                     title,
                     style: TextStyle(
-                      fontSize: 15.5,
+                      fontSize: 15,
                       fontWeight: FontWeight.w600,
                       color: fg,
                     ),
@@ -218,7 +218,7 @@ class SettingsProfileCard extends StatelessWidget {
       child: Material(
         color: AppColors.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           side: BorderSide(color: AppColors.cardEdge.withValues(alpha: 0.6)),
         ),
         clipBehavior: Clip.antiAlias,
@@ -254,7 +254,7 @@ class SettingsProfileCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppFonts.serif(
-                          fontSize: 24,
+                          fontSize: 22,
                           color: AppColors.ink,
                         ),
                       ),
@@ -264,7 +264,7 @@ class SettingsProfileCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 13.5,
+                            fontSize: 13,
                             color: AppColors.inkMuted,
                           ),
                         ),

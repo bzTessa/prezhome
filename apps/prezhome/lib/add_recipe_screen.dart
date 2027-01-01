@@ -263,7 +263,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
               filled: true,
               fillColor: AppColors.card,
               border: SoftInputBorder(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 borderSide: BorderSide.none,
               ),
             ),
@@ -275,9 +275,8 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
             ),
             FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.ink,
-                foregroundColor: AppColors.cream,
-                shape: const StadiumBorder(),
+                backgroundColor: AppColors.action,
+                foregroundColor: AppColors.onAction,
               ),
               onPressed: () =>
                   Navigator.of(context).pop(controller.text.trim()),
@@ -380,8 +379,8 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                             mode: LaunchMode.externalApplication,
                           ),
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.ink,
-                            foregroundColor: AppColors.cream,
+                            backgroundColor: AppColors.action,
+                            foregroundColor: AppColors.onAction,
                           ),
                           icon: const Icon(Icons.open_in_new_rounded, size: 18),
                           label: Text(context.l.arOpenPost),
@@ -412,7 +411,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                           filled: true,
                           fillColor: AppColors.card,
                           border: SoftInputBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                             borderSide: BorderSide.none,
                           ),
                         ),
@@ -436,7 +435,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                       Text(
                         context.l.arImportPhotoHint,
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 13,
                           color: AppColors.inkMuted,
                         ),
                       ),
@@ -449,9 +448,8 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                     ),
                     FilledButton(
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.ink,
-                        foregroundColor: AppColors.cream,
-                        shape: const StadiumBorder(),
+                        backgroundColor: AppColors.action,
+                        foregroundColor: AppColors.onAction,
                       ),
                       onPressed: () => Navigator.of(
                         ctx,
@@ -1052,7 +1050,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                         height: 160,
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(24),
+                          borderRadius: BorderRadius.circular(AppRadius.lg),
                           color: AppColors.card,
                           image: _newImageBytes != null
                               ? DecorationImage(
@@ -1354,10 +1352,9 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
 
                   FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.ink,
-                      foregroundColor: AppColors.cream,
+                      backgroundColor: AppColors.action,
+                      foregroundColor: AppColors.onAction,
                       minimumSize: const Size.fromHeight(52),
-                      shape: const StadiumBorder(),
                     ),
                     onPressed: _isLoading ? null : _save,
                     child: _isLoading
@@ -1369,8 +1366,8 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                                 ? context.l.arSaveChanges
                                 : context.l.arSaveRecipe,
                             style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 17,
                             ),
                           ),
                   ),
@@ -1476,7 +1473,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                           alignment: Alignment.topLeft,
                           child: Material(
                             elevation: 4,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                             child: ConstrainedBox(
                               constraints: const BoxConstraints(maxHeight: 220),
                               child: ListView.builder(
@@ -1583,8 +1580,8 @@ class _SectionTitle extends StatelessWidget {
     return Text(
       text,
       style: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.bold,
+        fontSize: 17,
+        fontWeight: FontWeight.w700,
         color: AppColors.ink,
       ),
     );

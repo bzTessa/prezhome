@@ -425,7 +425,7 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
       context: context,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: Column(
@@ -514,7 +514,7 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
                 Text(
                   context.l.aiStoreProduct,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppColors.inkMuted,
                   ),
@@ -591,7 +591,7 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
             // Tipo de producto (comida u hogar/limpieza)
             Text(
               context.l.aiProductType,
-              style: TextStyle(fontWeight: FontWeight.bold),
+              style: TextStyle(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -619,7 +619,7 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
             if (isFood) ...[
               Text(
                 context.l.aiWhatIsIt,
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: TextStyle(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 8),
               Wrap(
@@ -681,7 +681,7 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
               const SizedBox(height: 16),
               Text(
                 context.l.aiQuickAdd,
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: TextStyle(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 8),
               Wrap(
@@ -825,7 +825,7 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
                     }
                   }
                 },
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 child: InputDecorator(
                   decoration: _dec(context.l.aiFrozenOn),
                   child: Text(
@@ -871,7 +871,7 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
                     });
                   }
                 },
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 child: InputDecorator(
                   decoration:
                       _dec(
@@ -909,17 +909,17 @@ class _AddInventoryItemScreenState extends State<AddInventoryItemScreen> {
               Container(
                 decoration: BoxDecoration(
                   color: AppColors.card,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
                 child: SwitchListTile(
                   value: _isStaple,
                   activeThumbColor: AppColors.woodDark,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   title: Text(
                     context.l.aiNotToList,
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                    style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                   subtitle: Text(context.l.aiStaplesSub),
                   onChanged: (v) => setState(() => _isStaple = v),

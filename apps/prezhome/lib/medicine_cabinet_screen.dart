@@ -445,7 +445,7 @@ class _MedicineCabinetScreenState extends State<MedicineCabinetScreen> {
     final bg = alert == null ? AppColors.sageBg : alert.withValues(alpha: 0.14);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: AppTheme.surfaceDecoration(radius: 16),
+      decoration: AppTheme.surfaceDecoration(radius: AppRadius.md),
       child: ListTile(
         contentPadding: const EdgeInsets.fromLTRB(14, 6, 4, 6),
         leading: CircleAvatar(
@@ -1136,7 +1136,7 @@ class _ReadingBox extends StatelessWidget {
         children: [
           if (photo != null)
             ClipRRect(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               child: Image.memory(
                 photo!,
                 height: 220,

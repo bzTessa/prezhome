@@ -168,7 +168,7 @@ class _LocalStoreSheetState extends State<_LocalStoreSheet> {
         children: [
           Text(
             widget.store.name,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
           ),
           Text(
             l.lsTitle,
@@ -305,7 +305,7 @@ class _LocalStoreSheetState extends State<_LocalStoreSheet> {
             title: Text(l.lsShared),
             subtitle: Text(
               l.lsSharedHint,
-              style: TextStyle(color: AppColors.inkMuted, fontSize: 12),
+              style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
             ),
           ),
           const SizedBox(height: 8),

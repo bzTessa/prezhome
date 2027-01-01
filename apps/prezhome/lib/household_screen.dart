@@ -423,7 +423,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             filled: true,
             fillColor: AppColors.card,
             border: SoftInputBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               borderSide: BorderSide.none,
             ),
           ),
@@ -627,10 +627,9 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
             const SizedBox(height: AppSpacing.xxl),
             FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.ink,
-                foregroundColor: AppColors.cream,
+                backgroundColor: AppColors.action,
+                foregroundColor: AppColors.onAction,
                 minimumSize: const Size.fromHeight(50),
-                shape: const StadiumBorder(),
                 elevation: 0,
               ),
               onPressed: _createHome,
@@ -642,7 +641,6 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                 foregroundColor: AppColors.ink,
                 side: BorderSide(color: AppColors.cardEdge),
                 minimumSize: const Size.fromHeight(50),
-                shape: const StadiumBorder(),
               ),
               onPressed: _joinHome,
               child: Text(context.l.hhJoinExisting),
@@ -694,7 +692,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                           child: Text(
                             data.homeName!,
                             style: AppFonts.serif(
-                              fontSize: 26,
+                              fontSize: 28,
                               color: AppColors.ink,
                             ),
                           ),
@@ -755,14 +753,14 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                           ),
                           decoration: BoxDecoration(
                             color: AppColors.iconTile,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           child: Text(
                             context.l.hhYou,
                             style: TextStyle(
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.ink,
-                              fontSize: 12,
+                              fontSize: 13,
                             ),
                           ),
                         )
@@ -966,7 +964,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                 Text(
                   name,
                   style: TextStyle(
-                    fontSize: 15.5,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: AppColors.ink,
                   ),
@@ -998,7 +996,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     Text label(String t) => Text(
       t,
       style: TextStyle(
-        fontSize: 14,
+        fontSize: 15,
         fontWeight: FontWeight.w700,
         color: AppColors.ink,
       ),
@@ -1238,7 +1236,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                 filled: true,
                 fillColor: AppColors.card,
                 border: SoftInputBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide: BorderSide.none,
                 ),
               ),
@@ -1319,7 +1317,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
         children: [
           Text(
             context.l.hhInvite,
-            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+            style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
           ),
           const SizedBox(height: 12),
           if (invite == null)
@@ -1336,7 +1334,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                     formatInviteCode(invite.code),
                     style: const TextStyle(
                       fontSize: 28,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: 2,
                       fontFeatures: [FontFeature.tabularFigures()],
                     ),
@@ -1512,7 +1510,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: ListView(
@@ -1521,7 +1519,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
           children: [
             for (final c in Country.all)
               ListTile(
-                leading: Text(c.flag, style: const TextStyle(fontSize: 24)),
+                leading: Text(c.flag, style: const TextStyle(fontSize: 22)),
                 title: Text(aisleLabel(context, c.name)),
                 trailing: c == HomeCountry.current.value
                     ? Icon(Icons.check_rounded, color: AppColors.terracottaText)
@@ -1572,7 +1570,9 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
         isScrollControlled: true,
         useSafeArea: true,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppRadius.lg),
+          ),
         ),
         builder: (ctx) => StatefulBuilder(
           builder: (ctx, setSheet) {
@@ -1654,8 +1654,8 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                     Text(
                       ctx.l.hhWhereShop,
                       style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 17,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -1755,7 +1755,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                             child: Text(
                               ctx.l.hhOwnStores,
                               style: const TextStyle(
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),

@@ -116,7 +116,7 @@ class BatchKeepCard extends StatelessWidget {
               ),
               child: Text(
                 tips.map((t) => keepTipText(context, t)).join(' '),
-                style: AppTextStyles.body.copyWith(fontSize: 14, height: 1.4),
+                style: AppTextStyles.body.copyWith(fontSize: 15, height: 1.4),
               ),
             ),
           ],
@@ -131,7 +131,7 @@ class BatchKeepCard extends StatelessWidget {
       isScrollControlled: true,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (_) => _KeepSheet(plan: k),
     );

@@ -119,7 +119,7 @@ Future<bool> showSaveToCollections(
     isScrollControlled: true,
     backgroundColor: AppColors.cream,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
     ),
     builder: (_) => _SaveToSheet(recipe: recipe, collections: cols),
   );
@@ -228,7 +228,7 @@ class _SaveToSheetState extends State<_SaveToSheet> {
                   margin: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
                     color: AppColors.card,
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                   ),
                   child: ListView.separated(
                     shrinkWrap: true,
@@ -364,7 +364,7 @@ class _PickRecipesScreenState extends State<PickRecipesScreen> {
             padding: const EdgeInsets.only(bottom: 8),
             child: Material(
               color: AppColors.card,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               clipBehavior: Clip.antiAlias,
               child: CheckboxListTile(
                 value: on,
@@ -400,7 +400,7 @@ class _PickRecipesScreenState extends State<PickRecipesScreen> {
               foregroundColor: AppColors.cream,
               label: Text(
                 context.l.recPickSave(_picked.length),
-                style: const TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
     );
@@ -496,7 +496,7 @@ class _OrganizeRecipeSectionsScreenState
           leading: BackButton(onPressed: _close),
           title: Text(
             context.l.recOrganizeTitle,
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            style: const TextStyle(fontWeight: FontWeight.w700),
           ),
         ),
         body: ReorderableListView.builder(
@@ -540,7 +540,7 @@ class _OrganizeRecipeSectionsScreenState
               padding: const EdgeInsets.only(bottom: 8),
               child: Material(
                 color: AppColors.card,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 child: Opacity(
                   opacity: s.hidden ? 0.55 : 1,
                   child: ListTile(

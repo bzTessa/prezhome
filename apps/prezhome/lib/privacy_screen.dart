@@ -58,7 +58,7 @@ class PrivacyScreen extends StatelessWidget {
           padding: const EdgeInsets.only(top: 18, bottom: 6),
           child: Text(
             b.text,
-            style: AppFonts.serif(fontSize: 21, color: AppColors.ink),
+            style: AppFonts.serif(fontSize: 22, color: AppColors.ink),
           ),
         );
       case 'li':

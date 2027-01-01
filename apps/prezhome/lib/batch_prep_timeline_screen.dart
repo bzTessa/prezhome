@@ -217,10 +217,9 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
             icon: const Icon(Icons.play_arrow_rounded, size: 26),
             label: Text(context.l.bpStart),
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.ink,
-              foregroundColor: AppColors.cream,
-              shape: const StadiumBorder(),
-              textStyle: AppTextStyles.title.copyWith(fontSize: 18),
+              backgroundColor: AppColors.action,
+              foregroundColor: AppColors.onAction,
+              textStyle: AppTextStyles.title.copyWith(fontSize: 17),
             ),
           ),
         ),
@@ -359,7 +358,7 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
           const SizedBox(width: 6),
           Text(
             text,
-            style: AppTextStyles.bodyStrong.copyWith(color: fg, fontSize: 14),
+            style: AppTextStyles.bodyStrong.copyWith(color: fg, fontSize: 15),
           ),
         ],
       ),
@@ -375,7 +374,7 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
   }) {
     final heading = Text(
       title,
-      style: AppTextStyles.headline.copyWith(fontSize: 19),
+      style: AppTextStyles.headline.copyWith(fontSize: 17),
     );
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
@@ -596,7 +595,7 @@ class _BatchPrepTimelineScreenState extends State<BatchPrepTimelineScreen> {
                   child: Text(
                     '${i + 1}',
                     style: AppTextStyles.label.copyWith(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),

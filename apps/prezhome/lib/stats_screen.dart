@@ -484,7 +484,7 @@ class _StatsScreenState extends State<StatsScreen> {
                       value: d.spent,
                       formatter: (v) => money(v),
                       style: AppTextStyles.numeric(
-                        AppFonts.serif(fontSize: 34, color: AppColors.ink),
+                        AppFonts.serif(fontSize: 28, color: AppColors.ink),
                       ),
                     ),
                   ],
@@ -519,7 +519,7 @@ class _StatsScreenState extends State<StatsScreen> {
                         TextSpan(text: context.l.stForecast),
                         TextSpan(
                           text: money(d.forecast, decimals: 0),
-                          style: const TextStyle(fontWeight: FontWeight.w800),
+                          style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                         if (diff != null && diff.abs() >= 5)
                           TextSpan(
@@ -546,9 +546,8 @@ class _StatsScreenState extends State<StatsScreen> {
                 child: FilledButton.icon(
                   onPressed: _scan,
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.ink,
-                    foregroundColor: AppColors.cream,
-                    shape: const StadiumBorder(),
+                    backgroundColor: AppColors.action,
+                    foregroundColor: AppColors.onAction,
                   ),
                   icon: const Icon(Icons.document_scanner_outlined),
                   label: Text(context.l.ecoScan),
@@ -560,7 +559,6 @@ class _StatsScreenState extends State<StatsScreen> {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.ink,
                   side: BorderSide(color: AppColors.cardEdge),
-                  shape: const StadiumBorder(),
                 ),
                 child: Text(context.l.stTickets),
               ),

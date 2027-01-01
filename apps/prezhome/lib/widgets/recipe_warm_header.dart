@@ -16,7 +16,7 @@ class RecipeStatsBar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: edge),
       ),
       child: IntrinsicHeight(
@@ -38,7 +38,7 @@ class RecipeStatsBar extends StatelessWidget {
                           stats[i].value,
                           maxLines: 1,
                           style: AppFonts.serif(
-                            fontSize: 21,
+                            fontSize: 22,
                             color: AppColors.ink,
                           ),
                         ),
@@ -110,7 +110,7 @@ class RecipeSectionTabs extends StatelessWidget {
                     child: Text(
                       labels[i],
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: i == selected
                             ? AppColors.ink

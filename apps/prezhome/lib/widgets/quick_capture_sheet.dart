@@ -345,8 +345,8 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
                 icon: const Icon(Icons.check_rounded),
                 label: Text(context.l.captureSave),
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.ink,
-                  foregroundColor: AppColors.cream,
+                  backgroundColor: AppColors.action,
+                  foregroundColor: AppColors.onAction,
                   minimumSize: const Size.fromHeight(48),
                 ),
               ),

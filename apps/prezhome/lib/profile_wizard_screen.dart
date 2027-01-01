@@ -382,7 +382,7 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                     child: LinearProgressIndicator(
                       value: (_page + 1) / _totalPages,
                       minHeight: 8,
@@ -433,7 +433,6 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
                               foregroundColor: AppColors.ink,
                               minimumSize: const Size.fromHeight(52),
                               side: BorderSide(color: AppColors.cardEdge),
-                              shape: const StadiumBorder(),
                             ),
                             child: Text(context.l.back),
                           ),
@@ -444,10 +443,9 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
                         flex: 2,
                         child: FilledButton(
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.ink,
-                            foregroundColor: AppColors.cream,
+                            backgroundColor: AppColors.action,
+                            foregroundColor: AppColors.onAction,
                             minimumSize: const Size.fromHeight(52),
-                            shape: const StadiumBorder(),
                           ),
                           onPressed: _saving
                               ? null
@@ -496,9 +494,9 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
         Text(
           title,
           style: TextStyle(
-            fontSize: 24,
+            fontSize: 22,
             letterSpacing: -0.4,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w700,
             color: AppColors.ink,
           ),
         ),
@@ -528,9 +526,9 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
               context.l.pwIntroTitle,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 26,
+                fontSize: 28,
                 letterSpacing: -0.4,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w700,
                 color: AppColors.ink,
               ),
             ),
@@ -539,7 +537,7 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
               context.l.pwIntroSub,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 17,
                 height: 1.5,
                 color: AppColors.inkMuted,
               ),
@@ -601,10 +599,10 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
         _stepHeader(context.l.pwBirthTitle, context.l.pwBirthSub),
         InkWell(
           onTap: _pickBirthDate,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
-            decoration: AppTheme.cardDecoration(radius: 20),
+            decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
             child: Row(
               children: [
                 Icon(Icons.cake_outlined, color: AppColors.woodDark),
@@ -613,8 +611,8 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
                   child: Text(
                     dateText,
                     style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: hasDate ? FontWeight.bold : FontWeight.normal,
+                      fontSize: 17,
+                      fontWeight: hasDate ? FontWeight.w700 : FontWeight.normal,
                       color: hasDate ? AppColors.ink : AppColors.inkMuted,
                     ),
                   ),
@@ -630,8 +628,8 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
             child: Text(
               context.l.pwAgeYears(_age!),
               style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
                 color: AppColors.woodDark,
               ),
             ),
@@ -652,7 +650,7 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
           style: TextStyle(
             fontSize: 28,
             letterSpacing: -0.6,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w700,
             color: AppColors.ink,
           ),
           decoration: _numberDecoration('cm'),
@@ -673,7 +671,7 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
           style: TextStyle(
             fontSize: 28,
             letterSpacing: -0.6,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w700,
             color: AppColors.ink,
           ),
           decoration: _numberDecoration('kg'),
@@ -816,7 +814,7 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
           textCapitalization: TextCapitalization.sentences,
           minLines: 2,
           maxLines: 4,
-          style: TextStyle(fontSize: 16, color: AppColors.ink),
+          style: TextStyle(fontSize: 17, color: AppColors.ink),
           decoration: _textDecoration(context.l.pwDislikedHint),
         ),
       ],
@@ -910,9 +908,9 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
             Text(
               context.l.pwAllSet,
               style: TextStyle(
-                fontSize: 24,
+                fontSize: 22,
                 letterSpacing: -0.4,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w700,
                 color: AppColors.ink,
               ),
             ),
@@ -921,7 +919,7 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
               context.l.pwAllSetSub,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 17,
                 height: 1.5,
                 color: AppColors.inkMuted,
               ),
@@ -944,9 +942,9 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
           child: Text(
             context.l.pwDailyGoal,
             style: TextStyle(
-              fontSize: 24,
+              fontSize: 22,
               letterSpacing: -0.4,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w700,
               color: AppColors.ink,
             ),
           ),
@@ -960,15 +958,15 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
               Text(
                 kcal != null ? '$kcal' : '--',
                 style: TextStyle(
-                  fontSize: 56,
+                  fontSize: 44,
                   letterSpacing: -0.6,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.woodDark,
                 ),
               ),
               Text(
                 context.l.pwKcalDay,
-                style: TextStyle(fontSize: 16, color: AppColors.woodDark),
+                style: TextStyle(fontSize: 17, color: AppColors.woodDark),
               ),
               if (macros != null) ...[
                 const SizedBox(height: 20),
@@ -1000,7 +998,7 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
           context.l.pwEstimate,
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: 14,
+            fontSize: 15,
             color: AppColors.inkMuted,
             height: 1.4,
           ),
@@ -1018,7 +1016,7 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
     hintStyle: TextStyle(fontSize: 15, color: AppColors.inkMuted),
     contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
     border: SoftInputBorder(
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(AppRadius.lg),
       borderSide: BorderSide.none,
     ),
   );
@@ -1028,13 +1026,13 @@ class _ProfileWizardScreenState extends State<ProfileWizardScreen> {
     fillColor: AppColors.card,
     suffixText: suffix,
     suffixStyle: TextStyle(
-      fontSize: 18,
-      fontWeight: FontWeight.bold,
+      fontSize: 17,
+      fontWeight: FontWeight.w700,
       color: AppColors.woodDark,
     ),
     contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
     border: SoftInputBorder(
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(AppRadius.lg),
       borderSide: BorderSide.none,
     ),
   );
@@ -1061,7 +1059,7 @@ class _OptionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       child: Container(
         padding: const EdgeInsets.all(18),
         decoration: selected
@@ -1087,8 +1085,8 @@ class _OptionCard extends StatelessWidget {
                   Text(
                     title,
                     style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.ink,
                     ),
                   ),
@@ -1154,8 +1152,8 @@ class _SelectCard extends StatelessWidget {
                 Text(
                   title,
                   style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.ink,
                   ),
                 ),
@@ -1226,8 +1224,8 @@ class _ModuleToggleCard extends StatelessWidget {
         title: Text(
           title,
           style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
             color: AppColors.ink,
           ),
         ),
@@ -1254,8 +1252,8 @@ class _MacroStat extends StatelessWidget {
         Text(
           value,
           style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
             color: AppColors.ink,
           ),
         ),

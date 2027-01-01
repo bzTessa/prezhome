@@ -117,7 +117,7 @@ class _CabinetZoneRowState extends State<CabinetZoneRow> {
           height: 104,
           decoration: BoxDecoration(
             color: AppColors.sageBg,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
           ),
           clipBehavior: Clip.antiAlias,
           child: Stack(
@@ -148,7 +148,7 @@ class _CabinetZoneRowState extends State<CabinetZoneRow> {
                   children: [
                     Text(
                       l.medTitle,
-                      style: AppTextStyles.headline.copyWith(fontSize: 21),
+                      style: AppTextStyles.headline.copyWith(fontSize: 22),
                     ),
                     const SizedBox(height: 2),
                     Text(
@@ -156,10 +156,10 @@ class _CabinetZoneRowState extends State<CabinetZoneRow> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 15,
                         fontWeight: alert == null
                             ? FontWeight.w600
-                            : FontWeight.w800,
+                            : FontWeight.w700,
                         color: alert ?? AppColors.ink.withValues(alpha: 0.72),
                       ),
                     ),

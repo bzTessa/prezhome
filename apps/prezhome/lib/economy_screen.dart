@@ -242,7 +242,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
             filled: true,
             fillColor: AppColors.card,
             border: SoftInputBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               borderSide: BorderSide.none,
             ),
           ),
@@ -528,7 +528,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
     return Text(
       text,
       style: AppTextStyles.label.copyWith(
-        fontSize: 11.5,
+        fontSize: 13,
         fontWeight: FontWeight.w700,
         color: AppColors.inkMuted,
       ),
@@ -655,9 +655,9 @@ class _EconomyScreenState extends State<EconomyScreen> {
             value: balance.toDouble(),
             formatter: (v) => context.l.tskPts(v.round()),
             style: TextStyle(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.ink,
-              fontSize: 16,
+              fontSize: 17,
             ),
           ),
         ],
@@ -677,8 +677,8 @@ class _EconomyScreenState extends State<EconomyScreen> {
               Text(
                 context.l.ecoNoPoints,
                 style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 17,
                   color: AppColors.ink,
                 ),
               ),
@@ -732,7 +732,6 @@ class _EconomyScreenState extends State<EconomyScreen> {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.ink,
                     side: BorderSide(color: AppColors.cardEdge),
-                    shape: const StadiumBorder(),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 12,
                       vertical: 8,
@@ -766,7 +765,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.md),
       padding: const EdgeInsets.all(14),
-      decoration: AppTheme.cardDecoration(radius: 18),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Row(
         children: [
           Expanded(
@@ -812,7 +811,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
                 child: Text(
                   context.l.ecoRedeem,
                   style: const TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.onBrand,
                   ),
                 ),
@@ -836,8 +835,8 @@ class _EconomyScreenState extends State<EconomyScreen> {
               Text(
                 context.l.ecoNoRewards,
                 style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 17,
                   color: AppColors.ink,
                 ),
               ),
@@ -894,7 +893,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
             height: 44,
             decoration: BoxDecoration(
               color: AppColors.iconTile,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Icon(Icons.history, color: AppColors.ink),
           ),
@@ -907,12 +906,12 @@ class _EconomyScreenState extends State<EconomyScreen> {
                 Text(
                   money(data.historicalTotal),
                   style: AppTextStyles.numeric(
-                    AppTextStyles.headline.copyWith(fontSize: 20),
+                    AppTextStyles.headline.copyWith(fontSize: 22),
                   ),
                 ),
                 Text(
                   context.l.ecoTicketCount(data.historicalTicketCount),
-                  style: AppTextStyles.labelMuted.copyWith(fontSize: 12),
+                  style: AppTextStyles.labelMuted.copyWith(fontSize: 13),
                 ),
               ],
             ),
@@ -954,7 +953,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
           Text(
             money(spent),
             style: AppTextStyles.numeric(
-              AppFonts.serif(fontSize: 34, color: AppColors.ink),
+              AppFonts.serif(fontSize: 28, color: AppColors.ink),
             ),
           ),
           if (budget > 0) ...[
@@ -996,10 +995,9 @@ class _EconomyScreenState extends State<EconomyScreen> {
             icon: const Icon(Icons.document_scanner_outlined, size: 19),
             label: Text(context.l.ecoScan),
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.ink,
-              foregroundColor: AppColors.cream,
+              backgroundColor: AppColors.action,
+              foregroundColor: AppColors.onAction,
               minimumSize: const Size.fromHeight(48),
-              shape: const StadiumBorder(),
             ),
           ),
         ],
@@ -1056,7 +1054,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
                         money(rod.toY),
                         TextStyle(
                           color: AppColors.ink,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w700,
                         ),
                       );
                     },
@@ -1087,7 +1085,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
                             months[i].label,
                             style: TextStyle(
                               color: AppColors.inkMuted,
-                              fontSize: 12,
+                              fontSize: 13,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -1109,8 +1107,8 @@ class _EconomyScreenState extends State<EconomyScreen> {
                               alignment: Alignment.topRight,
                               style: TextStyle(
                                 color: AppColors.terracottaText,
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
                               ),
                               labelResolver: (_) => context.l.ecoBudgetShort,
                             ),
@@ -1130,7 +1128,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
                               : AppColors.terracotta.withValues(alpha: 0.35),
                           width: 18,
                           borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(6),
+                            top: Radius.circular(AppRadius.sm),
                           ),
                         ),
                       ],
@@ -1176,7 +1174,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
-        decoration: AppTheme.cardDecoration(radius: 18),
+        decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
         child: Row(
           children: [
             Container(
@@ -1184,7 +1182,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
               height: 44,
               decoration: BoxDecoration(
                 color: AppColors.iconTile,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(Icons.receipt_long_outlined, color: AppColors.ink),
             ),
@@ -1210,7 +1208,7 @@ class _EconomyScreenState extends State<EconomyScreen> {
             Text(
               money(amount),
               style: AppTextStyles.numeric(
-                AppTextStyles.title.copyWith(fontSize: 16),
+                AppTextStyles.title.copyWith(fontSize: 17),
               ),
             ),
             IconButton(

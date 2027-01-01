@@ -902,7 +902,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: AppColors.sageBg,
-                    borderRadius: BorderRadius.circular(32),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                   ),
                   child: CatGlow(
                     child: Image.asset(
@@ -931,8 +931,8 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                 icon: const Icon(Icons.camera_alt_outlined),
                 label: Text(context.l.takePhoto),
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.ink,
-                  foregroundColor: AppColors.cream,
+                  backgroundColor: AppColors.action,
+                  foregroundColor: AppColors.onAction,
                   minimumSize: const Size.fromHeight(50),
                 ),
               ),
@@ -980,7 +980,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                               Text(
                                 context.l.stkReview,
                                 style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -1027,7 +1027,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                           setState(() => _purchasedAt = picked);
                         }
                       },
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       child: InputDecorator(
                         decoration: _dec(context.l.date),
                         child: Text(DateFormat.yMd().format(_purchasedAt)),
@@ -1089,7 +1089,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                   Text(
                     context.l.stkProducts(_items.length),
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: AppColors.inkMuted,
                     ),
@@ -1122,7 +1122,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
     ),
     Text(
       context.l.stkFromListHint,
-      style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
+      style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
     ),
     for (final f in _fromList)
       CheckboxListTile(
@@ -1169,7 +1169,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
-      decoration: AppTheme.cardDecoration(radius: 16),
+      decoration: AppTheme.cardDecoration(radius: AppRadius.md),
       child: Column(
         children: [
           Row(
@@ -1197,7 +1197,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                 padding: const EdgeInsets.only(top: 2, left: 4),
                 child: Text(
                   context.l.stkRaw(it.rawName),
-                  style: TextStyle(color: AppColors.inkMuted, fontSize: 12),
+                  style: TextStyle(color: AppColors.inkMuted, fontSize: 13),
                 ),
               ),
             ),
@@ -1286,8 +1286,8 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
                 Text(
                   money(_total),
                   style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ],
@@ -1317,7 +1317,7 @@ class _ScanTicketScreenState extends State<ScanTicketScreen> {
     filled: true,
     fillColor: AppColors.cream,
     border: SoftInputBorder(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       borderSide: BorderSide.none,
     ),
   );

@@ -120,7 +120,7 @@ class _RecipeFreezerCardState extends State<RecipeFreezerCard> {
         children: [
           Text(
             over.sentenceCase,
-            style: AppTextStyles.label.copyWith(color: color, fontSize: 11.5),
+            style: AppTextStyles.label.copyWith(color: color, fontSize: 13),
           ),
           const SizedBox(height: 4),
           Text(title, style: AppTextStyles.bodyStrong),

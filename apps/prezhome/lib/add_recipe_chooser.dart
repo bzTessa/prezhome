@@ -23,7 +23,7 @@ class AddRecipeChooser extends StatelessWidget {
       useSafeArea: true,
       showDragHandle: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (_) => const AddRecipeChooser(),
     );
@@ -232,10 +232,10 @@ class AddRecipeChooser extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         child: Container(
           padding: const EdgeInsets.all(16),
-          decoration: AppTheme.cardDecoration(radius: 20),
+          decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
           child: Row(
             children: [
               Container(
@@ -243,7 +243,7 @@ class AddRecipeChooser extends StatelessWidget {
                 height: 48,
                 decoration: BoxDecoration(
                   color: tileBg,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   border: Border.all(color: AppColors.cardEdge),
                 ),
                 child: Icon(icon, color: iconColor),
@@ -256,8 +256,8 @@ class AddRecipeChooser extends StatelessWidget {
                     Text(
                       title,
                       style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 17,
                       ),
                     ),
                     const SizedBox(height: 2),

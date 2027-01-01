@@ -115,7 +115,7 @@ class _CollectionScreenState extends State<CollectionScreen> {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: won ? AppColors.card : AppColors.iconTile,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         child: Column(
           children: [
@@ -131,7 +131,7 @@ class _CollectionScreenState extends State<CollectionScreen> {
             Text(
               context.l.colDays(days),
               textAlign: TextAlign.center,
-              style: AppFonts.serif(fontSize: 20, color: AppColors.ink),
+              style: AppFonts.serif(fontSize: 22, color: AppColors.ink),
             ),
             const SizedBox(height: 2),
             Text(
