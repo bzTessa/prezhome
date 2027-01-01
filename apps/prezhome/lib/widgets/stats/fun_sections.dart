@@ -38,11 +38,14 @@ class FunSections {
 
   // ---------------------------------------------------------------- Datos
 
-  /// Los datos curiosos en cuadrícula. Null si no hay ninguno.
-  Widget? facts() {
+  /// Los datos curiosos en cuadrícula. Null si no hay ninguno. Con [only],
+  /// solo los de esa pestaña (0 dinero, 1 cocina, 2 casa, 3 tú).
+  Widget? facts({int? only}) {
     final tiles = <FactTile>[];
-    void add(String v, String c, IconData i, Color bg, Color fg) =>
-        tiles.add(FactTile(value: v, caption: c, icon: i, bg: bg, fg: fg));
+    void add(String v, String c, IconData i, Color bg, Color fg, int tab) {
+      if (only != null && only != tab) return;
+      tiles.add(FactTile(value: v, caption: c, icon: i, bg: bg, fg: fg));
+    }
 
     if (s.boughtThisMonth.isNotEmpty) {
       final (name, n) = s.boughtThisMonth.first;
@@ -52,6 +55,7 @@ class FunSections {
         Icons.shopping_basket_outlined,
         AppColors.sageBg,
         AppColors.sage,
+        0,
       );
     }
     final store = s.usualStore;
@@ -62,6 +66,7 @@ class FunSections {
         Icons.storefront_outlined,
         AppColors.peachBg,
         AppColors.woodDark,
+        0,
       );
     }
     if (s.ticketCount >= 4) {
@@ -71,6 +76,7 @@ class FunSections {
         Icons.calendar_today_outlined,
         AppColors.frostBg,
         AppColors.frost,
+        0,
       );
     }
     final rec = s.record;
@@ -82,6 +88,7 @@ class FunSections {
         Icons.receipt_long_outlined,
         AppColors.goldBg,
         AppColors.woodDark,
+        0,
       );
     }
     if (s.topRecipes.isNotEmpty && s.topRecipes.first.$2 >= 2) {
@@ -92,6 +99,7 @@ class FunSections {
         Icons.restaurant_rounded,
         AppColors.terracottaBg,
         AppColors.terracotta,
+        1,
       );
     }
     if (s.rescuedThisMonth > 0) {
@@ -101,6 +109,7 @@ class FunSections {
         Icons.eco_outlined,
         AppColors.freshBg,
         AppColors.fresh,
+        1,
       );
     }
     if (s.streak >= 2) {
@@ -110,6 +119,7 @@ class FunSections {
         Icons.local_fire_department_outlined,
         AppColors.goldBg,
         AppColors.woodDark,
+        3,
       );
     }
     if (s.tasksTotal >= 5) {
@@ -121,6 +131,7 @@ class FunSections {
         part == 2 ? Icons.dark_mode_outlined : Icons.wb_sunny_outlined,
         AppColors.lilacBg,
         AppColors.lilac,
+        2,
       );
     }
     if (s.distinctProducts >= 10) {
@@ -130,6 +141,7 @@ class FunSections {
         Icons.category_outlined,
         AppColors.sageBg,
         AppColors.sage,
+        0,
       );
     }
     final k = s.kcal;
@@ -140,6 +152,7 @@ class FunSections {
         Icons.local_dining_outlined,
         AppColors.peachBg,
         AppColors.woodDark,
+        3,
       );
     }
     if (s.weights.length >= 2) {
@@ -151,12 +164,15 @@ class FunSections {
           Icons.monitor_weight_outlined,
           AppColors.frostBg,
           AppColors.frost,
+          3,
         );
       }
     }
     if (tiles.isEmpty) return null;
     // En número par, para que la cuadrícula no deje un hueco al final.
-    if (tiles.length.isOdd && tiles.length > 1) tiles.removeLast();
+    if (only == null && tiles.length.isOdd && tiles.length > 1) {
+      tiles.removeLast();
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -196,7 +212,7 @@ class FunSections {
           for (int i = 0; i < 7; i++)
             (weekday(i, short: true), s.ticketsByWeekday[i]),
         ],
-        color: AppColors.frost,
+        color: statStore,
         highlight: s.busiestWeekday,
       ),
     );
@@ -313,7 +329,7 @@ class FunSections {
       icon: Icons.repeat_rounded,
       accent: (AppColors.lilacBg, AppColors.lilac),
       footer: l.fsTaskTopFooter,
-      child: BarList(items: s.topTasks, color: AppColors.lilac),
+      child: BarList(items: s.topTasks, color: statHome),
     );
   }
 
@@ -355,7 +371,7 @@ class FunSections {
               for (int i = 0; i < 7; i++)
                 (weekday(i, short: true), s.tasksByWeekday[i]),
             ],
-            color: AppColors.lilac,
+            color: statHome,
             highlight: s.busiestTaskWeekday,
           ),
         ],
@@ -497,7 +513,7 @@ class FunSections {
         points: [
           for (final (d, kg) in w) (d.difference(first).inDays.toDouble(), kg),
         ],
-        color: AppColors.frost,
+        color: statStore,
         format: (v) => '${NumberFormat('0.0').format(v)} kg',
         bottomLabels: {
           0: DateFormat.MMMd().format(first),

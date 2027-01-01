@@ -963,11 +963,13 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
               children: [
                 Text(
                   name,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.ink,
-                  ),
+                  style: AppColors.warm
+                      ? AppFonts.sans(fontSize: 17, color: AppColors.ink)
+                      : TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.ink,
+                        ),
                 ),
                 Text(
                   role,

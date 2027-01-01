@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
@@ -11,13 +10,14 @@ import 'food_image.dart';
 /// que se hace en el paso (salvia, terracota, arena o mostaza) y una hoja de
 /// papel debajo.
 abstract final class CookColors {
-  static Color get sheet => _pick(0xFFFFFDF7, 0xFF24201C);
-  static Color get ink => _pick(0xFF2E1D14, 0xFFF2EBD9);
-  static Color get soft => _pick(0xFF6B5A4B, 0xFFB5AB99);
-  static Color get line => _pick(0xFFECDDC2, 0xFF3F382E);
+  static Color get sheet => _pick(0xFFFAF5EC, 0xFF1B1714);
+  static Color get card => _pick(0xFFFFFFFF, 0xFF2A2521);
+  static Color get ink => _pick(0xFF241812, 0xFFF2EBD9);
+  static Color get soft => _pick(0xFF6E6056, 0xFFB5AB99);
+  static Color get line => _pick(0xFFEBE2D3, 0xFF3F382E);
+  static Color get control => _pick(0xFFDDD1BE, 0xFF4A4238);
   static const action = Color(0xFFBF4A26);
-  static const actionEdge = Color(0xFF8C3216);
-  static const mustard = Color(0xFFE8A923);
+  static const mustard = Color(0xFFE0A01F);
   static Color get done => _pick(0xFF55744B, 0xFF8DB07C);
   static Color get doneBg => _pick(0xFFEDF2E6, 0xFF2A3326);
 
@@ -43,15 +43,23 @@ TextStyle cookText(
   FontWeight weight = FontWeight.w700,
   Color? color,
   double? height,
-}) => GoogleFonts.bricolageGrotesque(
-  fontSize: size,
-  fontWeight: weight,
-  color: color ?? CookColors.ink,
-  height: height,
-  letterSpacing: size >= 24 ? -0.4 : 0,
-);
+}) => size < 20
+    ? AppFonts.sans(
+        fontSize: size,
+        fontWeight: weight.value > 700 ? FontWeight.w700 : weight,
+        color: color ?? CookColors.ink,
+        height: height,
+      )
+    : TextStyle(
+        fontFamily: AppFonts.bricolage,
+        fontSize: size,
+        fontWeight: weight,
+        color: color ?? CookColors.ink,
+        height: height,
+        letterSpacing: size >= 24 ? -0.4 : 0,
+      );
 
-/// Botón con canto: baja al apretarlo.
+/// Botón plano: se encoge un poco al apretarlo.
 class CookButton extends StatefulWidget {
   const CookButton({
     super.key,
@@ -60,7 +68,7 @@ class CookButton extends StatefulWidget {
     this.icon,
     this.tooltip,
     this.main = false,
-    this.height = 62,
+    this.height = 56,
   });
 
   final VoidCallback? onPressed;
@@ -79,7 +87,6 @@ class CookButton extends StatefulWidget {
 }
 
 class _CookButtonState extends State<CookButton> {
-  static const _edge = 5.0;
   bool _down = false;
 
   @override
@@ -99,41 +106,36 @@ class _CookButtonState extends State<CookButton> {
           child: SizedBox(
             height: widget.height,
             width: widget.label == null ? widget.height : null,
-            child: AnimatedContainer(
+            child: AnimatedScale(
+              scale: _down ? 0.97 : 1,
               duration: AppMotion.reduceMotionOf(context)
                   ? Duration.zero
-                  : const Duration(milliseconds: 70),
-              margin: EdgeInsets.only(
-                top: _down ? _edge - 1 : 0,
-                bottom: _down ? 1 : _edge,
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: widget.main ? CookColors.action : CookColors.sheet,
-                borderRadius: BorderRadius.circular(20),
-                border: widget.main
-                    ? null
-                    : Border.all(color: CookColors.line, width: 2),
-                boxShadow: [
-                  BoxShadow(
-                    color: widget.main
-                        ? CookColors.actionEdge
-                        : CookColors.line,
-                    offset: Offset(0, _down ? 1 : _edge),
-                  ),
-                ],
-              ),
-              child: widget.label == null
-                  ? Icon(widget.icon, color: fg, size: 26)
-                  : FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        widget.label!,
-                        maxLines: 1,
-                        style: cookText(widget.main ? 21 : 18, color: fg),
+                  : const Duration(milliseconds: 90),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: widget.main ? CookColors.action : CookColors.card,
+                  borderRadius: AppRadius.mdRadius,
+                  border: widget.main
+                      ? null
+                      : Border.all(color: CookColors.control),
+                ),
+                child: widget.label == null
+                    ? Icon(widget.icon, color: fg, size: 26)
+                    : FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          widget.label!,
+                          maxLines: 1,
+                          style: AppFonts.sans(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            color: fg,
+                          ),
+                        ),
                       ),
-                    ),
+              ),
             ),
           ),
         ),
@@ -177,20 +179,11 @@ class CookIngredientTile extends StatelessWidget {
         child: Container(
           clipBehavior: Clip.antiAlias,
           decoration: ShapeDecoration(
-            color: done ? CookColors.doneBg : CookColors.sheet,
+            color: done ? CookColors.doneBg : CookColors.card,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
-              side: BorderSide(
-                color: done ? CookColors.done : CookColors.line,
-                width: 2,
-              ),
+              side: BorderSide(color: done ? CookColors.done : CookColors.card),
             ),
-            shadows: [
-              BoxShadow(
-                color: done ? CookColors.done : CookColors.line,
-                offset: const Offset(0, 3),
-              ),
-            ],
           ),
           child: Stack(
             children: [

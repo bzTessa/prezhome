@@ -1625,6 +1625,8 @@
   "dxWorking": "Preparing your data…",
   "dxError": "Couldn't download your data",
   "fsFacts": "Fun facts",
+  "stTabMoney": "Money",
+  "stTabKitchen": "Kitchen",
   "fsSecMoney": "Money and shopping",
   "fsSecKitchen": "Kitchen and pantry",
   "fsSecHome": "Home",

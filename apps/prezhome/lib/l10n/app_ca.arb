@@ -1625,6 +1625,8 @@
   "dxWorking": "Preparant les teves dades…",
   "dxError": "No s’han pogut descarregar les teves dades",
   "fsFacts": "Dades curioses",
+  "stTabMoney": "Diners",
+  "stTabKitchen": "Cuina",
   "fsSecMoney": "Diners i compra",
   "fsSecKitchen": "Cuina i rebost",
   "fsSecHome": "Casa",

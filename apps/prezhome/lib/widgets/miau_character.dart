@@ -22,6 +22,9 @@ enum MiauMood {
 /// contexto, cambia de pose con transición suave y responde al toque cuando
 /// [interactive] es true.
 ///
+/// Saluda, celebra, compra, duerme y cocina en movimiento; con «reducir
+/// movimiento», el dibujo quieto.
+///
 /// [float] y [showEffects] se conservan por compatibilidad con llamadas
 /// existentes, evitando movimientos continuos o partículas dibujadas encima.
 class MiauCharacter extends StatefulWidget {
@@ -54,6 +57,48 @@ class MiauCharacter extends StatefulWidget {
     MiauMood.worried: 'assets/images/miau_triste.png',
     MiauMood.neutral: 'assets/images/miau_saludando.png',
   };
+
+  /// El mismo dibujo en movimiento, en bucle. [scale], [dx] y [dy] (en partes
+  /// del tamaño) lo encajan justo encima del dibujo quieto: el animado lleva
+  /// aire alrededor para los saltos.
+  static const _moving =
+      <MiauMood, ({String asset, double scale, double dx, double dy})>{
+        MiauMood.greeting: _greeting,
+        MiauMood.neutral: _greeting,
+        MiauMood.celebrating: (
+          asset: 'assets/images/gato_celebra.webp',
+          scale: 1.172,
+          dx: -0.098,
+          dy: -0.164,
+        ),
+        MiauMood.shopping: (
+          asset: 'assets/images/gato_compra.webp',
+          scale: 1.117,
+          dx: -0.057,
+          dy: -0.07,
+        ),
+        MiauMood.sleeping: (
+          asset: 'assets/images/gato_duerme.webp',
+          scale: 1.008,
+          dx: -0.039,
+          dy: 0.077,
+        ),
+        MiauMood.cooking: (
+          asset: 'assets/images/coc_gato_olla.webp',
+          scale: 0.889,
+          dx: 0.059,
+          dy: 0.051,
+        ),
+      };
+  static const _greeting = (
+    asset: 'assets/images/gato_saluda.webp',
+    scale: 1.19,
+    dx: -0.096,
+    dy: -0.179,
+  );
+
+  /// Por debajo de este tamaño el movimiento no se aprecia: dibujo quieto.
+  static const _minMoving = 54.0;
 
   @override
   State<MiauCharacter> createState() => _MiauCharacterState();
@@ -100,18 +145,55 @@ class _MiauCharacterState extends State<MiauCharacter>
   Widget build(BuildContext context) {
     final reduce = AppMotion.reduceMotionOf(context);
     final posePath = MiauCharacter._poseAssets[widget.mood];
+    final still = posePath != null
+        ? Image.asset(
+            posePath,
+            width: widget.size,
+            height: widget.size,
+            cacheWidth: (widget.size * 3).round(),
+            fit: BoxFit.contain,
+            errorBuilder: (context, error, stack) => _baseImage(),
+          )
+        : _baseImage();
+    final moving = reduce || widget.size < MiauCharacter._minMoving
+        ? null
+        : MiauCharacter._moving[widget.mood];
     final image = KeyedSubtree(
       key: ValueKey(widget.mood),
-      child: posePath != null
-          ? Image.asset(
-              posePath,
-              width: widget.size,
-              height: widget.size,
-              cacheWidth: (widget.size * 3).round(),
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stack) => _baseImage(),
-            )
-          : _baseImage(),
+      child: moving == null
+          ? still
+          : Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  left: moving.dx * widget.size,
+                  top: moving.dy * widget.size,
+                  width: moving.scale * widget.size,
+                  child: Image.asset(
+                    moving.asset,
+                    fit: BoxFit.fitWidth,
+                    excludeFromSemantics: true,
+                    // Mientras carga, el dibujo quieto en el mismo sitio.
+                    frameBuilder: (_, child, frame, _) => frame == null
+                        ? SizedBox(
+                            height: moving.scale * widget.size,
+                            child: Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                Positioned(
+                                  left: -moving.dx * widget.size,
+                                  top: -moving.dy * widget.size,
+                                  child: still,
+                                ),
+                              ],
+                            ),
+                          )
+                        : child,
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
+                ),
+              ],
+            ),
     );
 
     final Widget switcher = AnimatedSwitcher(

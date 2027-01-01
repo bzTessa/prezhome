@@ -6462,6 +6462,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fsFacts => 'Fun facts';
 
   @override
+  String get stTabMoney => 'Money';
+
+  @override
+  String get stTabKitchen => 'Kitchen';
+
+  @override
   String get fsSecMoney => 'Money and shopping';
 
   @override

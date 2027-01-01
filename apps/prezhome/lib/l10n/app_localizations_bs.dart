@@ -6386,6 +6386,12 @@ class AppLocalizationsBs extends AppLocalizations {
   String get fsFacts => 'Zanimljivosti';
 
   @override
+  String get stTabMoney => 'Novac';
+
+  @override
+  String get stTabKitchen => 'Kuhinja';
+
+  @override
   String get fsSecMoney => 'Novac i kupovina';
 
   @override

@@ -1,5 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import '../../utils/sentence_case.dart';
+import '../panel.dart';
 
 import '../../l10n/l10n.dart';
 import '../../theme/app_motion.dart';
@@ -440,13 +442,19 @@ class TrendLine extends StatelessWidget {
                 showTitles: bottomLabels.isNotEmpty,
                 reservedSize: 24,
                 interval: 1,
-                getTitlesWidget: (v, _) {
+                getTitlesWidget: (v, meta) {
                   final t = v == v.roundToDouble()
                       ? bottomLabels[v.toInt()]
                       : null;
                   if (t == null) return const SizedBox.shrink();
-                  return Padding(
-                    padding: const EdgeInsets.only(top: 6),
+                  return SideTitleWidget(
+                    meta: meta,
+                    space: 6,
+                    // La última fecha se salía de la tarjeta por la derecha.
+                    fitInside: SideTitleFitInsideData.fromTitleMeta(
+                      meta,
+                      distanceFromEdge: 0,
+                    ),
                     child: Text(
                       t,
                       style: AppTextStyles.labelMuted.copyWith(fontSize: 13),
@@ -594,6 +602,13 @@ class FactTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) {
+      return PanelRow(
+        leading: Icon(icon, size: 24, color: AppColors.ink),
+        title: value.sentenceCase,
+        sub: caption,
+      );
+    }
     return Semantics(
       label: '$value. $caption',
       child: ExcludeSemantics(
@@ -641,6 +656,7 @@ class FactsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) return Panel(children: tiles);
     final rows = <Widget>[];
     for (var i = 0; i < tiles.length; i += 2) {
       rows.add(
@@ -712,6 +728,11 @@ class StatRow extends StatelessWidget {
   }
 }
 
+/// Colores de las gráficas de Casa y de despensa: en el estilo cálido, los de
+/// su paleta en vez del lila y el azul de las secciones.
+Color get statHome => AppColors.warm ? AppColors.sage : AppColors.lilac;
+Color get statStore => AppColors.warm ? AppColors.gold : AppColors.frost;
+
 /// Tarjeta de una estadística: icono en su color, título y, debajo, el
 /// gráfico y una nota opcional.
 class StatCard extends StatelessWidget {
@@ -749,17 +770,26 @@ class StatCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: accent.$1,
-                      borderRadius: AppRadius.smRadius,
+                  if (!AppColors.warm) ...[
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: accent.$1,
+                        borderRadius: AppRadius.smRadius,
+                      ),
+                      child: Icon(icon, size: 20, color: accent.$2),
                     ),
-                    child: Icon(icon, size: 20, color: accent.$2),
+                    const SizedBox(width: AppSpacing.md),
+                  ],
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: AppColors.warm
+                          ? AppTextStyles.headline
+                          : AppTextStyles.title,
+                    ),
                   ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(child: Text(title, style: AppTextStyles.title)),
                   if (onTap != null)
                     Icon(
                       Icons.chevron_right_rounded,
@@ -859,7 +889,9 @@ class StatNumber extends StatelessWidget {
           vertical: AppSpacing.md,
           horizontal: AppSpacing.sm,
         ),
-        decoration: BoxDecoration(color: bg, borderRadius: AppRadius.mdRadius),
+        decoration: AppColors.warm
+            ? null
+            : BoxDecoration(color: bg, borderRadius: AppRadius.mdRadius),
         child: Column(
           children: [
             FittedBox(

@@ -294,62 +294,65 @@ class _HomeInfoScreenState extends State<HomeInfoScreen> {
     final l = context.l;
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       useSafeArea: true,
       builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if ((item.detail ?? '').isNotEmpty)
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if ((item.detail ?? '').isNotEmpty)
+                ListTile(
+                  leading: const Icon(Icons.copy_rounded),
+                  title: Text(item.kind == 'wifi' ? l.hiCopyKey : l.hiCopy),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    _copy(item.detail!);
+                  },
+                ),
+              if (item.kind == 'wifi')
+                ListTile(
+                  leading: const Icon(Icons.share_outlined),
+                  title: Text(l.hiShareWifi),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    SharePlus.instance.share(
+                      ShareParams(
+                        text: wifiShareText(item, l.hiWifiNetwork, l.hiWifiKey),
+                      ),
+                    );
+                  },
+                ),
+              if ((item.phone ?? '').isNotEmpty)
+                ListTile(
+                  leading: const Icon(Icons.call_outlined),
+                  title: Text(l.hiCall),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    _call(item.phone!);
+                  },
+                ),
               ListTile(
-                leading: const Icon(Icons.copy_rounded),
-                title: Text(item.kind == 'wifi' ? l.hiCopyKey : l.hiCopy),
+                leading: const Icon(Icons.edit_outlined),
+                title: Text(l.hiEdit),
                 onTap: () {
                   Navigator.pop(ctx);
-                  _copy(item.detail!);
+                  _edit(item: item);
                 },
               ),
-            if (item.kind == 'wifi')
               ListTile(
-                leading: const Icon(Icons.share_outlined),
-                title: Text(l.hiShareWifi),
+                leading: Icon(Icons.delete_outline, color: AppColors.expired),
+                title: Text(
+                  l.hiDelete,
+                  style: TextStyle(color: AppColors.expired),
+                ),
                 onTap: () {
                   Navigator.pop(ctx);
-                  SharePlus.instance.share(
-                    ShareParams(
-                      text: wifiShareText(item, l.hiWifiNetwork, l.hiWifiKey),
-                    ),
-                  );
+                  _delete(item);
                 },
               ),
-            if ((item.phone ?? '').isNotEmpty)
-              ListTile(
-                leading: const Icon(Icons.call_outlined),
-                title: Text(l.hiCall),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  _call(item.phone!);
-                },
-              ),
-            ListTile(
-              leading: const Icon(Icons.edit_outlined),
-              title: Text(l.hiEdit),
-              onTap: () {
-                Navigator.pop(ctx);
-                _edit(item: item);
-              },
-            ),
-            ListTile(
-              leading: Icon(Icons.delete_outline, color: AppColors.expired),
-              title: Text(
-                l.hiDelete,
-                style: TextStyle(color: AppColors.expired),
-              ),
-              onTap: () {
-                Navigator.pop(ctx);
-                _delete(item);
-              },
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

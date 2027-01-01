@@ -6481,6 +6481,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get fsFacts => 'Curiosidades';
 
   @override
+  String get stTabMoney => 'Dinheiro';
+
+  @override
+  String get stTabKitchen => 'Cozinha';
+
+  @override
   String get fsSecMoney => 'Dinheiro e compras';
 
   @override

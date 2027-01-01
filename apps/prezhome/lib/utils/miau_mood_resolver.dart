@@ -5,14 +5,15 @@ import '../widgets/miau_character.dart';
 MiauMood resolveHomeCatMood({
   required int hour,
   required int expiredCount,
-  required int expiringSoonCount,
   required int pendingTasks,
   required int doneTodayTasks,
   required bool hasMealsToday,
   required int pendingShopping,
 }) {
   if (hour >= 22 || hour < 6) return MiauMood.sleeping;
-  if (expiredCount > 0 || expiringSoonCount >= 2) return MiauMood.worried;
+  // Solo con algo ya caducado: que algo caduque pronto pasa casi a diario y ya
+  // sale en la lista; con eso el gato estaba triste siempre.
+  if (expiredCount > 0) return MiauMood.worried;
   if (pendingTasks == 0 && doneTodayTasks > 0) return MiauMood.celebrating;
   if (hasMealsToday &&
       ((hour >= 12 && hour < 15) || (hour >= 19 && hour < 22))) {

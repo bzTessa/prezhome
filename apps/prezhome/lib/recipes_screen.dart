@@ -371,57 +371,61 @@ class RecipesScreenState extends State<RecipesScreen> {
   Future<void> _openQuickActions(Recipe recipe) async {
     final action = await showModalBottomSheet<String>(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-              child: Text(recipe.title, style: AppTextStyles.sheetTitle),
-            ),
-            ListTile(
-              leading: Icon(
-                recipe.isFavorite
-                    ? Icons.star_border_rounded
-                    : Icons.star_rounded,
-                color: AppColors.favorite,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+                child: Text(recipe.title, style: AppTextStyles.sheetTitle),
               ),
-              title: Text(
-                recipe.isFavorite
-                    ? context.l.recUnfavorite
-                    : context.l.recFavorite,
+              ListTile(
+                leading: Icon(
+                  recipe.isFavorite
+                      ? Icons.star_border_rounded
+                      : Icons.star_rounded,
+                  color: AppColors.favorite,
+                ),
+                title: Text(
+                  recipe.isFavorite
+                      ? context.l.recUnfavorite
+                      : context.l.recFavorite,
+                ),
+                onTap: () => Navigator.of(ctx).pop('favorite'),
               ),
-              onTap: () => Navigator.of(ctx).pop('favorite'),
-            ),
-            ListTile(
-              leading: Icon(
-                Icons.bookmark_add_outlined,
-                color: AppColors.inkMuted,
+              ListTile(
+                leading: Icon(
+                  Icons.bookmark_add_outlined,
+                  color: AppColors.inkMuted,
+                ),
+                title: Text(context.l.recSaveIn),
+                onTap: () => Navigator.of(ctx).pop('collections'),
               ),
-              title: Text(context.l.recSaveIn),
-              onTap: () => Navigator.of(ctx).pop('collections'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.calendar_month_outlined),
-              title: Text(context.l.apTitle),
-              onTap: () => Navigator.of(ctx).pop('plan'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.edit_outlined),
-              title: Text(context.l.rdEdit),
-              onTap: () => Navigator.of(ctx).pop('edit'),
-            ),
-            ListTile(
-              leading: Icon(Icons.delete_outline, color: AppColors.expired),
-              title: Text(context.l.recDelete),
-              onTap: () => Navigator.of(ctx).pop('delete'),
-            ),
-            const SizedBox(height: 8),
-          ],
+              ListTile(
+                leading: const Icon(Icons.calendar_month_outlined),
+                title: Text(context.l.apTitle),
+                onTap: () => Navigator.of(ctx).pop('plan'),
+              ),
+              ListTile(
+                leading: const Icon(Icons.edit_outlined),
+                title: Text(context.l.rdEdit),
+                onTap: () => Navigator.of(ctx).pop('edit'),
+              ),
+              ListTile(
+                leading: Icon(Icons.delete_outline, color: AppColors.expired),
+                title: Text(context.l.recDelete),
+                onTap: () => Navigator.of(ctx).pop('delete'),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ),
         ),
       ),
     );

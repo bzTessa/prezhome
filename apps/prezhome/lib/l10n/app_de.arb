@@ -1625,6 +1625,8 @@
   "dxWorking": "Deine Daten werden vorbereitet…",
   "dxError": "Deine Daten konnten nicht heruntergeladen werden",
   "fsFacts": "Wusstest du?",
+  "stTabMoney": "Geld",
+  "stTabKitchen": "Küche",
   "fsSecMoney": "Geld und Einkauf",
   "fsSecKitchen": "Küche und Vorrat",
   "fsSecHome": "Zuhause",

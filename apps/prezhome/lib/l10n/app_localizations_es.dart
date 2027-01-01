@@ -6502,6 +6502,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get fsFacts => 'Datos curiosos';
 
   @override
+  String get stTabMoney => 'Dinero';
+
+  @override
+  String get stTabKitchen => 'Cocina';
+
+  @override
   String get fsSecMoney => 'Dinero y compra';
 
   @override

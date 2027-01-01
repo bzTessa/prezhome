@@ -24,27 +24,32 @@ class SettingsGroup extends StatelessWidget {
           Divider(
             height: 1,
             thickness: 1,
-            indent: AppColors.warm ? 72 : 66,
+            indent: AppColors.warm ? 14 : 66,
+            endIndent: AppColors.warm ? 14 : 0,
             color: AppColors.line,
           ),
         children[i],
       ],
     ];
     return Padding(
-      padding: const EdgeInsets.only(bottom: 22),
+      padding: EdgeInsets.only(bottom: AppColors.warm ? 28 : 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (title != null)
             Padding(
-              padding: const EdgeInsets.fromLTRB(6, 0, 6, 8),
+              padding: AppColors.warm
+                  ? const EdgeInsets.only(bottom: 10)
+                  : const EdgeInsets.fromLTRB(6, 0, 6, 8),
               child: Text(
                 title!.sentenceCase,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.inkMuted,
-                ),
+                style: AppColors.warm
+                    ? AppTextStyles.headline
+                    : TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.inkMuted,
+                      ),
               ),
             ),
           Material(
@@ -52,7 +57,9 @@ class SettingsGroup extends StatelessWidget {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppRadius.lg),
               side: BorderSide(
-                color: AppColors.cardEdge.withValues(alpha: 0.6),
+                color: AppColors.warm
+                    ? AppColors.panelEdge
+                    : AppColors.cardEdge.withValues(alpha: 0.6),
               ),
             ),
             clipBehavior: Clip.antiAlias,
@@ -116,10 +123,10 @@ class SettingsRow extends StatelessWidget {
                   ),
                 ),
               )
-            else if (AppColors.warm && !danger)
+            else if (AppColors.warm)
               SizedBox.square(
                 dimension: 44,
-                child: Icon(icon, size: 24, color: AppColors.woodDark),
+                child: Icon(icon, size: 24, color: fg),
               )
             else
               Container(
@@ -146,11 +153,13 @@ class SettingsRow extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: fg,
-                    ),
+                    style: AppColors.warm
+                        ? AppFonts.sans(fontSize: 17, color: fg)
+                        : TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: fg,
+                          ),
                   ),
                   if (subtitle != null && subtitle!.isNotEmpty) ...[
                     const SizedBox(height: 2),
@@ -219,7 +228,11 @@ class SettingsProfileCard extends StatelessWidget {
         color: AppColors.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.lg),
-          side: BorderSide(color: AppColors.cardEdge.withValues(alpha: 0.6)),
+          side: BorderSide(
+            color: AppColors.warm
+                ? AppColors.panelEdge
+                : AppColors.cardEdge.withValues(alpha: 0.6),
+          ),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
