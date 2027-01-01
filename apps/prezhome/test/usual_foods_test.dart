@@ -5,6 +5,7 @@ import 'package:prezhome/models/food_log_entry.dart';
 import 'package:prezhome/theme/app_theme.dart';
 import 'package:prezhome/utils/usual_foods.dart';
 import 'package:prezhome/widgets/big_top.dart';
+import 'package:prezhome/widgets/home/warm_today.dart';
 import 'package:prezhome/widgets/photo_mosaic.dart';
 
 FoodLogEntry _e(String name, double? kcal, {String? recipe}) => FoodLogEntry(
@@ -103,5 +104,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.text('12472'), findsOneWidget);
+  });
+
+  testWidgets('los siete días de la semana caben en un hueco estrecho', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        SizedBox(
+          width: 180,
+          child: WeekDots(days: List.filled(7, true), todayIndex: 2),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
   });
 }
