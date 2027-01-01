@@ -30,6 +30,7 @@ import 'widgets/miau_character.dart';
 import 'utils/recipe_browse.dart';
 import 'widgets/recipe_category_chips.dart';
 import 'widgets/recipe_chip.dart';
+import 'widgets/panel.dart';
 import 'widgets/recipe_image.dart';
 import 'widgets/dish_illustration.dart' show platoImageFor;
 import 'widgets/skeleton.dart';
@@ -127,7 +128,7 @@ class RecipesScreenState extends State<RecipesScreen> {
   Map<String, bool> _open = {};
 
   // Filas compactas (por defecto) o tarjetas con foto grande.
-  bool _photos = false;
+  bool _photos = AppColors.warm;
 
   // Últimos datos cargados: la página de una sección se actualiza con ellos.
   final ValueNotifier<_RecipesData?> _data = ValueNotifier(null);
@@ -201,7 +202,7 @@ class RecipesScreenState extends State<RecipesScreen> {
     _settings
         .read(_viewKey)
         .then((v) {
-          if (v == 'photos' && mounted) setState(() => _photos = true);
+          if (v != null && mounted) setState(() => _photos = v == 'photos');
         })
         .catchError((_) {});
     _settings
@@ -530,11 +531,11 @@ class RecipesScreenState extends State<RecipesScreen> {
   }) => SliverPadding(
     padding: EdgeInsets.fromLTRB(16, 0, 16, bottom),
     sliver: SliverGrid(
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisSpacing: 12,
+        mainAxisSpacing: 14,
         crossAxisSpacing: 12,
-        childAspectRatio: 0.74,
+        childAspectRatio: AppColors.warm ? 0.88 : 0.74,
       ),
       delegate: SliverChildBuilderDelegate(
         (context, i) => _card(
@@ -1418,8 +1419,56 @@ class _SectionHeader extends StatelessWidget {
   final String? tag;
   final VoidCallback? onMenu;
 
+  /// Estilo cálido: el nombre, cuántas hay y la flecha, sin tarjeta.
+  Widget _warm(BuildContext context) => Semantics(
+    button: true,
+    expanded: open,
+    label: title,
+    child: InkWell(
+      onTap: onToggle,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 4, 4),
+        child: Row(
+          children: [
+            Expanded(
+              child: Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.headline,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  RowValue('$count'),
+                ],
+              ),
+            ),
+            if (onMenu != null)
+              IconButton(
+                tooltip: context.l.recSecMenu,
+                onPressed: onMenu,
+                icon: Icon(Icons.more_horiz_rounded, color: AppColors.inkMuted),
+              ),
+            SizedBox.square(
+              dimension: 40,
+              child: AnimatedRotation(
+                turns: open ? 0.5 : 0,
+                duration: const Duration(milliseconds: 180),
+                child: Icon(Icons.expand_more_rounded, color: AppColors.ink),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) return _warm(context);
     final row = Row(
       children: [
         Icon(icon, size: 20, color: AppColors.inkMuted),
@@ -1516,7 +1565,7 @@ class _SectionHeader extends StatelessWidget {
                 color: AppColors.card,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppRadius.md),
-                  side: BorderSide(color: AppColors.cardEdge),
+                  side: BorderSide(color: AppColors.panelEdge),
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
@@ -1629,7 +1678,7 @@ class _SuggestionCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: AppColors.goldBg,
+          color: AppColors.warm ? AppColors.card : AppColors.goldBg,
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         child: Row(
@@ -1656,13 +1705,19 @@ class _SuggestionCard extends StatelessWidget {
                     spacing: 8,
                     runSpacing: 6,
                     children: [
-                      FilledButton(
-                        onPressed: onCreate,
-                        style: FilledButton.styleFrom(
-                          visualDensity: VisualDensity.compact,
+                      if (AppColors.warm)
+                        OutlinedButton(
+                          onPressed: onCreate,
+                          child: Text(context.l.recSuggestCreate),
+                        )
+                      else
+                        FilledButton(
+                          onPressed: onCreate,
+                          style: FilledButton.styleFrom(
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          child: Text(context.l.recSuggestCreate),
                         ),
-                        child: Text(context.l.recSuggestCreate),
-                      ),
                       TextButton(
                         onPressed: onLater,
                         style: TextButton.styleFrom(
@@ -1696,6 +1751,37 @@ class _BookBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) {
+      return PopupMenuButton<int>(
+        tooltip: context.l.moreOptions,
+        icon: Icon(Icons.more_vert_rounded, color: AppColors.ink),
+        onSelected: (v) => switch (v) {
+          0 => onPhotos(true),
+          1 => onPhotos(false),
+          _ => onOrganize(),
+        },
+        itemBuilder: (_) => [
+          for (final (i, label) in [
+            context.l.recViewPhotos,
+            context.l.recViewList,
+          ].indexed)
+            CheckedPopupMenuItem(
+              value: i,
+              checked: photos == (i == 0),
+              child: Text(label),
+            ),
+          const PopupMenuDivider(),
+          PopupMenuItem(
+            value: 2,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.swap_vert_rounded),
+              title: Text(context.l.recOrganize),
+            ),
+          ),
+        ],
+      );
+    }
     Widget option(String label, bool value) {
       final on = photos == value;
       return Semantics(
@@ -1811,6 +1897,11 @@ class _QuickFilters extends StatelessWidget {
                 if (hasFavorites || filters.contains('favorites'))
                   _FilterPill(
                     image: recipeCategoryImage('favorites'),
+                    icon: AppColors.warm
+                        ? filters.contains('favorites')
+                              ? Icons.favorite_rounded
+                              : Icons.favorite_border_rounded
+                        : null,
                     label: context.l.recFavorites,
                     selected: filters.contains('favorites'),
                     onTap: () {
@@ -1865,8 +1956,52 @@ class _FilterPill extends StatelessWidget {
   final IconData? icon;
   final bool green;
 
+  /// Estilo cálido: botón blanco liso; elegido, en tinta.
+  Widget _warm(BuildContext context) {
+    final fg = selected ? AppColors.cream : AppColors.ink;
+    final button = Semantics(
+      button: true,
+      selected: selected,
+      label: count == null ? label : '$label, $count',
+      excludeSemantics: true,
+      child: Material(
+        color: selected ? AppColors.ink : AppColors.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.mdRadius,
+          side: BorderSide(color: selected ? AppColors.ink : AppColors.control),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44, minWidth: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 13),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (icon != null)
+                    Icon(icon, size: 22, color: fg)
+                  else
+                    Text(label, style: AppFonts.sans(fontSize: 15, color: fg)),
+                  if (selected && icon == null) ...[
+                    const SizedBox(width: 6),
+                    Icon(Icons.close_rounded, size: 18, color: fg),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    return icon == null ? button : Tooltip(message: label, child: button);
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) return _warm(context);
     final fg = selected
         ? AppColors.onTerracotta
         : green
@@ -2039,7 +2174,7 @@ class _RecipeRow extends StatelessWidget {
                 recipe: recipe,
                 width: 54,
                 height: 54,
-                radius: 12,
+                radius: AppRadius.sm,
                 cacheWidth: 162,
               ),
               const SizedBox(width: 12),
@@ -2051,10 +2186,16 @@ class _RecipeRow extends StatelessWidget {
                       shoppingCleanName(recipe.title),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.titleSmall.copyWith(
-                        fontSize: 15,
-                        height: 1.2,
-                      ),
+                      style: AppColors.warm
+                          ? AppFonts.sans(
+                              fontSize: 17,
+                              height: 1.2,
+                              color: AppColors.ink,
+                            )
+                          : AppTextStyles.titleSmall.copyWith(
+                              fontSize: 15,
+                              height: 1.2,
+                            ),
                     ),
                     if (meta.isNotEmpty || missing == 0 || recipe.freezesWell)
                       Padding(
@@ -2323,6 +2464,19 @@ class _RecipeCard extends StatelessWidget {
       radius: 0,
       cacheWidth: RecipeImage.gridCacheWidth,
     );
+    final picture = heroTag == null
+        ? photo
+        : Hero(
+            tag: heroTag!,
+            flightShuttleBuilder: recipeHeroFlightShuttle(
+              recipe,
+              startRadius: AppColors.warm ? AppRadius.md : AppRadius.lg,
+              endRadius: 0,
+              cacheWidth: RecipeImage.gridCacheWidth,
+            ),
+            child: photo,
+          );
+    if (AppColors.warm) return _warm(context, picture);
 
     return Semantics(
       button: true,
@@ -2343,19 +2497,7 @@ class _RecipeCard extends StatelessWidget {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      if (heroTag != null)
-                        Hero(
-                          tag: heroTag!,
-                          flightShuttleBuilder: recipeHeroFlightShuttle(
-                            recipe,
-                            startRadius: AppRadius.lg,
-                            endRadius: 0,
-                            cacheWidth: RecipeImage.gridCacheWidth,
-                          ),
-                          child: photo,
-                        )
-                      else
-                        photo,
+                      picture,
                       if ((missing != null && missing! <= 1) ||
                           recipe.freezesWell)
                         Positioned(
@@ -2479,6 +2621,133 @@ class _RecipeCard extends StatelessWidget {
       ),
     );
   }
+
+  /// Estilo cálido: la foto manda, con el tiempo y el corazón encima y el
+  /// nombre debajo, sin tarjeta alrededor.
+  Widget _warm(BuildContext context, Widget picture) {
+    final minutes = recipe.totalTimeMinutes;
+    final have = missing != null && missing! <= 1;
+    Widget chip(List<Widget> children) => Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: AppRadius.smRadius,
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: children),
+    );
+    final small = AppTextStyles.numeric(
+      AppFonts.sans(fontSize: 13, color: AppColors.ink),
+    );
+    return Semantics(
+      button: true,
+      label: recipe.title,
+      child: InkWell(
+        onTap: onTap,
+        onLongPress: onLongPress,
+        borderRadius: AppRadius.mdRadius,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: AppRadius.mdRadius,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    picture,
+                    Positioned(
+                      top: 6,
+                      left: 6,
+                      right: 50,
+                      child: Wrap(
+                        spacing: 4,
+                        runSpacing: 4,
+                        children: [
+                          if (minutes != null)
+                            chip([Text('$minutes min', style: small)]),
+                          if (have)
+                            chip([
+                              Text(
+                                missing == 0
+                                    ? context.l.recHaveAll
+                                    : context.l.recMissingOne,
+                                style: small,
+                              ),
+                            ]),
+                          if (recipe.freezesWell && !compact)
+                            Tooltip(
+                              message: context.l.rdFreezable,
+                              child: chip([
+                                Icon(
+                                  Icons.ac_unit_rounded,
+                                  size: 17,
+                                  color: AppColors.frost,
+                                ),
+                              ]),
+                            ),
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      top: 0,
+                      right: 0,
+                      child: Tooltip(
+                        message: recipe.isFavorite
+                            ? context.l.recUnfavorite
+                            : context.l.recFavorite,
+                        child: InkResponse(
+                          onTap: onToggleFavorite,
+                          radius: 24,
+                          child: Padding(
+                            padding: const EdgeInsets.all(6),
+                            child: Container(
+                              width: compact ? 32 : 36,
+                              height: compact ? 32 : 36,
+                              decoration: BoxDecoration(
+                                color: AppColors.card,
+                                borderRadius: AppRadius.smRadius,
+                              ),
+                              child: Icon(
+                                recipe.isFavorite
+                                    ? Icons.favorite_rounded
+                                    : Icons.favorite_border_rounded,
+                                color: recipe.isFavorite
+                                    ? AppColors.terracotta
+                                    : AppColors.ink,
+                                size: 20,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              shoppingCleanName(recipe.title),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppFonts.sans(
+                fontSize: compact ? 13 : 15,
+                height: 1.25,
+                color: AppColors.ink,
+              ),
+            ),
+            if (recipe.calories != null && !compact)
+              Text(
+                '${recipe.calories} kcal',
+                style: AppTextStyles.numeric(
+                  AppFonts.sans(fontSize: 13, color: AppColors.inkMuted),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// Estado de error con botón de reintento, en la paleta cozy.
@@ -2590,7 +2859,7 @@ class _SearchBar extends StatelessWidget {
                 color: AppColors.card,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppRadius.md),
-                  side: BorderSide(color: AppColors.cardEdge),
+                  side: BorderSide(color: AppColors.panelEdge),
                 ),
                 child: InkWell(
                   onTap: () {

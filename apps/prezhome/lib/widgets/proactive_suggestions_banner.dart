@@ -46,6 +46,7 @@ class ProactiveSuggestionsBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppColors.warm) return _warm(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
       child: Material(
@@ -124,4 +125,68 @@ class ProactiveSuggestionsBanner extends StatelessWidget {
       ),
     );
   }
+
+  /// Una fila blanca como las demás: qué caduca, la acción y cerrar.
+  Widget _warm(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+    child: Material(
+      color: AppColors.card,
+      borderRadius: AppRadius.mdRadius,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onAction,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 6, 2, 6),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      bannerTitle(suggestions),
+                      style: AppFonts.sans(
+                        fontSize: 13,
+                        color: AppColors.inkMuted,
+                      ),
+                    ),
+                    Text(
+                      bannerMessage(suggestions),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppFonts.sans(
+                        fontSize: 15,
+                        height: 1.25,
+                        color: AppColors.ink,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              TextButton(
+                onPressed: onAction,
+                child: Text(
+                  context.l.bannerIdeas,
+                  style: AppFonts.sans(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.terracottaText,
+                  ),
+                ),
+              ),
+              IconButton(
+                tooltip: context.l.bannerHide,
+                onPressed: onDismiss,
+                icon: Icon(
+                  Icons.close_rounded,
+                  size: 20,
+                  color: AppColors.inkMuted,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }

@@ -10,6 +10,8 @@ import '../../services/home_extras.dart';
 import '../../services/medicines.dart';
 import '../../theme/app_theme.dart';
 import '../animations/press_scale.dart';
+import '../panel.dart';
+import 'kitchen_zones_grid.dart';
 
 /// En casa: fila del Botiquín bajo las zonas de la cocina. Solo sale si el
 /// hogar lo tiene encendido (Mi hogar > Más cosas de casa).
@@ -105,6 +107,36 @@ class _CabinetZoneRowState extends State<CabinetZoneRow> {
     final l = context.l;
     final count = s?.count ?? 0;
     final (sub, alert) = _status(context, s);
+    if (AppColors.warm) {
+      return Semantics(
+        button: true,
+        label: '${l.medTitle}: ${l.medCount(count)}. $sub',
+        excludeSemantics: true,
+        onTap: _open,
+        child: Panel(
+          children: [
+            ZonePanelRow(
+              title: l.medTitle,
+              count: count,
+              alert: alert == null ? null : sub,
+              art: AppColors.sober
+                  ? Icon(
+                      Icons.medical_services_outlined,
+                      size: 40,
+                      color: AppColors.inkMuted,
+                    )
+                  : Image.asset(
+                      'assets/images/zona_botiquin.png',
+                      width: 56,
+                      height: 56,
+                      cacheWidth: 168,
+                    ),
+              onTap: _open,
+            ),
+          ],
+        ),
+      );
+    }
     return Semantics(
       button: true,
       label: '${l.medTitle}: ${l.medCount(count)}. $sub',

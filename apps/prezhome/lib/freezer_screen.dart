@@ -846,6 +846,7 @@ class _FreezerEntryPanelState extends State<FreezerEntryPanel> {
       title: l.frzTitle,
       subtitle: l.frzEntrySub(_ready ?? 0),
       action: l.view,
+      image: 'assets/images/cat_congelador.png',
       onTap: () async {
         await Navigator.of(
           context,

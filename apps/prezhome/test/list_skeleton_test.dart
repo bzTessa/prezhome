@@ -23,7 +23,7 @@ void main() {
   testWidgets('los esqueletos de cada pantalla caben en un móvil', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(390, 844);
+    tester.view.physicalSize = const Size(360, 740);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     for (final s in const <Widget>[
@@ -41,21 +41,18 @@ void main() {
     }
   });
 
-  testWidgets('recetas: filas con foto pequeña como la lista real', (
+  testWidgets('recetas: fotos de dos en dos como en la pantalla real', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(390, 844);
+    tester.view.physicalSize = const Size(360, 740);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_app(const RecipesSkeleton()));
-    final photos = find.byWidgetPredicate(
-      (w) => w is Bone && w.width == 54 && w.height == 54,
+    final photos = find.descendant(
+      of: find.byType(AspectRatio),
+      matching: find.byType(Bone),
     );
-    // La primera sección abierta (3 filas); el resto, plegadas.
-    expect(photos, findsNWidgets(3));
-    expect(
-      tester.getRect(photos.at(0)).left,
-      tester.getRect(photos.at(1)).left,
-    );
+    expect(photos, findsNWidgets(4));
+    expect(tester.getRect(photos.at(0)).top, tester.getRect(photos.at(1)).top);
   });
 }

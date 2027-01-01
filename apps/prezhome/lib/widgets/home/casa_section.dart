@@ -24,6 +24,7 @@ import '../../theme/app_section.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/friendly_error.dart';
 import '../home_extras_sheet.dart';
+import '../panel.dart';
 import 'warm_today.dart';
 
 /// Qué es lo de la casa que toca, en una línea.
@@ -262,9 +263,25 @@ class _CasaSectionState extends State<CasaSection> {
             if (widget.showTiles) ...[
               _grid([for (final t in tiles) _tile(t, dueSub[t.label])]),
               if (suggested.isNotEmpty) ...[
-                const SizedBox(height: 18),
+                const SizedBox(height: 24),
                 _label(l.casaAlsoForHome),
-                _grid([for (final e in suggested.take(4)) _suggestedTile(e)]),
+                if (AppColors.warm)
+                  Panel(
+                    children: [
+                      for (final e in suggested.take(4))
+                        PanelRow(
+                          title: homeExtraTitle(context, e),
+                          onTap: () => _turnOn(e),
+                          leading: SizedBox.square(
+                            dimension: 44,
+                            child: _art(homeExtraImage(e), homeExtraIcon(e)),
+                          ),
+                          trailing: RowValue(l.casaTurnOn, action: true),
+                        ),
+                    ],
+                  )
+                else
+                  _grid([for (final e in suggested.take(4)) _suggestedTile(e)]),
               ],
               const SizedBox(height: 4),
               Center(
@@ -300,14 +317,16 @@ class _CasaSectionState extends State<CasaSection> {
   }
 
   Widget _label(String text) => Padding(
-    padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+    padding: EdgeInsets.fromLTRB(AppColors.warm ? 0 : 4, 0, 4, 8),
     child: Text(
       text,
-      style: TextStyle(
-        fontSize: 13,
-        fontWeight: FontWeight.w700,
-        color: AppColors.inkMuted,
-      ),
+      style: AppColors.warm
+          ? AppTextStyles.headline
+          : TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: AppColors.inkMuted,
+            ),
     ),
   );
 
@@ -361,7 +380,7 @@ class _CasaSectionState extends State<CasaSection> {
     style: TextStyle(
       fontSize: 15,
       height: 1.2,
-      fontWeight: FontWeight.w700,
+      fontWeight: AppColors.warm ? FontWeight.w400 : FontWeight.w700,
       color: AppColors.ink,
     ),
   );
@@ -372,7 +391,7 @@ class _CasaSectionState extends State<CasaSection> {
       color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        side: BorderSide(color: AppColors.cardEdge),
+        side: BorderSide(color: AppColors.panelEdge),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

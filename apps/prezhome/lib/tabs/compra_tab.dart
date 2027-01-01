@@ -117,27 +117,10 @@ class CompraTabState extends State<CompraTab> {
             // En "En casa" ya hay buscador propio: ocultamos la lupa global.
             showSearch: _subTab != 1,
             trailing: _memberCount > 1 && _subTab == 0
-                ? Tooltip(
-                    message: context.l.pushShopAction,
-                    child: Material(
-                      color: AppColors.card,
-                      shape: CircleBorder(
-                        side: BorderSide(color: AppColors.cardEdge),
-                      ),
-                      child: InkWell(
-                        customBorder: const CircleBorder(),
-                        onTap: _sending ? null : _shoppingRun,
-                        child: SizedBox(
-                          width: 44,
-                          height: 44,
-                          child: Icon(
-                            Icons.campaign_outlined,
-                            color: AppColors.ink,
-                            size: 21,
-                          ),
-                        ),
-                      ),
-                    ),
+                ? IconButton(
+                    tooltip: context.l.pushShopAction,
+                    onPressed: _sending ? null : _shoppingRun,
+                    icon: Icon(Icons.campaign_outlined, color: AppColors.ink),
                   )
                 : null,
             bottom: SegmentedPill(

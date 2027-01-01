@@ -426,7 +426,7 @@ class _ProductTile extends StatelessWidget {
         color: AppColors.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          side: BorderSide(color: AppColors.cardEdge),
+          side: BorderSide(color: AppColors.panelEdge),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(

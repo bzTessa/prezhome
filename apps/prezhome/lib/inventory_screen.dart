@@ -1085,7 +1085,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
     color: AppColors.card,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.lg),
-      side: BorderSide(color: AppColors.cardEdge),
+      side: BorderSide(color: AppColors.panelEdge),
     ),
     clipBehavior: Clip.antiAlias,
     child: Column(
@@ -1157,7 +1157,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
         ? const BorderRadius.vertical(bottom: Radius.circular(AppRadius.lg - 1))
         : BorderRadius.zero;
     return DecoratedBox(
-      decoration: BoxDecoration(color: AppColors.cardEdge, borderRadius: r),
+      decoration: BoxDecoration(color: AppColors.panelEdge, borderRadius: r),
       child: Padding(
         padding: EdgeInsets.fromLTRB(
           1,
@@ -1175,7 +1175,12 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   color: AppColors.card,
                   child: Divider(
                     height: 1,
-                    indent: row.showZone ? 76 : 80,
+                    indent: AppColors.warm
+                        ? 14
+                        : row.showZone
+                        ? 76
+                        : 80,
+                    endIndent: AppColors.warm ? 14 : 0,
                     color: AppColors.line,
                   ),
                 ),
@@ -1281,7 +1286,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
     color: AppColors.card,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.lg),
-      side: BorderSide(color: AppColors.cardEdge),
+      side: BorderSide(color: AppColors.panelEdge),
     ),
     clipBehavior: Clip.antiAlias,
     child: InkWell(
@@ -1349,8 +1354,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
     height: size,
     decoration: BoxDecoration(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(AppRadius.md),
-      border: Border.all(color: AppColors.line),
+      borderRadius: AppRadius.smRadius,
+      border: AppColors.warmLight ? null : Border.all(color: AppColors.line),
     ),
     clipBehavior: Clip.antiAlias,
     padding: const EdgeInsets.all(4),
@@ -1374,22 +1379,23 @@ class _InventoryScreenState extends State<InventoryScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 6),
+          padding: const EdgeInsets.only(bottom: 6),
           child: Row(
             children: [
               Expanded(
                 child: Text(
                   context.l.panUseSoonTitle,
-                  style: AppTextStyles.sheetTitle,
+                  style: AppTextStyles.headline,
                 ),
               ),
               TextButton(
                 onPressed: _openWhatToCook,
                 style: TextButton.styleFrom(
-                  foregroundColor: AppColors.ink,
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  foregroundColor: AppColors.terracottaText,
                   visualDensity: VisualDensity.compact,
-                  textStyle: const TextStyle(
-                    fontSize: 13,
+                  textStyle: AppFonts.sans(
+                    fontSize: 15,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -1400,7 +1406,13 @@ class _InventoryScreenState extends State<InventoryScreen> {
         ),
         _paper([
           for (var k = 0; k < shown.length; k++) ...[
-            if (k > 0) Divider(height: 1, indent: 80, color: AppColors.line),
+            if (k > 0)
+              Divider(
+                height: 1,
+                indent: AppColors.warm ? 14 : 80,
+                endIndent: AppColors.warm ? 14 : 0,
+                color: AppColors.line,
+              ),
             _itemRow(shown[k], showZone: false),
           ],
           if (urgent.length > visible) ...[
@@ -1476,13 +1488,15 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                 '',
                               ),
                       ),
-                      maxLines: 1,
+                      maxLines: AppColors.warm ? 2 : 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.ink,
-                      ),
+                      style: AppColors.warm
+                          ? AppFonts.sans(fontSize: 17, color: AppColors.ink)
+                          : TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.ink,
+                            ),
                     ),
                     if (subtitle.isNotEmpty) ...[
                       const SizedBox(height: 2),
@@ -1512,7 +1526,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                               ),
                               decoration: BoxDecoration(
                                 color: AppColors.soonBg,
-                                borderRadius: AppRadius.pillRadius,
+                                borderRadius: AppRadius.smRadius,
                               ),
                               child: Text(
                                 context.l.panOpenedBadge,
@@ -1527,25 +1541,34 @@ class _InventoryScreenState extends State<InventoryScreen> {
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Container(
-                                  width: 7,
-                                  height: 7,
-                                  decoration: BoxDecoration(
-                                    color: expiry.$2,
-                                    shape: BoxShape.circle,
+                                if (!AppColors.warm) ...[
+                                  Container(
+                                    width: 7,
+                                    height: 7,
+                                    decoration: BoxDecoration(
+                                      color: expiry.$2,
+                                      shape: BoxShape.circle,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(width: 5),
+                                  const SizedBox(width: 5),
+                                ],
                                 Flexible(
                                   child: Text(
                                     expiry.$1,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w700,
-                                      color: expiry.$2,
-                                    ),
+                                    style: AppColors.warm
+                                        ? AppFonts.sans(
+                                            fontSize: 15,
+                                            color: expiry.$2 == AppColors.fresh
+                                                ? AppColors.inkMuted
+                                                : expiry.$2,
+                                          )
+                                        : TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w700,
+                                            color: expiry.$2,
+                                          ),
                                   ),
                                 ),
                               ],
@@ -1558,7 +1581,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                       const SizedBox(height: 6),
                       InkWell(
                         onTap: () => _moveToZone(item, KitchenZone.nevera),
-                        borderRadius: AppRadius.pillRadius,
+                        borderRadius: AppRadius.smRadius,
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,
@@ -1566,7 +1589,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                           ),
                           decoration: BoxDecoration(
                             color: AppColors.frostBg,
-                            borderRadius: AppRadius.pillRadius,
+                            borderRadius: AppRadius.smRadius,
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,

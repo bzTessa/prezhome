@@ -800,7 +800,7 @@ class _SupermarketPicker extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.card,
                   borderRadius: AppRadius.pillRadius,
-                  border: Border.all(color: AppColors.cardEdge),
+                  border: Border.all(color: AppColors.panelEdge),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

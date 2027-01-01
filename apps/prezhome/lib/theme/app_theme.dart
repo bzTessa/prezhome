@@ -177,6 +177,10 @@ class AppColors {
           0xFFE2D9CA,
         ); // borde visible: la tarjeta se recorta del fondo
 
+  /// Borde de los paneles que van sobre el fondo de la pantalla: en el estilo
+  /// cálido claro el blanco ya se recorta solo del crema.
+  static Color get panelEdge => warmLight ? card : cardEdge;
+
   /// Sombra cálida y difusa de las tarjetas.
   static Color get cardShadow => dark
       ? const Color(0x66000000)
@@ -320,7 +324,7 @@ class AppTheme {
     return base.copyWith(
       textTheme: _withSerifHeadings(
         AppColors.warm
-            ? base.textTheme.apply(fontFamily: AppFonts.figtree)
+            ? _untracked(base.textTheme)
             : GoogleFonts.plusJakartaSansTextTheme(base.textTheme),
       ).apply(bodyColor: AppColors.ink, displayColor: AppColors.ink),
       appBarTheme: AppBarTheme(
@@ -550,6 +554,29 @@ class AppTheme {
           );
         }),
       ),
+    );
+  }
+
+  /// Figtree sin el espaciado de Material: a 15-17 px separaba las letras.
+  static TextTheme _untracked(TextTheme t) {
+    TextStyle? f(TextStyle? s) =>
+        s?.copyWith(fontFamily: AppFonts.figtree, letterSpacing: 0);
+    return TextTheme(
+      displayLarge: f(t.displayLarge),
+      displayMedium: f(t.displayMedium),
+      displaySmall: f(t.displaySmall),
+      headlineLarge: f(t.headlineLarge),
+      headlineMedium: f(t.headlineMedium),
+      headlineSmall: f(t.headlineSmall),
+      titleLarge: f(t.titleLarge),
+      titleMedium: f(t.titleMedium),
+      titleSmall: f(t.titleSmall),
+      bodyLarge: f(t.bodyLarge),
+      bodyMedium: f(t.bodyMedium),
+      bodySmall: f(t.bodySmall),
+      labelLarge: f(t.labelLarge),
+      labelMedium: f(t.labelMedium),
+      labelSmall: f(t.labelSmall),
     );
   }
 

@@ -4,6 +4,8 @@ import '../../l10n/l10n.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/kitchen_zones.dart';
 import '../animations/press_scale.dart';
+import '../cat_glow.dart';
+import '../panel.dart';
 
 /// "Mi cocina": las zonas (nevera, congelador, despensa…) en fichas grandes
 /// de su color con su dibujo. Tocar una la abre.
@@ -120,6 +122,13 @@ class KitchenZonesGrid extends StatelessWidget {
 
   /// Las zonas, de dos en dos.
   Widget bodyOnly(BuildContext context) {
+    if (AppColors.warm) {
+      return Panel(
+        children: [
+          for (final z in zones) _ZoneRow(z, onTap: () => onSelect(z.zone)),
+        ],
+      );
+    }
     const cols = 2;
     final rows = <List<ZoneSummary>>[
       for (var i = 0; i < zones.length; i += cols)
@@ -187,6 +196,102 @@ String _semanticLabel(BuildContext context, ZoneSummary z) {
   return '${context.l.kitchenZone(z.zone.name)}: '
       '${context.l.zoneItemCount(z.count)}'
       '${alert == null ? '' : ', ${alert.$1}'}';
+}
+
+/// Una zona en una fila: su dibujo, el nombre y cuántas cosas hay.
+class _ZoneRow extends StatelessWidget {
+  const _ZoneRow(this.summary, {required this.onTap});
+
+  final ZoneSummary summary;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final z = summary;
+    return Semantics(
+      button: true,
+      label: _semanticLabel(context, z),
+      excludeSemantics: true,
+      onTap: onTap,
+      child: ZonePanelRow(
+        title: context.l.kitchenZone(z.zone.name),
+        count: z.count,
+        alert: _zoneAlert(context, z)?.$1,
+        art: _ZoneArt(z.zone, size: 56),
+        onTap: onTap,
+      ),
+    );
+  }
+}
+
+/// Fila de zona (nevera, despensa, botiquín) con el dibujo a 56 px.
+class ZonePanelRow extends StatelessWidget {
+  const ZonePanelRow({
+    super.key,
+    required this.title,
+    required this.count,
+    required this.art,
+    required this.onTap,
+    this.alert,
+  });
+
+  final String title;
+  final int count;
+  final Widget art;
+  final VoidCallback onTap;
+
+  /// Lo que caduca o falta, en una línea.
+  final String? alert;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 72),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        child: Row(
+          children: [
+            ExcludeSemantics(
+              child: Opacity(
+                opacity: count == 0 ? 0.55 : 1,
+                child: CatGlow(child: art),
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppFonts.sans(fontSize: 17, color: AppColors.ink),
+                  ),
+                  if (alert != null)
+                    Text(
+                      alert!,
+                      style: AppFonts.sans(
+                        fontSize: 15,
+                        color: AppColors.expired,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            RowValue('$count'),
+            const SizedBox(width: 4),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 22,
+              color: AppColors.inkMuted,
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 /// Ficha grande: fondo del color de la zona, nombre en serif arriba y el
