@@ -2627,6 +2627,78 @@ abstract class AppLocalizations {
   /// **'Aún no has apuntado nada este día.\nAñade tu primera comida.'**
   String get diaEmpty;
 
+  /// No description provided for @diaKcalLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'kcal te quedan hoy'**
+  String get diaKcalLeft;
+
+  /// No description provided for @diaKcalLeftPast.
+  ///
+  /// In es, this message translates to:
+  /// **'kcal te quedaron'**
+  String get diaKcalLeftPast;
+
+  /// No description provided for @diaKcalOver.
+  ///
+  /// In es, this message translates to:
+  /// **'kcal de más'**
+  String get diaKcalOver;
+
+  /// No description provided for @diaKcalLogged.
+  ///
+  /// In es, this message translates to:
+  /// **'kcal apuntadas'**
+  String get diaKcalLogged;
+
+  /// No description provided for @diaKcalAverage.
+  ///
+  /// In es, this message translates to:
+  /// **'kcal de media al día'**
+  String get diaKcalAverage;
+
+  /// No description provided for @diaEatenToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy has comido'**
+  String get diaEatenToday;
+
+  /// No description provided for @diaUsual.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo de siempre'**
+  String get diaUsual;
+
+  /// No description provided for @diaFewer.
+  ///
+  /// In es, this message translates to:
+  /// **'Menos raciones'**
+  String get diaFewer;
+
+  /// No description provided for @diaMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Más raciones'**
+  String get diaMore;
+
+  /// No description provided for @diaLogMeal.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntar comida'**
+  String get diaLogMeal;
+
+  /// No description provided for @diaLogged.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntado: {name}'**
+  String diaLogged(String name);
+
+  /// No description provided for @diaMacrosAverage.
+  ///
+  /// In es, this message translates to:
+  /// **'De media al día'**
+  String get diaMacrosAverage;
+
   /// No description provided for @recUnfavorite.
   ///
   /// In es, this message translates to:

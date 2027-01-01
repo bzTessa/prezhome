@@ -1686,6 +1686,44 @@ class AppLocalizationsEn extends AppLocalizations {
       'You haven\'t logged anything this day yet.\nAdd your first meal.';
 
   @override
+  String get diaKcalLeft => 'kcal left today';
+
+  @override
+  String get diaKcalLeftPast => 'kcal were left';
+
+  @override
+  String get diaKcalOver => 'kcal over';
+
+  @override
+  String get diaKcalLogged => 'kcal logged';
+
+  @override
+  String get diaKcalAverage => 'kcal a day on average';
+
+  @override
+  String get diaEatenToday => 'Eaten today';
+
+  @override
+  String get diaUsual => 'Your usuals';
+
+  @override
+  String get diaFewer => 'Fewer servings';
+
+  @override
+  String get diaMore => 'More servings';
+
+  @override
+  String get diaLogMeal => 'Log a meal';
+
+  @override
+  String diaLogged(String name) {
+    return 'Logged: $name';
+  }
+
+  @override
+  String get diaMacrosAverage => 'Daily average';
+
+  @override
   String get recUnfavorite => 'Remove from favourites';
 
   @override

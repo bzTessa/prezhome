@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
 import '../l10n/l10n.dart';
+import 'big_top.dart';
 
 /// Esqueletos de carga con la MISMA forma que la pantalla que va a salir:
 /// mismas medidas, radios, márgenes y columnas. Las tarjetas son planas (sin
@@ -373,45 +374,44 @@ class DiarySkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (AppColors.warm) {
-      return _list(const EdgeInsets.fromLTRB(16, 16, 16, 96), [
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Bone(width: 18, height: 18),
-            Bone(width: 60, height: 16),
-            Bone(width: 18, height: 18),
-          ],
-        ),
-        const SizedBox(height: 28),
-        Center(
-          child: Container(
-            width: 184,
-            height: 184,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: AppColors.line, width: 16),
+      return Stack(
+        children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            height: 220,
+            child: const ColoredBox(color: BigTop.field),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 176),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: BigTop.page,
+                borderRadius: const BorderRadius.vertical(
+                  top: BigTop.sheetRadius,
+                ),
+              ),
+              child: _list(const EdgeInsets.fromLTRB(20, 26, 20, 20), const [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Bone(width: 170, height: 22),
+                ),
+                SizedBox(height: 24),
+                Bone(height: 230, radius: 22),
+                SizedBox(height: 14),
+                Row(
+                  children: [
+                    Bone(width: 104, height: 76, radius: 16),
+                    SizedBox(width: 14),
+                    Bone(width: 150, height: 18),
+                  ],
+                ),
+              ]),
             ),
           ),
-        ),
-        const SizedBox(height: 20),
-        const Center(child: Bone(width: 130, height: 14)),
-        const SizedBox(height: 24),
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            Bone(width: 60, height: 20),
-            Bone(width: 60, height: 20),
-            Bone(width: 60, height: 20),
-          ],
-        ),
-        const SizedBox(height: 24),
-        _panel(
-          3,
-          leading: const Bone(width: 44, height: 44, radius: AppRadius.sm),
-          detail: 70,
-          trailing: const Bone(width: 56, height: 14),
-        ),
-      ]);
+        ],
+      );
     }
     Widget entry(int i) => Padding(
       padding: const EdgeInsets.only(bottom: 10),

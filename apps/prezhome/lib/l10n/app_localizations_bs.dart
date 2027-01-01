@@ -1684,6 +1684,44 @@ class AppLocalizationsBs extends AppLocalizations {
       'Još nisi ništa zabilježio ovog dana.\nDodaj svoj prvi obrok.';
 
   @override
+  String get diaKcalLeft => 'kcal ti je ostalo danas';
+
+  @override
+  String get diaKcalLeftPast => 'kcal ti je ostalo';
+
+  @override
+  String get diaKcalOver => 'kcal previše';
+
+  @override
+  String get diaKcalLogged => 'kcal zabilježeno';
+
+  @override
+  String get diaKcalAverage => 'kcal dnevno u prosjeku';
+
+  @override
+  String get diaEatenToday => 'Danas pojedeno';
+
+  @override
+  String get diaUsual => 'Kao i obično';
+
+  @override
+  String get diaFewer => 'Manje porcija';
+
+  @override
+  String get diaMore => 'Više porcija';
+
+  @override
+  String get diaLogMeal => 'Zabilježi obrok';
+
+  @override
+  String diaLogged(String name) {
+    return 'Zabilježeno: $name';
+  }
+
+  @override
+  String get diaMacrosAverage => 'U prosjeku dnevno';
+
+  @override
   String get recUnfavorite => 'Ukloni iz omiljenih';
 
   @override

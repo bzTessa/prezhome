@@ -1688,6 +1688,44 @@ class AppLocalizationsDe extends AppLocalizations {
       'Für diesen Tag hast du noch nichts eingetragen.\nFüge deine erste Mahlzeit hinzu.';
 
   @override
+  String get diaKcalLeft => 'kcal hast du heute noch';
+
+  @override
+  String get diaKcalLeftPast => 'kcal waren übrig';
+
+  @override
+  String get diaKcalOver => 'kcal zu viel';
+
+  @override
+  String get diaKcalLogged => 'kcal eingetragen';
+
+  @override
+  String get diaKcalAverage => 'kcal im Schnitt pro Tag';
+
+  @override
+  String get diaEatenToday => 'Heute gegessen';
+
+  @override
+  String get diaUsual => 'Wie immer';
+
+  @override
+  String get diaFewer => 'Weniger Portionen';
+
+  @override
+  String get diaMore => 'Mehr Portionen';
+
+  @override
+  String get diaLogMeal => 'Essen eintragen';
+
+  @override
+  String diaLogged(String name) {
+    return 'Eingetragen: $name';
+  }
+
+  @override
+  String get diaMacrosAverage => 'Im Schnitt pro Tag';
+
+  @override
   String get recUnfavorite => 'Aus Favoriten entfernen';
 
   @override
