@@ -1625,6 +1625,8 @@
   "dxWorking": "A preparar os teus dados…",
   "dxError": "Não foi possível descarregar os teus dados",
   "fsFacts": "Curiosidades",
+  "stTabMoney": "Dinheiro",
+  "stTabKitchen": "Cozinha",
   "fsSecMoney": "Dinheiro e compras",
   "fsSecKitchen": "Cozinha e despensa",
   "fsSecHome": "Casa",

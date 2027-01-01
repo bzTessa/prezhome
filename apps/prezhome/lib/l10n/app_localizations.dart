@@ -9862,6 +9862,18 @@ abstract class AppLocalizations {
   /// **'Datos curiosos'**
   String get fsFacts;
 
+  /// No description provided for @stTabMoney.
+  ///
+  /// In es, this message translates to:
+  /// **'Dinero'**
+  String get stTabMoney;
+
+  /// No description provided for @stTabKitchen.
+  ///
+  /// In es, this message translates to:
+  /// **'Cocina'**
+  String get stTabKitchen;
+
   /// No description provided for @fsSecMoney.
   ///
   /// In es, this message translates to:

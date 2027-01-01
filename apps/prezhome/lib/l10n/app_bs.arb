@@ -1625,6 +1625,8 @@
   "dxWorking": "Pripremam tvoje podatke…",
   "dxError": "Nije moguće preuzeti tvoje podatke",
   "fsFacts": "Zanimljivosti",
+  "stTabMoney": "Novac",
+  "stTabKitchen": "Kuhinja",
   "fsSecMoney": "Novac i kupovina",
   "fsSecKitchen": "Kuhinja i ostava",
   "fsSecHome": "Kuća",

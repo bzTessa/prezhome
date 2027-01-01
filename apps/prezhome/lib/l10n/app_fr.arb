@@ -1625,6 +1625,8 @@
   "dxWorking": "Préparation de vos données…",
   "dxError": "Impossible de télécharger vos données",
   "fsFacts": "Le saviez-vous ?",
+  "stTabMoney": "Argent",
+  "stTabKitchen": "Cuisine",
   "fsSecMoney": "Argent et courses",
   "fsSecKitchen": "Cuisine et placards",
   "fsSecHome": "Maison",

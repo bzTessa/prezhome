@@ -1,20 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:prezhome/cook_mode_screen.dart';
 import 'package:prezhome/theme/app_theme.dart';
-import 'package:prezhome/widgets/cook_look.dart';
 
 void main() {
-  // La letra del modo cocina, cargada antes: si llega a mitad, repinta.
-  setUpAll(() async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    for (final w in [FontWeight.w500, FontWeight.w700, FontWeight.w800]) {
-      cookText(16, weight: w);
-    }
-    await GoogleFonts.pendingFonts();
-  });
-
   setUp(() => AppColors.warm = false);
   tearDown(() => AppColors.warm = true);
 

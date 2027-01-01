@@ -22,6 +22,7 @@ import 'widgets/animations/staggered_entrance.dart';
 import 'widgets/food_category_icon.dart';
 import 'widgets/list_skeleton.dart';
 import 'widgets/month_wins_card.dart';
+import 'widgets/segmented_pill.dart';
 import 'widgets/stats/fun_sections.dart';
 import 'widgets/stats/stat_charts.dart';
 import 'l10n/l10n.dart';
@@ -321,7 +322,7 @@ class _StatsScreenState extends State<StatsScreen> {
           if (d == null) {
             return Center(child: Text(context.l.planNoHome));
           }
-          final sections = _sections(d);
+          final sections = AppColors.warm ? _tabSections(d) : _sections(d);
           return RefreshIndicator(
             color: AppColors.terracotta,
             onRefresh: () async => _reload(),
@@ -334,13 +335,43 @@ class _StatsScreenState extends State<StatsScreen> {
               ),
               itemCount: sections.length,
               separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
-              itemBuilder: (_, i) =>
-                  StaggeredEntrance(index: i, child: sections[i]),
+              itemBuilder: (_, i) => StaggeredEntrance(
+                key: ValueKey('$_tab-$i'),
+                index: i,
+                child: sections[i],
+              ),
             ),
           );
         },
       ),
     );
+  }
+
+  int _tab = 0;
+
+  /// Estilo cálido: lo mismo que [_sections], repartido en cuatro pestañas.
+  List<Widget> _tabSections(_StatsData d) {
+    final l = context.l;
+    final all = _sections(d);
+    final heads = [
+      for (final (i, w) in all.indexed)
+        if (w is StatSectionHeader && w.image != null) i,
+      all.length,
+    ];
+    final note = (all[heads[3]] as StatSectionHeader).note;
+    return [
+      SegmentedPill(
+        labels: [l.stTabMoney, l.stTabKitchen, l.fsSecHome, l.fsSecYou],
+        selected: _tab,
+        onChanged: (i) => setState(() => _tab = i),
+      ),
+      if (_tab == 0) _spendHero(d),
+      if (_tab == 2 && !d.wins.isEmpty) MonthWinsCard(wins: d.wins),
+      ...all.sublist(heads[_tab] + 1, heads[_tab + 1]),
+      ?FunSections(context, d.fun).facts(only: _tab),
+      if (_tab == 3 && note != null)
+        Text(note, textAlign: TextAlign.center, style: AppTextStyles.bodyMuted),
+    ];
   }
 
   List<Widget> _sections(_StatsData d) {
@@ -420,7 +451,7 @@ class _StatsScreenState extends State<StatsScreen> {
             _pantryStatus(d),
             if (d.pantryByZone.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.lg),
-              BarList(items: d.pantryByZone, color: AppColors.frost),
+              BarList(items: d.pantryByZone, color: statStore),
             ],
           ],
         ),
@@ -438,10 +469,10 @@ class _StatsScreenState extends State<StatsScreen> {
             ? _noData(context.l.stTasksEmpty)
             : Column(
                 children: [
-                  ColumnChart(values: d.tasksByWeek, color: AppColors.lilac),
+                  ColumnChart(values: d.tasksByWeek, color: statHome),
                   if (d.tasksByPerson.isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.lg),
-                    BarList(items: d.tasksByPerson, color: AppColors.lilac),
+                    BarList(items: d.tasksByPerson, color: statHome),
                   ],
                 ],
               ),
@@ -467,8 +498,10 @@ class _StatsScreenState extends State<StatsScreen> {
     final diff = avg > 0 ? (d.forecast - avg) / avg * 100 : null;
     final over = d.budget > 0 && d.forecast > d.budget;
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      decoration: AppTheme.surfaceDecoration(),
+      padding: AppColors.warm
+          ? const EdgeInsets.symmetric(vertical: AppSpacing.md)
+          : const EdgeInsets.all(AppSpacing.xl),
+      decoration: AppColors.warm ? null : AppTheme.surfaceDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -484,7 +517,10 @@ class _StatsScreenState extends State<StatsScreen> {
                       value: d.spent,
                       formatter: (v) => money(v),
                       style: AppTextStyles.numeric(
-                        AppFonts.serif(fontSize: 28, color: AppColors.ink),
+                        AppFonts.serif(
+                          fontSize: AppColors.warm ? 44 : 28,
+                          color: AppColors.ink,
+                        ),
                       ),
                     ),
                   ],
@@ -506,12 +542,14 @@ class _StatsScreenState extends State<StatsScreen> {
             const SizedBox(height: AppSpacing.md),
             Row(
               children: [
-                Icon(
-                  Icons.trending_up_rounded,
-                  size: 20,
-                  color: over ? AppColors.expired : AppColors.terracottaText,
-                ),
-                const SizedBox(width: AppSpacing.sm),
+                if (!AppColors.warm) ...[
+                  Icon(
+                    Icons.trending_up_rounded,
+                    size: 20,
+                    color: over ? AppColors.expired : AppColors.terracottaText,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                ],
                 Expanded(
                   child: Text.rich(
                     TextSpan(
@@ -558,7 +596,11 @@ class _StatsScreenState extends State<StatsScreen> {
                 onPressed: _openTickets,
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.ink,
-                  side: BorderSide(color: AppColors.cardEdge),
+                  side: BorderSide(
+                    color: AppColors.warm
+                        ? AppColors.control
+                        : AppColors.cardEdge,
+                  ),
                 ),
                 child: Text(context.l.stTickets),
               ),
@@ -570,6 +612,27 @@ class _StatsScreenState extends State<StatsScreen> {
   }
 
   Widget _pantryStatus(_StatsData d) {
+    if (AppColors.warm) {
+      return Row(
+        children: [
+          StatNumber(
+            value: '${d.expired}',
+            label: context.l.stExpired,
+            bg: AppColors.expiredBg,
+          ),
+          StatNumber(
+            value: '${d.expiringSoon}',
+            label: context.l.stExpiringSoon,
+            bg: AppColors.soonBg,
+          ),
+          StatNumber(
+            value: '${d.fresh}',
+            label: context.l.stFresh,
+            bg: AppColors.freshBg,
+          ),
+        ],
+      );
+    }
     Widget tile(String label, int n, IconData icon, Color bg, Color fg) =>
         Expanded(
           child: Container(

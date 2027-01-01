@@ -4067,6 +4067,8 @@
   "dxWorking": "Preparando tus datos…",
   "dxError": "No se pudieron descargar tus datos",
   "fsFacts": "Datos curiosos",
+  "stTabMoney": "Dinero",
+  "stTabKitchen": "Cocina",
   "fsSecMoney": "Dinero y compra",
   "fsSecKitchen": "Cocina y despensa",
   "fsSecHome": "Casa",

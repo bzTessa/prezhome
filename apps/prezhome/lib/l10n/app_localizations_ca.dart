@@ -6482,6 +6482,12 @@ class AppLocalizationsCa extends AppLocalizations {
   String get fsFacts => 'Dades curioses';
 
   @override
+  String get stTabMoney => 'Diners';
+
+  @override
+  String get stTabKitchen => 'Cuina';
+
+  @override
   String get fsSecMoney => 'Diners i compra';
 
   @override

@@ -21,7 +21,6 @@ void main() {
         resolveHomeCatMood(
           hour: 23,
           expiredCount: 1,
-          expiringSoonCount: 3,
           pendingTasks: 2,
           doneTodayTasks: 0,
           hasMealsToday: true,
@@ -33,7 +32,6 @@ void main() {
         resolveHomeCatMood(
           hour: 5,
           expiredCount: 0,
-          expiringSoonCount: 0,
           pendingTasks: 0,
           doneTodayTasks: 2,
           hasMealsToday: true,
@@ -43,24 +41,11 @@ void main() {
       );
     });
 
-    test('caducados o varios por caducar -> preocupado', () {
+    test('algo caducado -> preocupado', () {
       expect(
         resolveHomeCatMood(
           hour: 11,
           expiredCount: 1,
-          expiringSoonCount: 0,
-          pendingTasks: 0,
-          doneTodayTasks: 1,
-          hasMealsToday: true,
-          pendingShopping: 0,
-        ),
-        MiauMood.worried,
-      );
-      expect(
-        resolveHomeCatMood(
-          hour: 11,
-          expiredCount: 0,
-          expiringSoonCount: 2,
           pendingTasks: 0,
           doneTodayTasks: 1,
           hasMealsToday: true,
@@ -75,7 +60,6 @@ void main() {
         resolveHomeCatMood(
           hour: 13,
           expiredCount: 0,
-          expiringSoonCount: 0,
           pendingTasks: 0,
           doneTodayTasks: 3,
           hasMealsToday: true,
@@ -90,7 +74,6 @@ void main() {
         resolveHomeCatMood(
           hour: 13,
           expiredCount: 0,
-          expiringSoonCount: 0,
           pendingTasks: 1,
           doneTodayTasks: 0,
           hasMealsToday: true,
@@ -102,7 +85,6 @@ void main() {
         resolveHomeCatMood(
           hour: 20,
           expiredCount: 0,
-          expiringSoonCount: 0,
           pendingTasks: 1,
           doneTodayTasks: 0,
           hasMealsToday: true,
@@ -117,7 +99,6 @@ void main() {
         resolveHomeCatMood(
           hour: 16,
           expiredCount: 0,
-          expiringSoonCount: 0,
           pendingTasks: 1,
           doneTodayTasks: 0,
           hasMealsToday: false,
@@ -132,7 +113,6 @@ void main() {
         resolveHomeCatMood(
           hour: 10,
           expiredCount: 0,
-          expiringSoonCount: 1,
           pendingTasks: 2,
           doneTodayTasks: 0,
           hasMealsToday: true,

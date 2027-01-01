@@ -17,7 +17,7 @@ class RecipeStatsBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: edge),
+        border: Border.all(color: AppColors.panelEdge),
       ),
       child: IntrinsicHeight(
         child: Row(
@@ -127,7 +127,7 @@ class RecipeSectionTabs extends StatelessWidget {
   }
 }
 
-/// «− 3 raciones +» en una pastilla: menos en crema, más en tinta.
+/// «− 3 raciones +» en una caja blanca.
 class WarmServingsStepper extends StatelessWidget {
   const WarmServingsStepper({
     super.key,
@@ -146,29 +146,22 @@ class WarmServingsStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget button(
-      IconData icon,
-      VoidCallback? onTap,
-      String tip, {
-      required bool strong,
-    }) => Tooltip(
+    Widget button(IconData icon, VoidCallback? onTap, String tip) => Tooltip(
       message: tip,
       child: Material(
-        color: strong ? AppColors.ink : AppColors.cream,
+        color: Colors.transparent,
         shape: const CircleBorder(),
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onTap,
           child: SizedBox(
-            width: 36,
-            height: 36,
+            width: 42,
+            height: 42,
             child: Icon(
               icon,
               size: 18,
               color: onTap == null
                   ? AppColors.inkMuted.withValues(alpha: 0.4)
-                  : strong
-                  ? AppColors.card
                   : AppColors.ink,
             ),
           ),
@@ -177,18 +170,17 @@ class WarmServingsStepper extends StatelessWidget {
     );
 
     return Container(
-      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-        border: Border.all(color: AppColors.cardEdge.withValues(alpha: 0.6)),
+        borderRadius: AppRadius.mdRadius,
+        border: Border.all(color: AppColors.control),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          button(Icons.remove_rounded, onLess, lessTooltip, strong: false),
+          button(Icons.remove_rounded, onLess, lessTooltip),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Text(
               label,
               style: TextStyle(
@@ -198,7 +190,7 @@ class WarmServingsStepper extends StatelessWidget {
               ),
             ),
           ),
-          button(Icons.add_rounded, onMore, moreTooltip, strong: true),
+          button(Icons.add_rounded, onMore, moreTooltip),
         ],
       ),
     );

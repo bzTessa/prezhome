@@ -1808,7 +1808,6 @@ class HomeTabState extends State<HomeTab> {
   MiauMood _homeCatMood() => resolveHomeCatMood(
     hour: DateTime.now().hour,
     expiredCount: _expired,
-    expiringSoonCount: _expiringNames.length,
     pendingTasks: _pendingTasks.length,
     doneTodayTasks: _doneTodayTasks.length,
     hasMealsToday: _todayItems.isNotEmpty,
@@ -1991,43 +1990,47 @@ class HomeTabState extends State<HomeTab> {
     final homeId = _houseHomeId;
     final pick = await showModalBottomSheet<String>(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
       showDragHandle: true,
       builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.receipt_long_outlined),
-              title: Text(context.l.hhExpenses),
-              subtitle: Text(context.l.hhExpensesSub),
-              onTap: () => Navigator.pop(ctx, 'expenses'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.bar_chart_rounded),
-              title: Text(context.l.hhYourData),
-              subtitle: Text(context.l.hhYourDataSub),
-              onTap: () => Navigator.pop(ctx, 'stats'),
-            ),
-            if (_homePeopleCount > 1 && homeId != null)
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
               ListTile(
-                leading: const Icon(Icons.handshake_outlined),
-                title: Text(context.l.sxTile),
-                subtitle: Text(context.l.sxTileSub),
-                onTap: () => Navigator.pop(ctx, 'shared'),
+                leading: const Icon(Icons.receipt_long_outlined),
+                title: Text(context.l.hhExpenses),
+                subtitle: Text(context.l.hhExpensesSub),
+                onTap: () => Navigator.pop(ctx, 'expenses'),
               ),
-            const Divider(height: 1),
-            ListTile(
-              leading: const Icon(Icons.home_outlined),
-              title: Text(context.l.homeYourHome),
-              onTap: () => Navigator.pop(ctx, 'home'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.settings_outlined),
-              title: Text(context.l.settingsTitle),
-              onTap: () => Navigator.pop(ctx, 'settings'),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-          ],
+              ListTile(
+                leading: const Icon(Icons.bar_chart_rounded),
+                title: Text(context.l.hhYourData),
+                subtitle: Text(context.l.hhYourDataSub),
+                onTap: () => Navigator.pop(ctx, 'stats'),
+              ),
+              if (_homePeopleCount > 1 && homeId != null)
+                ListTile(
+                  leading: const Icon(Icons.handshake_outlined),
+                  title: Text(context.l.sxTile),
+                  subtitle: Text(context.l.sxTileSub),
+                  onTap: () => Navigator.pop(ctx, 'shared'),
+                ),
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.home_outlined),
+                title: Text(context.l.homeYourHome),
+                onTap: () => Navigator.pop(ctx, 'home'),
+              ),
+              ListTile(
+                leading: const Icon(Icons.settings_outlined),
+                title: Text(context.l.settingsTitle),
+                onTap: () => Navigator.pop(ctx, 'settings'),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+            ],
+          ),
         ),
       ),
     );

@@ -4,6 +4,9 @@ import 'widgets/error_view.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
+import 'models/supermarket.dart';
+import 'widgets/panel.dart';
+import 'widgets/supermarket_badge.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'utils/money.dart';
 
@@ -494,6 +497,8 @@ class _EconomyScreenState extends State<EconomyScreen> {
             const SizedBox(height: AppSpacing.sm),
             if (data.tickets.isEmpty)
               _empty()
+            else if (AppColors.warm)
+              Panel(children: [for (final t in data.tickets) _ticketRow(t)])
             else
               ...data.tickets.map((t) => _ticketCard(t)),
             if (widget.showPoints) ...[
@@ -527,11 +532,13 @@ class _EconomyScreenState extends State<EconomyScreen> {
   Widget _sectionLabel(String text) {
     return Text(
       text,
-      style: AppTextStyles.label.copyWith(
-        fontSize: 13,
-        fontWeight: FontWeight.w700,
-        color: AppColors.inkMuted,
-      ),
+      style: AppColors.warm
+          ? AppTextStyles.headline
+          : AppTextStyles.label.copyWith(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: AppColors.inkMuted,
+            ),
     );
   }
 
@@ -888,16 +895,18 @@ class _EconomyScreenState extends State<EconomyScreen> {
       decoration: AppTheme.cardDecoration(radius: AppRadius.lg),
       child: Row(
         children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: AppColors.iconTile,
-              borderRadius: BorderRadius.circular(AppRadius.md),
+          if (!AppColors.warm) ...[
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: AppColors.iconTile,
+                borderRadius: BorderRadius.circular(AppRadius.md),
+              ),
+              child: Icon(Icons.history, color: AppColors.ink),
             ),
-            child: Icon(Icons.history, color: AppColors.ink),
-          ),
-          const SizedBox(width: AppSpacing.md),
+            const SizedBox(width: AppSpacing.md),
+          ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -953,7 +962,10 @@ class _EconomyScreenState extends State<EconomyScreen> {
           Text(
             money(spent),
             style: AppTextStyles.numeric(
-              AppFonts.serif(fontSize: 28, color: AppColors.ink),
+              AppFonts.serif(
+                fontSize: AppColors.warm ? 44 : 28,
+                color: AppColors.ink,
+              ),
             ),
           ),
           if (budget > 0) ...[
@@ -1156,6 +1168,42 @@ class _EconomyScreenState extends State<EconomyScreen> {
           Text(
             context.l.ecoNoTrend,
             style: AppTextStyles.bodyMuted.copyWith(fontSize: 13),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Estilo cálido: logo de la tienda, día e importe; tocar abre el ticket.
+  Widget _ticketRow(Map<String, dynamic> t) {
+    final merchant = (t['merchant'] as String?)?.trim() ?? '';
+    final amount = (t['total_amount'] as num?)?.toDouble() ?? 0;
+    final date = DateTime.tryParse(t['purchased_at'] as String? ?? '');
+    final store = Supermarket.fromMerchant(merchant);
+    return PanelRow(
+      leading: store != null
+          ? SupermarketBadge(supermarket: store, size: 40)
+          : Icon(Icons.receipt_long_outlined, color: AppColors.ink),
+      title: merchant.isEmpty ? context.l.ecoTicket : merchant,
+      sub: date == null ? null : DateFormat.MMMd().format(date),
+      onTap: () => _editTicket(t['id'] as String),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            money(amount),
+            style: AppTextStyles.numeric(
+              AppFonts.sans(fontSize: 17, color: AppColors.ink),
+            ),
+          ),
+          IconButton(
+            tooltip: context.l.delete,
+            icon: Icon(
+              Icons.delete_outline,
+              size: 22,
+              color: AppColors.inkMuted,
+            ),
+            onPressed: () => _deleteTicket(t['id'] as String),
           ),
         ],
       ),

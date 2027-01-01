@@ -38,6 +38,8 @@ import 'theme/app_section.dart';
 import 'theme/app_theme.dart';
 import 'widgets/batch_keep_card.dart';
 import 'widgets/post_cook_sheet.dart';
+import 'widgets/panel.dart';
+import 'widgets/segmented_pill.dart';
 import 'widgets/recipe_freezer_card.dart';
 import 'widgets/recipe_image.dart';
 import 'widgets/recipe_warm_header.dart';
@@ -1080,7 +1082,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       Text(
                         o.sentenceCase,
                         style: AppTextStyles.label.copyWith(
-                          color: SectionColors.of(AppSection.comida).text,
+                          color: AppColors.warm
+                              ? AppColors.inkMuted
+                              : SectionColors.of(AppSection.comida).text,
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -1203,6 +1207,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
             padding: EdgeInsets.zero,
             onSelected: (v) {
               switch (v) {
+                case 'cooked':
+                  unawaited(_finishCooking());
                 case 'plan':
                   addRecipeToPlan(context, _recipe);
                 case 'photo':
@@ -1218,6 +1224,16 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               }
             },
             itemBuilder: (_) => [
+              // En la barra de abajo solo cabe cuando no falta nada.
+              if (AppColors.warm)
+                PopupMenuItem(
+                  value: 'cooked',
+                  child: ListTile(
+                    leading: const Icon(Icons.check_rounded),
+                    title: Text(context.l.rdCookedIt),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                ),
               PopupMenuItem(
                 value: 'plan',
                 child: ListTile(
@@ -1305,6 +1321,13 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
       stepCount == 0 ? context.l.rdStepsWord : context.l.rdSteps(stepCount),
       context.l.rdNutrition,
     ];
+    if (AppColors.warm) {
+      return SegmentedPill(
+        labels: labels,
+        selected: _tab,
+        onChanged: (i) => setState(() => _tab = i),
+      );
+    }
     return RecipeSectionTabs(
       labels: labels,
       selected: _tab,
@@ -1371,11 +1394,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                               have.length,
                               have.length + split.missing.length,
                             ),
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.inkMuted,
-                      ),
+                      style: AppTextStyles.bodyMuted,
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -1412,8 +1431,17 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                   ),
                 ),
               ] else ...[
-                for (var i = 0; i < ings.length; i++)
-                  _warmIngredientRow(i, ings[i], inPantry: inPantry(ings[i])),
+                const SizedBox(height: 6),
+                Panel(
+                  children: [
+                    for (var i = 0; i < ings.length; i++)
+                      _warmIngredientRow(
+                        i,
+                        ings[i],
+                        inPantry: inPantry(ings[i]),
+                      ),
+                  ],
+                ),
                 if (split.missing.isEmpty) ...[
                   const SizedBox(height: 12),
                   _adaptEntry(ings, split.missing),
@@ -1465,6 +1493,27 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
 
   /// "Adaptar receta": lo que falta en casa, una dieta, menos picante...
   Widget _adaptEntry(List<Ingredient> ings, List<String> missing) {
+    if (AppColors.warm) {
+      return Panel(
+        children: [
+          PanelRow(
+            leading: Icon(Icons.swap_horiz_rounded, color: AppColors.ink),
+            title: context.l.adTitle,
+            sub: missing.isEmpty
+                ? context.l.adEntryHint
+                : context.l.adEntryMissing(missing.length),
+            onTap: _adapting ? null : () => _adapt(ings, missing),
+            trailing: _adapting
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Icon(Icons.chevron_right_rounded, color: AppColors.inkMuted),
+          ),
+        ],
+      );
+    }
     return Material(
       type: MaterialType.transparency,
       child: InkWell(
@@ -1830,76 +1879,89 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     );
   }
 
-  /// Fila plana con línea debajo: «Calabacín · 2 uds» y, a la derecha, si
+  /// Fila del panel: «Calabacín 2 uds» y, a la derecha, si
   /// está en casa, en la lista o un toque para mandarlo a la compra.
   Widget _warmIngredientRow(int i, Ingredient ing, {required bool? inPantry}) {
     final checked = _checkedIngs.contains(i);
     final p = _ingredientParts(ing);
-    final muted = checked ? AppColors.inkMuted : null;
+    final ink = checked ? AppColors.inkMuted : AppColors.ink;
+    final quiet = AppFonts.sans(fontSize: 15, color: AppColors.inkMuted);
     return InkWell(
       onTap: () {
         HapticFeedback.selectionClick();
         setState(() => checked ? _checkedIngs.remove(i) : _checkedIngs.add(i));
       },
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: AppColors.line)),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text.rich(
-                TextSpan(
-                  children: [
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 56),
+        child: Padding(
+          padding: const EdgeInsets.only(left: 14),
+          child: Row(
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text.rich(
                     TextSpan(
-                      text: p.name,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: muted ?? AppColors.ink,
-                      ),
+                      children: [
+                        TextSpan(text: p.name),
+                        if (p.prefix.isNotEmpty)
+                          TextSpan(
+                            text: '  ${p.prefix.replaceAll(' ', '\u00A0')}',
+                            style: TextStyle(color: AppColors.inkMuted),
+                          ),
+                      ],
                     ),
-                    if (p.prefix.isNotEmpty)
-                      TextSpan(
-                        text: ' · ${p.prefix}',
-                        style: TextStyle(color: AppColors.inkMuted),
+                    style: AppFonts.sans(fontSize: 17, color: ink).copyWith(
+                      decoration: checked ? TextDecoration.lineThrough : null,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              if (inPantry == true)
+                Padding(
+                  padding: const EdgeInsets.only(right: 14),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.check_rounded,
+                        size: 18,
+                        color: AppColors.done,
                       ),
-                  ],
+                      const SizedBox(width: 4),
+                      Text(context.l.rdAtHome, style: quiet),
+                    ],
+                  ),
+                )
+              else if (inPantry == false && _isInList(ing.name))
+                Padding(
+                  padding: const EdgeInsets.only(right: 14),
+                  child: Text(context.l.rdInList, style: quiet),
+                )
+              else if (inPantry == false)
+                TextButton(
+                  onPressed: _addingMissing
+                      ? null
+                      : () => _addMissing([ing.name.trim()]),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.terracottaText,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    textStyle: AppFonts.sans(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  child: Text(context.l.rdToShopping),
                 ),
-                style: TextStyle(
-                  fontSize: 17,
-                  decoration: checked ? TextDecoration.lineThrough : null,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            if (inPantry == true)
-              _pill(context.l.rdAtHome, AppColors.sageBg, AppColors.sage)
-            else if (inPantry == false && _isInList(ing.name))
-              _pill(context.l.rdInList, AppColors.line, AppColors.inkMuted)
-            else if (inPantry == false)
-              InkWell(
-                borderRadius: BorderRadius.circular(999),
-                onTap: _addingMissing
-                    ? null
-                    : () => _addMissing([ing.name.trim()]),
-                child: _pill(
-                  context.l.rdToShopping,
-                  AppColors.terracottaBg,
-                  AppColors.terracottaText,
-                  icon: Icons.add_rounded,
-                ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
   Widget _pill(String text, Color bg, Color fg, {IconData? icon}) => Container(
-    padding: AppColors.warm
-        ? const EdgeInsets.symmetric(horizontal: 12, vertical: 6)
-        : const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(
       color: bg,
       borderRadius: BorderRadius.circular(999),
@@ -1924,9 +1986,63 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     if (steps.isEmpty) {
       return Text(context.l.rdNoSteps, style: AppTextStyles.bodyMuted);
     }
+    if (AppColors.warm) {
+      return Panel(
+        children: [
+          for (var i = 0; i < steps.length; i++) _warmStepRow(i, steps[i]),
+        ],
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [for (var i = 0; i < steps.length; i++) _stepRow(i, steps[i])],
+    );
+  }
+
+  Widget _warmStepRow(int i, String step) {
+    final done = _doneSteps.contains(i);
+    final minutes = stepTimerMinutes(step);
+    return InkWell(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        setState(() => done ? _doneSteps.remove(i) : _doneSteps.add(i));
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 32,
+              child: done
+                  ? Align(
+                      alignment: Alignment.centerLeft,
+                      child: Icon(Icons.check_rounded, color: AppColors.done),
+                    )
+                  : Text('${i + 1}', style: AppTextStyles.headline),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    step,
+                    style: AppFonts.sans(
+                      fontSize: 17,
+                      height: 1.45,
+                      color: done ? AppColors.inkMuted : AppColors.ink,
+                    ),
+                  ),
+                  if (minutes != null && !done) ...[
+                    const SizedBox(height: 4),
+                    Text('$minutes min', style: AppTextStyles.bodyMuted),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -2129,10 +2245,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   /// «Hecho» si no falta nada); a la derecha, «Cocinar» en tinta.
   Widget _warmCookBar(Recipe r, List<String> steps) {
     final cooks = steps.isNotEmpty && r.needsCooking;
-    final pill = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(999),
-    );
-    const text = TextStyle(fontSize: 17, fontWeight: FontWeight.w700);
+    const pill = RoundedRectangleBorder(borderRadius: AppRadius.mdRadius);
+    final text = AppFonts.sans(fontSize: 17, fontWeight: FontWeight.w700);
     return ColoredBox(
       color: AppColors.cream,
       child: SafeArea(
@@ -2159,7 +2273,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.ink,
                         backgroundColor: AppColors.card,
-                        side: BorderSide(color: AppColors.cardEdge, width: 1.2),
+                        side: BorderSide(color: AppColors.control),
                         shape: pill,
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         textStyle: text,
@@ -2174,7 +2288,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.ink,
                         backgroundColor: AppColors.card,
-                        side: BorderSide(color: AppColors.cardEdge, width: 1.2),
+                        side: BorderSide(color: AppColors.control),
                         shape: pill,
                         textStyle: text,
                       ),
@@ -2185,17 +2299,17 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     );
               return Row(
                 children: [
-                  Expanded(child: SizedBox(height: 56, child: left)),
+                  Expanded(child: SizedBox(height: 52, child: left)),
                   if (cooks) ...[
                     const SizedBox(width: 10),
                     Expanded(
                       child: SizedBox(
-                        height: 56,
+                        height: 52,
                         child: FilledButton(
                           onPressed: () => _startCook(r, steps),
                           style: FilledButton.styleFrom(
                             backgroundColor: AppColors.action,
-                            foregroundColor: AppColors.card,
+                            foregroundColor: AppColors.onAction,
                             shape: pill,
                             textStyle: text,
                           ),
@@ -2211,8 +2325,6 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                              const SizedBox(width: 8),
-                              const Icon(Icons.arrow_forward_rounded, size: 20),
                             ],
                           ),
                         ),

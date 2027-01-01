@@ -1390,95 +1390,102 @@ class MealPlanScreenState extends State<MealPlanScreen> {
     final extra = _dishesOf(data, e).first != e;
     final action = await showModalBottomSheet<String>(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-              child: Text(
-                context.l.planEntryTitle(
-                  context.l.mealType(e.mealType),
-                  e.recipeId == null && e.readyMealId == null
-                      ? context.l.planNoRecipe
-                      : _dishTitle(data, e),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+                child: Text(
+                  context.l.planEntryTitle(
+                    context.l.mealType(e.mealType),
+                    e.recipeId == null && e.readyMealId == null
+                        ? context.l.planNoRecipe
+                        : _dishTitle(data, e),
+                  ),
+                  style: AppTextStyles.sheetTitle,
                 ),
-                style: AppTextStyles.sheetTitle,
               ),
-            ),
-            if (recipe != null)
+              if (recipe != null)
+                ListTile(
+                  leading: Icon(
+                    Icons.menu_book_rounded,
+                    color: AppColors.inkMuted,
+                  ),
+                  title: Text(context.l.kindSeeRecipe),
+                  onTap: () => Navigator.of(ctx).pop('open'),
+                ),
               ListTile(
                 leading: Icon(
-                  Icons.menu_book_rounded,
+                  Icons.swap_horiz_rounded,
                   color: AppColors.inkMuted,
                 ),
-                title: Text(context.l.kindSeeRecipe),
-                onTap: () => Navigator.of(ctx).pop('open'),
+                title: Text(context.l.planChangeRecipe),
+                onTap: () => Navigator.of(ctx).pop('change'),
               ),
-            ListTile(
-              leading: Icon(
-                Icons.swap_horiz_rounded,
-                color: AppColors.inkMuted,
-              ),
-              title: Text(context.l.planChangeRecipe),
-              onTap: () => Navigator.of(ctx).pop('change'),
-            ),
-            // En el estilo cálido «Añadir otro plato» vive aquí, no en cada
-            // tarjeta.
-            if (AppColors.warm && !e.skipped && !extra)
-              ListTile(
-                leading: Icon(Icons.add_rounded, color: AppColors.inkMuted),
-                title: Text(context.l.planAddDish),
-                onTap: () => Navigator.of(ctx).pop('dish'),
-              ),
-            if (data.members.length > 1 && !e.skipped && !extra)
-              ListTile(
-                leading: Icon(
-                  Icons.people_outline_rounded,
-                  color: AppColors.inkMuted,
+              // En el estilo cálido «Añadir otro plato» vive aquí, no en cada
+              // tarjeta.
+              if (AppColors.warm && !e.skipped && !extra)
+                ListTile(
+                  leading: Icon(Icons.add_rounded, color: AppColors.inkMuted),
+                  title: Text(context.l.planAddDish),
+                  onTap: () => Navigator.of(ctx).pop('dish'),
                 ),
-                title: Text(context.l.planWhoEats),
-                onTap: () => Navigator.of(ctx).pop('who'),
-              ),
-            if (!extra)
-              ListTile(
-                leading: Icon(
-                  e.skipped ? Icons.restore : Icons.no_meals_outlined,
-                  color: AppColors.inkMuted,
+              if (data.members.length > 1 && !e.skipped && !extra)
+                ListTile(
+                  leading: Icon(
+                    Icons.people_outline_rounded,
+                    color: AppColors.inkMuted,
+                  ),
+                  title: Text(context.l.planWhoEats),
+                  onTap: () => Navigator.of(ctx).pop('who'),
                 ),
-                title: Text(
-                  e.skipped ? context.l.planMarkHome : context.l.planMarkOut,
+              if (!extra)
+                ListTile(
+                  leading: Icon(
+                    e.skipped ? Icons.restore : Icons.no_meals_outlined,
+                    color: AppColors.inkMuted,
+                  ),
+                  title: Text(
+                    e.skipped ? context.l.planMarkHome : context.l.planMarkOut,
+                  ),
+                  onTap: () => Navigator.of(ctx).pop('skip'),
                 ),
-                onTap: () => Navigator.of(ctx).pop('skip'),
-              ),
-            if (!extra && e.repeatId != null)
-              ListTile(
-                leading: Icon(
-                  Icons.repeat_on_rounded,
-                  color: AppColors.inkMuted,
+              if (!extra && e.repeatId != null)
+                ListTile(
+                  leading: Icon(
+                    Icons.repeat_on_rounded,
+                    color: AppColors.inkMuted,
+                  ),
+                  title: Text(context.l.planStopRepeat),
+                  subtitle: Text(context.l.planStopRepeatHint),
+                  onTap: () => Navigator.of(ctx).pop('unrepeat'),
+                )
+              else if (!extra && recipe != null && e.id != null)
+                ListTile(
+                  leading: Icon(
+                    Icons.repeat_rounded,
+                    color: AppColors.inkMuted,
+                  ),
+                  title: Text(context.l.planRepeat),
+                  subtitle: Text(context.l.planRepeatHint),
+                  onTap: () => Navigator.of(ctx).pop('repeat'),
                 ),
-                title: Text(context.l.planStopRepeat),
-                subtitle: Text(context.l.planStopRepeatHint),
-                onTap: () => Navigator.of(ctx).pop('unrepeat'),
-              )
-            else if (!extra && recipe != null && e.id != null)
               ListTile(
-                leading: Icon(Icons.repeat_rounded, color: AppColors.inkMuted),
-                title: Text(context.l.planRepeat),
-                subtitle: Text(context.l.planRepeatHint),
-                onTap: () => Navigator.of(ctx).pop('repeat'),
+                leading: Icon(Icons.delete_outline, color: AppColors.expired),
+                title: Text(context.l.planRemove),
+                onTap: () => Navigator.of(ctx).pop('remove'),
               ),
-            ListTile(
-              leading: Icon(Icons.delete_outline, color: AppColors.expired),
-              title: Text(context.l.planRemove),
-              onTap: () => Navigator.of(ctx).pop('remove'),
-            ),
-            const SizedBox(height: 8),
-          ],
+              const SizedBox(height: 8),
+            ],
+          ),
         ),
       ),
     );
