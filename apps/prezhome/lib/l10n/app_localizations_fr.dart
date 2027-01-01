@@ -1691,6 +1691,44 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tu n\'as encore rien noté ce jour-là.\nAjoute ton premier repas.';
 
   @override
+  String get diaKcalLeft => 'kcal restantes aujourd\'hui';
+
+  @override
+  String get diaKcalLeftPast => 'kcal restaient';
+
+  @override
+  String get diaKcalOver => 'kcal en trop';
+
+  @override
+  String get diaKcalLogged => 'kcal notées';
+
+  @override
+  String get diaKcalAverage => 'kcal par jour en moyenne';
+
+  @override
+  String get diaEatenToday => 'Mangé aujourd\'hui';
+
+  @override
+  String get diaUsual => 'Tes habitudes';
+
+  @override
+  String get diaFewer => 'Moins de portions';
+
+  @override
+  String get diaMore => 'Plus de portions';
+
+  @override
+  String get diaLogMeal => 'Noter un repas';
+
+  @override
+  String diaLogged(String name) {
+    return 'Noté : $name';
+  }
+
+  @override
+  String get diaMacrosAverage => 'En moyenne par jour';
+
+  @override
   String get recUnfavorite => 'Retirer des favoris';
 
   @override

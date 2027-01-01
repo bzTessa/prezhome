@@ -310,19 +310,25 @@ class WeekDots extends StatelessWidget {
     // Iniciales de los días en el idioma de la app (empiezan en domingo).
     final narrow = MaterialLocalizations.of(context).narrowWeekdays;
     final instant = AppMotion.reduceMotionOf(context);
-    return Row(
-      children: [
-        for (var i = 0; i < 7; i++) ...[
-          if (i > 0) const SizedBox(width: 6),
-          _dot(
-            narrow[(i + 1) % 7],
-            done: days[i],
-            today: i == todayIndex,
-            future: i > todayIndex,
-            instant: instant,
-          ),
+    // Encoge si al lado hay una cifra y no caben los siete.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < 7; i++) ...[
+            if (i > 0) const SizedBox(width: 6),
+            _dot(
+              narrow[(i + 1) % 7],
+              done: days[i],
+              today: i == todayIndex,
+              future: i > todayIndex,
+              instant: instant,
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 

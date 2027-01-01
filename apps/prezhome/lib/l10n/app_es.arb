@@ -1074,6 +1074,25 @@
   "diaAskOff": "Las comidas del plan se apuntan solas al pasar su hora.",
   "diaSettingError": "No se pudo guardar el ajuste.",
   "diaEmpty": "Aún no has apuntado nada este día.\nAñade tu primera comida.",
+  "diaKcalLeft": "kcal te quedan hoy",
+  "diaKcalLeftPast": "kcal te quedaron",
+  "diaKcalOver": "kcal de más",
+  "diaKcalLogged": "kcal apuntadas",
+  "diaKcalAverage": "kcal de media al día",
+  "diaEatenToday": "Hoy has comido",
+  "diaUsual": "Lo de siempre",
+  "diaFewer": "Menos raciones",
+  "diaMore": "Más raciones",
+  "diaLogMeal": "Apuntar comida",
+  "diaLogged": "Apuntado: {name}",
+  "@diaLogged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diaMacrosAverage": "De media al día",
   "recUnfavorite": "Quitar de favoritas",
   "recFavorite": "Marcar como favorita",
   "recDelete": "Eliminar receta",

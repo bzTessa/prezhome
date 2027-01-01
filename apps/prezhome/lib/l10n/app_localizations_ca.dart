@@ -1685,6 +1685,44 @@ class AppLocalizationsCa extends AppLocalizations {
       'Encara no has apuntat res aquest dia.\nAfegeix el teu primer menjar.';
 
   @override
+  String get diaKcalLeft => 'kcal et queden avui';
+
+  @override
+  String get diaKcalLeftPast => 'kcal et van quedar';
+
+  @override
+  String get diaKcalOver => 'kcal de més';
+
+  @override
+  String get diaKcalLogged => 'kcal apuntades';
+
+  @override
+  String get diaKcalAverage => 'kcal de mitjana al dia';
+
+  @override
+  String get diaEatenToday => 'Avui has menjat';
+
+  @override
+  String get diaUsual => 'El de sempre';
+
+  @override
+  String get diaFewer => 'Menys racions';
+
+  @override
+  String get diaMore => 'Més racions';
+
+  @override
+  String get diaLogMeal => 'Apuntar menjar';
+
+  @override
+  String diaLogged(String name) {
+    return 'Apuntat: $name';
+  }
+
+  @override
+  String get diaMacrosAverage => 'De mitjana al dia';
+
+  @override
   String get recUnfavorite => 'Treu de preferides';
 
   @override

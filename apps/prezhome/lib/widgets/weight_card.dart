@@ -12,10 +12,13 @@ import '../utils/friendly_error.dart';
 /// Tarjeta "Tu peso" del diario: último peso, cuánto ha cambiado en un mes,
 /// una línea con los últimos meses y un botón para apuntarlo.
 class WeightCard extends StatefulWidget {
-  const WeightCard({super.key, this.onSaved});
+  const WeightCard({super.key, this.onSaved, this.color});
 
   /// Tras apuntar: el objetivo de calorías puede cambiar.
   final VoidCallback? onSaved;
+
+  /// Fondo liso para ponerla sobre una hoja blanca; sin él, tarjeta normal.
+  final Color? color;
 
   @override
   State<WeightCard> createState() => _WeightCardState();
@@ -74,7 +77,12 @@ class _WeightCardState extends State<WeightCard> {
     final change = weightChange(entries);
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: AppTheme.surfaceDecoration(radius: AppRadius.lg),
+      decoration: widget.color == null
+          ? AppTheme.surfaceDecoration(radius: AppRadius.lg)
+          : BoxDecoration(
+              color: widget.color,
+              borderRadius: BorderRadius.circular(22),
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

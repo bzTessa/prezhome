@@ -26,7 +26,10 @@ class PhotoMealScreen extends StatefulWidget {
   /// se está viendo). Se puede cambiar en la pantalla de revisión.
   final DateTime logDate;
 
-  const PhotoMealScreen({super.key, required this.logDate});
+  const PhotoMealScreen({super.key, required this.logDate, this.mealType});
+
+  /// Comida ya elegida al entrar (p. ej. desde «+ Merienda»).
+  final String? mealType;
 
   @override
   State<PhotoMealScreen> createState() => _PhotoMealScreenState();
@@ -51,7 +54,7 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
   static const _portions = [0.5, 1.0, 1.5, 2.0];
 
   // Tipo de comida y día elegidos para el registro.
-  String? _mealType;
+  late String? _mealType = widget.mealType;
   late DateTime _logDate;
 
   @override

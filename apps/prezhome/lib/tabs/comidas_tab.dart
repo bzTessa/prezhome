@@ -6,6 +6,7 @@ import '../meal_plan_screen.dart';
 import '../recipes_screen.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animations/app_transitions.dart';
+import '../widgets/big_top.dart';
 import '../widgets/segmented_pill.dart';
 import '../widgets/warm_tab_header.dart';
 
@@ -108,18 +109,25 @@ class ComidasTabState extends State<ComidasTab> {
       color: AppColors.cream,
       child: Column(
         children: [
-          WarmTabHeader(
-            title: context.l.tabLabel('comidas'),
-            icon: Icons.restaurant_menu_rounded,
-            // En Recetas ya hay buscador visible: ocultamos la lupa global.
-            showSearch: safeIndex != 1,
-            bottom: SegmentedPill(
-              underline: true,
+          if (AppColors.warm && safeIndex == 2)
+            BigTopTabs(
               labels: [for (final k in keys) context.l.comidasTab(k)],
               selected: safeIndex,
               onChanged: showSubTab,
+            )
+          else
+            WarmTabHeader(
+              title: context.l.tabLabel('comidas'),
+              icon: Icons.restaurant_menu_rounded,
+              // En Recetas ya hay buscador visible: ocultamos la lupa global.
+              showSearch: safeIndex != 1,
+              bottom: SegmentedPill(
+                underline: true,
+                labels: [for (final k in keys) context.l.comidasTab(k)],
+                selected: safeIndex,
+                onChanged: showSubTab,
+              ),
             ),
-          ),
           Expanded(
             child: IndexedStack(
               index: safeIndex,
