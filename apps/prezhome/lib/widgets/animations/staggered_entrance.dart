@@ -85,3 +85,61 @@ class StaggeredEntrance extends StatelessWidget {
     );
   }
 }
+
+/// Marca el momento en que una lista aparece por primera vez: los [EnterItem]
+/// que se construyen en ese primer fotograma entran uno tras otro. Los que
+/// llegan después (al hacer scroll, al recargar o al abrir una sección) ya
+/// salen en su sitio, para que nada se mueva mientras se usa la lista.
+class EnterScope extends StatefulWidget {
+  const EnterScope({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<EnterScope> createState() => _EnterScopeState();
+}
+
+class _EnterScopeState extends State<EnterScope> {
+  bool _open = true;
+  int _next = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _open = false);
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+/// Elemento de una lista dentro de un [EnterScope]. Fuera de él no se anima.
+class EnterItem extends StatefulWidget {
+  const EnterItem({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<EnterItem> createState() => _EnterItemState();
+}
+
+class _EnterItemState extends State<EnterItem> {
+  int? _index;
+
+  @override
+  void initState() {
+    super.initState();
+    final scope = context.findAncestorStateOfType<_EnterScopeState>();
+    if (scope != null && scope._open) _index = scope._next++;
+  }
+
+  @override
+  Widget build(BuildContext context) => _index == null
+      ? widget.child
+      : StaggeredEntrance(
+          index: _index!,
+          slideFrom: 10,
+          step: const Duration(milliseconds: 35),
+          child: widget.child,
+        );
+}

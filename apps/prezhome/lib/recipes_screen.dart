@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'widgets/animations/staggered_entrance.dart';
 import 'add_recipe_chooser.dart';
 import 'add_recipe_screen.dart';
 import 'utils/sentence_case.dart';
@@ -542,10 +543,12 @@ class RecipesScreenState extends State<RecipesScreen> {
         childAspectRatio: AppColors.warm ? 0.88 : 0.74,
       ),
       delegate: SliverChildBuilderDelegate(
-        (context, i) => _card(
-          recipes[i],
-          perMeal,
-          heroTag: 'recipe-photo-$scopeKey-${recipes[i].id}',
+        (context, i) => EnterItem(
+          child: _card(
+            recipes[i],
+            perMeal,
+            heroTag: 'recipe-photo-$scopeKey-${recipes[i].id}',
+          ),
         ),
         childCount: recipes.length,
       ),
@@ -563,12 +566,14 @@ class RecipesScreenState extends State<RecipesScreen> {
               for (final (i, r) in recipes.indexed) ...[
                 if (i > 0)
                   Divider(height: 1, indent: 76, color: AppColors.cardEdge),
-                _RecipeRow(
-                  recipe: r,
-                  missing: missingAtHome(r, _pantry),
-                  onTap: () => _openRecipe(r),
-                  onLongPress: () => _openQuickActions(r),
-                  onToggleFavorite: () => _toggleFavorite(r),
+                EnterItem(
+                  child: _RecipeRow(
+                    recipe: r,
+                    missing: missingAtHome(r, _pantry),
+                    onTap: () => _openRecipe(r),
+                    onLongPress: () => _openQuickActions(r),
+                    onToggleFavorite: () => _toggleFavorite(r),
+                  ),
                 ),
               ],
               if (onSeeAll != null) ...[

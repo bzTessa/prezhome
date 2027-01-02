@@ -1494,8 +1494,11 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       case 'open':
         await Navigator.of(context).push(
           MaterialPageRoute<void>(
-            builder: (_) =>
-                RecipeDetailScreen(recipe: recipe!, servings: e.servings),
+            builder: (_) => RecipeDetailScreen(
+              recipe: recipe!,
+              servings: e.servings,
+              heroTag: AppColors.warm && e.id != null ? 'plan-${e.id}' : null,
+            ),
           ),
         );
         _reload();
@@ -2719,7 +2722,17 @@ class MealPlanScreenState extends State<MealPlanScreen> {
         inFast: prefs.inFast(t),
         title: e == null ? null : _dishTitle(data, e),
         image: recipe != null
-            ? RecipeImage(recipe: recipe, width: w, height: px, radius: rad)
+            ? RecipeHero(
+                tag: warm && e?.id != null ? 'plan-${e!.id}' : null,
+                recipe: recipe,
+                radius: AppRadius.sm,
+                child: RecipeImage(
+                  recipe: recipe,
+                  width: w,
+                  height: px,
+                  radius: rad,
+                ),
+              )
             : ready != null
             ? FoodImage(
                 name: ready.name,
@@ -3025,7 +3038,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
               padding: const EdgeInsets.only(bottom: 12),
               child: OutlinedButton.icon(
                 onPressed: () => _generatePlan(data, date, emptyRun),
-                icon: const Icon(Icons.auto_awesome_rounded, size: 18),
+                icon: const Icon(Icons.event_available_rounded, size: 18),
                 label: Text(
                   emptyRun == 1
                       ? context.l.planFillThisDay

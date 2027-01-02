@@ -1387,10 +1387,11 @@ class HomeTabState extends State<HomeTab> {
     if (mounted) _loadDashboard();
   }
 
-  Future<void> _openRecipe(Recipe r, {int? servings}) async {
+  Future<void> _openRecipe(Recipe r, {int? servings, String? heroTag}) async {
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => RecipeDetailScreen(recipe: r, servings: servings),
+        builder: (_) =>
+            RecipeDetailScreen(recipe: r, servings: servings, heroTag: heroTag),
       ),
     );
     if (mounted) _loadDashboard();
@@ -1454,7 +1455,9 @@ class HomeTabState extends State<HomeTab> {
         : (r.prepTimeMinutes ?? 0) + (r.cookTimeMinutes ?? 0);
     // Ya hecha: se mira la receta, no se vuelve a cocinar.
     final cooks = m.cooks && !m.cooked;
+    final heroTag = r == null ? null : 'hoy-${r.id}';
     return WarmMealHero(
+      heroTag: heroTag,
       tag: [
         _showingTomorrow ? context.l.homeTomorrowTag(meal) : meal,
         PlanPrefs.current.value.timeOf(m.mealType),
@@ -1495,7 +1498,7 @@ class HomeTabState extends State<HomeTab> {
           ? () => _notCooking(m)
           : null,
       onOpen: r != null
-          ? () => _openRecipe(r, servings: m.entry?.servings)
+          ? () => _openRecipe(r, servings: m.entry?.servings, heroTag: heroTag)
           : _openMealPlan,
     );
   }

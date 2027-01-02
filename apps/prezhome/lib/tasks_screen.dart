@@ -1268,7 +1268,7 @@ class TasksScreenState extends State<TasksScreen> {
                 image: 'assets/images/vacio_tareas.png',
                 // Para empezar, las de siempre de un toque; una a una después.
                 actionLabel: context.l.tskStartTypical,
-                actionIcon: Icons.auto_awesome_rounded,
+                actionIcon: Icons.playlist_add_rounded,
                 onAction: () => _startTypical(data),
                 secondaryLabel: context.l.tskNew,
                 onSecondary: () => _openNew(data),

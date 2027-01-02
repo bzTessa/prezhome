@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../animations/staggered_entrance.dart';
 import '../../away_screen.dart';
 import '../../bills_screen.dart';
 import '../../car_screen.dart' show CarScreen, carCareIcon;
@@ -152,7 +153,7 @@ class _CasaSectionState extends State<CasaSection> {
     final l = context.l;
     final now = DateTime.now();
     final homeId = widget.homeId;
-    return ValueListenableBuilder<Set<HomeExtra>>(
+    final list = ValueListenableBuilder<Set<HomeExtra>>(
       valueListenable: HomeExtras.current,
       builder: (context, on, _) {
         final tiles = <_CasaTile>[
@@ -300,6 +301,8 @@ class _CasaSectionState extends State<CasaSection> {
         );
       },
     );
+    // Entre las tareas ya entra con ellas; en «Tu casa» entran las fichas.
+    return widget.showTiles ? EnterScope(child: list) : list;
   }
 
   /// Extraescolares de hoy que aún no han pasado (hasta una hora después de
@@ -356,7 +359,7 @@ class _CasaSectionState extends State<CasaSection> {
     crossAxisSpacing: 10,
     childAspectRatio: 1.25,
     padding: EdgeInsets.zero,
-    children: children,
+    children: [for (final c in children) EnterItem(child: c)],
   );
 
   Widget _art(String? image, IconData icon, {bool faded = false}) => SizedBox(

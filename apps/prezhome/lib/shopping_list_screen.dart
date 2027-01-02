@@ -1,3 +1,4 @@
+import 'widgets/animations/staggered_entrance.dart';
 import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'dart:async';
@@ -3277,7 +3278,13 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         delegate: SliverChildBuilderDelegate(
           (context, index) => KeyedSubtree(
             key: rows[index].key,
-            child: _buildShopRow(rows[index], packOf: packOf, boxesOf: boxesOf),
+            child: EnterItem(
+              child: _buildShopRow(
+                rows[index],
+                packOf: packOf,
+                boxesOf: boxesOf,
+              ),
+            ),
           ),
           childCount: rows.length,
           findChildIndexCallback: (key) => indexByKey[key],

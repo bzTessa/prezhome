@@ -1900,19 +1900,20 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(text: p.name),
-                        if (p.prefix.isNotEmpty)
-                          TextSpan(
-                            text: '  ${p.prefix.replaceAll(' ', '\u00A0')}',
-                            style: TextStyle(color: AppColors.inkMuted),
-                          ),
-                      ],
-                    ),
-                    style: AppFonts.sans(fontSize: 17, color: ink).copyWith(
-                      decoration: checked ? TextDecoration.lineThrough : null,
+                  child: Strike(
+                    done: checked,
+                    text: Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(text: p.name),
+                          if (p.prefix.isNotEmpty)
+                            TextSpan(
+                              text: '  ${p.prefix.replaceAll(' ', '\u00A0')}',
+                              style: TextStyle(color: AppColors.inkMuted),
+                            ),
+                        ],
+                      ),
+                      style: AppFonts.sans(fontSize: 17, color: ink),
                     ),
                   ),
                 ),
@@ -2092,13 +2093,15 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        step,
-                        style: TextStyle(
-                          fontSize: 17,
-                          height: 1.4,
-                          color: done ? AppColors.inkMuted : AppColors.ink,
-                          decoration: done ? TextDecoration.lineThrough : null,
+                      Strike(
+                        done: done,
+                        text: Text(
+                          step,
+                          style: TextStyle(
+                            fontSize: 17,
+                            height: 1.4,
+                            color: done ? AppColors.inkMuted : AppColors.ink,
+                          ),
                         ),
                       ),
                       if (minutes != null && !done)

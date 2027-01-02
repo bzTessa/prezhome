@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../animations/press_scale.dart';
 import '../../l10n/l10n.dart';
 import '../../models/recipe.dart';
 import '../../theme/app_motion.dart';
@@ -42,6 +43,7 @@ class WarmMealHero extends StatelessWidget {
     required this.onOpen,
     this.recipe,
     this.onNotCooking,
+    this.heroTag,
   });
 
   final String tag;
@@ -55,11 +57,18 @@ class WarmMealHero extends StatelessWidget {
   /// "Hoy no me apetece": cambia la comida por algo ya hecho.
   final VoidCallback? onNotCooking;
 
+  /// La foto crece hasta la ficha de la receta al abrirla.
+  final String? heroTag;
+
   static const _minH = 330.0;
 
   @override
   Widget build(BuildContext context) {
     final r = recipe;
+    return PressScale(pressedScale: 0.98, child: _card(context, r));
+  }
+
+  Widget _card(BuildContext context, Recipe? r) {
     const white = Color(0xFFFFFFFF);
     return Material(
       color: const Color(0xFF241812),
@@ -72,12 +81,17 @@ class WarmMealHero extends StatelessWidget {
             Positioned.fill(
               child: ExcludeSemantics(
                 child: r != null
-                    ? LayoutBuilder(
-                        builder: (_, c) => RecipeImage(
-                          recipe: r,
-                          height: c.maxHeight,
-                          radius: 0,
-                          cacheWidth: RecipeImage.fullCacheWidth,
+                    ? RecipeHero(
+                        tag: heroTag,
+                        recipe: r,
+                        radius: AppRadius.lg,
+                        child: LayoutBuilder(
+                          builder: (_, c) => RecipeImage(
+                            recipe: r,
+                            height: c.maxHeight,
+                            radius: 0,
+                            cacheWidth: RecipeImage.fullCacheWidth,
+                          ),
                         ),
                       )
                     : DishIllustration(title: title, mealTypes: [mealType]),
@@ -134,44 +148,47 @@ class WarmMealHero extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: FilledButton(
-                              onPressed: onOpen,
-                              style: FilledButton.styleFrom(
-                                minimumSize: const Size(0, 48),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
+                      // El botón se hunde solo, sin arrastrar la foto.
+                      PressScaleExclude(
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: FilledButton(
+                                onPressed: onOpen,
+                                style: FilledButton.styleFrom(
+                                  minimumSize: const Size(0, 48),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                  ),
+                                ),
+                                child: Text(
+                                  actionLabel,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                              child: Text(
-                                actionLabel,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
                             ),
-                          ),
-                          if (onNotCooking != null) ...[
-                            const SizedBox(width: 10),
-                            IconButton(
-                              tooltip: context.l.ncAction,
-                              onPressed: onNotCooking,
-                              style: IconButton.styleFrom(
-                                backgroundColor: white.withValues(alpha: 0.2),
-                                foregroundColor: white,
-                                fixedSize: const Size.square(48),
-                                shape: const RoundedRectangleBorder(
-                                  borderRadius: AppRadius.mdRadius,
+                            if (onNotCooking != null) ...[
+                              const SizedBox(width: 10),
+                              IconButton(
+                                tooltip: context.l.ncAction,
+                                onPressed: onNotCooking,
+                                style: IconButton.styleFrom(
+                                  backgroundColor: white.withValues(alpha: 0.2),
+                                  foregroundColor: white,
+                                  fixedSize: const Size.square(48),
+                                  shape: const RoundedRectangleBorder(
+                                    borderRadius: AppRadius.mdRadius,
+                                  ),
+                                ),
+                                icon: const Icon(
+                                  Icons.sentiment_neutral_rounded,
+                                  size: 26,
                                 ),
                               ),
-                              icon: const Icon(
-                                Icons.sentiment_neutral_rounded,
-                                size: 26,
-                              ),
-                            ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
                     ],
                   ),

@@ -1,3 +1,4 @@
+import 'widgets/animations/staggered_entrance.dart';
 import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
 import 'dart:async';
@@ -1009,7 +1010,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       if (urgent.isNotEmpty) ...[
-                        _urgentList(urgent),
+                        EnterItem(child: _urgentList(urgent)),
                         const SizedBox(height: AppSpacing.xl),
                       ],
                       grid.bodyOnly(context),

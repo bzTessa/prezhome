@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'staggered_entrance.dart';
 import '../../theme/app_motion.dart';
 
 /// Transición de página de la app: la nueva pantalla entra con un fundido y
@@ -86,7 +87,10 @@ class FadeFutureBuilder<T> extends StatelessWidget {
         // las recargas posteriores no vuelven a hacer el fundido.
         child: KeyedSubtree(
           key: ValueKey(snapshot.hasData || snapshot.hasError),
-          child: builder(context, snapshot),
+          // Al llegar los datos, las filas de la lista entran una tras otra.
+          child: snapshot.hasData
+              ? EnterScope(child: builder(context, snapshot))
+              : builder(context, snapshot),
         ),
       ),
     );

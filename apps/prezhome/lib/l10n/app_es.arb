@@ -3860,10 +3860,12 @@
   "@planKcalOf": {
     "placeholders": {
       "kcal": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "target": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },

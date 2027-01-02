@@ -4,6 +4,7 @@ import '../food_diary_screen.dart';
 import '../l10n/l10n.dart';
 import '../meal_plan_screen.dart';
 import '../recipes_screen.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animations/app_transitions.dart';
 import '../widgets/big_top.dart';
@@ -109,25 +110,27 @@ class ComidasTabState extends State<ComidasTab> {
       color: AppColors.cream,
       child: Column(
         children: [
-          if (AppColors.warm && safeIndex == 2)
-            BigTopTabs(
-              labels: [for (final k in keys) context.l.comidasTab(k)],
-              selected: safeIndex,
-              onChanged: showSubTab,
-            )
-          else
-            WarmTabHeader(
-              title: context.l.tabLabel('comidas'),
-              icon: Icons.restaurant_menu_rounded,
-              // En Recetas ya hay buscador visible: ocultamos la lupa global.
-              showSearch: safeIndex != 1,
-              bottom: SegmentedPill(
-                underline: true,
-                labels: [for (final k in keys) context.l.comidasTab(k)],
-                selected: safeIndex,
-                onChanged: showSubTab,
-              ),
-            ),
+          _HeaderSwap(
+            big: AppColors.warm && safeIndex == 2,
+            child: AppColors.warm && safeIndex == 2
+                ? BigTopTabs(
+                    labels: [for (final k in keys) context.l.comidasTab(k)],
+                    selected: safeIndex,
+                    onChanged: showSubTab,
+                  )
+                : WarmTabHeader(
+                    title: context.l.tabLabel('comidas'),
+                    icon: Icons.restaurant_menu_rounded,
+                    // En Recetas ya hay buscador visible: ocultamos la lupa global.
+                    showSearch: safeIndex != 1,
+                    bottom: SegmentedPill(
+                      underline: true,
+                      labels: [for (final k in keys) context.l.comidasTab(k)],
+                      selected: safeIndex,
+                      onChanged: showSubTab,
+                    ),
+                  ),
+          ),
           Expanded(
             child: IndexedStack(
               index: safeIndex,
@@ -146,6 +149,41 @@ class ComidasTabState extends State<ComidasTab> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Pasa de la cabecera normal a la franja mostaza del Diario (y al revés)
+/// fundiendo una en otra mientras cambia el alto, para que no pegue un salto.
+class _HeaderSwap extends StatelessWidget {
+  const _HeaderSwap({required this.big, required this.child});
+
+  final bool big;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (AppMotion.reduceMotionOf(context)) return child;
+    return AnimatedSize(
+      duration: AppMotion.normal,
+      curve: AppMotion.easeOut,
+      alignment: Alignment.topCenter,
+      child: AnimatedSwitcher(
+        duration: AppMotion.normal,
+        layoutBuilder: (current, previous) => Stack(
+          children: [
+            for (final p in previous)
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: IgnorePointer(child: ExcludeSemantics(child: p)),
+              ),
+            ?current,
+          ],
+        ),
+        child: KeyedSubtree(key: ValueKey(big), child: child),
       ),
     );
   }

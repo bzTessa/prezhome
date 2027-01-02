@@ -6104,7 +6104,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String planKcalOf(int kcal, int target) {
-    return '$kcal of $target kcal';
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$kcalString of $targetString kcal';
   }
 
   @override

@@ -173,3 +173,33 @@ HeroFlightShuttleBuilder recipeHeroFlightShuttle(
     );
   };
 }
+
+/// Foto que crece hasta la ficha al abrir la receta. Cada pantalla usa su
+/// propia [tag]: las pestañas viven a la vez y no pueden repetirla.
+class RecipeHero extends StatelessWidget {
+  const RecipeHero({
+    super.key,
+    required this.tag,
+    required this.recipe,
+    required this.child,
+    this.radius = 0,
+  });
+
+  final String? tag;
+  final Recipe recipe;
+  final double radius;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => tag == null
+      ? child
+      : Hero(
+          tag: tag!,
+          flightShuttleBuilder: recipeHeroFlightShuttle(
+            recipe,
+            startRadius: radius,
+            cacheWidth: RecipeImage.gridCacheWidth,
+          ),
+          child: child,
+        );
+}
