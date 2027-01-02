@@ -87,6 +87,8 @@ void main() {
       ),
     );
     await tester.pump(const Duration(seconds: 2));
+    // Las filas acaban de entrar antes de medir dónde están.
+    await tester.pump(const Duration(seconds: 1));
 
     Map<String, Element> photos() => {
       for (final e in find.byType(FoodImage).evaluate())

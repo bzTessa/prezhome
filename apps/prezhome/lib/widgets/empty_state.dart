@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
-import '../theme/app_motion.dart';
 import 'cat_glow.dart';
 import 'miau_character.dart';
 import 'tactile_button.dart';
@@ -47,14 +46,12 @@ class EmptyState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (image != null)
-              _Floating(
-                child: CatGlow(
-                  child: Image.asset(
-                    image!,
-                    width: 160,
-                    height: 160,
-                    cacheWidth: 480,
-                  ),
+              CatGlow(
+                child: Image.asset(
+                  image!,
+                  width: 160,
+                  height: 160,
+                  cacheWidth: 480,
                 ),
               )
             else
@@ -95,44 +92,6 @@ class EmptyState extends StatelessWidget {
             ],
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// Flotación suave y continua (sube y baja unos píxeles). Quieta con
-/// "reducir movimiento".
-class _Floating extends StatefulWidget {
-  const _Floating({required this.child});
-
-  final Widget child;
-
-  @override
-  State<_Floating> createState() => _FloatingState();
-}
-
-class _FloatingState extends State<_Floating>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 3),
-  )..repeat(reverse: true);
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (AppMotion.reduceMotionOf(context)) return widget.child;
-    return AnimatedBuilder(
-      animation: _c,
-      child: widget.child,
-      builder: (context, child) => Transform.translate(
-        offset: Offset(0, -6 * Curves.easeInOut.transform(_c.value)),
-        child: child,
       ),
     );
   }

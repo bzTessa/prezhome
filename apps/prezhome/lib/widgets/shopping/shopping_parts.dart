@@ -1859,17 +1859,24 @@ class ShoppingGridTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Expanded(
-                  child: Text(
-                    name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13,
-                      height: 1.2,
-                      fontWeight: checked ? FontWeight.w500 : FontWeight.w700,
-                      color: checked ? AppColors.inkMuted : AppColors.ink,
-                      decoration: checked ? TextDecoration.lineThrough : null,
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: Strike(
+                      done: checked,
+                      text: Text(
+                        name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 13,
+                          height: 1.2,
+                          fontWeight: checked
+                              ? FontWeight.w500
+                              : FontWeight.w700,
+                          color: checked ? AppColors.inkMuted : AppColors.ink,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -1901,16 +1908,18 @@ class ShoppingGridTile extends StatelessWidget {
     if (compact && photo != null) return _compact(context);
     final qty = quantityLabel?.trim() ?? '';
     final details = [
-      Text(
-        name,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          fontSize: 13,
-          height: 1.2,
-          fontWeight: FontWeight.w700,
-          color: AppColors.ink,
-          decoration: checked ? TextDecoration.lineThrough : null,
+      Strike(
+        done: checked,
+        text: Text(
+          name,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 13,
+            height: 1.2,
+            fontWeight: FontWeight.w700,
+            color: AppColors.ink,
+          ),
         ),
       ),
       const SizedBox(height: 2),

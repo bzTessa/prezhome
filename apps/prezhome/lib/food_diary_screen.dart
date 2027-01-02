@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'widgets/animations/press_scale.dart';
 import 'utils/sentence_case.dart';
 import 'utils/usual_foods.dart';
 import 'widgets/error_view.dart';
@@ -1188,16 +1189,20 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
   /// Lo que queda del plan de hoy, con «Apuntar» por si se come antes.
   Widget _plannedRow(FoodLogEntry e, _WarmExtras x) => Row(
     children: [
-      _thumb(e, x, width: 104, height: 76),
+      _thumb(e, x, width: 88, height: 76),
       const SizedBox(width: 14),
       Expanded(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              '${_mealLabel(e)}, ${PlanPrefs.current.value.timeOf(e.mealType!)}'
-              ' · ${_kcal(e.calories ?? 0)} kcal',
-              style: AppTextStyles.numeric(_muted),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                '${_mealLabel(e)}, ${PlanPrefs.current.value.timeOf(e.mealType!)}'
+                ' · ${_kcal(e.calories ?? 0)} kcal',
+                maxLines: 1,
+                style: AppTextStyles.numeric(_muted),
+              ),
             ),
             Text(
               _name(e),
@@ -1267,42 +1272,38 @@ class FoodDiaryScreenState extends State<FoodDiaryScreen> {
         separatorBuilder: (_, _) => const SizedBox(width: 12),
         itemBuilder: (context, i) {
           final e = x.usual[i];
-          return Semantics(
-            button: true,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => _quickAdd(_forNow(e)),
-              child: SizedBox(
-                width: 84,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _thumb(e, x, width: 84, height: 72),
-                    const SizedBox(height: 4),
-                    Text(
-                      _name(e),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppFonts.sans(
+          return PressScale(
+            onTap: () => _quickAdd(_forNow(e)),
+            child: SizedBox(
+              width: 84,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _thumb(e, x, width: 84, height: 72),
+                  const SizedBox(height: 4),
+                  Text(
+                    _name(e),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppFonts.sans(
+                      fontSize: 13,
+                      height: 1.3,
+                      color: AppColors.ink,
+                    ),
+                  ),
+                  Text(
+                    '${_kcal(e.calories ?? 0)} kcal',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.numeric(
+                      AppFonts.sans(
                         fontSize: 13,
                         height: 1.3,
-                        color: AppColors.ink,
+                        color: AppColors.inkMuted,
                       ),
                     ),
-                    Text(
-                      '${_kcal(e.calories ?? 0)} kcal',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.numeric(
-                        AppFonts.sans(
-                          fontSize: 13,
-                          height: 1.3,
-                          color: AppColors.inkMuted,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           );

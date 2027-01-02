@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
+import 'animations/staggered_entrance.dart';
 
 /// Panel blanco de la app: una sola superficie por grupo, con las filas
 /// separadas por una línea fina en vez de una caja para cada una.
@@ -30,7 +31,12 @@ class Panel extends StatelessWidget {
               endIndent: indent,
               color: AppColors.line,
             ),
-          children[i],
+          // Con la clave del hijo, para que al reordenar cada fila conserve
+          // su estado.
+          EnterItem(
+            key: children[i].key is LocalKey ? children[i].key : null,
+            child: children[i],
+          ),
         ],
       ],
     ),
@@ -122,22 +128,115 @@ class StruckText extends StatelessWidget {
   final int? maxLines;
 
   @override
-  Widget build(BuildContext context) => AnimatedDefaultTextStyle(
-    duration: AppMotion.effectiveDuration(
-      AppMotion.normal,
-      reduceMotion: AppMotion.reduceMotionOf(context),
+  Widget build(BuildContext context) => Strike(
+    done: done,
+    text: Text(
+      text,
+      maxLines: maxLines,
+      overflow: TextOverflow.ellipsis,
+      style: AppFonts.sans(
+        fontSize: 17,
+        height: 1.25,
+        color: done ? AppColors.inkMuted : AppColors.ink,
+      ),
     ),
-    style:
-        AppFonts.sans(
-          fontSize: 17,
-          height: 1.25,
-          color: done ? AppColors.inkMuted : AppColors.ink,
-        ).copyWith(
-          decoration: done ? TextDecoration.lineThrough : TextDecoration.none,
-          decorationColor: AppColors.inkMuted,
-        ),
-    child: Text(text, maxLines: maxLines, overflow: TextOverflow.ellipsis),
   );
+}
+
+/// Dibuja la raya de tachado sobre [text], línea a línea, como con un boli.
+/// Al desmarcar, la raya se recoge. Con «reducir movimiento» sale ya puesta.
+class Strike extends StatelessWidget {
+  const Strike({super.key, required this.done, required this.text});
+
+  final bool done;
+  final Text text;
+
+  @override
+  Widget build(BuildContext context) {
+    final base = DefaultTextStyle.of(context);
+    final style = base.style.merge(text.style);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: done ? 1 : 0),
+      duration: AppMotion.effectiveDuration(
+        const Duration(milliseconds: 280),
+        reduceMotion: AppMotion.reduceMotionOf(context),
+      ),
+      curve: AppMotion.easeOut,
+      builder: (context, t, child) => CustomPaint(
+        foregroundPainter: t == 0
+            ? null
+            : _StrikePainter(
+                t: t,
+                color: AppColors.inkMuted,
+                span: TextSpan(
+                  text: text.data,
+                  style: style,
+                  children: [?text.textSpan],
+                ),
+                align: text.textAlign ?? base.textAlign ?? TextAlign.start,
+                direction: Directionality.of(context),
+                scaler: MediaQuery.textScalerOf(context),
+                maxLines: text.maxLines ?? base.maxLines,
+              ),
+        child: child,
+      ),
+      child: text,
+    );
+  }
+}
+
+class _StrikePainter extends CustomPainter {
+  _StrikePainter({
+    required this.t,
+    required this.color,
+    required this.span,
+    required this.align,
+    required this.direction,
+    required this.scaler,
+    required this.maxLines,
+  });
+
+  final double t;
+  final Color color;
+  final TextSpan span;
+  final TextAlign align;
+  final TextDirection direction;
+  final TextScaler scaler;
+  final int? maxLines;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final painter = TextPainter(
+      text: span,
+      textAlign: align,
+      textDirection: direction,
+      textScaler: scaler,
+      maxLines: maxLines,
+      ellipsis: maxLines == null ? null : '\u2026',
+    )..layout(minWidth: size.width, maxWidth: size.width);
+    final lines = painter.computeLineMetrics();
+    painter.dispose();
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.5
+      ..strokeCap = StrokeCap.round;
+    var left = lines.fold(0.0, (a, l) => a + l.width) * t;
+    for (final l in lines) {
+      if (left <= 0) break;
+      final w = left < l.width ? left : l.width;
+      final y = l.baseline - l.ascent * 0.3;
+      canvas.drawLine(Offset(l.left, y), Offset(l.left + w, y), paint);
+      left -= l.width;
+    }
+  }
+
+  @override
+  bool shouldRepaint(_StrikePainter old) =>
+      old.t != t ||
+      old.color != color ||
+      old.span != span ||
+      old.scaler != scaler ||
+      old.direction != direction;
 }
 
 /// Cifra o palabra a la derecha de una fila. Con [action], en terracota y

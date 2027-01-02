@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import 'animations/app_transitions.dart';
+import 'animations/press_scale.dart';
+import 'animations/staggered_entrance.dart';
 import 'cat_glow.dart';
 import 'recipe_image.dart';
 
@@ -101,7 +103,7 @@ class _Tile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final url = tile.url;
-    return Semantics(
+    final card = Semantics(
       button: tile.onTap != null,
       child: Material(
         color: _plain,
@@ -143,6 +145,11 @@ class _Tile extends StatelessWidget {
                 ),
         ),
       ),
+    );
+    return EnterItem(
+      child: tile.onTap == null
+          ? card
+          : PressScale(pressedScale: 0.97, child: card),
     );
   }
 
