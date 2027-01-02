@@ -1,3 +1,4 @@
+import '../../utils/calendar_days.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
@@ -16,7 +17,7 @@ String dailyStatus(BuildContext context, DailyToday d, DateTime now) {
   final last = d.lastMade!;
   final next = DateTime(last.year, last.month, last.day + d.item.everyDays!);
   final today = DateTime(now.year, now.month, now.day);
-  return l.dlyNext(next.difference(today).inDays);
+  return l.dlyNext(calendarDays(today, next));
 }
 
 /// Botón redondo de "Hecho": vacío mientras toca, con el tick al hacerlo.

@@ -4,6 +4,7 @@
 /// La app no da consejos médicos: guarda lo que la persona apunta.
 library;
 
+import '../utils/calendar_days.dart';
 import '../utils/shopping_categories.dart' show normalizeCategoryText;
 import 'shopping_list_item.dart';
 
@@ -122,7 +123,7 @@ class Medicine {
   MedExpiry expiry(DateTime today) {
     final e = expiresOn;
     if (e == null) return MedExpiry.unknown;
-    final days = _day(e).difference(_day(today)).inDays;
+    final days = calendarDays(_day(today), _day(e));
     if (days < 0) return MedExpiry.expired;
     if (days <= soonDays) return MedExpiry.soon;
     return MedExpiry.ok;

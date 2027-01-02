@@ -1,3 +1,4 @@
+import 'utils/calendar_days.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -38,7 +39,7 @@ String dueLabel(BuildContext context, DateTime on, {DateTime? now}) {
   final t = now ?? DateTime.now();
   final today = DateTime(t.year, t.month, t.day);
   final d = DateTime(on.year, on.month, on.day);
-  final days = d.difference(today).inDays;
+  final days = calendarDays(today, d);
   if (days < 0) return l.careOverdue(shortDate(context, d));
   if (days == 0) return l.xtDueToday;
   if (days == 1) return l.xtDueTomorrow;
@@ -360,7 +361,7 @@ class _PetsScreenState extends State<PetsScreen> {
               alert: c.nextDue != null && c.nextDue!.isBefore(today),
               // "Hecho" solo cuando ya se acerca.
               trailing:
-                  c.nextDue != null && c.nextDue!.difference(today).inDays <= 30
+                  c.nextDue != null && calendarDays(today, c.nextDue!) <= 30
                   ? TextButton(
                       onPressed: () => _careDone(c),
                       child: Text(l.careDone),
