@@ -1,3 +1,4 @@
+import 'utils/calendar_days.dart';
 import 'services/cooked_meals.dart';
 import 'services/home_members.dart';
 import 'widgets/error_view.dart';
@@ -546,7 +547,7 @@ class MealPlanScreenState extends State<MealPlanScreen> {
       helpText: context.l.planDates,
     );
     if (range == null || !mounted) return;
-    final days = range.end.difference(range.start).inDays + 1;
+    final days = calendarDays(range.start, range.end) + 1;
     if (days > 62) {
       _showMiau(context.l.planMaxTwoMonths);
       return;

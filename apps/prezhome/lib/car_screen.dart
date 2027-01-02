@@ -1,3 +1,4 @@
+import 'utils/calendar_days.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -299,7 +300,7 @@ class _CarScreenState extends State<CarScreen> {
                 ),
               ),
               trailing:
-                  c.nextDue != null && c.nextDue!.difference(today).inDays <= 30
+                  c.nextDue != null && calendarDays(today, c.nextDue!) <= 30
                   ? TextButton(
                       onPressed: () => _done(c),
                       child: Text(l.careDone),

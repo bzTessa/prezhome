@@ -4,6 +4,8 @@
 /// los avisos.
 library;
 
+import '../utils/calendar_days.dart';
+
 /// Lo que puede llevar de almuerzo. El orden es el de la pantalla.
 const kSnackItems = ['bocadillo', 'sandwich', 'fruta', 'yogur', 'galletas'];
 
@@ -149,7 +151,7 @@ class KidSchool {
   /// Relleno del bocadillo de [day], turnando los elegidos.
   String? fillingOn(DateTime day) {
     if (fillings.isEmpty) return null;
-    final n = _d(day).difference(DateTime(2024)).inDays;
+    final n = calendarDays(DateTime(2024), _d(day));
     return fillings[n % fillings.length];
   }
 

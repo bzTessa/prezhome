@@ -1,3 +1,4 @@
+import 'utils/calendar_days.dart';
 import 'services/home_members.dart';
 import 'utils/sentence_case.dart';
 import 'widgets/error_view.dart';
@@ -99,7 +100,7 @@ String? warrantyState(DateTime? until, DateTime today, {int soonDays = 60}) {
   final d = DateTime(until.year, until.month, until.day);
   final t = DateTime(today.year, today.month, today.day);
   if (d.isBefore(t)) return 'expired';
-  if (d.difference(t).inDays <= soonDays) return 'soon';
+  if (calendarDays(t, d) <= soonDays) return 'soon';
   return 'ok';
 }
 

@@ -2,6 +2,7 @@
 /// Lógica PURA para poder testearla.
 library;
 
+import 'calendar_days.dart';
 import '../models/inventory_item.dart';
 import '../services/shelf_life.dart';
 import '../utils/practical_quantity.dart';
@@ -260,7 +261,7 @@ List<PantryMerge> findPantryDuplicates(List<InventoryItem> items) {
     for (final i in dated) {
       final last = clusters.isEmpty ? null : clusters.last;
       if (last != null &&
-          i.expirationDate!.difference(last.first.expirationDate!).inDays <=
+          calendarDays(last.first.expirationDate!, i.expirationDate!) <=
               sameBatchDays) {
         last.add(i);
       } else {
